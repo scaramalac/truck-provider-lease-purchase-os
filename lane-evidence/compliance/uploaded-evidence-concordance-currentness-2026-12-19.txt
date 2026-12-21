@@ -1,0 +1,32 @@
+# Compliance uploaded-evidence concordance assessment currentness evidence
+generated_utc: 2026-12-19
+reviewed_integration_head: 16f1e962d17f70c1034596f3c085bd7527f45330
+## dana verification commit identity
+  $ git show -s --format=%H%n%P%n%s 17d6f326
+17d6f326a0fc07b69b797691cea274c98653eab1
+282fd48e5b77fabe50e13ede52602b544df16893
+lane-evidence(dana): verify uploaded evidence control delta
+# exit_code=0
+
+## dana currentness-close commit identity
+  $ git show -s --format=%H%n%P%n%s daa3842c
+daa3842c087cdeee348b8a7de2a7b730dfd9b6b6
+42921a8bb77762834517d024e0ea11a6fb1730f0
+lane-evidence(dana): close uploaded evidence delta currentness
+# exit_code=0
+
+## controlled-surface drift check since docs commit
+  $ git diff --name-only a8c331943f0d91f500f2e39e0abbda20523f8c16..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## row persistence check
+  $ python -c "md=open('docs/PHASE11_REQUIREMENTS_TRACEABILITY.md',encoding='utf-8').read(); rows=[l for l in md.splitlines() if l.startswith('| Uploaded legal evidence')]; print(len(rows))"
+1
+# exit_code=0
+
+## compact concordance probe
+  $ python lane-evidence/compliance/probe-uploaded-evidence-concordance.py
+16/16 PASS
+# exit_code=0
+

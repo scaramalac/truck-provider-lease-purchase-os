@@ -22,7 +22,6 @@ export type EquipmentGroupInputShape = {
   equipment_taxes_title_cost: number;
   equipment_inventory_holding_cost: number;
   equipment_depreciation_before_placement: number;
-  equipment_contractor_selling_price: number;
   equipment_placement_delay_months: number;
   equipment_monthly_holding_cost_per_truck: number;
   equipment_financing_enabled: number;
@@ -48,7 +47,37 @@ const roundMoney = (value: number) => Math.round((value + Number.EPSILON) * 100)
 const cents = (value: number) => Math.round(value * 100);
 const dollars = (value: number) => roundMoney(value / 100);
 
+export const FIXED_PROGRAM_MARKUP_RATE = 0.25;
+export const FIXED_PROGRAM_MARKUP_PERCENT = 25;
+
+function centExactDocumentedAcquisitionCostBasis(inputs: EquipmentGroupInputShape) {
+  if (!Number.isFinite(inputs.equipment_auction_purchase_price) || inputs.equipment_auction_purchase_price < 0) throw new Error('documented vehicle purchase cost must be a nonnegative finite dollar input');
+  if (!Number.isFinite(inputs.equipment_reconditioning_repairs_cost) || inputs.equipment_reconditioning_repairs_cost < 0) throw new Error('documented pre-sale reconditioning cost must be a nonnegative finite dollar input');
+  const fairMarketValue = cents(inputs.equipment_fair_market_value);
+  const derivedAuctionPrice = Math.round(fairMarketValue * (1 - inputs.equipment_auction_discount_percent / 100));
+  const documentedVehiclePurchaseCost = inputs.equipment_auction_purchase_price > 0 ? cents(inputs.equipment_auction_purchase_price) : derivedAuctionPrice;
+  const documentedPreSaleReconditioningCost = cents(inputs.equipment_reconditioning_repairs_cost);
+  const documentedAcquisitionCostBasis = documentedVehiclePurchaseCost + documentedPreSaleReconditioningCost;
+  if (documentedAcquisitionCostBasis % 4 !== 0) throw new Error('documented acquisition-cost basis must support a cent-exact fixed markup of exactly 25 percent');
+  return { documentedVehiclePurchaseCost, documentedPreSaleReconditioningCost, documentedAcquisitionCostBasis };
+}
+
+export function fixedProgramEquipmentPricing(inputs: EquipmentGroupInputShape) {
+  const { documentedVehiclePurchaseCost, documentedPreSaleReconditioningCost, documentedAcquisitionCostBasis } = centExactDocumentedAcquisitionCostBasis(inputs);
+  const fixedProgramMarkupAmount = documentedAcquisitionCostBasis / 4;
+  return {
+    documentedVehiclePurchaseCost,
+    documentedPreSaleReconditioningCost,
+    documentedAcquisitionCostBasis,
+    fixedProgramMarkupRate: FIXED_PROGRAM_MARKUP_RATE,
+    fixedProgramMarkupPercent: FIXED_PROGRAM_MARKUP_PERCENT,
+    fixedProgramMarkupAmount,
+    cashPrice: documentedAcquisitionCostBasis + fixedProgramMarkupAmount
+  };
+}
+
 export function validateEquipmentGroupAssumptions(inputs: EquipmentGroupInputShape) {
+  centExactDocumentedAcquisitionCostBasis(inputs);
   for (const key of ['equipment_trucks_purchased_count','equipment_trucks_sold_count','equipment_placement_delay_months','equipment_financing_early_payoff_month'] as const) {
     if (!Number.isSafeInteger(inputs[key]) || inputs[key] < 0 || inputs[key] > 10000) throw new Error(`${key} must be a nonnegative integer within supported range`);
   }
@@ -64,9 +93,10 @@ export function validateEquipmentGroupAssumptions(inputs: EquipmentGroupInputSha
 
 export function equipmentAcquisitionModel(inputs: EquipmentGroupInputShape) {
   validateEquipmentGroupAssumptions(inputs);
+  const pricing = fixedProgramEquipmentPricing(inputs);
   const fairMarketValue = cents(inputs.equipment_fair_market_value);
   const derivedAuctionPrice = Math.round(fairMarketValue * (1 - inputs.equipment_auction_discount_percent / 100));
-  const auctionPurchasePrice = inputs.equipment_auction_purchase_price > 0 ? cents(inputs.equipment_auction_purchase_price) : derivedAuctionPrice;
+  const auctionPurchasePrice = pricing.documentedVehiclePurchaseCost;
   const acquisitionCostComponents = {
     auctionPurchasePrice,
     auctionBuyerFees: cents(inputs.equipment_auction_buyer_fees),
@@ -78,7 +108,7 @@ export function equipmentAcquisitionModel(inputs: EquipmentGroupInputShape) {
     depreciationBeforePlacement: cents(inputs.equipment_depreciation_before_placement)
   };
   const landedCost = Object.values(acquisitionCostComponents).reduce((sum, amount) => sum + amount, 0);
-  const sellingPrice = cents(inputs.equipment_contractor_selling_price);
+  const sellingPrice = pricing.cashPrice;
   const grossProfit = sellingPrice - landedCost;
   const purchased = inputs.equipment_trucks_purchased_count;
   const sold = inputs.equipment_trucks_sold_count;
@@ -90,6 +120,12 @@ export function equipmentAcquisitionModel(inputs: EquipmentGroupInputShape) {
     derivedAuctionPurchasePrice: dollars(derivedAuctionPrice),
     acquisitionCostComponents: Object.fromEntries(Object.entries(acquisitionCostComponents).map(([key, value]) => [key, dollars(value)])),
     totalLandedAcquisitionCostPerTruck: dollars(landedCost),
+    documentedVehiclePurchaseCost: dollars(pricing.documentedVehiclePurchaseCost),
+    documentedPreSaleReconditioningCost: dollars(pricing.documentedPreSaleReconditioningCost),
+    documentedAcquisitionCostBasis: dollars(pricing.documentedAcquisitionCostBasis),
+    fixedProgramMarkupRate: pricing.fixedProgramMarkupRate,
+    fixedProgramMarkupPercent: pricing.fixedProgramMarkupPercent,
+    fixedProgramMarkupAmount: dollars(pricing.fixedProgramMarkupAmount),
     contractorSellingPrice: dollars(sellingPrice),
     grossEquipmentSaleProfitPerTruck: dollars(grossProfit),
     grossMarginPercent: sellingPrice ? roundMoney(grossProfit / sellingPrice * 100) : 0,
@@ -101,7 +137,8 @@ export function equipmentAcquisitionModel(inputs: EquipmentGroupInputShape) {
     grossEquipmentSaleContributionBeforeExpenses: dollars(grossProfit * sold),
     valuationEvidence: inputs.equipment_group_valuation_evidence,
     valuationControl: 'Synthetic documented market valuation required: comparable equipment, mileage, condition, specifications, valuation date and source; auction units are not presumed retail-equivalent.',
-    profitRecognitionControl: 'Equipment sale margin is one-time sale/placement economics, not recurring annual revenue from the same truck. Financed principal collection is capital recovery, not profit.'
+    profitRecognitionControl: 'Equipment sale margin is one-time sale/placement economics, not recurring annual revenue from the same truck. Financed principal collection is capital recovery, not profit.',
+    fixedMarkupControl: 'Cash price equals documented vehicle purchase cost plus documented pre-sale reconditioning cost plus the fixed program markup of exactly 25 percent of that documented acquisition-cost basis; the percentage is constant and only the documented dollar inputs vary per transaction.'
   };
 }
 
@@ -131,9 +168,10 @@ function solveWeeklyRate(balanceCents: number, payments: { week: number; amountC
 
 export function equipmentFinancingModel(inputs: EquipmentGroupInputShape) {
   validateEquipmentGroupAssumptions(inputs);
-  const sellingPrice = cents(inputs.equipment_contractor_selling_price);
+  const pricing = fixedProgramEquipmentPricing(inputs);
+  const sellingPrice = pricing.cashPrice;
   const downPayment = cents(inputs.equipment_financing_down_payment);
-  const financedBalance = cents(Math.max(0, inputs.equipment_contractor_selling_price - inputs.equipment_financing_down_payment));
+  const financedBalance = Math.max(0, pricing.cashPrice - downPayment);
   const termWeeks = TERM_WEEKS[inputs.equipment_financing_term_months]!;
   const deferralWeeks = inputs.equipment_financing_startup_deferral_weeks;
   const paymentWeeks = termWeeks - deferralWeeks;
@@ -189,6 +227,9 @@ export function equipmentFinancingModel(inputs: EquipmentGroupInputShape) {
   const effectiveAnnualRate = weeklyRate > 0 ? (Math.pow(1 + weeklyRate, 52) - 1) * 100 : 0;
   return {
     enabled: inputs.equipment_financing_enabled === 1,
+    documentedAcquisitionCostBasis: dollars(pricing.documentedAcquisitionCostBasis),
+    fixedProgramMarkupRate: pricing.fixedProgramMarkupRate,
+    fixedProgramMarkupAmount: dollars(pricing.fixedProgramMarkupAmount),
     sellingPrice: dollars(sellingPrice),
     downPayment: dollars(downPayment),
     financedBalance: dollars(financedBalance),

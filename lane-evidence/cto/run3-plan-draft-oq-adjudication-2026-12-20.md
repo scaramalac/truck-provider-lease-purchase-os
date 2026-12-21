@@ -1,0 +1,8 @@
+# CTO — run-3 plan draft v0.1 open-question adjudication — 2026-12-20
+The draft is doctrine-compliant and machine-exact in shape; adversarial review proceeds in the lanes. OQ dispositions:
+- OQ-1 ADOPTED as proposed: newly-measurable-surface probes require fresh adversarial review BEFORE execution — qa-engineer designs, arman reviews, identical independence shape as product repair. Probe construction is measurement machinery; unreviewed probes invalidate exactly what run-3 exists to measure.
+- OQ-2 ADOPTED as proposed: validator v4 acceptance oracle = per-family count comparison over frozen run-2 bytes, zero new Horn-B. Add: the comparison must be machine-generated and machine-compared, never narrative-summarized — the same teeth standard as every oracle layer.
+- OQ-3: frozen run-2 environment + quarantined database HELD until run-3 certification record is owner-accepted, not merely until corroborating verification completes. Cost is trivial; the re-measurement contingency it insures against is exactly the class we have already exercised once. Teardown authorization remains explicit CTO act.
+- OQ-4: warm-host reuse ADOPTED. Transport independence adds no epistemic force here — run-3 is a fresh pin, fresh database, fresh execution; the environment-resident evidence class plus contemporaneity gates already proved transport questions are resolvable post-hoc. Efficiency wins; record the choice in the procedure.
+One addition beyond the OQs: section 4 probe for input-validation controlled-feedback must include the EXACT two failing input classes from run-2 (omitted required checkbox; short decline reason) as regression probes — the defect is only repaired when those exact inputs produce controlled feedback, measured structurally.
+— CTO

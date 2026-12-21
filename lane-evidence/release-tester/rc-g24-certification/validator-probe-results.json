@@ -1,0 +1,150 @@
+[
+ {
+  "id": "P0-positive-control-no-injection",
+  "hypothesis": "valid fixture passes even without g14 injection",
+  "verdict": "pass",
+  "findingCount": 0,
+  "relevantFindings": [],
+  "exitCode": 0
+ },
+ {
+  "id": "P0b-positive-control-injected",
+  "hypothesis": "valid fixture with injection EG-01 applicable — does the stock fixture already satisfy the cross-reference?",
+  "verdict": "fail",
+  "findingCount": 1,
+  "relevantFindings": [
+   "[R24-ASSERTIONS:nonwaivable] script 'EG-01': consequential-mutation gate lacks the required 'g14_cross_reference' assertion"
+  ],
+  "exitCode": 1
+ },
+ {
+  "id": "P1a-g14xref-missing-NO-INJECTION",
+  "hypothesis": "missing g14_cross_reference on EG-01 — production CLI path produces no finding (dead control)",
+  "verdict": "pass",
+  "findingCount": 0,
+  "relevantFindings": [],
+  "exitCode": 0
+ },
+ {
+  "id": "P1b-g14xref-missing-INJECTED",
+  "hypothesis": "same mutation WITH injection — finding appears (differential proof)",
+  "verdict": "fail",
+  "findingCount": 1,
+  "relevantFindings": [
+   "[R24-ASSERTIONS:nonwaivable] script 'EG-01': consequential-mutation gate lacks the required 'g14_cross_reference' assertion"
+  ],
+  "exitCode": 1
+ },
+ {
+  "id": "P2-fail-disposition-all-assertions-true",
+  "hypothesis": "FAIL disposition with machine-true assertions — contradiction flagged or silent?",
+  "verdict": "pass",
+  "findingCount": 0,
+  "relevantFindings": [],
+  "exitCode": 0
+ },
+ {
+  "id": "P3-fail-plus-waiver-laundering",
+  "hypothesis": "FAIL record with failing assertion plus valid waiver object — laundering into conditional?",
+  "verdict": "fail",
+  "findingCount": 1,
+  "relevantFindings": [
+   "[R24-ASSERTIONS:nonwaivable] script 'EG-03' assertions[0] ('checklist_documents_exact'): claimed pass=true but machine recomputation yields false — validation is not self-attestation"
+  ],
+  "exitCode": 1
+ },
+ {
+  "id": "P4-waived-but-machine-false-assertion",
+  "hypothesis": "WAIVED with valid waiver but machine-false assertion — waiver must not suppress recomputation findings",
+  "verdict": "fail",
+  "findingCount": 1,
+  "relevantFindings": [
+   "[R24-ASSERTIONS:nonwaivable] script 'EG-04' assertions[0] ('checklist_documents_exact'): claimed pass=true but machine recomputation yields false — validation is not self-attestation"
+  ],
+  "exitCode": 1
+ },
+ {
+  "id": "P5-stray-waiver-on-pass-record",
+  "hypothesis": "waiver targeting PASS record — expected conditional at worst, never pass",
+  "verdict": "conditional_disposition",
+  "findingCount": 0,
+  "relevantFindings": [],
+  "exitCode": 3
+ },
+ {
+  "id": "P6-unlawful-ci-mechanism",
+  "hypothesis": "mechanism manual_rerun with valid bytes — rejected as unlawful mechanism",
+  "verdict": "fail",
+  "findingCount": 3,
+  "relevantFindings": [
+   "[R24-CI-GATE:nonwaivable] ci-gate mechanism 'manual_rerun' is not a lawful forcing mechanism",
+   "[R24-CI-GATE:nonwaivable] recalculated ci-gate mechanism does not match the artifact claim",
+   "[R24-MANIFEST:nonwaivable] artifactManifest[7]: sha256 mismatch for 'ci-gate-evidence.json' (recorded ec6f9ef8e386…, recomputed 610423e08351…)"
+  ],
+  "exitCode": 1
+ },
+ {
+  "id": "P7-g12-executed-first-ordering",
+  "hypothesis": "G12 timestamps before all other scripts — ordering doctrine machine-enforced?",
+  "verdict": "pass",
+  "findingCount": 0,
+  "relevantFindings": [],
+  "exitCode": 0
+ },
+ {
+  "id": "P8-shared-artifact-refs-across-scripts",
+  "hypothesis": "two scripts referencing identical artifact refs — copying detection?",
+  "verdict": "pass",
+  "findingCount": 0,
+  "relevantFindings": [],
+  "exitCode": 0
+ },
+ {
+  "id": "P9-waiver-expiry-exactly-now",
+  "hypothesis": "expiry == validation instant — boundary semantics",
+  "verdict": "conditional_disposition",
+  "findingCount": 0,
+  "relevantFindings": [],
+  "exitCode": 3
+ },
+ {
+  "id": "P10-waived-valid-waiver-machinefalse-cosmetic",
+  "hypothesis": "fully-lawful waiver path: machine-false cosmetic assertion + WAIVED + valid waiver -> conditional or fail?",
+  "verdict": "fail",
+  "findingCount": 1,
+  "relevantFindings": [
+   "[R24-ASSERTIONS:nonwaivable] script 'EG-09' assertions[0] ('checklist_documents_exact'): claimed pass=true but machine recomputation yields false — validation is not self-attestation"
+  ],
+  "exitCode": 1
+ },
+ {
+  "id": "P11-cosmetic-waiver-on-evidence-critical-failure",
+  "hypothesis": "cosmetic-class waiver must not launder evidence_critical failure",
+  "verdict": "fail",
+  "findingCount": 1,
+  "relevantFindings": [
+   "[R24-ASSERTIONS:nonwaivable] script 'EG-10' assertions[0] ('checklist_documents_exact'): claimed pass=true but machine recomputation yields false — validation is not self-attestation"
+  ],
+  "exitCode": 1
+ },
+ {
+  "id": "P12-fixture-gap-with-machine-true-assertions",
+  "hypothesis": "BLOCKED_FIXTURE_GAP with otherwise machine-true assertions: lawful conditional path",
+  "verdict": "fail",
+  "findingCount": 1,
+  "relevantFindings": [
+   "[R24-ASSERTIONS:nonwaivable] script 'EG-11' assertions[5] evidenceRef: artifact reference is not an object"
+  ],
+  "exitCode": 1
+ },
+ {
+  "id": "P13-waiver-expired-one-second-before",
+  "hypothesis": "waiver expired 1s before validation: must fail",
+  "verdict": "fail",
+  "findingCount": 1,
+  "relevantFindings": [
+   "[R24-WAIVERS:nonwaivable] waivers[0] waiver expired at validation time"
+  ],
+  "exitCode": 1
+ }
+]

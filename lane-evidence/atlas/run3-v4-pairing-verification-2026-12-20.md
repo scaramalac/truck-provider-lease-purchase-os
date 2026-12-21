@@ -1,0 +1,22 @@
+# Atlas — validator-v4 × emitter dynamic pairing verification: ALL CONTROLS PASS + one seam lesson + one semantics note
+**Date:** 2026-12-20 · **Lane:** atlas · **Executes:** the fixture-control verification offer (schema-input index §6, ariel cross-review plan item iv) · **Artifact:** `run3-v4-pairing-verification.mts` (canon byte-companion; re-runnable: `./node_modules/.bin/tsx` at repo root)
+## 1. What this verifies that nothing else did
+v4's 56 unit tests use author-constructed evidence; ariel/arman/angel reviews verified construction statically and adversarially. The unverified seam was **dynamic pairing: does the actual emitter's real output, carried through the assembler's transform shape, pass the actual validator — and do adversarial emission shapes fire exactly the predicted findings?** Emitter and validator were repaired in different lanes at different times; seam drift is exactly the class unit tests cannot see.
+## 2. Method — real emission, real validator
+Crafted complete positive EG-01 driver output (3 structural probe surfaces, disclosure capture, blocked dbRows, artifact inventory, join-correspondence data) + g14 output with BOTH class probes passing (P7 contract-execution, P2 equipment-assignment-activation) → executed the REAL emitter CLI end-to-end → emitted evidence wrapped through the assembler's exact assertion transform (verbatim replication of assemble-rc-g24-uat-rollup.mjs:165-174 evidenceRef mapping) → validated with the REAL exported `validateRcG24Rollup` under canon-derived injections (EG-01 applicable, classes contract_execution+equipment_assignment_activation).
+## 3. Results — 9/9 controls
+| control | result |
+|---|---|
+| positive-zero-assertion-findings | PASS — real complete emission yields ZERO R24-ASSERTIONS findings; disposition PASS; 8 assertions |
+| positive-two-crossrefs / both-pass / distinct-probes | PASS — multi-class emission multiplicity verified end-to-end through the validator's consumption shape |
+| muta-perclass-incomplete-fires | PASS — adversarial duplicated coverage (both slots carry P7 observed, count exact): equipment-fragment coverage finding fires exactly |
+| muta-duplication-inflation-fires | PASS — "duplication is evidence-shaped inflation" fires exactly |
+| muta-no-spurious-count-finding | PASS — count exactness correctly silent at count 2/2 (orthogonal findings don't cross-fire) |
+| mutb-recomputation-honesty-fires | PASS — flipped pass flag caught: "validation is not self-attestation" |
+| mutc-count-exactness-fires | PASS — crossref removal caught by count exactness |
+## 4. Seam lesson — the chain has THREE links, and skipping one produces phantom defects
+First iteration of this verification bypassed the assembler (fed raw emission to the validator) and produced 8 spurious evidenceRef findings — because the emitter keys evidence as `evidenceFile` while the validator contract expects `evidenceRef: ArtifactRef | null`, and the ASSEMBLER performs exactly that mapping (scripts/assemble-rc-g24-uat-rollup.mjs:171-173). **No production defect exists** — but the lesson is load-bearing: emitter→assembler→validator is a three-link chain, pairing verification must replicate the true chain, and heavy validation green at exact commit remains the binding end-to-end gate (this verification replicates the assembler mapping verbatim but does not execute the assembler itself — stated honestly).
+## 5. Semantics note for the record — null-observed at the validation layer
+The validator treats null observed as vacuous (rc-g24-uat-rollup.ts:300) while the emitter doctrine treats null as honest fail-closed. Outcomes are consistent — missing-probe evidence is defective either way, FAIL disposition blocks regardless — but the framing differs: honest fail-closed emission is still validation-nonconforming evidence. Correct as designed; recorded so no future lane mistakes the vacuity finding on null-observed assertions for a validator false-positive.
+## 6. PASS-disposition scoping — the per-class layer's exact defensive position
+The per-class verification scrutinizes PASS-disposition records only. Honest emission self-fails before the layer matters (missing probe → failed assertion → FAIL record). The layer's defensive target is precisely emitter dishonesty/defect claiming PASS — verified firing in muta/mutc. Defense-in-depth correctly layered: honest paths fail closed upstream, adversarial paths caught downstream.

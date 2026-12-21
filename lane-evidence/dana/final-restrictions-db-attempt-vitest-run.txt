@@ -1,0 +1,1749 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ❯ tests/unit/legal-execution-gates.test.ts (2 tests | 2 failed) 23ms
+   ❯ Phase 11 legal execution operational gates (2)
+     × blocks consequential mutations without verified legal execution and does not block nonwaivable credits 18ms
+     × keeps synthetic fixtures unblocked unless synthetic legal-gate enforcement is explicitly enabled 2ms
+ ❯ tests/unit/auth-control-plane-foundation.test.ts (11 tests | 11 failed) 70ms
+   ❯ migration 0225 auth control-plane foundation (11)
+     × has complete per-actor table registry rows and links transitional legacy rows to the named hardening blocker 22ms
+     × fails alignment closed when a future public table has no registry row 2ms
+     × applies representative positive and negative table privileges by actor lane 3ms
+     × verifies bcrypt through governed login functions with generic failures and no returned password hashes 2ms
+     × consumes login challenges once, resolves sessions, and exposes organization access context without token material 2ms
+     × enforces execute-only boundaries for internal and cross-lane functions 24ms
+     × enforces production isolation through an opaque anonymous-attestation function 6ms
+     × replaces and confirms opaque MFA packages monotonically without database-verified TOTP claims 2ms
+     × issues and claims password resets through narrow functions while revoking existing sessions 1ms
+     × issues invitations idempotently and claims one invited credential exactly once 1ms
+     × keeps governed sibling invitations organization-scoped without cross-tenant revocation 1ms
+ ❯ tests/unit/database-foundation.test.ts (42 tests | 41 failed) 87ms
+   ❯ PostgreSQL foundation controls (42)
+     × has versioned migrations and critical foundation tables 24ms
+     × enforces organization isolation through RLS 3ms
+     × enforces contractor-scoped document access through RLS 2ms
+     × enforces explicit sharing and scan state before contractor document sharing 2ms
+     × enforces contractor-scoped weekly operating records through RLS 2ms
+     × prevents contractor actors from reading other contractor master records through RLS 3ms
+     × prevents overlapping active equipment assignments 1ms
+     × keeps escrow principal and interest payable separate in the canonical regression case 4ms
+     × rejects an interest payment that attempts to reduce principal 2ms
+     × posts a balanced journal transaction atomically and blocks mutation 1ms
+     × rejects unbalanced journal posting without partial persistence 1ms
+     × rejects duplicate integration rows across different batches 1ms
+     × prevents business configuration term mutation 1ms
+     × prevents audit event mutation 1ms
+     × allows at most one winner for concurrent equipment assignment attempts 1ms
+     × prevents overlapping escrow interest periods 1ms
+     × prevents protected document content mutation and deletion 2ms
+     × blocks production settlement posting without launch-gate approval 1ms
+     × preserves the four approved canonical commercial program options exactly 1ms
+     × blocks production contract execution without counsel approval and launch-gate evidence 1ms
+     × fails closed when ledger permissions are assigned only through scoped roles 1ms
+     × prevents the same user from preparing and approving a posting batch 1ms
+     × requires contractor invitations to carry valid contractor ownership scope 1ms
+     × prevents double posting of the same posting batch 1ms
+     × blocks production contractor activation and escrow movement without evidence-backed launch gates 1ms
+     × does not unlock settlement posting from only one required approval domain 1ms
+     × requires a posted linked reversal before a posted journal can be marked reversed 1ms
+     × posts a linked reversal and then permits marking the original journal reversed 1ms
+     × blocks posting into a closed accounting period 1ms
+     × rejects a closed-period fixture collision with an open seeded period 1ms
+     × enforces database replay protection for identical integration files 2ms
+     × requires approved batches and a distinct posting identity 2ms
+     × blocks a directly inserted posted journal entry with no balanced lines 1ms
+     × denies contractor actors internal integration and configuration records through RLS 1ms
+     × limits contractor equipment and settlement visibility to owned records through RLS 1ms
+     × blocks journal allocation to another legal entity ledger account 1ms
+     × requires explicit ledger permissions for batch preparation approval and posting 1ms
+     × keeps privileged role assignment permission away from system administrator 1ms
+     × preserves precise management-selected eligibility and rounding rules in the active configuration 1ms
+     × assigning a non-contractor role forces MFA requirement and re-verification 1ms
+     × enforces supplemental IFTA and insurance duplicate-charge controls 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 54 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > has complete per-actor table registry rows and links transitional legacy rows to the named hardening blocker
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:97:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > fails alignment closed when a future public table has no registry row
+TypeError: Invalid URL
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:175:7
+    173|     const tableName = `unregistered_table_probe_${suffix()}`;
+    174|     const runtimeRole = decodeURIComponent(
+    175|       new URL(process.env.DATABASE_URL ?? "").username,
+       |       ^
+    176|     );
+    177|     expect(runtimeRole).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > applies representative positive and negative table privileges by actor lane
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:194:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > verifies bcrypt through governed login functions with generic failures and no returned password hashes
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:278:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > consumes login challenges once, resolves sessions, and exposes organization access context without token material
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:332:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces execute-only boundaries for internal and cross-lane functions
+AssertionError: expected [Function] to throw error including 'permission denied for function auth_p…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- permission denied for function auth_password_matches
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:427:6
+    425|     await expect(
+    426|       anonymous(`select public.auth_password_matches('x','y')`),
+    427|     ).rejects.toThrow("permission denied for function auth_password_ma…
+       |      ^
+    428|     await expect(
+    429|       anonymous(`select public.auth_session_user_id($1)`, [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces production isolation through an opaque anonymous-attestation function
+AssertionError: expected '[\n  {\n    "expected": "string",\n  …' to contain 'production authentication isolation c…'
+
+- Expected
++ Received
+
+- production authentication isolation check failed
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:487:36
+    485|     );
+    486|     expect(seededFailure).toBeInstanceOf(Error);
+    487|     expect(seededFailure!.message).toContain(
+       |                                    ^
+    488|       "production authentication isolation check failed",
+    489|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > replaces and confirms opaque MFA packages monotonically without database-verified TOTP claims
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:583:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > issues and claims password resets through narrow functions while revoking existing sessions
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:644:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > issues invitations idempotently and claims one invited credential exactly once
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:681:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/54]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > keeps governed sibling invitations organization-scoped without cross-tenant revocation
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:740:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > has versioned migrations and critical foundation tables
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/database-foundation.test.ts:60:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > enforces organization isolation through RLS
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:77:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > enforces contractor-scoped document access through RLS
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:95:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > enforces explicit sharing and scan state before contractor document sharing
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:123:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > enforces contractor-scoped weekly operating records through RLS
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:154:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > prevents contractor actors from reading other contractor master records through RLS
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:175:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > prevents overlapping active equipment assignments
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:189:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > keeps escrow principal and interest payable separate in the canonical regression case
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:200:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > rejects an interest payment that attempts to reduce principal
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:218:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > posts a balanced journal transaction atomically and blocks mutation
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:231:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > rejects unbalanced journal posting without partial persistence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:258:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > rejects duplicate integration rows across different batches
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:279:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > prevents business configuration term mutation
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:298:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > prevents audit event mutation
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:305:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > allows at most one winner for concurrent equipment assignment attempts
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:314:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > prevents overlapping escrow interest periods
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:331:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > prevents protected document content mutation and deletion
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:343:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > blocks production settlement posting without launch-gate approval
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:363:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > preserves the four approved canonical commercial program options exactly
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/database-foundation.test.ts:378:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > blocks production contract execution without counsel approval and launch-gate evidence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:390:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > fails closed when ledger permissions are assigned only through scoped roles
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:406:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > prevents the same user from preparing and approving a posting batch
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:443:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > requires contractor invitations to carry valid contractor ownership scope
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:457:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > prevents double posting of the same posting batch
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:477:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > blocks production contractor activation and escrow movement without evidence-backed launch gates
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:500:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > does not unlock settlement posting from only one required approval domain
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:519:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > requires a posted linked reversal before a posted journal can be marked reversed
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:537:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > posts a linked reversal and then permits marking the original journal reversed
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:557:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > blocks posting into a closed accounting period
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:582:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > rejects a closed-period fixture collision with an open seeded period
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:604:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > enforces database replay protection for identical integration files
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:626:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > requires approved batches and a distinct posting identity
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:638:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > blocks a directly inserted posted journal entry with no balanced lines
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:661:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > denies contractor actors internal integration and configuration records through RLS
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:675:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > limits contractor equipment and settlement visibility to owned records through RLS
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:689:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > blocks journal allocation to another legal entity ledger account
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:712:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > requires explicit ledger permissions for batch preparation approval and posting
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:754:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > keeps privileged role assignment permission away from system administrator
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/database-foundation.test.ts:792:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > preserves precise management-selected eligibility and rounding rules in the active configuration
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/database-foundation.test.ts:801:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > assigning a non-contractor role forces MFA requirement and re-verification
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:820:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/54]⎯
+
+ FAIL  tests/unit/database-foundation.test.ts > PostgreSQL foundation controls > enforces supplemental IFTA and insurance duplicate-charge controls
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/database-foundation.test.ts:840:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/54]⎯
+
+ FAIL  tests/unit/legal-execution-gates.test.ts > Phase 11 legal execution operational gates > blocks consequential mutations without verified legal execution and does not block nonwaivable credits
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-execution-gates.test.ts:8:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/54]⎯
+
+ FAIL  tests/unit/legal-execution-gates.test.ts > Phase 11 legal execution operational gates > keeps synthetic fixtures unblocked unless synthetic legal-gate enforcement is explicitly enabled
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-execution-gates.test.ts:67:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/54]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  54 failed | 1 passed (55)
+   Start at  22:24:45
+   Duration  1.11s (import 80%, tests 10%, transform 8%, worker 2%)
+

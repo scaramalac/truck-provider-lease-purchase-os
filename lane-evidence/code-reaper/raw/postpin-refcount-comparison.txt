@@ -1,0 +1,43 @@
+Post-pin refcount pipeline regeneration comparison
+pin=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+scan_tree=git -c core.autocrlf=false archive exact pin; temporary git index core.autocrlf=input
+canonical_byte_check=472 non-lane TypeScript/package/config files compared byte-exact against pin Git blobs; mismatch=0 missing=0
+scan_command=node /c/Users/scara/lane-work/code-reaper-tip-verify/node_modules/tsx/dist/cli.mjs lane-evidence/code-reaper/tools/scan-health.ts
+verify_command=node lane-evidence/code-reaper/tools/verify-dead-exports.mjs
+scan_exit=0
+verify_exit=0
+verify_stdout=runtime zero-external-ref exports: 110 | zero internal uses too: 12
+
+scan_summary_prebatch={"deps_total": 31, "deps_zero_refs": 3, "duplicate_dep_versions": 20, "exports_total": 1150, "exports_zero_refs": 352, "oversized_over_800": 20, "todos": 0, "total_lines": 103714, "tracked_ts_files": 483, "type_leaks_by_kind": {"cast_any": 1, "double_cast": 29, "generic_any": 1, "non_null_assertion": 2280, "ts_suppress": 2}, "type_leaks_total": 2313}
+scan_summary_postpin={"deps_total": 31, "deps_zero_refs": 3, "duplicate_dep_versions": 20, "exports_total": 1157, "exports_zero_refs": 354, "oversized_over_800": 20, "todos": 0, "total_lines": 104929, "tracked_ts_files": 491, "type_leaks_by_kind": {"cast_any": 1, "double_cast": 29, "generic_any": 2, "non_null_assertion": 2285, "ts_suppress": 4}, "type_leaks_total": 2321}
+export_rows_pre=1124 post=1131 added=7 removed=0
+runtime_zero_external_ref_rows_pre=108 post=110
+truly_dead_zero_internal_pre=12 post=12 added=0 removed=0
+zero_reference_dependencies_pre=class-variance-authority,postcss,tailwind-merge
+zero_reference_dependencies_post=class-variance-authority,postcss,tailwind-merge
+
+truly_dead_postpin_zero_external_zero_internal:
+components/ui/primitives.tsx	EmptyModule	function
+components/ui/primitives.tsx	NavLink	function
+lib/actions/master-data.ts	createContractorAction	function
+lib/contracts/generation.ts	loadPayloadForValidation	function
+lib/integrated-validation-manifest.ts	INTEGRATED_VALIDATION_PROBE_SCHEMA	const
+lib/integrations/eld-gps-reference-mapping.ts	eldGpsProjectionSurfaceFor	function
+lib/rc-g24-uat-rollup.ts	G14_CROSS_REFERENCE_EFFECTS	const
+lib/validation-guards.ts	isoDatesOrdered	function
+scripts/gate-c-evidence-scan.ts	scanQueryText	function
+scripts/gate-c-evidence-scan.ts	scanRepository	function
+scripts/migrate.ts	planMigrationDirectory	function
+tests/unit/pass-through-correction-test-helper.ts	createClassificationConfirmationApprovalFixture	function
+
+added_export_rows_postpin:
+lib/migration-manifest.ts	canonicalizeMigrationSql	function	refs=3
+lib/migration-manifest.ts	sha256MigrationSql	function	refs=1
+lib/rc-g24-g14-applicability.ts	DERIVATION_ALGORITHM	const	refs=0
+lib/rc-g24-g14-applicability.ts	deriveG14Applicability	function	refs=3
+lib/rc-g24-g14-applicability.ts	sha256HexBuffer	function	refs=0
+scripts/derive-g14-applicability.ts	canonicalArtifactBytes	function	refs=0
+tests/unit/helpers.ts	createIsolatedContractor	function	refs=2
+
+caveat=textual reference counting cannot exclude dynamic/indirect consumption; zero-ref output is input for adjudication, not proof of safe deletion
+typecheck_eslint_tests_scanner_build_db_uat_executed=no

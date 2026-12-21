@@ -1,0 +1,66 @@
+{
+ "artifactType": "environment-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-18T13:53:38.940Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "baseUrl": "http://127.0.0.1:4348",
+ "nodeVersion": "v24.15.0",
+ "platform": "win32/x64",
+ "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+ "serverStartedAt": "2026-12-18T13:51:24.823Z",
+ "readinessStatus": 500,
+ "controlledCredentialsPresent": {
+  "DATABASE_URL_SYSTEM": false,
+  "MIGRATION_DATABASE_URL": false
+ },
+ "negativeStartupProbesPassed": true,
+ "fieldProvenance": {
+  "commitSha": "git rev-parse HEAD in emitting checkout via explicit sha256-pinned --git executable, equality with --pin enforced",
+  "buildId": ".next/BUILD_ID re-read live in emitting checkout; exact equality with launcher artifact enforced — never transcription",
+  "serverStartedAt": "transcribed from launcher server.spawnedAt after ordering/freshness validation — machine-recorded at spawn by the server parent",
+  "readinessStatus": "live GET http://127.0.0.1:4348/login at emission time, against the socket-ownership-bound server identity",
+  "controlledCredentialsPresent": "recomputed from launcher spawn-env per-key construction evidence with internal consistency enforced",
+  "negativeStartupProbesPassed": "full 2x2 matrix machine-validated from launcher same-run execution of the pin-tree probe — never the self-asserted summary",
+  "baseUrl": "transcribed from launcher attestation after exact socket-ownership binding — the launcher-recorded pid itself owns the listener socket on the exact host/port, exact equality, no family relaxation"
+ },
+ "serverIdentityCorroboration": {
+  "pid": 11736,
+  "socketOwnerPid": 11736,
+  "socketOwnershipBinding": "listener socket owned by exactly the launcher-recorded pid — measured via explicit inspection executables; no family relaxation exists",
+  "exactPidEquality": true,
+  "socketOwnerCreationTime": {
+   "processCreatedAt": "2026-12-18T13:51:24.821Z",
+   "spawnedAt": "2026-12-18T13:51:24.823Z",
+   "deltaMs": -2,
+   "consistentWithLauncherSpawn": true
+  },
+  "liveCommandLineBindsPort": true,
+  "loopbackHostnameTokenPresent": true,
+  "checkoutAnchored": true,
+  "verifiedAt": "2026-12-18T13:53:38.940Z"
+ },
+ "freshnessEvidence": {
+  "spawnedAt": "2026-12-18T13:51:24.823Z",
+  "probesExecutedAt": "2026-12-18T13:51:24.813Z",
+  "emittedAt": "2026-12-18T13:53:38.940Z",
+  "spawnAgeMinutesAtEmission": 2.2,
+  "maxAgeMinutes": 240
+ },
+ "sourceEvidence": {
+  "launcherAttestationPath": "arman-v6-lowercase-controlled-launcher-artifact-2026-12-18.json",
+  "launcherAttestationSha256": "c82182cabf3f39c2c079efdd5c4e7f03e6c806303805aa53e5612e4117332300",
+  "launcherAttestationByteLength": 3613
+ },
+ "toolProvenance": {
+  "git": {
+   "path": "C:/Program Files/Git/cmd/git.exe",
+   "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+  },
+  "processInspection": {
+   "path": "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+   "sha256": "95ce2acbc6cd9d7f4a22759d39a8d40fc2a53ceeecf068ef856849f0d2076961"
+  }
+ }
+}

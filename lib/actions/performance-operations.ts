@@ -8,16 +8,26 @@ import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 
 const uuid = z.string().uuid();
+const rowVersion = z.coerce.number().int().min(1);
 
 function performancePath(value: FormDataEntryValue | null, fallback = '/performance/operations') {
   const raw = String(value ?? '');
   return raw.startsWith('/performance') && raw.length < 300 ? raw : fallback;
 }
 
+function performanceErrorPath(value: FormDataEntryValue | null, code: string) {
+  const path = performancePath(value);
+  const hashIndex = path.indexOf('#');
+  const withoutHash = hashIndex === -1 ? path : path.slice(0, hashIndex);
+  const hash = hashIndex === -1 ? '' : path.slice(hashIndex + 1);
+  return `${withoutHash}${withoutHash.includes('?') ? '&' : '?'}error=${code}${hash ? `#${hash}` : ''}`;
+}
+
 export async function updatePerformanceViolationAction(formData: FormData) {
   const context = await requirePermission('performance.manage');
   const parsed = z.object({
     violationId: uuid,
+    expectedRowVersion: rowVersion,
     dataqsStatus: z.enum(['not_filed','filed','under_review','upheld','corrected','dismissed']),
     recordDisposition: z.enum(['roadside_violation','traffic_citation','adjudicated','conviction','dismissed','corrected']),
     finalDisposition: z.string().max(1000).optional(),
@@ -26,11 +36,11 @@ export async function updatePerformanceViolationAction(formData: FormData) {
   }).parse(Object.fromEntries(formData));
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string; contractor_id: string | null }>(
     `update performance_violations set dataqs_status=$3,record_disposition=$4,final_disposition=coalesce($5,final_disposition),corrective_action=coalesce($6,corrective_action)
-     where organization_id=$1 and id=$2 returning id,contractor_id`,
-    [context.organizationId, parsed.violationId, parsed.dataqsStatus, parsed.recordDisposition, parsed.finalDisposition || null, parsed.correctiveAction || null]
+     where organization_id=$1 and id=$2 and row_version=$7 returning id,contractor_id`,
+    [context.organizationId, parsed.violationId, parsed.dataqsStatus, parsed.recordDisposition, parsed.finalDisposition || null, parsed.correctiveAction || null, parsed.expectedRowVersion]
   ));
   const row = updated.rows[0];
-  if (!row) throw new Error('performance violation not found');
+  if (!row) redirect(performanceErrorPath(formData.get('returnPath'), 'stale-or-missing-performance-violation'));
   await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'performance.violation_updated', entityType: 'performance_violation', entityId: row.id, afterHash: objectHash(parsed) });
   revalidatePath('/performance/operations');
   redirect(performancePath(formData.get('returnPath')));
@@ -40,6 +50,7 @@ export async function updatePerformanceEquipmentIncidentAction(formData: FormDat
   const context = await requirePermission('performance.manage');
   const parsed = z.object({
     incidentId: uuid,
+    expectedRowVersion: rowVersion,
     investigationStatus: z.enum(['open','verified_attributable','verified_partially_attributable','not_attributable','non_preventable','disputed','dismissed','closed']),
     preventabilityStatus: z.enum(['unresolved','preventable','partially_preventable','non_preventable','not_applicable']),
     responsiblePartyType: z.enum(['driver','contractor','truck_provider','equipment_group','gfs','broker_customer','other','unresolved']),
@@ -53,11 +64,11 @@ export async function updatePerformanceEquipmentIncidentAction(formData: FormDat
   }
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string; contractor_id: string | null }>(
     `update performance_equipment_incidents set investigation_status=$3,preventability_status=$4,responsible_party_type=$5,scoring_excluded=$6,final_repair_cost_cents=coalesce($7,final_repair_cost_cents),insurance_recovery_cents=coalesce($8,insurance_recovery_cents)
-     where organization_id=$1 and id=$2 returning id,contractor_id`,
-    [context.organizationId, parsed.incidentId, parsed.investigationStatus, parsed.preventabilityStatus, parsed.responsiblePartyType, parsed.scoringExcluded, parsed.finalRepairCostCents ?? null, parsed.insuranceRecoveryCents ?? null]
+     where organization_id=$1 and id=$2 and row_version=$9 returning id,contractor_id`,
+    [context.organizationId, parsed.incidentId, parsed.investigationStatus, parsed.preventabilityStatus, parsed.responsiblePartyType, parsed.scoringExcluded, parsed.finalRepairCostCents ?? null, parsed.insuranceRecoveryCents ?? null, parsed.expectedRowVersion]
   ));
   const row = updated.rows[0];
-  if (!row) throw new Error('performance equipment incident not found');
+  if (!row) redirect(performanceErrorPath(formData.get('returnPath'), 'stale-or-missing-equipment-incident'));
   await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'performance.equipment_incident_adjudicated', entityType: 'performance_equipment_incident', entityId: row.id, afterHash: objectHash(parsed) });
   revalidatePath('/performance/operations');
   redirect(performancePath(formData.get('returnPath')));
@@ -67,6 +78,7 @@ export async function updatePerformanceComplaintAction(formData: FormData) {
   const context = await requirePermission('performance.manage');
   const parsed = z.object({
     complaintId: uuid,
+    expectedRowVersion: rowVersion,
     investigationStatus: z.enum(['open','substantiated','partially_substantiated','unsubstantiated','disputed','dismissed','resolved']),
     severity: z.enum(['minor','moderate','serious','critical']),
     responsiblePartyType: z.enum(['driver','contractor','truck_provider','equipment_group','gfs','broker_customer','other','unresolved','not_applicable']),
@@ -78,11 +90,11 @@ export async function updatePerformanceComplaintAction(formData: FormData) {
   if (parsed.scoringIncluded && !['substantiated','partially_substantiated'].includes(parsed.investigationStatus)) throw new Error('only substantiated complaints can be score-included');
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string; contractor_id: string | null }>(
     `update performance_complaints set investigation_status=$3,severity=$4,responsible_party_type=$5,resolution=coalesce($6,resolution),corrective_action=coalesce($7,corrective_action),scoring_included=$8
-     where organization_id=$1 and id=$2 returning id,contractor_id`,
-    [context.organizationId, parsed.complaintId, parsed.investigationStatus, parsed.severity, parsed.responsiblePartyType, parsed.resolution || null, parsed.correctiveAction || null, parsed.scoringIncluded]
+     where organization_id=$1 and id=$2 and row_version=$9 returning id,contractor_id`,
+    [context.organizationId, parsed.complaintId, parsed.investigationStatus, parsed.severity, parsed.responsiblePartyType, parsed.resolution || null, parsed.correctiveAction || null, parsed.scoringIncluded, parsed.expectedRowVersion]
   ));
   const row = updated.rows[0];
-  if (!row) throw new Error('performance complaint not found');
+  if (!row) redirect(performanceErrorPath(formData.get('returnPath'), 'stale-or-missing-performance-complaint'));
   await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'performance.complaint_investigated', entityType: 'performance_complaint', entityId: row.id, afterHash: objectHash(parsed) });
   revalidatePath('/performance/operations');
   redirect(performancePath(formData.get('returnPath')));
@@ -92,6 +104,7 @@ export async function updatePerformanceLoadOutcomeAction(formData: FormData) {
   const context = await requirePermission('performance.manage');
   const parsed = z.object({
     loadOfferId: uuid,
+    expectedRowVersion: rowVersion,
     outcomeStatus: z.enum(['pending','completed','failed_attributable','failed_not_attributable','cancelled','excluded']),
     responsibilityType: z.enum(['driver','contractor','truck_provider','equipment_group','gfs','broker_customer','other','unresolved','not_applicable']),
     noncompletionReason: z.string().max(2000).optional(),
@@ -103,12 +116,12 @@ export async function updatePerformanceLoadOutcomeAction(formData: FormData) {
     if (['safety_refusal','protected_refusal'].includes(existing.rows[0].response_status) && parsed.outcomeStatus === 'failed_attributable') throw new Error('protected or safety refusals cannot be marked attributable failures');
     return db.query<{ id: string; contractor_id: string | null }>(
       `update performance_load_offers set outcome_status=$3,responsibility_type=$4,noncompletion_reason=coalesce($5,noncompletion_reason)
-       where organization_id=$1 and id=$2 returning id,contractor_id`,
-      [context.organizationId, parsed.loadOfferId, parsed.outcomeStatus, parsed.responsibilityType, parsed.noncompletionReason || null]
+       where organization_id=$1 and id=$2 and row_version=$6 returning id,contractor_id`,
+      [context.organizationId, parsed.loadOfferId, parsed.outcomeStatus, parsed.responsibilityType, parsed.noncompletionReason || null, parsed.expectedRowVersion]
     );
   });
   const row = updated.rows[0];
-  if (!row) throw new Error('performance load offer not found');
+  if (!row) redirect(performanceErrorPath(formData.get('returnPath'), 'stale-or-missing-load-offer'));
   await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'performance.load_outcome_updated', entityType: 'performance_load_offer', entityId: row.id, afterHash: objectHash(parsed) });
   revalidatePath('/performance/operations');
   redirect(performancePath(formData.get('returnPath')));
@@ -118,6 +131,7 @@ export async function updatePerformanceComplianceRecordAction(formData: FormData
   const context = await requirePermission('performance.manage');
   const parsed = z.object({
     complianceRecordId: uuid,
+    expectedRowVersion: rowVersion,
     status: z.enum(['pending','completed_on_time','completed_late','missed','exempt','system_outage','not_applicable','under_review']),
     verificationStatus: z.enum(['unverified','verified','rejected','corrected']),
     evidenceSummary: z.string().max(3000).optional(),
@@ -128,11 +142,11 @@ export async function updatePerformanceComplianceRecordAction(formData: FormData
   if (['exempt','system_outage','not_applicable'].includes(parsed.status) && !(parsed.exemptionReason ?? '').trim()) throw new Error('exempt, outage and not-applicable statuses require a reason');
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string; contractor_id: string | null }>(
     `update performance_compliance_records set status=$3,verification_status=$4,evidence_summary=coalesce($5,evidence_summary),exemption_reason=coalesce($6,exemption_reason),completed_at=case when $3 in ('completed_on_time','completed_late') and completed_at is null then now() else completed_at end,scoring_included=case when $3 in ('completed_late','missed') and $4='verified' then true else false end
-     where organization_id=$1 and id=$2 returning id,contractor_id`,
-    [context.organizationId, parsed.complianceRecordId, parsed.status, parsed.verificationStatus, parsed.evidenceSummary || null, parsed.exemptionReason || null]
+     where organization_id=$1 and id=$2 and row_version=$7 returning id,contractor_id`,
+    [context.organizationId, parsed.complianceRecordId, parsed.status, parsed.verificationStatus, parsed.evidenceSummary || null, parsed.exemptionReason || null, parsed.expectedRowVersion]
   ));
   const row = updated.rows[0];
-  if (!row) throw new Error('performance compliance record not found');
+  if (!row) redirect(performanceErrorPath(formData.get('returnPath'), 'stale-or-missing-compliance-record'));
   await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'performance.compliance_record_reviewed', entityType: 'performance_compliance_record', entityId: row.id, afterHash: objectHash(parsed) });
   revalidatePath('/performance/operations');
   redirect(performancePath(formData.get('returnPath')));

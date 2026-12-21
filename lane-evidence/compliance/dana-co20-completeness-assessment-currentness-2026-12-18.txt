@@ -1,0 +1,29 @@
+# Compliance Dana CO20 completeness-assessment currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: 9a814a3f14f673b6583cef55dcc4ddd9c2c9733a
+
+## object artifact identity
+  path: lane-evidence/dana/co20-completeness-audit-delta-verification-2026-12-18.md
+  canonical_lf_sha256: 0422df1a33ef5f4beac8d104b7e755493c565041fedae783969f8242f164a704
+
+## comparison artifact identity
+  path: lane-evidence/compliance/completeness-audits-docs-canon-review-2026-12-18.md
+  canonical_lf_sha256: 85e2a3792e8e65e439f390680cc79c595f3edd5de608b6fbbbae3631b482786f
+
+## dana verification commit identity
+  $ git show -s --format=%H%n%P%n%s f8c0f1af72883ca65bd8326c47e93c41f78d297d
+f8c0f1af72883ca65bd8326c47e93c41f78d297d
+1be580ecf5f0968c5bebfc71301109846923550b
+lane-evidence(dana): verify CO20 completeness-audit traceability delta
+# exit_code=0
+
+## compact cross-review probe
+  $ python lane-evidence/compliance/probe-dana-co20-completeness-assessment.py
+dana-co20 completeness assessment compact probe
+checks_passed=19/19
+# exit_code=0
+
+## structural validator
+  $ python lane-evidence/compliance/validate-dana-co20-completeness-assessment.py
+validation errors:
+- CR byte present in dana-co20-completeness-audit-assessment-2026-12-18.md

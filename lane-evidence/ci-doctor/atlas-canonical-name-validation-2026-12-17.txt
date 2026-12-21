@@ -1,0 +1,55 @@
+== positive-controls-journal-producer.mjs
+PASS FM-C1: journal refuses operator entry of certification-shaping keys
+PASS FM-C2: journal refuses re-entry of an immutable key — facts never edited
+PASS FM-C3: journal refuses overwrite of an existing journal file at init
+PASS FM-C4: journal verify detects retroactive entry mutation (hash chain break)
+PASS FM-C5: journal refuses malformed RFC3339 timestamps
+PASS FM-C6: producer refuses when journal pin does not match --pin (FM-R1)
+PASS FM-C7: producer refuses v1 flat journals — schema gate
+PASS FM-C8: producer refuses mutated journal (hash chain verified before use)
+PASS FM-C9: producer refuses missing machine witnesses for certification facts (FM-R2)
+PASS FM-C10: producer refuses a non-empty output directory — never overwrites or merges (FM-R3/R4)
+PASS FM-C11: producer refuses when psql executable is not explicitly configured (FM-R5)
+PASS FM-C12: journal refuses operator entry of scans.* — certification-forgery channel closed (FM-V1)
+PASS FM-C13: journal refuses prototype-pollution key segments unconditionally (FM-V2)
+PASS FM-C14: producer refuses scans entries that are not machine-witnessed (FM-V1 producer gate)
+PASS FM-C15: producer refuses prototype-pollution keys even in chain-valid hand-crafted journals (FM-V2 defense in depth)
+PASS FM-C16: producer refuses checkout-clean witness bound to a different commit (FM-V3)
+PASS FM-C17: producer refuses fabrication-class timestamps — predating journal creation (FM-V4)
+PASS FM-C18: producer refuses fabrication-class future timestamps (FM-V4)
+PASS FM-C19: producer refuses scalar/artifact divergence — hash-equal but meaning-divergent (OBS-1)
+PASS FM-C20: producer refuses checkout witness with MISSING headSha — presence mandatory (CI-FM-1)
+PASS FM-C21: producer detects createdAt header mutation — genesis-bound chain (CI-FM-2)
+PASS FM-C22: producer refuses when scan artifact is unresolvable — corroboration mandatory (CI-FM-3)
+PASS FM-C23: producer refuses non-canonical db name — pin+execution composition mandatory (TRIGGER 6.1)
+PASS FM-C24: producer refuses db name binding the wrong pin — cross-pin substitution impossible
+
+24/24 controls pass
+positive-controls-journal-producer.mjs=0
+== positive-controls-emission.mjs
+PASS SE-C1: emitter refuses traversal runId — zero bytes anywhere outside output (SE-R3-R13)
+PASS SE-C2: emitter refuses non-UUID run identity (SE-R3-R14)
+PASS SE-C3: emitter refuses to overwrite pre-existing output files (SE-R3-R15)
+PASS SE-C4: negative-matrix aggregation refuses divergent runIds — cross-run mixing never enters
+PASS SE-C5: aggregation refuses malformed runId inside any se file
+PASS SE-C6: orchestrator refuses multiple candidates per driver — multiplicity is contamination (SE-R3-R17)
+PASS SE-C7: orchestrator refuses non-empty output directory — never merges generations (SE-R3-R15)
+PASS SE-C8: orchestrator refuses malformed shared run identity before any emission (SE-R3-R18)
+PASS SE-C9: orchestrator refusal leaves zero bytes at final output — no partial batch (SE-R3-R16)
+  note: baseline fixture emission refused (freeze emission fails closed: only 44/52 script-evidence files emitted — inventory incomplete, packaging would be non-ev) — full-chain verification covers the passing path
+PASS SE-C10: valid baseline: emission publishes complete batch with hash manifest (SE-R3-R19)
+
+10/10 controls pass
+positive-controls-emission.mjs=0
+== positive-controls-containment.mjs
+PASS PC-C1 — exit=2 outside-write=false stderr=packaging fails closed: driver name '../../pc-c1-outside-canary' is not a strict lowercase
+PASS PC-C2 — exit=2 stderr=packaging fails closed: malformed evidence ref '../../../../etc/passwd-shape' in driver 'v
+PASS PC-C3 — exit=2 ambiguity-detected=true
+PASS PC-C4 — exit=0 (byte-identical duplicates accepted as same evidence)
+PASS PC-C5 — exit=2 outside-write=false
+PASS PC-C7 — exit=0 flat-bytes-bound-as-export=false (must stay unbound: missing evidence, never misclassified)
+PASS PC-C7b — exit=0 export-bytes-bound-into-export-artifacts=true
+PASS PC-C6 — exit=0 (valid inputs still scan and exit 0)
+
+positive controls: 8/8 pass
+positive-controls-containment.mjs=0

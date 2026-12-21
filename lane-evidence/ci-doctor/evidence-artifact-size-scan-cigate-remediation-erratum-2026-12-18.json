@@ -1,0 +1,37 @@
+{
+  "schema": "ci-doctor/evidence-artifact-size-scan-cigate-remediation-erratum/v1",
+  "generatedAt": "2026-12-18T12:10:00Z",
+  "author": "ci-doctor",
+  "corrects": "lane-evidence/ci-doctor/evidence-artifact-size-scan-cigate-remediation-2026-12-18.md",
+  "status": "additive-correction-no-conclusion-reversal",
+  "error": {
+    "field": "sizeMorphology transformed pretty byte counts",
+    "cause": "initial transformation oracle used generic JSON indent=2 while the package assembler uses JSON.stringify(obj, null, 1) with no trailing newline",
+    "publishedOmitCumulativePrettyBytes": 381099,
+    "publishedInternedPrettyBytes": 327038
+  },
+  "canonicalFormatProof": {
+    "assembler": "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs",
+    "serialization": "JSON.stringify(obj, null, 1), no trailing newline",
+    "reserializedCanonicalBytes": 570849,
+    "committedCanonicalBytes": 570849,
+    "exactMatch": true
+  },
+  "correctedMeasurements": {
+    "omitCumulative": {
+      "minifiedBytes": 311978,
+      "packageIndent1Bytes": 352893
+    },
+    "omitCumulativeAndInternOwnDiffPaths": {
+      "minifiedBytes": 251330,
+      "packageIndent1Bytes": 296198
+    }
+  },
+  "unchanged": {
+    "canonicalSha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+    "unchangedSchemaMinifiedBytes": 507263,
+    "unchangedSchemaMinifiedOverLimitBytes": 7263,
+    "baseEvidenceScanFindingCount": 1,
+    "recommendationUnchanged": true
+  }
+}

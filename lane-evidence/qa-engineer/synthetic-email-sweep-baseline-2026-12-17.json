@@ -1,0 +1,410 @@
+{
+  "artifact": "synthetic-email-sweep-baseline/v1",
+  "generatedAt": "2026-12-17T10:02:00Z",
+  "integrationHead": "ddbccac6b90f7a5dcf7f05f227b54c5ca9b0d038",
+  "literal": "info@truckprovider.com",
+  "scope": "git grep over app, lib, db, scripts, tests at pre-sweep integration state",
+  "occurrenceCount": 41,
+  "fileCount": 31,
+  "surfaceCounts": {
+    "app": 1,
+    "scripts": 4,
+    "tests": 36
+  },
+  "files": [
+    {
+      "path": "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+      "occurrences": 1,
+      "lines": [
+        119
+      ]
+    },
+    {
+      "path": "scripts/frontend-performance-audit.ts",
+      "occurrences": 1,
+      "lines": [
+        9
+      ]
+    },
+    {
+      "path": "scripts/runtime-conformance-harness.ts",
+      "occurrences": 1,
+      "lines": [
+        128
+      ]
+    },
+    {
+      "path": "scripts/seed.ts",
+      "occurrences": 1,
+      "lines": [
+        107
+      ]
+    },
+    {
+      "path": "scripts/simulate-lifecycle.ts",
+      "occurrences": 1,
+      "lines": [
+        484
+      ]
+    },
+    {
+      "path": "tests/e2e/accessibility-management.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "path": "tests/e2e/ancillary-services.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        8
+      ]
+    },
+    {
+      "path": "tests/e2e/auth-shell.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "path": "tests/e2e/contractor-portal.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        43
+      ]
+    },
+    {
+      "path": "tests/e2e/contractor-ui.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "path": "tests/e2e/kpi-governance.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        7
+      ]
+    },
+    {
+      "path": "tests/e2e/legal-documents.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "path": "tests/e2e/legal-signing.spec.ts",
+      "occurrences": 4,
+      "lines": [
+        55,
+        141,
+        252,
+        301
+      ]
+    },
+    {
+      "path": "tests/e2e/legal-workflows.spec.ts",
+      "occurrences": 2,
+      "lines": [
+        36,
+        94
+      ]
+    },
+    {
+      "path": "tests/e2e/lifecycle.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        8
+      ]
+    },
+    {
+      "path": "tests/e2e/mobile-accessibility.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        14
+      ]
+    },
+    {
+      "path": "tests/e2e/performance-analytics.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        17
+      ]
+    },
+    {
+      "path": "tests/e2e/performance-intelligence.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        59
+      ]
+    },
+    {
+      "path": "tests/e2e/performance-operations.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        17
+      ]
+    },
+    {
+      "path": "tests/e2e/phase12-functional-assurance.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "path": "tests/e2e/profitability.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        9
+      ]
+    },
+    {
+      "path": "tests/e2e/responsive-matrix.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        38
+      ]
+    },
+    {
+      "path": "tests/e2e/settlement-escrow.spec.ts",
+      "occurrences": 4,
+      "lines": [
+        12,
+        97,
+        98,
+        117
+      ]
+    },
+    {
+      "path": "tests/e2e/uat.spec.ts",
+      "occurrences": 3,
+      "lines": [
+        31,
+        35,
+        81
+      ]
+    },
+    {
+      "path": "tests/e2e/ui-foundation.spec.ts",
+      "occurrences": 1,
+      "lines": [
+        7
+      ]
+    },
+    {
+      "path": "tests/unit/auth-production-isolation.test.ts",
+      "occurrences": 1,
+      "lines": [
+        17
+      ]
+    },
+    {
+      "path": "tests/unit/auth-security.test.ts",
+      "occurrences": 2,
+      "lines": [
+        84,
+        113
+      ]
+    },
+    {
+      "path": "tests/unit/contract-generation.test.ts",
+      "occurrences": 1,
+      "lines": [
+        27
+      ]
+    },
+    {
+      "path": "tests/unit/contract-rendering.test.ts",
+      "occurrences": 1,
+      "lines": [
+        10
+      ]
+    },
+    {
+      "path": "tests/unit/helpers.ts",
+      "occurrences": 1,
+      "lines": [
+        20
+      ]
+    },
+    {
+      "path": "tests/unit/legal-signature-fixture.ts",
+      "occurrences": 1,
+      "lines": [
+        32
+      ]
+    }
+  ],
+  "occurrences": [
+    {
+      "path": "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+      "line": 119
+    },
+    {
+      "path": "scripts/frontend-performance-audit.ts",
+      "line": 9
+    },
+    {
+      "path": "scripts/runtime-conformance-harness.ts",
+      "line": 128
+    },
+    {
+      "path": "scripts/seed.ts",
+      "line": 107
+    },
+    {
+      "path": "scripts/simulate-lifecycle.ts",
+      "line": 484
+    },
+    {
+      "path": "tests/e2e/accessibility-management.spec.ts",
+      "line": 10
+    },
+    {
+      "path": "tests/e2e/ancillary-services.spec.ts",
+      "line": 8
+    },
+    {
+      "path": "tests/e2e/auth-shell.spec.ts",
+      "line": 10
+    },
+    {
+      "path": "tests/e2e/contractor-portal.spec.ts",
+      "line": 43
+    },
+    {
+      "path": "tests/e2e/contractor-ui.spec.ts",
+      "line": 10
+    },
+    {
+      "path": "tests/e2e/kpi-governance.spec.ts",
+      "line": 7
+    },
+    {
+      "path": "tests/e2e/legal-documents.spec.ts",
+      "line": 10
+    },
+    {
+      "path": "tests/e2e/legal-signing.spec.ts",
+      "line": 55
+    },
+    {
+      "path": "tests/e2e/legal-signing.spec.ts",
+      "line": 141
+    },
+    {
+      "path": "tests/e2e/legal-signing.spec.ts",
+      "line": 252
+    },
+    {
+      "path": "tests/e2e/legal-signing.spec.ts",
+      "line": 301
+    },
+    {
+      "path": "tests/e2e/legal-workflows.spec.ts",
+      "line": 36
+    },
+    {
+      "path": "tests/e2e/legal-workflows.spec.ts",
+      "line": 94
+    },
+    {
+      "path": "tests/e2e/lifecycle.spec.ts",
+      "line": 8
+    },
+    {
+      "path": "tests/e2e/mobile-accessibility.spec.ts",
+      "line": 14
+    },
+    {
+      "path": "tests/e2e/performance-analytics.spec.ts",
+      "line": 17
+    },
+    {
+      "path": "tests/e2e/performance-intelligence.spec.ts",
+      "line": 59
+    },
+    {
+      "path": "tests/e2e/performance-operations.spec.ts",
+      "line": 17
+    },
+    {
+      "path": "tests/e2e/phase12-functional-assurance.spec.ts",
+      "line": 10
+    },
+    {
+      "path": "tests/e2e/profitability.spec.ts",
+      "line": 9
+    },
+    {
+      "path": "tests/e2e/responsive-matrix.spec.ts",
+      "line": 38
+    },
+    {
+      "path": "tests/e2e/settlement-escrow.spec.ts",
+      "line": 12
+    },
+    {
+      "path": "tests/e2e/settlement-escrow.spec.ts",
+      "line": 97
+    },
+    {
+      "path": "tests/e2e/settlement-escrow.spec.ts",
+      "line": 98
+    },
+    {
+      "path": "tests/e2e/settlement-escrow.spec.ts",
+      "line": 117
+    },
+    {
+      "path": "tests/e2e/uat.spec.ts",
+      "line": 31
+    },
+    {
+      "path": "tests/e2e/uat.spec.ts",
+      "line": 35
+    },
+    {
+      "path": "tests/e2e/uat.spec.ts",
+      "line": 81
+    },
+    {
+      "path": "tests/e2e/ui-foundation.spec.ts",
+      "line": 7
+    },
+    {
+      "path": "tests/unit/auth-production-isolation.test.ts",
+      "line": 17
+    },
+    {
+      "path": "tests/unit/auth-security.test.ts",
+      "line": 84
+    },
+    {
+      "path": "tests/unit/auth-security.test.ts",
+      "line": 113
+    },
+    {
+      "path": "tests/unit/contract-generation.test.ts",
+      "line": 27
+    },
+    {
+      "path": "tests/unit/contract-rendering.test.ts",
+      "line": 10
+    },
+    {
+      "path": "tests/unit/helpers.ts",
+      "line": 20
+    },
+    {
+      "path": "tests/unit/legal-signature-fixture.ts",
+      "line": 32
+    }
+  ],
+  "interpretation": "baseline inventory only; occurrence presence is not itself a new finding because CTO has already ruled the owner literal a defect and ordered the batch sweep"
+}

@@ -1,0 +1,58 @@
+{
+  "synthesisId": "serial-corroboration-synthesis-2026-12-21T1315Z",
+  "asOf": "2026-12-20T13:15-08:00",
+  "pin": "34b792c5",
+  "window": "serial-corroboration-scanner-first-finding",
+  "period": "2026-12-21T12:40Z..2026-12-21T13:15Z UTC cycle",
+  "throughput": {
+    "reachableCommits24h": 1638,
+    "nonMergeProduction": 1481,
+    "evidenceOnly": 1413,
+    "evidenceOnlyRatio": 0.9541,
+    "trend": "plateau-near-peak"
+  },
+  "evidenceQuality": {
+    "tierA": 79.4,
+    "tierD": 0.06,
+    "files": 1605,
+    "crTextFiles": 17,
+    "crDrift": "monotonic ten cycles \u2014 longest small-count persistence in program history",
+    "regime": "high-plateau stable"
+  },
+  "keyFindings": [
+    {
+      "id": "scanner-first-finding",
+      "finding": "FIRST governance scanner finding of the era \u2014 anomaly-watcher run-scan.mjs 501,696 bytes crossed 500KB policy limit not grandfathered; scanner firing on governance lane's own machinery is non-vacuity evidence highest class; adjudication pending, this lane reports not adjudicates"
+    },
+    {
+      "id": "serial-corroboration",
+      "finding": "transitivity verified by re-execution at exact candidate not assumed \u2014 doctrine plus test of doctrine same record; serial = single-worker vitest strictly conservative instrument, parallel manufactures false reds never false greens"
+    },
+    {
+      "id": "red-asymmetry",
+      "finding": "if pin-binding run reds even one test there is no pin \u2014 binary pre-committed; interpretive space pre-closed both directions; isolation debt scope honestly not overgeneralized to harness"
+    },
+    {
+      "id": "fixture-debt",
+      "finding": "darkness doctrine generating remediation workstream \u2014 17 files/120 limit-1 selections severity tiered post-pin scope-disciplined"
+    },
+    {
+      "id": "floor-identity",
+      "finding": "measurement-identity discipline as precise as measurements \u2014 second-order measurement correctness"
+    }
+  ],
+  "co0120": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "measurement": 83
+  },
+  "artifacts": {
+    "supplementMd": "serial-corroboration-throughput-co-additive-supplement-2026-12-21.md",
+    "throughputJson": "fleet-throughput-snapshot-merge-conscious-2026-12-20T1638Z.json",
+    "eqSummary": "evidence-quality-compact-summary-2026-12-20T1638Z.json",
+    "coDelta": "co01-20-serial-corroboration-delta-2026-12-21T1315Z.json",
+    "scanObservation": "postpin-evidence-size-scan-observation-2026-12-20T1638Z.json"
+  }
+}

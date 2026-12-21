@@ -1,15 +1,16 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { cancelSyntheticSignatureEnvelope, declineSyntheticEnvelopeRecipient, expireEmbeddedSigningSessions, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, reconcileSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
 import { firstOrganization, firstUser } from './helpers';
-import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 type Db = Parameters<Parameters<typeof systemDb>[0]>[0];
 
-async function envelopeForFixture(db: Db, organizationId: string, fixture: Awaited<ReturnType<typeof createGeneratedSignatureFixture>>) {
+async function envelopeForFixture(db: Db, organizationId: string, fixture: Awaited<ReturnType<typeof createGeneratedSignatureFixtureInMigrationLane>>) {
   await recordAffirmativeElectronicConsent(db, {
     organizationId,
     contractorId: fixture.contractor_id,
@@ -43,8 +44,8 @@ async function recipient(db: Db, organizationId: string, envelopeId: string, rol
 describe('Phase 11 lifecycle exception operations', () => {
   it('records contractor decline as an explicit terminal lifecycle outcome', async () => {
     const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
     await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
       const envelope = await envelopeForFixture(db, organizationId, fixture);
       const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
       await declineSyntheticEnvelopeRecipient(db, {
@@ -77,8 +78,8 @@ describe('Phase 11 lifecycle exception operations', () => {
 
   it('locks envelope document membership and hashes after preparation and terminal outcomes', async () => {
     const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
     const setup = await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
       const envelope = await envelopeForFixture(db, organizationId, fixture);
       const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
       await recordPackageIntent(db, {
@@ -132,8 +133,8 @@ describe('Phase 11 lifecycle exception operations', () => {
 
   it('cancels an incomplete synthetic package without touching completed evidence', async () => {
     const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
     await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
       const envelope = await envelopeForFixture(db, organizationId, fixture);
       await cancelSyntheticSignatureEnvelope(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, reason: 'synthetic correction required before completion' });
       const state = await db.query<{ envelope_status: string; request_status: string; document_state: string }>(
@@ -152,8 +153,8 @@ describe('Phase 11 lifecycle exception operations', () => {
 
   it('expires active embedded sessions and expires the envelope only when no active recipients remain', async () => {
     const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
     await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
       const envelope = await envelopeForFixture(db, organizationId, fixture);
       const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
       await recordPackageIntent(db, {
@@ -189,16 +190,23 @@ describe('Phase 11 lifecycle exception operations', () => {
   it('verifies wet/manual execution separately from electronic completion and creates delivered nonbinding evidence', async () => {
     const organizationId = await firstOrganization();
     const reviewerId = await firstUser();
-    await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
+    const arrangement = await systemDb(async (db) => {
       const hash = sha256Hex(`manual-wet-${fixture.required_document_instance_id}`);
       const object = await db.query<{ id: string }>(
         `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,malware_scan_status,malware_scan_completed_at)
          values($1,$2,'contractor',$2,$3,'wet-signed.pdf','application/pdf',128,$4,'restricted','clean',now()) returning id`,
         [organizationId,fixture.contractor_id,`manual-${hash}`,hash]
       );
-      const submitter = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Manual Submitter','active',true) returning id`, [`synthetic.manual.submitter.${hash.slice(0,12)}@example.invalid`]);
+      return { object, hash };
+    });
+    const submitter = await migrationFixtureDb(async (db) => {
+      const submitter = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Manual Submitter','active',true) returning id`, [`synthetic.manual.submitter.${arrangement.hash.slice(0,12)}@example.invalid`]);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, submitter.rows[0]!.id]);
+      return submitter;
+    });
+    await systemDb(async (db) => {
+      const { object } = arrangement;
       const manualId = await recordManualExecution(db, {
         organizationId,
         workflowInstanceId: fixture.workflow_instance_id,
@@ -226,8 +234,8 @@ describe('Phase 11 lifecycle exception operations', () => {
 
   it('blocks completion when an envelope becomes terminal after a session was issued', async () => {
     const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
     await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
       const envelope = await envelopeForFixture(db, organizationId, fixture);
       const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
       await recordPackageIntent(db, {
@@ -260,8 +268,8 @@ describe('Phase 11 lifecycle exception operations', () => {
 
   it('serializes concurrent decline and completion so terminal state cannot be resurrected', async () => {
     const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
     const setup = await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
       await recordAffirmativeElectronicConsent(db, {
         organizationId,
         contractorId: fixture.contractor_id,
@@ -336,8 +344,8 @@ describe('Phase 11 lifecycle exception operations', () => {
 
   it('does not allow direct provider reconciliation to regress a terminal envelope and completes reconciliation evidence', async () => {
     const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
     await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
       const envelope = await envelopeForFixture(db, organizationId, fixture);
       const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
       await declineSyntheticEnvelopeRecipient(db, {

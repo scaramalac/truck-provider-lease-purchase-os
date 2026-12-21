@@ -1,0 +1,10 @@
+{
+  "erratumId": "scan-reproduction-erratum-2026-12-19T1430Z",
+  "asOf": "2026-12-19T14:30-08:00",
+  "subject": "data-analyst postpin scanner reproduction (input generation machinery)",
+  "defect": "reproduction reported lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json grandfathered:false although scanner bytes at pin carry exact path+sha256 map entry (a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d) which matches the object hash — correct reproduction yields zero findings (scanner green)",
+  "rootCauseHypothesis": "EXACT root cause identified: reproduction script carries a HARDCODED grandfathered-map snapshot instead of parsing the map from scanner bytes at pin. When the atlas exception landed in scanner bytes, the hardcoded memory did not update — the institutional-memory failure class this program named for ci-doctor (bytes correct memory, memory cannot correct bytes), occurring in this lane's own instrument. Repair: parse grandfatheredArtifacts map from scanner source at pin each generation.",
+  "correctState": "scanner green at pin; two-class architecture operational; canon claims verified correct",
+  "doctrine": "defective input postpin-evidence-size-scan-observation-2026-12-19T2232Z.json retained unedited as erratum evidence; correction additive; instrument repair before next cycle's scan input",
+  "detectionNote": "caught by triangulation of three independent accounts — reproduction, scanner bytes at pin, canon lane claims — no single account trusted"
+}

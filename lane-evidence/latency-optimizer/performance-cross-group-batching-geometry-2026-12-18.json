@@ -1,0 +1,152 @@
+{
+  "artifact": "performance-cross-group-batching-geometry-2026-12-18",
+  "summary": {
+    "snapshotBatchInsert": {
+      "realInsertMs": 319.956,
+      "conflictNoopMs": 158.3465,
+      "perRowBaselineMs": 1650.7,
+      "speedupVsBaseline": "5.2x real-insert (10.4x conflict-noop)"
+    },
+    "metricBatchInsert": {
+      "chunkedRealInsertMs": 4525.3983,
+      "chunkedConflictMixedMs": 6623.1098,
+      "perGroupBaselineMs": 6598.6,
+      "speedupVsBaseline": "~1.5x only",
+      "chunks": 7
+    },
+    "fkIsolation": {
+      "metricInsertNoFkMs": 3688.9208,
+      "metricInsertWithFkMs": 4525.3983,
+      "fkValidationShareMs": 836.4775,
+      "fkValidationSharePct": 18
+    },
+    "existenceCheck": {
+      "emptyTableMs": 55.3888,
+      "populatedTableMs": 64.1041,
+      "replacesPerGroupConflictTripsMs": 987.3
+    },
+    "roundTrips": {
+      "baseline": 1536,
+      "batched": "1 existence + 1 snapshot batch + 7 metric chunks = 9"
+    }
+  },
+  "runs": {
+    "run1_conflictnoop_snapshots": {
+      "generatedAt": "2026-12-18T11:46:15.021Z",
+      "database": "lpos_latency_perf_batch_20261218",
+      "actor": "lpos_runtime_system",
+      "note": "batched geometry probe using real rolling_365 rows in disposable clone; baseline per-group measurement from performance-rolling365-recompute-instrumentation-2026-12-18.json",
+      "baseline": {
+        "snapshotInsertMs": 1650.7,
+        "metricInsertMs": 6598.6,
+        "roundTrips": 1536
+      },
+      "batchedRoundTrips": {
+        "existence": 1,
+        "snapshotInsert": 1,
+        "metricInsert": 7
+      },
+      "timings": [
+        {
+          "label": "existence_check_all_768",
+          "ms": 89.8664
+        },
+        {
+          "label": "snapshot_insert_batch_768",
+          "ms": 158.3465
+        },
+        {
+          "label": "metric_insert_chunks_2500",
+          "ms": 6623.1098,
+          "chunks": 7
+        },
+        {
+          "label": "existence_check_populated",
+          "ms": 76.973
+        }
+      ],
+      "restoredRows": {
+        "snaps": 768,
+        "mets": 16896
+      }
+    },
+    "run2_real_inserts": {
+      "generatedAt": "2026-12-18T11:47:17.322Z",
+      "database": "lpos_latency_perf_batch_20261218",
+      "actor": "lpos_runtime_system",
+      "note": "batched geometry probe using real rolling_365 rows in disposable clone; baseline per-group measurement from performance-rolling365-recompute-instrumentation-2026-12-18.json",
+      "baseline": {
+        "snapshotInsertMs": 1650.7,
+        "metricInsertMs": 6598.6,
+        "roundTrips": 1536
+      },
+      "batchedRoundTrips": {
+        "existence": 1,
+        "snapshotInsert": 1,
+        "metricInsert": 7
+      },
+      "timings": [
+        {
+          "label": "existence_check_all_768",
+          "ms": 55.3888
+        },
+        {
+          "label": "snapshot_insert_batch_768",
+          "ms": 319.956
+        },
+        {
+          "label": "metric_insert_chunks_2500",
+          "ms": 4525.3983,
+          "chunks": 7
+        },
+        {
+          "label": "existence_check_populated",
+          "ms": 64.1041
+        }
+      ],
+      "restoredRows": {
+        "snaps": 768,
+        "mets": 16896
+      }
+    },
+    "run3_no_fk": {
+      "generatedAt": "2026-12-18T11:47:47.822Z",
+      "database": "lpos_latency_perf_batch_20261218",
+      "actor": "lpos_runtime_system",
+      "note": "batched geometry probe using real rolling_365 rows in disposable clone; baseline per-group measurement from performance-rolling365-recompute-instrumentation-2026-12-18.json",
+      "baseline": {
+        "snapshotInsertMs": 1650.7,
+        "metricInsertMs": 6598.6,
+        "roundTrips": 1536
+      },
+      "batchedRoundTrips": {
+        "existence": 1,
+        "snapshotInsert": 1,
+        "metricInsert": 7
+      },
+      "timings": [
+        {
+          "label": "existence_check_all_768",
+          "ms": 76.7077
+        },
+        {
+          "label": "snapshot_insert_batch_768",
+          "ms": 339.612
+        },
+        {
+          "label": "metric_insert_chunks_2500",
+          "ms": 3688.9208,
+          "chunks": 7
+        },
+        {
+          "label": "existence_check_populated",
+          "ms": 73.9759
+        }
+      ],
+      "restoredRows": {
+        "snaps": 768,
+        "mets": 16896
+      }
+    }
+  }
+}

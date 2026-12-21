@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "uat-harness-v2-run/1",
+  "runId": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0",
+  "driver": "uat-chain-fresh",
+  "mode": "decline",
+  "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "environment": {
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "branch": "HEAD",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_4d5fb191_9c1b812da80f",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "playwrightVersion": "1.65.2",
+    "measuredAt": "2026-12-19T22:54:13.761Z"
+  },
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-19T22:54:13.745Z",
+    "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "treeState": "dirty",
+    "buildId": "gAPu1i2BweyiAjWFqgL2y",
+    "certifiedUnitOverlay": {
+      "journalPath": "/home/ubuntu/gatec-review/run2-operator/rc-binding/scratch/freeze-journal.json",
+      "present": true,
+      "verified": true,
+      "membershipExact": true,
+      "hashesExact": true,
+      "declaredCount": 9,
+      "measuredNonScratchCount": 9,
+      "scratchEntriesExcluded": 4,
+      "membershipMissing": [],
+      "membershipExtra": [],
+      "hashMismatches": [],
+      "reason": ""
+    },
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 244,
+      "appliedCount": 244,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0248_posting_batches_source_unique_constraint_rename.sql",
+      "manifestSha256": "94a76d3bb07e5254903446277e848bf36c425c3d3ddcced47907cabbaa778173"
+    },
+    "attestation": {
+      "path": "[host-local-file:request-server-environment.json]",
+      "sha256": "08fb962ed1a34dda4e657ba34d7f8d26a815b292db6202fa330454112713f6cb"
+    },
+    "attestationProofPath": "proc-environ-readback",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
+  },
+  "artifactInventory": [
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-01-prepare-page.png",
+      "sha256": "78d8011a851344e94b9473609c1809fb0473db6c4da7865fa971891908a2a6ca",
+      "byteLength": 678705,
+      "kind": "screenshot",
+      "driver": "uat-chain-fresh"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-02-portal-with-package.png",
+      "sha256": "c5ab9f72116ce0fa4692a336d5ace95f6e8f26ad82b70d4bc8d6b3dda6969036",
+      "byteLength": 871200,
+      "kind": "screenshot",
+      "driver": "uat-chain-fresh"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-03-ceremony.png",
+      "sha256": "17395fdaf418824d95f1a8e6f3b513e8de832d4b1d4f99cacb20e624fe09ec75",
+      "byteLength": 508397,
+      "kind": "screenshot",
+      "driver": "uat-chain-fresh"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-05-short-decline-result.png",
+      "sha256": "c8dc2f509a2cc9141b33e28c4d9b299a983edf7f3514a3442792ba474b541a71",
+      "byteLength": 21334,
+      "kind": "screenshot",
+      "driver": "uat-chain-fresh"
+    },
+    {
+      "artifactPath": "9c1b812d-a80f-4edf-a45e-2892e6c1e1b0/chain-06-after-valid-decline.png",
+      "sha256": "516b0528214eedf0cf54869ab1dc21cd1e2165c0e1c920a9640010fc5a6e4ee8",
+      "byteLength": 829224,
+      "kind": "screenshot",
+      "driver": "uat-chain-fresh"
+    }
+  ],
+  "started": "2026-12-19T22:54:13.985Z",
+  "finished": "2026-12-19T22:56:11.154Z",
+  "subjectSelectionBasis": "explicitly-env-pinned-contractor",
+  "subjectConsentCleanAtSelection": false,
+  "subject": {
+    "contractorId": "d1075b2b-118f-4be0-8c96-3d9311e0fc62",
+    "email": "synthetic.contractor1@example.invalid",
+    "legalName": "Synthetic Contractor 1 LLC",
+    "selectionBasis": "explicitly-env-pinned-contractor"
+  },
+  "draftSelection": "ok:Synthetic Contractor 1 LLC (active)",
+  "contractInstanceId": "1e6b943b-11aa-4cb3-a876-6f7dd5301787",
+  "inputsSaved": "1",
+  "generatedCount": "28",
+  "workflowId": "7ba0e347-ed23-4ee4-8eca-153dd865fb0a",
+  "orgId": "add38dfb-3b06-44f0-9637-6c44646a7d2f",
+  "ownerUserId": "f294ea44-f90d-4cb7-b4d4-d6a6621e498e",
+  "g04": {
+    "hashCoverage": "28|28",
+    "blockedAtGeneration": "49|49",
+    "regenerationIdempotent": true,
+    "regenerationCounts": {
+      "before": 28,
+      "after": 28
+    },
+    "regenerationResponseExcerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ntest\nsynthetic data\nRECENT\nLease Agreements\nExecutive Dashboard\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipment\nOwnership Progress\nLease Agreements\nDisputes\nFINANCIAL MANAGEMENT\nSettlements\nEscrow and Reserves\nEquip"
+  },
+  "g05": {
+    "reviewDecisionRows": "0",
+    "blockedAfterGeneration": "49|49",
+    "blockersIntactPostGeneration": true
+  },
+  "g06negative": {},
+  "consentFormPresent": false,
+  "consentRecord": "electronic_signatures|granted",
+  "prepFormPresent": true,
+  "envelopeRows": [
+    "9814b9a0-0a51-4e70-91b5-83799e6e66bf|created"
+  ],
+  "envelopeId": "9814b9a0-0a51-4e70-91b5-83799e6e66bf",
+  "envelopeDocumentCount": "23",
+  "internalOnlyEnvelopeRows": "0",
+  "internalOnlyAbsent": true,
+  "envelopeDocumentTypes": [
+    "conditionally_required|14",
+    "required|9"
+  ],
+  "contractorRecipientId": "4f5b9ce5-310e-4666-9c84-c2b1fec6873a",
+  "intentFormPresent": true,
+  "afterIntentUrl": "http://127.0.0.1:3110/portal/agreements/sign/748837d9-ede0-4805-bf4c-b0dad88067e2",
+  "contractorSessionId": "748837d9-ede0-4805-bf4c-b0dad88067e2",
+  "wrongContractorProbe": {},
+  "decline": {
+    "formPresent": true,
+    "envelopeAfterShort": "sent",
+    "shortCrash": true,
+    "envelopeFinal": "declined",
+    "recipientsFinal": [
+      "carrier|created",
+      "contractor|declined"
+    ],
+    "sessionsFinal": [
+      "completed|2",
+      "cancelled|1"
+    ],
+    "blockedAfter": "49|49",
+    "workflowEvents": [
+      "signature_envelope_declined"
+    ]
+  }
+}

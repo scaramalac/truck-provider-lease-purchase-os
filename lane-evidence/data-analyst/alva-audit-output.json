@@ -1,0 +1,2362 @@
+{
+  "generatedAt": "2026-12-16T07:11:49.177Z",
+  "gitCommit": "4714976412b1081458ee5d80de1f82ba702f746f",
+  "database": "lpos_alva_tms_edge",
+  "organizationCandidates": [
+    {
+      "id": "29f7ab26-4d20-4b19-85b4-efee1ac4acd1",
+      "legal_name": "Truck Provider LLC",
+      "created_at": "2026-12-15 15:27:48.496861-08"
+    }
+  ],
+  "sections": [
+    {
+      "name": "identity",
+      "rowCount": 1,
+      "rows": [
+        {
+          "database_name": "lpos_alva_tms_edge",
+          "query_role": "lpos",
+          "server_version": "16.16",
+          "query_role_superuser": "true",
+          "organization_id": "29f7ab26-4d20-4b19-85b4-efee1ac4acd1",
+          "migration_count": "232",
+          "latest_migration": "0238_org_scoped_pending_invitations.sql",
+          "organizations": "126",
+          "contractors": "224",
+          "settlement_statements": "446",
+          "settlement_lines": "695",
+          "escrow_accounts": "50",
+          "escrow_transactions": "221",
+          "posting_batches": "905",
+          "journal_entries": "904",
+          "journal_lines": "2375",
+          "performance_metric_observations": "16896",
+          "performance_score_snapshots": "5633",
+          "performance_metric_results": "123904"
+        }
+      ]
+    },
+    {
+      "name": "journal_batch_balance",
+      "rowCount": 1,
+      "rows": [
+        {
+          "total_batches": "905",
+          "batches_without_entries": "5",
+          "balanced_nonzero_batches": "900",
+          "imbalanced_or_zero_batches": "0",
+          "total_debit_cents": "1459465216",
+          "total_credit_cents": "1459465216"
+        }
+      ]
+    },
+    {
+      "name": "journal_batch_balance_violations",
+      "rowCount": 0,
+      "rows": []
+    },
+    {
+      "name": "journal_entry_balance",
+      "rowCount": 1,
+      "rows": [
+        {
+          "total_entries": "904",
+          "posted_entries": "881",
+          "posted_balanced_nonzero_entries": "881",
+          "posted_imbalanced_or_zero_entries": "0",
+          "entries_with_fewer_than_two_lines": "0"
+        }
+      ]
+    },
+    {
+      "name": "journal_entry_balance_violations",
+      "rowCount": 0,
+      "rows": []
+    },
+    {
+      "name": "settlement_math_summary",
+      "rowCount": 1,
+      "rows": [
+        {
+          "statements": "446",
+          "zero_line_statements": "346",
+          "gross_linehaul_mismatches": "365",
+          "accessorial_mismatches": "27",
+          "compensation_mismatches": "365",
+          "deduction_mismatches": "360",
+          "net_mismatches": "365",
+          "total_settlement_lines": "695"
+        }
+      ]
+    },
+    {
+      "name": "settlement_math_samples",
+      "rowCount": 12,
+      "rows": [
+        {
+          "id": "375855a0-6595-459a-80a3-4c8d771b7247",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "posted",
+          "source_type": "synthetic",
+          "source_reference": "boundary-pass-settlement-115d2436",
+          "period_start": "2026-12-08",
+          "period_end": "2026-12-14",
+          "line_count": "1",
+          "gross_linehaul_cents": "0",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "0",
+          "compensation_lines": "0",
+          "total_deductions_cents": "700",
+          "deduction_lines": "700",
+          "net_settlement_cents": "-700",
+          "expected_net_from_lines": "-700"
+        },
+        {
+          "id": "090f767a-cc29-4607-bff0-4b6922444334",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "posted",
+          "source_type": "synthetic",
+          "source_reference": "boundary-pass-settlement-45d61b62",
+          "period_start": "2026-12-08",
+          "period_end": "2026-12-14",
+          "line_count": "1",
+          "gross_linehaul_cents": "0",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "0",
+          "compensation_lines": "0",
+          "total_deductions_cents": "700",
+          "deduction_lines": "700",
+          "net_settlement_cents": "-700",
+          "expected_net_from_lines": "-700"
+        },
+        {
+          "id": "207cdcf1-343d-438f-b567-921be1b70044",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "draft",
+          "source_type": "synthetic_ancillary_validation",
+          "source_reference": "settlement-lifecycle-compliance_permit-5fe44475",
+          "period_start": "2026-01-05",
+          "period_end": "2026-01-11",
+          "line_count": "1",
+          "gross_linehaul_cents": "100000",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": null,
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "77000",
+          "compensation_lines": "0",
+          "total_deductions_cents": "5000",
+          "deduction_lines": "5000",
+          "net_settlement_cents": "72000",
+          "expected_net_from_lines": "-5000"
+        },
+        {
+          "id": "2216e139-4d9b-4476-a925-485a99f845a8",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "draft",
+          "source_type": "synthetic_ancillary_validation",
+          "source_reference": "settlement-lifecycle-equipment_rental-5fe44475",
+          "period_start": "2026-01-05",
+          "period_end": "2026-01-11",
+          "line_count": "1",
+          "gross_linehaul_cents": "100000",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": null,
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "77000",
+          "compensation_lines": "0",
+          "total_deductions_cents": "5000",
+          "deduction_lines": "5000",
+          "net_settlement_cents": "72000",
+          "expected_net_from_lines": "-5000"
+        },
+        {
+          "id": "ab651415-5316-4b19-9248-18f23c7f9b83",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "draft",
+          "source_type": "synthetic_ancillary_validation",
+          "source_reference": "settlement-lifecycle-insurance-5fe44475",
+          "period_start": "2026-01-05",
+          "period_end": "2026-01-11",
+          "line_count": "1",
+          "gross_linehaul_cents": "100000",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": null,
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "77000",
+          "compensation_lines": "0",
+          "total_deductions_cents": "5000",
+          "deduction_lines": "5000",
+          "net_settlement_cents": "72000",
+          "expected_net_from_lines": "-5000"
+        },
+        {
+          "id": "8b2ce321-7c3d-418c-81bc-a94e7db4be14",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "draft",
+          "source_type": "synthetic_ancillary_validation",
+          "source_reference": "settlement-lifecycle-maintenance-5fe44475",
+          "period_start": "2026-01-05",
+          "period_end": "2026-01-11",
+          "line_count": "1",
+          "gross_linehaul_cents": "100000",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": null,
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "77000",
+          "compensation_lines": "0",
+          "total_deductions_cents": "5000",
+          "deduction_lines": "5000",
+          "net_settlement_cents": "72000",
+          "expected_net_from_lines": "-5000"
+        },
+        {
+          "id": "b7dc40e0-e42f-4996-a866-9948e41832cc",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "draft",
+          "source_type": "synthetic_ancillary_validation",
+          "source_reference": "settlement-lifecycle-tax_registration-5fe44475",
+          "period_start": "2026-01-05",
+          "period_end": "2026-01-11",
+          "line_count": "1",
+          "gross_linehaul_cents": "100000",
+          "linehaul_lines": "0",
+          "accessorial_pass_through_cents": null,
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "77000",
+          "compensation_lines": "0",
+          "total_deductions_cents": "5000",
+          "deduction_lines": "5000",
+          "net_settlement_cents": "72000",
+          "expected_net_from_lines": "-5000"
+        },
+        {
+          "id": "3e967709-ae52-4b1f-b21c-66503285b86f",
+          "legal_name": "Synthetic Tractor Linkage Contractor 3c869720",
+          "status": "approved",
+          "source_type": "synthetic_freight",
+          "source_reference": "synthetic-settlement-00f91378-9edc-43a5-8ec8-4f2b285b8fef-2026-08-31-2026-09-06",
+          "period_start": "2026-08-31",
+          "period_end": "2026-09-06",
+          "line_count": "7",
+          "gross_linehaul_cents": "650000",
+          "linehaul_lines": "650000",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "500500",
+          "compensation_lines": "500500",
+          "total_deductions_cents": "111103",
+          "deduction_lines": "111103",
+          "net_settlement_cents": "389397",
+          "expected_net_from_lines": "389397"
+        },
+        {
+          "id": "b4ed4688-dbed-430b-b48f-2f2ebf1b230b",
+          "legal_name": "Synthetic Tractor Linkage Contractor 3c869720",
+          "status": "approved",
+          "source_type": "synthetic_freight",
+          "source_reference": "synthetic-settlement-00f91378-9edc-43a5-8ec8-4f2b285b8fef-2026-09-07-2026-09-13",
+          "period_start": "2026-09-07",
+          "period_end": "2026-09-13",
+          "line_count": "7",
+          "gross_linehaul_cents": "650000",
+          "linehaul_lines": "650000",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "500500",
+          "compensation_lines": "500500",
+          "total_deductions_cents": "111103",
+          "deduction_lines": "111103",
+          "net_settlement_cents": "389397",
+          "expected_net_from_lines": "389397"
+        },
+        {
+          "id": "ee082424-cbe3-4837-8d21-322580228494",
+          "legal_name": "Synthetic RR-061 Contractor 7374e00b",
+          "status": "draft",
+          "source_type": "synthetic_freight",
+          "source_reference": "synthetic-settlement-0c6156a8-bb62-4bdd-b95b-de3870076fac-2026-02-02-2026-02-08",
+          "period_start": "2026-02-02",
+          "period_end": "2026-02-08",
+          "line_count": "7",
+          "gross_linehaul_cents": "650000",
+          "linehaul_lines": "650000",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "500500",
+          "compensation_lines": "500500",
+          "total_deductions_cents": "46103",
+          "deduction_lines": "46103",
+          "net_settlement_cents": "454397",
+          "expected_net_from_lines": "454397"
+        },
+        {
+          "id": "bd74882e-5877-4afc-8566-531cb22c73cf",
+          "legal_name": "Synthetic Tractor Linkage Contractor 2e51968d",
+          "status": "posted",
+          "source_type": "synthetic_freight",
+          "source_reference": "synthetic-settlement-0ec160c2-704b-46f1-90b1-ff8a60ae21a0-2026-02-13-2026-02-19",
+          "period_start": "2026-02-13",
+          "period_end": "2026-02-19",
+          "line_count": "7",
+          "gross_linehaul_cents": "650000",
+          "linehaul_lines": "650000",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "500500",
+          "compensation_lines": "500500",
+          "total_deductions_cents": "111103",
+          "deduction_lines": "111103",
+          "net_settlement_cents": "389397",
+          "expected_net_from_lines": "389397"
+        },
+        {
+          "id": "b45d4830-bf30-4a1b-9e9e-2b9b01c39b72",
+          "legal_name": "Synthetic Tractor Linkage Contractor 2e51968d",
+          "status": "approved",
+          "source_type": "synthetic_freight",
+          "source_reference": "synthetic-settlement-0ec160c2-704b-46f1-90b1-ff8a60ae21a0-2026-02-20-2026-02-26",
+          "period_start": "2026-02-20",
+          "period_end": "2026-02-26",
+          "line_count": "7",
+          "gross_linehaul_cents": "650000",
+          "linehaul_lines": "650000",
+          "accessorial_pass_through_cents": "0",
+          "accessorial_lines": "0",
+          "contractor_compensation_cents": "500500",
+          "compensation_lines": "500500",
+          "total_deductions_cents": "111103",
+          "deduction_lines": "111103",
+          "net_settlement_cents": "389397",
+          "expected_net_from_lines": "389397"
+        }
+      ]
+    },
+    {
+      "name": "settlement_stated_total_math",
+      "rowCount": 1,
+      "rows": [
+        {
+          "statements": "446",
+          "stored_net_formula_mismatches": "0",
+          "negative_net_statements": "3",
+          "negative_compensation_statements": "0",
+          "negative_deduction_total_statements": "0",
+          "aggregate_formula_difference_cents": "0"
+        }
+      ]
+    },
+    {
+      "name": "settlement_math_by_source_status",
+      "rowCount": 10,
+      "rows": [
+        {
+          "source_type": "<null>",
+          "status": "draft",
+          "statements": "18",
+          "settlement_lines": "10",
+          "zero_line_statements": "8",
+          "gross_linehaul_mismatches": "18",
+          "accessorial_mismatches": "18",
+          "compensation_mismatches": "18",
+          "deduction_mismatches": "18",
+          "net_mismatches": "18",
+          "stored_net_formula_mismatches": "0"
+        },
+        {
+          "source_type": "<null>",
+          "status": "posted",
+          "statements": "4",
+          "settlement_lines": "4",
+          "zero_line_statements": "0",
+          "gross_linehaul_mismatches": "4",
+          "accessorial_mismatches": "4",
+          "compensation_mismatches": "4",
+          "deduction_mismatches": "4",
+          "net_mismatches": "4",
+          "stored_net_formula_mismatches": "0"
+        },
+        {
+          "source_type": "synthetic",
+          "status": "posted",
+          "statements": "2",
+          "settlement_lines": "2",
+          "zero_line_statements": "0",
+          "gross_linehaul_mismatches": "0",
+          "accessorial_mismatches": "0",
+          "compensation_mismatches": "0",
+          "deduction_mismatches": "0",
+          "net_mismatches": "0",
+          "stored_net_formula_mismatches": "0"
+        },
+        {
+          "source_type": "synthetic_ancillary_validation",
+          "status": "draft",
+          "statements": "5",
+          "settlement_lines": "5",
+          "zero_line_statements": "0",
+          "gross_linehaul_mismatches": "5",
+          "accessorial_mismatches": "5",
+          "compensation_mismatches": "5",
+          "deduction_mismatches": "0",
+          "net_mismatches": "5",
+          "stored_net_formula_mismatches": "0"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "approved",
+          "statements": "7",
+          "settlement_lines": "49",
+          "zero_line_statements": "0",
+          "gross_linehaul_mismatches": "0",
+          "accessorial_mismatches": "0",
+          "compensation_mismatches": "0",
+          "deduction_mismatches": "0",
+          "net_mismatches": "0",
+          "stored_net_formula_mismatches": "0"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "corrected",
+          "statements": "4",
+          "settlement_lines": "30",
+          "zero_line_statements": "0",
+          "gross_linehaul_mismatches": "0",
+          "accessorial_mismatches": "0",
+          "compensation_mismatches": "0",
+          "deduction_mismatches": "0",
+          "net_mismatches": "0",
+          "stored_net_formula_mismatches": "0"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "draft",
+          "statements": "13",
+          "settlement_lines": "91",
+          "zero_line_statements": "0",
+          "gross_linehaul_mismatches": "0",
+          "accessorial_mismatches": "0",
+          "compensation_mismatches": "0",
+          "deduction_mismatches": "0",
+          "net_mismatches": "0",
+          "stored_net_formula_mismatches": "0"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "posted",
+          "statements": "15",
+          "settlement_lines": "108",
+          "zero_line_statements": "0",
+          "gross_linehaul_mismatches": "0",
+          "accessorial_mismatches": "0",
+          "compensation_mismatches": "0",
+          "deduction_mismatches": "0",
+          "net_mismatches": "0",
+          "stored_net_formula_mismatches": "0"
+        },
+        {
+          "source_type": "synthetic_lifecycle",
+          "status": "posted",
+          "statements": "40",
+          "settlement_lines": "396",
+          "zero_line_statements": "0",
+          "gross_linehaul_mismatches": "0",
+          "accessorial_mismatches": "0",
+          "compensation_mismatches": "0",
+          "deduction_mismatches": "0",
+          "net_mismatches": "0",
+          "stored_net_formula_mismatches": "0"
+        },
+        {
+          "source_type": "synthetic_performance_fixture",
+          "status": "posted",
+          "statements": "338",
+          "settlement_lines": "0",
+          "zero_line_statements": "338",
+          "gross_linehaul_mismatches": "338",
+          "accessorial_mismatches": "0",
+          "compensation_mismatches": "338",
+          "deduction_mismatches": "338",
+          "net_mismatches": "338",
+          "stored_net_formula_mismatches": "0"
+        }
+      ]
+    },
+    {
+      "name": "settlement_freight_control",
+      "rowCount": 10,
+      "rows": [
+        {
+          "source_type": "<null>",
+          "status": "draft",
+          "statements": "18",
+          "statements_without_freight": "18",
+          "null_source_linehaul_controls": "18",
+          "null_source_accessorial_controls": "18",
+          "linehaul_control_mismatches": "18",
+          "accessorial_control_mismatches": "18",
+          "stated_linehaul_cents": "0",
+          "freight_linehaul_cents": "0",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        },
+        {
+          "source_type": "<null>",
+          "status": "posted",
+          "statements": "4",
+          "statements_without_freight": "4",
+          "null_source_linehaul_controls": "4",
+          "null_source_accessorial_controls": "4",
+          "linehaul_control_mismatches": "4",
+          "accessorial_control_mismatches": "4",
+          "stated_linehaul_cents": "0",
+          "freight_linehaul_cents": "0",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        },
+        {
+          "source_type": "synthetic",
+          "status": "posted",
+          "statements": "2",
+          "statements_without_freight": "2",
+          "null_source_linehaul_controls": "2",
+          "null_source_accessorial_controls": "2",
+          "linehaul_control_mismatches": "0",
+          "accessorial_control_mismatches": "0",
+          "stated_linehaul_cents": "0",
+          "freight_linehaul_cents": "0",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        },
+        {
+          "source_type": "synthetic_ancillary_validation",
+          "status": "draft",
+          "statements": "5",
+          "statements_without_freight": "5",
+          "null_source_linehaul_controls": "5",
+          "null_source_accessorial_controls": "5",
+          "linehaul_control_mismatches": "5",
+          "accessorial_control_mismatches": "5",
+          "stated_linehaul_cents": "500000",
+          "freight_linehaul_cents": "0",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "approved",
+          "statements": "7",
+          "statements_without_freight": "0",
+          "null_source_linehaul_controls": "0",
+          "null_source_accessorial_controls": "0",
+          "linehaul_control_mismatches": "0",
+          "accessorial_control_mismatches": "0",
+          "stated_linehaul_cents": "4550000",
+          "freight_linehaul_cents": "4550000",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "corrected",
+          "statements": "4",
+          "statements_without_freight": "3",
+          "null_source_linehaul_controls": "0",
+          "null_source_accessorial_controls": "0",
+          "linehaul_control_mismatches": "4",
+          "accessorial_control_mismatches": "0",
+          "stated_linehaul_cents": "3200000",
+          "freight_linehaul_cents": "650000",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "draft",
+          "statements": "13",
+          "statements_without_freight": "0",
+          "null_source_linehaul_controls": "0",
+          "null_source_accessorial_controls": "0",
+          "linehaul_control_mismatches": "0",
+          "accessorial_control_mismatches": "0",
+          "stated_linehaul_cents": "9650000",
+          "freight_linehaul_cents": "9650000",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "posted",
+          "statements": "15",
+          "statements_without_freight": "0",
+          "null_source_linehaul_controls": "0",
+          "null_source_accessorial_controls": "0",
+          "linehaul_control_mismatches": "0",
+          "accessorial_control_mismatches": "0",
+          "stated_linehaul_cents": "10350000",
+          "freight_linehaul_cents": "10350000",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        },
+        {
+          "source_type": "synthetic_lifecycle",
+          "status": "posted",
+          "statements": "40",
+          "statements_without_freight": "0",
+          "null_source_linehaul_controls": "0",
+          "null_source_accessorial_controls": "0",
+          "linehaul_control_mismatches": "0",
+          "accessorial_control_mismatches": "0",
+          "stated_linehaul_cents": "33470000",
+          "freight_linehaul_cents": "33470000",
+          "stated_accessorial_cents": "1929000",
+          "freight_accessorial_cents": "1929000"
+        },
+        {
+          "source_type": "synthetic_performance_fixture",
+          "status": "posted",
+          "statements": "338",
+          "statements_without_freight": "338",
+          "null_source_linehaul_controls": "338",
+          "null_source_accessorial_controls": "338",
+          "linehaul_control_mismatches": "338",
+          "accessorial_control_mismatches": "0",
+          "stated_linehaul_cents": "1605302400",
+          "freight_linehaul_cents": "0",
+          "stated_accessorial_cents": "0",
+          "freight_accessorial_cents": "0"
+        }
+      ]
+    },
+    {
+      "name": "settlement_line_count_distribution",
+      "rowCount": 13,
+      "rows": [
+        {
+          "source_type": "<null>",
+          "line_count": "0",
+          "statements": "8"
+        },
+        {
+          "source_type": "<null>",
+          "line_count": "1",
+          "statements": "14"
+        },
+        {
+          "source_type": "synthetic",
+          "line_count": "1",
+          "statements": "2"
+        },
+        {
+          "source_type": "synthetic_ancillary_validation",
+          "line_count": "1",
+          "statements": "5"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "line_count": "6",
+          "statements": "6"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "line_count": "7",
+          "statements": "26"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "line_count": "8",
+          "statements": "3"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "line_count": "9",
+          "statements": "4"
+        },
+        {
+          "source_type": "synthetic_lifecycle",
+          "line_count": "10",
+          "statements": "16"
+        },
+        {
+          "source_type": "synthetic_lifecycle",
+          "line_count": "11",
+          "statements": "12"
+        },
+        {
+          "source_type": "synthetic_lifecycle",
+          "line_count": "8",
+          "statements": "4"
+        },
+        {
+          "source_type": "synthetic_lifecycle",
+          "line_count": "9",
+          "statements": "8"
+        },
+        {
+          "source_type": "synthetic_performance_fixture",
+          "line_count": "0",
+          "statements": "338"
+        }
+      ]
+    },
+    {
+      "name": "settlement_source_breakdown",
+      "rowCount": 10,
+      "rows": [
+        {
+          "source_type": "synthetic",
+          "status": "posted",
+          "statements": "2",
+          "settlement_lines": "2",
+          "gross_linehaul_cents": "0",
+          "contractor_compensation_cents": "0",
+          "total_deductions_cents": "1400",
+          "net_settlement_cents": "-1400"
+        },
+        {
+          "source_type": "synthetic_ancillary_validation",
+          "status": "draft",
+          "statements": "5",
+          "settlement_lines": "5",
+          "gross_linehaul_cents": "500000",
+          "contractor_compensation_cents": "385000",
+          "total_deductions_cents": "25000",
+          "net_settlement_cents": "360000"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "approved",
+          "statements": "7",
+          "settlement_lines": "49",
+          "gross_linehaul_cents": "31850000",
+          "contractor_compensation_cents": "24524500",
+          "total_deductions_cents": "5444047",
+          "net_settlement_cents": "19080453"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "corrected",
+          "statements": "4",
+          "settlement_lines": "30",
+          "gross_linehaul_cents": "24900000",
+          "contractor_compensation_cents": "19173000",
+          "total_deductions_cents": "1920390",
+          "net_settlement_cents": "17252610"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "draft",
+          "statements": "13",
+          "settlement_lines": "91",
+          "gross_linehaul_cents": "69950000",
+          "contractor_compensation_cents": "53861500",
+          "total_deductions_cents": "6917687",
+          "net_settlement_cents": "46943813"
+        },
+        {
+          "source_type": "synthetic_freight",
+          "status": "posted",
+          "statements": "15",
+          "settlement_lines": "108",
+          "gross_linehaul_cents": "75600000",
+          "contractor_compensation_cents": "58212000",
+          "total_deductions_cents": "12531852",
+          "net_settlement_cents": "45680148"
+        },
+        {
+          "source_type": "synthetic_lifecycle",
+          "status": "posted",
+          "statements": "40",
+          "settlement_lines": "396",
+          "gross_linehaul_cents": "332930000",
+          "contractor_compensation_cents": "271814200",
+          "total_deductions_cents": "43560000",
+          "net_settlement_cents": "228254200"
+        },
+        {
+          "source_type": "synthetic_performance_fixture",
+          "status": "posted",
+          "statements": "338",
+          "settlement_lines": "0",
+          "gross_linehaul_cents": "1605302400",
+          "contractor_compensation_cents": "1284241920",
+          "total_deductions_cents": "154108977",
+          "net_settlement_cents": "1130132943"
+        },
+        {
+          "source_type": null,
+          "status": "draft",
+          "statements": "18",
+          "settlement_lines": "10",
+          "gross_linehaul_cents": "0",
+          "contractor_compensation_cents": "0",
+          "total_deductions_cents": "0",
+          "net_settlement_cents": "0"
+        },
+        {
+          "source_type": null,
+          "status": "posted",
+          "statements": "4",
+          "settlement_lines": "4",
+          "gross_linehaul_cents": "0",
+          "contractor_compensation_cents": "0",
+          "total_deductions_cents": "0",
+          "net_settlement_cents": "0"
+        }
+      ]
+    },
+    {
+      "name": "selected_contractor",
+      "rowCount": 1,
+      "rows": [
+        {
+          "id": "0783155f-f0e5-4c33-8717-7a9da0768b5e",
+          "legal_name": "Synthetic Performance Contractor 01 LLC",
+          "statements": "12",
+          "gross_linehaul_cents": "65318400",
+          "net_settlement_cents": "45984156"
+        }
+      ]
+    },
+    {
+      "name": "contractor_statement_export_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "export_rows": "12",
+          "gross_linehaul_cents": "65318400",
+          "contractor_compensation_cents": "52254720",
+          "total_deductions_cents": "6270564",
+          "net_settlement_cents": "45984156",
+          "ordered_row_hash": "3caf29dc1eba5890ab2fa932a7539f87"
+        }
+      ]
+    },
+    {
+      "name": "contractor_statement_line_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "statements": "12",
+          "settlement_lines": "0",
+          "gross_linehaul_cents": "65318400",
+          "contractor_compensation_cents": "52254720",
+          "total_deductions_cents": "6270564",
+          "net_settlement_cents": "45984156"
+        }
+      ]
+    },
+    {
+      "name": "contractor_statement_detail_sample",
+      "rowCount": 5,
+      "rows": [
+        {
+          "id": "ab804830-06d3-4de1-a3dd-2fbfc5b238b8",
+          "period_start": "2026-11-01",
+          "period_end": "2026-11-30",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        },
+        {
+          "id": "f859f7ce-844a-4acc-89e3-ca8469659036",
+          "period_start": "2026-10-01",
+          "period_end": "2026-10-31",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        },
+        {
+          "id": "96b16562-4d58-4acd-a8fe-6214214d7254",
+          "period_start": "2026-09-01",
+          "period_end": "2026-09-30",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        },
+        {
+          "id": "7fd9508d-9f5d-4413-8ea5-383c8863d8c4",
+          "period_start": "2026-08-01",
+          "period_end": "2026-08-31",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        },
+        {
+          "id": "d2b934e7-4a63-4fa6-bce9-8398fb26f694",
+          "period_start": "2026-07-01",
+          "period_end": "2026-07-31",
+          "status": "posted",
+          "gross_linehaul_cents": "5443200",
+          "accessorial_pass_through_cents": "0",
+          "contractor_compensation_cents": "4354560",
+          "total_deductions_cents": "522547",
+          "net_settlement_cents": "3832013",
+          "line_count": "0",
+          "freight_count": "0"
+        }
+      ]
+    },
+    {
+      "name": "escrow_contractor_ledger_reconciliation",
+      "rowCount": 40,
+      "rows": [
+        {
+          "contractor_id": "c509b2cb-aa00-488e-aa1c-2b5c5b45acd3",
+          "legal_name": "Canonical Escrow Regression 51d7e5f8",
+          "transaction_count": "3",
+          "security_principal_cents": "1000000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-01",
+          "last_transaction_date": "2026-04-05",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "7b0587f5-3ad5-485c-8ec2-acfbec3bd5d6",
+          "legal_name": "Escrow Canonical 1fcf6ce5",
+          "transaction_count": "3",
+          "security_principal_cents": "1000000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-12-01",
+          "last_transaction_date": "2026-12-03",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "e512d857-b912-46cc-bb1a-88f7f5065515",
+          "legal_name": "Escrow Canonical 2aa67b5c",
+          "transaction_count": "3",
+          "security_principal_cents": "1000000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-12-01",
+          "last_transaction_date": "2026-12-03",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "9d5d3309-d744-4e40-9c70-df34bb598ceb",
+          "legal_name": "Escrow Canonical 45e773a4",
+          "transaction_count": "3",
+          "security_principal_cents": "1000000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-12-01",
+          "last_transaction_date": "2026-12-03",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "70fe7ca8-6486-4f7a-8077-fb28a555bc5f",
+          "legal_name": "Escrow Canonical 923fe137",
+          "transaction_count": "3",
+          "security_principal_cents": "1000000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-12-01",
+          "last_transaction_date": "2026-12-03",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "fff09a22-3b89-48c3-b054-1efeb26e34a6",
+          "legal_name": "Escrow Contiguous 8b362cd8",
+          "transaction_count": "0",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": null,
+          "last_transaction_date": null,
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "3091eebe-1c3e-4854-9904-9cdb050842d0",
+          "legal_name": "Escrow Gate 2497bdfd",
+          "transaction_count": "0",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": null,
+          "last_transaction_date": null,
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "56205d8c-935a-42b2-afea-6e88cd96146e",
+          "legal_name": "Escrow Gate 5736822a",
+          "transaction_count": "0",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": null,
+          "last_transaction_date": null,
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "bbc5859b-f254-47cc-b1c0-3cb3748b795f",
+          "legal_name": "Escrow Gate b7bdd8f4",
+          "transaction_count": "0",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": null,
+          "last_transaction_date": null,
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "254b1be9-8ba1-4f22-a700-e382a69f68dc",
+          "legal_name": "Escrow Gate b846010d",
+          "transaction_count": "0",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": null,
+          "last_transaction_date": null,
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "5007ca5c-8454-4542-8d42-9fe300f979cd",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "transaction_count": "34",
+          "security_principal_cents": "1020000",
+          "gl_security_principal_cents": "1020000",
+          "maintenance_principal_cents": "20000",
+          "gl_maintenance_principal_cents": "20000",
+          "tire_principal_cents": "8000",
+          "gl_tire_principal_cents": "8000",
+          "interest_cents": "77733",
+          "gl_interest_cents": "77733",
+          "first_transaction_date": "2026-01-01",
+          "last_transaction_date": "2027-07-12",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "b50d6deb-63e4-4281-8eb2-eb078464bf85",
+          "legal_name": "Synthetic Contractor 2 LLC",
+          "transaction_count": "30",
+          "security_principal_cents": "20000",
+          "gl_security_principal_cents": "20000",
+          "maintenance_principal_cents": "20000",
+          "gl_maintenance_principal_cents": "20000",
+          "tire_principal_cents": "8000",
+          "gl_tire_principal_cents": "8000",
+          "interest_cents": "1336",
+          "gl_interest_cents": "1336",
+          "first_transaction_date": "2026-01-11",
+          "last_transaction_date": "2027-06-07",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "b20ecc8e-d0d2-42f7-9fdc-f4714d9d1d0d",
+          "legal_name": "Synthetic Contractor 3 LLC",
+          "transaction_count": "29",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "20000",
+          "gl_maintenance_principal_cents": "20000",
+          "tire_principal_cents": "8000",
+          "gl_tire_principal_cents": "8000",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-11",
+          "last_transaction_date": "2026-07-15",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "c287ff12-450a-4904-953d-fb15c3e7f40b",
+          "legal_name": "Synthetic Contractor 4 LLC",
+          "transaction_count": "19",
+          "security_principal_cents": "15000",
+          "gl_security_principal_cents": "15000",
+          "maintenance_principal_cents": "5000",
+          "gl_maintenance_principal_cents": "5000",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "152",
+          "gl_interest_cents": "152",
+          "first_transaction_date": "2026-01-11",
+          "last_transaction_date": "2026-04-05",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "fcc8f097-444a-4dbb-8195-d78b6ccbd8f6",
+          "legal_name": "Synthetic Contractor 5 LLC",
+          "transaction_count": "33",
+          "security_principal_cents": "20000",
+          "gl_security_principal_cents": "20000",
+          "maintenance_principal_cents": "20000",
+          "gl_maintenance_principal_cents": "20000",
+          "tire_principal_cents": "8000",
+          "gl_tire_principal_cents": "8000",
+          "interest_cents": "1990",
+          "gl_interest_cents": "1990",
+          "first_transaction_date": "2026-01-11",
+          "last_transaction_date": "2028-02-01",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "b1ec9342-b280-4276-a466-1ee09c4367a4",
+          "legal_name": "Synthetic Escrow Boundary Contractor d49575ad",
+          "transaction_count": "3",
+          "security_principal_cents": "100000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "471af542-ddbb-4821-a167-00182ace4d5c",
+          "legal_name": "Synthetic Interest Netting Contractor 569cf084",
+          "transaction_count": "5",
+          "security_principal_cents": "365000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2025-12-01",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "370b8a8d-bcfd-4e8b-a2de-1f17b8b30611",
+          "legal_name": "Synthetic Interest Netting Contractor b7fbea68",
+          "transaction_count": "6",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2025-12-01",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "01844314-6620-459d-ad8e-6c6f02ecccc7",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 05799c61",
+          "transaction_count": "2",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "75000",
+          "gl_maintenance_principal_cents": "-25000",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-02-10",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "4aa6b9aa-bdff-4190-9617-2d882722c775",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 0ebc893c",
+          "transaction_count": "3",
+          "security_principal_cents": "100000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "d6adb990-6fc6-483c-8641-e93c321ba21d",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 2351deac",
+          "transaction_count": "3",
+          "security_principal_cents": "100000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "febab9fe-e069-46fd-ae95-501ee9ccaba8",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 2a6c4530",
+          "transaction_count": "3",
+          "security_principal_cents": "100000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "99b59591-6eb1-4ccc-bd0a-e5e55d1d5c06",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 315153ed",
+          "transaction_count": "2",
+          "security_principal_cents": "90000",
+          "gl_security_principal_cents": "-10000",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-01-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "17168fb5-e1a8-4c26-807d-eb3b502b88e9",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 32405867",
+          "transaction_count": "3",
+          "security_principal_cents": "100000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "e77f7b13-ac03-4093-ba33-341e9c105146",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 4f610f9a",
+          "transaction_count": "3",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "100000",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "3d79cefb-24db-496d-99a6-f7b6a4565133",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 6552c907",
+          "transaction_count": "1",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "100000",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-01-05",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "11d45d3c-862c-4909-b939-ae60caca2745",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 6552c907-security",
+          "transaction_count": "1",
+          "security_principal_cents": "100000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-01-05",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "54e4f8fa-0727-4bb4-9249-1e4ae2187cee",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 7d87a3c4",
+          "transaction_count": "3",
+          "security_principal_cents": "100000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "4d570be6-f970-4972-bb41-5b6831d16732",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 875886a3",
+          "transaction_count": "2",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "30000",
+          "gl_maintenance_principal_cents": "-70000",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-02-10",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "090bb157-e4a3-42bf-acbc-ed4b2b19a5fd",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor 8c3910a0",
+          "transaction_count": "2",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "75000",
+          "gl_maintenance_principal_cents": "-25000",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-02-10",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "d6d8c798-6fa0-4db5-b70d-03592eefa648",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor a651b4e7",
+          "transaction_count": "2",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "75000",
+          "gl_maintenance_principal_cents": "-25000",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-02-10",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "11fa1dd2-5d7c-4e5f-b6ae-17de96c77640",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor b038258d",
+          "transaction_count": "3",
+          "security_principal_cents": "100000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "730da035-e731-4202-b2ea-2ee0b6e9ce46",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor b134f878",
+          "transaction_count": "1",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "100000",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-01-05",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "eb43b7e1-fca9-45fa-bfa2-4722af3e58ae",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor b134f878-security",
+          "transaction_count": "1",
+          "security_principal_cents": "100000",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-01-05",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "bcc35262-41d2-4045-be2a-8f8a697fe0e0",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor c31c5dab",
+          "transaction_count": "2",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "30000",
+          "gl_maintenance_principal_cents": "-70000",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-02-10",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "770f040b-9fd7-4173-94e0-eaf18e30fce2",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor cf33c17f",
+          "transaction_count": "2",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "75000",
+          "gl_maintenance_principal_cents": "-25000",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-02-10",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "4ba9867e-6887-49d1-b8f2-f3189d32eb80",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor d25f8c67",
+          "transaction_count": "2",
+          "security_principal_cents": "90000",
+          "gl_security_principal_cents": "-10000",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-01-15",
+          "security_principal_mismatch": true,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "3c12fa12-83da-4b5d-8e1a-a8d7cb20443a",
+          "legal_name": "Synthetic Maintenance Disbursement Contractor e27fa106",
+          "transaction_count": "3",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "100000",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-01-05",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": true,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "43e77646-74f6-41c6-a14b-18af59bd6611",
+          "legal_name": "Synthetic RR-061 Contractor 03c69fb2",
+          "transaction_count": "1",
+          "security_principal_cents": "5000",
+          "gl_security_principal_cents": "5000",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-12-15",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        },
+        {
+          "contractor_id": "a8e19067-0a32-4807-98c8-552c38c98322",
+          "legal_name": "Synthetic RR-061 Contractor b71a8482",
+          "transaction_count": "2",
+          "security_principal_cents": "0",
+          "gl_security_principal_cents": "0",
+          "maintenance_principal_cents": "0",
+          "gl_maintenance_principal_cents": "0",
+          "tire_principal_cents": "0",
+          "gl_tire_principal_cents": "0",
+          "interest_cents": "0",
+          "gl_interest_cents": "0",
+          "first_transaction_date": "2026-12-15",
+          "last_transaction_date": "2026-12-15",
+          "security_principal_mismatch": false,
+          "maintenance_principal_mismatch": false,
+          "tire_principal_mismatch": false,
+          "interest_mismatch": false
+        }
+      ]
+    },
+    {
+      "name": "escrow_contractor_ledger_reconciliation_summary",
+      "rowCount": 1,
+      "rows": [
+        {
+          "contractors_with_accounts": "40",
+          "security_principal_mismatches": "17",
+          "maintenance_principal_mismatches": "10",
+          "tire_principal_mismatches": "0",
+          "interest_mismatches": "0",
+          "lifecycle_scoped_contractors": "5",
+          "lifecycle_scoped_mismatches": "0"
+        }
+      ]
+    },
+    {
+      "name": "escrow_transaction_integrity",
+      "rowCount": 1,
+      "rows": [
+        {
+          "transactions": "221",
+          "accounts_with_transactions": "44",
+          "sequence_gaps": "0",
+          "principal_effect_cents": "8402000",
+          "interest_effect_cents": "81211",
+          "sign_rule_violations": "0",
+          "daily_balance_rows": "200"
+        }
+      ]
+    },
+    {
+      "name": "escrow_daily_balance_reconciliation",
+      "rowCount": 1,
+      "rows": [
+        {
+          "daily_balance_rows": "200",
+          "matching_rows": "200",
+          "mismatched_rows": "0"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_distribution",
+      "rowCount": 1,
+      "rows": [
+        {
+          "latest_period_end": "2026-11-30",
+          "snapshots": "30",
+          "distinct_final_scores": "28",
+          "distinct_grades": "6",
+          "min_final_score": "59.000000",
+          "max_final_score": "98.291623",
+          "avg_final_score": "89.6547",
+          "stddev_final_score": "7.9940",
+          "min_coverage": "55.0000",
+          "max_coverage": "100.0000"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_rating_distribution",
+      "rowCount": 7,
+      "rows": [
+        {
+          "rating_status": "insufficient_data",
+          "grade": "A",
+          "snapshots": "1"
+        },
+        {
+          "rating_status": "safety_review_required",
+          "grade": "F",
+          "snapshots": "1"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "A",
+          "snapshots": "19"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "A+",
+          "snapshots": "1"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "B",
+          "snapshots": "6"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "C",
+          "snapshots": "1"
+        },
+        {
+          "rating_status": "standard",
+          "grade": "D",
+          "snapshots": "1"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_window_check",
+      "rowCount": 1,
+      "rows": [
+        {
+          "rolling90_snapshots": "360",
+          "unexpected_period_starts": "0",
+          "non_month_end_period_ends": "0",
+          "min_period_start": "2025-10-01",
+          "max_period_end": "2026-11-30",
+          "distinct_period_ends": "12",
+          "distinct_contractors": "30"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_day_count_distribution",
+      "rowCount": 4,
+      "rows": [
+        {
+          "inclusive_day_count": "89",
+          "period_ends": "1",
+          "snapshots": "30"
+        },
+        {
+          "inclusive_day_count": "90",
+          "period_ends": "2",
+          "snapshots": "60"
+        },
+        {
+          "inclusive_day_count": "91",
+          "period_ends": "2",
+          "snapshots": "60"
+        },
+        {
+          "inclusive_day_count": "92",
+          "period_ends": "7",
+          "snapshots": "210"
+        }
+      ]
+    },
+    {
+      "name": "performance_rolling90_latest_source_month_population",
+      "rowCount": 1,
+      "rows": [
+        {
+          "source_month_count": "3",
+          "metric_results": "660",
+          "snapshots": "30"
+        }
+      ]
+    },
+    {
+      "name": "performance_settlement_gross_variability",
+      "rowCount": 3,
+      "rows": [
+        {
+          "distinct_gross_values": "1",
+          "contractors": "26",
+          "avg_statements": "11.62",
+          "avg_gross_range_cents": "0.00",
+          "avg_distinct_compensation_values": "1.00",
+          "avg_distinct_deduction_values": "1.00"
+        },
+        {
+          "distinct_gross_values": "12",
+          "contractors": "2",
+          "avg_statements": "12.00",
+          "avg_gross_range_cents": "1310400.00",
+          "avg_distinct_compensation_values": "12.00",
+          "avg_distinct_deduction_values": "12.00"
+        },
+        {
+          "distinct_gross_values": "2",
+          "contractors": "1",
+          "avg_statements": "12.00",
+          "avg_gross_range_cents": "2256000.00",
+          "avg_distinct_compensation_values": "2.00",
+          "avg_distinct_deduction_values": "2.00"
+        }
+      ]
+    },
+    {
+      "name": "performance_exposure_distribution",
+      "rowCount": 4,
+      "rows": [
+        {
+          "exposure_type": "completed_loads",
+          "rows": "360",
+          "distinct_values": "6",
+          "min_value": "0.000000",
+          "avg_value": "11.1833",
+          "max_value": "13.000000"
+        },
+        {
+          "exposure_type": "driving_hours",
+          "rows": "360",
+          "distinct_values": "17",
+          "min_value": "0.000000",
+          "avg_value": "228.9111",
+          "max_value": "259.000000"
+        },
+        {
+          "exposure_type": "monitored_miles",
+          "rows": "360",
+          "distinct_values": "17",
+          "min_value": "0.000000",
+          "avg_value": "8697.6667",
+          "max_value": "9840.000000"
+        },
+        {
+          "exposure_type": "payment_obligations",
+          "rows": "360",
+          "distinct_values": "2",
+          "min_value": "0.000000",
+          "avg_value": "3.8889",
+          "max_value": "4.000000"
+        }
+      ]
+    },
+    {
+      "name": "performance_metric_rate_distribution",
+      "rowCount": 10,
+      "rows": [
+        {
+          "metric_code": "accepted_commitment_fulfillment_rate",
+          "rows": "350",
+          "min_rate_percent": "98.0000",
+          "avg_rate_percent": "98.0000",
+          "max_rate_percent": "98.0000",
+          "distinct_rounded_values": "1"
+        },
+        {
+          "metric_code": "cargo_securement_compliance_rate",
+          "rows": "350",
+          "min_rate_percent": "88.0000",
+          "avg_rate_percent": "97.7943",
+          "max_rate_percent": "100.0000",
+          "distinct_rounded_values": "3"
+        },
+        {
+          "metric_code": "controllable_deadhead_rate",
+          "rows": "350",
+          "min_rate_percent": "8.0000",
+          "avg_rate_percent": "11.4457",
+          "max_rate_percent": "19.0000",
+          "distinct_rounded_values": "7"
+        },
+        {
+          "metric_code": "inspection_compliance_rate",
+          "rows": "350",
+          "min_rate_percent": "78.0000",
+          "avg_rate_percent": "96.1429",
+          "max_rate_percent": "100.0000",
+          "distinct_rounded_values": "28"
+        },
+        {
+          "metric_code": "logs_document_completion_rate",
+          "rows": "350",
+          "min_rate_percent": "98.0000",
+          "avg_rate_percent": "98.0000",
+          "max_rate_percent": "98.0000",
+          "distinct_rounded_values": "1"
+        },
+        {
+          "metric_code": "maintenance_defect_reporting_rate",
+          "rows": "350",
+          "min_rate_percent": "82.0000",
+          "avg_rate_percent": "97.4514",
+          "max_rate_percent": "98.0000",
+          "distinct_rounded_values": "2"
+        },
+        {
+          "metric_code": "material_overdue_balance_rate",
+          "rows": "350",
+          "min_rate_percent": "0.0000",
+          "avg_rate_percent": "1.5429",
+          "max_rate_percent": "35.0000",
+          "distinct_rounded_values": "13"
+        },
+        {
+          "metric_code": "on_time_pickup_delivery_rate",
+          "rows": "350",
+          "min_rate_percent": "76.0000",
+          "avg_rate_percent": "94.9886",
+          "max_rate_percent": "99.0000",
+          "distinct_rounded_values": "27"
+        },
+        {
+          "metric_code": "payment_timeliness_rate",
+          "rows": "350",
+          "min_rate_percent": "0.0000",
+          "avg_rate_percent": "90.9543",
+          "max_rate_percent": "100.0000",
+          "distinct_rounded_values": "30"
+        },
+        {
+          "metric_code": "qualification_training_completion_rate",
+          "rows": "350",
+          "min_rate_percent": "100.0000",
+          "avg_rate_percent": "100.0000",
+          "max_rate_percent": "100.0000",
+          "distinct_rounded_values": "1"
+        }
+      ]
+    },
+    {
+      "name": "freight_transaction_realism",
+      "rowCount": 1,
+      "rows": [
+        {
+          "freight_transactions": "122",
+          "contractors": "70",
+          "unsettled_or_unlinked_rows": "43",
+          "nonpositive_loaded_miles_rows": "0",
+          "min_linehaul_rpm": "0.2427",
+          "avg_linehaul_rpm": "3.1716",
+          "max_linehaul_rpm": "8.4317",
+          "min_loaded_miles": "468.10",
+          "avg_loaded_miles": "2243.48",
+          "max_loaded_miles": "2496.00"
+        }
+      ]
+    },
+    {
+      "name": "flatbed_load_offer_realism",
+      "rowCount": 1,
+      "rows": [
+        {
+          "load_offers": "720",
+          "tarping_required_rows": "720",
+          "distinct_commodities": "1",
+          "min_loaded_miles": "950.00",
+          "avg_loaded_miles": "975.00",
+          "max_loaded_miles": "1000.00",
+          "min_loaded_rpm": "13.6842",
+          "avg_loaded_rpm": "13.8421",
+          "max_loaded_rpm": "14.0000"
+        }
+      ]
+    },
+    {
+      "name": "flatbed_load_offer_response_distribution",
+      "rowCount": 3,
+      "rows": [
+        {
+          "response_status": "accepted",
+          "outcome_status": "completed",
+          "offers": "696",
+          "freight_rate_cents": "938400000",
+          "contractors": "30",
+          "commodities": "1"
+        },
+        {
+          "response_status": "declined",
+          "outcome_status": "pending",
+          "offers": "12",
+          "freight_rate_cents": "16800000",
+          "contractors": "1",
+          "commodities": "1"
+        },
+        {
+          "response_status": "safety_refusal",
+          "outcome_status": "excluded",
+          "offers": "12",
+          "freight_rate_cents": "16800000",
+          "contractors": "1",
+          "commodities": "1"
+        }
+      ]
+    },
+    {
+      "name": "future_dated_financial_rows",
+      "rowCount": 1,
+      "rows": [
+        {
+          "audit_current_date": "2026-12-15",
+          "future_settlement_statements": "0",
+          "future_journal_entries": "99",
+          "future_escrow_transactions": "13",
+          "future_freight_transactions": "0"
+        }
+      ]
+    },
+    {
+      "name": "dashboard_settlement_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "statements": "399",
+          "freight": "1649122400",
+          "compensation": "1319476220",
+          "net": "1159275394",
+          "negative": "3",
+          "ytd_freight": "1516066400",
+          "month_freight": "650000"
+        }
+      ]
+    },
+    {
+      "name": "reports_settlement_control",
+      "rowCount": 4,
+      "rows": [
+        {
+          "status": "approved",
+          "statements": "7",
+          "linehaul": "4550000",
+          "compensation": "3503500",
+          "deductions": "777721",
+          "net": "2725779"
+        },
+        {
+          "status": "corrected",
+          "statements": "4",
+          "linehaul": "3200000",
+          "compensation": "2464000",
+          "deductions": "259112",
+          "net": "2204888"
+        },
+        {
+          "status": "draft",
+          "statements": "36",
+          "linehaul": "10150000",
+          "compensation": "7815500",
+          "deductions": "1009841",
+          "net": "6805659"
+        },
+        {
+          "status": "posted",
+          "statements": "399",
+          "linehaul": "1649122400",
+          "compensation": "1319476220",
+          "deductions": "160200826",
+          "net": "1159275394"
+        }
+      ]
+    },
+    {
+      "name": "dashboard_escrow_control",
+      "rowCount": 3,
+      "rows": [
+        {
+          "account_type": "maintenance_reserve",
+          "balance": "845000"
+        },
+        {
+          "account_type": "security_escrow",
+          "balance": "7606211"
+        },
+        {
+          "account_type": "tire_reserve",
+          "balance": "32000"
+        }
+      ]
+    },
+    {
+      "name": "reports_escrow_control",
+      "rowCount": 3,
+      "rows": [
+        {
+          "account_type": "maintenance_reserve",
+          "accounts": "15",
+          "principal": "845000",
+          "interest": "0"
+        },
+        {
+          "account_type": "security_escrow",
+          "accounts": "30",
+          "principal": "7525000",
+          "interest": "81211"
+        },
+        {
+          "account_type": "tire_reserve",
+          "accounts": "5",
+          "principal": "32000",
+          "interest": "0"
+        }
+      ]
+    },
+    {
+      "name": "general_ledger_export_control",
+      "rowCount": 1,
+      "rows": [
+        {
+          "export_rows": "2375",
+          "export_debit_cents": "1459465216",
+          "export_credit_cents": "1459465216",
+          "all_rows": "2375",
+          "all_debits": "1459465216",
+          "all_credits": "1459465216",
+          "export_covers_all_rows": true
+        }
+      ]
+    },
+    {
+      "name": "posting_source_breakdown",
+      "rowCount": 19,
+      "rows": [
+        {
+          "source_type": "ancillary_revenue_recognition",
+          "status": "posted",
+          "batches": "4",
+          "entries": "4",
+          "lines": "8",
+          "debit_cents": "10000",
+          "credit_cents": "10000"
+        },
+        {
+          "source_type": "equipment_group_auction_acquisition",
+          "status": "posted",
+          "batches": "5",
+          "entries": "5",
+          "lines": "10",
+          "debit_cents": "24304800",
+          "credit_cents": "24304800"
+        },
+        {
+          "source_type": "equipment_group_in_house_financing",
+          "status": "posted",
+          "batches": "172",
+          "entries": "172",
+          "lines": "357",
+          "debit_cents": "34560007",
+          "credit_cents": "34560007"
+        },
+        {
+          "source_type": "equipment_group_in_house_financing_origination",
+          "status": "posted",
+          "batches": "5",
+          "entries": "5",
+          "lines": "20",
+          "debit_cents": "53944800",
+          "credit_cents": "53944800"
+        },
+        {
+          "source_type": "equipment_group_in_house_financing_payment",
+          "status": "posted",
+          "batches": "223",
+          "entries": "223",
+          "lines": "446",
+          "debit_cents": "20490000",
+          "credit_cents": "20490000"
+        },
+        {
+          "source_type": "escrow_cash_disbursement",
+          "status": "posted",
+          "batches": "22",
+          "entries": "22",
+          "lines": "44",
+          "debit_cents": "389000",
+          "credit_cents": "389000"
+        },
+        {
+          "source_type": "escrow_cash_disbursement_reversal",
+          "status": "posted",
+          "batches": "12",
+          "entries": "12",
+          "lines": "24",
+          "debit_cents": "119000",
+          "credit_cents": "119000"
+        },
+        {
+          "source_type": "escrow_interest_accrual",
+          "status": "posted",
+          "batches": "26",
+          "entries": "26",
+          "lines": "52",
+          "debit_cents": "81650",
+          "credit_cents": "81650"
+        },
+        {
+          "source_type": "escrow_interest_payment",
+          "status": "posted",
+          "batches": "1",
+          "entries": "1",
+          "lines": "2",
+          "debit_cents": "439",
+          "credit_cents": "439"
+        },
+        {
+          "source_type": "escrow_opening_balance",
+          "status": "posted",
+          "batches": "3",
+          "entries": "3",
+          "lines": "6",
+          "debit_cents": "1020000",
+          "credit_cents": "1020000"
+        },
+        {
+          "source_type": "escrow_refund",
+          "status": "posted",
+          "batches": "2",
+          "entries": "2",
+          "lines": "4",
+          "debit_cents": "25000",
+          "credit_cents": "25000"
+        },
+        {
+          "source_type": "maintenance_reserve_disbursement",
+          "status": "posted",
+          "batches": "1",
+          "entries": "1",
+          "lines": "2",
+          "debit_cents": "15000",
+          "credit_cents": "15000"
+        },
+        {
+          "source_type": "settlement",
+          "status": "posted",
+          "batches": "397",
+          "entries": "397",
+          "lines": "1331",
+          "debit_cents": "1321971220",
+          "credit_cents": "1321971220"
+        },
+        {
+          "source_type": "settlement_reversal",
+          "status": "posted",
+          "batches": "4",
+          "entries": "4",
+          "lines": "15",
+          "debit_cents": "2464000",
+          "credit_cents": "2464000"
+        },
+        {
+          "source_type": "synthetic_link_validation",
+          "status": "draft",
+          "batches": "3",
+          "entries": "3",
+          "lines": "6",
+          "debit_cents": "300",
+          "credit_cents": "300"
+        },
+        {
+          "source_type": "test",
+          "status": "approved",
+          "batches": "1",
+          "entries": "0",
+          "lines": "0",
+          "debit_cents": "0",
+          "credit_cents": "0"
+        },
+        {
+          "source_type": "test",
+          "status": "posted",
+          "batches": "16",
+          "entries": "16",
+          "lines": "32",
+          "debit_cents": "62000",
+          "credit_cents": "62000"
+        },
+        {
+          "source_type": "test",
+          "status": "prepared",
+          "batches": "4",
+          "entries": "0",
+          "lines": "0",
+          "debit_cents": "0",
+          "credit_cents": "0"
+        },
+        {
+          "source_type": "test_reversal",
+          "status": "approved",
+          "batches": "4",
+          "entries": "8",
+          "lines": "16",
+          "debit_cents": "8000",
+          "credit_cents": "8000"
+        }
+      ]
+    }
+  ]
+}

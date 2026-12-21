@@ -1,0 +1,40 @@
+{
+  "schema": "ci-doctor/ivc-artifact-root-failed-review-anomaly-diagnosis/v1",
+  "generatedAt": "2026-12-18T11:22:00Z",
+  "author": "ci-doctor",
+  "anomalyId": "AW-VALIDATION-IVC-ARTIFACT-ROOT-HARDENING-FAILED-REVIEW",
+  "candidatePatchSha256": "feab2e61a14fff6074412ba5fc58d798f1776884a323e3eb585eb72f8ed500ae",
+  "conclusion": "scanner-self-reference-false-positive-no-independent-fail-review-located",
+  "citedIntegrationRef": "825a2108bc84b6d9c7db9eb8268ef615d285d8ca",
+  "exactHashReferencesAtCitedRef": [
+    "lane-evidence/anomaly-watcher/anomaly-register.json",
+    "lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.json",
+    "lane-evidence/ci-doctor/ivc-artifact-root-hardening-proposal-2026-12-18.md"
+  ],
+  "anomalyReviewRefs": [
+    "lane-evidence/anomaly-watcher/anomaly-register.json",
+    "lane-evidence/anomaly-watcher/anomaly-register.json"
+  ],
+  "independentReviewLocated": false,
+  "correctCandidateState": {
+    "landed": false,
+    "independentlyReviewed": false,
+    "usableInCertificationMachinery": false,
+    "correctTracker": "AW-VALIDATION-IVC-ARTIFACT-ROOT-HARDENING-REVIEW-PENDING"
+  },
+  "scannerDefect": {
+    "selfOutputNotExcluded": true,
+    "duplicateReviewRefsAccepted": true,
+    "fileWideTokenCooccurrenceUsedAsVerdictEvidence": true,
+    "feedbackLoop": "pending finding writes hash into anomaly register; next scan treats that register plus unrelated FAIL tokens as an independent fail review"
+  },
+  "repairRequirements": [
+    "exclude scanner-produced outputs from independent-review evidence corpora",
+    "deduplicate reviewRefs and reject duplicate citations as independence evidence",
+    "require exact patch citation in structured or proximate review fields",
+    "extract verdict and lane ownership from the same citing artifact rather than file-wide token co-occurrence",
+    "add self-reference positive controls proving pending does not escalate to fabricated failed-review",
+    "preserve fail-closed absence-of-review blocking"
+  ],
+  "recommendedDisposition": "close high failed-review finding as measurement artifact; continue medium review-pending tracking; route scanner heuristic repair through governed post-freeze validation-infrastructure channel"
+}

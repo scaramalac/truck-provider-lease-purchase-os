@@ -4,7 +4,7 @@ Latest reviewed evidence snapshot: `docs/evidence/performance-smoke.json`.
 
 ## Method
 
-`npm run test:performance` measures eight high-volume PostgreSQL access paths after lifecycle-scale synthetic data exists. It runs 20 iterations per query group, analyzes relevant tables first so planner statistics reflect current data, and records row counts plus min/p50/p95/max milliseconds.
+`npm run test:performance` measures eight high-volume PostgreSQL access paths after lifecycle-scale synthetic data exists. It runs 20 serial iterations per query group, refreshes planner statistics through the operations migration credential before measurement (the controlled runtime system role is not expected to own or analyze tables), records tenant-scale row counts plus min/p50/p95/max milliseconds, and repeats each query group through concurrent database connections controlled by `PERFORMANCE_CONCURRENCY` (default 4, maximum 8). Generous regression ceilings are enforced through `PERFORMANCE_MAX_P95_MS` (default 1000ms) and `PERFORMANCE_MAX_CONCURRENT_P95_MS` (default 2000ms); these are smoke-tripwire thresholds, not production performance objectives.
 
 Covered query groups:
 
@@ -17,22 +17,33 @@ Covered query groups:
 7. KPI snapshot retrieval;
 8. ancillary service profitability.
 
-CI runs the same smoke test after two lifecycle simulation passes and uploads the JSON artifact.
+CI runs the same smoke test after two lifecycle simulation passes and uploads the JSON artifact. The artifact now separates serial and concurrent timings and includes the row-count scale under test so reviewers can distinguish a small-fixture measurement from a meaningful concurrency regression.
+
+The default synthetic performance fixture remains 30 contractors over 12 months so regression tests and CI stay deterministic. In a disposable synthetic database, a controlled scale-up drill can seed a larger fixture before running the smoke test:
+
+```bash
+ALLOW_DESTRUCTIVE_RESET=1 npm run db:reset
+npm run db:migrate
+PERFORMANCE_FIXTURE_CONTRACTORS=100 PERFORMANCE_FIXTURE_MONTHS=24 npm run db:seed
+npm run test:performance
+```
+
+`PERFORMANCE_FIXTURE_CONTRACTORS` accepts 30 through 250 and `PERFORMANCE_FIXTURE_MONTHS` accepts 12 through 48. Larger monthly horizons create the needed open synthetic accounting periods before posting fixture settlements. These bounds are fixture-safety rails, not capacity targets; runtimes remain environment-dependent and the drill remains non-production synthetic evidence.
 
 ## Latest local synthetic evidence
 
-| Query group | Rows | p50 | p95 | Max |
-|---|---:|---:|---:|---:|
-| dashboard synthetic master counts | 1 | 3.28ms | 3.67ms | 5.10ms |
-| settlement index list | 50 | 3.43ms | 4.06ms | 4.67ms |
-| journal balance aggregation | 16 | 10.67ms | 10.95ms | 12.11ms |
-| escrow reserve balances | 30 | 2.02ms | 2.11ms | 2.60ms |
-| ownership installment portfolio | 6 | 4.88ms | 5.02ms | 7.43ms |
-| audit search recent events | 100 | 2.44ms | 2.72ms | 3.24ms |
-| KPI snapshot retrieval | 30 | 0.79ms | 1.45ms | 1.77ms |
-| ancillary service profitability | 19 | 8.20ms | 9.08ms | 9.52ms |
+| Query group | Rows | Serial p50 | Serial p95 | Serial max | Concurrent p95 |
+|---|---:|---:|---:|---:|---:|
+| dashboard synthetic master counts | 1 | 4.99ms | 5.32ms | 5.88ms | 13.01ms |
+| settlement index list | 50 | 15.01ms | 15.46ms | 16.36ms | 29.66ms |
+| journal balance aggregation | 12 | 47.45ms | 52.54ms | 58.39ms | 97.45ms |
+| escrow reserve balances | 3 | 1.10ms | 1.37ms | 1.84ms | 1.56ms |
+| ownership installment portfolio | 1 | 3.60ms | 4.28ms | 4.46ms | 7.80ms |
+| audit search recent events | 94 | 2.34ms | 3.12ms | 3.36ms | 4.11ms |
+| KPI snapshot retrieval | 15 | 1.12ms | 1.67ms | 1.75ms | 1.64ms |
+| ancillary service profitability | 25 | 2.22ms | 3.65ms | 4.98ms | 2.62ms |
 
-Before planner statistics/index hardening, the settlement index list measured about 42–44ms p95. After tenant-aware indexes and analysis, the same query group measured about 4.06ms p95 in the snapshot above.
+Before planner statistics/index hardening, the settlement index list measured about 42–44ms p95. An earlier post-hardening local snapshot measured about 4.06ms p95. The evidence above is a newer synthetic fixture with concurrency and scale metadata; compare timings within the same artifact and environment rather than treating cross-environment millisecond differences as a regression benchmark.
 
 ## Index hardening
 
@@ -41,7 +52,7 @@ Migration `0069_performance_indexes.sql` adds tenant-aware indexes for settlemen
 ## Limits
 
 - This is a smoke performance test on lifecycle-scale synthetic data, not production load certification.
-- It does not simulate hundreds/thousands of trucks, multi-year production volume, concurrent user load, network latency, managed-database noise, large document storage, or real integration throughput.
+- It does not simulate hundreds/thousands of trucks, multi-year production volume, mixed concurrent user workloads, concurrent writes/imports/posting, network latency, managed-database noise, large document storage, or real integration throughput. The concurrent probe is per-query read concurrency only.
 - Query timing depends on local VM resources and database cache state.
 - Before pilot, run a production-like load/volume test with projected pilot and scale-up data volumes, concurrent settlement posting, concurrent imports, and large audit/document histories.
 - Continue monitoring planner statistics, index usage, table bloat, autovacuum, lock contention, and slow queries in production-like infrastructure.

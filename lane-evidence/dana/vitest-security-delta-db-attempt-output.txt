@@ -1,0 +1,2387 @@
+$ npx vitest run tests/unit/runtime-actor-identity.test.ts tests/unit/auth-control-plane-foundation.test.ts tests/unit/cut-core-auth-conformance.test.ts tests/unit/admin-users-cut-conformance.test.ts tests/unit/auth-security.test.ts tests/unit/contractor-signing-isolation.test.ts tests/unit/document-access-boundary.test.ts tests/unit/document-upload-idempotency.test.ts tests/unit/signature-webhook-control-plane.test.ts tests/unit/auth-control-plane-forced-rls-migration.test.ts tests/unit/request-system-credential-inventory.test.ts tests/unit/legal-management-rls.test.ts tests/unit/legal-workflow-rls.test.ts tests/unit/signature-rls.test.ts tests/unit/rob-permission-resolvers-rls.test.ts
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ❯ tests/unit/auth-control-plane-foundation.test.ts (11 tests | 11 failed) 1143ms
+   ❯ migration 0225 auth control-plane foundation (11)
+     × has complete per-actor table registry rows and links transitional legacy rows to the named hardening blocker 278ms
+     × fails alignment closed when a future public table has no registry row 95ms
+     × applies representative positive and negative table privileges by actor lane 76ms
+     × verifies bcrypt through governed login functions with generic failures and no returned password hashes 21ms
+     × consumes login challenges once, resolves sessions, and exposes organization access context without token material 32ms
+     × enforces execute-only boundaries for internal and cross-lane functions 342ms
+     × enforces production isolation through an opaque anonymous-attestation function 63ms
+     × replaces and confirms opaque MFA packages monotonically without database-verified TOTP claims 4ms
+     × issues and claims password resets through narrow functions while revoking existing sessions 46ms
+     × issues invitations idempotently and claims one invited credential exactly once 48ms
+     × keeps governed sibling invitations organization-scoped without cross-tenant revocation 44ms
+ ❯ tests/unit/signature-webhook-control-plane.test.ts (10 tests | 10 failed) 786ms
+   ❯ signature webhook control-plane functions (10)
+     × independently validates a matching synthetic webhook and atomically writes event, status, reconciliation, and intake evidence 425ms
+     × rejects invalid signatures, stale timestamps, and malformed bodies without trusting caller verification state 65ms
+     × deduplicates replayed provider event identifiers without inserting duplicate evidence 57ms
+     × enforces quarantine cap atomically and purges only expired nonverified quarantine rows 23ms
+     × consumes fixed-window rate limits through a prehashed key while anonymous runtime has no direct table access 42ms
+     × resolves only approved exact-endpoint synthetic configuration and fails other providers closed 5ms
+     × registers exact migration-owned governed interfaces with anonymous-only execution policy 5ms
+     × resets expired rate windows, isolates independent keys, cleans only expired rows, and preserves atomic concurrent counting 21ms
+     × quarantines oversized webhook bodies without retaining payload bytes 57ms
+     × prevents cross-tenant envelope use and preserves terminal/watermark status progression 37ms
+ ❯ tests/unit/rob-permission-resolvers-rls.test.ts (6 tests | 6 failed) 428ms
+   ❯ 0231 enforcement permission resolvers under forced control-plane RLS (6)
+     × resolves granted and denied permissions truthfully under the management lane 384ms
+     × resolves granted and denied permissions truthfully under the system lane 6ms
+     × denies direct resolver execution under the contractor lane 6ms
+     × denies direct resolver execution under the anonymous lane 4ms
+     × pins resolver ownership, definer flags, pinned search paths, and registry-scoped grants 7ms
+     × executes posting-batch and evidence-reference enforcement chains truthfully under the management lane 8ms
+ ❯ tests/unit/request-system-credential-inventory.test.ts (18 tests | 1 failed | 12 todo) 4167ms
+   ❯ request system-credential extraction inventory (4)
+     × ratchets post-AUTH transitional access invariants for webhook evidence and audit tables 161ms
+ ❯ tests/unit/admin-users-cut-conformance.test.ts (5 tests | 5 failed) 287ms
+   ❯ CUT-admin governed-function behavior conformance (5)
+     × rejects unauthorized invitation issuance before mutation, preserves exact retry behavior, and completes bearer-token claim 182ms
+     × keeps public reset non-mutating, enforces administrative reset authority, and preserves claim/session revocation semantics 11ms
+     × enforces role-assignment permission, privileged-role authority, tenant-scoped revocation, and positive role lifecycle 9ms
+     × rejects unauthorized session revocation before mutation and revokes only the authorized target user sessions 6ms
+     × renders administration session status through the governed inventory function 6ms
+ ❯ tests/unit/auth-security.test.ts (17 tests | 11 failed) 8572ms
+   ❯ authentication and authorization controls (17)
+     × encrypts MFA secrets reversibly without storing plaintext shape 185ms
+     × uses only an explicitly selected active organization membership for session context 107ms
+     × scopes contractor portal identity to the selected organization 58ms
+     × separates contractor permission provenance from management document authority 3ms
+     × first invitation acceptance activates one credential and active accounts cannot accept password-setting invitations 7723ms
+     × scopes sibling invitations by organization without cross-tenant revocation 5ms
+     × does not let a stale invitation reactivate a suspended account 5ms
+     × reuses exact password-reset retries and permits only one unresolved reset token per user 61ms
+     × dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions 100ms
+     × contractor role has no administrative, approval, profitability, or cross-contractor permissions 57ms
+     × financial preparation and approval permissions are distinct 48ms
+ ❯ tests/unit/cut-core-auth-conformance.test.ts (8 tests | 7 failed) 805ms
+   ❯ CUT-core governed authentication conformance (8)
+     × logs in successfully through governed challenge/session creation and stores only the session token hash 308ms
+     × rejects a wrong password generically without setting a cookie and records failure evidence 32ms
+     × rejects wrong MFA, succeeds with a valid step, and rejects replay of the same step 80ms
+     × resolves no expired or revoked session and makes repeat revocation false 81ms
+     × rejects cross-tenant organization selection without mutation and accepts an active membership 60ms
+     × requires password through governed replacement for initial MFA bootstrap material 22ms
+     × proves permission provenance through the governed session access context 48ms
+ ❯ tests/unit/document-upload-idempotency.test.ts (5 tests | 4 failed) 1313ms
+   ❯ document upload idempotency (5)
+     × returns exact concurrent retries without duplicate document records 343ms
+     × rejects key reuse with different document input without a second record 37ms
+     × preserves committed upload identity metadata and keyed rows 32ms
+     × rejects malformed keys and enforces the database uniqueness constraint 25ms
+ ❯ tests/unit/document-access-boundary.test.ts (7 tests | 7 failed) 740ms
+   ❯ document download authorization database boundary (7)
+     × denies hidden, other-contractor, and cross-tenant documents to a contractor at the scoped database boundary 519ms
+     × denies management document access without documents.download even when the row is tenant-visible to RLS 41ms
+     × does not expose another tenant document to management access in the selected tenant 8ms
+     × permits management access only through the tenant that owns the document 9ms
+     × evaluates authorized management access before contractor restrictions for a dual-role user 6ms
+     × does not treat a contractor-origin documents.download grant as management authority 53ms
+     × keeps contractor restrictions for a dual-role user without documents.download 51ms
+ ❯ tests/unit/runtime-actor-identity.test.ts (13 tests | 11 failed) 722ms
+   ❯ role-derived runtime actor identity (13)
+     × derives management actor class from the authenticated role rather than app.actor_type 364ms
+     × derives contractor actor class from the authenticated role rather than app.actor_type 29ms
+     × derives system actor class from the authenticated role rather than app.actor_type 28ms
+     × derives anonymous actor class from the authenticated role rather than app.actor_type 34ms
+     × keeps tenant isolation enforced after a contractor attempts system actor GUC spoofing 15ms
+     × rejects a mismatched pool/credential instead of silently trusting the requested actor lane 23ms
+     × keeps mutable actor GUC reads out of active public functions and policies 25ms
+     × registers four separated runtime actor lanes in the role mapping table 37ms
+     × keeps serving runtime roles free of privilege-escalation role attributes 26ms
+     × expands immutable table privilege policy across all successor actor classes 24ms
+     × refuses to align the migration owner as a serving runtime lane 3ms
+ ❯ tests/unit/contractor-signing-isolation.test.ts (7 tests | 7 failed) 678ms
+   ❯ contractor signing database write isolation (7)
+     × aligns the real contractor role to reviewed evidence-table and controlled-function privileges 227ms
+     × denies anonymous insert, update, and delete privileges on governed evidence and signing tables 48ms
+     × denies direct contractor inserts into unrelated financial and legal evidence tables 235ms
+     × completes a contractor signing package through contractor-scoped controlled functions and freezes completion evidence 28ms
+     × rejects cross-contractor, cross-tenant, wrong-user, wrong-name, and noncontractor completion attempts without consuming the session 38ms
+     × allows exactly one concurrent completion to win the envelope lock 17ms
+     × declines only the owning contractor session and closes the synthetic package atomically 33ms
+ ❯ tests/unit/legal-management-rls.test.ts (3 tests | 3 failed) 180ms
+   ❯ Phase 11 management legal operations under tenant-scoped RLS (3)
+     × creates, countersigns, and cancels a synthetic package without system database privilege 69ms
+     × rejects a management-scoped operation when the envelope belongs to another tenant 48ms
+     × submits and independently verifies manual execution evidence without system database privilege 15ms
+ ❯ tests/unit/auth-control-plane-forced-rls-migration.test.ts (2 tests | 2 failed) 64ms
+   ❯ auth control-plane forced RLS migration (2)
+     × enables and forces RLS with exactly the migration-owner and management reference policies 45ms
+     × records migration-owner role attributes and validates governed definer ownership 6ms
+ ❯ tests/unit/legal-workflow-rls.test.ts (1 test | 1 failed) 387ms
+   ❯ Phase 11 legal workflow contractor RLS isolation (1)
+     × hides internal-only manifest/checklist rows and other contractors workflow records at database level 342ms
+ ❯ tests/unit/signature-rls.test.ts (1 test | 1 failed) 606ms
+   ❯ Phase 11 signature lifecycle RLS isolation (1)
+     × allows only the owning contractor to read package recipients, documents, intent, sessions, and delivery evidence 511ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 87 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/admin-users-cut-conformance.test.ts > CUT-admin governed-function behavior conformance > rejects unauthorized invitation issuance before mutation, preserves exact retry behavior, and completes bearer-token claim
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/admin-users-cut-conformance.test.ts:248:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/82]⎯
+
+ FAIL  tests/unit/admin-users-cut-conformance.test.ts > CUT-admin governed-function behavior conformance > keeps public reset non-mutating, enforces administrative reset authority, and preserves claim/session revocation semantics
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/admin-users-cut-conformance.test.ts:380:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/82]⎯
+
+ FAIL  tests/unit/admin-users-cut-conformance.test.ts > CUT-admin governed-function behavior conformance > enforces role-assignment permission, privileged-role authority, tenant-scoped revocation, and positive role lifecycle
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/admin-users-cut-conformance.test.ts:527:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/82]⎯
+
+ FAIL  tests/unit/admin-users-cut-conformance.test.ts > CUT-admin governed-function behavior conformance > rejects unauthorized session revocation before mutation and revokes only the authorized target user sessions
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/admin-users-cut-conformance.test.ts:679:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/82]⎯
+
+ FAIL  tests/unit/admin-users-cut-conformance.test.ts > CUT-admin governed-function behavior conformance > renders administration session status through the governed inventory function
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/admin-users-cut-conformance.test.ts:750:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-forced-rls-migration.test.ts > auth control-plane forced RLS migration > enables and forces RLS with exactly the migration-owner and management reference policies
+Error: MIGRATION_DATABASE_URL is required for migration-internal catalog evidence
+ ❯ migrationDatabaseUrl tests/unit/auth-control-plane-forced-rls-migration.test.ts:18:19
+     16| function migrationDatabaseUrl() {
+     17|   const url = process.env.MIGRATION_DATABASE_URL;
+     18|   if (!url) throw new Error('MIGRATION_DATABASE_URL is required for mi…
+       |                   ^
+     19|   return url;
+     20| }
+ ❯ tests/unit/auth-control-plane-forced-rls-migration.test.ts:84:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-forced-rls-migration.test.ts > auth control-plane forced RLS migration > records migration-owner role attributes and validates governed definer ownership
+Error: MIGRATION_DATABASE_URL is required for migration-internal catalog evidence
+ ❯ migrationDatabaseUrl tests/unit/auth-control-plane-forced-rls-migration.test.ts:18:19
+     16| function migrationDatabaseUrl() {
+     17|   const url = process.env.MIGRATION_DATABASE_URL;
+     18|   if (!url) throw new Error('MIGRATION_DATABASE_URL is required for mi…
+       |                   ^
+     19|   return url;
+     20| }
+ ❯ tests/unit/auth-control-plane-forced-rls-migration.test.ts:117:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > has complete per-actor table registry rows and links transitional legacy rows to the named hardening blocker
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:97:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > fails alignment closed when a future public table has no registry row
+TypeError: Invalid URL
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:175:7
+    173|     const tableName = `unregistered_table_probe_${suffix()}`;
+    174|     const runtimeRole = decodeURIComponent(
+    175|       new URL(process.env.DATABASE_URL ?? "").username,
+       |       ^
+    176|     );
+    177|     expect(runtimeRole).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > applies representative positive and negative table privileges by actor lane
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:194:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > verifies bcrypt through governed login functions with generic failures and no returned password hashes
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:278:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > consumes login challenges once, resolves sessions, and exposes organization access context without token material
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:332:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces execute-only boundaries for internal and cross-lane functions
+AssertionError: expected [Function] to throw error including 'permission denied for function auth_p…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- permission denied for function auth_password_matches
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:427:6
+    425|     await expect(
+    426|       anonymous(`select public.auth_password_matches('x','y')`),
+    427|     ).rejects.toThrow("permission denied for function auth_password_ma…
+       |      ^
+    428|     await expect(
+    429|       anonymous(`select public.auth_session_user_id($1)`, [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces production isolation through an opaque anonymous-attestation function
+AssertionError: expected '[\n  {\n    "expected": "string",\n  …' to contain 'production authentication isolation c…'
+
+- Expected
++ Received
+
+- production authentication isolation check failed
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:487:36
+    485|     );
+    486|     expect(seededFailure).toBeInstanceOf(Error);
+    487|     expect(seededFailure!.message).toContain(
+       |                                    ^
+    488|       "production authentication isolation check failed",
+    489|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > replaces and confirms opaque MFA packages monotonically without database-verified TOTP claims
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:583:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > issues and claims password resets through narrow functions while revoking existing sessions
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:644:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > issues invitations idempotently and claims one invited credential exactly once
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:681:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/82]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > keeps governed sibling invitations organization-scoped without cross-tenant revocation
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:740:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > encrypts MFA secrets reversibly without storing plaintext shape
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ encryptionKey lib/crypto.ts:17:45
+ ❯ encryptSecret lib/crypto.ts:22:55
+ ❯ tests/unit/auth-security.test.ts:70:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > uses only an explicitly selected active organization membership for session context
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/auth-security.test.ts:83:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > scopes contractor portal identity to the selected organization
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/auth-security.test.ts:112:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > separates contractor permission provenance from management document authority
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/auth-security.test.ts:138:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > first invitation acceptance activates one credential and active accounts cannot accept password-setting invitations
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/auth-security.test.ts:160:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > scopes sibling invitations by organization without cross-tenant revocation
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/auth-security.test.ts:205:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > does not let a stale invitation reactivate a suspended account
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/auth-security.test.ts:246:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > reuses exact password-reset retries and permits only one unresolved reset token per user
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/auth-security.test.ts:272:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ arrangeRolePermissionProbeUser tests/unit/auth-security.test.ts:23:32
+ ❯ tests/unit/auth-security.test.ts:309:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > contractor role has no administrative, approval, profitability, or cross-contractor permissions
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ arrangeRolePermissionProbeUser tests/unit/auth-security.test.ts:23:32
+ ❯ tests/unit/auth-security.test.ts:325:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/82]⎯
+
+ FAIL  tests/unit/auth-security.test.ts > authentication and authorization controls > financial preparation and approval permissions are distinct
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/auth-security.test.ts:355:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/82]⎯
+
+ FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > aligns the real contractor role to reviewed evidence-table and controlled-function privileges
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ contractorDb tests/unit/contractor-signing-isolation.test.ts:80:10
+ ❯ tests/unit/contractor-signing-isolation.test.ts:151:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/82]⎯
+
+ FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > denies anonymous insert, update, and delete privileges on governed evidence and signing tables
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ tests/unit/contractor-signing-isolation.test.ts:265:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/82]⎯
+
+ FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > denies direct contractor inserts into unrelated financial and legal evidence tables
+AssertionError: ancillary_charge_correction_artifacts direct insert: expected [Function] to throw error matching /permission denied/i but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected:
+/permission denied/i
+
++ Received:
+"[
+  {
+    \"expected\": \"string\",
+    \"code\": \"invalid_type\",
+    \"path\": [
+      \"DATABASE_URL\"
+    ],
+    \"message\": \"Invalid input: expected string, received undefined\"
+  },
+  {
+    \"expected\": \"string\",
+    \"code\": \"invalid_type\",
+    \"path\": [
+      \"AUTH_SECRET\"
+    ],
+    \"message\": \"Invalid input: expected string, received undefined\"
+  }
+]"
+
+ ❯ tests/unit/contractor-signing-isolation.test.ts:302:40
+    300|       await expect(contractorDb(context, async (db) => db.query(
+    301|         `insert into ${tableName} select * from ${tableName} limit 0`
+    302|       )), `${tableName} direct insert`).rejects.toThrow(/permission de…
+       |                                        ^
+    303|     }
+    304|     for (const tableName of legitimateContractorInsertTables) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/82]⎯
+
+ FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > completes a contractor signing package through contractor-scoped controlled functions and freezes completion evidence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/contractor-signing-isolation.test.ts:315:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/82]⎯
+
+ FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > rejects cross-contractor, cross-tenant, wrong-user, wrong-name, and noncontractor completion attempts without consuming the session
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/contractor-signing-isolation.test.ts:402:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/82]⎯
+
+ FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > allows exactly one concurrent completion to win the envelope lock
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/contractor-signing-isolation.test.ts:458:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/82]⎯
+
+ FAIL  tests/unit/contractor-signing-isolation.test.ts > contractor signing database write isolation > declines only the owning contractor session and closes the synthetic package atomically
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/contractor-signing-isolation.test.ts:489:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/82]⎯
+
+ FAIL  tests/unit/cut-core-auth-conformance.test.ts > CUT-core governed authentication conformance > logs in successfully through governed challenge/session creation and stores only the session token hash
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ Module.migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createLoginFixture tests/unit/cut-core-auth-conformance.test.ts:56:10
+ ❯ tests/unit/cut-core-auth-conformance.test.ts:96:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/82]⎯
+
+ FAIL  tests/unit/cut-core-auth-conformance.test.ts > CUT-core governed authentication conformance > rejects a wrong password generically without setting a cookie and records failure evidence
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ Module.migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createLoginFixture tests/unit/cut-core-auth-conformance.test.ts:56:10
+ ❯ tests/unit/cut-core-auth-conformance.test.ts:118:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/82]⎯
+
+ FAIL  tests/unit/cut-core-auth-conformance.test.ts > CUT-core governed authentication conformance > rejects wrong MFA, succeeds with a valid step, and rejects replay of the same step
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ Module.migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createLoginFixture tests/unit/cut-core-auth-conformance.test.ts:56:10
+ ❯ tests/unit/cut-core-auth-conformance.test.ts:128:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/82]⎯
+
+ FAIL  tests/unit/cut-core-auth-conformance.test.ts > CUT-core governed authentication conformance > resolves no expired or revoked session and makes repeat revocation false
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ Module.migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createLoginFixture tests/unit/cut-core-auth-conformance.test.ts:56:10
+ ❯ tests/unit/cut-core-auth-conformance.test.ts:147:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/82]⎯
+
+ FAIL  tests/unit/cut-core-auth-conformance.test.ts > CUT-core governed authentication conformance > rejects cross-tenant organization selection without mutation and accepts an active membership
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ Module.migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createLoginFixture tests/unit/cut-core-auth-conformance.test.ts:56:10
+ ❯ tests/unit/cut-core-auth-conformance.test.ts:163:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/82]⎯
+
+ FAIL  tests/unit/cut-core-auth-conformance.test.ts > CUT-core governed authentication conformance > requires password through governed replacement for initial MFA bootstrap material
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ Module.migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createLoginFixture tests/unit/cut-core-auth-conformance.test.ts:56:10
+ ❯ tests/unit/cut-core-auth-conformance.test.ts:201:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/82]⎯
+
+ FAIL  tests/unit/cut-core-auth-conformance.test.ts > CUT-core governed authentication conformance > proves permission provenance through the governed session access context
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ Module.migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createLoginFixture tests/unit/cut-core-auth-conformance.test.ts:56:10
+ ❯ tests/unit/cut-core-auth-conformance.test.ts:241:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/82]⎯
+
+ FAIL  tests/unit/document-access-boundary.test.ts > document download authorization database boundary > denies hidden, other-contractor, and cross-tenant documents to a contractor at the scoped database boundary
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createAccessFixture tests/unit/document-access-boundary.test.ts:29:32
+ ❯ tests/unit/document-access-boundary.test.ts:108:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/82]⎯
+
+ FAIL  tests/unit/document-access-boundary.test.ts > document download authorization database boundary > denies management document access without documents.download even when the row is tenant-visible to RLS
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createAccessFixture tests/unit/document-access-boundary.test.ts:29:32
+ ❯ tests/unit/document-access-boundary.test.ts:125:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/82]⎯
+
+ FAIL  tests/unit/document-access-boundary.test.ts > document download authorization database boundary > does not expose another tenant document to management access in the selected tenant
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createAccessFixture tests/unit/document-access-boundary.test.ts:29:32
+ ❯ tests/unit/document-access-boundary.test.ts:135:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/82]⎯
+
+ FAIL  tests/unit/document-access-boundary.test.ts > document download authorization database boundary > permits management access only through the tenant that owns the document
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createAccessFixture tests/unit/document-access-boundary.test.ts:29:32
+ ❯ tests/unit/document-access-boundary.test.ts:145:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/82]⎯
+
+ FAIL  tests/unit/document-access-boundary.test.ts > document download authorization database boundary > evaluates authorized management access before contractor restrictions for a dual-role user
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createAccessFixture tests/unit/document-access-boundary.test.ts:29:32
+ ❯ tests/unit/document-access-boundary.test.ts:158:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/82]⎯
+
+ FAIL  tests/unit/document-access-boundary.test.ts > document download authorization database boundary > does not treat a contractor-origin documents.download grant as management authority
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createAccessFixture tests/unit/document-access-boundary.test.ts:29:32
+ ❯ tests/unit/document-access-boundary.test.ts:173:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/82]⎯
+
+ FAIL  tests/unit/document-access-boundary.test.ts > document download authorization database boundary > keeps contractor restrictions for a dual-role user without documents.download
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createAccessFixture tests/unit/document-access-boundary.test.ts:29:32
+ ❯ tests/unit/document-access-boundary.test.ts:188:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/82]⎯
+
+ FAIL  tests/unit/document-upload-idempotency.test.ts > document upload idempotency > returns exact concurrent retries without duplicate document records
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ uploadFixture tests/unit/document-upload-idempotency.test.ts:14:10
+ ❯ tests/unit/document-upload-idempotency.test.ts:45:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/82]⎯
+
+ FAIL  tests/unit/document-upload-idempotency.test.ts > document upload idempotency > rejects key reuse with different document input without a second record
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ uploadFixture tests/unit/document-upload-idempotency.test.ts:14:10
+ ❯ tests/unit/document-upload-idempotency.test.ts:75:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/82]⎯
+
+ FAIL  tests/unit/document-upload-idempotency.test.ts > document upload idempotency > preserves committed upload identity metadata and keyed rows
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ uploadFixture tests/unit/document-upload-idempotency.test.ts:14:10
+ ❯ tests/unit/document-upload-idempotency.test.ts:95:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/82]⎯
+
+ FAIL  tests/unit/document-upload-idempotency.test.ts > document upload idempotency > rejects malformed keys and enforces the database uniqueness constraint
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ uploadFixture tests/unit/document-upload-idempotency.test.ts:14:10
+ ❯ tests/unit/document-upload-idempotency.test.ts:129:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/82]⎯
+
+ FAIL  tests/unit/legal-management-rls.test.ts > Phase 11 management legal operations under tenant-scoped RLS > creates, countersigns, and cancels a synthetic package without system database privilege
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-management-rls.test.ts:32:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/82]⎯
+
+ FAIL  tests/unit/legal-management-rls.test.ts > Phase 11 management legal operations under tenant-scoped RLS > rejects a management-scoped operation when the envelope belongs to another tenant
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-management-rls.test.ts:105:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/82]⎯
+
+ FAIL  tests/unit/legal-management-rls.test.ts > Phase 11 management legal operations under tenant-scoped RLS > submits and independently verifies manual execution evidence without system database privilege
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-management-rls.test.ts:133:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/82]⎯
+
+ FAIL  tests/unit/legal-workflow-rls.test.ts > Phase 11 legal workflow contractor RLS isolation > hides internal-only manifest/checklist rows and other contractors workflow records at database level
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/legal-workflow-rls.test.ts:9:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/82]⎯
+
+ FAIL  tests/unit/request-system-credential-inventory.test.ts > request system-credential extraction inventory > ratchets post-AUTH transitional access invariants for webhook evidence and audit tables
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/request-system-credential-inventory.test.ts:150:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/82]⎯
+
+ FAIL  tests/unit/rob-permission-resolvers-rls.test.ts > 0231 enforcement permission resolvers under forced control-plane RLS > resolves granted and denied permissions truthfully under the management lane
+ FAIL  tests/unit/rob-permission-resolvers-rls.test.ts > 0231 enforcement permission resolvers under forced control-plane RLS > resolves granted and denied permissions truthfully under the system lane
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ buildPermissionFixture tests/unit/rob-permission-resolvers-rls.test.ts:10:32
+ ❯ tests/unit/rob-permission-resolvers-rls.test.ts:44:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/82]⎯
+
+ FAIL  tests/unit/rob-permission-resolvers-rls.test.ts > 0231 enforcement permission resolvers under forced control-plane RLS > denies direct resolver execution under the contractor lane
+ FAIL  tests/unit/rob-permission-resolvers-rls.test.ts > 0231 enforcement permission resolvers under forced control-plane RLS > denies direct resolver execution under the anonymous lane
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ buildPermissionFixture tests/unit/rob-permission-resolvers-rls.test.ts:10:32
+ ❯ tests/unit/rob-permission-resolvers-rls.test.ts:91:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/82]⎯
+
+ FAIL  tests/unit/rob-permission-resolvers-rls.test.ts > 0231 enforcement permission resolvers under forced control-plane RLS > pins resolver ownership, definer flags, pinned search paths, and registry-scoped grants
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ migrationOwnerDbClient scripts/fixture-db.ts:125:7
+ ❯ tests/unit/rob-permission-resolvers-rls.test.ts:124:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/82]⎯
+
+ FAIL  tests/unit/rob-permission-resolvers-rls.test.ts > 0231 enforcement permission resolvers under forced control-plane RLS > executes posting-batch and evidence-reference enforcement chains truthfully under the management lane
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ buildPermissionFixture tests/unit/rob-permission-resolvers-rls.test.ts:10:32
+ ❯ tests/unit/rob-permission-resolvers-rls.test.ts:191:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/82]⎯
+
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > derives management actor class from the authenticated role rather than app.actor_type
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > derives contractor actor class from the authenticated role rather than app.actor_type
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > derives system actor class from the authenticated role rather than app.actor_type
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > derives anonymous actor class from the authenticated role rather than app.actor_type
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ tests/unit/runtime-actor-identity.test.ts:15:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/82]⎯
+
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > keeps tenant isolation enforced after a contractor attempts system actor GUC spoofing
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ tests/unit/runtime-actor-identity.test.ts:26:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/82]⎯
+
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > rejects a mismatched pool/credential instead of silently trusting the requested actor lane
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ tests/unit/runtime-actor-identity.test.ts:38:84
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/82]⎯
+
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > keeps mutable actor GUC reads out of active public functions and policies
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/runtime-actor-identity.test.ts:43:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/82]⎯
+
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > registers four separated runtime actor lanes in the role mapping table
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/runtime-actor-identity.test.ts:70:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/82]⎯
+
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > keeps serving runtime roles free of privilege-escalation role attributes
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/runtime-actor-identity.test.ts:86:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/82]⎯
+
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > expands immutable table privilege policy across all successor actor classes
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/runtime-actor-identity.test.ts:108:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/82]⎯
+
+ FAIL  tests/unit/runtime-actor-identity.test.ts > role-derived runtime actor identity > refuses to align the migration owner as a serving runtime lane
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ tests/unit/runtime-actor-identity.test.ts:176:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/82]⎯
+
+ FAIL  tests/unit/signature-rls.test.ts > Phase 11 signature lifecycle RLS isolation > allows only the owning contractor to read package recipients, documents, intent, sessions, and delivery evidence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/signature-rls.test.ts:79:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > independently validates a matching synthetic webhook and atomically writes event, status, reconciliation, and intake evidence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:155:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > rejects invalid signatures, stale timestamps, and malformed bodies without trusting caller verification state
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:197:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > deduplicates replayed provider event identifiers without inserting duplicate evidence
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:241:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > enforces quarantine cap atomically and purges only expired nonverified quarantine rows
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ createIsolatedOrganization tests/unit/signature-webhook-control-plane.test.ts:114:10
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:260:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > consumes fixed-window rate limits through a prehashed key while anonymous runtime has no direct table access
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ anonymousDb tests/unit/signature-webhook-control-plane.test.ts:19:10
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:302:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > resolves only approved exact-endpoint synthetic configuration and fails other providers closed
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:340:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > registers exact migration-owned governed interfaces with anonymous-only execution policy
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:376:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > resets expired rate windows, isolates independent keys, cleans only expired rows, and preserves atomic concurrent counting
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ anonymousDb tests/unit/signature-webhook-control-plane.test.ts:19:10
+ ❯ consume tests/unit/signature-webhook-control-plane.test.ts:428:38
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:433:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > quarantines oversized webhook bodies without retaining payload bytes
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:470:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/82]⎯
+
+ FAIL  tests/unit/signature-webhook-control-plane.test.ts > signature webhook control-plane functions > prevents cross-tenant envelope use and preserves terminal/watermark status progression
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/signature-webhook-control-plane.test.ts:482:40
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/82]⎯
+
+
+ Test Files  15 failed (15)
+      Tests  87 failed | 15 passed | 12 todo (114)
+   Start at  11:15:34
+   Duration  83.56s (import 71%, transform 21%, tests 7%, worker 1%)
+
+    Isolate  15 workers spawned · ~16.27s startup each (spawn + environment, per file)
+             at least ~18.59s faster with isolate: false — reuses workers across files instead of one per file
+
+vitest_rc=1

@@ -1,0 +1,276 @@
+diff --git a/scripts/gate-c-parameter-matrix-scan.ts b/scripts/gate-c-parameter-matrix-scan.ts
+index 16185d4f..f7673460 100644
+--- a/scripts/gate-c-parameter-matrix-scan.ts
++++ b/scripts/gate-c-parameter-matrix-scan.ts
+@@ -46,6 +46,7 @@ export type ParameterMatrixViolation = {
+     | 'unapproved_helper_reference'
+     | 'unresolved_security_input'
+     | 'mutable_security_const'
++    | 'unapproved_security_array_alias'
+     | 'dynamic_code_primitive';
+   helperId: string;
+   file: string;
+@@ -149,24 +150,59 @@ const MUTATING_ARRAY_METHODS = new Set(['push', 'pop', 'shift', 'unshift', 'spli
+ export type ConstCorruptionScan = {
+   mutatedNames: Map<string, number[]>;
+   escapedNames: Map<string, number[]>;
++  aliasPositions: Map<string, number[]>;
+   dynamicCodePrimitives: { line: number; primitive: string }[];
+ };
+ 
+ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>): ConstCorruptionScan {
+   const mutatedNames = new Map<string, number[]>();
+   const escapedNames = new Map<string, number[]>();
++  const aliasPositions = new Map<string, number[]>();
+   const dynamicCodePrimitives: { line: number; primitive: string }[] = [];
+   const note = (map: Map<string, number[]>, name: string, node: ts.Node) => {
+     const lines = map.get(name) ?? [];
+     lines.push(lineOf(source, node.getStart(source)));
+     map.set(name, lines);
+   };
++  // An exact-identifier reference inside an object/array literal is legitimate arrangement input
++  // only when the literal is (transitively) a direct argument of a registered-helper call.
++  const insideExemptCallArgument = (node: ts.Node): boolean => {
++    let current: ts.Node = node;
++    while (current.parent) {
++      const parent: ts.Node = current.parent;
++      if (ts.isCallExpression(parent)) {
++        return parent.arguments.some((argument) => argument === current)
++          && ts.isIdentifier(parent.expression) && exemptCallees.has(parent.expression.text);
++      }
++      if (ts.isObjectLiteralExpression(parent) || ts.isArrayLiteralExpression(parent) || ts.isPropertyAssignment(parent) || ts.isSpreadElement(parent)) {
++        current = parent;
++        continue;
++      }
++      return false;
++    }
++    return false;
++  };
+   const visit = (node: ts.Node) => {
++    // Dynamic-eval prohibition is total and position-independent: any eval identifier reference,
++    // any .eval property access, and any ['eval'] computed access is prohibited in pinned surfaces,
++    // whether in callee position, value position, or rebinding position. This covers direct eval,
++    // sequence-callee indirect eval, globalThis.eval, globalThis['eval'], and eval-capability aliasing
++    // without requiring dataflow — the scanned surface has no legitimate eval use of any shape.
++    if (ts.isIdentifier(node) && node.text === 'eval') {
++      const primitive = node.parent && ts.isPropertyAccessExpression(node.parent) && node.parent.name === node
++        ? 'property-eval'
++        : 'eval-identifier';
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive });
++    }
++    if (ts.isElementAccessExpression(node) && ts.isStringLiteral(node.argumentExpression) && node.argumentExpression.text === 'eval') {
++      dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'computed-eval' });
++    }
+     if (ts.isCallExpression(node)) {
+-      if (ts.isIdentifier(node.expression) && node.expression.text === 'eval') {
+-        dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'eval' });
+-      }
+       const exemptCallee = ts.isIdentifier(node.expression) && exemptCallees.has(node.expression.text);
++      if (ts.isElementAccessExpression(node.expression) && ts.isIdentifier(node.expression.expression)
++        && ts.isStringLiteral(node.expression.argumentExpression) && MUTATING_ARRAY_METHODS.has(node.expression.argumentExpression.text)) {
++        note(mutatedNames, node.expression.expression.text, node);
++      }
+       if (ts.isPropertyAccessExpression(node.expression) && ts.isIdentifier(node.expression.expression) && MUTATING_ARRAY_METHODS.has(node.expression.name.text)) {
+         note(mutatedNames, node.expression.expression.text, node);
+       }
+@@ -204,10 +240,37 @@ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>):
+         note(mutatedNames, target.expression.text, node);
+       }
+     }
++    // Object-identity alias prohibition — scope-invariant by design. Any exact-identifier reference
++    // in an alias-generating position (variable declarator initializer, plain assignment RHS,
++    // object-literal property value, array-literal element) hands out the same object identity and
++    // is prohibited for resolved security arrays regardless of what happens downstream. Because the
++    // prohibition is total, no dataflow or scope tracking is required: there is no legitimate
++    // aliasing use in pinned arrangement surfaces, so every alias position is a violation whether
++    // or not the binding is later mutated. Direct positional arguments to registered helper calls
++    // and security input-object properties inside those calls are exempt (analyzed by the matrix).
++    if (ts.isVariableDeclaration(node) && node.initializer && ts.isIdentifier(node.initializer)) {
++      note(aliasPositions, node.initializer.text, node);
++    }
++    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(node.right)) {
++      note(aliasPositions, node.right.text, node);
++    }
++    if (ts.isPropertyAssignment(node) && ts.isIdentifier(node.initializer) && !insideExemptCallArgument(node)) {
++      note(aliasPositions, node.initializer.text, node);
++    }
++    if (ts.isShorthandPropertyAssignment(node) && !insideExemptCallArgument(node)) {
++      note(aliasPositions, node.name.text, node);
++    }
++    if (ts.isArrayLiteralExpression(node) && !insideExemptCallArgument(node)) {
++      for (const element of node.elements) {
++        if (ts.isIdentifier(element)) {
++          note(aliasPositions, element.text, element);
++        }
++      }
++    }
+     ts.forEachChild(node, visit);
+   };
+   visit(source);
+-  return { mutatedNames, escapedNames, dynamicCodePrimitives };
++  return { mutatedNames, escapedNames, aliasPositions, dynamicCodePrimitives };
+ }
+ 
+ function isFrozenInitializer(expression: ts.Expression): boolean {
+@@ -219,7 +282,7 @@ function isFrozenInitializer(expression: ts.Expression): boolean {
+     && expression.arguments.length === 1;
+ }
+ 
+-type LiteralExtraction = { literals: string[]; static: boolean; mutableConst?: { name: string; lines: number[] } };
++type LiteralExtraction = { literals: string[]; static: boolean; mutableConst?: { name: string; lines: number[]; aliasLines: number[] } };
+ 
+ function extractStringLiterals(
+   expression: ts.Expression,
+@@ -250,12 +313,13 @@ function extractStringLiterals(
+       const mutableLines = corruption
+         ? [...(corruption.mutatedNames.get(expression.text) ?? []), ...(corruption.escapedNames.get(expression.text) ?? [])]
+         : [];
++      const aliasLines = corruption ? (corruption.aliasPositions.get(expression.text) ?? []) : [];
+       const frozen = isFrozenInitializer(binding.declaration.initializer!);
+-      if (mutableLines.length > 0 && !frozen) {
+-        return { literals: [], static: false, mutableConst: { name: expression.text, lines: mutableLines } };
++      if ((mutableLines.length > 0 || aliasLines.length > 0) && !frozen) {
++        return { literals: [], static: false, mutableConst: { name: expression.text, lines: mutableLines, aliasLines } };
+       }
+       if (!binding.isConst) {
+-        return { literals: [], static: false, mutableConst: { name: expression.text, lines: mutableLines } };
++        return { literals: [], static: false, mutableConst: { name: expression.text, lines: mutableLines, aliasLines } };
+       }
+       return extractStringLiterals(binding.declaration.initializer!, source, corruption, depth + 1);
+     }
+@@ -267,7 +331,7 @@ function extractStringLiterals(
+ export type ObservedNonStaticParameter = {
+   parameter: string;
+   expressionSha256: string;
+-  mutableConst?: { name: string; lines: number[] };
++  mutableConst?: { name: string; lines: number[]; aliasLines: number[] };
+ };
+ 
+ export type ObservedCallSite = {
+@@ -496,7 +560,12 @@ export function evaluateArrangementHelperAgainstMatrix(
+       if (exceptionIndex >= 0) {
+         matchedDynamic.add(exceptionIndex);
+       } else if (nonStatic.mutableConst) {
+-        fail('mutable_security_const', site.line, `const array '${nonStatic.mutableConst.name}' resolved in security position is mutated or escapes to unanalyzable code at line(s) ${nonStatic.mutableConst.lines.join(', ')}; the matrix certifies initializer contents, not runtime mutation — indirect permission arrays must be immutable and unshadowed`);
++        if (nonStatic.mutableConst.aliasLines.length > 0) {
++          fail('unapproved_security_array_alias', site.line, `const array '${nonStatic.mutableConst.name}' resolved in security position is aliased by object identity at line(s) ${nonStatic.mutableConst.aliasLines.join(', ')}; aliasing of security arrays is prohibited in pinned arrangement surfaces regardless of downstream use — there is no legitimate alias shape, so no dataflow or scope analysis is required or trusted`);
++        }
++        if (nonStatic.mutableConst.lines.length > 0 || nonStatic.mutableConst.aliasLines.length === 0) {
++          fail('mutable_security_const', site.line, `const array '${nonStatic.mutableConst.name}' resolved in security position is mutated or escapes to unanalyzable code at line(s) ${nonStatic.mutableConst.lines.join(', ')}; the matrix certifies initializer contents, not runtime mutation — indirect permission arrays must be immutable and unshadowed`);
++        }
+       } else if (site.unresolvedInput && nonStatic.parameter === 'input') {
+         fail('unresolved_security_input', site.line, 'input object is not a statically analyzable object literal; hidden security input through IIFE/factory/variable expressions fails closed');
+       } else {
+diff --git a/tests/unit/gate-c-parameter-matrix.test.ts b/tests/unit/gate-c-parameter-matrix.test.ts
+index 1c366271..3a861af0 100644
+--- a/tests/unit/gate-c-parameter-matrix.test.ts
++++ b/tests/unit/gate-c-parameter-matrix.test.ts
+@@ -242,4 +242,108 @@ describe('Gate-C arrangement parameter matrix', () => {
+     const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+     expect(kinds(violations)).toContain('dynamic_code_primitive');
+   });
++
++  it('positive control: indirect eval via sequence-expression callee fails closed', () => {
++    const root = scratchRoot((source) => source + "\n(0, eval)('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('eval');
++  });
++
++  it('positive control: computed globalThis[eval] access fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source + "\nglobalThis['eval']('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('computed-eval');
++  });
++
++  it('positive control: eval capability aliasing fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst indirectEval = eval;\nindirectEval('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: property-eval capability aliasing fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source + "\nconst propertyEval = globalThis.eval;\npropertyEval('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: assignment-alias mutation channel fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "let a;\na = PERMISSIONS;\na.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_alias');
++  });
++
++  it('positive control: object-property alias mutation channel fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const box = { value: PERMISSIONS };\nbox.value.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_alias');
++  });
++
++  it('positive control: shorthand object-property alias fails closed', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const box = { PERMISSIONS };\nbox.PERMISSIONS.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_alias');
++  });
++
++  it('positive control: computed method-access mutation channel fails closed (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "PERMISSIONS['push']('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('mutable_security_const');
++  });
++
++  it('positive control: inner-shadow alias construction fails closed scope-invariantly (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "function shadowingProbe() {\n  const PERMISSIONS = ['local.only'];\n  const PERMISSIONS_ALIAS = PERMISSIONS;\n  PERMISSIONS_ALIAS.push('auth.control_plane.admin');\n}\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_alias');
++  });
++
++  it('positive control: shadowed-alias overwrite construction fails closed scope-invariantly (ci-doctor probe)', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const OUTER_ALIAS = PERMISSIONS;\nfunction shadowingProbe() {\n  const OUTER_ALIAS = ['local.only'];\n  OUTER_ALIAS.push('local.only');\n}\nOUTER_ALIAS.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_alias');
++  });
++
++  it('positive control: globalThis.eval property-access invocation fails closed', () => {
++    const root = scratchRoot((source) => source + "\nglobalThis.eval('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: mutation through an aliased const binding fails closed on the original', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const PERMISSIONS_ALIAS = PERMISSIONS;\nPERMISSIONS_ALIAS.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_alias');
++  });
++
++  it('positive control: transitive alias chains propagate mutation to the root binding', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const PERMISSIONS_ALIAS_ONE = PERMISSIONS;\nconst PERMISSIONS_ALIAS_TWO = PERMISSIONS_ALIAS_ONE;\nPERMISSIONS_ALIAS_TWO.splice(0, 1, 'auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_alias');
++  });
+ });

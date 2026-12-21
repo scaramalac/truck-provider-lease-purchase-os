@@ -1,0 +1,153 @@
+{
+ "hashBasis": "sha256 of committed git blobs (LF-normalized) - verifiable via git show HEAD:<path>; upstream authority: CI artifact 17031067504 of run 49861986625",
+ "supersessionNote": "regenerated after noe 610356f byte-preserving gzip repair of oversize gate-c-report.json (release-tester artifact-policy violation, erratum 2); gate-c-report.json.gz + artifact-meta replace the raw file; uncompressed hash recorded in artifact-meta",
+ "evidenceManifest": {
+  "audit-artifact/artifact-manifest.json": {
+   "sha256": "07151aaa54f41771746bc06a22823cbec5e8577aed08bab9394ca27912cf08c3",
+   "bytes": 5374
+  },
+  "audit-artifact/auth-cut-results.json": {
+   "sha256": "fa0992d70a14da8fe77ad56714201bd19a4656aaf673d3394a4c63621d4fdf4d",
+   "bytes": 3913
+  },
+  "audit-artifact/frontend-performance.json": {
+   "sha256": "dc1a0ba11edfbd4ae0eb69121be27126743f484d993e07043af11ab694dc1dc6",
+   "bytes": 17456
+  },
+  "audit-artifact/functional-route-coverage.json": {
+   "sha256": "de47686afeb8526afa1ce7b2a8a6eb2981da8989f93223a60fa8c321ef8b2795",
+   "bytes": 37038
+  },
+  "audit-artifact/gate-c-report.json.artifact-meta.json": {
+   "sha256": "85a708828def42c0b5fc235c0fbefaac12316e5eeeb3afe51c393b70d805fbf7",
+   "bytes": 508
+  },
+  "audit-artifact/gate-c-report.json.gz": {
+   "sha256": "12fee9fe5737e8716fd1472e2e7c6246c4d50a7f3c22abd9d06315a0889a62b8",
+   "bytes": 343529
+  },
+  "audit-artifact/gate-c-summary.json": {
+   "sha256": "ab184b38ade12f7e343ce416c3dc4f2951f191bbc12a35ef45ad6e1e90d14154",
+   "bytes": 337
+  },
+  "audit-artifact/integration-contracts.json": {
+   "sha256": "fadc5cc7466848e27932c1871b656f19074d473468c2a4322339b857083c95b9",
+   "bytes": 7618
+  },
+  "audit-artifact/migration-manifest.json": {
+   "sha256": "c808847f969e8cc59381576acd278784b8d20bedaafdea1bb6fadd9d167677d3",
+   "bytes": 66563
+  },
+  "audit-artifact/performance-smoke.json": {
+   "sha256": "45db3214cd5629ae032673d62332602f76908d2f8ad1b66017810d354ef31a17",
+   "bytes": 4084
+  },
+  "audit-artifact/phase12-release-candidate-audit.json": {
+   "sha256": "20776f04d5ad4e38ca10eed40fcc6c9df10826830f7d2645dd9505df65739c78",
+   "bytes": 23785
+  },
+  "audit-artifact/phase12-release-candidate-audit.md": {
+   "sha256": "ad3ba3093c9a5ba568c615f93a6e9115d789b91261a717d250accc0d873ded9e",
+   "bytes": 15353
+  },
+  "audit-artifact/request-server-environment.json": {
+   "sha256": "79dd1536cc4bd28b4eb9bbb25eb31c4727a59ee7a545900cf447e28c6f05ce63",
+   "bytes": 2663
+  },
+  "audit-artifact/runtime-conformance-negative-control.json": {
+   "sha256": "dbcbe8d65caba3fdcbcc90f7f94a653d6ccff3633682852dbf1bf9365be6b356",
+   "bytes": 25643
+  },
+  "audit-artifact/runtime-conformance-positive.json": {
+   "sha256": "d038c6a6c90ef545fda8d26607eb7eb2828524cacf7b14030be00f70e373ded9",
+   "bytes": 25136
+  },
+  "audit-artifact/runtime-conformance-scratch-run-summary.json": {
+   "sha256": "7f9ec8c408617c1b6ff35e8998c12a8ff7da3ba18979953b3e355865738a90fd",
+   "bytes": 1996
+  },
+  "audit-artifact/synthetic-lifecycle-evidence.json": {
+   "sha256": "6688a887d7bf6073ec624ee187436bac0d77c70ab7a6c5e331f84ae389de4bdd",
+   "bytes": 23800
+  },
+  "audit-artifact/workflow-step-outcomes.json": {
+   "sha256": "edd5da837639d4b3acdc8c0cc04a838ead12100c47a10b3a36720682ec838410",
+   "bytes": 5912
+  },
+  "ci-gate-ba2726a.json": {
+   "sha256": "4711c341dcc50766b96038e790f0df890c7575ec4077820dfd8752bfc95202b4",
+   "bytes": 13591
+  },
+  "heavy-run-49861986625-steps.json": {
+   "sha256": "7ce713165de6c0cd61fbbeb36315e3b7bc7623f6a6d456f84cf2d73aa3ea94bf",
+   "bytes": 8896
+  },
+  "scorecard-input-summary.json": {
+   "sha256": "a1ee85913352ed1dfb668c815796a4d3514505ea9e8ccc780f4564d3f104c247",
+   "bytes": 4990
+  }
+ },
+ "auditSummary": {
+  "auditGeneratedAt": "2026-12-16T18:02:28.921Z",
+  "gitCommit": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+  "statusCounts": {
+   "pass": 37,
+   "warn": 8,
+   "fail": 0
+  },
+  "traceabilityCounts": {
+   "Implemented but not independently verified": 80,
+   "Awaiting legal or professional approval": 29,
+   "Partially implemented": 54,
+   "Missing": 9,
+   "Blocked by an external dependency": 2,
+   "Awaiting management approval": 1
+  },
+  "routeCoverageSummary": {
+   "totalRoutes": 64,
+   "pageRoutes": 47,
+   "apiRoutes": 17,
+   "directE2eCovered": 55,
+   "responsiveCoveredPages": 23,
+   "mobileCoveredPages": 15,
+   "accessibilityCoveredPages": 22,
+   "errorPathCovered": 28,
+   "routesWithAnyGap": 49
+  },
+  "warnChecks": [
+   {
+    "id": "RTM-002",
+    "summary": "65 requirements are missing, partial or externally blocked"
+   },
+   {
+    "id": "MIG-001",
+    "summary": "Migration numbering has governance hazards requiring normalization before authoritative release evidence"
+   },
+   {
+    "id": "MIG-003",
+    "summary": "Migration approval, lock-risk classification and externally anchored append-only history are not yet implemented"
+   },
+   {
+    "id": "FUNC-002",
+    "summary": "9 routes have no static E2E reference"
+   },
+   {
+    "id": "FUNC-003",
+    "summary": "Responsive or mobile coverage is incomplete across the route inventory"
+   },
+   {
+    "id": "FUNC-004",
+    "summary": "25 pages lack an accessibility-scan reference"
+   },
+   {
+    "id": "FUNC-005",
+    "summary": "36 routes lack an error-path test reference"
+   },
+   {
+    "id": "PERF-001",
+    "summary": "Only smoke-performance evidence is present; required fleet-scale matrix remains incomplete"
+   }
+  ],
+  "failChecks": []
+ }
+}

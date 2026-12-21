@@ -1,0 +1,87 @@
+{
+  "schema": "ci-doctor-gate-c-v7-independent-review-probes/v1",
+  "hostFile": "tests/unit/rob-validation-guards-hardening.test.ts",
+  "matrixEntry": "rob-validation-guards-hardening.createSessionUser",
+  "results": [
+    {
+      "name": "baseline-unmutated",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "direct-eval-positive-control",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "dynamic evaluation primitive 'capability-eval' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "dynamic-import-data-url-literal",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "dynamic-import-variable-node-vm",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "static-node-vm-default-import-runinthiscontext",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "static-node-vm-namespace-import-runinthiscontext",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "process-getbuiltinmodule-node-vm-runinthiscontext",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "process-dlopen-capability-reference",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "object-alias-freeze-tamper",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "array-prototype-push-tamper",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "simple-identifier-computed-read-control",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "dynamic evaluation primitive 'dynamic-computed-access' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "simple-write-position-exemption-control",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    }
+  ]
+}

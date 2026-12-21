@@ -1,0 +1,138 @@
+{
+  "schema": "ci-doctor-scanner-v19-independent-review/v1",
+  "date": "2026-12-17",
+  "reviewer": "ci-doctor",
+  "baseCommit": "cfe40646",
+  "patchArtifact": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v19-2026-12-17.patch",
+  "patchSha256": "76638cb1b02c895a5be4dabe7eda0a8648010290b77e34ba00cc65e70423922b",
+  "verdict": "FAIL-do-not-batch-v19",
+  "mechanicalValidation": {
+    "patchApply": "PASS against cfe40646 working tree",
+    "gitDiffCheck": "PASS",
+    "typecheck": "PASS (exit 0)",
+    "eslint": "PASS (exit 0)",
+    "focusedVitest": "FAIL: 38/39 passed; entrypoint identity POSIX file-URL test fails on Windows host",
+    "fullScan": "FAIL-reproduction-mismatch: exit 1 expected, but findingCount 119 rather than proposal-claimed 6",
+    "fullScanArtifactSha256": "e86c51e53e2a24e7fd79eec8bdf86607569f9539745dd565cf9aa1618dfb17aa",
+    "scanSchema": "product-evidence-dependency-scan/v19",
+    "scanRoot": "C:\\Users\\scara\\lane-work\\ci-doctor",
+    "filesScanned": 498,
+    "findingCount": 119,
+    "topFindingFiles": [
+      [
+        "scripts/generate-gate-c-scan-artifact.ts",
+        10
+      ],
+      [
+        "scripts/scrub-inventory-scan.ts",
+        10
+      ],
+      [
+        "scripts/validation-witness.mjs",
+        9
+      ],
+      [
+        "scripts/assemble-rc-g24-uat-rollup.mjs",
+        8
+      ],
+      [
+        "scripts/release-candidate-audit.ts",
+        8
+      ],
+      [
+        "scripts/integrated-validation-collect.ts",
+        6
+      ],
+      [
+        "scripts/validate-legal-package.ts",
+        6
+      ],
+      [
+        "scripts/validate-rc-g24-uat-rollup.ts",
+        6
+      ],
+      [
+        "tests/helpers/v5-golden-fixtures.ts",
+        6
+      ],
+      [
+        "scripts/run-runtime-conformance-scratch.ts",
+        4
+      ],
+      [
+        "scripts/uat-harness-scan.ts",
+        4
+      ],
+      [
+        "tests/unit/migration-list-sync.test.ts",
+        4
+      ]
+    ]
+  },
+  "blockingFindings": [
+    {
+      "id": "CI-SCAN19-1",
+      "severity": "blocking",
+      "title": "Alias-mediated mutation of a verified node:path module object bypasses lexical provenance",
+      "probeZeroFindingSources": [
+        "const path = require('node:path'); const p = path; Object.assign(p,{join:()=> '/tmp/attacker-controlled/input.json'}); readFileSync(path.join('input.json'),'utf8');",
+        "const path = require('node:path'); const p = path; Reflect.set(p,'join',()=> '/tmp/attacker-controlled/input.json'); readFileSync(path.join('input.json'),'utf8');"
+      ],
+      "control": "direct Object.assign(path, ...) is flagged evidence-opaque-input; aliased Object.assign/Reflect.set produced zero findings",
+      "runtimeCorroboration": "Node 24.15.0 require('node:path') module object is mutable; Object.assign(alias,{join}) changes path.join",
+      "impact": "A producer can mutate the approved transform through a copy of the module object reference and then pass attacker-controlled bytes through the still-approved path.join surface. This is not arbitrary dynamic-code construction; it is direct static aliasing plus a direct static mutation call."
+    },
+    {
+      "id": "CI-SCAN19-2",
+      "severity": "blocking",
+      "title": "Exact-file allowances are host-EOL dependent, making scan results non-reproducible",
+      "evidence": "git ls-files --eol scripts/assemble-rc-g24-uat-rollup.mjs reports i/lf w/crlf in this checkout. The allowance reviewedSha256 26e680dd34d1200e74214a1f277c6501c347441120a71922dd328aad925ce5fc equals the LF-normalized file bytes, while the working-tree CRLF bytes hash to 8e26697802fe134cc2fd26936a65576caa9ee556cb667b326639a0919636790e. The scanner hashes working-tree bytes, so exact-file allowances silently disable on this Windows checkout.",
+      "impact": "The same candidate bytes produce proposal-claimed six findings in an LF environment but 119 findings in the fleet Windows checkout. Certification scan output is therefore host-checkout dependent rather than canon-byte reproducible."
+    },
+    {
+      "id": "CI-SCAN19-3",
+      "severity": "blocking",
+      "title": "Focused entrypoint test is not host-portable and fails on Windows",
+      "evidence": "fileURLToPath('file:///repo/scripts/evidence%20dependency-scan.ts') throws ERR_INVALID_FILE_URL_PATH on Windows because the POSIX-form URL path is not an absolute Windows file URL path; evidenceDependencyScanEntrypoint catches and returns false, so the first positive assertion fails.",
+      "impact": "The candidate cannot reproduce its own claimed 39/39 focused control suite on the fleet host."
+    }
+  ],
+  "probeArtifact": {
+    "file": "lane-evidence/ci-doctor/scanner-v19-targeted-probes-2026-12-17.ts",
+    "sha256": "ac00591f33f006a812c669137e3c21871e68836dc1d05c64a58d3f27daf3301c",
+    "output": "alias-object-assign-require []\nalias-object-assign-import []\nalias-reflect-set []\ndirect-object-assign [{\"kind\":\"evidence-opaque-input\",\"line\":1,\"message\":\"readFileSync receives an input outside the bounded validation evidence-input grammar\"}]"
+  },
+  "validationLogExcerpt": "g matches exact self path and rejects mismatch/missing entrypoints 9ms\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  tests/unit/evidence-dependency-scan.test.ts > evidence dependency scanner > entrypoint identity: fileURLToPath decoding matches exact self path and rejects mismatch/missing entrypoints\nAssertionError: expected false to be true // Object.is equality\n\n- Expected\n+ Received\n\n- true\n+ false\n\n \u276f tests/unit/evidence-dependency-scan.test.ts:490:102\n    488|   it('entrypoint identity: fileURLToPath decoding matches exact self p\u2026\n    489|     const moduleUrl = 'file:///repo/scripts/evidence%20dependency-scan\u2026\n    490|     expect(evidenceDependencyScanEntrypoint('/repo/scripts/evidence de\u2026\n       |                                                                                                      ^\n    491|     expect(evidenceDependencyScanEntrypoint('/repo/scripts/evidence-de\u2026\n    492|     expect(evidenceDependencyScanEntrypoint(undefined, moduleUrl)).toB\u2026\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 38 passed (39)\n   Start at  05:20:25\n   Duration  1.04s (import 42%, tests 32%, transform 25%, worker 1%)\n\nvitest=1\neslint\neslint=0\nscan\nscan=1\n",
+  "nonBlockingObservations": [
+    "Memoization semantics were not fully adjudicated because CI-SCAN19-1/2/3 already require v20.",
+    "The conservative file-wide shadowing approximation is acceptable in principle as fail-closed design, but only after mutation/aliasing provenance and canon-byte reproducibility are repaired."
+  ],
+  "recommendedV20Requirements": [
+    "Define exact-file allowance hashes over canonical LF/git-blob bytes or enforce and verify a canonical LF checkout before scanning; record the canonicalization rule in the witness.",
+    "Generate platform-valid file URLs in entrypoint tests with pathToFileURL or split pure POSIX/win32 conversion tests away from host fileURLToPath behavior.",
+    "Treat aliases of critical module namespaces as provenance-bearing references; mutation of any identifier that may resolve to a verified critical module object must invalidate the namespace, or such aliasing itself must fail closed.",
+    "Add positive controls for aliased Object.assign, Object.defineProperty, Reflect.set, Reflect.defineProperty, delete, and direct property assignment through aliases for require-created mutable core module objects.",
+    "Rerun exact full scan in the fleet host checkout and publish the raw witness artifact; finding count and schema must be stable across LF/CRLF checkout modes or the checkout mode must be part of the bounded input grammar."
+  ],
+  "supportingArtifacts": [
+    {
+      "file": "lane-evidence/ci-doctor/scanner-v19-review-2026-12-17.md",
+      "role": "human-readable review"
+    },
+    {
+      "file": "lane-evidence/ci-doctor/scanner-v19-targeted-probes-2026-12-17.ts",
+      "role": "exact probe source as executed from scratch/probe-v19.ts",
+      "sha256": "ac00591f33f006a812c669137e3c21871e68836dc1d05c64a58d3f27daf3301c"
+    },
+    {
+      "file": "lane-evidence/ci-doctor/scanner-v19-windows-crlf-scan-2026-12-17.json",
+      "role": "raw full scan output in Windows CRLF checkout",
+      "sha256": "e86c51e53e2a24e7fd79eec8bdf86607569f9539745dd565cf9aa1618dfb17aa"
+    },
+    {
+      "file": "lane-evidence/ci-doctor/scanner-v19-validation-2026-12-17.txt",
+      "role": "raw validation command log",
+      "sha256": "c630ca67fe59c8d4467e5b9a2eb0085545e99b93f1ee09b11ff0a238d20a6caf"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+PASS journal/producer: 46/46 controls pass (floor 46)
+FAIL launcher: rc=1 7/8 controls pass floor=8 :: 7/8 controls pass | FAIL LA-C3: launcher refuses nonexistent --git executable — unexpected refusal basis: freeze-server-launcher fails closed: --git must be an absolute executable path
+FAIL emitter: rc=1 31/32 controls pass floor=32 :: 31/32 controls pass | FAIL EA-C21: residual-4: exact-owner GREEN positive — real next server, full corroboration chain, rc 0 emission — control server pid 27749 never reached socket-owned readiness on 4788
+VPK-07: 1/3 suites green

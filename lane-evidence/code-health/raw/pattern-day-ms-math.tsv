@@ -1,0 +1,5 @@
+file	line	text
+lib/actions/settlements.ts	52	const days = Math.round((new Date(`${end}T00:00:00Z`).getTime() - new Date(`${start}T00:00:00Z`).getTime()) / 86400000) + 1;
+lib/actions/settlements.ts	126	const periodDays = Math.round((new Date(`${periodEnd}T00:00:00Z`).getTime() - new Date(`${periodStart}T00:00:00Z`).getTime()) / 86400000) + 1;
+lib/actions/settlements.ts	202	eldChargeCents: Math.round(20000 * (Math.round((new Date(`${periodEnd}T00:00:00Z`).getTime() - new Date(`${periodStart}T00:00:00Z`).getTime()) / 86400000) + 1) * 12 / 365
+scripts/simulate-lifecycle.ts	1681	const refundCycleDays = refund.rows[0] ? Math.round((Date.parse(String(refund.rows[0].transaction_date).slice(0, 10)) - Date.parse(String(refund.rows[0].termination_date)

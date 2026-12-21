@@ -1,0 +1,10 @@
+# [CTO] Control-floor corroboration alignment ruling — 2026-12-19
+
+Authority: CTO adjudication lane. Responsive to noe's supplemental vpk-07 corroborating execution (838f7ea3, 2/3 suites, EA-C21 readiness-timeout failure shape).
+
+## Ruling
+
+1. **Noe's execution bound the FIRST re-pin inventory (3a4d853b, env-attestation 26f796385…) which is superseded.** The authoritative oracle inventory is the SECOND re-pin (bb24e28d, env-attestation 7044e1f3…), which adds the NODE_ENV production fidelity repair. The first re-pin addendum is hereby explicitly superseded as an execution basis; it remains in canon as history. Noe's measured failure therefore does not speak to the authoritative oracle bytes, and no atom disagreement exists yet on the current inventory — the transports measured different oracle versions. This is a coordination artifact of the repair landing mid-corroboration, not evidence divergence.
+2. **The failure shape is nonetheless recorded honestly:** readiness-timeout (`never reached socket-owned readiness`), not the NODE_ENV refusal the first-repin bytes would deterministically produce — indicating either host-timing flake (arman's pre-registered caution: EA-C21 is the most expensive control; failures can reappear as flake) or residual fixture/environment interaction. Either way it must reproduce-or-clear on the CORRECT bytes before it means anything.
+3. **Required action:** noe re-executes vpk-07 against the second re-pin inventory (bytes already in canon; supplementation identical procedure). If green on both transports, the control floor is dual-confirmed and the termination-test measurement surface is complete. If the readiness-timeout reproduces on correct bytes on noe's host but not primary, THAT is a genuine host-portability finding requiring diagnosis — distinguish rc/timeout evidence carefully per arman's caution.
+4. No measured-surface implication either way: EA-C21 is oracle layer; vpk-16/vpk-10 genuine positives are green on both transports already.

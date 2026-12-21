@@ -1,0 +1,26 @@
+diff --git a/tests/fixtures/certification/adversarial-probes.json b/tests/fixtures/certification/adversarial-probes.json
+index 23f93ea2..bebd588f 100644
+--- a/tests/fixtures/certification/adversarial-probes.json
++++ b/tests/fixtures/certification/adversarial-probes.json
+@@ -1,21 +1,7 @@
+ {
+   "schema": "release-tester-phase12-ci-gate-probes/v1",
+-  "evaluatedAt": "2026-12-16T05:34:42.900Z",
+   "syntheticDevelopmentEvidenceOnly": true,
+   "productionAuthorization": false,
+-  "summary": {
+-    "total": 18,
+-    "matching": 11,
+-    "mismatches": [
+-      "P5-retracted-rerun-bypass-real-api-shape",
+-      "P6-changes-gate-provenance-null",
+-      "P7-changes-gate-provenance-contradictory",
+-      "P8-empty-commit-provenance-unknown",
+-      "P9-malformed-zero-attempt",
+-      "P17-foreign-head-sha-provenance-ignored",
+-      "P15-chain-diff-evidence-missing"
+-    ]
+-  },
+   "results": [
+     {
+       "id": "P0-positive-commit-selection",

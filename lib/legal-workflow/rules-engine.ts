@@ -111,6 +111,7 @@ function evaluateSpecialRule(rule: LegalApplicabilityRule, facts: LegalTransacti
     case 'internal_downtime_policy':
     case 'internal_launch_control':
     case 'internal_indiana_relocation_governance':
+    case 'related_party_disclosure_attachment_required':
       return true;
     case 'trailer_program_or_interchange_selected':
       if (!facts.programCode) { missing(missingFacts, 'programCode'); return null; }
@@ -166,6 +167,9 @@ function contradictoryFacts(facts: LegalTransactionFacts): string[] {
 
 export function evaluateDocumentApplicability(rule: LegalApplicabilityRule, facts: LegalTransactionFacts): { status: LegalApplicabilityStatus; reason: string; missingFacts: string[] } {
   const missingFacts: string[] = [];
+  if (rule.ruleType === 'internal_indiana_relocation_governance') {
+    return { status: 'not_applicable', reason: 'NOT USED — Illinois is permanent under the owner decision; the Indiana relocation rule type is retained as inactive machinery with an empty population', missingFacts };
+  }
   if (rule.contractorTypes.length === 0) {
     return { status: 'internal_only', reason: 'document is internal-only under the manifest rule and is not presented for contractor execution', missingFacts };
   }

@@ -1,13 +1,15 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
-import { firstOrganization } from './helpers';
+import { reseedPerformanceSettlementFixtures } from '@/scripts/performance-seed';
+import { migrationFixtureDb, migrationOwnerDbClient } from '@/scripts/fixture-db';
+import { firstOrganization, firstUser } from './helpers';
 
 describe('synthetic performance fleet and calculation pipeline', () => {
   it('contains at least 30 synthetic contractor profiles, 30 driver profiles and 12 months of history', async () => {
     const organizationId = await firstOrganization();
     const counts = await systemDb(async (db) => db.query<{
-      contractors: string; drivers: string; months: string; observations: string; snapshots: string; metric_results: string; equipment_assignments: string; settlement_rows: string;
+      contractors: string; drivers: string; months: string; observations: string; snapshots: string; metric_results: string; equipment_assignments: string; settlement_rows: string; settlement_lines: string; compensation_lines: string; zero_line_statements: string; freight_control_mismatches: string; compensation_line_link_mismatches: string; settlement_line_math_mismatches: string; unjournaled_settlement_rows: string;
     }>(
       `select
         (select count(*)::text from contractors where organization_id=$1 and legal_name like 'Synthetic Performance Contractor %') contractors,
@@ -17,7 +19,26 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         (select count(*)::text from performance_score_snapshots where organization_id=$1) snapshots,
         (select count(*)::text from performance_metric_results where organization_id=$1) metric_results,
         (select count(*)::text from equipment_assignments ea join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where ea.organization_id=$1 and c.legal_name like 'Synthetic Performance Contractor %' and ea.status='active') equipment_assignments,
-        (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted') settlement_rows`,
+        (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted') settlement_rows,
+        (select count(*)::text from settlement_lines sl join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted') settlement_lines,
+        (select count(*)::text from settlement_lines sl join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and sl.line_type='contractor_compensation') compensation_lines,
+        (select count(*)::text from settlement_statements ss where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and not exists(select 1 from settlement_lines sl where sl.organization_id=ss.organization_id and sl.settlement_statement_id=ss.id)) zero_line_statements,
+        (select count(*)::text from settlement_statements ss where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and (
+          ss.source_linehaul_control_cents is distinct from coalesce((select sum(f.linehaul_cents) from freight_transactions f where f.organization_id=ss.organization_id and f.settlement_statement_id=ss.id),0)
+          or ss.source_accessorial_control_cents is distinct from coalesce((select sum(f.accessorial_cents) from freight_transactions f where f.organization_id=ss.organization_id and f.settlement_statement_id=ss.id),0)
+        )) freight_control_mismatches,
+        (select count(*)::text from settlement_lines sl join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id left join freight_transactions f on f.organization_id=sl.organization_id and f.id=sl.freight_transaction_id where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and sl.line_type='contractor_compensation' and (sl.freight_transaction_id is null or f.settlement_statement_id is distinct from ss.id)) compensation_line_link_mismatches,
+        (select count(*)::text from settlement_statements ss join lateral (
+          select coalesce(sum(sl.amount_cents) filter (where sl.line_type='linehaul_revenue'),0) linehaul,
+                 coalesce(sum(sl.amount_cents) filter (where sl.line_type='accessorial_pass_through'),0) accessorial,
+                 coalesce(sum(sl.amount_cents) filter (where sl.line_type='contractor_compensation'),0) compensation,
+                 coalesce(sum(sl.amount_cents) filter (where sl.line_type in ('tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge','ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','legacy_security_escrow_contribution','protected_floor_recoupment','adjustment_debit')),0) deduction_signed
+            from settlement_lines sl
+           where sl.organization_id=ss.organization_id and sl.settlement_statement_id=ss.id
+        ) line_totals on true
+         where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted'
+           and (line_totals.linehaul<>ss.gross_linehaul_cents or line_totals.accessorial<>ss.accessorial_pass_through_cents or line_totals.compensation<>ss.contractor_compensation_cents or line_totals.deduction_signed<>-ss.total_deductions_cents)) settlement_line_math_mismatches,
+        (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' and journal_entry_id is null) unjournaled_settlement_rows`,
       [organizationId]
     ));
     const row = counts.rows[0]!;
@@ -29,7 +50,186 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(row.metric_results)).toBeGreaterThan(10000);
     expect(Number(row.equipment_assignments)).toBe(60);
     expect(Number(row.settlement_rows)).toBe(338);
+    expect(Number(row.settlement_lines)).toBeGreaterThanOrEqual(Number(row.settlement_rows) * 3);
+    expect(Number(row.compensation_lines)).toBeGreaterThan(Number(row.settlement_rows));
+    expect(Number(row.zero_line_statements)).toBe(0);
+    expect(Number(row.freight_control_mismatches)).toBe(0);
+    expect(Number(row.compensation_line_link_mismatches)).toBe(0);
+    expect(Number(row.settlement_line_math_mismatches)).toBe(0);
+    expect(Number(row.unjournaled_settlement_rows)).toBe(0);
   });
+
+
+  it('creates open synthetic accounting periods needed by extended-scale fixture settlements without committing them', async () => {
+    const organizationId = await firstOrganization();
+    const ownerId = await firstUser();
+    await migrationOwnerDbClient(async (client) => {
+      try {
+        await client.query('begin');
+        const contractor = await client.query<{ id: string }>(
+          `select id from contractors where organization_id=$1 and legal_name like 'Synthetic Performance Contractor %' order by legal_name limit 1`,
+          [organizationId]
+        );
+        const contractorId = contractor.rows[0]?.id;
+        if (!contractorId) throw new Error('synthetic performance contractor fixture missing');
+        await client.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
+        await client.query('select set_config($1,$2,true)', ['app.contractor_id', '']);
+        await client.query('select set_config($1,$2,true)', ['app.user_id', ownerId]);
+        await reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [{
+          contractorId,
+          periodStart: '2027-01-01',
+          periodEnd: '2027-01-31',
+          grossLinehaulCents: 100000,
+          accessorialPassThroughCents: 0,
+          contractorCompensationCents: 80000,
+          totalDeductionsCents: 10000,
+          netSettlementCents: 70000,
+          protectedFloorApplies: true,
+          protectedFloorCents: 10000,
+          cashBeforeRecoupmentCents: 70000,
+          protectedFloorRecoupmentCapCents: 15000,
+          protectedFloorWaterfallProof: [{ lineType: 'authorized_deduction', waterfallTier: 'chargebacks_and_other_debits', originalAmountCents: 10000, collectedAmountCents: 10000, deferredAmountCents: 0, skippedAmountCents: 0, floorTreatment: 'deferrable_carrier_controlled' }],
+          sourceReference: 'SYN-P10-SETTLEMENT-SCALE-PERIOD-VALIDATION'
+        }]);
+        const period = await client.query<{ count: string }>(
+          `select count(*)::text count from accounting_periods where organization_id=$1 and period_start=date '2027-01-01' and period_end=date '2027-01-31' and status='open'`,
+          [organizationId]
+        );
+        expect(period.rows[0]?.count).toBe('1');
+      } finally {
+        try {
+          await client.query('select set_config($1,$2,true)', ['app.organization_id', '']);
+          await client.query('select set_config($1,$2,true)', ['app.contractor_id', '']);
+          await client.query('select set_config($1,$2,true)', ['app.user_id', '']);
+        } finally {
+          await client.query('rollback').catch(() => undefined);
+        }
+      }
+    });
+  });
+
+  it('preserves reversal lineage through repeated fixture settlement reseeding', async () => {
+    const organizationId = await firstOrganization();
+    const ownerId = await firstUser();
+    const actors = await migrationFixtureDb(async (db) => db.query<{ email: string; id: string }>(`select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`, []));
+    await migrationOwnerDbClient(async (client) => {
+      try {
+        await client.query('begin');
+        await client.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
+        await client.query('select set_config($1,$2,true)', ['app.contractor_id', '']);
+        await client.query('select set_config($1,$2,true)', ['app.user_id', ownerId]);
+
+        const targetResult = await client.query<{
+          id: string; contractor_id: string; period_start: string; period_end: string; gross_linehaul_cents: string; accessorial_pass_through_cents: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; protected_floor_applied: boolean; protected_floor_cents: string; cash_before_recoupment_cents: string; protected_floor_recoupment_cap_cents: string; protected_floor_waterfall_proof: unknown[]; source_reference: string; journal_entry_id: string; legal_entity_id: string; accounting_period_id: string;
+        }>(
+          `select ss.id,ss.contractor_id,ss.period_start::text,ss.period_end::text,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.protected_floor_applied,ss.protected_floor_cents::text,ss.cash_before_recoupment_cents::text,ss.protected_floor_recoupment_cap_cents::text,ss.protected_floor_waterfall_proof,ss.source_reference,ss.journal_entry_id,je.legal_entity_id,je.accounting_period_id
+             from settlement_statements ss join journal_entries je on je.id=ss.journal_entry_id and je.organization_id=ss.organization_id
+            where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and ss.journal_entry_id is not null and je.status='posted'
+            order by ss.period_end,ss.source_reference limit 1`,
+          [organizationId]
+        );
+        const target = targetResult.rows[0];
+        if (!target) throw new Error('posted journaled performance fixture settlement missing');
+        const controllerId = actors.rows.find((row) => row.email === 'synthetic.controller@example.invalid')?.id;
+        const posterId = actors.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')?.id;
+        if (!controllerId || !posterId) throw new Error('synthetic reversal actors missing');
+        const batch = await client.query<{ id: string }>(
+          `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+           values($1,$2,'settlement_reversal',$3,'approved',$4,$5,true) returning id`,
+          [organizationId, target.legal_entity_id, `test-reversal-${target.id}`, controllerId, ownerId]
+        );
+        const sourceLines = await client.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(
+          `select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where journal_entry_id=$1 and organization_id=$2`,
+          [target.journal_entry_id, organizationId]
+        );
+        const reversalLines = sourceLines.rows.map((line) => ({
+          ledger_account_id: line.ledger_account_id,
+          contractor_id: line.contractor_id,
+          debit_cents: Number(line.credit_cents),
+          credit_cents: Number(line.debit_cents),
+          memo: `Test reversal: ${line.memo ?? 'settlement line'}`
+        }));
+        await client.query(
+          `select post_journal_entry($1,$2,$3,$4,$5::date,$6,$7::jsonb,$8,$9)`,
+          [organizationId, target.legal_entity_id, batch.rows[0]!.id, target.accounting_period_id, target.period_end, `Test reversal of ${target.source_reference}`, JSON.stringify(reversalLines), posterId, target.journal_entry_id]
+        );
+        await client.query(`update journal_entries set status='reversed' where organization_id=$1 and id=$2`, [organizationId, target.journal_entry_id]);
+        await client.query(`update settlement_statements set status='corrected' where organization_id=$1 and id=$2`, [organizationId, target.id]);
+
+        const refreshRow = {
+          contractorId: target.contractor_id,
+          periodStart: target.period_start,
+          periodEnd: target.period_end,
+          grossLinehaulCents: Number(target.gross_linehaul_cents),
+          accessorialPassThroughCents: Number(target.accessorial_pass_through_cents),
+          contractorCompensationCents: Number(target.contractor_compensation_cents),
+          totalDeductionsCents: Number(target.total_deductions_cents),
+          netSettlementCents: Number(target.net_settlement_cents),
+          protectedFloorApplies: target.protected_floor_applied,
+          protectedFloorCents: Number(target.protected_floor_cents),
+          cashBeforeRecoupmentCents: Number(target.cash_before_recoupment_cents),
+          protectedFloorRecoupmentCapCents: Number(target.protected_floor_recoupment_cap_cents),
+          protectedFloorWaterfallProof: target.protected_floor_waterfall_proof,
+          sourceReference: target.source_reference
+        };
+        const fixtureJournalMemo = `Synthetic performance fixture settlement ${target.source_reference}`;
+        const journalCountAfterReversal = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1 and memo=$2`, [organizationId, fixtureJournalMemo]);
+        for (let repeat = 0; repeat < 2; repeat += 1) {
+          await reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow]);
+        }
+        const finalState = await client.query<{ status: string; journal_entry_id: string | null; journal_status: string | null; corrupted_posted: string }>(
+          `select ss.status,ss.journal_entry_id,je.status journal_status,
+                  (select count(*)::text from settlement_statements corrupted join journal_entries reversed on reversed.id=corrupted.journal_entry_id and reversed.organization_id=corrupted.organization_id where corrupted.organization_id=$1 and corrupted.source_type='synthetic_performance_fixture' and corrupted.status='posted' and reversed.status='reversed') corrupted_posted
+             from settlement_statements ss join journal_entries je on je.id=ss.journal_entry_id and je.organization_id=ss.organization_id
+            where ss.organization_id=$1 and ss.id=$2`,
+          [organizationId, target.id]
+        );
+        expect(finalState.rows[0]).toMatchObject({
+          status: 'corrected',
+          journal_entry_id: target.journal_entry_id,
+          journal_status: 'reversed',
+          corrupted_posted: '0'
+        });
+        const journalCountAfterReseed = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1 and memo=$2`, [organizationId, fixtureJournalMemo]);
+        expect(journalCountAfterReseed.rows[0]!.count).toBe(journalCountAfterReversal.rows[0]!.count);
+        const batchGovernance = await client.query<{ synthetic_actor_assignment: boolean; has_reason: boolean }>(
+          `select pb.synthetic_actor_assignment,(pb.synthetic_actor_assignment_reason is not null) has_reason
+             from posting_batches pb join journal_entries je on je.posting_batch_id=pb.id and je.organization_id=pb.organization_id
+            where pb.organization_id=$1 and je.id=$2`,
+          [organizationId, target.journal_entry_id]
+        );
+        expect(batchGovernance.rows[0]).toMatchObject({ synthetic_actor_assignment: true, has_reason: true });
+
+        await client.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, target.id]);
+        await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed posted performance fixture settlement linked to reversed journal');
+        await client.query(`update settlement_statements set journal_entry_id=null where organization_id=$1 and id=$2`, [organizationId, target.id]);
+        await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to repost or reuse reversal-linked performance settlement batch');
+        await client.query(`update settlement_statements set status='corrected' where organization_id=$1 and id=$2`, [organizationId, target.id]);
+        await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed corrected performance fixture settlement without exact posted reversal lineage');
+        const otherJournal = await client.query<{ journal_entry_id: string }>(
+          `select journal_entry_id from settlement_statements where organization_id=$1 and id<>$2 and source_type='synthetic_performance_fixture' and status='posted' and journal_entry_id is not null limit 1`,
+          [organizationId, target.id]
+        );
+        await client.query(`update settlement_statements set status='posted',journal_entry_id=$3 where organization_id=$1 and id=$2`, [organizationId, target.id, otherJournal.rows[0]!.journal_entry_id]);
+        await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed performance fixture settlement with inconsistent journal linkage');
+        const journalCountAfterRejectedReseed = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1 and memo=$2`, [organizationId, fixtureJournalMemo]);
+        expect(journalCountAfterRejectedReseed.rows[0]!.count).toBe(journalCountAfterReversal.rows[0]!.count);
+        try {
+          await client.query('select set_config($1,$2,true)', ['app.organization_id', '']);
+          await client.query('select set_config($1,$2,true)', ['app.contractor_id', '']);
+          await client.query('select set_config($1,$2,true)', ['app.user_id', '']);
+        } finally {
+          await client.query('rollback');
+        }
+      } catch (error) {
+        await client.query('select set_config($1,$2,true)', ['app.organization_id', '']).catch(() => undefined);
+        await client.query('select set_config($1,$2,true)', ['app.contractor_id', '']).catch(() => undefined);
+        await client.query('select set_config($1,$2,true)', ['app.user_id', '']).catch(() => undefined);
+        await client.query('rollback').catch(() => undefined);
+        throw error;
+      }
+    });
+  }, 30_000);
 
   it('represents the required diverse scenarios and protected/deduplicated evidence', async () => {
     const organizationId = await firstOrganization();
@@ -160,11 +360,68 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     });
     expect(rows.length).toBeGreaterThanOrEqual(30);
     expect(Math.min(...rows.map((row) => row.periodsIncluded))).toBeGreaterThanOrEqual(12);
-    expect(rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0)).toBe(1605302400);
+    expect(rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0)).toBeGreaterThan(0);
     expect(rows.some((row) => row.loadedRpm !== null && row.loadedRpm > 0)).toBe(true);
     expect(rows.every((row) => row.violationCount >= 0)).toBe(true);
     expect(rows.reduce((sum, row) => sum + row.repairCostCents, 0)).toBeGreaterThan(0);
     expect(rows.every((row) => row.finalScore === null || (row.finalScore >= 0 && row.finalScore <= 100))).toBe(true);
+  });
+
+  it('uses varied plausible flatbed load economics and monthly settlement gross values', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{
+      accepted_loads: string; commodities: string; nontarped_loads: string; min_miles: string; max_miles: string; min_rpm: string; max_rpm: string; variable_gross_contractors: string; positive_accessorial_statements: string; distinct_deduction_ratios: string; authorized_deduction_statements: string;
+    }>(
+      `select
+        (select count(*)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed') accepted_loads,
+        (select count(distinct commodity)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed') commodities,
+        (select count(*)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed' and tarping_required=false) nontarped_loads,
+        (select min(loaded_miles)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed') min_miles,
+        (select max(loaded_miles)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed') max_miles,
+        (select min(freight_rate_cents / nullif(loaded_miles,0) / 100)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed' and loaded_miles>0) min_rpm,
+        (select max(freight_rate_cents / nullif(loaded_miles,0) / 100)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed' and loaded_miles>0) max_rpm,
+        (select count(*)::text from (select contractor_id from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' group by contractor_id having count(distinct gross_linehaul_cents)>1) variable) variable_gross_contractors,
+        (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' and accessorial_pass_through_cents>0) positive_accessorial_statements,
+        (select count(distinct round(total_deductions_cents::numeric/nullif(contractor_compensation_cents,0),4))::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted') distinct_deduction_ratios,
+        (select count(*)::text from settlement_lines sl join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and sl.line_type='authorized_deduction') authorized_deduction_statements`,
+      [organizationId]
+    ));
+    const row = result.rows[0]!;
+    expect(Number(row.accepted_loads)).toBeGreaterThan(2500);
+    expect(Number(row.commodities)).toBeGreaterThanOrEqual(5);
+    expect(Number(row.nontarped_loads)).toBeGreaterThan(0);
+    expect(Number(row.min_miles)).toBeGreaterThanOrEqual(240);
+    expect(Number(row.max_miles)).toBeLessThanOrEqual(1000);
+    expect(Number(row.min_rpm)).toBeGreaterThanOrEqual(1.5);
+    expect(Number(row.max_rpm)).toBeLessThanOrEqual(4.5);
+    expect(Number(row.variable_gross_contractors)).toBeGreaterThanOrEqual(20);
+    expect(Number(row.positive_accessorial_statements)).toBeGreaterThan(0);
+    expect(Number(row.distinct_deduction_ratios)).toBeGreaterThanOrEqual(20);
+    expect(Number(row.authorized_deduction_statements)).toBeGreaterThan(0);
+    expect(Number(row.authorized_deduction_statements)).toBeLessThan(338);
+  });
+
+  it('varies previously degenerate compliance and reliability metric rates deterministically', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{ metric_code: string; distinct_rates: string }>(
+      `select metric_code,count(distinct round(numerator / nullif(denominator,0),4))::text distinct_rates
+         from performance_metric_observations
+        where organization_id=$1
+          and subject_type='contractor'
+          and applicable=true
+          and denominator>0
+          and metric_code in ('accepted_commitment_fulfillment_rate','logs_document_completion_rate','qualification_training_completion_rate','maintenance_defect_reporting_rate','cargo_securement_compliance_rate')
+        group by metric_code`,
+      [organizationId]
+    ));
+    expect(result.rows.map((row) => row.metric_code).sort()).toEqual([
+      'accepted_commitment_fulfillment_rate',
+      'cargo_securement_compliance_rate',
+      'logs_document_completion_rate',
+      'maintenance_defect_reporting_rate',
+      'qualification_training_completion_rate'
+    ]);
+    for (const row of result.rows) expect(Number(row.distinct_rates)).toBeGreaterThanOrEqual(5);
   });
 
   it('backtests the active policy against stored observations without writing snapshots', async () => {

@@ -1,0 +1,3 @@
+# Security-Reviewer — outbound-recipient guardrail probe CLAIM (2026-12-18)
+
+Claim before execution per canon. Executing the certification-relevant probe assigned in `lane-evidence/cto/obs1-legal-template-carrier-identity-ruling-2026-12-18.md`: enumerate every outbound recipient resolution path (notification, dispatch, invitation, outbound-communication flows) and confirm no recipient address sources from legal document content or template configuration. Guardrail wording binding: recipient addresses must resolve exclusively through estate identity entities (users, contractors, company contacts). Verdict will be explicit-scoped; machine evidence bound where counts/paths are claimed.

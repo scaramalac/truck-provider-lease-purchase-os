@@ -1,0 +1,178 @@
+{
+  "result": {
+    "generatedAt": "2026-12-19T08:27:32.479Z",
+    "probe": "document-inventory-delta-positive",
+    "overallPass": true,
+    "groups": [
+      {
+        "name": "traceabilityConsistency",
+        "pass": true,
+        "controls": 10
+      },
+      {
+        "name": "inventoryFacts",
+        "pass": true,
+        "controls": 10
+      },
+      {
+        "name": "testInventoryTruthfulness",
+        "pass": true,
+        "controls": 7
+      },
+      {
+        "name": "precisionDefectDetection",
+        "pass": true,
+        "controls": 6
+      },
+      {
+        "name": "scopeAndMissingStateHonesty",
+        "pass": true,
+        "controls": 5
+      },
+      {
+        "name": "precisionBoundary",
+        "pass": true,
+        "controls": 5
+      }
+    ],
+    "controlCounts": {
+      "total": 43,
+      "passed": 43,
+      "failed": 0
+    },
+    "failedControls": [],
+    "inventories": {
+      "p11RowCount": 37,
+      "mismatchedRows": [],
+      "duplicatedInventoryRows": [
+        "P11-002",
+        "P11-003",
+        "P11-004",
+        "P11-005",
+        "P11-006",
+        "P11-007",
+        "P11-008",
+        "P11-009",
+        "P11-010",
+        "P11-011",
+        "P11-012",
+        "P11-013",
+        "P11-014",
+        "P11-015",
+        "P11-016",
+        "P11-017",
+        "P11-018",
+        "P11-019",
+        "P11-020",
+        "P11-022",
+        "P11-023",
+        "P11-024",
+        "P11-025",
+        "P11-032"
+      ],
+      "inventoryKeyCount": 21,
+      "inventoryKeys": [
+        "acknowledging_parties",
+        "category",
+        "counsel_review_status",
+        "cross_references",
+        "document_id",
+        "document_type",
+        "downloadable_docx_path",
+        "effective_date",
+        "execution_scope",
+        "generated_html_path",
+        "incorporated_exhibits",
+        "internal_approver",
+        "last_reviewed_date",
+        "owner",
+        "parties",
+        "slug",
+        "source_path",
+        "status",
+        "supersedes_version",
+        "title",
+        "version"
+      ],
+      "unmentionedActualKeys": [
+        "source_path"
+      ],
+      "missingClaimedKeys": [],
+      "commitFiles": [
+        "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "lane-evidence/technical-writer/document-inventory-dedup-repair-2026-12-19.md"
+      ],
+      "testCount": 4
+    },
+    "rowHashes": {
+      "csvSha256": "5559961a7304169995812d3987e5543bad02e04a6d2e11df67ee2f4e5e26320c",
+      "csvBytes": 2007,
+      "matrixSha256": "c5aba72432c59ca0d716b32ca9b49892ee96041a1cfbd98320e231f9ed089f8b",
+      "matrixBytes": 1264
+    }
+  },
+  "details": {
+    "traceabilityConsistency": {
+      "csvRowPresentAtMeasuredHashAndLength": true,
+      "matrixRowPresentAtMeasuredHashAndLength": true,
+      "exactlyOneP11001RowAndSeventeenFields": true,
+      "commitChangedExactlyMatrixCsvAndWriterArtifact": true,
+      "matrixCsvImplementationEvidenceAndStatusMatchVerbatim": true,
+      "col6NoLongerDuplicatesCol7AndNamesInventory": true,
+      "allThirtySevenP11RowsRemainMatrixSynchronized": true,
+      "remainingCol6EqualsCol7QueueIsExactly24WriterList": true,
+      "classificationAndRequiredReviewRemainUnchanged": true,
+      "bothDocumentsUniformCrlfWithoutTrailingWhitespace": true,
+      "pass": true
+    },
+    "inventoryFacts": {
+      "inventoryIsFortyNineEntryArrayWithUniformKeys": true,
+      "allWriterClaimedKeysExist": true,
+      "inventoryContainsAdditionalSourcePathKeyOmittedByWriterKeyInventory": true,
+      "inventoryHasUniqueDocumentIdsAndSlugs": true,
+      "inventoryContainsEffectiveDateBusinessInputMarkers": true,
+      "generatorReadsInventoryAndWritesManifest": true,
+      "validatorReadsInventoryAndWritesOnlyLegalValidationJsonNotManifest": true,
+      "validationUsesInventoryAsPackageValidationInputOnEveryRun": true,
+      "manifestCanonicalInventoryHashProvenanceMatchesGitCanonicalInventory": true,
+      "manifestCoverageRecordsFortyNineCompleteInventoryCoverage": true,
+      "pass": true
+    },
+    "testInventoryTruthfulness": {
+      "testFileHasExactlyFourTests": true,
+      "firstTestAssertsFortyNineCoverageExactlyOnceAndNoUnassignedIds": true,
+      "secondTestNameClaimsLifecycleApplicabilityPurposeAndApprovalBoundary": true,
+      "thirdTestCoversMissingWorkflowDocumentsAsExplicitBlocking": true,
+      "fourthTestCoversApprovalBlockersAndResolvedDependencyShapeOnly": true,
+      "csvCol6MatchesDeclaredTestAndValidationInventory": true,
+      "writerArtifactAccuratelyStatesClassificationUnchangedAndTotalsUnchanged": true,
+      "pass": true
+    },
+    "precisionDefectDetection": {
+      "writerArtifactKeyInventoryOmitsActualSourcePathKey": true,
+      "matrixImplementationFieldSurfaceOmitsSourcePathWhilePurportingToInventoryFields": true,
+      "matrixClaimsGeneratorAndValidationTogetherProduceManifestButValidatorDoesNot": true,
+      "testDoesNotAssertLegalPurposeFieldDespiteEvidenceClaimingPurposeAssignment": true,
+      "testDoesNotAssertUnresolvedDependencyReferencesAreActuallyFlagged": true,
+      "writerArtifactCitesGeneratorLines414And464ButActualJsonParseConsumptionIsLine416": true,
+      "pass": true
+    },
+    "scopeAndMissingStateHonesty": {
+      "noProductTestScriptMigrationOrLegalPackageFileChangedByCommit": true,
+      "finalStatusPreservesContentEffectiveDateExecutionAndIndependentVerificationPendings": true,
+      "independentVerificationClassificationHonestlyRemainsNotIndependentlyVerified": true,
+      "rowDoesNotInferExecutionApproval": true,
+      "writerArtifactDisclosesTwentyFourRowResidualQueue": true,
+      "pass": true
+    },
+    "precisionBoundary": {
+      "positiveProbeIsStaticAndDoesNotExecuteLegalPackageBehavior": true,
+      "legalValidationAndUnitTestsArePureButNotIndependentCounselOrExecutionApproval": true,
+      "fieldInventoryComparisonUsesExactJsonKeysNotSemanticParaphrase": true,
+      "unresolvedDependencyTestDefectIsAssertionPrecisionNotProofGeneratorFailsToFlag": true,
+      "rowIsDocumentationInventoryRepairNotCo01Co20ImplementationCertification": true,
+      "pass": true
+    }
+  }
+}

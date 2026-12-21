@@ -1,0 +1,68 @@
+{
+  "artifact": "staging-v2-release-tester-machine-artifact-hash-corroboration/v1",
+  "author": "ci-doctor",
+  "generatedAtUtc": "2026-12-18T07:39:34Z",
+  "canonAtPublication": "8794cc9fc83287b5fb34e04a22f1dc4dea885071",
+  "status": "additive-validation-transparency-not-final-pass",
+  "staging": {
+    "commit": "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+    "tree": "66587461ce1502d2660c1cf67a6d984dbfb78dda",
+    "baseline": "78221e653d79dd73f735bde3d1ebd018380ab276"
+  },
+  "hostArtifacts": {
+    "gate-c-v2-report.json": {
+      "sizeBytes": 5878722,
+      "sha256": "74b1b38298cd17530ad957a889cd7e205b89163054e25dc7598826fab9a7fefc"
+    },
+    "gate-c-v2-summary.json": {
+      "sizeBytes": 340,
+      "sha256": "78352e4787e79536e879dc69cd507ff2d3e9475bcb402b460320a8d7037a6008"
+    },
+    "run-evscan-v2.mts": {
+      "sizeBytes": 706,
+      "sha256": "ce740c2a7395a002faefaead99d22e307c1579c64ccb18f3a1e8e5e092373c4f"
+    }
+  },
+  "reportEmbeddedFields": {
+    "schema": "gate-c-zero-count-scan/v1",
+    "inputCommitTreePinned": true,
+    "scanRootMode": "clean-detached-immutable-implementation-worktree",
+    "scanRootClean": true,
+    "scannerFilesOutsideScannedWorktree": true,
+    "scannerRevisionSha256": "5440035b87e6a953c2c8aa2f08baa11f3a087b9ddbb0d59cdf46971fc32bcfc8",
+    "artifactPayloadSha256": "63d31044bda944de17bb607f44a8040a53e35f64971e2d7fcbbfca4122bdba0b",
+    "independentScanRuns": 2,
+    "byteIdenticalCanonicalJson": true,
+    "violationsArrayLength": 0,
+    "evaluation": {
+      "unclassifiedExactTargetAccessCount": 0,
+      "postBehaviorEvidenceInMigrationFixtureCount": 0,
+      "unresolvedSqlCount": 0,
+      "unresolvedInterpolatedSqlCount": 0,
+      "runtimeLaneExactTargetAccessCount": 12,
+      "approvedRuntimeLaneExactTargetAccessCount": 12
+    },
+    "scanStage": {
+      "positiveControlsPassed": true,
+      "zeroViolations": true,
+      "externallyPendingEmpty": true,
+      "inputCommitTreePinned": true,
+      "finalClosureReady": true
+    }
+  },
+  "summaryEmbeddedFields": {
+    "implementationCommitSha": "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+    "verdict": "pass",
+    "failuresLength": 0,
+    "sourceArtifact": "gate-c-v2-report.json"
+  },
+  "evidenceDependencyRunner": {
+    "behavior": "imports scanTreeForEvidenceDependencies and CERTIFICATION_EVIDENCE_CONSUMERS from staging-v2 tree, scans the staging-v2 root, prints product-evidence-dependency-scan/v2 JSON, exits nonzero only when findings exist",
+    "mitigatesWindowsEntrypointVacuity": true
+  },
+  "nonAuthorizations": [
+    "not a final composed-tree PASS",
+    "not landing authorization",
+    "not canonical storage of the host-local artifacts"
+  ]
+}

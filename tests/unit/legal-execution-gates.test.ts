@@ -42,8 +42,8 @@ describe('Phase 11 legal execution operational gates', () => {
     await expect(systemDb(async (db) => {
       await db.query(`select set_config('app.enforce_synthetic_legal_gates','true',true)`);
       await db.query(
-        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis)
-         values($1,$2,'authorized_deduction','unverified deduction',-100,'unverified test basis')`,
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,waterfall_tier)
+         values($1,$2,'authorized_deduction','unverified deduction',-100,'unverified test basis','chargebacks_and_other_debits')`,
         [organizationId, fixture.statementId]
       );
     })).rejects.toThrow(/settlement deduction blocked/);

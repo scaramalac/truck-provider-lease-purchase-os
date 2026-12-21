@@ -1,0 +1,12 @@
+PASS L10-0 VPK_REPO HEAD equals pin — head=4d5fb1912322
+PASS L10-1 launcher emits rc=0 with real server — rc=0 :: phase 3: spawning binding server on 127.0.0.1:41100 | binding server live: pid 34833 port 41100 readiness 500; launcher attestation at /tmp/vpk10-clsx3Q/launcher.json | controlled absence by construct
+PASS L10-2 artifact records nonSecretOperationalParameters.APP_ENV=test — {"APP_ENV":"test","allowlistRationale":"APP_ENV only — certification-relevant operational mode, not a credential; no other operator values recorded"}
+PASS L10-3 controlledAbsenceByConstruction true
+PASS L10-4 negativeStartupProbes all passed
+PASS L10-5 toolProvenance carries git (+ getconf on posix)
+PASS L10-6 emitter emits rc=0 on genuine server — rc=0 :: environment attestation emitted: /tmp/vpk10-clsx3Q/attestation.json — readiness 500, negative-probes true, server pid 34833 socket-owner 34833 started 2026-12-19T05:42:56.028Z
+PASS L10-7 emitted artifact records exactPidEquality / socket ownership
+PASS L10-8 posix: exec-env corroboration fields present (NODE_ENV production + non-secret match)
+PASS L10-9 posix: toolProvenance.getconf CLK_TCK measured — {"git":{"path":"/usr/bin/git","sha256":"d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"},"processInspection":{"path":"/usr/bin/ss","sha256":"a6a9249ec45d1b80117665bf0fc86d75e6c1e843c
+VPK-10: 10 pass, 0 fail
+VPK-10 artifacts retained at /tmp/vpk10-clsx3Q for analyst inspection

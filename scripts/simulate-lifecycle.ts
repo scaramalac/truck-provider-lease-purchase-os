@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { PoolClient } from 'pg';
 import { systemDb } from '../lib/db';
+import { migrationFixtureDb } from './fixture-db';
 import { migrationDatabaseUrl } from './migration-env';
 import { calculateSettlement, addDaysIso } from '../lib/settlements';
 import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '../lib/escrow';
@@ -11,6 +12,11 @@ import { computeAndStoreKpis } from '../lib/kpi';
 import { financingRateEquivalentPercent } from '../lib/finance/equipment-group';
 import { storeDocumentBytes, readDocumentBytes } from '../lib/storage';
 import { auditLog, objectHash } from '../lib/audit';
+import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '../lib/ancillary/terms';
+import { recordApprovalEvent, recordEvidenceReference } from '../lib/evidence/approval-primitives';
+import { sha256Text } from '../lib/integrations/csv';
+import { approveDatatruckImportBatch, processDatatruckImportBatch, reviewDatatruckImportBatch, uploadDatatruckCsvImport } from '../lib/integrations/datatruck-import';
+import { allocateDirectPaymentToInstallments } from '../lib/lifecycle/purchase-payment-allocation'; import { postPurchaseCreditResolution } from '../lib/lifecycle/purchase-credit';
 
 const SIM = 'synthetic-lifecycle-v1';
 const START = '2026-01-05';
@@ -30,11 +36,11 @@ type ContractorSpec = {
 };
 
 const specs: ContractorSpec[] = [
-  { index: 1, program: 'A_OWNER', outcome: 'scheduled_completion', weeklyPaymentCents: 65000, termWeeks: 78, financingChargeCents: 70000 },
-  { index: 2, program: 'B_STANDARD', outcome: 'early_payoff', weeklyPaymentCents: 70000, termWeeks: 104, financingChargeCents: 280000, paidWeeksBeforeOutcome: 20 },
-  { index: 3, program: 'C_NEWER', outcome: 'early_termination', weeklyPaymentCents: 75000, termWeeks: 78, financingChargeCents: 350000, paidWeeksBeforeOutcome: 12 },
-  { index: 4, program: 'D_INCLUSIVE', outcome: 'negative_dispute_substitution', weeklyPaymentCents: 60000, termWeeks: 78, financingChargeCents: 280000, paidWeeksBeforeOutcome: 8 },
-  { index: 5, program: 'B_STANDARD', outcome: 'post_title_retention', weeklyPaymentCents: 65000, termWeeks: 104, financingChargeCents: 280000 }
+  { index: 1, program: 'A_OWNER', outcome: 'scheduled_completion', weeklyPaymentCents: 65000, termWeeks: 78, financingChargeCents: 0 },
+  { index: 2, program: 'B_STANDARD', outcome: 'early_payoff', weeklyPaymentCents: 70000, termWeeks: 104, financingChargeCents: 0, paidWeeksBeforeOutcome: 20 },
+  { index: 3, program: 'C_NEWER', outcome: 'early_termination', weeklyPaymentCents: 75000, termWeeks: 78, financingChargeCents: 0, paidWeeksBeforeOutcome: 12 },
+  { index: 4, program: 'D_INCLUSIVE', outcome: 'negative_dispute_substitution', weeklyPaymentCents: 60000, termWeeks: 78, financingChargeCents: 0, paidWeeksBeforeOutcome: 8 },
+  { index: 5, program: 'B_STANDARD', outcome: 'post_title_retention', weeklyPaymentCents: 65000, termWeeks: 104, financingChargeCents: 0 }
 ];
 
 const programTerms: Record<ProgramCode, { contractorPercent: number; trailerRentalCents: number; tireIncluded: boolean }> = {
@@ -98,6 +104,114 @@ async function ensureDocument(db: PoolClient, input: {
     [input.organizationId, input.contractorId ?? null, input.contractInstanceId ?? null, input.ownerType, input.ownerId, stored.storageKey, input.filename, bytes.length, stored.sha256, Boolean(input.immutableGenerated), input.uploadedBy ?? null]
   );
   return result.rows[0]!.id;
+}
+
+async function ensureAncillaryServiceActivationEvidence(db: PoolClient, input: { organizationId: string; serviceId: string; serviceKey: string; ownerId: string }) {
+  const storageKey = `${SIM}-ancillary-legal-${input.serviceKey}`;
+  let documentId = await existingId(db, `select id from document_objects where organization_id=$1 and storage_key=$2`, [input.organizationId, storageKey]);
+  if (!documentId) {
+    documentId = (await db.query<{ id: string }>(
+      `insert into document_objects(organization_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,retention_class,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
+       values($1,'organization',$1,$2,$3,'text/plain',42,$4,'restricted','legal_evidence',$5,'clean',now(),'synthetic-lifecycle-scan') returning id`,
+      [input.organizationId, storageKey, `${input.serviceKey}-synthetic-legal-evidence.txt`, '0'.repeat(64), input.ownerId]
+    )).rows[0]!.id;
+  }
+  await db.query(
+    `update ancillary_service_catalog
+        set active=true,
+            legal_approval_status='approved',
+            legal_evidence_document_id=coalesce(legal_evidence_document_id,$3),
+            management_approved_by=coalesce(management_approved_by,$4),
+            management_approved_at=coalesce(management_approved_at,now())
+      where organization_id=$1 and id=$2 and legal_approval_status='pending'`,
+    [input.organizationId, input.serviceId, documentId, input.ownerId]
+  );
+}
+
+async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizationId: string; contractorId: string; serviceId: string; priceVersionId: string; ownerId: string; consentKey: string; effectiveStart?: string | null }) {
+  const terms = await db.query(
+    `select s.id service_id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
+            v.id price_version_id,v.version,v.contractor_price_cents,v.billing_frequency,v.cancellation_proration_method,v.terms_summary,v.effective_from::text,v.effective_to::text,v.version_hash
+       from ancillary_service_catalog s
+       join ancillary_service_price_versions v on v.organization_id=s.organization_id and v.service_catalog_id=s.id
+      where s.id=$1 and s.organization_id=$2 and v.id=$3`,
+    [input.serviceId, input.organizationId, input.priceVersionId]
+  );
+  if (!terms.rows[0]) throw new Error('ancillary service terms missing for synthetic consent evidence');
+  const termsSource = ancillaryTermsSourceFromDb(terms.rows[0]);
+  const termsHash = ancillaryTermsDisclosureHash(termsSource);
+  const termsPayload = ancillaryTermsPayload(termsSource);
+  const termsCanonical = ancillaryTermsCanonicalJson(termsSource);
+  const inserted = await db.query<{ id: string }>(
+    `insert into evidence_references(organization_id,evidence_type,evidence_hash,subject_content_hash,evidence_payload_hash,purpose,effective_start,contractor_id,source_system,external_reference,idempotency_key,submitted_by)
+     values($1,'contractor_consent',$2,$2,$2,'Synthetic lifecycle custodial artifact for exact ancillary terms',$6::date,$3,'synthetic_lifecycle',$4,$4,$5)
+     on conflict(organization_id,evidence_type,idempotency_key) where idempotency_key is not null do nothing returning id`,
+    [input.organizationId, termsHash, input.contractorId, input.consentKey, input.ownerId, input.effectiveStart ?? null]
+  );
+  const id = inserted.rows[0]?.id ?? (await one<{ id: string }>(db, `select id from evidence_references where organization_id=$1 and idempotency_key=$2`, [input.organizationId, input.consentKey])).id;
+  const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance', reconPreparer: 'compliance', reconReviewer: 'compliance', reconApprover: 'financial_controller' } as const;
+  const actorIds = await migrationFixtureDb(async (fixtureDb) => {
+    const ids: string[] = [];
+    for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler', 'reconPreparer', 'reconReviewer', 'reconApprover'] as const) {
+      const actor = await fixtureDb.query<{ id: string }>(
+        `insert into users(email,full_name,status,mfa_required)
+         values($1,$2,'active',true)
+         on conflict(email) do update set full_name=excluded.full_name,status='active'
+         returning id`,
+        [`synthetic.consent.${role}@example.invalid`, `Synthetic Consent ${role}`]
+      );
+      await fixtureDb.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [input.organizationId, actor.rows[0]!.id]);
+      await fixtureDb.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [input.organizationId, actor.rows[0]!.id, permissionRoles[role]]);
+      ids.push(actor.rows[0]!.id);
+    }
+    return ids;
+  });
+  const actors = { rows: actorIds.map((id) => ({ id })) };
+  const base = { organizationId: input.organizationId, subjectType: 'evidence_reference', subjectId: id, approvalScope: 'evidence', actorType: 'management' as const };
+  const key = (stage: string) => `${input.consentKey.slice(0, 100)}-${stage}-${crypto.createHash('sha256').update(input.consentKey).digest('hex').slice(0, 8)}`;
+  const prepared = await recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: actors.rows[0]!.id, idempotencyKey: key('prepared'), decisionReason: 'synthetic custodial artifact prepared' });
+  if (prepared.status === 'conflict') throw new Error('synthetic consent verification preparation conflict');
+  const reviewed = await recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: actors.rows[1]!.id, priorEventId: prepared.id, idempotencyKey: key('reviewed'), decisionReason: 'synthetic custodial artifact independently reviewed' });
+  if (reviewed.status === 'conflict') throw new Error('synthetic consent verification review conflict');
+  const approved = await recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: actors.rows[2]!.id, priorEventId: reviewed.id, idempotencyKey: key('approved'), decisionReason: 'synthetic custodial artifact approved' });
+  if (approved.status === 'conflict') throw new Error('synthetic consent verification approval conflict');
+  const consentKeyHash = crypto.createHash('sha256').update(input.consentKey).digest('hex').slice(0, 12);
+  const reconciliationDocumentId = await ensureDocument(db, {
+    organizationId: input.organizationId,
+    contractorId: input.contractorId,
+    ownerType: 'contractor',
+    ownerId: input.contractorId,
+    filename: `ancillary-consent-reconciliation-${consentKeyHash}.txt`,
+    text: `Synthetic external reconciliation artifact for ${input.consentKey}. This immutable artifact represents the custodial source record checked against the exact consent evidence.`,
+    uploadedBy: actors.rows[2]!.id
+  });
+  const reconciliationDocument = await one<{ sha256: string }>(db, `select sha256 from document_objects where organization_id=$1 and id=$2`, [input.organizationId, reconciliationDocumentId]);
+  const reconciliationKey = `${input.consentKey.slice(0, 72)}-recon-independent-${consentKeyHash}`.slice(0, 128);
+  const reconciliation = await recordEvidenceReference(db, {
+    organizationId: input.organizationId,
+    evidenceType: 'external_reconciliation',
+    documentObjectId: reconciliationDocumentId,
+    evidenceHash: reconciliationDocument.sha256,
+    purpose: 'Synthetic external reconciliation of custodial ancillary consent',
+    contractorId: input.contractorId,
+    sourceSystem: 'synthetic_external_reconciliation',
+    externalReference: `synthetic-external-reconciliation-independent-${consentKeyHash}`,
+    revisionIdentifier: 'independent-reconciliation-v1',
+    idempotencyKey: reconciliationKey,
+    submittedBy: actors.rows[4]!.id,
+    relatedEvidenceReferenceId: id,
+    actorType: 'management'
+  });
+  if (reconciliation.status === 'conflict') throw new Error('synthetic reconciliation evidence conflict');
+  const reconciliationBase = { organizationId: input.organizationId, subjectType: 'evidence_reference', subjectId: reconciliation.id, approvalScope: 'evidence', actorType: 'management' as const };
+  const reconPrepared = await recordApprovalEvent(db, { ...reconciliationBase, eventType: 'prepared', actorUserId: actors.rows[5]!.id, idempotencyKey: `${key('recon-prepared')}-artifact`, decisionReason: 'synthetic reconciliation artifact prepared' });
+  if (reconPrepared.status === 'conflict') throw new Error('synthetic reconciliation preparation conflict');
+  const reconReviewed = await recordApprovalEvent(db, { ...reconciliationBase, eventType: 'reviewed', actorUserId: actors.rows[6]!.id, priorEventId: reconPrepared.id, idempotencyKey: `${key('recon-reviewed')}-artifact`, decisionReason: 'synthetic reconciliation artifact independently reviewed' });
+  if (reconReviewed.status === 'conflict') throw new Error('synthetic reconciliation review conflict');
+  const reconApproved = await recordApprovalEvent(db, { ...reconciliationBase, eventType: 'approved', actorUserId: actors.rows[7]!.id, priorEventId: reconReviewed.id, idempotencyKey: `${key('recon-approved')}-artifact`, decisionReason: 'synthetic reconciliation artifact approved' });
+  if (reconApproved.status === 'conflict') throw new Error('synthetic reconciliation approval conflict');
+  await recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: actors.rows[3]!.id, priorEventId: approved.id, evidenceReferenceId: reconciliation.id, idempotencyKey: key('verified'), decisionReason: 'synthetic custodial artifact reconciled for lifecycle replay' });
+  return { evidenceReferenceId: id, termsHash, termsPayload, termsCanonical };
 }
 
 async function ledgerAccountId(db: PoolClient, organizationId: string, legalEntityId: string, code: string) {
@@ -177,14 +291,205 @@ async function ensureLifecycleEvent(db: PoolClient, organizationId: string, cont
   )).rows[0]!.id;
 }
 
+async function ensureSyntheticDatatruckImportLifecycle(db: PoolClient, input: { organizationId: string; ownerId: string }) {
+  const fixtureDirectory = path.resolve('scripts/fixtures');
+  const manifest = JSON.parse(await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.manifest.json'), 'utf8')) as { sha256: string; syntheticOnly: boolean };
+  if (!manifest.syntheticOnly) throw new Error('Datatruck lifecycle fixture manifest must declare syntheticOnly');
+  const csvText = (await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.csv'), 'utf8')).replace(/\r\n/g, '\n');
+  if (sha256Text(csvText) !== manifest.sha256) throw new Error('Datatruck lifecycle fixture hash does not match its governed non-public manifest');
+
+  const ensureControlUser = async (email: string, fullName: string, roleCode: string) => migrationFixtureDb(async (fixtureDb) => {
+    let userId = await existingId(fixtureDb, `select id from users where email=$1 limit 1`, [email]);
+    if (!userId) {
+      userId = (await fixtureDb.query<{ id: string }>(
+        `insert into users(email,full_name,status,mfa_required,mfa_enabled) values($1,$2,'active',false,false) returning id`,
+        [email, fullName]
+      )).rows[0]!.id;
+    }
+    await fixtureDb.query(
+      `insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active') on conflict(organization_id,user_id) do nothing`,
+      [input.organizationId, userId]
+    );
+    await fixtureDb.query(
+      `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`,
+      [input.organizationId, userId, roleCode]
+    );
+    return userId;
+  });
+  const reviewerId = await ensureControlUser('sim.lifecycle.integration.reviewer@example.invalid', 'Synthetic Lifecycle Independent Integration Reviewer', 'compliance');
+  const approverId = await ensureControlUser('sim.lifecycle.integration.approver@example.invalid', 'Synthetic Lifecycle Independent Integration Approver', 'financial_controller');
+
+  const upload = await uploadDatatruckCsvImport(db, { organizationId: input.organizationId, actorUserId: input.ownerId, csvText });
+  await processDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: input.ownerId, batchId: upload.batchId });
+  await reviewDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: reviewerId, batchId: upload.batchId });
+  const approval = await approveDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: approverId, batchId: upload.batchId });
+  return { batchId: upload.batchId, batchReference: upload.batchReference, rowCount: upload.rowCount, freightCount: approval.freightCount, fixtureSha256: manifest.sha256, fixturePath: 'scripts/fixtures/synthetic-datatruck-lifecycle.csv' };
+}
+
+async function ensureEquipmentFinancingPortfolioSnapshot(db: PoolClient, input: { organizationId: string }) {
+  const snapshotMonth = '2029-01-31';
+  const assumptions = {
+    simulation: SIM,
+    snapshotBasis: 'final synthetic lifecycle portfolio reconciliation',
+    scope: 'original-cohort in-house financing schedules generated by synthetic lifecycle contracts',
+    cumulativeMeasuresThrough: snapshotMonth,
+    inventoryBasis: 'documented lifecycle acquisitions count as inventory only when no financing schedule is linked; the lifecycle does not complete a lawful recovery/disposition workflow that returns recovered units to inventory',
+    initialCapitalBasis: 'documented landed acquisition cost; no additional uncommitted capital is assumed',
+    costOfCapitalBasis: 'not modeled by the lifecycle; zero',
+    syntheticOnly: true
+  };
+  const assumptionsHash = objectHash(assumptions);
+  const row = (await db.query<{
+    schedule_count: string;
+    acquisition_unit_count: string;
+    acquisition_capital_cents: string;
+    contractual_principal_cents: string;
+    inventory_units: string;
+    outstanding_principal_cents: string;
+    installment_collections_cents: string;
+    principal_recovered_cents: string;
+    financing_income_collected_cents: string;
+    delinquent_amount_cents: string;
+    expected_credit_loss_cents: string;
+    repossession_recovery_cost_cents: string;
+    active_financed_units: string;
+  }>(
+    `with lifecycle_schedules as (
+       select ps.id,ps.equipment_acquisition_record_id,ps.agreed_equipment_value_cents,ps.status
+         from purchase_schedules ps
+         join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id
+        where ps.organization_id=$1
+          and ci.input_hash like $2
+          and ps.in_house_financing=true
+          and ps.original_purchase_schedule_id is null
+     ), payment_totals as (
+       select ppe.purchase_schedule_id,
+              sum(ppe.amount_cents) amount_cents,
+              sum(ppe.principal_cents) principal_cents,
+              sum(ppe.interest_cents + ppe.fee_cents) financing_income_cents
+         from purchase_payment_events ppe
+         join lifecycle_schedules ls on ls.id=ppe.purchase_schedule_id
+        where ppe.organization_id=$1 and ppe.payment_date <= $3::date
+        group by ppe.purchase_schedule_id
+     )
+     select
+       (select count(*)::text from lifecycle_schedules) schedule_count,
+       (select count(*)::text from equipment_acquisition_records ar where ar.organization_id=$1 and ar.auction_source='synthetic auction source') acquisition_unit_count,
+       (select coalesce(sum(ar.total_landed_cost_cents),0)::text from equipment_acquisition_records ar where ar.organization_id=$1 and ar.auction_source='synthetic auction source') acquisition_capital_cents,
+       (select coalesce(sum(agreed_equipment_value_cents),0)::text from lifecycle_schedules) contractual_principal_cents,
+       (select count(*)::text from equipment_acquisition_records ar where ar.organization_id=$1 and ar.auction_source='synthetic auction source' and not exists (select 1 from purchase_schedules ps where ps.organization_id=ar.organization_id and ps.equipment_acquisition_record_id=ar.id)) inventory_units,
+       (select coalesce(sum(greatest(ls.agreed_equipment_value_cents - coalesce(pt.principal_cents,0),0)),0)::text from lifecycle_schedules ls left join payment_totals pt on pt.purchase_schedule_id=ls.id) outstanding_principal_cents,
+       (select coalesce(sum(pt.amount_cents),0)::text from payment_totals pt) installment_collections_cents,
+       (select coalesce(sum(pt.principal_cents),0)::text from payment_totals pt) principal_recovered_cents,
+       (select coalesce(sum(pt.financing_income_cents),0)::text from payment_totals pt) financing_income_collected_cents,
+       (select coalesce(sum(latest_delinquency.amount_due_cents),0)::text from (select distinct on (de.purchase_schedule_id) de.amount_due_cents,de.status from equipment_financing_delinquency_events de join lifecycle_schedules ls on ls.id=de.purchase_schedule_id where de.organization_id=$1 and de.event_date <= $3::date order by de.purchase_schedule_id,de.event_date desc,de.created_at desc) latest_delinquency where latest_delinquency.status in ('open','defaulted')) delinquent_amount_cents,
+       (select coalesce(sum(latest.expected_credit_loss_cents),0)::text from (select distinct on (cla.purchase_schedule_id) cla.expected_credit_loss_cents from equipment_credit_loss_assessments cla join lifecycle_schedules ls on ls.id=cla.purchase_schedule_id where cla.organization_id=$1 and cla.assessment_date <= $3::date order by cla.purchase_schedule_id,cla.assessment_date desc,cla.created_at desc) latest) expected_credit_loss_cents,
+       (select coalesce(sum(re.cost_cents),0)::text from equipment_repossession_recovery_events re join lifecycle_schedules ls on ls.id=re.purchase_schedule_id where re.organization_id=$1 and re.event_date <= $3::date) repossession_recovery_cost_cents,
+       (select count(*)::text from lifecycle_schedules where status='active') active_financed_units`,
+    [input.organizationId, `${SIM}-contract-%`, snapshotMonth]
+  )).rows[0]!;
+
+  const scheduleCount = Number(row.schedule_count);
+  const acquisitionUnitCount = Number(row.acquisition_unit_count);
+  const acquisitionCapitalCents = Number(row.acquisition_capital_cents);
+  const contractualPrincipalCents = Number(row.contractual_principal_cents);
+  const inventoryUnits = Number(row.inventory_units);
+  const outstandingPrincipalCents = Number(row.outstanding_principal_cents);
+  const installmentCollectionsCents = Number(row.installment_collections_cents);
+  const principalRecoveredCents = Number(row.principal_recovered_cents);
+  const financingIncomeCollectedCents = Number(row.financing_income_collected_cents);
+  const delinquentAmountCents = Number(row.delinquent_amount_cents);
+  const expectedCreditLossCents = Number(row.expected_credit_loss_cents);
+  const repossessionRecoveryCostCents = Number(row.repossession_recovery_cost_cents);
+  const activeFinancedUnits = Number(row.active_financed_units);
+  const costOfCapitalCents = 0;
+  const equipmentSaleMarginRow = (await one<{ margin: string }>(
+    db,
+    `select coalesce(sum(ls.agreed_equipment_value_cents - ar.total_landed_cost_cents),0)::text margin
+       from purchase_schedules ls
+       join contract_instances ci on ci.id=ls.contract_instance_id and ci.organization_id=ls.organization_id
+       join equipment_acquisition_records ar on ar.id=ls.equipment_acquisition_record_id and ar.organization_id=ls.organization_id
+      where ls.organization_id=$1 and ci.input_hash like $2 and ls.in_house_financing=true and ls.original_purchase_schedule_id is null`,
+    [input.organizationId, `${SIM}-contract-%`]
+  ));
+  const equipmentSaleMargin = Number(equipmentSaleMarginRow.margin);
+  const operatingCashFlowCents = installmentCollectionsCents - costOfCapitalCents - repossessionRecoveryCostCents;
+  const netOperatingProfitCents = equipmentSaleMargin + financingIncomeCollectedCents - expectedCreditLossCents - repossessionRecoveryCostCents - costOfCapitalCents;
+  const initialAcquisitionCapitalCents = acquisitionCapitalCents;
+  const capitalDeployedCents = acquisitionCapitalCents;
+  const availableCapitalCents = initialAcquisitionCapitalCents - capitalDeployedCents + installmentCollectionsCents - repossessionRecoveryCostCents;
+
+  await db.query(
+    `insert into equipment_financing_portfolio_snapshots(
+       organization_id,snapshot_month,initial_acquisition_capital_cents,capital_deployed_cents,inventory_units,outstanding_principal_cents,installment_collections_cents,principal_recovered_cents,financing_income_collected_cents,accounts_receivable_cents,delinquent_amount_cents,expected_credit_loss_cents,repossession_recovery_cost_cents,cost_of_capital_cents,operating_cash_flow_cents,net_operating_profit_cents,available_capital_cents,active_financed_units,assumptions,assumptions_hash,synthetic
+     ) values($1,$2::date,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19::jsonb,$20,true)
+     on conflict(organization_id,snapshot_month,assumptions_hash) do update set
+       initial_acquisition_capital_cents=excluded.initial_acquisition_capital_cents,
+       capital_deployed_cents=excluded.capital_deployed_cents,
+       inventory_units=excluded.inventory_units,
+       outstanding_principal_cents=excluded.outstanding_principal_cents,
+       installment_collections_cents=excluded.installment_collections_cents,
+       principal_recovered_cents=excluded.principal_recovered_cents,
+       financing_income_collected_cents=excluded.financing_income_collected_cents,
+       accounts_receivable_cents=excluded.accounts_receivable_cents,
+       delinquent_amount_cents=excluded.delinquent_amount_cents,
+       expected_credit_loss_cents=excluded.expected_credit_loss_cents,
+       repossession_recovery_cost_cents=excluded.repossession_recovery_cost_cents,
+       cost_of_capital_cents=excluded.cost_of_capital_cents,
+       operating_cash_flow_cents=excluded.operating_cash_flow_cents,
+       net_operating_profit_cents=excluded.net_operating_profit_cents,
+       available_capital_cents=excluded.available_capital_cents,
+       active_financed_units=excluded.active_financed_units,
+       assumptions=excluded.assumptions,
+       synthetic=true`,
+    [
+      input.organizationId,
+      snapshotMonth,
+      initialAcquisitionCapitalCents,
+      capitalDeployedCents,
+      inventoryUnits,
+      outstandingPrincipalCents,
+      installmentCollectionsCents,
+      principalRecoveredCents,
+      financingIncomeCollectedCents,
+      outstandingPrincipalCents,
+      delinquentAmountCents,
+      expectedCreditLossCents,
+      repossessionRecoveryCostCents,
+      costOfCapitalCents,
+      operatingCashFlowCents,
+      netOperatingProfitCents,
+      availableCapitalCents,
+      activeFinancedUnits,
+      JSON.stringify(assumptions),
+      assumptionsHash
+    ]
+  );
+
+  return {
+    snapshotMonth,
+    assumptionsHash,
+    scheduleCount,
+    acquisitionUnitCount,
+    reconciled: scheduleCount > 0
+      && acquisitionUnitCount >= scheduleCount
+      && installmentCollectionsCents === principalRecoveredCents + financingIncomeCollectedCents
+      && outstandingPrincipalCents >= 0
+      && principalRecoveredCents + outstandingPrincipalCents === contractualPrincipalCents
+  };
+}
+
 async function main() {
+  const { owner, controller, poster } = await migrationFixtureDb(async (fixtureDb) => ({
+    owner: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.owner@example.invalid'`, []),
+    controller: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.controller@example.invalid'`, []),
+    poster: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.accounting@example.invalid'`, [])
+  }));
   const output = await systemDb(async (db) => {
     const organization = await one<{ id: string; legal_name: string }>(db, `select id,legal_name from organizations order by created_at limit 1`, []);
     const organizationId = organization.id;
+    await db.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
     const config = await one<{ id: string; version: string }>(db, `select id,version from business_config_versions where organization_id=$1 order by created_at desc limit 1`, [organizationId]);
-    const owner = await one<{ id: string }>(db, `select id from users where email='info@truckprovider.com'`, []);
-    const controller = await one<{ id: string }>(db, `select id from users where email='synthetic.controller@example.invalid'`, []);
-    const poster = await one<{ id: string }>(db, `select id from users where email='synthetic.accounting@example.invalid'`, []);
     const truckProvider = await one<{ id: string }>(db, `select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC'`, [organizationId]);
     const equipmentEntity = await one<{ id: string }>(db, `select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC'`, [organizationId]);
 
@@ -208,7 +513,7 @@ async function main() {
     }
 
     const contractorSummaries: Array<Record<string, unknown>> = [];
-    const escrowPlans: Array<{ spec: ContractorSpec; contractorId: string; securityAccountId: string; endDate: string }> = [];
+    const escrowPlans: Array<{ spec: ContractorSpec; contractorId: string; reserveAccountId: string; endDate: string }> = [];
     const settlementIds: string[] = [];
     const skippedInterestPeriods: Array<{ contractorIndex: number; periodStart: string; periodEnd: string; reason: string }> = [];
     const documentIds: string[] = [];
@@ -326,13 +631,12 @@ async function main() {
       if (!acquisitionId) {
         const marketValue = agreedValue;
         const auctionPrice = Math.round(marketValue * 0.70);
-        const landedCost = Math.round(marketValue * 0.75);
-        const acquisitionGap = landedCost - auctionPrice;
-        const scale = acquisitionGap / 300000;
-        const buyerFees = Math.round(100000 * scale);
-        const transportation = Math.round(50000 * scale);
-        const inspection = Math.round(50000 * scale);
-        const reconditioning = acquisitionGap - buyerFees - transportation - inspection;
+        const documentedAcquisitionCostBasis = Math.round(marketValue * 0.80);
+        const buyerFees = Math.round(marketValue * 0.01);
+        const transportation = Math.round(marketValue * 0.005);
+        const inspection = Math.round(marketValue * 0.005);
+        const reconditioning = documentedAcquisitionCostBasis - auctionPrice;
+        const landedCost = documentedAcquisitionCostBasis + buyerFees + transportation + inspection;
         const valuationId = (await db.query<{ id: string }>(
           `insert into equipment_market_valuations(organization_id,equipment_unit_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)
            values($1,$2,date '2025-12-15',$3,$4,$5,$6,$7,$8,true) returning id`,
@@ -415,11 +719,17 @@ async function main() {
         const sourceReference = `${SIM}-purchase-${spec.index}-week-${installment}`;
         const exists = await existingId(db, `select id from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2 and source_reference=$3`, [organizationId, scheduleId, sourceReference]);
         if (!exists) {
-          await db.query(
+          const payment = await db.query<{ id: string }>(
             `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference,synthetic)
-             values($1,$2,$3::date,$4,$5,$6,0,$7,true)`,
+             values($1,$2,$3::date,$4,$5,$6,0,$7,true) returning id`,
             [organizationId, scheduleId, addWeeks(START, installment), spec.weeklyPaymentCents, spec.weeklyPaymentCents - financing, financing, sourceReference]
           );
+          await allocateDirectPaymentToInstallments(db, {
+            organizationId,
+            purchaseScheduleId: scheduleId,
+            paymentEventId: payment.rows[0]!.id,
+            amountCents: spec.weeklyPaymentCents
+          });
           journalEntryIds.push(await postJournal(db, {
             organizationId,
             legalEntityId: equipmentEntity.id,
@@ -429,8 +739,7 @@ async function main() {
             memo: `Synthetic Equipment Group installment payment contractor ${spec.index}; principal is capital recovery`,
             lines: [
               { accountCode: '1000', contractorId, debitCents: spec.weeklyPaymentCents, memo: 'Installment cash receipt' },
-              { accountCode: '1310', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Financing receivable principal recovery' },
-              { accountCode: '4310', contractorId, creditCents: financing, memo: 'Equipment financing income' }
+              { accountCode: '2320', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Deferred purchase-credit obligation accrual' }
             ],
             preparedBy: controller.id,
             approvedBy: owner.id,
@@ -446,8 +755,7 @@ async function main() {
           memo: `Synthetic Equipment Group installment payment contractor ${spec.index}; principal is capital recovery`,
           lines: [
             { accountCode: '1000', contractorId, debitCents: spec.weeklyPaymentCents, memo: 'Installment cash receipt' },
-            { accountCode: '1310', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Financing receivable principal recovery' },
-            { accountCode: '4310', contractorId, creditCents: financing, memo: 'Equipment financing income' }
+            { accountCode: '2320', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Deferred purchase-credit obligation accrual' }
           ],
           preparedBy: controller.id,
           approvedBy: owner.id,
@@ -471,11 +779,17 @@ async function main() {
         const sourceReference = `${SIM}-purchase-${spec.index}-early-payoff-zero-penalty`;
         const exists = await existingId(db, `select id from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2 and source_reference=$3`, [organizationId, scheduleId, sourceReference]);
         if (!exists) {
-          await db.query(
+          const payment = await db.query<{ id: string }>(
             `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference,synthetic)
-             values($1,$2,$3::date,$4,$5,$6,0,$7,true)`,
+             values($1,$2,$3::date,$4,$5,$6,0,$7,true) returning id`,
             [organizationId, scheduleId, payoffDate, Number(remaining.amount), Number(remaining.principal), Number(remaining.financing), sourceReference]
           );
+          await allocateDirectPaymentToInstallments(db, {
+            organizationId,
+            purchaseScheduleId: scheduleId,
+            paymentEventId: payment.rows[0]!.id,
+            amountCents: Number(remaining.amount)
+          });
           journalEntryIds.push(await postJournal(db, {
             organizationId,
             legalEntityId: equipmentEntity.id,
@@ -485,44 +799,46 @@ async function main() {
             memo: `Synthetic Equipment Group early payoff contractor ${spec.index}; zero prepayment penalty`,
             lines: [
               { accountCode: '1000', contractorId, debitCents: Number(remaining.amount), memo: 'Early payoff cash receipt' },
-              { accountCode: '1310', contractorId, creditCents: Number(remaining.principal), memo: 'Financing receivable principal recovery' },
-              { accountCode: '4310', contractorId, creditCents: Number(remaining.financing), memo: 'Equipment financing income' }
+              { accountCode: '2320', contractorId, creditCents: Number(remaining.principal), memo: 'Deferred purchase-credit obligation accrual' }
             ],
             preparedBy: controller.id,
             approvedBy: owner.id,
             postedBy: poster.id
           }));
         }
-        journalEntryIds.push(await postJournal(db, {
-          organizationId,
-          legalEntityId: equipmentEntity.id,
-          date: payoffDate,
-          sourceType: 'equipment_group_in_house_financing_payment',
-          sourceReference: `${sourceReference}-journal`,
-          memo: `Synthetic Equipment Group early payoff contractor ${spec.index}; zero prepayment penalty`,
-          lines: [
-            { accountCode: '1000', contractorId, debitCents: Number(remaining.amount), memo: 'Early payoff cash receipt' },
-            { accountCode: '1310', contractorId, creditCents: Number(remaining.principal), memo: 'Financing receivable principal recovery' },
-            { accountCode: '4310', contractorId, creditCents: Number(remaining.financing), memo: 'Equipment financing income' }
-          ],
-          preparedBy: controller.id,
-          approvedBy: owner.id,
-          postedBy: poster.id
-        }));
         await db.query(`update purchase_schedule_installments set status='paid' where organization_id=$1 and purchase_schedule_id=$2 and installment_number>$3`, [organizationId, scheduleId, paidThrough]);
       } else if (spec.outcome === 'early_termination') {
         await db.query(`update purchase_schedule_installments set status='void' where organization_id=$1 and purchase_schedule_id=$2 and installment_number>$3`, [organizationId, scheduleId, paidThrough]);
       }
 
+      if (spec.outcome === 'scheduled_completion' || spec.outcome === 'post_title_retention' || spec.outcome === 'early_payoff' || spec.outcome === 'early_termination') {
+        const resolutionType = spec.outcome === 'early_termination' ? 'forfeiture' : 'completion_application';
+        const resolutionDate = spec.outcome === 'early_termination'
+          ? '2026-07-15'
+          : spec.outcome === 'early_payoff'
+            ? payoffDate ?? maturityDate
+            : maturityDate;
+        await postPurchaseCreditResolution(db, {
+          organizationId,
+          actorUserId: owner.id,
+          sessionTokenHash: null,
+          purchaseScheduleId: scheduleId,
+          resolutionType,
+          entryDate: resolutionDate,
+          sourceReference: `${SIM}-purchase-credit-${resolutionType}-${spec.index}`,
+          explicitActors: { preparedBy: controller.id, approvedBy: owner.id, postedBy: poster.id }
+        });
+      }
+
       const escrowAccountIds: Record<string, string> = {};
-      for (const accountType of ['security_escrow', 'maintenance_reserve', 'tire_reserve'] as const) {
+      for (const accountType of ['maintenance_reserve', 'tire_reserve'] as const) {
         escrowAccountIds[accountType] = (await db.query<{ id: string }>(
           `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,$3,true)
            on conflict(organization_id,contractor_id,account_type) do update set contractor_id=excluded.contractor_id returning id`,
           [organizationId, contractorId, accountType]
         )).rows[0]!.id;
       }
-      escrowPlans.push({ spec, contractorId, securityAccountId: escrowAccountIds.security_escrow!, endDate: spec.outcome === 'early_termination' ? '2026-07-15' : spec.outcome === 'early_payoff' ? '2027-06-07' : spec.outcome === 'scheduled_completion' ? '2027-07-12' : spec.outcome === 'post_title_retention' ? '2028-02-01' : '2026-04-01' });
+      escrowPlans.push({ spec, contractorId, reserveAccountId: escrowAccountIds.maintenance_reserve!, endDate: spec.outcome === 'early_termination' ? '2026-07-15' : spec.outcome === 'early_payoff' ? '2027-06-07' : spec.outcome === 'scheduled_completion' ? '2027-07-12' : spec.outcome === 'post_title_retention' ? '2028-02-01' : '2026-04-01' });
 
       for (let week = 1; week <= 8; week += 1) {
         const periodStart = addWeeks(START, week - 1);
@@ -545,7 +861,8 @@ async function main() {
             grossLinehaulCents: linehaul,
             accessorialPassThroughCents: accessorial,
             contractorPercent: terms.contractorPercent,
-            tractorPaymentCents: spec.weeklyPaymentCents,
+            revenueProducingWorkAcceptedCompleted: true,
+            tractorPaymentCents: 0,
             trailerRentalCents: terms.trailerRentalCents,
             irpChargeCents: 6500,
             eldChargeCents: week % 4 === 0 ? 20000 : 0,
@@ -558,23 +875,32 @@ async function main() {
             iftaAdministrationBasis: 'Synthetic documented IFTA administration authorization; government taxes excluded',
             maintenanceReserveBasis: 'Synthetic contractor-owned maintenance reserve authorization',
             tireReserveBasis: terms.tireIncluded ? undefined : 'Synthetic contractor-owned tire reserve authorization',
-            escrowBasis: 'Synthetic security escrow deduction authorization under Truth-in-Leasing controls',
             maintenanceReserveContributionCents: 2500,
             tireReserveContributionCents: terms.tireIncluded ? 0 : 1000,
-            escrowContributionCents: 2500,
             adjustmentCreditCents: 0,
-            adjustmentDebitCents: 0
+            adjustmentDebitCents: negativeScenario ? 50_000 : 0,
+            adjustmentDebitBasis: negativeScenario ? 'Synthetic finally determined contractor-caused damage chargeback evidence' : undefined,
+            adjustmentDebitProtectionClass: negativeScenario ? 'finally_determined_contractor_caused' : undefined
           }, sourceReference);
           settlementId = (await db.query<{ id: string }>(
-            `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,synthetic)
-             values($1,$2,$3,$4::date,$5::date,'approved',$6,$7,$8,$9,$10,'synthetic_lifecycle',$11,$12,$13::date,$14,false,$5::date,$6,$7,true) returning id`,
-            [organizationId, contractorId, contractId, periodStart, periodEnd, calculation.grossLinehaulCents, calculation.accessorialPassThroughCents, calculation.contractorCompensationCents, calculation.totalDeductionsCents, calculation.netSettlementCents, sourceReference, controller.id, addDaysIso(periodEnd, 15), calculation.negativeSettlement ? 'carrier_receivable' : 'not_negative']
+            `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
+             values($1,$2,$3,$4::date,$5::date,'approved',$6,$7,$8,$9,$10,'synthetic_lifecycle',$11,$12,$13::date,$14,false,$5::date,$6,$7,$15,$16,$17,$18,$19::jsonb,true) returning id`,
+            [organizationId, contractorId, contractId, periodStart, periodEnd, calculation.grossLinehaulCents, calculation.accessorialPassThroughCents, calculation.contractorCompensationCents, calculation.totalDeductionsCents, calculation.netSettlementCents, sourceReference, controller.id, addDaysIso(periodEnd, 15), calculation.negativeSettlement ? 'carrier_receivable' : 'not_negative', calculation.protectedFloorApplies, calculation.protectedFloorCents, calculation.cashBeforeRecoupmentCents, calculation.recoupmentCapCents, JSON.stringify(calculation.waterfallProof)]
           )).rows[0]!.id;
+          const insertedLineIdBySourceReference = new Map<string, string>();
           for (const line of calculation.lines) {
+            const insertedLine = await db.query<{ id: string }>(
+              `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,freight_transaction_id,floor_deferral_id,waterfall_tier)
+               values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id`,
+              [organizationId, settlementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, ['linehaul_revenue', 'accessorial_pass_through', 'contractor_compensation'].includes(line.lineType) ? freightId : null, line.floorDeferralId ?? null, line.waterfallTier ?? null]
+            );
+            if (line.sourceReference) insertedLineIdBySourceReference.set(line.sourceReference, insertedLine.rows[0]!.id);
+          }
+          for (const deferral of calculation.deferralsCreated) {
             await db.query(
-              `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,freight_transaction_id)
-               values($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-              [organizationId, settlementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, ['linehaul_revenue', 'accessorial_pass_through', 'contractor_compensation'].includes(line.lineType) ? freightId : null]
+              `insert into settlement_floor_deferrals(organization_id,contractor_id,origin_settlement_statement_id,origin_settlement_line_id,source_line_type,waterfall_tier,description,contractual_basis,amount_cents,source_reference,synthetic)
+               values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,true)`,
+              [organizationId, contractorId, settlementId, deferral.originSourceReference ? insertedLineIdBySourceReference.get(deferral.originSourceReference) ?? null : null, deferral.lineType, deferral.waterfallTier, deferral.description, deferral.contractualBasis, deferral.amountCents, deferral.sourceReference]
             );
           }
 
@@ -582,9 +908,8 @@ async function main() {
           const deductionTotal = (lineType: string) => lines.filter((line) => line.lineType === lineType).reduce((sum, line) => sum + -line.amountCents, 0);
           const maintenance = deductionTotal('maintenance_reserve_contribution');
           const tire = deductionTotal('tire_reserve_contribution');
-          const escrow = deductionTotal('escrow_contribution');
           const ifta = deductionTotal('ifta_administration_charge');
-          const reserveTotal = maintenance + tire + escrow;
+          const reserveTotal = maintenance + tire;
           const otherDeductions = calculation.totalDeductionsCents - reserveTotal - ifta;
           const net = calculation.netSettlementCents;
           const journalEntryId = await postJournal(db, {
@@ -601,7 +926,6 @@ async function main() {
               { accountCode: '5000', contractorId, debitCents: calculation.contractorCompensationCents, memo: 'Contractor compensation expense' },
               { accountCode: '2000', contractorId, creditCents: Math.max(0, net), memo: 'Net contractor settlement payable' },
               { accountCode: '1100', contractorId, debitCents: Math.max(0, -net), memo: 'Negative settlement contractor receivable' },
-              { accountCode: '2100', contractorId, creditCents: escrow, memo: 'Contractor-owned security escrow liability' },
               { accountCode: '2120', contractorId, creditCents: maintenance, memo: 'Contractor-owned maintenance reserve liability' },
               { accountCode: '2130', contractorId, creditCents: tire, memo: 'Contractor-owned tire reserve liability' },
               { accountCode: '4100', contractorId, creditCents: ifta, memo: 'IFTA commercial administration revenue; pass-through taxes excluded' },
@@ -613,11 +937,11 @@ async function main() {
           await db.query(`update freight_transactions set status='settled',settlement_statement_id=$3 where organization_id=$1 and contractor_id=$2 and external_record_id=$4`, [organizationId, contractorId, settlementId, freightExternalId]);
 
           const reserveLines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string }>(
-            `select id,line_type,amount_cents::text,source_reference from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type in ('maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution')`,
+            `select id,line_type,amount_cents::text,source_reference from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type in ('maintenance_reserve_contribution','tire_reserve_contribution')`,
             [organizationId, settlementId]
           );
           for (const reserveLine of reserveLines.rows) {
-            const accountType = reserveLine.line_type === 'escrow_contribution' ? 'security_escrow' : reserveLine.line_type === 'maintenance_reserve_contribution' ? 'maintenance_reserve' : 'tire_reserve';
+            const accountType = reserveLine.line_type === 'maintenance_reserve_contribution' ? 'maintenance_reserve' : 'tire_reserve';
             const accountId = escrowAccountIds[accountType]!;
             const contributionSource = `${reserveLine.source_reference}:reserve-transaction`;
             const exists = await existingId(db, `select id from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, contributionSource]);
@@ -769,20 +1093,106 @@ async function main() {
       [5, 'truck_maintenance_services', 'active']
     ] as const;
     const ancillaryElectionIds = new Map<number, string>();
+    const ancillaryElectionKeys = new Map<number, string>();
     for (const [index, serviceKey, status] of ancillaryAssignments) {
       const summary = summaryByIndex.get(index)!;
       const contractorId = String(summary.contractorId);
       const service = await one<{ id: string; inclusion_key: string | null; responsible_legal_entity_id: string }>(db, `select id,inclusion_key,responsible_legal_entity_id from ancillary_service_catalog where organization_id=$1 and service_key=$2`, [organizationId, serviceKey]);
+      await ensureAncillaryServiceActivationEvidence(db, { organizationId, serviceId: service.id, serviceKey, ownerId: owner.id });
       const price = await one<{ id: string }>(db, `select id from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 order by version desc limit 1`, [organizationId, service.id]);
-      await db.query(
-        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,eligibility_status,eligibility_verified_at,effective_start,effective_end,cancelled_at,cancellation_refund_cents,synthetic)
-         select $1,$2,$3,$4,$5,$6,true,'verified',timestamptz '2026-01-05 12:00:00+00',date '2026-01-05',case when $6='cancelled' then date '2026-06-30' else null end,case when $6='cancelled' then timestamptz '2026-06-30 12:00:00+00' else null end,case when $6='cancelled' then 1200 else 0 end,true
-         where not exists(select 1 from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3)`,
-        [organizationId, contractorId, service.id, price.id, service.inclusion_key, status]
+      const existingElection = await db.query<{ id: string; election_request_key: string }>(
+        `select id,election_request_key from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status in ('elected_pending_activation','active','cancelled') order by created_at limit 1`,
+        [organizationId, contractorId, service.id]
       );
-      const electionId = await existingId(db, `select id from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 order by created_at limit 1`, [organizationId, contractorId, service.id]);
+      let electionId = existingElection.rows[0]?.id;
+      let electionKey = existingElection.rows[0]?.election_request_key ?? undefined;
+      const legacyElectionId = (await existingId(db, `select id from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status='legacy_evidence_required' order by created_at limit 1`, [organizationId, contractorId, service.id])) ?? undefined;
+      if (!electionKey) {
+        const legacyCount = Number((await db.query<{ count: string }>(`select count(*)::text count from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status='legacy_evidence_required'`, [organizationId, contractorId, service.id])).rows[0]!.count);
+        const lineageSuffix = legacyElectionId ? `-reconsented-${legacyCount}` : '';
+        electionKey = `${SIM}-election-${index}-${serviceKey}${lineageSuffix}`;
+      }
+      const consent = await ensureAncillaryConsentEvidence(db, { organizationId, contractorId, serviceId: service.id, priceVersionId: price.id, ownerId: owner.id, consentKey: electionKey, effectiveStart: '2026-01-05' });
+      if (!electionId) {
+        electionId = (await db.query<{ id: string }>(
+          `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,eligibility_status,eligibility_verified_at,effective_start,effective_end,cancelled_at,cancellation_refund_cents,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+           values($1,$2,$3,$4,$5,$6,true,'verified',timestamptz '2026-01-05 12:00:00+00',date '2026-01-05',case when $6='cancelled' then date '2026-06-30' else null end,case when $6='cancelled' then timestamptz '2026-06-30 12:00:00+00' else null end,case when $6='cancelled' then 1200 else 0 end,$7,$8,$9::jsonb,$10,$11,true) returning id`,
+          [organizationId, contractorId, service.id, price.id, service.inclusion_key, status, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, electionKey]
+        )).rows[0]!.id;
+      }
+      if (legacyElectionId) {
+        // Synthetic replay repair only: dependent non-financial simulation rows move to the
+        // replacement lineage, while quarantined charges are cancelled and reissued. Charge
+        // election lineage itself is immutable financial history and is never re-pointed.
+        await db.query(
+          `update tax_compliance_filings filing
+              set contractor_service_election_id=$4,updated_at=now()
+             from contractor_service_elections legacy
+            where legacy.organization_id=$1 and legacy.id=filing.contractor_service_election_id
+              and legacy.contractor_id=$2 and legacy.service_catalog_id=$3 and legacy.status='legacy_evidence_required'
+              and filing.organization_id=$1`,
+          [organizationId, contractorId, service.id, electionId]
+        );
+        await db.query(
+          `update ancillary_insurance_coverage_details coverage
+              set contractor_service_election_id=$4,updated_at=now()
+             from contractor_service_elections legacy
+            where legacy.organization_id=$1 and legacy.id=coverage.contractor_service_election_id
+              and legacy.contractor_id=$2 and legacy.service_catalog_id=$3 and legacy.status='legacy_evidence_required'
+              and coverage.organization_id=$1`,
+          [organizationId, contractorId, service.id, electionId]
+        );
+        const reissueSuffix = electionKey!.replace(`${SIM}-election-${index}-${serviceKey}`, '');
+        await db.query(
+          `update ancillary_service_charge_events charge
+              set status='cancelled',
+                  dispute_reason=coalesce(charge.dispute_reason,'Synthetic consent evidence quarantined; charge cancelled for controlled reissue'),
+                  updated_at=now()
+             from contractor_service_elections legacy
+            where legacy.organization_id=$1 and legacy.id=charge.contractor_service_election_id
+              and legacy.contractor_id=$2 and legacy.service_catalog_id=$3 and legacy.status='legacy_evidence_required'
+              and charge.organization_id=$1 and charge.source_reference like $4
+              and charge.status in ('pending_authorization','authorized')
+              and charge.settlement_line_id is null and charge.journal_entry_id is null and charge.reversal_journal_entry_id is null`,
+          [organizationId, contractorId, service.id, `${SIM}-%`]
+        );
+        await db.query(
+          `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,period_start,period_end,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,commission_revenue_cents,referral_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,tax_collected_cents,discount_credit_cents,status,contractual_basis,supporting_document_id,source_reference,synthetic)
+           select charge.organization_id,$4,charge.contractor_id,charge.service_catalog_id,charge.responsible_legal_entity_id,
+                  charge.invoice_number || coalesce(nullif($5,''),'-reissued'),charge.service_date,charge.period_start,charge.period_end,charge.quantity,charge.unit_charge_cents,charge.contractor_charge_cents,
+                  charge.government_fee_cents,charge.premium_reimbursement_cents,charge.commercial_revenue_cents,charge.commission_revenue_cents,charge.referral_revenue_cents,
+                  charge.direct_cost_cents,charge.incremental_administration_cost_cents,charge.tax_collected_cents,charge.discount_credit_cents,
+                  'pending_authorization',concat_ws(' ',charge.contractual_basis,'Reissued after synthetic consent quarantine cancellation.'),charge.supporting_document_id,
+                  charge.source_reference || coalesce(nullif($5,''),'-reissued'),true
+             from ancillary_service_charge_events charge
+             join contractor_service_elections legacy
+               on legacy.organization_id=charge.organization_id
+              and legacy.id=charge.contractor_service_election_id
+            where legacy.organization_id=$1 and legacy.contractor_id=$2 and legacy.service_catalog_id=$3 and legacy.status='legacy_evidence_required'
+              and charge.organization_id=$1 and charge.source_reference like $6
+              and charge.status='cancelled'
+              and charge.dispute_reason in ('Synthetic consent evidence quarantined; charge cancelled for controlled reissue','Consent reconciliation artifact lacked independent approved lineage; charge cancelled before invoicing')
+              and charge.settlement_line_id is null and charge.journal_entry_id is null and charge.reversal_journal_entry_id is null
+              and exists (
+                select 1
+                  from contractor_service_elections replacement_election
+                 where replacement_election.organization_id=charge.organization_id
+                   and replacement_election.id=$4
+                   and replacement_election.status='active'
+              )
+              and not exists (
+                select 1
+                  from ancillary_service_charge_events replacement
+                 where replacement.organization_id=charge.organization_id
+                   and replacement.contractor_service_election_id=$4
+                   and replacement.source_reference=charge.source_reference || coalesce(nullif($5,''),'-reissued')
+              )`,
+          [organizationId, contractorId, service.id, electionId, reissueSuffix, `${SIM}-%`]
+        );
+      }
       await db.query(`update contractor_service_elections set eligibility_status='verified',eligibility_verified_at=coalesce(eligibility_verified_at,timestamptz '2026-01-05 12:00:00+00') where organization_id=$1 and id=$2`, [organizationId, electionId]);
       ancillaryElectionIds.set(index, electionId!);
+      ancillaryElectionKeys.set(index, electionKey!);
       if (index === 3) {
         await db.query(`update contractor_service_elections set status='cancelled',cancelled_at=coalesce(cancelled_at,timestamptz '2026-06-30 12:00:00+00'),cancellation_refund_cents=greatest(cancellation_refund_cents,1200),effective_end=coalesce(effective_end,date '2026-06-30') where organization_id=$1 and id=$2`, [organizationId, electionId]);
         await db.query(
@@ -795,13 +1205,19 @@ async function main() {
     }
 
     const permitElection = ancillaryElectionIds.get(1)!;
+    const permitElectionKey = ancillaryElectionKeys.get(1)!;
+    const permitLineageSuffix = permitElectionKey.replace(`${SIM}-election-1-oversize_overweight_permits`, '');
+    const permitChargeSource = `${SIM}-permit-charge-1${permitLineageSuffix}`;
     const permitContext = await one<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string }>(db, `select contractor_id,service_catalog_id,(select responsible_legal_entity_id from ancillary_service_catalog c where c.id=e.service_catalog_id and c.organization_id=e.organization_id) responsible_legal_entity_id from contractor_service_elections e where organization_id=$1 and id=$2`, [organizationId, permitElection]);
-    await db.query(
-      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,commercial_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,status,contractual_basis,source_reference,synthetic)
-       values($1,$2,$3,$4,$5,$6,date '2026-02-10',1,3000,3000,0,2000,1000,0,'pending_authorization','Synthetic permit election pending legal activation',$7,true)
-       on conflict do nothing`,
-      [organizationId, permitElection, permitContext.contractor_id, permitContext.service_catalog_id, permitContext.responsible_legal_entity_id, `${SIM}-PERMIT-INV-1`, `${SIM}-permit-charge-1`]
-    );
+    const existingPermitCharge = await existingId(db, `select id from ancillary_service_charge_events where organization_id=$1 and contractor_service_election_id=$2 and source_reference like $3`, [organizationId, permitElection, `${SIM}-permit-charge-1%`]);
+    if (!existingPermitCharge) {
+      await db.query(
+        `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,commercial_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,status,contractual_basis,source_reference,synthetic)
+         values($1,$2,$3,$4,$5,$6,date '2026-02-10',1,3000,3000,0,2000,1000,0,'pending_authorization','Synthetic permit election pending legal activation',$7,true)
+         on conflict do nothing`,
+        [organizationId, permitElection, permitContext.contractor_id, permitContext.service_catalog_id, permitContext.responsible_legal_entity_id, `${SIM}-PERMIT-INV-1${permitLineageSuffix}`, permitChargeSource]
+      );
+    }
 
     const filingRows = [
       [1, 'form_2290_filing', 'USDOT', 'form_2290', 2026, null, '2026-07-01', '2026-08-31', 'annual'],
@@ -823,22 +1239,22 @@ async function main() {
     }
 
     const indianaInputs = {
-      indiana_relocation_scenario_enabled: 1,
-      indiana_liability_insurance_savings_percent: 8,
-      indiana_physical_damage_savings_percent: 6,
-      indiana_other_operating_savings_monthly: 100,
-      indiana_relocation_one_time_cost: 120000,
-      indiana_contractor_premium_savings_annual: 1000,
-      indiana_registration_licensing_expense_annual: 500,
-      indiana_recurring_operating_cost_increase_annual: 300,
-      indiana_authorized_insurance_compensation_change_annual: 100
+      indiana_relocation_scenario_enabled: 0,
+      indiana_liability_insurance_savings_percent: 0,
+      indiana_physical_damage_savings_percent: 0,
+      indiana_other_operating_savings_monthly: 0,
+      indiana_relocation_one_time_cost: 0,
+      indiana_contractor_premium_savings_annual: 0,
+      indiana_registration_licensing_expense_annual: 0,
+      indiana_recurring_operating_cost_increase_annual: 0,
+      indiana_authorized_insurance_compensation_change_annual: 0
     };
     const indianaHash = crypto.createHash('sha256').update(JSON.stringify({ indianaInputs, simulation: SIM })).digest('hex');
-    const indianaScenario = await existingId(db, `select id from financial_scenarios where organization_id=$1 and name=$2 and version=1`, [organizationId, `${SIM} Indiana relocation sensitivity`]);
+    const indianaScenario = await existingId(db, `select id from financial_scenarios where organization_id=$1 and name=$2 and version=1`, [organizationId, `${SIM} Indiana relocation sensitivity (not used)`]);
     if (!indianaScenario) {
       const inserted = await db.query<{ id: string }>(
         `insert into financial_scenarios(organization_id,name,version,scenario_type,inputs,fleet_counts,scenario_hash,created_by) values($1,$2,1,'custom',$3,$4,$5,$6) returning id`,
-        [organizationId, `${SIM} Indiana relocation sensitivity`, JSON.stringify(indianaInputs), JSON.stringify({ contractor_owned: 1, standard_rental: 2, newer_rental: 1, all_inclusive: 1 }), indianaHash, owner.id]
+        [organizationId, `${SIM} Indiana relocation sensitivity (not used)`, JSON.stringify(indianaInputs), JSON.stringify({ contractor_owned: 1, standard_rental: 2, newer_rental: 1, all_inclusive: 1 }), indianaHash, owner.id]
       );
       await db.query(`insert into financial_scenario_events(organization_id,financial_scenario_id,actor_user_id,event_type,event_payload) values($1,$2,$3,'saved',$4)`, [organizationId, inserted.rows[0]!.id, owner.id, JSON.stringify({ simulation: SIM, syntheticOnly: true })]);
     }
@@ -953,12 +1369,12 @@ async function main() {
     }
     await ensureLifecycleEvent(db, organizationId, contractor4, owner.id, 'settlement_dispute_resolved', '2026-02-23', { settlementId: negativeSettlement, automaticPunitiveAction: false });
 
-    const security4 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='security_escrow'`, [organizationId, contractor4])).id;
+    const reserve4 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='maintenance_reserve'`, [organizationId, contractor4])).id;
     const partialRefundDocId = await ensureDocument(db, {
       organizationId,
       contractorId: contractor4,
       ownerType: 'escrow',
-      ownerId: security4,
+      ownerId: reserve4,
       filename: `${SIM}-partial-escrow-refund-4.txt`,
       text: 'Synthetic partial escrow refund evidence. This intentionally remains incomplete and overdue for KPI control testing.',
       immutableGenerated: true,
@@ -967,11 +1383,11 @@ async function main() {
     documentIds.push(partialRefundDocId);
     const partialRefundSource = `${SIM}-partial-refund-4`;
     if (!(await existingId(db, `select id from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, partialRefundSource]))) {
-      const seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, security4])).next);
+      const seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, reserve4])).next);
       await db.query(
         `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,supporting_document_id,authorized_by,approved_by,source_reference,synthetic)
          values($1,$2,date '2026-04-05',$3,'refund',5000,-5000,0,'Synthetic partial escrow refund; account intentionally remains open',$4,$5,$6,$7,true)`,
-        [organizationId, security4, seq, partialRefundDocId, controller.id, owner.id, partialRefundSource]
+        [organizationId, reserve4, seq, partialRefundDocId, controller.id, owner.id, partialRefundSource]
       );
       journalEntryIds.push(await postJournal(db, {
         organizationId,
@@ -984,12 +1400,12 @@ async function main() {
         approvedBy: owner.id,
         postedBy: poster.id,
         lines: [
-          { accountCode: '2100', contractorId: contractor4, debitCents: 5000, memo: 'Reduce contractor-owned escrow principal liability' },
+          { accountCode: '2120', contractorId: contractor4, debitCents: 5000, memo: 'Reduce contractor-owned reserve principal liability' },
           { accountCode: '1000', contractorId: contractor4, creditCents: 5000, memo: 'Synthetic partial refund cash evidence only' }
         ]
       }));
     }
-    await db.query(`update escrow_accounts set status='closing',termination_date=date '2026-04-01',internal_refund_due_date=date '2026-04-10',legal_refund_due_date=date '2026-04-16',refund_status='pending',final_accounting_document_id=$3 where organization_id=$1 and id=$2`, [organizationId, security4, partialRefundDocId]);
+    await db.query(`update escrow_accounts set status='closing',termination_date=date '2026-04-01',internal_refund_due_date=date '2026-04-10',legal_refund_due_date=date '2026-04-16',refund_status='pending',final_accounting_document_id=$3 where organization_id=$1 and id=$2`, [organizationId, reserve4, partialRefundDocId]);
 
     const maintenanceAccount4 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='maintenance_reserve'`, [organizationId, contractor4])).id;
     const maintenanceDocId = await ensureDocument(db, {
@@ -1047,16 +1463,16 @@ async function main() {
         const nextQuarter = quarterStarts[quarterIndex + 1]!;
         const periodEnd = nextQuarter < plan.endDate ? nextQuarter : plan.endDate;
         if (periodEnd <= periodStart) continue;
-        const existingPeriod = await existingId(db, `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2 and period_start=$3::date and period_end=$4::date`, [organizationId, plan.securityAccountId, periodStart, periodEnd]);
+        const existingPeriod = await existingId(db, `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2 and period_start=$3::date and period_end=$4::date`, [organizationId, plan.reserveAccountId, periodStart, periodEnd]);
         if (existingPeriod) continue;
-        const overlappingPeriod = await existingId(db, `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2 and period_range && daterange($3::date,$4::date,'[)') limit 1`, [organizationId, plan.securityAccountId, periodStart, periodEnd]);
+        const overlappingPeriod = await existingId(db, `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2 and period_range && daterange($3::date,$4::date,'[)') limit 1`, [organizationId, plan.reserveAccountId, periodStart, periodEnd]);
         if (overlappingPeriod) {
           skippedInterestPeriods.push({ contractorIndex: plan.spec.index, periodStart, periodEnd, reason: 'pre-existing escrow interest period in synthetic database' });
           continue;
         }
         const transactions = await db.query<{ transaction_date: string; principal_effect_cents: string }>(
           `select transaction_date::text,principal_effect_cents::text from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_date<$3::date order by transaction_date,sequence_number`,
-          [organizationId, plan.securityAccountId, periodEnd]
+          [organizationId, plan.reserveAccountId, periodEnd]
         );
         const daily = calculateDailyPrincipalBalances(transactions.rows, periodStart, periodEnd);
         const interest = calculateExactSimpleInterestCents(daily, RATE);
@@ -1064,16 +1480,16 @@ async function main() {
         const interestPeriodId = (await db.query<{ id: string }>(
           `insert into escrow_interest_periods(organization_id,escrow_account_id,period_start,period_end,treasury_rate_record_id,treasury_rate_percent,applicable_rate_percent,day_count_convention,interest_convention,methodology_status,interest_cents,principal_day_cents,calculation_evidence,verified_by,verified_at)
            values($1,$2,$3::date,$4::date,$5,$6,$6,'actual/actual leap-year aware, end-exclusive','simple','provisional',$7,$8,$9::jsonb,$10,now()) returning id`,
-          [organizationId, plan.securityAccountId, periodStart, periodEnd, treasuryRecordId, RATE, interest.interestCents.toString(), interest.principalDayCents.toString(), JSON.stringify({ simulation: SIM, roundingRule: interest.roundingRule, dailyRows: daily.length, syntheticOnly: true }), owner.id]
+          [organizationId, plan.reserveAccountId, periodStart, periodEnd, treasuryRecordId, RATE, interest.interestCents.toString(), interest.principalDayCents.toString(), JSON.stringify({ simulation: SIM, roundingRule: interest.roundingRule, dailyRows: daily.length, syntheticOnly: true }), owner.id]
         )).rows[0]!.id;
         if (interest.interestCents > 0n) {
           const sourceReference = `${SIM}-interest-${plan.spec.index}-${periodStart}-${periodEnd}`;
-          const seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, plan.securityAccountId])).next);
+          const seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, plan.reserveAccountId])).next);
           const amount = Number(interest.interestCents);
           const transactionId = (await db.query<{ id: string }>(
             `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,authorized_by,approved_by,source_reference,synthetic)
              values($1,$2,$3::date,$4,'interest_accrual',$5,0,$5,'Synthetic exact daily-principal Treasury-based interest accrual',$6,$7,$8,true) returning id`,
-            [organizationId, plan.securityAccountId, periodEnd, seq, amount, controller.id, owner.id, sourceReference]
+            [organizationId, plan.reserveAccountId, periodEnd, seq, amount, controller.id, owner.id, sourceReference]
           )).rows[0]!.id;
           await db.query(`insert into escrow_interest_postings(organization_id,escrow_interest_period_id,escrow_transaction_id,posting_type,amount_cents) values($1,$2,$3,'accrual',$4) on conflict do nothing`, [organizationId, interestPeriodId, transactionId, amount]);
           journalEntryIds.push(await postJournal(db, {
@@ -1095,12 +1511,12 @@ async function main() {
       }
     }
 
-    const security3 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='security_escrow'`, [organizationId, contractor3])).id;
+    const reserve3 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='maintenance_reserve'`, [organizationId, contractor3])).id;
     const finalAccountingDocId = await ensureDocument(db, {
       organizationId,
       contractorId: contractor3,
       ownerType: 'escrow',
-      ownerId: security3,
+      ownerId: reserve3,
       filename: `${SIM}-final-escrow-accounting-3.txt`,
       text: 'Synthetic final escrow accounting and refund evidence. No real escrow funds moved.',
       immutableGenerated: true,
@@ -1109,14 +1525,14 @@ async function main() {
     documentIds.push(finalAccountingDocId);
     const refundSource = `${SIM}-final-refund-3`;
     if (!(await existingId(db, `select id from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, refundSource]))) {
-      const balances = await one<{ principal: string; interest: string }>(db, `select coalesce(sum(principal_effect_cents),0)::text principal,coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, security3]);
-      let seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, security3])).next);
+      const balances = await one<{ principal: string; interest: string }>(db, `select coalesce(sum(principal_effect_cents),0)::text principal,coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, reserve3]);
+      let seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, reserve3])).next);
       const interestBalance = Number(balances.interest);
       if (interestBalance > 0) {
         await db.query(
           `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,approved_by,source_reference,synthetic)
            values($1,$2,date '2026-07-15',$3,'interest_payment',$4,0,$5,'Synthetic final interest payment before principal refund',$6,$7,true)`,
-          [organizationId, security3, seq, interestBalance, -interestBalance, owner.id, `${refundSource}-interest-payment`]
+          [organizationId, reserve3, seq, interestBalance, -interestBalance, owner.id, `${refundSource}-interest-payment`]
         );
         journalEntryIds.push(await postJournal(db, {
           organizationId,
@@ -1140,7 +1556,7 @@ async function main() {
       await db.query(
         `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,supporting_document_id,authorized_by,approved_by,source_reference,synthetic)
          values($1,$2,date '2026-07-15',$3,'refund',$4,$5,0,'Synthetic final escrow principal refund within 15 days',$6,$7,$8,$9,true)`,
-        [organizationId, security3, seq, principalBalance, -principalBalance, finalAccountingDocId, controller.id, owner.id, refundSource]
+        [organizationId, reserve3, seq, principalBalance, -principalBalance, finalAccountingDocId, controller.id, owner.id, refundSource]
       );
       journalEntryIds.push(await postJournal(db, {
         organizationId,
@@ -1153,13 +1569,13 @@ async function main() {
         approvedBy: owner.id,
         postedBy: poster.id,
         lines: [
-          { accountCode: '2100', contractorId: contractor3, debitCents: principalBalance, memo: 'Reduce contractor-owned escrow principal liability' },
+          { accountCode: '2120', contractorId: contractor3, debitCents: principalBalance, memo: 'Reduce contractor-owned reserve principal liability' },
           { accountCode: '1000', contractorId: contractor3, creditCents: principalBalance, memo: 'Synthetic refund cash evidence only' }
         ]
       }));
       await db.query(
         `update escrow_accounts set status='closed',closed_at=now(),termination_date=date '2026-07-06',internal_refund_due_date=date '2026-07-13',legal_refund_due_date=date '2026-07-21',refund_status='paid',final_accounting_document_id=$3 where organization_id=$1 and id=$2`,
-        [organizationId, security3, finalAccountingDocId]
+        [organizationId, reserve3, finalAccountingDocId]
       );
       await ensureLifecycleEvent(db, organizationId, contractor3, owner.id, 'final_escrow_refund_completed', '2026-07-15', { principalCents: principalBalance, interestCents: interestBalance, refundWithinDays: 9 });
     }
@@ -1182,7 +1598,10 @@ async function main() {
       }
     }
 
-    const kpis = await computeAndStoreKpis(db, organizationId, owner.id, '2026-01-01', '2029-01-31');
+    const equipmentPortfolioSnapshot = await ensureEquipmentFinancingPortfolioSnapshot(db, { organizationId });
+    const datatruckImport = await ensureSyntheticDatatruckImportLifecycle(db, { organizationId, ownerId: owner.id });
+
+    const kpis = await computeAndStoreKpis(db, organizationId, owner.id, '2026-01-01', '2029-01-31', 'selected_date_range', null);
     const ownershipControl = await existingId(db, `select id from governance_controls where organization_id=$1 and control_type='ownership_outcome_tracking' limit 1`, [organizationId]);
     if (ownershipControl) {
       const exists = await existingId(db, `select id from governance_control_events where organization_id=$1 and governance_control_id=$2 and event_type='synthetic_lifecycle_review'`, [organizationId, ownershipControl]);
@@ -1237,7 +1656,7 @@ async function main() {
          select sl.id from settlement_lines sl
          join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id
          left join escrow_transactions et on et.settlement_line_id=sl.id and et.organization_id=sl.organization_id
-         where sl.organization_id=$1 and ss.source_reference like $2 and sl.line_type in ('maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution')
+         where sl.organization_id=$1 and ss.source_reference like $2 and sl.line_type in ('maintenance_reserve_contribution','tire_reserve_contribution')
          group by sl.id,sl.amount_cents having coalesce(sum(et.amount_cents),0) <> -sl.amount_cents
        ) x`,
       [organizationId, `${SIM}-settlement-%`]
@@ -1327,14 +1746,25 @@ async function main() {
       equipmentDelinquencyEventCount: await counts(`select count(*)::text count from equipment_financing_delinquency_events where organization_id=$1`, [organizationId]),
       equipmentCreditLossAssessmentCount: await counts(`select count(*)::text count from equipment_credit_loss_assessments where organization_id=$1`, [organizationId]),
       equipmentRecoveryWorkflowCount: await counts(`select count(*)::text count from equipment_repossession_recovery_events where organization_id=$1`, [organizationId]),
+      equipmentPortfolioSnapshotCount: await counts(`select count(*)::text count from equipment_financing_portfolio_snapshots where organization_id=$1 and snapshot_month=$2::date and assumptions_hash=$3`, [organizationId, equipmentPortfolioSnapshot.snapshotMonth, equipmentPortfolioSnapshot.assumptionsHash]),
+      equipmentPortfolioSnapshotScheduleCount: equipmentPortfolioSnapshot.scheduleCount,
+      equipmentPortfolioSnapshotReconciled: equipmentPortfolioSnapshot.reconciled,
       replacementCohortScheduleCount: await counts(`select count(*)::text count from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ps.organization_id=$1 and ci.input_hash like $2 and ps.original_purchase_schedule_id is not null`, [organizationId, `${SIM}-contract-%`]),
       partialEscrowRefundCount: await counts(`select count(*)::text count from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, `${SIM}-partial-refund-4`]),
       overdueOpenEscrowAccountCount: await counts(`select count(*)::text count from escrow_accounts where organization_id=$1 and termination_date is not null and refund_status='pending' and legal_refund_due_date < date '2029-01-31'`, [organizationId]),
-      ancillaryLifecycleElectionCount: await counts(`select count(distinct e.id)::text count from contractor_service_elections e join contract_instances ci on ci.contractor_id=e.contractor_id and ci.organization_id=e.organization_id where e.organization_id=$1 and ci.input_hash like $2 and e.effective_start=date '2026-01-05' and e.eligibility_status='verified'`, [organizationId, `${SIM}-contract-%`]),
+      ancillaryLifecycleElectionCount: await counts(`select count(distinct e.id)::text count from contractor_service_elections e join contract_instances ci on ci.contractor_id=e.contractor_id and ci.organization_id=e.organization_id where e.organization_id=$1 and ci.input_hash like $2 and e.effective_start=date '2026-01-05' and e.eligibility_status='verified' and e.status <> 'legacy_evidence_required'`, [organizationId, `${SIM}-contract-%`]),
       ancillaryCancelledInsuranceCount: await counts(`select count(*)::text count from ancillary_insurance_coverage_details where organization_id=$1 and policy_number=$2 and cancelled_at is not null and cancellation_refund_cents=1200`, [organizationId, `${SIM}-OA-POLICY-3`]),
-      ancillaryPermitPendingChargeCount: await counts(`select count(*)::text count from ancillary_service_charge_events where organization_id=$1 and source_reference=$2 and status='pending_authorization'`, [organizationId, `${SIM}-permit-charge-1`]),
+      ancillaryPermitPendingChargeCount: await counts(`select count(*)::text count from ancillary_service_charge_events where organization_id=$1 and source_reference=$2 and status='pending_authorization'`, [organizationId, permitChargeSource]),
+      ancillaryLegacyLinkedDependentCount: await counts(`select ((select count(*) from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id where ce.organization_id=$1 and ce.source_reference like $2 and ce.status <> 'cancelled' and e.status='legacy_evidence_required') + (select count(*) from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id where f.organization_id=$1 and e.status='legacy_evidence_required'))::text count`, [organizationId, `${SIM}-permit-charge-1%`]),
       ancillaryTaxFilingCount: await counts(`select count(*)::text count from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id join contract_instances ci on ci.contractor_id=f.contractor_id and ci.organization_id=f.organization_id where f.organization_id=$1 and ci.input_hash like $2`, [organizationId, `${SIM}-contract-%`]),
-      indianaScenarioCount: await counts(`select count(*)::text count from financial_scenarios where organization_id=$1 and name=$2 and inputs->>'indiana_relocation_scenario_enabled'='1'`, [organizationId, `${SIM} Indiana relocation sensitivity`]),
+      indianaScenarioCount: await counts(`select count(*)::text count from financial_scenarios where organization_id=$1 and name=$2 and inputs->>'indiana_relocation_scenario_enabled'='0'`, [organizationId, `${SIM} Indiana relocation sensitivity (not used)`]),
+      datatruckImportBatchCount: await counts(`select count(*)::text count from integration_import_batches where organization_id=$1 and batch_reference=$2 and status='approved' and approved_at is not null`, [organizationId, datatruckImport.batchReference]),
+      datatruckImportLinkedRowCount: await counts(`select count(*)::text count from integration_import_rows where organization_id=$1 and batch_id=$2 and validation_status='imported_linked'`, [organizationId, datatruckImport.batchId]),
+      datatruckImportMappingCount: await counts(`select count(*)::text count from integration_import_rows r join integration_entity_mappings m on m.organization_id=r.organization_id and m.provider=r.provider and m.environment=r.environment and m.entity_type=r.entity_type and m.external_record_id=r.external_record_id and m.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and m.mapping_status='active' and m.approved_at is not null`, [organizationId, datatruckImport.batchId]),
+      datatruckImportedFreightCount: await counts(`select count(*)::text count from integration_import_rows r join freight_transactions ft on ft.organization_id=r.organization_id and ft.provider=r.provider and ft.external_record_id=r.external_record_id and ft.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='freight_transaction' and ft.status='approved_for_settlement'`, [organizationId, datatruckImport.batchId]),
+      datatruckDeliveryEvidenceCount: await counts(`select count(distinct er.id)::text count from integration_import_rows r join evidence_references er on er.organization_id=r.organization_id and er.source_system='datatruck_csv' and er.external_reference=r.external_record_id and er.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='delivery_document' and er.evidence_type='delivery_document' and er.document_object_id is not null`, [organizationId, datatruckImport.batchId]),
+      datatruckActiveAssignmentCount: await counts(`select count(*)::text count from integration_import_rows r join integration_entity_mappings m on m.organization_id=r.organization_id and m.provider=r.provider and m.environment=r.environment and m.entity_type=r.entity_type and m.external_record_id=r.external_record_id and m.revision_identifier=r.revision_identifier join equipment_assignments ea on ea.id=m.internal_equipment_assignment_id and ea.organization_id=m.organization_id where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='equipment_assignment' and ea.status='active'`, [organizationId, datatruckImport.batchId]),
+      datatruckIndependentApprovalChainCount: await counts(`select count(distinct ft.id)::text count from integration_import_rows r join freight_transactions ft on ft.organization_id=r.organization_id and ft.provider=r.provider and ft.external_record_id=r.external_record_id and ft.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='freight_transaction' and exists(select 1 from approval_events s where s.organization_id=ft.organization_id and s.subject_type='freight_transaction' and s.subject_id=ft.id and s.approval_scope='evidence' and s.event_type='submitted') and exists(select 1 from approval_events s join approval_events rev on rev.prior_event_id=s.id and rev.organization_id=s.organization_id join approval_events app on app.prior_event_id=rev.id and app.organization_id=rev.organization_id where s.organization_id=ft.organization_id and s.subject_type='freight_transaction' and s.subject_id=ft.id and s.approval_scope='evidence' and s.event_type='submitted' and rev.subject_type='freight_transaction' and rev.subject_id=ft.id and rev.approval_scope='evidence' and rev.event_type='reviewed' and rev.actor_user_id<>s.actor_user_id and app.subject_type='freight_transaction' and app.subject_id=ft.id and app.approval_scope='evidence' and app.event_type='approved' and app.actor_user_id<>rev.actor_user_id and app.actor_user_id<>s.actor_user_id and app.evidence_reference_id is not null)`, [organizationId, datatruckImport.batchId]),
       kpiSnapshotCount: await counts(`select count(*)::text count from kpi_snapshots where organization_id=$1 and period_start=date '2026-01-01' and period_end=date '2029-01-31'`, [organizationId]),
       journalEntryEvidenceCount: evidencedJournalEntryIds.length,
       productionContractExecutionGateApproved: (await db.query<{ approved: boolean }>(`select launch_gate_approved($1,'contract_execution') approved`, [organizationId])).rows[0]!.approved
@@ -1369,8 +1799,10 @@ async function main() {
       ['projected maintenance obligations', invariants.maintenanceProjectionCount === 15],
       ['refinanced contractor original cohort and replacement schedule', invariants.refinancedOriginalScheduleCount === 1 && invariants.replacementCohortScheduleCount === 1],
       ['Equipment Group acquisitions financing ledger and credit workflow', invariants.equipmentAcquisitionRecordCount >= 5 && invariants.inHouseFinancingScheduleCount >= 5 && invariants.equipmentFinancingJournalCount >= 228 && invariants.equipmentDelinquencyEventCount === 1 && invariants.equipmentCreditLossAssessmentCount === 1 && invariants.equipmentRecoveryWorkflowCount === 1],
+      ['Equipment Group financing portfolio snapshot reconciled', invariants.equipmentPortfolioSnapshotCount === 1 && invariants.equipmentPortfolioSnapshotScheduleCount === 5 && invariants.equipmentPortfolioSnapshotReconciled],
       ['partial and overdue escrow refund control records', invariants.partialEscrowRefundCount === 1 && invariants.overdueOpenEscrowAccountCount >= 1],
-      ['ancillary elections insurance cancellation permit transaction tax filings and Indiana scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
+      ['ancillary elections insurance cancellation permit transaction tax filings and dormant Indiana not-used scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryLegacyLinkedDependentCount === 0 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
+      ['Datatruck application-path import lifecycle evidence linked', invariants.datatruckImportBatchCount === 1 && invariants.datatruckImportLinkedRowCount === datatruckImport.rowCount && invariants.datatruckImportMappingCount === datatruckImport.rowCount && invariants.datatruckImportedFreightCount === datatruckImport.freightCount && invariants.datatruckDeliveryEvidenceCount === datatruckImport.freightCount && invariants.datatruckActiveAssignmentCount === 1 && invariants.datatruckIndependentApprovalChainCount === datatruckImport.freightCount],
       ['KPI snapshots computed', invariants.kpiSnapshotCount > 0],
       ['journal evidence includes lifecycle postings', invariants.journalEntryEvidenceCount >= 40],
       ['production execution gate remains unapproved', !invariants.productionContractExecutionGateApproved]
@@ -1397,6 +1829,7 @@ async function main() {
       kpis,
       invariants,
       financialTotals,
+      datatruckImport,
       failures,
       skippedInterestPeriods,
       settlementIds,

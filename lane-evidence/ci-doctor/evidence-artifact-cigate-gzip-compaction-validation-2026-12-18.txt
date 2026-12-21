@@ -1,0 +1,40 @@
+patch identity:
+path=evidence-artifact-cigate-gzip-compaction-v1.patch
+bytes=167886
+sha256=23e076435475bb567cd3fafbadef0c5cdef1cb34d7df13fd2d4a104f4c30d674
+cr_count=0 nul_count=0 lf_count=2516
+
+postimage git blob identities:
+100644 blob e217c4854d81ab36da9a83615402dc6afa576197	lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.compaction-provenance.json
+100644 blob bbe7a01640b99b1e91a31acc830e5532ea62d7a0	lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json.gz
+
+roundtrip and hash-binding probe:
+{
+ "validationBase": "8610d963360ed9dc881265f748ffaa50d54a3eb7",
+ "probeCommit": "f8015ea3b7608082a59831294698aac3cb2fb7dd",
+ "rawCurrentTreeExists": false,
+ "gzBytes": 55569,
+ "gzSha256": "4b4e6b122c0a5f9a8d31900ca2adbbdeb30e6a4cc09ae8f6d7c2ab0c1a7f338b",
+ "roundtripBytes": 570849,
+ "roundtripSha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+ "rollupLinkageSha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+ "rollupManifestSha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+ "roundtripMatchesRollup": true,
+ "provenanceCompressedMatch": true,
+ "provenanceRoundtripMatch": true,
+ "historyObjectBytes": 570849,
+ "historyObjectSha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+ "historyObjectMatchesOriginal": true,
+ "roundtripEqualsHistoryObject": true
+}
+reverse-check-rc=0
+
+scanner run at validation base 74e4370027723d37af15a26894b694eacce2a394 postimage probe 10bfaf1d8fdd60e8dd64d3a689bb92606613ee4e:
+scan-rc=0 elapsed-ms=310158
+evidence-artifact size scan passed: 81 oversize evidence artifact(s) inspected, 4653 tracked files enumerated
+stderr-bytes=0
+
+scanner run at validation base 8610d963360ed9dc881265f748ffaa50d54a3eb7 postimage probe f8015ea3b7608082a59831294698aac3cb2fb7dd:
+scan-rc=0 elapsed-ms=411075
+evidence-artifact size scan passed: 81 oversize evidence artifact(s) inspected, 4657 tracked files enumerated
+stderr-bytes=0

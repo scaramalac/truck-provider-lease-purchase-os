@@ -1,0 +1,62 @@
+{
+  "reviewer": "ci-doctor",
+  "reviewed_at": "2026-12-17",
+  "repair_commit": "055734cc",
+  "closure_request_commit": "38aa5529",
+  "verdict": "FAIL",
+  "summary": "Original ARMAN-CI-CN-1/2/3 vectors reproduce as repaired, but Windows extended-length inside-repo spelling bypasses outside-repo containment.",
+  "exact_bytes": {
+    "current_matches_repair_commit": true,
+    "git_blob_ids": {
+      "lane-evidence/atlas/uat-execution/harness/gen-freeze-env.sh": "4d55a725c963f475bcd626a82e4608884af9f002",
+      "lane-evidence/atlas/uat-execution/harness/harness2.mjs": "933bae0824b307b1434583eb1d715b665d6add3c",
+      "lane-evidence/atlas/uat-execution/harness/positive-controls-env-gen.sh": "33667848cbcfc18803b7e64ffd2af14d751db378",
+      "lane-evidence/atlas/uat-execution/harness/positive-controls-rc-dbname.mjs": "32207ee53e10425258a5c9ee36490e6d9015f67a"
+    },
+    "canonical_lf_sha256": {
+      "gen-freeze-env.sh": "0583fda216c28d16deadae3387dd960a01798f3d0669479190ec604d5775c1d8",
+      "harness2.mjs": "13a81910048d8ff0d349dc79be341ea7223d9bcf1a88bdac0fabd0a01e01eda6",
+      "positive-controls-env-gen.sh": "185fdcc21a348100bb29b5e905e44236147092d37d8829e5ddc79a8eefd5ac10",
+      "positive-controls-rc-dbname.mjs": "cac64851f93f5091f1b4bf5478ce4461572411184a7f85bcd87ad9a0a046cfde"
+    }
+  },
+  "positive_reproduction": {
+    "positive_controls_env_gen": "11/11 PASS",
+    "positive_controls_rc_dbname": "11/11 PASS",
+    "positive_controls_journal_producer": "26/26 PASS",
+    "positive_controls_emission": "13/13 PASS",
+    "positive_controls_containment": "8/8 PASS",
+    "end_to_end_fixture_proof": "5/5 PASS",
+    "legacy_independent_probes": "5/5 PASS",
+    "consumer_semantics_probe": "PASS under canonical Git Bash-to-native-Node launch path"
+  },
+  "component_verdicts": {
+    "ARMAN-CI-CN-1_compositional_live_driver_preflight": "PASS-closed-at-probed-surface",
+    "ARMAN-CI-CN-2_spelling_independent_containment": "FAIL",
+    "ARMAN-CI-CN-3_relative_root_unresolved_emission": "PASS-closed-at-probed-surface"
+  },
+  "blocking_findings": [
+    {
+      "id": "CI-ATLAS-CN-4",
+      "title": "Windows extended-length inside-repo spelling bypasses outside-repo containment",
+      "input": "//?/C:/Users/scara/lane-work/ci-doctor/scratch/cicn-extended-inside",
+      "bash_repo_file_visible_through_extended_spelling": true,
+      "node_repo_file_visible_through_extended_spelling": true,
+      "generator_result": "ACCEPTED",
+      "probe_exit": 1,
+      "required_repair": "Use platform-aware canonical identity comparison or fail closed on extended/UNC spellings unless canonicalized before comparison; add positive controls for forward-slash and backslash extended forms plus regression controls for ordinary drive-letter/POSIX forms."
+    }
+  ],
+  "non_blocking_observations": [
+    "Generated /c/... spellings are converted to native C:/... when native Node is spawned through Git Bash on this host; this implicit MSYS conversion should remain part of the tested contract or be documented."
+  ],
+  "evidence_sha256": {
+    "lane-evidence/ci-doctor/atlas-arman-cicn-control-reproduction-2026-12-17.txt": "41a6afe8ab081d07cfb02c9d36c1601ff8816c8e1751c62c493d9d57679943a0",
+    "lane-evidence/ci-doctor/atlas-arman-cicn-legacy-probe-rerun-2026-12-17.txt": "0f1e1382ab2833d34d770a8cba26a9c1fc18a773fe76c060db2b470098877dc3",
+    "lane-evidence/ci-doctor/atlas-arman-cicn-live-preflight-probes-2026-12-17.txt": "96416c25c8cdf3c98d7e34245a78178299c68f722bbb12a375575d688a262be1",
+    "lane-evidence/ci-doctor/atlas-arman-cicn-extended-path-probe-2026-12-17.sh": "4b946d91524a3e9b3abfd7a9c4a2cec164b14c879eb1659f79948351a0d93bba",
+    "lane-evidence/ci-doctor/atlas-arman-cicn-extended-path-probe-2026-12-17.txt": "53bf22c21b7a5a9e8f515e272022acd5f72563a6b6349e8c387631bf23a94dab",
+    "lane-evidence/ci-doctor/atlas-arman-cicn-consumer-semantics-probe-2026-12-17.sh": "83cd5db2f59a260d60a614ed336e29c5d95f7ce366631731743cfd5451491059",
+    "lane-evidence/ci-doctor/atlas-arman-cicn-consumer-semantics-probe-2026-12-17.txt": "910305f8bf9367d9b15da5548d1b24ced0442b0676ef73a2254a0c4fcc135bda"
+  }
+}

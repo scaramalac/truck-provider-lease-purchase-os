@@ -1,0 +1,18 @@
+{
+  "schema": "ci-doctor/cig004-merge-push-diff-semantics-specification-amendment/v1",
+  "generatedAt": "2026-12-18T10:58:00Z",
+  "author": "ci-doctor",
+  "amends": "lane-evidence/ci-doctor/cig004-merge-push-diff-semantics-specification-2026-12-18.md",
+  "basePublicationCommit": "8987dd5e",
+  "status": "controlling-append-only-clarification",
+  "supersededDegreeOfFreedom": "whether cumulative nearest-green scan may remain heavy-forcing",
+  "controllingRule": "cumulative nearest-green diff is removed as a classification input; diagnostic only; neither light-producing nor heavy-forcing",
+  "addedPositiveControls": [
+    "MPG-16"
+  ],
+  "controlPair": {
+    "MPG-14": "cumulative logic must never override invalid own-push diff into light",
+    "MPG-16": "cumulative logic must never invalidate valid evidence-only own-push diff into heavy"
+  },
+  "unchangedBaseRequirements": "all other requirements in the base specification remain in force"
+}

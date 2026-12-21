@@ -1,0 +1,69 @@
+{
+ "schemaVersion": "uat-harness-v2-run/1",
+ "runId": "2b470085-0d41-4139-9447-32e9ccd79273",
+ "driver": "uat-g00-g03",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "environment": {
+  "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "treeState": "clean",
+  "branch": "HEAD",
+  "nodeVersion": "v24.15.0",
+  "platform": "win32/x64",
+  "baseUrl": "http://127.0.0.1:3110",
+  "dbName": "lease_purchase_os_rc_4d5fb191_2b4700850d41",
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "playwrightVersion": "1.65.2",
+  "measuredAt": "2026-12-18T09:41:29.837Z"
+ },
+ "started": "2026-12-18T09:41:30.168Z",
+ "finished": "2026-12-18T09:41:48.098Z",
+ "scriptEvidence": {
+  "scriptId": "UAT-G02",
+  "family": "global",
+  "title": "missing document blocker set exact",
+  "executorRole": "MIXED",
+  "executorIdentity": "atlas-harness-v2",
+  "startedAt": "2026-12-18T09:41:30.168Z",
+  "finishedAt": "2026-12-18T09:41:48.098Z",
+  "objectIds": {
+   "workflowId": "3ee62659-1f93-420f-8116-8fe8c717380d",
+   "orgId": "ee24ed32-dfa5-49ec-8c8c-98a678cac660"
+  },
+  "disposition": "PASS",
+  "failureClass": null,
+  "assertions": [
+   {
+    "key": "missing_document_id_set",
+    "comparator": "exact_set",
+    "expected": [
+     "GAP-APPLICATION-001",
+     "GAP-PRIVACY-001",
+     "GAP-ECOMM-001",
+     "GAP-ESIGN-001",
+     "GAP-SCREENING-001"
+    ],
+    "observed": [
+     "GAP-APPLICATION-001",
+     "GAP-PRIVACY-001",
+     "GAP-ECOMM-001",
+     "GAP-ESIGN-001",
+     "GAP-SCREENING-001"
+    ],
+    "pass": true
+   },
+   {
+    "key": "no_approval_implication",
+    "comparator": "eq",
+    "expected": 0,
+    "observed": 0,
+    "pass": true
+   }
+  ],
+  "negativeResults": [],
+  "evidenceFiles": [],
+  "nonAuthorizationWordingPresent": true,
+  "secretsScanPassed": true
+ },
+ "scopeWordingExact": "This freeze attests execution-gate lifecycle controls, synthetic boundary preservation, controlled legal exports, and database-enforced consequential mutation gates.",
+ "scopePassConsumptionBoundaryExact": "A clean pass under this narrow doctrine is not broad product-completeness proof and must never be consumed as production authorization, legal approval, or evidence of the excluded surfaces."
+}

@@ -1,0 +1,53 @@
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:4731
+- Network:       http://127.0.0.1:4731
+✓ Ready in 110ms
+✓ Running next.config.ts took 42ms
+Failed to prepare server ZodError: An error occurred while loading instrumentation hook: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+    at /home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/.next/server/chunks/lib_0tp-p9kblaryj._.js:55:32250
+    at /home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/.next/server/chunks/lib_0tp-p9kblaryj._.js:1:217
+    at Module.register (/home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/.next/server/chunks/_0z59tenjma1g7._.js:1:211)
+    at async registerInstrumentation (/home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/node_modules/next/dist/server/lib/router-utils/instrumentation-globals.external.js:138:13)
+    at async NextNodeServer.runInstrumentationHookIfAvailable (/home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/node_modules/next/dist/server/next-server.js:613:9)
+    at async NextNodeServer.prepareImpl (/home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/node_modules/next/dist/server/next-server.js:610:9)
+⨯ Failed to preload entries: ZodError: An error occurred while loading instrumentation hook: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+    at /home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/.next/server/chunks/lib_0tp-p9kblaryj._.js:55:32250
+    at /home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/.next/server/chunks/lib_0tp-p9kblaryj._.js:1:217
+    at Module.register (/home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/.next/server/chunks/_0z59tenjma1g7._.js:1:211)
+    at async registerInstrumentation (/home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/node_modules/next/dist/server/lib/router-utils/instrumentation-globals.external.js:138:13)
+    at async NextNodeServer.runInstrumentationHookIfAvailable (/home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/node_modules/next/dist/server/next-server.js:613:9)
+    at async NextNodeServer.prepareImpl (/home/ubuntu/gatec-review/run2-operator/vpk-disposable-repo/node_modules/next/dist/server/next-server.js:610:9)

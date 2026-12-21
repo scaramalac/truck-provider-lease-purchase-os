@@ -1,0 +1,209 @@
+{
+  "result": {
+    "generatedAt": "2026-12-19T07:45:23.723Z",
+    "probe": "shared-approval-event-delta-positive",
+    "overallPass": true,
+    "groups": [
+      {
+        "name": "traceabilityConsistency",
+        "pass": true,
+        "controls": 5
+      },
+      {
+        "name": "migration0144Primitive",
+        "pass": true,
+        "controls": 7
+      },
+      {
+        "name": "exactStageLineageMigrations",
+        "pass": true,
+        "controls": 6
+      },
+      {
+        "name": "serialization0152",
+        "pass": true,
+        "controls": 5
+      },
+      {
+        "name": "recordApprovalHelperSemantics",
+        "pass": true,
+        "controls": 7
+      },
+      {
+        "name": "adoptionInventory",
+        "pass": true,
+        "controls": 10
+      },
+      {
+        "name": "laterPrimitiveDependencies",
+        "pass": true,
+        "controls": 17
+      },
+      {
+        "name": "testInventoryTruthfulness",
+        "pass": true,
+        "controls": 14
+      },
+      {
+        "name": "broaderDomainAbsence",
+        "pass": true,
+        "controls": 4
+      },
+      {
+        "name": "precisionBoundary",
+        "pass": true,
+        "controls": 5
+      }
+    ],
+    "controlCounts": {
+      "total": 80,
+      "passed": 80,
+      "failed": 0
+    },
+    "failedControls": [],
+    "inventories": {
+      "ancillaryCount": 1,
+      "settlementCount": 2,
+      "datatruckCount": 3,
+      "productionAdoptionFiles": [
+        "lib/actions/ancillary.ts",
+        "lib/actions/settlements.ts",
+        "lib/integrations/datatruck-import.ts"
+      ],
+      "legalDisputeAuditProductionHits": [],
+      "legalDisputeTestHits": [],
+      "post0152ApprovalValidationLayers": [
+        "0158z_approval_keying_lineage_bounds.sql",
+        "0180_evidence_verification_actor_independence.sql",
+        "0184_verification_submitter_chain_independence.sql",
+        "0185_external_reconciliation_verification.sql",
+        "0189_consent_verification_scope_permissions.sql",
+        "0190_reconciled_reliance_charge_activation.sql",
+        "0194_reconciliation_chain_independence.sql",
+        "0199_reconciliation_artifact_approval_chain.sql",
+        "0202_held_charge_resolution_chain.sql",
+        "0203_reconciliation_verification_recursion.sql",
+        "0205_current_financial_hold_approval.sql",
+        "0207_scoped_approval_permission_fail_closed.sql",
+        "0211_approval_scope_permission_registry.sql",
+        "0214_approval_scope_fail_closed.sql"
+      ]
+    },
+    "rowHash": {
+      "sha256": "6ad1ccdc8ad5458d6305c94004d2c6d1269ac3719cd7f8bf646e3b861ae9940a",
+      "bytes": 2284
+    }
+  },
+  "details": {
+    "traceabilityConsistency": {
+      "rowPresentAtClaimedLengthAndHash": true,
+      "rowHasFourMatrixCellsAndSingleOccurrence": true,
+      "supportingRowHasNoCsvCounterpart": true,
+      "writerArtifactStatesFinalSupportingRowAndNoCsvCounterpart": true,
+      "rowPreservesLegalWorkflowDisputeBroaderDomainAdoptionGap": true,
+      "pass": true
+    },
+    "migration0144Primitive": {
+      "approvalEventsTableAndTypedEnumsPresent": true,
+      "tenLifecycleEventTypesPresent": true,
+      "payloadHashAndIdempotencyFormatChecksPresent": true,
+      "decisionReasonRequirementPresent": true,
+      "organizationCompositeLineageForeignKeysPresent": true,
+      "appendOnlyTriggerAndTenantRlsPresent": true,
+      "initialActorMembershipValidationPresent": true,
+      "pass": true
+    },
+    "exactStageLineageMigrations": {
+      "migration0146IntroducesPriorEventSameOrganizationAndSubjectLineage": true,
+      "migration0149RequiresExactPriorEventLineage": true,
+      "migration0149CoversCorrectionReversalSupersessionAndHighImpactEvidence": true,
+      "migration0150GuardsRootEventsBeforeDereferencingPriorRecord": true,
+      "migration0150StillIncludesEvidenceScopeInHighImpactList": true,
+      "rowExactStageLineageSummaryMatches0149And0150": true,
+      "pass": true
+    },
+    "serialization0152": {
+      "singleRootIndexHasSubjectScopeShape": true,
+      "priorEventConsumedIndexHasOneChildShape": true,
+      "indexesAreNeverDroppedInLaterMigrations": true,
+      "contractorOrBypassClosurePresentIn0152": true,
+      "rowSerializationClaimIsStructurallySupportedButConcurrencyIsRuntimeBounded": true,
+      "pass": true
+    },
+    "recordApprovalHelperSemantics": {
+      "helperValidatesApprovalKeyFormatBeforeWrite": true,
+      "canonicalPayloadCoversLifecycleAndLineageMetadata": true,
+      "insertUsesOnConflictDoNothing": true,
+      "createdRowsWriteApprovalAudit": true,
+      "exactRetryAndChangedPayloadConflictDistinguished": true,
+      "duplicateLookupMatchesCurrentOperationScopedKeying": true,
+      "helperActorTypeIsManagementOrSystemOnly": true,
+      "pass": true
+    },
+    "adoptionInventory": {
+      "rowAdoptionClaimsAreSubstantivelyPresentInAllThreeNamedModules": true,
+      "ancillaryHasOneDirectApprovalCallSiteNotTwo": true,
+      "settlementsHasTwoDirectApprovalCallSitesNotThree": true,
+      "datatruckHasThreeDirectApprovalCallSitesIncludingApprovedStage": true,
+      "productionAdoptionFilesExactlyAncillarySettlementsDatatruck": true,
+      "ancillaryAdoptionUsesExactPriorTypeLookupAndPermissionedManagementContext": true,
+      "settlementAdoptionUsesExactCorrectionLineageAndFinancialPermissions": true,
+      "datatruckAdoptionEnforcesUploaderReviewerApproverIndependence": true,
+      "writerArtifactExactCallSiteCountsAreFalseAtCurrentTree": true,
+      "writerArtifactDatatruckLineInventoryOmitsApprovedCallSite": true,
+      "pass": true
+    },
+    "laterPrimitiveDependencies": {
+      "allFourteenPost0152ApprovalValidationLayersExist": true,
+      "migration0158zMakesApprovalKeysOperationScopedAcrossLifecycle": true,
+      "migration0158zAddsCircularProofProhibitionAndLineageBounds": true,
+      "migration0158zRemovesEvidenceScopeFromSeparateTypedEvidenceHighImpactList": true,
+      "verificationLayersRequireIndependentExternalReconciliationEvidence": true,
+      "permissionLayersRequireScopeSpecificLifecycleAuthority": true,
+      "final0214ValidationFailsClosedForUnmappedApprovalScopeAndMissingPermission": true,
+      "final0214ValidationRetainsActiveOrganizationMemberRequirement": true,
+      "final0214ValidationRetainsExactLineageAndActorDistinctness": true,
+      "rowAndWriterArtifactOmitAllPost0152ApprovalEnforcementMigrations": true,
+      "migrations0147And0148BindApprovalActorToAuthenticatedContextButAreOmitted": true,
+      "migration0158ScopeRelevantEvidenceTriggerExistsButIsOmitted": true,
+      "custodialConsentRelianceAndInvalidationLayersExistButAreOmitted": true,
+      "verifiedDecisionReasonConstraintExistsButIsOmitted": true,
+      "financialLeafAndCorrectionGovernanceLayersExistButAreOmitted": true,
+      "runtimePrivilegeActorIdentityAndDefinerResolverLayersExistButAreOmitted": true,
+      "rowHighImpactWordingDoesNotReflectEvidenceScopeCarveoutAndReconciliationVerificationRules": true,
+      "pass": true
+    },
+    "testInventoryTruthfulness": {
+      "lifecycleActorLineageHighImpactCorrectionRetryTestExists": true,
+      "exactRetryReturnsDuplicateAndChangedOperationConflictCovered": true,
+      "chainSerializationNegativeCoveragePresent": true,
+      "appendOnlyUpdateDenialCoveragePresent": true,
+      "actorDistinctnessCoveragePresent": true,
+      "permissionBoundaryCoveragePresent": true,
+      "highImpactAndScopeRelevantEvidenceCoveragePresent": true,
+      "circularProofAndExternalReconciliationCoveragePresent": true,
+      "correctionAdoptionTestsExistForLegacyClassificationAndPermissions": true,
+      "datatruckStateTestsCoverReviewApprovalGateOrdering": true,
+      "datatruckPositiveStateTestUsesZeroFreightRows": true,
+      "datatruckSecondStateTestUsesInvalidUnprocessedFreightRow": true,
+      "noCommittedTestExercisesDatatruckFreightApprovalEventChain": true,
+      "rowDatatruckTestCoverageClaimIsThereforeOverbroad": true,
+      "pass": true
+    },
+    "broaderDomainAbsence": {
+      "noDirectApprovalHelperAdoptionInLegalDisputeAuditProductionFiles": true,
+      "noCommittedLegalOrDisputeNamedTestDirectlyInvokesApprovalHelper": true,
+      "productionDirectAdoptionConfinedToThreeNamedFiles": true,
+      "scriptsLifecycleSimulatorIsSyntheticNotProductionAdoption": true,
+      "pass": true
+    },
+    "precisionBoundary": {
+      "positiveProbeIsStaticAndDoesNotExecuteDatabaseConstraints": true,
+      "runtimeConcurrencyAndTriggerBehaviorRemainDbInconclusiveOnThisHost": true,
+      "rowClaimedMigrationsAreRealButNotTheIntegrationTipEnforcementSurface": true,
+      "artifactInventoryDefectDoesNotNegateNamedAdoptionExistence": true,
+      "rowIsMoreAccurateThanArtifactOnDatatruckLifecycleBecauseItNamesApprovedStage": true,
+      "pass": true
+    }
+  }
+}

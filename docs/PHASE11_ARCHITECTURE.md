@@ -1,6 +1,6 @@
 # Phase 11 Architecture — Legal Lifecycle and Electronic Signature Platform
 
-Status: architecture and discovery foundation. This document does not represent attorney approval, production readiness, executable contracts, or a commitment to any electronic-signature vendor.
+Status: architecture and discovery foundation. This document does not represent attorney approval, production readiness, executable contracts, or a commitment to any electronic-signature vendor. Several sections are design intent or required end-state rather than implemented fact; for the implemented integration-branch snapshot use `docs/ARCHITECTURE-CURRENT-STATE.md`, and for requirement-by-requirement implementation status use `docs/PHASE11_REQUIREMENTS_TRACEABILITY.md`.
 
 ## Objective
 
@@ -11,7 +11,7 @@ The design intentionally extends the existing legal document library, transactio
 ## Non-negotiable legal position
 
 - No current document is approved for execution merely because it exists in the repository.
-- All 41 current inventory documents remain blocked for execution because counsel review, business approval, effective dates and transaction-specific facts are incomplete.
+- All 49 current inventory documents remain blocked for execution because counsel review, business approval, effective dates and transaction-specific facts are incomplete.
 - AI-generated analysis is not licensed legal review.
 - Missing application, privacy, electronic-consent and screening-authorization documents are blocking gaps, not silent omissions.
 - Production signing, real contractor data, paid provider activation and legally binding use remain prohibited without explicit management authorization.
@@ -100,7 +100,7 @@ interface ElectronicSignatureProvider {
 }
 ```
 
-A reputable existing provider is preferred over proprietary signature cryptography. DocuSign is the initial candidate, not a mandatory vendor. Dropbox Sign, Adobe Acrobat Sign, PandaDoc, SignNow and suitable enterprise alternatives must be compared using verified current capabilities/pricing before recommendation.
+A reputable existing provider is preferred over proprietary signature cryptography. Provider selection remains provider-neutral: candidate providers are compared only as capability slots (`esign_provider_a`–`esign_provider_f`) against verified current capabilities/pricing before any recommendation, and no vendor name may appear in application code, configuration or integration surfaces.
 
 No mock test is evidence of real provider integration. If credentials are unavailable, the adapter exists but the provider integration remains explicitly credential-blocked.
 
@@ -110,15 +110,13 @@ Electronic execution requires separate consent and affirmative document/package-
 
 Identity assurance levels are configurable: authenticated account plus secure invitation at standard assurance; OTP/MFA/representative verification at enhanced assurance; government/certificate/notary-level verification only where legally required or approved. Sensitive identity evidence is minimized.
 
-Identity tenancy model: user identity is global by email, while pending invitations are organization-scoped. Invitation issuance may revoke only a prior unresolved invitation in the same organization and must not mutate another tenant's invitation or global profile fields. Acceptance atomically activates only an account still in `invited` status; active, suspended, or disabled accounts require controlled organization linking, role assignment, or account recovery rather than another password-setting invitation. Because user status is global, status changes must not silently revoke another tenant's pending invitation; unused invitations remain subject to expiration and explicit same-organization revocation. Exact issuance retries return the original outcome while the credential is unresolved and unexpired; terminal retries return explicit expired/used/revoked outcomes, and deliberate reissuance requires a new one-time key.
-
 ## Transaction-specific generation and field validation
 
 Generated documents must reuse the existing authoritative transaction input/template snapshot/generated-document engine. Cross-document validation compares legal entity names, contractor/entity names, VIN/unit identifiers, pricing, financing terms, compensation percentages, trailer charges, escrow/reserve obligations, service elections and effective dates.
 
 Unresolved placeholders, inconsistent amounts, conflicting provisions, missing required fields or unapproved template versions invalidate signing readiness. Material changes require regeneration and renewed review.
 
-Generation claims the transaction input atomically before rendering; once locked, the complete input row is immutable. Concurrent or repeated generation returns the original package assembly bound to that input rather than creating a second assembly or document set, and only after validating the transaction-input hash, generated-document count, every manifest HTML/DOCX/PDF document hash, and stored ZIP hash. Immutable legal versions cannot regress their immutable flag or mutate HTML/DOCX/PDF content or hashes; legal approval decisions and package assemblies are append-only evidence rather than editable history. Legacy transaction-input backfills must be preflighted and preserve aggregate before/after migration evidence; production use still requires separate dual-control approval. Generation errors are reported through fixed operator-safe categories rather than raw exception text in URLs.
+Generation claims the transaction input atomically before rendering; once locked, the complete input row is immutable. Concurrent or repeated generation returns the original package assembly bound to that input rather than creating a second assembly or document set. Immutable legal versions cannot regress their immutable flag or mutate HTML/DOCX/PDF content or hashes, and legal approval decisions are append-only evidence rather than editable history.
 
 ## User experience
 

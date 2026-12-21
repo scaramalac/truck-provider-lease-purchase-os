@@ -1,0 +1,635 @@
+# Equipment economics canon/machine evidence
+
+
+## app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:135-143
+135:             <Field label="Purchase price dollars" name="purchasePriceDollars" type="number" step="0.01" defaultValue={dollars(payload?.purchasePriceCents) || '45000.00'} />
+136:             <Field label="Down payment dollars" name="downPaymentDollars" type="number" step="0.01" defaultValue={dollars(payload?.downPaymentCents) || '0.00'} />
+137:             <Field label="Weekly payment dollars" name="weeklyPaymentDollars" type="number" step="0.01" defaultValue={dollars(payload?.weeklyPaymentCents) || '650.00'} />
+138:             <label className="block text-sm font-medium">Payment term<select className={`${inputClass} mt-1`} name="paymentTermMonths" defaultValue={payload?.paymentTermMonths ?? 24}><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="30">30 months</option><option value="36">36 months</option></select></label>
+139:             <Field label="Startup deferral weeks" name="startupDeferralWeeks" type="number" step="1" defaultValue={payload?.startupDeferralWeeks ?? 2} />
+140:             <Field label="Purchase option type" name="purchaseOptionType" defaultValue={payload?.purchaseOptionType ?? 'ownership completion purchase option'} />
+141:             <Field label="Residual amount dollars" name="residualAmountDollars" type="number" step="0.01" defaultValue={dollars(payload?.residualAmountCents) || '1.00'} />
+142:             <Field label="Total financing charge dollars" name="financingChargeDollars" type="number" step="0.01" defaultValue={dollars(payload?.financingChargeCents) || '22601.00'} />
+143:             <Field label="Nominal annual financing-rate input %" name="nominalAnnualFinancingRatePercent" type="number" step="0.0001" defaultValue={payload?.nominalAnnualFinancingRatePercent ?? 43.5789} />
+
+
+## lib/contracts/field-dictionary.ts:9-52
+9:   name: string;
+10:   category: string;
+11:   contractorPriceCents: number;
+12:   billingFrequency: string;
+13: };
+14: 
+15: export type ContractFeeInput = {
+16:   name: string;
+17:   amountCents: number;
+18:   responsibleLegalEntity: string;
+19:   description: string;
+20: };
+21: 
+22: export type ContractDeadlineInput = {
+23:   key: string;
+24:   date: string;
+25:   description: string;
+26: };
+27: 
+28: export type ContractTransactionPayload = {
+29:   transactionType: ContractTransactionType;
+30:   effectiveDate: string;
+31:   commencementDate: string;
+32:   endDate: string;
+33:   contractorLegalName: string;
+34:   contractorEmail: string;
+35:   contractorPhone: string;
+36:   contractorStatus: string;
+37:   carrierLegalName: string;
+38:   carrierAddress: string;
+39:   carrierEmail: string;
+40:   carrierUsdot: string;
+41:   carrierMc: string;
+42:   lessorLegalName: string;
+43:   lessorAddress: string;
+44:   lessorEmail: string;
+45:   lessorIndependenceConfirmed: boolean;
+46:   financingProviderType: 'independent_financing_provider' | 'equipment_group_in_house';
+47:   relatedPartyRelationshipSummary: string;
+48:   financingChargeCents: number;
+49:   nominalAnnualFinancingRatePercent: number;
+50:   paymentContinuationIndependentOfCarrier: boolean;
+51:   tractorUnitId: string;
+52:   tractorUnitNumber: string;
+
+
+## lib/contracts/field-dictionary.ts:130-148
+130:   { key: 'financingChargeCents', label: 'Total financing charge', type: 'integer_cents', required: true, source: 'management_input', validation: 'safe nonnegative integer cents; must reconcile to scheduled payments, residual and cash price; zero-interest scenarios use 0', crossDocumentDependencies: ['equipment-financing-cost-payment-disclosure', 'equipment-purchase-financial-disclosure'] },
+131:   { key: 'nominalAnnualFinancingRatePercent', label: 'Nominal annual financing-rate input', type: 'decimal_percent', required: true, source: 'management_input', validation: '0–100; unapproved modeling input only, not an approved rate or APR disclosure', crossDocumentDependencies: ['equipment-financing-cost-payment-disclosure'] },
+132:   { key: 'paymentContinuationIndependentOfCarrier', label: 'Equipment payments can continue after carrier exit', type: 'boolean', required: true, source: 'management_input', validation: 'must be true where legally feasible; final enforceability remains counsel-reviewed', crossDocumentDependencies: ['contractor-equipment-financing-election-acknowledgment', 'equipment-purchase-agreement'] },
+133:   { key: 'tractorOdometerMiles', label: 'Tractor odometer miles', type: 'integer', required: true, source: 'management_input', validation: 'nonnegative finite number', crossDocumentDependencies: ['equipment-schedule', 'equipment-delivery-condition-report'] },
+134:   { key: 'purchaseOptionType', label: 'Purchase option type', type: 'string', required: true, source: 'management_input', validation: 'nonempty; legal characterization remains counsel unresolved', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure'] },
+135:   { key: 'trailerRentalElection', label: 'Trailer rental election', type: 'boolean', required: true, source: 'management_input', validation: 'explicit boolean election', crossDocumentDependencies: ['trailer-interchange-lease-addendum', 'trailer-program-selection-cost-disclosure'] },
+136:   { key: 'transactionType', label: 'Transaction type', type: 'string', required: true, source: 'management_input', validation: 'accelerated_lease_purchase or walkaway_lease', crossDocumentDependencies: ['lease-purchase-agreement', 'walk-away-lease-option-addendum'] },
+137:   { key: 'contractorLegalName', label: 'Contractor legal name', type: 'string', required: true, source: 'contractor_record', validation: 'nonempty and matches contractor source snapshot', crossDocumentDependencies: ['all operative agreements', 'signature blocks'] },
+138:   { key: 'carrierLegalName', label: 'Carrier legal name', type: 'string', required: true, source: 'management_input', validation: 'nonempty', crossDocumentDependencies: ['all carrier-party documents'] },
+139:   { key: 'lessorLegalName', label: 'Independent equipment lessor legal name', type: 'string', required: true, source: 'management_input', validation: 'nonempty; independence remains counsel-reviewed', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-schedule', 'security-interest-ucc-authorization'] },
+140:   { key: 'tractorVin', label: 'Tractor VIN', type: 'string', required: true, source: 'equipment_record', validation: '8–32 characters after trimming', crossDocumentDependencies: ['equipment-schedule', 'lease-purchase-agreement', 'title-transfer-bill-sale-lien-release'] },
+141:   { key: 'trailerVin', label: 'Trailer VIN', type: 'string', required: true, source: 'equipment_record', validation: '8–32 characters after trimming', crossDocumentDependencies: ['equipment-schedule', 'trailer-interchange-lease-addendum'] },
+142:   { key: 'purchasePriceCents', label: 'Purchase price', type: 'integer_cents', required: true, source: 'management_input', validation: `$${30000}–$${70000}; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure', 'driver-facing-total-cost-disclosure'] },
+143:   { key: 'downPaymentCents', label: 'Down payment', type: 'integer_cents', required: true, source: 'management_input', validation: `configurable down payment; zero remains the default program baseline; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure'] },
+144:   { key: 'weeklyPaymentCents', label: 'Weekly payment', type: 'integer_cents', required: true, source: 'management_input', validation: `$500–$750 per week accelerated ownership / $500–$850 per week walk-away lease; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'settlement-deduction-chargeback-authorization'] },
+145:   { key: 'paymentTermMonths', label: 'Payment term', type: 'integer', required: true, source: 'management_input', validation: '12, 18, 24, 30, or 36 months', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-schedule'] },
+146:   { key: 'startupDeferralWeeks', label: 'Startup deferral weeks', type: 'integer', required: true, source: 'management_input', validation: 'integer 0–8', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure'] },
+147:   { key: 'residualAmountCents', label: 'Residual amount', type: 'integer_cents', required: true, source: 'management_input', validation: moneyValidation, crossDocumentDependencies: ['equipment-purchase-financial-disclosure', 'title-transfer-bill-sale-lien-release'] },
+148:   { key: 'compensationProgramCode', label: 'Compensation program', type: 'string', required: true, source: 'program_configuration', validation: 'approved program option code', crossDocumentDependencies: ['compensation-accessorial-addendum', 'trailer-program-selection-cost-disclosure'] },
+
+
+## lib/contracts/field-dictionary.ts:193-228
+193:   for (const key of ['purchasePriceCents','downPaymentCents','weeklyPaymentCents','residualAmountCents','weeklyTrailerRentCents'] as const) if (!cents(input[key])) errors.push(`${key} must be safe nonnegative integer cents`);
+194:   if (cents(input.purchasePriceCents) && (input.purchasePriceCents < 3_000_000 || input.purchasePriceCents > 7_000_000)) errors.push('purchasePriceCents must be between $30,000 and $70,000');
+195:   if (cents(input.downPaymentCents) && input.downPaymentCents < 0) errors.push('downPaymentCents must be nonnegative');
+196:   if (cents(input.downPaymentCents) && cents(input.purchasePriceCents) && input.downPaymentCents > input.purchasePriceCents) errors.push('down payment cannot exceed purchase price');
+197:   if (cents(input.weeklyPaymentCents)) {
+198:     const walkaway = input.transactionType === 'walkaway_lease';
+199:     const maximumWeeklyPaymentCents = walkaway ? 85_000 : 75_000;
+200:     const maximumWeeklyPaymentLabel = walkaway ? '$850' : '$750';
+201:     if (input.weeklyPaymentCents < 50_000 || input.weeklyPaymentCents > maximumWeeklyPaymentCents) errors.push(`weeklyPaymentCents must be between $500 and ${maximumWeeklyPaymentLabel} for the selected transaction type`);
+202:   }
+203:   if (![12,18,24,30,36].includes(input.paymentTermMonths)) errors.push('paymentTermMonths must be 12, 18, 24, 30, or 36');
+204:   if (!Number.isSafeInteger(input.startupDeferralWeeks) || input.startupDeferralWeeks < 0 || input.startupDeferralWeeks > 8) errors.push('startupDeferralWeeks must be an integer from 0 through 8');
+205:   if (!Number.isSafeInteger(input.paymentTermWeeks) || input.paymentTermWeeks <= 0) errors.push('paymentTermWeeks must be a positive integer');
+206:   if (Number.isSafeInteger(input.paymentTermWeeks) && [12,18,24,30,36].includes(input.paymentTermMonths)) {
+207:     const expectedWeeks = Math.round(input.paymentTermMonths * 52 / 12);
+208:     if (input.paymentTermWeeks !== expectedWeeks) errors.push(`paymentTermWeeks must equal the exact 52-week-year conversion (${expectedWeeks}) for the selected month term`);
+209:   }
+210:   if (!Number.isFinite(input.tractorOdometerMiles) || input.tractorOdometerMiles < 0) errors.push('tractorOdometerMiles must be nonnegative');
+211:   if (input.tractorVin.trim().length < 8 || input.tractorVin.trim().length > 32) errors.push('tractorVin must be 8–32 characters');
+212:   if (input.trailerVin.trim().length < 8 || input.trailerVin.trim().length > 32) errors.push('trailerVin must be 8–32 characters');
+213:   if (!Number.isFinite(input.contractorPercent) || input.contractorPercent <= 0 || input.contractorPercent >= 100) errors.push('contractorPercent must be between 0 and 100');
+214:   if (!Number.isFinite(input.carrierPercent) || input.carrierPercent <= 0 || input.carrierPercent >= 100) errors.push('carrierPercent must be between 0 and 100');
+215:   if (Number.isFinite(input.contractorPercent) && Number.isFinite(input.carrierPercent) && Math.abs(input.contractorPercent + input.carrierPercent - 100) > 0.0001) errors.push('contractorPercent and carrierPercent must total 100');
+216:   if (!['independent_financing_provider','equipment_group_in_house'].includes(input.financingProviderType)) errors.push('financingProviderType must be independent_financing_provider or equipment_group_in_house');
+217:   if (input.financingProviderType === 'independent_financing_provider' && input.lessorIndependenceConfirmed !== true) errors.push('independent financing requires lessorIndependenceConfirmed=true; this does not substitute for counsel verification');
+218:   if (input.financingProviderType === 'equipment_group_in_house' && input.lessorIndependenceConfirmed === true) errors.push('Equipment Group LLC must not be represented as independent');
+219:   if (input.financingProviderType === 'equipment_group_in_house' && !/equipment group/i.test(input.lessorLegalName)) errors.push('equipment_group_in_house requires the financing provider legal name to identify Equipment Group');
+220:   if (input.financingProviderType === 'independent_financing_provider' && /equipment group/i.test(input.lessorLegalName)) errors.push('Equipment Group must not be labeled as an independent financing provider');
+221:   if (!nonempty(input.relatedPartyRelationshipSummary)) errors.push('relatedPartyRelationshipSummary is required');
+222:   if (input.financingProviderType === 'equipment_group_in_house' && /no equipment group affiliation|independent third-party/i.test(input.relatedPartyRelationshipSummary)) errors.push('Equipment Group in-house financing requires an actual related-party relationship summary, not an independence disclaimer');
+223:   if (!cents(input.financingChargeCents)) errors.push('financingChargeCents must be safe nonnegative integer cents');
+224:   if (!Number.isFinite(input.nominalAnnualFinancingRatePercent) || input.nominalAnnualFinancingRatePercent < 0 || input.nominalAnnualFinancingRatePercent > 100) errors.push('nominalAnnualFinancingRatePercent must be 0–100');
+225:   if (input.paymentContinuationIndependentOfCarrier !== true) errors.push('paymentContinuationIndependentOfCarrier must be preserved where legally feasible');
+226:   if (cents(input.purchasePriceCents) && cents(input.downPaymentCents) && cents(input.weeklyPaymentCents) && Number.isSafeInteger(input.paymentTermWeeks) && cents(input.residualAmountCents) && cents(input.financingChargeCents)) {
+227:     const scheduledFinancingExcess = input.downPaymentCents + input.weeklyPaymentCents * input.paymentTermWeeks + input.residualAmountCents - input.purchasePriceCents;
+228:     if (scheduledFinancingExcess !== input.financingChargeCents) errors.push('financingChargeCents must reconcile exactly to down payment + scheduled payments + residual - purchase price');
+
+
+## lib/contracts/rendering.ts:33-68
+33:   const totalCostToOwnCents = payload.downPaymentCents + totalScheduledPaymentsCents + payload.residualAmountCents + disclosedFeesCents;
+34:   const arithmeticExcessOverCashPriceCents = totalCostToOwnCents - payload.purchasePriceCents;
+35:   const weeksToTenThousandPrincipal = payload.downPaymentCents >= 1_000_000 ? 0 : Math.ceil((1_000_000 - payload.downPaymentCents) / payload.weeklyPaymentCents);
+36:   return { totalScheduledPaymentsCents, disclosedFeesCents, totalCostToOwnCents, arithmeticExcessOverCashPriceCents, weeksToTenThousandPrincipal };
+37: }
+38: 
+39: function escapeHtml(value: string) {
+40:   return value.replace(/&/g, () => '&amp;').replace(/</g, () => '&lt;').replace(/>/g, () => '&gt;').replace(/"/g, () => '&quot;');
+41: }
+42: 
+43: function formatBoolean(value: boolean) {
+44:   return value ? 'elected' : 'not elected';
+45: }
+46: 
+47: export function transactionControlSection(payload: ContractTransactionPayload): ContractSection {
+48:   const ancillary = payload.ancillaryServiceElections.length
+49:     ? payload.ancillaryServiceElections.map((service) => `${service.name} (${service.serviceKey}), ${money(service.contractorPriceCents)} ${service.billingFrequency}`).join('; ')
+50:     : 'none elected';
+51:   const fees = payload.applicableFees.length
+52:     ? payload.applicableFees.map((fee) => `${fee.name}: ${money(fee.amountCents)} — ${fee.responsibleLegalEntity}${fee.description ? ` — ${fee.description}` : ''}`).join('; ')
+53:     : 'No additional fees attested by management input';
+54:   const deadlines = payload.contractualDeadlines.map((deadline) => `${deadline.key}: ${deadline.date} — ${deadline.description}`).join('; ');
+55:   const implicitRate = financingRateEquivalentPercent({ financedBalanceCents: Math.max(0, payload.purchasePriceCents - payload.downPaymentCents), weeklyPaymentCents: payload.weeklyPaymentCents, termWeeks: payload.paymentTermWeeks, startupDeferralWeeks: payload.startupDeferralWeeks, finalPaymentCents: payload.residualAmountCents });
+56:   return {
+57:     heading: 'Transaction-specific controlled terms',
+58:     body: [
+59:       'SYNTHETIC TRANSACTION PREPARATION ONLY — NOT FOR SIGNATURE — NOT EXECUTABLE — INDEPENDENT ATTORNEY APPROVAL REQUIRED.',
+60:       `Transaction type: ${payload.transactionType}. Effective date: ${payload.effectiveDate}. Lease commencement: ${payload.commencementDate}. Scheduled end date: ${payload.endDate}.`,
+61:       `Contractor: ${payload.contractorLegalName}; email ${payload.contractorEmail}; telephone ${payload.contractorPhone}; source status ${payload.contractorStatus}.`,
+62:       `Carrier: ${payload.carrierLegalName}, ${payload.carrierAddress}; email ${payload.carrierEmail}; USDOT ${payload.carrierUsdot}; MC ${payload.carrierMc}.`,
+63:       `Equipment financing provider input: ${payload.lessorLegalName}, ${payload.lessorAddress}; email ${payload.lessorEmail}. Provider type: ${payload.financingProviderType}. Related-party summary: ${payload.relatedPartyRelationshipSummary}. Independent-provider acknowledgment: ${payload.lessorIndependenceConfirmed ? 'yes' : 'no'}; Equipment Group LLC independence is never inferred.`,
+64:       `Tractor: ${payload.tractorYearMakeModel}, unit ${payload.tractorUnitNumber}, VIN ${payload.tractorVin}, odometer ${payload.tractorOdometerMiles.toLocaleString('en-US')} miles.`,
+65:       `Trailer: ${payload.trailerYearMakeModel}, unit ${payload.trailerUnitNumber}, VIN ${payload.trailerVin}.`,
+66:       `Purchase price: ${money(payload.purchasePriceCents)}. Down payment: ${money(payload.downPaymentCents)}. Weekly truck payment: ${money(payload.weeklyPaymentCents)}. Payment term: ${payload.paymentTermMonths} months (${payload.paymentTermWeeks} weekly payments). Startup deferral: ${payload.startupDeferralWeeks} week(s). Purchase option type: ${payload.purchaseOptionType}. Residual/purchase-option amount: ${money(payload.residualAmountCents)}.`,
+67:       `Financing disclosure input: total financing charge ${money(payload.financingChargeCents)}; nominal annual financing-rate input ${payload.nominalAnnualFinancingRatePercent}%; implicit nominal annual rate equivalent ${implicitRate.implicitNominalAnnualRatePercent}%; effective annual rate equivalent ${implicitRate.effectiveAnnualRateEquivalentPercent}%; equipment payments may continue independently after carrier exit: ${payload.paymentContinuationIndependentOfCarrier ? 'yes' : 'no'}. These are unapproved modeling inputs, not an approved interest rate or APR disclosure.`,
+68:       `Controlled arithmetic disclosure: total scheduled payments ${money(payload.weeklyPaymentCents * payload.paymentTermWeeks)}; itemized applicable fees ${money(payload.applicableFees.reduce((sum, fee) => sum + fee.amountCents, 0))}; total cost to own before tax/registration or later-event charges ${money(payload.downPaymentCents + payload.weeklyPaymentCents * payload.paymentTermWeeks + payload.residualAmountCents + payload.applicableFees.reduce((sum, fee) => sum + fee.amountCents, 0))}; arithmetic excess over stated cash price ${signedMoney(payload.downPaymentCents + payload.weeklyPaymentCents * payload.paymentTermWeeks + payload.residualAmountCents + payload.applicableFees.reduce((sum, fee) => sum + fee.amountCents, 0) - payload.purchasePriceCents)}. This arithmetic is not an interest-rate, APR, or legal financing-characterization approval.`,
+
+
+## lib/contracts/rendering.ts:201-206
+201:     if (/^Stated interest or finance charge/i.test(result)) {
+202:       result = result
+203:         .replace('Total finance-charge equivalent: $[____]', () => `Total finance-charge equivalent: ${signedMoney(economics.arithmeticExcessOverCashPriceCents)} arithmetic excess over stated cash price before legal/accounting characterization`)
+204:         .replace('Residual or balloon payment, if any: $[____]', () => `Residual or balloon payment, if any: ${money(payload.residualAmountCents)}`)
+205:         .replace('Purchase-option price: $[____]', () => `Purchase-option price: ${money(payload.residualAmountCents)}`)
+206:         .replace('Total cost to acquire ownership, including all required payments, purchase option, and disclosed unavoidable fees: $[____]', () => `Total cost to acquire ownership, including all required payments, purchase option, and disclosed unavoidable fees: ${money(economics.totalCostToOwnCents)}`);
+
+
+## lib/contracts/rendering.ts:254-259
+254: function populateStartupDeferral(body: string, payload: ContractTransactionPayload) {
+255:   if (payload.startupDeferralWeeks === 2) return body;
+256:   return body
+257:     .replaceAll('the first two weekly truck payments after lease commencement are deferred, not waived', () => payload.startupDeferralWeeks === 0 ? 'no startup weekly truck payments are deferred under this transaction input' : `the first ${payload.startupDeferralWeeks} weekly truck payment(s) after lease commencement are deferred, not waived`)
+258:     .replaceAll('the first two weekly payments deferred', () => `the first ${payload.startupDeferralWeeks} weekly payment(s) deferred`);
+259: }
+
+
+## lib/contracts/rendering.ts:309-323
+309: export function validateCrossDocumentConsistency(documentSections: Array<{ slug: string; sections: ContractSection[] }>, payload: ContractTransactionPayload) {
+310:   const expected = JSON.stringify(transactionControlSection(payload));
+311:   const issues: string[] = [];
+312:   for (const document of documentSections) {
+313:     const control = document.sections.find((section) => section.heading === 'Transaction-specific controlled terms');
+314:     if (!control) issues.push(`${document.slug}: missing transaction-specific controlled terms section`);
+315:     else if (JSON.stringify(control) !== expected) issues.push(`${document.slug}: controlled transaction terms differ from the authoritative payload`);
+316:   }
+317:   return issues;
+318: }
+319: 
+320: export function renderContractHtml(title: string, sections: ContractSection[], metadata: { documentIdentifier: string; version: string; contractInstanceId: string }) {
+321:   const body = sections.map((section) => `<section><h2>${escapeHtml(section.heading)}</h2>${section.body.split(/\n+/).filter((line) => line.trim()).map((line) => `<p>${escapeHtml(line)}</p>`).join('')}</section>`).join('');
+322:   return `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>body{font-family:Arial,sans-serif;margin:32px;line-height:1.55;color:#17202a}.banner{background:#b42318;color:#fff;font-weight:700;padding:12px;border-radius:6px}.meta{color:#667085;font-size:13px}h1{font-size:28px}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:6px;font-size:19px}p{font-size:14px}@media print{.banner{break-inside:avoid}}</style></head><body><div class="banner">SYNTHETIC TRANSACTION-SPECIFIC AGREEMENT — FINAL-FORM PENDING LEGAL AND BUSINESS APPROVAL — NOT FOR SIGNATURE — NON-EXECUTABLE</div><h1>${escapeHtml(title)}</h1><p class="meta">${escapeHtml(metadata.documentIdentifier)} · template version ${escapeHtml(metadata.version)} · contract ${escapeHtml(metadata.contractInstanceId)}</p>${body}</body></html>`;
+323: }
+
+
+## lib/lifecycle.ts:76-91
+76: export function allocateLevelPayment(schedule: PurchaseScheduleInput) {
+77:   const totalPrincipalCapacity = Math.max(0, schedule.agreedEquipmentValueCents - schedule.initialPaymentCents);
+78:   const installments = Math.max(1, schedule.termWeeks);
+79:   const scheduledTotal = schedule.weeklyPaymentCents * schedule.termWeeks;
+80:   if (scheduledTotal !== totalPrincipalCapacity + schedule.financingChargeCents) {
+81:     throw new Error('Level payment schedule is inconsistent: weekly payment × term must equal financed principal plus financing charges');
+82:   }
+83:   const baseFinancing = Math.floor(schedule.financingChargeCents / installments);
+84:   let remainder = schedule.financingChargeCents - baseFinancing * installments;
+85:   return Array.from({ length: schedule.termWeeks }, (_, index) => {
+86:     const financing = baseFinancing + (remainder > 0 ? 1 : 0);
+87:     if (remainder > 0) remainder -= 1;
+88:     const principal = schedule.weeklyPaymentCents - financing;
+89:     return { installmentNumber: index + 1 + schedule.deferredPaymentWeeks, principalCents: principal, financingChargeCents: financing, scheduledAmountCents: schedule.weeklyPaymentCents };
+90:   });
+91: }
+
+
+## lib/lifecycle.ts:220-91
+
+
+
+## lib/actions/lifecycle.ts:271-323
+271: export async function createPurchaseScheduleAction(formData: FormData) {
+272:   const context = await requirePermission('purchase.manage');
+273:   const parsed = z.object({ contractInstanceId: uuid, equipmentUnitId: uuid, agreedEquipmentValueCents: z.coerce.number().int().min(0), initialPaymentCents: z.coerce.number().int().min(0).default(0), weeklyPaymentCents: z.coerce.number().int().min(0), termWeeks: z.coerce.number().int().min(1).max(260), deferredPaymentWeeks: z.coerce.number().int().min(0).default(0), financingChargeCents: z.coerce.number().int().min(0).default(0), purchaseOptionCents: z.coerce.number().int().min(0).default(0), residualObligationCents: z.coerce.number().int().min(0).default(0), transactionStructure: z.enum(['counsel_unresolved','true_lease','purchase_option_lease','secured_financing']).default('counsel_unresolved'), equipmentAcquisitionRecordId: optionalUuid, inHouseFinancing: z.preprocess((value) => value === 'on' || value === 'true' || value === true, z.boolean()).default(false) }).parse(Object.fromEntries(formData));
+274:   if (parsed.financingChargeCents !== 0) redirect('/ownership-progress?error=nonzero-finance-charge-legacy-only');
+275:   try {
+276:     allocateLevelPayment(parsed);
+277:   } catch {
+278:     redirect('/ownership-progress?error=inconsistent-schedule');
+279:   }
+280:   const sessionTokenHash = await getSessionTokenHash();
+281:   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+282:   let result: string | undefined;
+283:   try {
+284:     result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+285:     const maturity = await db.query<{ maturity: string }>(`select (current_date + (($1)::text || ' weeks')::interval)::date::text maturity`, [parsed.termWeeks + parsed.deferredPaymentWeeks]);
+286:     const financedPrincipal = Math.max(0, parsed.agreedEquipmentValueCents - parsed.initialPaymentCents);
+287:     const rate = financingRateEquivalentPercent({ financedBalanceCents: financedPrincipal, weeklyPaymentCents: parsed.weeklyPaymentCents, termWeeks: parsed.termWeeks, startupDeferralWeeks: parsed.deferredPaymentWeeks });
+288:     const equipmentGroup = parsed.inHouseFinancing ? await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [context.organizationId]) : { rows: [] as { id: string }[] };
+289:     if (parsed.inHouseFinancing && !equipmentGroup.rows[0]) throw new Error('Equipment Group LLC legal entity is required for in-house financing');
+290:     if (parsed.inHouseFinancing && !parsed.equipmentAcquisitionRecordId) throw new Error('documented equipment acquisition record is required for in-house financing');
+291:     if (parsed.inHouseFinancing && ![52, 78, 104, 130, 156].includes(parsed.termWeeks)) throw new Error('in-house financing term must correspond to 12, 18, 24, 30, or 36 months');
+292:     const schedule = await db.query<{ id: string }>(
+293:       `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing)
+294:        values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,0,'draft',$12,'counsel_review_required',$13,$13,'blocked_legal_review',$14,$15,$16,'counsel_review_required',true,true,$17) returning id`,
+295:       [context.organizationId, parsed.contractInstanceId, parsed.equipmentUnitId, parsed.agreedEquipmentValueCents, parsed.initialPaymentCents, parsed.weeklyPaymentCents, parsed.termWeeks, parsed.deferredPaymentWeeks, parsed.financingChargeCents, parsed.purchaseOptionCents, parsed.residualObligationCents, parsed.transactionStructure, maturity.rows[0]!.maturity, parsed.equipmentAcquisitionRecordId ?? null, equipmentGroup.rows[0]?.id ?? null, Math.round(rate.effectiveAnnualRateEquivalentPercent * 100), parsed.inHouseFinancing]
+296:     );
+297:     const scheduleId = schedule.rows[0]!.id;
+298:     if (parsed.inHouseFinancing) {
+299:       const acquisition = await db.query<{ total_landed_cost_cents: string }>(`select total_landed_cost_cents::text from equipment_acquisition_records where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentAcquisitionRecordId]);
+300:       const contract = await db.query<{ contractor_id: string }>(`select contractor_id from contract_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.contractInstanceId]);
+301:       if (!acquisition.rows[0]) throw new Error('equipment acquisition record not found in organization');
+302:       await postEquipmentFinancingOriginationJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, sessionTokenHash, entryDate: new Date().toISOString().slice(0, 10), purchaseScheduleId: scheduleId, contractorId: contract.rows[0]?.contractor_id ?? null, salePriceCents: parsed.agreedEquipmentValueCents, initialPaymentCents: parsed.initialPaymentCents, landedCostCents: Number(acquisition.rows[0]!.total_landed_cost_cents) });
+303:     }
+304:     const allocation = allocateLevelPayment(parsed);
+305:     for (const row of allocation) {
+306:       await db.query(
+307:         `insert into purchase_schedule_installments(organization_id,purchase_schedule_id,installment_number,due_date,scheduled_amount_cents,principal_cents,financing_charge_cents,fee_cents)
+308:          values($1,$2,$3,(current_date + (($4)::text || ' weeks')::interval)::date,$5,$6,$7,0)`,
+309:         [context.organizationId, scheduleId, row.installmentNumber, row.installmentNumber, row.scheduledAmountCents, row.principalCents, row.financingChargeCents]
+310:       );
+311:     }
+312:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'purchase.schedule_created', entityType: 'purchase_schedule', entityId: scheduleId, afterHash: objectHash({ parsed, installments: allocation.length }) }, db);
+313:     return scheduleId;
+314:     });
+315:   } catch (error) {
+316:     const message = String(error instanceof Error ? error.message : error);
+317:     if (message.includes('duplicate key')) redirect('/ownership-progress?error=duplicate-purchase-schedule');
+318:     if (message.includes('foreign key')) redirect('/ownership-progress?error=invalid-schedule-reference');
+319:     throw error;
+320:   }
+321:   if (!result) throw new Error('purchase schedule not created');
+322:   redirect('/ownership-progress');
+323: }
+
+
+## lib/actions/equipment-group.ts:22-75
+22: export async function recordEquipmentAcquisitionAction(formData: FormData) {
+23:   const context = await requirePermission('equipment.write');
+24:   const parsed = z.object({
+25:     equipmentUnitId: uuid.optional(),
+26:     acquisitionDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+27:     valuationDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+28:     auctionSource: z.string().min(2).max(160),
+29:     fairMarketValueCents: centsField,
+30:     auctionDiscountPercent: z.coerce.number().min(0).max(100),
+31:     auctionPurchasePriceCents: centsField,
+32:     mileage: z.coerce.number().int().min(0),
+33:     comparableEquipmentDescription: z.string().min(3).max(500),
+34:     conditionSummary: z.string().min(2).max(500),
+35:     specificationsSummary: z.string().min(2).max(500),
+36:     valuationSource: z.string().min(2).max(500)
+37:   }).parse(Object.fromEntries(formData));
+38:   const components = {
+39:     auctionBuyerFeesCents: centsValue(formData.get('auctionBuyerFeesCents')),
+40:     transportationCents: centsValue(formData.get('transportationCents')),
+41:     inspectionCertificationCents: centsValue(formData.get('inspectionCertificationCents')),
+42:     reconditioningRepairsCents: centsValue(formData.get('reconditioningRepairsCents')),
+43:     taxesTitleCents: centsValue(formData.get('taxesTitleCents')),
+44:     inventoryHoldingCents: centsValue(formData.get('inventoryHoldingCents')),
+45:     depreciationBeforePlacementCents: centsValue(formData.get('depreciationBeforePlacementCents'))
+46:   };
+47:   const landed = parsed.auctionPurchasePriceCents + Object.values(components).reduce((sum, amount) => sum + amount, 0);
+48:   const sessionTokenHash = await getSessionTokenHash();
+49:   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+50:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+51:     const valuation = await db.query<{ id: string }>(
+52:       `insert into equipment_market_valuations(organization_id,equipment_unit_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)
+53:        values($1,$2,$3::date,$4,$5,$6,$7,$8,$9,true) returning id`,
+54:       [context.organizationId, parsed.equipmentUnitId ?? null, parsed.valuationDate, parsed.fairMarketValueCents, parsed.comparableEquipmentDescription, parsed.mileage, parsed.conditionSummary, parsed.specificationsSummary, parsed.valuationSource]
+55:     );
+56:     const acquisition = await db.query<{ id: string }>(
+57:       `insert into equipment_acquisition_records(organization_id,equipment_unit_id,market_valuation_id,acquisition_date,auction_source,fair_market_value_cents,auction_discount_percent,auction_purchase_price_cents,auction_buyer_fees_cents,transportation_cents,inspection_certification_cents,reconditioning_repairs_cents,taxes_title_cents,inventory_holding_cents,depreciation_before_placement_cents,total_landed_cost_cents,status,synthetic)
+58:        values($1,$2,$3,$4::date,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,'inventory',true) returning id`,
+59:       [context.organizationId, parsed.equipmentUnitId ?? null, valuation.rows[0]!.id, parsed.acquisitionDate, parsed.auctionSource, parsed.fairMarketValueCents, parsed.auctionDiscountPercent, parsed.auctionPurchasePriceCents, components.auctionBuyerFeesCents, components.transportationCents, components.inspectionCertificationCents, components.reconditioningRepairsCents, components.taxesTitleCents, components.inventoryHoldingCents, components.depreciationBeforePlacementCents, landed]
+60:     );
+61:     if (parsed.equipmentUnitId) await db.query(`update equipment_units set acquisition_date=$3::date,acquisition_cost_cents=$4,financing_source='Equipment Group auction acquisition - synthetic/unapproved',updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentUnitId, parsed.acquisitionDate, landed]);
+62:     await postEquipmentGroupJournal(db, {
+63:       organizationId: context.organizationId,
+64:       actorUserId: context.session.userId,
+65:       sessionTokenHash,
+66:       entryDate: parsed.acquisitionDate,
+67:       sourceReference: `equipment-acquisition-${acquisition.rows[0]!.id}`,
+68:       memo: 'Synthetic Equipment Group auction acquisition capitalization; actual acquisition prohibited without authorization',
+69:       lines: [
+70:         { accountCode: '1300', debitCents: landed, memo: 'Equipment inventory at documented landed cost' },
+71:         { accountCode: '1000', creditCents: landed, memo: 'Acquisition capital cash deployment; never contractor escrow or refundable reserves' }
+72:       ]
+73:     });
+74:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment_group.acquisition_recorded', entityType: 'equipment_acquisition_record', entityId: acquisition.rows[0]!.id, afterHash: objectHash({ parsed, components, landed }) }, db);
+75:   });
+
+
+## lib/actions/equipment-group.ts:79-125
+79: export async function recordEquipmentFinancingDelinquencyAction(formData: FormData) {
+80:   const context = await requirePermission('purchase.manage');
+81:   const parsed = z.object({
+82:     purchaseScheduleId: uuid,
+83:     purchaseScheduleInstallmentId: optionalUuid,
+84:     eventType: z.enum(['delinquent','cured','default_notice','default','repossession_review','redemption_period','reinstated']),
+85:     eventDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+86:     amountDueCents: centsField,
+87:     daysPastDue: z.coerce.number().int().min(0).max(3650),
+88:     cureDeadline: z.string().optional(),
+89:     notes: z.string().max(1000).optional()
+90:   }).parse(Object.fromEntries(formData));
+91:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+92:     const inserted = await db.query<{ id: string }>(
+93:       `insert into equipment_financing_delinquency_events(organization_id,purchase_schedule_id,purchase_schedule_installment_id,event_type,event_date,amount_due_cents,days_past_due,cure_deadline,status,notes,synthetic)
+94:        values($1,$2,$3,$4,$5::date,$6,$7,nullif($8,'')::date,$9,$10,true) returning id`,
+95:       [context.organizationId, parsed.purchaseScheduleId, parsed.purchaseScheduleInstallmentId ?? null, parsed.eventType, parsed.eventDate, parsed.amountDueCents, parsed.daysPastDue, parsed.cureDeadline ?? '', parsed.eventType === 'cured' || parsed.eventType === 'reinstated' ? 'cured' : parsed.eventType === 'default' ? 'defaulted' : 'open', parsed.notes ?? null]
+96:     );
+97:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment_group.delinquency_recorded', entityType: 'equipment_financing_delinquency_event', entityId: inserted.rows[0]!.id, afterHash: objectHash(parsed) }, db);
+98:   });
+99:   redirect('/equipment-financing?delinquency=recorded');
+100: }
+101: 
+102: export async function recordEquipmentRecoveryAction(formData: FormData) {
+103:   const context = await requirePermission('purchase.manage');
+104:   const parsed = z.object({
+105:     purchaseScheduleId: uuid,
+106:     equipmentAcquisitionRecordId: optionalUuid,
+107:     eventType: z.enum(['legal_review','notice','repossession','redemption','inventory_recovery','reconditioning','disposition','deficiency','surplus','closed']),
+108:     eventDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+109:     costCents: centsField,
+110:     recoveryValueCents: centsField,
+111:     outstandingBalanceCents: centsField,
+112:     surplusCents: centsField,
+113:     deficiencyCents: centsField,
+114:     notes: z.string().max(1000).optional()
+115:   }).parse(Object.fromEntries(formData));
+116:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+117:     const inserted = await db.query<{ id: string }>(
+118:       `insert into equipment_repossession_recovery_events(organization_id,purchase_schedule_id,equipment_acquisition_record_id,event_type,event_date,cost_cents,recovery_value_cents,outstanding_balance_cents,surplus_cents,deficiency_cents,status,legal_review_status,notes,synthetic)
+119:        values($1,$2,$3,$4,$5::date,$6,$7,$8,$9,$10,'open','counsel_review_required',$11,true) returning id`,
+120:       [context.organizationId, parsed.purchaseScheduleId, parsed.equipmentAcquisitionRecordId ?? null, parsed.eventType, parsed.eventDate, parsed.costCents, parsed.recoveryValueCents, parsed.outstandingBalanceCents, parsed.surplusCents, parsed.deficiencyCents, parsed.notes ?? null]
+121:     );
+122:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment_group.recovery_event_recorded', entityType: 'equipment_repossession_recovery_event', entityId: inserted.rows[0]!.id, afterHash: objectHash(parsed) }, db);
+123:   });
+124:   redirect('/equipment-financing?recovery=recorded');
+125: }
+
+
+## db/migrations/0092_equipment_group_financing_portfolio.sql:70-127
+70: create table if not exists equipment_financing_delinquency_events (
+71:   id uuid primary key default gen_random_uuid(),
+72:   organization_id uuid not null references organizations(id),
+73:   purchase_schedule_id uuid not null,
+74:   purchase_schedule_installment_id uuid,
+75:   event_type text not null check (event_type in ('delinquent','cured','default_notice','default','repossession_review','redemption_period','reinstated')),
+76:   event_date date not null,
+77:   amount_due_cents bigint not null default 0 check (amount_due_cents >= 0),
+78:   days_past_due integer not null default 0 check (days_past_due >= 0),
+79:   cure_deadline date,
+80:   status text not null default 'open' check (status in ('open','cured','defaulted','closed','void')),
+81:   notes text,
+82:   synthetic boolean not null default true,
+83:   created_at timestamptz not null default now(),
+84:   foreign key (purchase_schedule_id, organization_id) references purchase_schedules(id, organization_id),
+85:   foreign key (purchase_schedule_installment_id, organization_id) references purchase_schedule_installments(id, organization_id),
+86:   unique (id, organization_id)
+87: );
+88: 
+89: create table if not exists equipment_credit_loss_assessments (
+90:   id uuid primary key default gen_random_uuid(),
+91:   organization_id uuid not null references organizations(id),
+92:   purchase_schedule_id uuid,
+93:   assessment_date date not null,
+94:   outstanding_principal_cents bigint not null check (outstanding_principal_cents >= 0),
+95:   expected_credit_loss_cents bigint not null check (expected_credit_loss_cents >= 0),
+96:   probability_of_default_percent numeric(7,4) not null check (probability_of_default_percent >= 0 and probability_of_default_percent <= 100),
+97:   loss_given_default_percent numeric(7,4) not null check (loss_given_default_percent >= 0 and loss_given_default_percent <= 100),
+98:   methodology text not null,
+99:   accounting_approval_status text not null default 'accounting_review_required' check (accounting_approval_status in ('accounting_review_required','approved_for_modeling','approved_for_operational_reporting','rejected')),
+100:   synthetic boolean not null default true,
+101:   created_at timestamptz not null default now(),
+102:   foreign key (purchase_schedule_id, organization_id) references purchase_schedules(id, organization_id),
+103:   unique (id, organization_id)
+104: );
+105: 
+106: create table if not exists equipment_repossession_recovery_events (
+107:   id uuid primary key default gen_random_uuid(),
+108:   organization_id uuid not null references organizations(id),
+109:   purchase_schedule_id uuid not null,
+110:   equipment_acquisition_record_id uuid,
+111:   event_type text not null check (event_type in ('legal_review','notice','repossession','redemption','inventory_recovery','reconditioning','disposition','deficiency','surplus','closed')),
+112:   event_date date not null,
+113:   cost_cents bigint not null default 0 check (cost_cents >= 0),
+114:   recovery_value_cents bigint not null default 0 check (recovery_value_cents >= 0),
+115:   outstanding_balance_cents bigint not null default 0 check (outstanding_balance_cents >= 0),
+116:   surplus_cents bigint not null default 0 check (surplus_cents >= 0),
+117:   deficiency_cents bigint not null default 0 check (deficiency_cents >= 0),
+118:   status text not null default 'open' check (status in ('open','completed','blocked_legal_review','cancelled')),
+119:   legal_review_status text not null default 'counsel_review_required' check (legal_review_status in ('counsel_review_required','approved','rejected')),
+120:   notes text,
+121:   synthetic boolean not null default true,
+122:   created_at timestamptz not null default now(),
+123:   foreign key (purchase_schedule_id, organization_id) references purchase_schedules(id, organization_id),
+124:   foreign key (equipment_acquisition_record_id, organization_id) references equipment_acquisition_records(id, organization_id),
+125:   unique (id, organization_id),
+126:   check (cost_cents = 0 or legal_review_status = 'approved' or synthetic = true)
+127: );
+
+
+## app/(authenticated)/equipment-financing/page.tsx:132-180
+132:     </Card>
+133: 
+134:     <div className="grid gap-4 xl:grid-cols-3">
+135:       <Card title="Record delinquency/default/cure">
+136:         <form action={recordEquipmentFinancingDelinquencyAction} className="grid gap-3">
+137:           <select className={inputClass} name="purchaseScheduleId" aria-label="Financing schedule">{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
+138:           <select className={inputClass} name="eventType" aria-label="Delinquency event">{['delinquent','cured','default_notice','default','repossession_review','redemption_period','reinstated'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
+139:           <input className={inputClass} type="date" name="eventDate" required aria-label="Delinquency event date" />
+140:           <input className={inputClass} type="number" name="amountDueCents" min="0" placeholder="Amount due cents" required />
+141:           <input className={inputClass} type="number" name="daysPastDue" min="0" placeholder="Days past due" required />
+142:           <input className={inputClass} type="date" name="cureDeadline" aria-label="Cure deadline" />
+143:           <input className={inputClass} name="notes" placeholder="Synthetic notes" />
+144:           <button className={buttonClass} type="submit">Record event</button>
+145:         </form>
+146:       </Card>
+147:       <Card title="Assess expected credit loss">
+148:         <form action={recordEquipmentCreditLossAssessmentAction} className="grid gap-3">
+149:           <select className={inputClass} name="purchaseScheduleId" aria-label="Credit loss schedule"><option value="">Portfolio-level assessment</option>{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
+150:           <input className={inputClass} type="date" name="assessmentDate" required aria-label="Assessment date" />
+151:           <input className={inputClass} type="number" name="outstandingPrincipalCents" min="0" placeholder="Outstanding principal cents" required />
+152:           <input className={inputClass} type="number" name="expectedCreditLossCents" min="0" placeholder="Expected credit loss cents" required />
+153:           <input className={inputClass} type="number" step="0.01" name="probabilityOfDefaultPercent" min="0" max="100" placeholder="Probability of default %" required />
+154:           <input className={inputClass} type="number" step="0.01" name="lossGivenDefaultPercent" min="0" max="100" placeholder="Loss given default %" required />
+155:           <textarea className={inputClass} name="methodology" placeholder="Documented synthetic ECL methodology" required />
+156:           <button className={buttonClass} type="submit">Record assessment</button>
+157:         </form>
+158:       </Card>
+159:       <Card title="Record lawful recovery workflow milestone">
+160:         <form action={recordEquipmentRecoveryAction} className="grid gap-3">
+161:           <select className={inputClass} name="purchaseScheduleId" aria-label="Recovery schedule">{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
+162:           <select className={inputClass} name="equipmentAcquisitionRecordId" aria-label="Recovery acquisition"><option value="">No linked acquisition</option>{data.acquisitions.map((row) => <option key={row.id} value={row.id}>{row.unit_number ?? 'unassigned'} — {formatCents(row.total_landed_cost_cents)}</option>)}</select>
+163:           <select className={inputClass} name="eventType" aria-label="Recovery event">{['legal_review','notice','repossession','redemption','inventory_recovery','reconditioning','disposition','deficiency','surplus','closed'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
+164:           <input className={inputClass} type="date" name="eventDate" required aria-label="Recovery event date" />
+165:           <input className={inputClass} type="number" name="costCents" min="0" defaultValue="0" placeholder="Cost cents" />
+166:           <input className={inputClass} type="number" name="recoveryValueCents" min="0" defaultValue="0" placeholder="Recovery value cents" />
+167:           <input className={inputClass} type="number" name="outstandingBalanceCents" min="0" defaultValue="0" placeholder="Outstanding balance cents" />
+168:           <input className={inputClass} type="number" name="surplusCents" min="0" defaultValue="0" placeholder="Surplus cents" />
+169:           <input className={inputClass} type="number" name="deficiencyCents" min="0" defaultValue="0" placeholder="Deficiency cents" />
+170:           <input className={inputClass} name="notes" placeholder="Synthetic legal-review notes" />
+171:           <button className={buttonClass} type="submit">Record milestone</button>
+172:         </form>
+173:       </Card>
+174:     </div>
+175: 
+176:     <div className="grid gap-4 xl:grid-cols-3">
+177:       <Card title="Delinquency events"><DataTable headers={['Contractor/unit', 'Event/status', 'Due/days', 'Cure deadline']} rows={data.delinquencies.map((row) => [`${row.legal_name} / ${row.unit_number}`, `${row.event_type} / ${row.status}`, `${formatCents(row.amount_due_cents)} / ${row.days_past_due} days`, row.cure_deadline?.toISOString?.().slice(0, 10) ?? '—'])} /></Card>
+178:       <Card title="Expected credit loss assessments"><DataTable headers={['Scope', 'Outstanding/ECL', 'PD/LGD', 'Approval']} rows={data.creditLosses.map((row) => [row.legal_name ? `${row.legal_name} / ${row.unit_number}` : 'Portfolio', `${formatCents(row.outstanding_principal_cents)} / ${formatCents(row.expected_credit_loss_cents)}`, `${row.probability_of_default_percent}% / ${row.loss_given_default_percent}%`, row.accounting_approval_status])} /></Card>
+179:       <Card title="Recovery/repossession workflow"><DataTable headers={['Contractor/unit', 'Event/status', 'Cost/recovery', 'Surplus/deficiency']} rows={data.recoveries.map((row) => [`${row.legal_name} / ${row.unit_number}`, `${row.event_type} / ${row.legal_review_status}`, `${formatCents(row.cost_cents)} / ${formatCents(row.recovery_value_cents)}`, `${formatCents(row.surplus_cents)} / ${formatCents(row.deficiency_cents)}`])} /></Card>
+180:     </div>
+
+
+## lib/finance/equipment-group-accounting.ts:1-52
+1: import type { PoolClient } from 'pg';
+2: 
+3: export async function postEquipmentGroupJournal(db: PoolClient, input: {
+4:   organizationId: string;
+5:   actorUserId: string;
+6:   sessionTokenHash: string | null;
+7:   entryDate: string;
+8:   sourceReference: string;
+9:   memo: string;
+10:   lines: { accountCode: string; contractorId?: string | null; debitCents?: number; creditCents?: number; memo: string }[];
+11:   reversalOfJournalEntryId?: string | null;
+12:   explicitActors?: { preparedBy: string; approvedBy: string; postedBy: string } | undefined;
+13: }) {
+14:   const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [input.organizationId]);
+15:   const legalEntityId = entity.rows[0]?.id;
+16:   if (!legalEntityId) throw new Error('Equipment Group LLC legal entity is missing');
+17:   const accountFor = async (code: string) => {
+18:     const account = await db.query<{ id: string }>(`select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`, [input.organizationId, legalEntityId, code]);
+19:     if (!account.rows[0]) throw new Error(`Equipment Group ledger account ${code} is missing`);
+20:     return account.rows[0]!.id;
+21:   };
+22:   const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3::date and period_end>=$3::date and status='open' limit 1`, [input.organizationId, legalEntityId, input.entryDate]);
+23:   if (!period.rows[0]) throw new Error('open Equipment Group accounting period is missing');
+24:   const actorFor = async (permission: 'ledger.prepare' | 'ledger.approve' | 'ledger.post', excluded: string[]) => {
+25:     const actor = await db.query<{ user_id: string }>(
+26:       `select user_id from auth_identity_authority_projection($1,$2,null,$3,null,$4::uuid[]) order by created_at,user_id limit 1`,
+27:       [input.sessionTokenHash, input.organizationId, permission, excluded]
+28:     );
+29:     if (!actor.rows[0]) throw new Error(`Equipment Group ${permission} actor separation unavailable`);
+30:     return actor.rows[0]!.user_id;
+31:   };
+32:   const preparedBy = input.explicitActors?.preparedBy ?? await actorFor('ledger.prepare', [input.actorUserId]);
+33:   const approvedBy = input.explicitActors?.approvedBy ?? await actorFor('ledger.approve', [preparedBy]);
+34:   const postedBy = input.explicitActors?.postedBy ?? await actorFor('ledger.post', [preparedBy, approvedBy]);
+35:   const batch = await db.query<{ id: string }>(
+36:     `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic,synthetic_actor_assignment,synthetic_actor_assignment_reason)
+37:      values($1,$2,'equipment_group_in_house_financing',$3,'approved',$4,$5,true,true,'Synthetic lifecycle simulation selected surrogate actors solely to test separation-of-duties arithmetic; this is not human preparation, approval, posting authorization, accounting approval or production authorization') returning id`,
+38:     [input.organizationId, legalEntityId, input.sourceReference, preparedBy, approvedBy]
+39:   );
+40:   const lines = [] as Record<string, unknown>[];
+41:   for (const line of input.lines) {
+42:     if (!line.debitCents && !line.creditCents) continue;
+43:     lines.push({
+44:       ledger_account_id: await accountFor(line.accountCode),
+45:       contractor_id: line.contractorId ?? null,
+46:       debit_cents: line.debitCents ?? 0,
+47:       credit_cents: line.creditCents ?? 0,
+48:       memo: `${line.memo}; synthetic management-model posting with system-selected surrogate actors only; not human preparation, approval, posting authorization, transaction-characterization approval or accounting approval`
+49:     });
+50:   }
+51:   const result = await db.query<{ post_journal_entry: string }>(`select post_journal_entry($1,$2,$3,$4,$5::date,$6,$7::jsonb,$8,$9)`, [input.organizationId, legalEntityId, batch.rows[0]!.id, period.rows[0]!.id, input.entryDate, input.memo, JSON.stringify(lines), postedBy, input.reversalOfJournalEntryId ?? null]);
+52:   return result.rows[0]!.post_journal_entry;
+
+
+## lib/finance/equipment-group-accounting.ts:55-72
+55: export async function postEquipmentFinancingOriginationJournal(db: PoolClient, input: { organizationId: string; actorUserId: string; sessionTokenHash: string | null; entryDate: string; purchaseScheduleId: string; contractorId?: string | null; salePriceCents: number; initialPaymentCents: number; landedCostCents: number }) {
+56:   const financedPrincipal = Math.max(0, input.salePriceCents - input.initialPaymentCents);
+57:   return postEquipmentGroupJournal(db, {
+58:     organizationId: input.organizationId,
+59:     actorUserId: input.actorUserId,
+60:     sessionTokenHash: input.sessionTokenHash,
+61:     entryDate: input.entryDate,
+62:     sourceReference: `origination-${input.purchaseScheduleId}`,
+63:     memo: 'Synthetic in-house equipment sale/financing origination; accounting characterization unresolved',
+64:     lines: [
+65:       { accountCode: '1310', contractorId: input.contractorId ?? null, debitCents: financedPrincipal, memo: 'Equipment financing receivable principal' },
+66:       { accountCode: '1000', contractorId: input.contractorId ?? null, debitCents: input.initialPaymentCents, memo: 'Initial payment/down payment cash' },
+67:       { accountCode: '4300', contractorId: input.contractorId ?? null, creditCents: input.salePriceCents, memo: 'Equipment sale revenue at documented selling price' },
+68:       { accountCode: '5200', debitCents: input.landedCostCents, memo: 'Equipment cost of sales at landed acquisition cost' },
+69:       { accountCode: '1300', creditCents: input.landedCostCents, memo: 'Equipment inventory relief' }
+70:     ]
+71:   });
+72: }
+
+
+## lib/finance/equipment-group.ts:45-105
+45: const TERM_WEEKS: Record<number, number> = { 12: 52, 18: 78, 24: 104, 30: 130, 36: 156 };
+46: const roundMoney = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
+47: const cents = (value: number) => Math.round(value * 100);
+48: const dollars = (value: number) => roundMoney(value / 100);
+49: 
+50: export const FIXED_PROGRAM_MARKUP_RATE = 0.25;
+51: export const FIXED_PROGRAM_MARKUP_PERCENT = 25;
+52: 
+53: function centExactDocumentedAcquisitionCostBasis(inputs: EquipmentGroupInputShape) {
+54:   if (!Number.isFinite(inputs.equipment_auction_purchase_price) || inputs.equipment_auction_purchase_price < 0) throw new Error('documented vehicle purchase cost must be a nonnegative finite dollar input');
+55:   if (!Number.isFinite(inputs.equipment_reconditioning_repairs_cost) || inputs.equipment_reconditioning_repairs_cost < 0) throw new Error('documented pre-sale reconditioning cost must be a nonnegative finite dollar input');
+56:   const fairMarketValue = cents(inputs.equipment_fair_market_value);
+57:   const derivedAuctionPrice = Math.round(fairMarketValue * (1 - inputs.equipment_auction_discount_percent / 100));
+58:   const documentedVehiclePurchaseCost = inputs.equipment_auction_purchase_price > 0 ? cents(inputs.equipment_auction_purchase_price) : derivedAuctionPrice;
+59:   const documentedPreSaleReconditioningCost = cents(inputs.equipment_reconditioning_repairs_cost);
+60:   const documentedAcquisitionCostBasis = documentedVehiclePurchaseCost + documentedPreSaleReconditioningCost;
+61:   if (documentedAcquisitionCostBasis % 4 !== 0) throw new Error('documented acquisition-cost basis must support a cent-exact fixed markup of exactly 25 percent');
+62:   return { documentedVehiclePurchaseCost, documentedPreSaleReconditioningCost, documentedAcquisitionCostBasis };
+63: }
+64: 
+65: export function fixedProgramEquipmentPricing(inputs: EquipmentGroupInputShape) {
+66:   const { documentedVehiclePurchaseCost, documentedPreSaleReconditioningCost, documentedAcquisitionCostBasis } = centExactDocumentedAcquisitionCostBasis(inputs);
+67:   const fixedProgramMarkupAmount = documentedAcquisitionCostBasis / 4;
+68:   return {
+69:     documentedVehiclePurchaseCost,
+70:     documentedPreSaleReconditioningCost,
+71:     documentedAcquisitionCostBasis,
+72:     fixedProgramMarkupRate: FIXED_PROGRAM_MARKUP_RATE,
+73:     fixedProgramMarkupPercent: FIXED_PROGRAM_MARKUP_PERCENT,
+74:     fixedProgramMarkupAmount,
+75:     cashPrice: documentedAcquisitionCostBasis + fixedProgramMarkupAmount
+76:   };
+77: }
+78: 
+79: export function validateEquipmentGroupAssumptions(inputs: EquipmentGroupInputShape) {
+80:   centExactDocumentedAcquisitionCostBasis(inputs);
+81:   for (const key of ['equipment_trucks_purchased_count','equipment_trucks_sold_count','equipment_placement_delay_months','equipment_financing_early_payoff_month'] as const) {
+82:     if (!Number.isSafeInteger(inputs[key]) || inputs[key] < 0 || inputs[key] > 10000) throw new Error(`${key} must be a nonnegative integer within supported range`);
+83:   }
+84:   if (!Object.hasOwn(TERM_WEEKS, inputs.equipment_financing_term_months)) throw new Error('equipment financing term must be 12, 18, 24, 30, or 36 months');
+85:   if (inputs.equipment_financing_startup_deferral_weeks >= TERM_WEEKS[inputs.equipment_financing_term_months]!) throw new Error('startup deferral cannot consume the entire financing term');
+86:   const evidence = inputs.equipment_group_valuation_evidence;
+87:   if (inputs.equipment_group_enabled === 1) {
+88:     if (!evidence || !evidence.comparableEquipmentDescription || !evidence.condition || !evidence.specifications || !evidence.valuationDate || !evidence.source) throw new Error('documented market valuation evidence is required for Equipment Group acquisition modeling');
+89:     if (!/^\d{4}-\d{2}-\d{2}$/.test(evidence.valuationDate)) throw new Error('equipment valuation date must be ISO YYYY-MM-DD');
+90:     if (!Number.isFinite(evidence?.mileage) || Number(evidence?.mileage) < 0) throw new Error('equipment valuation mileage must be nonnegative');
+91:   }
+92: }
+93: 
+94: export function equipmentAcquisitionModel(inputs: EquipmentGroupInputShape) {
+95:   validateEquipmentGroupAssumptions(inputs);
+96:   const pricing = fixedProgramEquipmentPricing(inputs);
+97:   const fairMarketValue = cents(inputs.equipment_fair_market_value);
+98:   const derivedAuctionPrice = Math.round(fairMarketValue * (1 - inputs.equipment_auction_discount_percent / 100));
+99:   const auctionPurchasePrice = pricing.documentedVehiclePurchaseCost;
+100:   const acquisitionCostComponents = {
+101:     auctionPurchasePrice,
+102:     auctionBuyerFees: cents(inputs.equipment_auction_buyer_fees),
+103:     transportation: cents(inputs.equipment_transportation_cost),
+104:     inspectionCertification: cents(inputs.equipment_inspection_certification_cost),
+105:     reconditioningRepairs: cents(inputs.equipment_reconditioning_repairs_cost),

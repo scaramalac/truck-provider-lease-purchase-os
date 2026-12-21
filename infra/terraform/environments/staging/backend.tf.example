@@ -1,0 +1,11 @@
+# Copy to backend.tf only after management approves a remote state backend.
+# Do not store credentials or secrets in this file.
+# Example shape only; provider/backend selection is intentionally unresolved.
+#
+# terraform {
+#   backend "s3" {
+#     bucket = "replace-with-approved-state-bucket"
+#     key    = "lpos/staging/terraform.tfstate"
+#     region = "replace-with-approved-region"
+#   }
+# }

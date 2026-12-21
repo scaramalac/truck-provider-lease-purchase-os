@@ -1,0 +1,11 @@
+PASS adversarial metachar path round-trips byte-exactly with zero execution
+PASS single-mint identity composition present in generated env (uuid -> db runtag -> output runtag)
+PASS journal header carries the same runUuid/pin/db identity (single-mint trace anchor)
+PASS POSIX inside-repo output root refuses
+FAIL Windows drive-letter inside-repo containment — inside-repo output root ACCEPTED — drive-letter spelling bypasses containment
+FAIL relative output-root handling — relative root accepted and emitted unresolved — generated env is cwd-dependent
+FAIL live driver canonical-name acceptance — canonical generated db name is rejected by harness2 mutating preflight
+PASS old-shape control contrast has no db-shape rejection
+
+5/8 probes pass
+scratch=/tmp/tmp.N8UaKQDbkY

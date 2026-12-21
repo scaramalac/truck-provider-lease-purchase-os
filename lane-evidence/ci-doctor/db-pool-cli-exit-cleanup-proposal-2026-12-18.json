@@ -1,0 +1,230 @@
+{
+  "schema_version": "ci-doctor-db-pool-cli-exit-cleanup-proposal/v1",
+  "lane": "ci-doctor",
+  "published_at_utc": "2026-12-18T09:51:00Z",
+  "status": "candidate-patch-proposed-not-landed",
+  "subject": "pool-backed validation CLI steps spend four exact ten-second serial-chain tails waiting for pg idle timeout after success output",
+  "base": {
+    "commit_sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "tree_sha": "44b340e59e16953c88a8c7ae01603b7ad1d71e33",
+    "ci_run_id": 50256871146,
+    "validate_job_id": 155005715488,
+    "validate_job_duration_seconds": 1098,
+    "canonical_log": "lane-evidence/ariel/trigger4-ci-verification-4d5fb191/validate-job-50256871146.log.gz"
+  },
+  "timing_evidence": {
+    "analysis": "lane-evidence/ci-doctor/db-pool-cli-exit-timing-analysis-2026-12-18.json",
+    "analysis_sha256": "8ee926495daa25fb816344b588d0f928a08a42407f62357225f2fa78944964f3",
+    "step_timing_record": "lane-evidence/ci-doctor/ci-validate-step-timing-4d5fb191-2026-12-18.json",
+    "measured_tail_total_seconds": 40.549,
+    "measured_tail_share_of_validate_job": 0.0369,
+    "observations": [
+      {
+        "step": "npm run db:seed",
+        "final_output_line": 617,
+        "next_step_line": 618,
+        "tail_seconds": 10.509
+      },
+      {
+        "step": "npm run test:performance",
+        "final_output_line": 2195,
+        "next_step_line": 2196,
+        "tail_seconds": 10.034
+      },
+      {
+        "step": "npm run verify:audit-chain",
+        "final_output_line": 2234,
+        "next_step_line": 2235,
+        "tail_seconds": 10.014
+      },
+      {
+        "step": "npm run audit:release-candidate",
+        "final_output_line": 3014,
+        "next_step_line": 3015,
+        "tail_seconds": 9.992
+      }
+    ]
+  },
+  "root_cause": {
+    "pool_idle_timeout_ms": 10000,
+    "pool_registry": "global.__lposPgPools in lib/db.ts",
+    "mechanism": "successful main() completion leaves registered pg pools open; Node remains alive until idle timeout, and the serial GitHub Actions job cannot advance",
+    "not_a_correctness_dispute": true
+  },
+  "patch": {
+    "file": "lane-evidence/ci-doctor/db-pool-cli-exit-cleanup-v1.patch",
+    "sha256": "a8172759839a8697d6a6603c76e460f9b978e55d20c5705a3414e99b9185c437",
+    "git_blob_sha1": "9d9b24aced0df9a26c7881cab80e1ac7be26b25c",
+    "bytes": 7864,
+    "cr_bytes": 0,
+    "nul_bytes": 0,
+    "files_changed": [
+      "scripts/calculate-performance-scores.ts",
+      "scripts/db-pool-cleanup.ts",
+      "scripts/frontend-performance-audit.ts",
+      "scripts/performance-smoke.ts",
+      "scripts/release-candidate-audit.ts",
+      "scripts/runtime-conformance-harness.ts",
+      "scripts/seed.ts",
+      "scripts/verify-audit-chain.ts",
+      "tests/unit/db-pool-cleanup.test.ts"
+    ]
+  },
+  "changed_file_exact_bytes": {
+    "base": {
+      "scripts/calculate-performance-scores.ts": {
+        "git_blob_sha1": "26936cffb5dd5e375cb08bce61f904559da8b59d",
+        "sha256": "b7f78f0c7cb16521d6fbfd7de8d71711ac628a576be6cde5cfde907113afc015",
+        "bytes": 718
+      },
+      "scripts/frontend-performance-audit.ts": {
+        "git_blob_sha1": "4d93e9894c0ed09c79f20a95a2d858bd6758a6db",
+        "sha256": "a2654c7cb6ae6f963e131dc8c980888688a67f858860bdd195c5e051aba7d2d1",
+        "bytes": 5661
+      },
+      "scripts/performance-smoke.ts": {
+        "git_blob_sha1": "e454ddbc41e7eb79f71a47d8ddcfb064888a1016",
+        "sha256": "c1f7196817878213571a75890ea165045067995c3654aa8765c1c4933f8698a0",
+        "bytes": 12012
+      },
+      "scripts/release-candidate-audit.ts": {
+        "git_blob_sha1": "dc362a89a5746c3af55f6678e3673372e2c87e03",
+        "sha256": "e3a768302ef5ea43a5bdee3953bb568ae67d09dfc027e251e27624da545fae21",
+        "bytes": 49925
+      },
+      "scripts/runtime-conformance-harness.ts": {
+        "git_blob_sha1": "b44b54ab2c3aab396837b7476d58b505c1e48dad",
+        "sha256": "d738b4f78a54b5693c02d4d5ac831f70889e39b6ce60a8e5cdfefd41f038bcfd",
+        "bytes": 42782
+      },
+      "scripts/seed.ts": {
+        "git_blob_sha1": "4e906c27de9d8281d80be4ac708c3fd3dbb61e3d",
+        "sha256": "7b7c67d3e423aebdfa46da03f7d6e49b3e59d1f7e73c752c74da8c782fe4fde2",
+        "bytes": 110040
+      },
+      "scripts/verify-audit-chain.ts": {
+        "git_blob_sha1": "2047a872f9bdd702899181236888acd8a5a1d92c",
+        "sha256": "662904beaad2d8c0abeea43ddc01ce9198368fc046e2b72becc8fe6ec5d7243a",
+        "bytes": 5806
+      }
+    },
+    "patched": {
+      "scripts/calculate-performance-scores.ts": {
+        "git_blob_sha1": "725ded506c4bcc1c72312df80cb74ce591703a6f",
+        "sha256": "a1ff1df5daf2978af635951aecd09144cbfc5a4dd702da46e96ed206a4c091ce",
+        "bytes": 787
+      },
+      "scripts/db-pool-cleanup.ts": {
+        "git_blob_sha1": "ca2ce8848462ff73879a96161b5b3b37b4280d62",
+        "sha256": "fa186655b30606f3538549df10b11a74a96102d26390e4a0f48835f98d3f3f16",
+        "bytes": 251
+      },
+      "scripts/frontend-performance-audit.ts": {
+        "git_blob_sha1": "ede1429fc99a48a1c62ad978de1bb1871e007f24",
+        "sha256": "45656fbbe9511e2a62f8c0cfc6021767cb06b5dc2364df737c3f9eed08399c05",
+        "bytes": 5730
+      },
+      "scripts/performance-smoke.ts": {
+        "git_blob_sha1": "73eb1964311aa66bdcb6cc51fb499d2baf9bad20",
+        "sha256": "ee5533900542f0a6e2c0a37a693d228f8f4fc3bf822ec67bea6f1ba54fa1a498",
+        "bytes": 12081
+      },
+      "scripts/release-candidate-audit.ts": {
+        "git_blob_sha1": "5c7d408d993fcfb04ee92654f839ec696b783b4a",
+        "sha256": "38a6822a2a9e7951b9562e05866eec603b930ba12ea848c2e45041be3c5d16d9",
+        "bytes": 49994
+      },
+      "scripts/runtime-conformance-harness.ts": {
+        "git_blob_sha1": "612f3472d893f748ec42bdbeeef8ac603f169671",
+        "sha256": "c292efcc10b477fa87e96bb5048e5357cd36a0f228fced9cfe06388077e08376",
+        "bytes": 42580
+      },
+      "scripts/seed.ts": {
+        "git_blob_sha1": "7ce58bd3b888079d1c740ce7e01698ffe1a092f0",
+        "sha256": "f9739fa698de18b8197f6d737c6e8b81ad5d03b9e9f877e283b1c988cfa9ef27",
+        "bytes": 110109
+      },
+      "scripts/verify-audit-chain.ts": {
+        "git_blob_sha1": "6cbb1c16689991cd81d7dbf3d5ab7c6263eeda20",
+        "sha256": "c9bc6e11184da69bc7611b68afcb969951ed22837b51e5742d9ef9da01389dd2",
+        "bytes": 5875
+      },
+      "tests/unit/db-pool-cleanup.test.ts": {
+        "git_blob_sha1": "d0b890155a53fd2ad46b2cb31f77966313db7aaf",
+        "sha256": "42e4d899f8174f46082e32fa14db58766203a6d3c4fa03818e354d2b58469ebe",
+        "bytes": 1145
+      }
+    }
+  },
+  "validation": {
+    "apply_check_exact_pin": {
+      "exit_code": 0,
+      "environment": "clean LF file tree, persistent core.autocrlf=false"
+    },
+    "apply_exact_bytes": {
+      "exit_code": 0,
+      "all_files_match_independent_candidate": true,
+      "postapply_cr_bytes": 0
+    },
+    "focused_tests": {
+      "exit_code": 0,
+      "files": 2,
+      "tests": 10,
+      "witness": "lane-evidence/ci-doctor/db-pool-cli-exit-focused-tests-2026-12-18.txt",
+      "witness_sha256": "aa18565edd720119627138ba82d3558ffa86bdf5079357a428b7a168c341a1f2"
+    },
+    "stress": {
+      "runs": 5,
+      "passes": 5,
+      "tests_per_run": 10,
+      "witness": "lane-evidence/ci-doctor/db-pool-cli-exit-stress-runs-2026-12-18.txt",
+      "witness_sha256": "842ac53dfecbc516d0a0f25ec17ecc023bb15640b01d1498e96dea6392a105aa"
+    },
+    "typecheck": {
+      "exit_code": 0
+    },
+    "eslint": {
+      "exit_code": 0
+    },
+    "apply_witness": "lane-evidence/ci-doctor/db-pool-cli-exit-apply-validation-2026-12-18.txt",
+    "apply_witness_sha256": "8462e7372fc96491ac1c7f3c17df48c3e135521c6e42bb741c03962e54b1424e",
+    "static_witness": "lane-evidence/ci-doctor/db-pool-cli-exit-static-validation-2026-12-18.txt",
+    "static_witness_sha256": "b5e41652e90dc270d8bceeb7a5d20093f1e78eed53450fc9aa68299d206ef301",
+    "database_backed_end_to_end_claim": "not claimed locally; exact pinned CI log is the timing evidence and independent postlanding CI comparison is requested"
+  },
+  "nonduplication": {
+    "latency_optimizer_ci_runtime_analysis": "lane-evidence/latency-optimizer/ci-runtime-analysis.md",
+    "statement": "orthogonal fixed process-exit overhead; no overlap with E2E parallelism, job split, evidence-scan consolidation, seed fixture profiling, or intentional correctness repetition proposals"
+  },
+  "inventory_boundary": {
+    "measured_ci_entrypoints_patched": [
+      "scripts/seed.ts",
+      "scripts/performance-smoke.ts",
+      "scripts/verify-audit-chain.ts",
+      "scripts/release-candidate-audit.ts"
+    ],
+    "same_shape_ci_entrypoint_patched_preventively": [
+      "scripts/frontend-performance-audit.ts"
+    ],
+    "same_shape_nonworkflow_cli_patched": [
+      "scripts/calculate-performance-scores.ts"
+    ],
+    "existing_cleanup_deduplicated": [
+      "scripts/runtime-conformance-harness.ts"
+    ],
+    "excluded": [
+      "scripts/simulate-lifecycle.ts explicit success process.exit(0)",
+      "scripts/reset-db.ts and scripts/migrate.ts explicit direct-pool end",
+      "Vitest/Playwright runner-owned lifecycle"
+    ]
+  },
+  "boundaries": [
+    "candidate proposal only; no committed scripts/tests mutation by CI Doctor",
+    "no application runtime file, workflow, migration, scanner rule, fixture distribution, or validation assertion changed",
+    "individual pool-close rejections are contained exactly as in existing runtime-conformance cleanup; cleanup runs only after successful main(), and main() rejection preserves the original immediate error path",
+    "measured saving is fixed overhead in the current serial validate chain, not a guaranteed end-to-end saving after future restructuring",
+    "independent prelanding review requested before use in certification machinery",
+    "apply on Windows with autocrlf disabled; patch itself is LF-only"
+  ],
+  "review_request": "Independent prelanding review requested for the next validation-infrastructure batch."
+}

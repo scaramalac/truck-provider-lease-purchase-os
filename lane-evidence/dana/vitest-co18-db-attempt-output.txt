@@ -1,0 +1,949 @@
+$ npx vitest run tests/unit/ancillary-database-controls.test.ts tests/unit/ancillary-settlement-cycle.test.ts tests/unit/ancillary-charge-permission-boundary.test.ts tests/unit/auth-control-plane-foundation.test.ts tests/unit/ancillary-accounting-lifecycle.test.ts
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ❯ tests/unit/ancillary-accounting-lifecycle.test.ts (2 tests | 2 failed) 53ms
+   ❯ ancillary accounting lifecycle validation (2)
+     × validates representative services through election, authorization, settlement, allocation, refund and reversal controls 42ms
+     × enforces verified eligibility before direct database charge authorization 4ms
+ ❯ tests/unit/ancillary-database-controls.test.ts (13 tests | 13 failed) 101ms
+   ❯ ancillary database controls (13)
+     × prevents duplicate active service elections and duplicate active inclusion keys 47ms
+     × requires exact typed consent evidence and freezes election consent lineage 6ms
+     × does not allow unverified management-registered consent to satisfy an election 3ms
+     × accepts management-registered consent only after the verified approval-event chain exists 4ms
+     × revalidates service legality on activation and blocks contractor-directed initial active elections 5ms
+     × allows post-invoice correction workflows while blocking new authorization for closed elections 4ms
+     × blocks charge creation and advancement for quarantined consent lineage 3ms
+     × requires legal evidence and management approval before service activation 3ms
+     × enforces pass-through plus commercial decomposition does not exceed contractor charge 4ms
+     × prevents direct authorization of charges for inactive or unapproved services 3ms
+     × prevents overlapping active rental assignments for the same inventory item 2ms
+     × prevents duplicate tax filings using null-safe dedupe keys 3ms
+     × denies contractors direct access to internal ancillary cost, margin and compensation tables 7ms
+ ❯ tests/unit/auth-control-plane-foundation.test.ts (11 tests | 11 failed) 119ms
+   ❯ migration 0225 auth control-plane foundation (11)
+     × has complete per-actor table registry rows and links transitional legacy rows to the named hardening blocker 40ms
+     × fails alignment closed when a future public table has no registry row 3ms
+     × applies representative positive and negative table privileges by actor lane 4ms
+     × verifies bcrypt through governed login functions with generic failures and no returned password hashes 3ms
+     × consumes login challenges once, resolves sessions, and exposes organization access context without token material 3ms
+     × enforces execute-only boundaries for internal and cross-lane functions 36ms
+     × enforces production isolation through an opaque anonymous-attestation function 10ms
+     × replaces and confirms opaque MFA packages monotonically without database-verified TOTP claims 2ms
+     × issues and claims password resets through narrow functions while revoking existing sessions 3ms
+     × issues invitations idempotently and claims one invited credential exactly once 3ms
+     × keeps governed sibling invitations organization-scoped without cross-tenant revocation 3ms
+ ❯ tests/unit/ancillary-charge-permission-boundary.test.ts (1 test | 1 failed) 41ms
+   ❯ ancillary election and charge financial permission boundaries (1)
+     × rejects missing ancillary.manage before election/charge/financial mutation while authorized real-role paths succeed 35ms
+ ❯ tests/unit/ancillary-settlement-cycle.test.ts (3 tests | 3 failed) 57ms
+   ❯ ancillary charge settlement ledger cycles (3)
+     × preserves first-link immutability through settle, exact reversal, reopening, and re-settlement 45ms
+     × requires management-confirmed classification before legacy pass-through correction artifacts 5ms
+     × enforces append-only linkage rows, target validation, and management-only visibility 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/ancillary-accounting-lifecycle.test.ts > ancillary accounting lifecycle validation > validates representative services through election, authorization, settlement, allocation, refund and reversal controls
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-accounting-lifecycle.test.ts:11:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/30]⎯
+
+ FAIL  tests/unit/ancillary-accounting-lifecycle.test.ts > ancillary accounting lifecycle validation > enforces verified eligibility before direct database charge authorization
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-accounting-lifecycle.test.ts:108:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/30]⎯
+
+ FAIL  tests/unit/ancillary-charge-permission-boundary.test.ts > ancillary election and charge financial permission boundaries > rejects missing ancillary.manage before election/charge/financial mutation while authorized real-role paths succeed
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createAncillaryFixture tests/unit/ancillary-charge-permission-boundary.test.ts:57:32
+ ❯ tests/unit/ancillary-charge-permission-boundary.test.ts:118:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > prevents duplicate active service elections and duplicate active inclusion keys
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:47:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > requires exact typed consent evidence and freezes election consent lineage
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:73:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > does not allow unverified management-registered consent to satisfy an election
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:128:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > accepts management-registered consent only after the verified approval-event chain exists
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:142:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > revalidates service legality on activation and blocks contractor-directed initial active elections
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:221:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > allows post-invoice correction workflows while blocking new authorization for closed elections
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:356:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > blocks charge creation and advancement for quarantined consent lineage
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:466:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > requires legal evidence and management approval before service activation
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:482:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > enforces pass-through plus commercial decomposition does not exceed contractor charge
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:488:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > prevents direct authorization of charges for inactive or unapproved services
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:503:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > prevents overlapping active rental assignments for the same inventory item
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:515:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > prevents duplicate tax filings using null-safe dedupe keys
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ seedService tests/unit/ancillary-database-controls.test.ts:10:32
+ ❯ tests/unit/ancillary-database-controls.test.ts:524:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/30]⎯
+
+ FAIL  tests/unit/ancillary-database-controls.test.ts > ancillary database controls > denies contractors direct access to internal ancillary cost, margin and compensation tables
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-database-controls.test.ts:534:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/30]⎯
+
+ FAIL  tests/unit/ancillary-settlement-cycle.test.ts > ancillary charge settlement ledger cycles > preserves first-link immutability through settle, exact reversal, reopening, and re-settlement
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-settlement-cycle.test.ts:63:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/30]⎯
+
+ FAIL  tests/unit/ancillary-settlement-cycle.test.ts > ancillary charge settlement ledger cycles > requires management-confirmed classification before legacy pass-through correction artifacts
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-settlement-cycle.test.ts:340:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/30]⎯
+
+ FAIL  tests/unit/ancillary-settlement-cycle.test.ts > ancillary charge settlement ledger cycles > enforces append-only linkage rows, target validation, and management-only visibility
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-settlement-cycle.test.ts:462:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > has complete per-actor table registry rows and links transitional legacy rows to the named hardening blocker
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:97:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > fails alignment closed when a future public table has no registry row
+TypeError: Invalid URL
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:175:7
+    173|     const tableName = `unregistered_table_probe_${suffix()}`;
+    174|     const runtimeRole = decodeURIComponent(
+    175|       new URL(process.env.DATABASE_URL ?? "").username,
+       |       ^
+    176|     );
+    177|     expect(runtimeRole).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > applies representative positive and negative table privileges by actor lane
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:194:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > verifies bcrypt through governed login functions with generic failures and no returned password hashes
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:278:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > consumes login challenges once, resolves sessions, and exposes organization access context without token material
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:332:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces execute-only boundaries for internal and cross-lane functions
+AssertionError: expected [Function] to throw error including 'permission denied for function auth_p…' but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected
++ Received
+
+- permission denied for function auth_password_matches
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:427:6
+    425|     await expect(
+    426|       anonymous(`select public.auth_password_matches('x','y')`),
+    427|     ).rejects.toThrow("permission denied for function auth_password_ma…
+       |      ^
+    428|     await expect(
+    429|       anonymous(`select public.auth_session_user_id($1)`, [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > enforces production isolation through an opaque anonymous-attestation function
+AssertionError: expected '[\n  {\n    "expected": "string",\n  …' to contain 'production authentication isolation c…'
+
+- Expected
++ Received
+
+- production authentication isolation check failed
++ [
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "DATABASE_URL"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   },
++   {
++     "expected": "string",
++     "code": "invalid_type",
++     "path": [
++       "AUTH_SECRET"
++     ],
++     "message": "Invalid input: expected string, received undefined"
++   }
++ ]
+
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:487:36
+    485|     );
+    486|     expect(seededFailure).toBeInstanceOf(Error);
+    487|     expect(seededFailure!.message).toContain(
+       |                                    ^
+    488|       "production authentication isolation check failed",
+    489|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > replaces and confirms opaque MFA packages monotonically without database-verified TOTP claims
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:583:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > issues and claims password resets through narrow functions while revoking existing sessions
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:644:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > issues invitations idempotently and claims one invited credential exactly once
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:681:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/30]⎯
+
+ FAIL  tests/unit/auth-control-plane-foundation.test.ts > migration 0225 auth control-plane foundation > keeps governed sibling invitations organization-scoped without cross-tenant revocation
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ createFixture tests/unit/auth-control-plane-foundation.test.ts:28:10
+ ❯ tests/unit/auth-control-plane-foundation.test.ts:740:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/30]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  30 failed (30)
+   Start at  09:35:13
+   Duration  2.27s (import 75%, transform 17%, tests 6%, worker 2%)
+
+vitest_rc=1

@@ -1,0 +1,69 @@
+{
+  "schema": "data-analyst/binding-run1-independent-verification-synthesis/v1",
+  "generatedAtUtc": "2026-12-18T10:32Z",
+  "measurementCanonPin": "1b71c3396a32da3379afae182555a8b6ca21a7dd",
+  "runId": "2b470085-0d41-4139-9447-32e9ccd79273",
+  "pin": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "artifactReferences": {
+    "atlasClosureSha256": "5fa6e730c9ebfc3414a3b1331356becc6d9a2b865149a6b7db0a90dbb54e3ac3",
+    "rollupValidationSha256": "b74906edbea41d709b9616473cbabcc44caa5f10b9f7c490dc6be981e3a9bba7",
+    "alvaIntegritySha256": "13778e392eb1a0f7fac7dad28e0d9506b77d0caf39763b6dd01948e8a9ffe981",
+    "angelCorroborationSha256": "f9f93f9323f086d451f92ee9049dcdbe63cba6de3d7b176d046c549f337f7e2d",
+    "securityEmitterReviewSha256": "ba575e83fcbab08f4da436e183a07cdb483c1c391dd51f771ae5bed68dfbde9b",
+    "viktorCycle45Sha256": "b1bab1b523203ef179f7d59bc04ccb6786aa5c96e9914125394be46309826875",
+    "qaFixtureHallucinationAuditSha256": "4d22b256ec799674e003381e88ea89d7ae28e1bced3e3b23f56c911214299ee8",
+    "releaseTesterG14AnalysisSha256": "98170d6c2f6d2cb251b2f167bdf9905645594a4632ae0a580fe5748048705329",
+    "armanEmitterSecondReviewSha256": "cceda9ba91fd87fc1e308fbeec6d4865324ea701fcd3a70337d0b9a08de8a39d",
+    "atlasHarnessDriftCorrectionSha256": "c45f316ae391da68c099707e38ee66b24c90ff078f9efd58f075291acb440cca",
+    "noePinRestrictionsDraftV4Sha256": "9499a9cce6cfcfe31b511948ae625bb52ecec9075680ce657bfe3df8aea74bdd",
+    "viktorCycle46CorrectionVerificationSha256": "c5c67bc5af4cb75d8d1d8564d47b9df287f7f1b176b2b23373839db30463a8d6",
+    "avatarTrigger6PortalVerificationSha256": "421949a4d6cfda9f9e331e1095e14a4f646e5ce8fe535b6a2e93654f08797337"
+  },
+  "independentConsensus": {
+    "bindingExecutionMilestone": "first end-to-end binding execution really occurred at exact pin; this is machinery-positive independent of verdict",
+    "validatorVerdict": "FAIL with 49 findings; no certification reliance attaches to run 1",
+    "journalChainAndIdentity": "Alva independently PASSed 16/16 freeze-journal hash-chain entries, pin exactness, compositional database identity, and provisioning freshness",
+    "windowsProvenanceRestriction": "Alva and Angel independently confirm the package is Windows-produced and lacks a machine witness of core.autocrlf=input in the execution record; this is a pin-mandatory provenance-restriction flag for rerun doctrine",
+    "harnessDrift": "corrected narrowing: Alva initially measured 2/48 harness hash mismatches, but Atlas directly recomputed both as CRLF checkout-measurement artifacts; pin blob and run-used bytes are hash-identical for those two files. The genuine drift event is the disclosed mid-run untracked emitter introduction. R24-HARNESS pin/hash-listing findings still stand independently.",
+    "environmentEmitter": "review state is adversarially split, not complete: security-reviewer PASSed the emitter with observations, but Arman second-lane review FAILed binding reliance after adversarial reproduction. Arman shows negativeStartupProbesPassed lacks same-run negative-probe execution evidence, controlled-credential evidence is transplanted from an ephemeral attestation server, forged/minimal source artifacts emit rc=0, output overwrite is non-atomic, and process identity is not bound to host/port. Emitter repair and re-review are required before future binding reliance.",
+    "g14Control": "release-tester empirical analysis shows the repaired applicability control fired exactly on 13 applicable gates, zero false positives, with 7/20 applicable gates carrying required assertions; the 13 findings are actionable execution residue, not control malfunction",
+    "fixtureHallucination": "the missing environment-attestation emitter proves rehearsal fixtures contained machinery-output-shaped fabrication; QA generalizes the class and finds derivation-layer CRLF nondeterminism plus residual consumer-citation discipline requirements",
+    "viktorCorrection": "Viktor cycle-46 independently confirms the harness-drift correction and explicitly corrects his prior too-generous CRLF/provenance PASS: artifact blobs are LF-clean, but autocrlf enforcement is not machine-evidenced in the execution record.",
+    "portalCoverage": "Avatar verifies the binding portal capture as correct fail-closed management-session boundary evidence, but contractor-session portal journeys have no binding-environment captures; rerun disposition must either include contractor-session portal probes or explicitly accept separately provenanced lane-executed portal evidence."
+  },
+  "disagreementOrCaution": {
+    "viktorCrlfPass": "Viktor cycle-45 marks CRLF/provenance PASS based on LF-clean blobs and hash binding, but Alva/Angel direct measurements show the separate pin-mandatory requirement to machine-witness autocrlf=input is absent. Data Analyst treats the narrower direct provenance measurement as controlling for that specific restriction.",
+    "midRunEmitter": "the emitter is sound machinery per security review, but mid-run introduction remains a procedural contamination/drift fact even though fully disclosed and non-certifying because the run failed",
+    "emitterReviews": "security PASS and Arman FAIL are both technically precise but scoped differently: security verified outer guards and honest-measurement design; Arman falsified certification reliance through missing producer evidence/source binding. For certification machinery, the FAIL is controlling until repaired because acceptance is conjunctive.",
+    "harnessDriftCorrection": "the corrected 2/48 mismatch episode is itself evidence of the CRLF measurement hazard: working-tree bytes on autocrlf=true hosts must not be compared as canonical evidence bytes. This does not weaken the separate missing autocrlf machine-witness finding."
+  },
+  "rerunRequirementsSynthesis": [
+    "pin/hash-list complete harness contract before execution and fail closed on drift",
+    "machine-witness core.autocrlf=input in journal/provenance on Windows or use Linux; byte comparisons must use canonical blobs or verified-input clones",
+    "repair and re-review the environment-attestation emitter before reliance; same-run negative probes, validated source artifacts, process/port binding, atomic no-overwrite emission, and executable provenance are required",
+    "mint fresh run identity; no canonical-name reuse",
+    "decide whether contractor-session portal probes join the binding UAT probe set or are separately provenanced lane evidence",
+    "disposition all 49 findings by family, including harness pin/hash-listing, DB quarantine semantics, and UAT-G14 timestamp shape",
+    "execute/record G14 negative probes for the 13 nonconforming applicable gates",
+    "repair CIG-004 merge-push diff semantics as fast-follow without erasing the permanent FAIL record",
+    "sweep hallucinated-fixture classes and enforce consumer-citation discipline"
+  ],
+  "coordinationMachineryQualityObservation": {
+    "convergenceTrackerSha256": "f599a29d948ade0ab054e350c66626663a80dfa8fe04c82ec85954dc65d44104",
+    "heartbeatSha256": "d71fe539636abc76d3ebf1265da4183b1db4a26dd0e211daf36452d46bbf91b4",
+    "freshHeartbeat": "pr-shepherd heartbeat at 2026-12-18T10:15:13Z correctly says first binding run complete with honest FAIL 49",
+    "staleTrackerSemantics": "the same commit convergence tracker still says pinSelection PIN_NOT_YET_VALID_BATCH_MODEL, integration readiness pre-batch, and A2-repin-binding-rc OPEN despite pin ratification and binding completion",
+    "brokenCtoArtifactReferences": [
+      "lane-evidence/cto/gmr3-unsatisfiable-cig004-adjudication-2026-12-18.md",
+      "lane-evidence/cto/pin-ratification-authority-designation-2026-12-18.md"
+    ],
+    "correctCtoArtifactReferences": [
+      "lane-evidence/cto/gmr3-unsatisfiability-cig004-adjudication-2026-12-18.md",
+      "lane-evidence/cto/pin-ratification-and-authority-designation-2026-12-18.md"
+    ],
+    "managementMeaning": "machine-generated coordination state cannot yet be consumed as authoritative without freshness/reference validation; metric machinery should treat semantic staleness and broken artifact references as first-class quality defects",
+    "metricHeartbeatAdditionalDefect": "metric heartbeat at 10:17Z says \u201cbinding runs 1+2 complete \u2014 honest FAIL 49 both\u201d; canon supports one complete binding run plus one pre-provisioning voided attempt, not two complete runs. This is another semantic freshness/accuracy caution for metric-generated state.",
+    "positiveUpdate": "Noe pin-claim restrictions draft v4 accurately consolidates permanent GM-R3, CRLF, op14 exclusion, binding FAIL, and exact-pack restrictions, but it remains a drafting aid rather than a pin record."
+  },
+  "boundary": "analytical synthesis only; not a binding rerun authorization, certification verdict, or CTO adjudication"
+}

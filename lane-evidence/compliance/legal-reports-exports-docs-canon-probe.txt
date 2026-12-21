@@ -1,0 +1,42 @@
+legal-reports-exports-docs-review-probe
+commit=1492b73a2a85d980cae8e16fadef8ff71dfd981c
+PASS reviewed commit identity exact
+PASS commit changed exact documentation/evidence path set
+PASS commit touched no controlled product/legal implementation surface
+PASS reviewed commit is ancestor of integration head
+PASS exact canonical identity PHASE11_REQUIREMENTS_TRACEABILITY.md
+PASS exact canonical identity PHASE12_REQUIREMENTS_TRACEABILITY.csv
+PASS exact canonical identity legal-reports-exports-semantics-repair-2026-12-18.md
+PASS committed Phase 11 blob LF-only
+PASS committed artifact blob LF-only
+PASS committed Phase 12 CSV remains uniform CRLF
+PASS phase11 valid UTF-8 without cp1252 bytes
+PASS phase12 valid UTF-8 without cp1252 bytes
+PASS artifact valid UTF-8 without cp1252 bytes
+PASS aggregate counts unchanged exact
+PASS P11-036 row unchanged at reviewed head
+PASS no controlled implementation drift since reviewed commit
+PASS diff confined to one row in each matrix
+PASS row classification posture exact
+PASS row implementation needles exact
+PASS row associated_tests exact six-file inventory
+PASS row associated_tests is not union-merged verification narrative
+PASS row verification negative-space needles exact
+PASS row status/defects preserve bounded-export boundary
+PASS row database dependencies exact
+PASS route exact shape verified
+PASS route is 47 lines as artifact states
+PASS route guard precedes generation and generation precedes evidence
+PASS reports module exact shape verified
+PASS export governance exact shape verified
+PASS migration 0237 exact definer shape verified
+PASS migration 0036 contractor audit-insert parity exists
+PASS legal-reports test facts exact
+PASS export-governance test facts exact
+PASS export-governance-wiring test facts exact
+PASS rate-count definer test facts exact
+PASS e2e download test facts exact
+PASS no route-level unauthenticated or permission-denial test exists
+PASS no simultaneous-request rate-count test exists
+PASS artifact self-description needles exact
+summary: 39/39 PASS

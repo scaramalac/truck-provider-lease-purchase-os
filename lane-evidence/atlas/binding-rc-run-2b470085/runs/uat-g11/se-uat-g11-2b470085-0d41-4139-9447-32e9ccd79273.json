@@ -1,0 +1,77 @@
+{
+ "schemaVersion": "uat-harness-v2-run/1",
+ "runId": "2b470085-0d41-4139-9447-32e9ccd79273",
+ "driver": "uat-g11",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "environment": {
+  "commit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "treeState": "clean",
+  "branch": "HEAD",
+  "nodeVersion": "v24.15.0",
+  "platform": "win32/x64",
+  "baseUrl": "http://127.0.0.1:3110",
+  "dbName": "lease_purchase_os_rc_4d5fb191_2b4700850d41",
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+  "playwrightVersion": "1.65.2",
+  "measuredAt": "2026-12-18T09:41:49.526Z"
+ },
+ "started": "2026-12-18T09:41:50.011Z",
+ "finished": "2026-12-18T09:42:48.725Z",
+ "scriptEvidence": {
+  "scriptId": "UAT-G11",
+  "family": "global",
+  "title": "manual execution independent verification and quarantine",
+  "executorRole": "MIXED",
+  "executorIdentity": "atlas-harness-v2",
+  "startedAt": "2026-12-18T09:41:50.011Z",
+  "finishedAt": "2026-12-18T09:42:48.725Z",
+  "objectIds": {
+   "workflowId": "ca455ecb-22d5-4b41-9c57-c41db23aca07",
+   "orgId": "ee24ed32-dfa5-49ec-8c8c-98a678cac660"
+  },
+  "disposition": "PASS",
+  "failureClass": null,
+  "assertions": [
+   {
+    "key": "independent_verification_required",
+    "comparator": "eq",
+    "expected": "controllerAfter=verified|t;selfAfter=pending_review",
+    "observed": "controllerAfter=verified|t;selfAfter=pending_review",
+    "pass": true
+   },
+   {
+    "key": "self_verification_rejected",
+    "comparator": "eq",
+    "expected": "errorVisible=true;statusAfter=pending_review",
+    "observed": "errorVisible=true;statusAfter=pending_review",
+    "pass": true
+   },
+   {
+    "key": "quarantined_fixture_not_accepted",
+    "comparator": "regex",
+    "expected": "^atomicAbsence=true;uploadError=true;scanEventsAbsent=true;scanEventRows=0",
+    "observed": "atomicAbsence=true;uploadError=true;scanEventsAbsent=true;scanEventRows=0",
+    "pass": true
+   }
+  ],
+  "negativeResults": [
+   {
+    "probeId": "G11-N1-self-verification",
+    "expected": "rejected|error-visible|status-unmoved",
+    "observed": "rejected|error-visible|status-unmoved",
+    "pass": true
+   },
+   {
+    "probeId": "G11-N2-quarantined-upload",
+    "expected": "rejected|atomic-absence|zero-scan-events",
+    "observed": "rejected|atomic-absence|zero-scan-events",
+    "pass": true
+   }
+  ],
+  "evidenceFiles": [],
+  "nonAuthorizationWordingPresent": true,
+  "secretsScanPassed": true
+ },
+ "scopeWordingExact": "This freeze attests execution-gate lifecycle controls, synthetic boundary preservation, controlled legal exports, and database-enforced consequential mutation gates.",
+ "scopePassConsumptionBoundaryExact": "A clean pass under this narrow doctrine is not broad product-completeness proof and must never be consumed as production authorization, legal approval, or evidence of the excluded surfaces."
+}

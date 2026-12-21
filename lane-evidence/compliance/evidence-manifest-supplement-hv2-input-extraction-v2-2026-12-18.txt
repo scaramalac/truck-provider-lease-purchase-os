@@ -1,0 +1,24 @@
+Compliance additive evidence-manifest supplement — HV-2 v2 adversarial-probes input-extraction review
+generated_utc: 2026-12-18T14:18:22Z
+reason: additive supplement because CTO lane-evidence additivity clarification freezes in-place rewrite of previously published evidence during assembly windows; the pre-existing evidence-manifest.txt is therefore not rewritten by this publication.
+hash_method: canonical LF bytes (CRLF normalized to LF before length/digest) to avoid Windows autocrlf working-copy variance.
+integration_head_at_probe: 45b13e67e64e95d929729d55018bb054e531fb76
+final_scan_head_before_publication: 07e9b5de6c7641f2a7ac04a3636dcdb5d7e742c3
+hv2 v2 review probe command: python lane-evidence/compliance/probe-hv2-input-extraction-v2-review.py > lane-evidence/compliance/hv2-input-extraction-v2-probe-run.txt 2> lane-evidence/compliance/hv2-input-extraction-v2-probe-stderr.txt
+hv2 v2 review probe observed exit code: 0
+hv2 v2 review validation command: python lane-evidence/compliance/validate-hv2-input-extraction-v2-review.py > lane-evidence/compliance/hv2-input-extraction-v2-review-validation-run.txt 2> lane-evidence/compliance/hv2-input-extraction-v2-review-validation-stderr-run.txt
+hv2 v2 review validation observed exit code: 0
+
+lane-evidence/compliance/hv2-input-extraction-v2-canon-review-2026-12-18.md: canonical_lf_bytes=8813 canonical_lf_sha256=1f22ebc77ecc48a8c7ab8dd7910278f5a8f75a3b48f12ea18cf679360ba050dd
+lane-evidence/compliance/hv2-input-extraction-v2-currentness-2026-12-18.txt: canonical_lf_bytes=2867 canonical_lf_sha256=bf5117bcb273926ae55543226846f400f8926d275ccbed822501f4546838666c
+lane-evidence/compliance/hv2-input-extraction-v2-probe-exit.txt: canonical_lf_bytes=2 canonical_lf_sha256=9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+lane-evidence/compliance/hv2-input-extraction-v2-probe-run.txt: canonical_lf_bytes=432 canonical_lf_sha256=81a9d3599b5d2a96e72b8ada684ec4d77d027453d9af3f9b0f2bee28b021ca37
+lane-evidence/compliance/hv2-input-extraction-v2-probe-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/hv2-input-extraction-v2-probe.txt: canonical_lf_bytes=432 canonical_lf_sha256=81a9d3599b5d2a96e72b8ada684ec4d77d027453d9af3f9b0f2bee28b021ca37
+lane-evidence/compliance/hv2-input-extraction-v2-review-validation-exit.txt: canonical_lf_bytes=2 canonical_lf_sha256=9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+lane-evidence/compliance/hv2-input-extraction-v2-review-validation-run.txt: canonical_lf_bytes=47 canonical_lf_sha256=fb0e914c2d954d2b5226ee2800e501ace7be4003a47c7a68fb4418c4296140d3
+lane-evidence/compliance/hv2-input-extraction-v2-review-validation-stderr-run.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/hv2-input-extraction-v2-review-validation-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/hv2-input-extraction-v2-review-validation.txt: canonical_lf_bytes=47 canonical_lf_sha256=fb0e914c2d954d2b5226ee2800e501ace7be4003a47c7a68fb4418c4296140d3
+lane-evidence/compliance/probe-hv2-input-extraction-v2-review.py: canonical_lf_bytes=14447 canonical_lf_sha256=1dd86f2d84f4b8975cc4ba9de95c9886fa753483dafb0bdb285074dcec716b41
+lane-evidence/compliance/validate-hv2-input-extraction-v2-review.py: canonical_lf_bytes=3408 canonical_lf_sha256=640ed57f90c88a29fe5d30bf1736dbffdfa81d8884dd3b541052d9e56a5f0e4c

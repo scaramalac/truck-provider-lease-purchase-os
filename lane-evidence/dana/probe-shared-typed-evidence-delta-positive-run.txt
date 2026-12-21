@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-19T07:31:30.596Z",
+  "probe": "shared-typed-evidence-delta-positive",
+  "overallPass": true,
+  "groups": [
+    {
+      "name": "traceabilityConsistency",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "migration0144Primitive",
+      "pass": true,
+      "controls": 7
+    },
+    {
+      "name": "claimedHardeningLayers",
+      "pass": true,
+      "controls": 7
+    },
+    {
+      "name": "recordHelperSemantics",
+      "pass": true,
+      "controls": 6
+    },
+    {
+      "name": "adoptionInventory",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "laterPrimitiveDependencies",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "validationWordingPrecision",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "testInventoryTruthfulness",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "broaderDomainAbsence",
+      "pass": true,
+      "controls": 3
+    }
+  ],
+  "controlCounts": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0
+  },
+  "failedControls": [],
+  "inventories": {
+    "ancillaryCount": 3,
+    "settlementCount": 1,
+    "datatruckCount": 1,
+    "legalDisputeAuditHits": []
+  },
+  "rowHash": {
+    "sha256": "cbd1aaa1ee96a25d6d5797c10bae0f719dcdf4b8a2502298f381fa0878700b7b",
+    "bytes": 1861
+  }
+}

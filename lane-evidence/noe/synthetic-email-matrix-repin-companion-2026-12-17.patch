@@ -1,0 +1,28 @@
+diff --git a/scripts/gate-c-parameter-matrix.ts b/scripts/gate-c-parameter-matrix.ts
+index 9244b69e..2888d4ba 100644
+--- a/scripts/gate-c-parameter-matrix.ts
++++ b/scripts/gate-c-parameter-matrix.ts
+@@ -88,7 +88,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
+     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
+     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
+     functionName: 'createContractFreightFixture',
+-    bodySha256: '1db836d14d602cf74d4cdaa1ec8b4fac9bf4487579014bfea1d0838124afdeff',
++    bodySha256: 'bceda6369658da40b148cdbe5474800ce79c44d3aeced75f0596a8d0e0c36309',
+     approvedCallSites: [
+       { line: 141, enclosingFunction: null },
+       { line: 183, enclosingFunction: null },
+@@ -101,12 +101,12 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
+       { line: 499, enclosingFunction: null }
+     ],
+     securityParameters: {
+-      emailDomains: ['synthetic.test']
++      emailDomains: ['example.invalid']
+     },
+     rationale:
+       'Shared settlement-lifecycle fixture arranging prepare/approve/correct actors (scan-350..354). ' +
+       'The company_owner role grant is hardcoded inside the SQL text and therefore hash-bound; ' +
+-      'the matrix additionally pins the call surface and the synthetic.test identity domain so ' +
++      'the matrix additionally pins the call surface and the example.invalid identity domain so ' +
+       'arrangement expansion or realistic-identity drift fails closed.'
+   },
+   {

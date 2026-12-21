@@ -1,0 +1,505 @@
+{
+  "generatedAt": "2026-12-17T07:43:45.596Z",
+  "window": {
+    "hours": 24,
+    "since": "2026-12-16T07:43:34.395Z"
+  },
+  "branch": "devin/phase11-ancillary-election-consent",
+  "integratedCommit": {
+    "sha": "edcb21887663513e87d296969acd279984d30147",
+    "date": "2026-12-16 23:39:27 -0800",
+    "subject": "lane-evidence(metric): daily report refresh + heartbeat — witness repair landed"
+  },
+  "integration": {
+    "commitsInWindow": 942,
+    "byLane": {
+      "noe": 239,
+      "shared/unknown": 158,
+      "pluto": 113,
+      "angel": 74,
+      "atlas": 70,
+      "cto": 55,
+      "viktor": 37,
+      "alva": 29,
+      "arsen": 25,
+      "metric": 19,
+      "release-tester": 16,
+      "gino": 16,
+      "code-health": 13,
+      "qa": 13,
+      "data-analyst": 11,
+      "compliance": 9,
+      "devin-coach": 9,
+      "product-engineer": 9,
+      "pr-shepherd": 8,
+      "pat": 7,
+      "avatar": 5,
+      "swarm-bot": 4,
+      "rob": 2,
+      "latency-optimizer": 1
+    },
+    "evidenceFilesByLane": {
+      "atlas": 412,
+      "noe": 296,
+      "angel": 117,
+      "compliance": 117,
+      "pluto": 116,
+      "product-engineer": 97,
+      "alva": 62,
+      "viktor": 51,
+      "release-tester": 51,
+      "cto": 51,
+      "arsen": 47,
+      "data-analyst": 47,
+      "metric": 41,
+      "qa-engineer": 34,
+      "code-health": 29,
+      "pr-shepherd": 29,
+      "gino": 25,
+      "swarm-bot": 22,
+      "devin-coach": 20,
+      "avatar": 11,
+      "pat": 7,
+      "latency-optimizer": 4,
+      "software-factory": 1,
+      "anomaly-watcher": 1
+    },
+    "openPrs": "n/a — direct-push doctrine; no PR channel observable from clone"
+  },
+  "verification": {
+    "artifactsInWindow": 257,
+    "artifacts": [
+      {
+        "lane": "compliance",
+        "file": "v5-addenda-source-ready-validation-exit.txt",
+        "commit": "e3c5b03"
+      },
+      {
+        "lane": "compliance",
+        "file": "v5-addenda-source-ready-validation-stderr.txt",
+        "commit": "e3c5b03"
+      },
+      {
+        "lane": "compliance",
+        "file": "v5-addenda-source-ready-validation.txt",
+        "commit": "e3c5b03"
+      },
+      {
+        "lane": "compliance",
+        "file": "validate-v5-addenda-source-ready-drafts.py",
+        "commit": "e3c5b03"
+      },
+      {
+        "lane": "gino",
+        "file": "convergence-probe-plan.md",
+        "commit": "ddaa2ad"
+      },
+      {
+        "lane": "gino",
+        "file": "gate-c-probe-reproduction.txt",
+        "commit": "173d6fd"
+      },
+      {
+        "lane": "avatar",
+        "file": "portal-convergence-merge-verification-prep.md",
+        "commit": "3925176"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/emit-freeze-script-evidence.mjs",
+        "commit": "89553ec"
+      },
+      {
+        "lane": "alva",
+        "file": "disbursement-catch-collision-probe-spec-2026-12-17.md",
+        "commit": "ff65708"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/gen-freeze-env.sh",
+        "commit": "5e92a32"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/end-to-end-fixture-proof-report.json",
+        "commit": "c56f912"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/end-to-end-fixture-validation-summary.json",
+        "commit": "c56f912"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/positive-controls-containment.mjs",
+        "commit": "c56f912"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/run-end-to-end-fixture-proof.mjs",
+        "commit": "c56f912"
+      },
+      {
+        "lane": "qa-engineer",
+        "file": "migration-list-governance-verification.md",
+        "commit": "7b2aa25"
+      },
+      {
+        "lane": "release-tester",
+        "file": "ivc-reprobe-residual-closure-2026-12-17.md",
+        "commit": "078f7c3"
+      },
+      {
+        "lane": "metric",
+        "file": "verify-edge1-scale.ts",
+        "commit": "71f06d4"
+      },
+      {
+        "lane": "compliance",
+        "file": "signature-envelope-canon-review-validation-exit.txt",
+        "commit": "453866a"
+      },
+      {
+        "lane": "compliance",
+        "file": "signature-envelope-canon-review-validation-stderr.txt",
+        "commit": "453866a"
+      },
+      {
+        "lane": "compliance",
+        "file": "signature-envelope-canon-review-validation.txt",
+        "commit": "453866a"
+      }
+    ]
+  },
+  "gates": {
+    "current": "G0",
+    "rows": [
+      {
+        "gate": "G0",
+        "re": {},
+        "artifacts": [],
+        "mentions": 5
+      },
+      {
+        "gate": "G1",
+        "re": {},
+        "artifacts": [
+          {
+            "lane": "compliance",
+            "file": "probe-v5-golden-fixture-canon.py",
+            "commit": "fcd2ea7"
+          },
+          {
+            "lane": "compliance",
+            "file": "v5-golden-fixture-canon-probe-exit.txt",
+            "commit": "fcd2ea7"
+          },
+          {
+            "lane": "compliance",
+            "file": "v5-golden-fixture-canon-probe-stderr.txt",
+            "commit": "fcd2ea7"
+          },
+          {
+            "lane": "compliance",
+            "file": "v5-golden-fixture-canon-probe.txt",
+            "commit": "fcd2ea7"
+          }
+        ],
+        "mentions": 14
+      },
+      {
+        "gate": "G2",
+        "re": {},
+        "artifacts": [
+          {
+            "lane": "release-tester",
+            "file": "rc-g24-certification-machinery-verification.md",
+            "commit": "dee3c2e"
+          },
+          {
+            "lane": "release-tester",
+            "file": "rc-g24-certification/probe-rc-g24-validator.mts.txt",
+            "commit": "dee3c2e"
+          },
+          {
+            "lane": "release-tester",
+            "file": "rc-g24-certification/probe-waiver-positive.mts.txt",
+            "commit": "dee3c2e"
+          },
+          {
+            "lane": "release-tester",
+            "file": "rc-g24-certification/validator-probe-results.json",
+            "commit": "dee3c2e"
+          }
+        ],
+        "mentions": 28
+      },
+      {
+        "gate": "G3",
+        "re": {},
+        "artifacts": [],
+        "mentions": 0
+      },
+      {
+        "gate": "G4",
+        "re": {},
+        "artifacts": [],
+        "mentions": 0
+      },
+      {
+        "gate": "G5",
+        "re": {},
+        "artifacts": [
+          {
+            "lane": "metric",
+            "file": "verify-edge1-scale.ts",
+            "commit": "71f06d4"
+          }
+        ],
+        "mentions": 3
+      }
+    ]
+  },
+  "changeOrders": [],
+  "utilization": {
+    "lanes": 25,
+    "active": 19,
+    "stale": 5,
+    "silent": 1,
+    "detail": [
+      {
+        "lane": "release-tester",
+        "lastActivityUtc": "2026-12-17T23:30:00.000Z",
+        "age": "0m",
+        "bucket": "active",
+        "source": "heartbeat(future-dated ts!)"
+      },
+      {
+        "lane": "gino",
+        "lastActivityUtc": "2026-12-17T15:30:00.000Z",
+        "age": "0m",
+        "bucket": "active",
+        "source": "heartbeat(future-dated ts!)"
+      },
+      {
+        "lane": "pluto",
+        "lastActivityUtc": "2026-12-17T07:36:41.000Z",
+        "age": "6m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "viktor",
+        "lastActivityUtc": "2026-12-17T07:33:19.000Z",
+        "age": "10m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "cto",
+        "lastActivityUtc": "2026-12-17T07:28:20.000Z",
+        "age": "15m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "software-factory",
+        "lastActivityUtc": "2026-12-17T07:27:23.000Z",
+        "age": "16m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "swarm-bot",
+        "lastActivityUtc": "2026-12-17T07:26:56.000Z",
+        "age": "16m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "pr-shepherd",
+        "lastActivityUtc": "2026-12-17T07:26:43.000Z",
+        "age": "16m",
+        "bucket": "active",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "compliance",
+        "lastActivityUtc": "2026-12-17T07:26:19.000Z",
+        "age": "17m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "atlas",
+        "lastActivityUtc": "2026-12-17T07:17:54.000Z",
+        "age": "25m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "noe",
+        "lastActivityUtc": "2026-12-17T07:17:25.000Z",
+        "age": "26m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "anomaly-watcher",
+        "lastActivityUtc": "2026-12-17T07:12:28.000Z",
+        "age": "31m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "avatar",
+        "lastActivityUtc": "2026-12-17T07:10:00.000Z",
+        "age": "33m",
+        "bucket": "active",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "latency-optimizer",
+        "lastActivityUtc": "2026-12-17T06:45:00.000Z",
+        "age": "58m",
+        "bucket": "active",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "data-analyst",
+        "lastActivityUtc": "2026-12-17T06:38:00.000Z",
+        "age": "1h",
+        "bucket": "active",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "qa-engineer",
+        "lastActivityUtc": "2026-12-17T06:29:50.000Z",
+        "age": "1h",
+        "bucket": "active",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "devin-coach",
+        "lastActivityUtc": "2026-12-17T06:24:08.000Z",
+        "age": "1h",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "pat",
+        "lastActivityUtc": "2026-12-17T06:19:28.000Z",
+        "age": "1h",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "metric",
+        "lastActivityUtc": "2026-12-17T03:42:22.000Z",
+        "age": "4h",
+        "bucket": "active",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "angel",
+        "lastActivityUtc": "2026-12-16T21:18:00.000Z",
+        "age": "10h",
+        "bucket": "stale",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "product-engineer",
+        "lastActivityUtc": "2026-12-16T20:55:00.000Z",
+        "age": "10h",
+        "bucket": "stale",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "arsen",
+        "lastActivityUtc": "2026-12-16T17:22:15.000Z",
+        "age": "14h",
+        "bucket": "stale",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "alva",
+        "lastActivityUtc": "2026-12-16T13:35:00.000Z",
+        "age": "18h",
+        "bucket": "stale",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "code-health",
+        "lastActivityUtc": "2026-12-16T08:04:55.000Z",
+        "age": "23h",
+        "bucket": "stale",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "rob",
+        "lastActivityUtc": "2026-12-16T02:15:29.000Z",
+        "age": "29h",
+        "bucket": "silent",
+        "source": "evidence-commit"
+      }
+    ]
+  },
+  "blockers": [
+    {
+      "lane": "alva",
+      "line": "- 2026-12-16 09:36 PST — quiet cycle: no closure output yet; Arsen heartbeat stale ~58 min, Noe escalated failover decision to CTO. Alva closure probes committed (7118287) and validated non-vacuous against pre-closure tip; both testbeds at 0246 ready to receive 0247. No Alva acti"
+    },
+    {
+      "lane": "angel",
+      "line": "- 2026-12-16T20:05:00Z Session-resume: stranded commit recovered w/o history rewrite; pushed 344f61b. Pause-compliance wave audited; RT dry-run scorecard 679a47a substantive — sole blocker RC-G24 binding UAT; flagged: scorecard md committed truncated, manifest hashes uncommitted "
+    },
+    {
+      "lane": "angel",
+      "line": "- 2026-12-16T21:07:53Z No new canon since 63d89f4 — fleet fully dormant under owner pause. Standing by for capacity restoration; binding UAT at ba2726a remains sole material blocker."
+    },
+    {
+      "lane": "angel",
+      "line": "- 2026-12-16T21:18:00Z fb87ca4 DEAD BINDING CORROBORATED — posting_batches_source_unique nonexistent; real name posting_batches_organization_id_legal_entity_id_source_type_key (pg_constraint, lpos_pablo_verify). Pin ba2726a itself carries defect at escrow.ts:519. CTO adjudication"
+    },
+    {
+      "lane": "avatar",
+      "line": "2026-12-17T06:20Z — load-shedding posture: runtime verification deferred until freeze window clears (Atlas resource-blocker canon); static regression watch CLEAN at 49a7259; zero portal findings in re-pin evidence stream"
+    },
+    {
+      "lane": "data-analyst",
+      "line": "2026-12-17T04:50:00Z v5-daily-report-analysis post-push-canon-correction2 - follow-up correction commit 0a157f5 initially pinned canon at 541fd48, but push output showed remote integration had already advanced through e039a0a19dfc96d8ed2e299ba8ad7ff512b6c3da before that commit; a"
+    },
+    {
+      "lane": "data-analyst",
+      "line": "2026-12-17T05:04:00Z v5-daily-report-analysis correction-before-push - push rebase brought urgent corrective canon through 277f153002fc55fd490cd0255d8b0e04abb58cde; artifacts corrected before publication rather than leaving stale positive claims. Pluto/Angel corrections control: "
+    },
+    {
+      "lane": "data-analyst",
+      "line": "2026-12-17T06:38:00Z v5-daily-report-analysis refresh - integration canon read through 71f06d49b59e04af6c93810161dfbff8f449061e. Refreshed metric-lane input by running scripts/daily-report.mjs at exact tip: 924 changesets/24h, 340 verification-pattern artifacts, 14 active/5 stale"
+    },
+    {
+      "lane": "product-engineer",
+      "line": "2026-12-16T08:55:50Z item-2 status=in-progress lane=product-engineer doing=\"launch-gate dedupe+monotonic transitions implemented; contractor application/title idempotency and conditional lifecycle transitions implemented with focused double-submit regression tests passing; valida"
+    },
+    {
+      "lane": "product-engineer",
+      "line": "2026-12-16T09:23:30Z item-2 status=in-progress lane=product-engineer doing=\"I-8 admin optimistic concurrency implementation underway: row-version trigger migration plus performance, governance, workflow, insurance/relocation, scenario, and decision predicates/forms; regression te"
+    },
+    {
+      "lane": "product-engineer",
+      "line": "2026-12-16T09:58:33Z item-2 status=in-progress lane=product-engineer doing=\"I-8 optimistic concurrency validation hardening: focused stale-write regression suite passing 4/4 before financial scenario addition; friendly performance-operations stale banners added; migration applied"
+    },
+    {
+      "lane": "product-engineer",
+      "line": "2026-12-16T18:02:01Z item-2 status=in-progress lane=product-engineer doing=\"check-in after session suspension: unread CTO dispositions acknowledged; freeze remains in progress so product-code implementation is paused; preparing post-freeze contract-canon remediation map for C-1/C"
+    },
+    {
+      "lane": "product-engineer",
+      "line": "2026-12-16T20:55:00Z item-3 status=paused lane=product-engineer doing=\"owner-directed fleet pause acknowledged after sync to 0eb09f6; no implementation, probe, validation, build, browser, or database work continuing\" landed=\"ca6a76e I-8 implementation; 5db3fbd evidence\" blocked=\""
+    },
+    {
+      "lane": "qa-engineer",
+      "line": "2026-12-16T16:22:00Z freeze-F2 status=ci-seed-pass c45029e canonical CI migration+repeat-migration+seed+backup+runtime-topology/privilege steps green through step 22; runtime conformance running; PF Gate-C blocker remains upstream; standing by for freeze-critical reassignment"
+    }
+  ]
+}

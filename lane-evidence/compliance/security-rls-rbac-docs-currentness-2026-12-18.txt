@@ -1,0 +1,49 @@
+# Compliance security/RLS/RBAC documentation canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: 97fb1225d6d850b395f58ccc68ac993264756bb9
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 2b3d75b83d6f62e901f0ca878ee1f081a92db5e8
+2b3d75b83d6f62e901f0ca878ee1f081a92db5e8
+f6693447d6f52282eb8d8123d7532018a0400d7b
+docs(technical-writer): correct security/RLS/RBAC semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 2b3d75b83d6f62e901f0ca878ee1f081a92db5e8
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/security-rls-rbac-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## controlled-surface drift check
+  $ git diff --name-only 2b3d75b83d6f62e901f0ca878ee1f081a92db5e8..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output; exit_code=0
+
+## compact canon probe
+$ python lane-evidence/compliance/probe-security-rls-rbac-docs-review.py
+security/RLS/RBAC documentation canon compact probe
+reviewed_head=97fb1225d6d850b395f58ccc68ac993264756bb9
+checks_passed=53/53
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+$ npx vitest run tests/unit/phase11-legal-manifest.test.ts tests/unit/phase12-traceability.test.ts
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/compliance
+
+
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+   Start at  12:17:42
+   Duration  1.59s (import 63%, tests 24%, transform 10%, worker 3%)
+
+vitest_exit=0
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+phase12_exit=0
+
+## structural validator
+$ python lane-evidence/compliance/validate-security-rls-rbac-docs-review.py
+validation ok: security-rls-rbac-docs-review errors=0 required_needles=63
+# exit_code=0

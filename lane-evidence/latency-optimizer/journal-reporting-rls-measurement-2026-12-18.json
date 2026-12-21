@@ -1,0 +1,68 @@
+{
+  "artifact": "journal-reporting-rls-measurement-2026-12-18",
+  "generatedAt": "2026-12-18T15:45:00Z",
+  "lane": "latency-optimizer",
+  "surfaces": [
+    "scripts/performance-smoke.ts:158-165",
+    "app/api/finance/general-ledger.csv/route.ts:11-21"
+  ],
+  "environment": {
+    "database": "lpos_latency_journal_20261218 (disposable clone, dropped after)",
+    "fixture": {
+      "journal_entries": 30347,
+      "journal_lines": 91032,
+      "note": "triggers dropped inside clone only for generation; analyze run"
+    },
+    "actor": "lpos_runtime_management (runtime RLS) vs postgres owner (no RLS)"
+  },
+  "results": {
+    "journalBalanceAggregation": {
+      "runtimeRls": {
+        "medianMs": 4476.4,
+        "medianHits": 245324
+      },
+      "ownerNoRls": {
+        "medianMs": 138.4,
+        "medianHits": 2857
+      },
+      "rlsMultiplier": 32.4
+    },
+    "generalLedgerExport": {
+      "runtimeRls": {
+        "medianMs": 392.7,
+        "medianHits": 22009
+      },
+      "ownerNoRls": {
+        "medianMs": 41.3,
+        "medianHits": 8669
+      },
+      "rlsMultiplier": 9.5
+    },
+    "escrowReserveBalances": {
+      "note": "trivial at fixture scale (15 transactions); directional only"
+    },
+    "perTableAttribution": {
+      "allRls": {
+        "medianMs": 3489.8,
+        "medianHits": 245324
+      },
+      "linesDisabled": {
+        "medianMs": 1239.9,
+        "medianHits": 63260,
+        "linesShare": "~65% of RLS cost"
+      },
+      "entriesDisabled": {
+        "medianMs": 2662.2,
+        "medianHits": 184630,
+        "entriesShare": "~24% of RLS cost"
+      }
+    }
+  },
+  "verdicts": {
+    "structuralAggregationVerdict": "SUPERSEDED: aggregation geometry is not the problem (138ms owner cost for 91k lines); ~97% of measured cost is policy evaluation",
+    "p3_item23": "deprioritized to unnecessary-if-pilot-lands",
+    "p3_item22": "deprioritized",
+    "pilotExpansion": "journal_lines and journal_entries high-value targets; every join input pays policy cost \u2014 whole-corpus generated-template conversion is the correct shape",
+    "smokeEvidenceCanon": "docs/PERFORMANCE.md smoke numbers measure runtime-policy-inclusive cost; not query-geometry evidence"
+  }
+}

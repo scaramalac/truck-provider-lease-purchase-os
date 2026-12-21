@@ -1,0 +1,57 @@
+{
+  "manifest": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "stdout": {
+      "bytes": 257,
+      "sha256": "bc0937238800733386a25858363adc977ba53b08a1b6b929dab06556de87eecb",
+      "text": "sync-migration-list: dynamic reconciliation conformant (244 migrations)\nsync-migration-list: wrote machine manifest scratch/migration-list-postlanding/migration-list-sync-manifest.json sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81\n"
+    }
+  },
+  "metadata": {
+    "coreAutocrlf": "true",
+    "executionHead": "de4917f98613e47e9207f95493a4f2c4d03e19ab",
+    "host": "windows-local-supporting-verification",
+    "note": "supporting focused verification only; not exact-SHA heavy validation or pin evidence; transcript text sanitizes the local repository-root path while preserving raw stdout bytes/sha256 metadata",
+    "schemaVersion": "qa-migration-list-postlanding-command-transcripts-v1"
+  },
+  "typecheck": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "stdout": {
+      "bytes": 68,
+      "sha256": "facc8715c324be6b844c7ce6f212b9a9a094b6e16ba947faf8356f192f01471e",
+      "text": "\n> truck-provider-lease-purchase-os@0.1.0 typecheck\n> tsc --noEmit\n\n"
+    }
+  },
+  "validate": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "stdout": {
+      "bytes": 298,
+      "sha256": "332b4549da04eae867bf66aecbf7627d3db442304480cdbf013accb801d04131",
+      "text": "\n> truck-provider-lease-purchase-os@0.1.0 validate:migration-list\n> node scripts/sync-migration-list.mjs --check\n\nsync-migration-list: dynamic reconciliation conformant (244 migrations)\nsync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81\n"
+    }
+  },
+  "vitest": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "stdout": {
+      "bytes": 198,
+      "sha256": "984d1567c944ff2a3e62bb147356276e40fd4ca6fd00353e7fb8c40fa6fa2cfb",
+      "text": "\n RUN  v5.1.2 <repository-root>\n\n\n Test Files  2 passed (2)\n      Tests  36 passed (36)\n   Start at  00:42:55\n   Duration  3.26s (tests 69%, import 22%, transform 8%, worker 1%)\n\n"
+    }
+  }
+}

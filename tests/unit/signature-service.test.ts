@@ -5,10 +5,10 @@ import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { createNonproductionSignatureEnvelope, ingestSignatureWebhook, recordAffirmativeElectronicConsent } from '@/lib/legal-workflow/signature-service';
 import { firstOrganization } from './helpers';
-import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+import { createDedicatedWebhookTargetEnvelope, createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 async function signatureReadyDocument(organizationId: string) {
-  return systemDb(async (db) => createGeneratedSignatureFixture(db, organizationId));
+  return createGeneratedSignatureFixtureInMigrationLane(organizationId);
 }
 
 describe('Phase 11 nonproduction signature service', () => {
@@ -101,12 +101,9 @@ describe('Phase 11 nonproduction signature service', () => {
 
   it('accepts verified webhooks without treating completion as execution, quarantines tampering, and deduplicates events', async () => {
     const organizationId = await firstOrganization();
-    const envelope = await systemDb(async (db) => db.query<{ id: string; provider_envelope_id: string }>(
-      `select id,provider_envelope_id from signature_envelopes where organization_id=$1 and provider='synthetic' order by created_at desc limit 1`,
-      [organizationId]
-    ));
-    const row = envelope.rows[0];
-    if (!row?.provider_envelope_id) throw new Error('synthetic envelope fixture missing');
+    const dedicated = await createDedicatedWebhookTargetEnvelope(organizationId);
+    const row = { id: dedicated.signatureEnvelopeId, provider_envelope_id: dedicated.providerEnvelopeId };
+    if (!row.provider_envelope_id) throw new Error('synthetic envelope fixture missing');
     const secret = 'synthetic-webhook-secret';
     const body = JSON.stringify({ eventId: `evt-${row.id}-completed`, envelopeId: row.provider_envelope_id, eventType: 'completed', occurredAt: new Date().toISOString() });
     const signature = createHmac('sha256', secret).update(body).digest('hex');

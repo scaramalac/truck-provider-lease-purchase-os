@@ -1,0 +1,32 @@
+{
+  "schema": "data-analyst/postpin-evidence-size-scan-observation/v1",
+  "generatedAtUtc": "2026-12-18T12:35Z",
+  "measurementCanonPin": "77c35748ecf146af120bb2a6f434b3966a5449f1",
+  "command": "npm run scan:evidence-artifacts",
+  "exitCode": 1,
+  "stdoutStderrCaptureSha256": "ce6efe9f6451380c4332cd62c50fb1480f9a834f359f6e57bf9ab2e6f6f2a408",
+  "captureBytes": 323,
+  "result": "FAIL",
+  "findingCount": 1,
+  "findings": [
+    {
+      "path": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+      "reason": "oversize-raw-evidence",
+      "bytes": 570849,
+      "sha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d"
+    }
+  ],
+  "interpretation": "current canon remains evidence-policy red on exactly the same hash-bound run-1 object; scanner failure is policy enforcement, not infrastructure noise; remediation design exists but no scanner/schema/storage patch is landed at pin",
+  "remediationState": {
+    "performancePatch": "independently PASS/land-ready; pure probe-mechanism substitution; no governance dependency",
+    "exactObjectExceptionPatch": "mechanically exact but governance-contingent on CTO option A",
+    "compactV3Schema": "implementation-ready specification; no landing authorization or implementation at pin",
+    "run2PublicationConstraint": "a same-shape run-2 package would recreate this failure; schema/storage governance should resolve before publication even though it is not literally one of CTO A4 execution conditions"
+  },
+  "publishedCapturePath": "lane-evidence/data-analyst/evidence-scan-output-2026-12-18T1235Z.txt",
+  "carryforwardObservation": {
+    "canonTip": "0373ae5913144fa5701ce275b7aecceba3419fd4",
+    "method": "git diff 77c35748..0373ae59 over scripts/evidence-artifact-size-scan.ts and lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json produced no paths; exact scanner and exact object unchanged, so the same one-finding FAIL carries forward without rerunning the slow scanner",
+    "result": "still FAIL/red on the same object"
+  }
+}

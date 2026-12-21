@@ -1,0 +1,4742 @@
+{
+  "schema": "gmr3-arrangement-helper-compensating-audit/v3",
+  "status": "pass",
+  "corpus_label": "reference-corpus-nonfinal",
+  "final_candidate": false,
+  "candidate_commit_sha": "02abbb2f4b82a52cc57f1b548ae8510d64477fd5",
+  "candidate_tree_sha": "a57c76aae0b26cec491dcb74192fd3a82869db19",
+  "matrix_sha256": "dbb857fa30c030e9894e2c388290ff6385d24b85b5fbb6d6509e67391389a31f",
+  "matrix_entry_count": 19,
+  "registered_file_count": 17,
+  "corpus_inventory_digest": "8401f16bfe0908d7029d33787335d4ca9455236de8ce4b556e0e9474d8a954b5",
+  "corpus_inventory": [
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "sha256": "20de9aab42ca22796e9ba319e6c5a857a3b8fbc7bceffd8ce4a949d8535b8f6f",
+      "bytes": 23608,
+      "blob_sha": "3095c1f0ade04574fe953bda0a811e67f83bd849",
+      "matrix_rows": [
+        "admin-optimistic-concurrency.createSessionUser",
+        "admin-optimistic-concurrency.createGovernanceSession"
+      ]
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "sha256": "116a0860fa1e38a77900ac89f9e97a23e39924e39ac3e91266d6855642c4b335",
+      "bytes": 13348,
+      "blob_sha": "2ad2ac2a1b26f7a4e7e429397277a22143228ac6",
+      "matrix_rows": [
+        "ancillary-charge-permission-boundary.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "sha256": "db8639095ed8362e74536738ceb19a033859c62481190f254753c40bda14e6a1",
+      "bytes": 18506,
+      "blob_sha": "af98bd6e437159481d75c6a639ad8b2f7dd22522",
+      "matrix_rows": [
+        "correction-action-permission-boundary.createSessionUser",
+        "correction-action-permission-boundary.createStageRole"
+      ]
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "sha256": "a18c9d373eff6fdb1433db1b02fd3d449754447ae9c1c4bde14db0ad5ad5b01f",
+      "bytes": 29373,
+      "blob_sha": "00938e95079ec4a3fcb16ee9a43d941a98fffbc7",
+      "matrix_rows": [
+        "escrow-disbursement-reversal.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "sha256": "fc8f7f8cb98780a8e13107e516bcd3b2fa37247d626f5b80555bcea559dabac5",
+      "bytes": 17874,
+      "blob_sha": "d0bfa114870e3c26bbdda953c62b0b73c2cde1d4",
+      "matrix_rows": [
+        "escrow-interest-concurrency.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "sha256": "bf5ee603cd2bdf12e7255f39bcc5d0de65b62828bbf16c52f226d1124a7620f1",
+      "bytes": 12280,
+      "blob_sha": "559e02a65526de0602977d8fd5703cdef2ed3792",
+      "matrix_rows": [
+        "escrow-permission-boundary.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "sha256": "a964025d36fb52b43e6edb6535f64b06354ecf7403e84aa181ca3e4f6a3141c2",
+      "bytes": 23478,
+      "blob_sha": "abb3df368475206fdbaaeba63f33b3bebc3605d5",
+      "matrix_rows": [
+        "general-ledger-export.createBaseFixture"
+      ]
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "sha256": "814c79b74ec04baaadce5d57ce4afc56ace90806677325dc16bf51f08b2927a9",
+      "bytes": 22915,
+      "blob_sha": "c52a36e3b8d52c174c47433a7e02d2157afbf7af",
+      "matrix_rows": [
+        "lifecycle-state-idempotency.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "sha256": "f159b02fbe7636a0dd4eca38f138ecc8e70c769056347ad62dc3a3e3b9147184",
+      "bytes": 9283,
+      "blob_sha": "885e262e7dbe8f177e085fa9bd10253e8882558d",
+      "matrix_rows": [
+        "lifecycle-transition.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "sha256": "23cc330e00b3e064733af9db488135fe8c99b5715c87306fe9798b2d3388383a",
+      "bytes": 43808,
+      "blob_sha": "67089ced602caf744803743424f21a4fa50e0365",
+      "matrix_rows": [
+        "purchase-credit-rr061.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "sha256": "55c42b7d7773a6bc985903e5aadf7de680c9edcac9a8d5789b67c733fff85448",
+      "bytes": 13969,
+      "blob_sha": "4ef17fc3d39d2d3be2c5365d3efb744ce89e91ac",
+      "matrix_rows": [
+        "rob-escrow-interest-reversal-netting.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "sha256": "779cb32c87de09259db9006b65003d226a1c91e17429e98a577e7bc899160edf",
+      "bytes": 10821,
+      "blob_sha": "d5329f40b3cd2eff13df3c3e9fc54dc46ba93fe9",
+      "matrix_rows": [
+        "rob-validation-guards-2.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "sha256": "3ab3331a54ac719f1a00862878d9d0aee2d8822b0514dfd144479d5365de8677",
+      "bytes": 12544,
+      "blob_sha": "56a6c5be2e54db03bacd34b3a728c17ad2821cd3",
+      "matrix_rows": [
+        "rob-validation-guards-hardening.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "sha256": "d74048770b3755b8e00ff5b27394608d7bed121a3eea68ab5e651b253677bc37",
+      "bytes": 10032,
+      "blob_sha": "5a4f6265e0e1e301eca542e58fc95948cf2a61ce",
+      "matrix_rows": [
+        "rob-validation-guards.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "sha256": "5ec8dd836a40a6fc2aca54d0a298efd88da231ec7dea0cf70b2436d1ce2a6e5f",
+      "bytes": 48549,
+      "blob_sha": "e6cc4f088d668af00637e2365866bc8b46452371",
+      "matrix_rows": [
+        "settlement-floor-lifecycle-actions.createContractFreightFixture"
+      ]
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "sha256": "7dfd0c42786a4902524abef6c6d8d1e21f1ffd1bd440d7a6e3e282f77e38452d",
+      "bytes": 14688,
+      "blob_sha": "e4dff48f5be3db79be993ad7311a0d3fa72c60c0",
+      "matrix_rows": [
+        "settlement-permission-boundary.createSessionUser"
+      ]
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "sha256": "8480c9d00449e77f94754e41836abf5f322a100787d3ee34653547de04f5aed6",
+      "bytes": 58861,
+      "blob_sha": "786cd70da90e409cbd202b5a02e685ea4377c14a",
+      "matrix_rows": [
+        "settlement-tractor-payment-linkage.createSessionUser"
+      ]
+    }
+  ],
+  "auditor_sha256": "c0eeea467fa07202156e4535375eb21d8f63f80dcda2f06a0a96f3b5d35a6906",
+  "auditor_version": "gmr3-arrangement-helper-compensating-audit/v3",
+  "auditor_bytes": 56393,
+  "pin_registry_sha256": "080d70125ce9d925e4201131f5710130d8973b9b953903dbd37fdbff11c23147",
+  "pin_schema_version": "gmr3-exact-corpus-pin/v1",
+  "pin_count": 10,
+  "sorted_pin_digest": "ec827f263819c111801d9152e0ceef95c180463efe78a50cc71cdb6860eb1314",
+  "finding_count": 0,
+  "witness_count": 598,
+  "pin_match_count": 10,
+  "unmatched_pin_count": 0,
+  "approved_edge_count": 3,
+  "approved_edge_match_count": 3,
+  "unmatched_edge_count": 0,
+  "sorted_edge_digest": "4845abad723438e54fed4082713bfc9baf117eacf52c9936a6e9a98e5f91e6a2",
+  "rule_counts": {},
+  "cross_file_resolution_count": 128,
+  "dynamic_import_count": 3,
+  "failed_resolution_count": 0,
+  "positive_control_summary": {
+    "mode": "externalized-to-control-harness",
+    "rationale": "read-only execution cannot self-perform mutation controls; control execution is machine-verified by the co-published harness artifact and bound in the handoff package manifest by exact sha256",
+    "harness_artifact": "gmr3-v3-control-harness.mjs",
+    "expected_coverage": "spec section 7 positive controls: process/object capability access and destructured acquisition, process/Proxy/Reflect/globalThis identifier total prohibition, Object namespace finite-allowlist shape and mutation, prototype mutation via setPrototypeOf receiver-insensitive, capability destructuring, dynamic proto writes, type-assertion writes, numeric type-confusion reads, cross-file dynamic import of registered helper, unregistered identifier computed reads, unpinned dynamic primitive writes, nonliteral/unresolvable/template module specifiers, computed concat/template keys, pin staleness/position/count/shape/digest tampering"
+  },
+  "negative_control_summary": {
+    "mode": "externalized-to-control-harness",
+    "expected_coverage": "numeric literal reads as witnesses, literal import of nonregistered first-party subject as exact-resolution witness, external package specifier as classified witness; zero findings on the exact reference corpus"
+  },
+  "dependency_closure": [
+    {
+      "file": "app/(authenticated)/escrow-reserves/page.tsx",
+      "sha256": "a578411c68556f11459fbdf3457fde57232b4ca265bd44c970113331867d79f9",
+      "bytes": 24376
+    },
+    {
+      "file": "app/api/finance/general-ledger.csv/route.ts",
+      "sha256": "6f3e39f31ac27e7d00fd2a5473005c74d2d017593822b5979d26156bff81140b",
+      "bytes": 3341
+    },
+    {
+      "file": "components/ui/confirm-submit-button.tsx",
+      "sha256": "3b1b0718d55d8555904e4b9023c6983766d45fb323e52b287a71a0f6a2fd5a24",
+      "bytes": 3001
+    },
+    {
+      "file": "components/ui/form-classes.ts",
+      "sha256": "9c51085f794031d3409555ebd71c9f9d25dd1ebb166fb33c60a0eabf2f077b3e",
+      "bytes": 572
+    },
+    {
+      "file": "components/ui/interactive-table.tsx",
+      "sha256": "be668d2a85e669419060ed037239321411e8093d60d4bc5849fca2b9659b2f33",
+      "bytes": 11694
+    },
+    {
+      "file": "components/ui/primitives.tsx",
+      "sha256": "fcee75be28e2e3dfc5ac83e7d614e1fb081255cd0b49ac94510131ab48b1bd5c",
+      "bytes": 7864
+    },
+    {
+      "file": "lib/actions/ancillary.ts",
+      "sha256": "2d5ae25273a42d7769429013335a979429e28b77a31f478bccc53f31c41ab937",
+      "bytes": 72096
+    },
+    {
+      "file": "lib/actions/documents.ts",
+      "sha256": "3fe67c286e7978ed2b849c2f5da06c1d41fe4f884372493726d8627fc4c53c1a",
+      "bytes": 4396
+    },
+    {
+      "file": "lib/actions/escrow.ts",
+      "sha256": "b559ee785d12953bd349213d936ae9e4e0fcd2ff6d13f6cfe84fdc5df48ca507",
+      "bytes": 51570
+    },
+    {
+      "file": "lib/actions/financial-scenarios.ts",
+      "sha256": "ca601514b52070a07581751d231ab2d9111f2bdb4e68d76ab001dd94863a2630",
+      "bytes": 3829
+    },
+    {
+      "file": "lib/actions/governance.ts",
+      "sha256": "82409c67fab98254287535ef415bebf09845543b912ec69ce0883970da4f51a2",
+      "bytes": 23782
+    },
+    {
+      "file": "lib/actions/launch-gates.ts",
+      "sha256": "f0920dba033adfd6a645f151c4605d991560afc47e6ebc13fe45bd9ceb1767d9",
+      "bytes": 6322
+    },
+    {
+      "file": "lib/actions/lifecycle.ts",
+      "sha256": "1f475c4a0c720a2b60c25e1c159f9894be5cb58f0c436b5fa0944aa118b626cc",
+      "bytes": 42326
+    },
+    {
+      "file": "lib/actions/performance.ts",
+      "sha256": "00dfe73b73ec5920e8f5f011055cf7b5622222b19d97e3c356cbf7db57728089",
+      "bytes": 27669
+    },
+    {
+      "file": "lib/actions/settlements.ts",
+      "sha256": "999b07aec7bb5a9e933fc345e6f121f97474b00a8fa0f891c3ab2a2aa873130e",
+      "bytes": 117812
+    },
+    {
+      "file": "lib/actions/supplemental.ts",
+      "sha256": "e7c036caa24df775d80fa0b2f065bd6b5bdf42ed03c0922026c4c94504cf4fc0",
+      "bytes": 8195
+    },
+    {
+      "file": "lib/ancillary/tax-deadline-notifications.ts",
+      "sha256": "f96c31d8b47f806019bd3171f3efda0bf964d420ced5163318dd4fb46ccf5697",
+      "bytes": 1736
+    },
+    {
+      "file": "lib/ancillary/terms.ts",
+      "sha256": "84ff429a1e5e52386e4ac3fc0301897b70c31fe49a61178377cd99ac3df4ff1e",
+      "bytes": 3362
+    },
+    {
+      "file": "lib/audit.ts",
+      "sha256": "72c9e7e3422f1354f21ebfd0754a7abe3a76b1f1493cdd56d06f80979c318776",
+      "bytes": 5538
+    },
+    {
+      "file": "lib/auth/authority-recipients.ts",
+      "sha256": "38197d68f2b7c1f424b3fba0320e88aa2e5e3d146ef8142982df308f4a2422ca",
+      "bytes": 558
+    },
+    {
+      "file": "lib/auth/guard.ts",
+      "sha256": "6d89b978a47791bce945b8ccbb11036486bf7f05e7a3d031f0e6a218d364cea8",
+      "bytes": 1878
+    },
+    {
+      "file": "lib/auth/production-isolation.ts",
+      "sha256": "d6c4ad71b3d53a596de0e8b0a193a4a982a3b65bd5762734157b4bf115a8abaf",
+      "bytes": 714
+    },
+    {
+      "file": "lib/auth/session.ts",
+      "sha256": "4e85c411e760b7f48f5167c178338fbdd3a9cb0f14243c3a976fed0562769970",
+      "bytes": 5477
+    },
+    {
+      "file": "lib/canonical-json.ts",
+      "sha256": "886b821be7b77bddd6df9c30e1aacf8c1088cf63ff553c5a60751f10e144eaff",
+      "bytes": 814
+    },
+    {
+      "file": "lib/contractor-earnings.ts",
+      "sha256": "fd551ae9ee02db3bb96a706a0563c06caed2e78e5804139f4d68ad36af7eb0cd",
+      "bytes": 3630
+    },
+    {
+      "file": "lib/contractor-write-gate.ts",
+      "sha256": "a000046b105fc71e575b68d72cdd870ab3aa1969aa5482af901f758d58e27d39",
+      "bytes": 982
+    },
+    {
+      "file": "lib/contracts/docx-writer.ts",
+      "sha256": "a64751aadae0e77ec69c4666dff469e81beca0d88f1953b467054745a46d735f",
+      "bytes": 2565
+    },
+    {
+      "file": "lib/contracts/field-dictionary.ts",
+      "sha256": "59e465be65bcec7c9708e3fe7c9c5b6fc44e4020b55c5bbd670932c6f72925cb",
+      "bytes": 27297
+    },
+    {
+      "file": "lib/contracts/rendering.ts",
+      "sha256": "8d36d10d9453ed53158c76185e5f102a206220c9b66cd16fa2db862814528169",
+      "bytes": 37411
+    },
+    {
+      "file": "lib/crypto.ts",
+      "sha256": "5e6a8aba3a6bbff9864d12a350457ce3f7843bc2d7921f60856fdbea2d7eb5d6",
+      "bytes": 1359
+    },
+    {
+      "file": "lib/db.ts",
+      "sha256": "272fa21a8b4a32ba811fdb624179f6c5c8d04539f833ed83fd3f4d9af7f29301",
+      "bytes": 3218
+    },
+    {
+      "file": "lib/documents/upload.ts",
+      "sha256": "9d17bffad18febd6d7cf5dfda2b4eaaab59ea351f2ab65ae90d8d90449ce2bbe",
+      "bytes": 7453
+    },
+    {
+      "file": "lib/env.ts",
+      "sha256": "c47b534e5e05d3d7e6e1a97ee2deb184478f89e9a701258866891e3d12a45d6a",
+      "bytes": 1511
+    },
+    {
+      "file": "lib/escrow.ts",
+      "sha256": "7329a3694a9a35b03fbc5e7f6a8641b8c222f0825f85fa290b0b46bd2caefdad",
+      "bytes": 3056
+    },
+    {
+      "file": "lib/evidence/approval-primitives.ts",
+      "sha256": "587791e134fe38afd9f7d323403e5118b58cdbe07913203598bee7443b664b2d",
+      "bytes": 9090
+    },
+    {
+      "file": "lib/export-evidence.ts",
+      "sha256": "dc773393b4187499ebbfb361a9e668d8270bc0317f90c8ff5787b86f4a782a1f",
+      "bytes": 1610
+    },
+    {
+      "file": "lib/export-governance.ts",
+      "sha256": "e06a09773ca970ef744932cc76932104565f3f005faf581658e75f35cb029374",
+      "bytes": 5361
+    },
+    {
+      "file": "lib/finance/ancillary.ts",
+      "sha256": "9cb5e5d700bc914012e986ca84b580c14a5a6c19e454478f5d272ae2a46b2fdf",
+      "bytes": 17110
+    },
+    {
+      "file": "lib/finance/engine.ts",
+      "sha256": "b85d82d6eea5c4a202dd86550b809fc17a020c90346459f6dbb27bc4779a028f",
+      "bytes": 42191
+    },
+    {
+      "file": "lib/finance/equipment-group-accounting.ts",
+      "sha256": "49c8169d0cb0a326f96021d36c585c72303fd96501cf310d9b0ad74b5c21adaf",
+      "bytes": 11339
+    },
+    {
+      "file": "lib/finance/equipment-group.ts",
+      "sha256": "7f1e34defb8a5028c159837d87fa3287604b5b1f83d2cd6ed448186f8485c3b3",
+      "bytes": 42228
+    },
+    {
+      "file": "lib/finance/exporters.ts",
+      "sha256": "2a1b83f5c509259990923fd63b84ceba72cd9499b8a9fb7fad722fcf47b950be",
+      "bytes": 4480
+    },
+    {
+      "file": "lib/finance/scenario-store.ts",
+      "sha256": "aa89184182c9fb42a563d52d33411f9d82e6768dc88b28c7f2381686654b5d82",
+      "bytes": 2858
+    },
+    {
+      "file": "lib/finance/scenario-validation.ts",
+      "sha256": "20c5ba7eb47a0165ca8bb34ac508a3936409f81b7141f56d167e70d04b869abf",
+      "bytes": 4943
+    },
+    {
+      "file": "lib/form-data-validation.ts",
+      "sha256": "1ab221ccba5f3633aa48f61da1a011aa75016aa7b74dfbfad66ed6e1aa855cfb",
+      "bytes": 1739
+    },
+    {
+      "file": "lib/kpi.ts",
+      "sha256": "4b3120015722aac6fdc770ca799f7273cd53410d6d4fd20f257142f51519bba1",
+      "bytes": 31908
+    },
+    {
+      "file": "lib/lifecycle.ts",
+      "sha256": "84bc6666a93611a9c25b3b0943ca78f468cbcc5837dc868769b679eb57491429",
+      "bytes": 5323
+    },
+    {
+      "file": "lib/lifecycle/purchase-credit.ts",
+      "sha256": "a32211f27e83f27c51ec4c2f6ad9030e5c38c8f32ec1d1eb0adbdc05c6781746",
+      "bytes": 9103
+    },
+    {
+      "file": "lib/lifecycle/purchase-payment-allocation.ts",
+      "sha256": "dd72cced49397c3c7d9b7c52119fa5d32a281739851e7f5685f66a45353082f2",
+      "bytes": 15980
+    },
+    {
+      "file": "lib/lifecycle/purchase-payments.ts",
+      "sha256": "261ceb25b6120d027d049bbe70b302162a7eef3d3c777ea1fde1687121d3f480",
+      "bytes": 7573
+    },
+    {
+      "file": "lib/migration-identity.ts",
+      "sha256": "e3280b6c6a2c4a13f130ce952a97f6f98539cfbe3f32325a945edea2fe3d930d",
+      "bytes": 846
+    },
+    {
+      "file": "lib/pdf-fonts.ts",
+      "sha256": "59dec9f61a84827545c84aa167c0edbe1c8728794a7e9b75a3b08b573ee6550e",
+      "bytes": 207
+    },
+    {
+      "file": "lib/pdf-renderer.ts",
+      "sha256": "200ea3f822ffb08df7866c0a40e0fd15e97285ccc20e5a9c84c20d5088ef60c1",
+      "bytes": 1101
+    },
+    {
+      "file": "lib/performance/policy-config.ts",
+      "sha256": "c66140a5434943fc8c33764e983172bd963820bb433021f55987c617862efa15",
+      "bytes": 4224
+    },
+    {
+      "file": "lib/performance/scoring.ts",
+      "sha256": "ca67551e3b2495f6921e320fe35382034f2d191dee35904145d5f1b9253ee3cd",
+      "bytes": 19194
+    },
+    {
+      "file": "lib/settlements.ts",
+      "sha256": "3e0a5addd68cf95240a01ee50a1485230c54d6886cf639033e3c1836346cc072",
+      "bytes": 21875
+    },
+    {
+      "file": "lib/storage.ts",
+      "sha256": "9e712d40145a795d7adc77938e4c0c7f9407d395899f610fd3124c9458da31e2",
+      "bytes": 6638
+    },
+    {
+      "file": "lib/validation-guards.ts",
+      "sha256": "08e48174f93a4a76b4de12ebcaa113836d40cdd6417bb97a2f491c1f85d7440d",
+      "bytes": 1760
+    },
+    {
+      "file": "scripts/env-files.ts",
+      "sha256": "8f87169cde6cbcc88b2931eada76171bac5f44f83c84192fffc127aeaa74b419",
+      "bytes": 840
+    },
+    {
+      "file": "scripts/fixture-db.ts",
+      "sha256": "f5102fab22cbef9a5573a8752e9911761a6c125b7e5d8e52969bc72975b315ce",
+      "bytes": 8850
+    },
+    {
+      "file": "scripts/load-env.ts",
+      "sha256": "797835089dca4d31590446c68030acdf49f3ed380af70fa587818ed424fae389",
+      "bytes": 71
+    },
+    {
+      "file": "scripts/migration-database-url.ts",
+      "sha256": "8da9ef03fe953e3c0715eb0a8abd37cb358df0834debfd408d11c64e7a2d23c6",
+      "bytes": 304
+    },
+    {
+      "file": "tests/load-env-helper.ts",
+      "sha256": "b5d17b55b3e7000b28c8645966ae25753fbb418fac7dfac0c4655c8d30279332",
+      "bytes": 80
+    },
+    {
+      "file": "tests/unit/ancillary-consent-test-helper.ts",
+      "sha256": "84a2d8dd0273d8a8b181090d281a74019f2a521624724b079223c4f47b4737fb",
+      "bytes": 3491
+    },
+    {
+      "file": "tests/unit/helpers.ts",
+      "sha256": "a7fb68f9831486dd314c800c4564b84d39bf1cc4ed03d8cbc9dd7aa7bc52a4d5",
+      "bytes": 1352
+    }
+  ],
+  "findings": [],
+  "witnesses": [
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/governance' resolves to nonregistered first-party 'lib/actions/governance.ts'"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/supplemental' resolves to nonregistered first-party 'lib/actions/supplemental.ts'"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/financial-scenarios' resolves to nonregistered first-party 'lib/actions/financial-scenarios.ts'"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 10,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 51,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 78,
+      "column": 14,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 94,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 95,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 111,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 113,
+      "column": 28,
+      "kind": "pin-matched-numeric-element-read",
+      "detail": "exact pin 'pin-numeric-01-L113' matched — Local const declaration at line 102 produces the index through Array.prototype.findIndex (built-in numeric array index p"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 118,
+      "column": 29,
+      "kind": "pin-matched-numeric-element-read",
+      "detail": "exact pin 'pin-numeric-02-L118' matched — Local const declaration at line 103 produces the index through Array.prototype.findIndex (built-in numeric array index p"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 119,
+      "column": 28,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 120,
+      "column": 29,
+      "kind": "pin-matched-numeric-element-read",
+      "detail": "exact pin 'pin-numeric-03-L120' matched — Local const declaration at line 103 produces the index through Array.prototype.findIndex (built-in numeric array index p"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 128,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 130,
+      "column": 28,
+      "kind": "pin-matched-numeric-element-read",
+      "detail": "exact pin 'pin-numeric-04-L130' matched — Local const declaration at line 103 produces the index through Array.prototype.findIndex (built-in numeric array index p"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 149,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 151,
+      "column": 14,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 167,
+      "column": 58,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 167,
+      "column": 84,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 182,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 183,
+      "column": 15,
+      "kind": "pin-matched-numeric-element-read",
+      "detail": "exact pin 'pin-numeric-05-L183' matched — Local const declaration at line 173 produces the index through Array.prototype.findIndex (built-in numeric array index p"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 196,
+      "column": 28,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 209,
+      "column": 14,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 223,
+      "column": 58,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 223,
+      "column": 84,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 237,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 239,
+      "column": 34,
+      "kind": "pin-matched-numeric-element-read",
+      "detail": "exact pin 'pin-numeric-06-L239' matched — Local const declaration at line 229 produces the index through Array.prototype.findIndex (built-in numeric array index p"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 240,
+      "column": 31,
+      "kind": "pin-matched-numeric-element-read",
+      "detail": "exact pin 'pin-numeric-07-L240' matched — Local const declaration at line 229 produces the index through Array.prototype.findIndex (built-in numeric array index p"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 258,
+      "column": 14,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 273,
+      "column": 58,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 273,
+      "column": 84,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 287,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 289,
+      "column": 25,
+      "kind": "pin-matched-numeric-element-read",
+      "detail": "exact pin 'pin-numeric-08-L289' matched — Local const declaration at line 279 produces the index through Array.prototype.findIndex (built-in numeric array index p"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 305,
+      "column": 35,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 326,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 328,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 329,
+      "column": 64,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 338,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 354,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 359,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 361,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 379,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 381,
+      "column": 29,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/admin-optimistic-concurrency.test.ts",
+      "line": 388,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './ancillary-consent-test-helper' resolves to nonregistered first-party 'tests/unit/ancillary-consent-test-helper.ts'"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/ancillary' resolves to nonregistered first-party 'lib/actions/ancillary.ts'"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 40,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 64,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 69,
+      "column": 116,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 70,
+      "column": 163,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 71,
+      "column": 162,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 76,
+      "column": 78,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 81,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 83,
+      "column": 55,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 83,
+      "column": 92,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 112,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 149,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "line": 175,
+      "column": 27,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './ancillary-consent-test-helper' resolves to nonregistered first-party 'tests/unit/ancillary-consent-test-helper.ts'"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/settlements' resolves to nonregistered first-party 'lib/actions/settlements.ts'"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 43,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 72,
+      "column": 23,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 87,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 88,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 94,
+      "column": 80,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 99,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 101,
+      "column": 104,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 101,
+      "column": 141,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 105,
+      "column": 38,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 105,
+      "column": 59,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 110,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 110,
+      "column": 60,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 110,
+      "column": 81,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 126,
+      "column": 31,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 130,
+      "column": 49,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 132,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 136,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "line": 140,
+      "column": 68,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'node:crypto' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/audit' resolves to nonregistered first-party 'lib/audit.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 10,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/escrow' resolves to nonregistered first-party 'lib/actions/escrow.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 45,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 79,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 95,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 100,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 102,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 103,
+      "column": 31,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 111,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 112,
+      "column": 34,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 164,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 246,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 261,
+      "column": 55,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 268,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 270,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 271,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 272,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 273,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 273,
+      "column": 195,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 349,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 352,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 355,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 356,
+      "column": 75,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 356,
+      "column": 101,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 380,
+      "column": 52,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 395,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 396,
+      "column": 96,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 403,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 405,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 416,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 420,
+      "column": 259,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 421,
+      "column": 49,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 423,
+      "column": 34,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 428,
+      "column": 34,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 434,
+      "column": 11,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 435,
+      "column": 11,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 436,
+      "column": 11,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 454,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 455,
+      "column": 98,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "line": 487,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'node:crypto' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'node:fs' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 10,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/escrow' resolves to nonregistered first-party 'lib/actions/escrow.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 53,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 84,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 91,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 98,
+      "column": 44,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 98,
+      "column": 79,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 98,
+      "column": 114,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 190,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 211,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 216,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 228,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 252,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 252,
+      "column": 69,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 253,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 299,
+      "column": 31,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "line": 312,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'node:fs' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/escrow' resolves to nonregistered first-party 'lib/actions/escrow.ts'"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 40,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 65,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 70,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 72,
+      "column": 44,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 72,
+      "column": 79,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 72,
+      "column": 127,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 119,
+      "column": 8,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 120,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 168,
+      "column": 33,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "line": 189,
+      "column": 43,
+      "kind": "pin-matched-approved-dynamic-import",
+      "detail": "exact approved edge 'edge-01' matched — dynamic import of the escrow reserves page server component under test — the test subject itself, not fixture machinery;"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'node:crypto' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/export-evidence' resolves to nonregistered first-party 'lib/export-evidence.ts'"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 34,
+      "column": 28,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 39,
+      "column": 20,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 44,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 49,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 96,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 101,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 103,
+      "column": 33,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 103,
+      "column": 81,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 112,
+      "column": 25,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 124,
+      "column": 47,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 124,
+      "column": 83,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 159,
+      "column": 138,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 179,
+      "column": 8,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 186,
+      "column": 8,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 188,
+      "column": 56,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 192,
+      "column": 8,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 197,
+      "column": 8,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 197,
+      "column": 39,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 202,
+      "column": 8,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 202,
+      "column": 39,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 206,
+      "column": 8,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 206,
+      "column": 39,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 231,
+      "column": 31,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 236,
+      "column": 31,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 254,
+      "column": 29,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 256,
+      "column": 9,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 256,
+      "column": 62,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 256,
+      "column": 118,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 256,
+      "column": 174,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 259,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 281,
+      "column": 25,
+      "kind": "pin-matched-approved-dynamic-import",
+      "detail": "exact approved edge 'edge-02' matched — dynamic import of the general-ledger CSV route handler under test — the test subject itself; resolves exactly through th"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 342,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 348,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 370,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 371,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 413,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 414,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 415,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '5000' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 420,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/general-ledger-export.test.ts",
+      "line": 421,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'node:crypto' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/documents/upload' resolves to nonregistered first-party 'lib/documents/upload.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/launch-gates' resolves to nonregistered first-party 'lib/actions/launch-gates.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/lifecycle' resolves to nonregistered first-party 'lib/actions/lifecycle.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 10,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 11,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 47,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 77,
+      "column": 56,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 125,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 136,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 146,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 154,
+      "column": 46,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 192,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 193,
+      "column": 27,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 203,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 215,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 231,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 243,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 252,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 259,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 262,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 266,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 266,
+      "column": 48,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 268,
+      "column": 43,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 292,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 299,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 314,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-state-idempotency.test.ts",
+      "line": 336,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/lifecycle' resolves to nonregistered first-party 'lib/actions/lifecycle.ts'"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 35,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 55,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 64,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 66,
+      "column": 61,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 66,
+      "column": 93,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 91,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 92,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 93,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 99,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 100,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 101,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 120,
+      "column": 36,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 120,
+      "column": 75,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 143,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 144,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 145,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 159,
+      "column": 36,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 159,
+      "column": 75,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "line": 174,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/settlements' resolves to nonregistered first-party 'lib/actions/settlements.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/lifecycle/purchase-payments' resolves to nonregistered first-party 'lib/lifecycle/purchase-payments.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 10,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/lifecycle/purchase-credit' resolves to nonregistered first-party 'lib/lifecycle/purchase-credit.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 11,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/canonical-json' resolves to nonregistered first-party 'lib/canonical-json.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 12,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/evidence/approval-primitives' resolves to nonregistered first-party 'lib/evidence/approval-primitives.ts'"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 45,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 79,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 84,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 89,
+      "column": 30,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 98,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 100,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 106,
+      "column": 29,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 108,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 113,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 115,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 158,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 255,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 284,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 285,
+      "column": 49,
+      "kind": "pin-matched-approved-dynamic-import",
+      "detail": "exact approved edge 'edge-03' matched — dynamic import of the contract rendering library under test — the test subject itself; resolves exactly through the @/* "
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 322,
+      "column": 107,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 337,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 355,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 356,
+      "column": 73,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 386,
+      "column": 80,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 403,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 423,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 434,
+      "column": 54,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 438,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 438,
+      "column": 61,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 452,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 480,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 507,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 609,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 631,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "line": 637,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'node:crypto' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/escrow' resolves to nonregistered first-party 'lib/actions/escrow.ts'"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 40,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 71,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 77,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 84,
+      "column": 44,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 84,
+      "column": 79,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 84,
+      "column": 114,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 112,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 136,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 137,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 162,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 191,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 209,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 212,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 215,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 222,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 225,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 228,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 234,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 237,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 240,
+      "column": 71,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "line": 246,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/ancillary' resolves to nonregistered first-party 'lib/actions/ancillary.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 12,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/governance' resolves to nonregistered first-party 'lib/actions/governance.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 13,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/supplemental' resolves to nonregistered first-party 'lib/actions/supplemental.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 14,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/settlements' resolves to nonregistered first-party 'lib/actions/settlements.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 15,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/lifecycle' resolves to nonregistered first-party 'lib/actions/lifecycle.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 16,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/launch-gates' resolves to nonregistered first-party 'lib/actions/launch-gates.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 17,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/documents' resolves to nonregistered first-party 'lib/actions/documents.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 18,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/performance' resolves to nonregistered first-party 'lib/actions/performance.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 19,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/escrow' resolves to nonregistered first-party 'lib/actions/escrow.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 61,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 83,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/ancillary' resolves to nonregistered first-party 'lib/actions/ancillary.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 11,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/escrow' resolves to nonregistered first-party 'lib/actions/escrow.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 17,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/governance' resolves to nonregistered first-party 'lib/actions/governance.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 24,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/launch-gates' resolves to nonregistered first-party 'lib/actions/launch-gates.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 25,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/settlements' resolves to nonregistered first-party 'lib/actions/settlements.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 83,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 101,
+      "column": 23,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 103,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 105,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 107,
+      "column": 29,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 109,
+      "column": 25,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 226,
+      "column": 7,
+      "kind": "pin-matched-computed-object-definition",
+      "detail": "exact pin 'pin-computed-def-09-L226' matched — The key identifier arises from a fixed inline it.each tuple array whose elements are ordinary form-field names (contract"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 247,
+      "column": 5,
+      "kind": "pin-matched-computed-write-only-mutation",
+      "detail": "exact pin 'pin-computed-write-10-L247' matched — The key identifier arises from a fixed inline it.each tuple array whose elements are ordinary form-field names (contract"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/ancillary' resolves to nonregistered first-party 'lib/actions/ancillary.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 13,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/escrow' resolves to nonregistered first-party 'lib/actions/escrow.ts'"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 60,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 78,
+      "column": 23,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 80,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 82,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 84,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 89,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 94,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 96,
+      "column": 25,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/settlements' resolves to nonregistered first-party 'lib/actions/settlements.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 53,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 58,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 62,
+      "column": 38,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 64,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 73,
+      "column": 118,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 74,
+      "column": 168,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 75,
+      "column": 21,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 122,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 135,
+      "column": 28,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 135,
+      "column": 64,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 156,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 157,
+      "column": 34,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 168,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 208,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 213,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 224,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 224,
+      "column": 55,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 225,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 225,
+      "column": 41,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 227,
+      "column": 50,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 259,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 260,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 261,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 262,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 270,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 275,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 353,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 373,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 373,
+      "column": 68,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 388,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 418,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 430,
+      "column": 20,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 450,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 451,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 488,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 517,
+      "column": 88,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 518,
+      "column": 85,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 536,
+      "column": 21,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 541,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 549,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 564,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 565,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 594,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 599,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 604,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 604,
+      "column": 50,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 604,
+      "column": 73,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 606,
+      "column": 126,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 608,
+      "column": 118,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 609,
+      "column": 46,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 609,
+      "column": 82,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 609,
+      "column": 117,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 629,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 637,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 654,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 679,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 681,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 686,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 691,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 708,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 709,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 714,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 715,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 741,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 743,
+      "column": 50,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 753,
+      "column": 23,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 759,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 761,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 762,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 763,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 774,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 775,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 784,
+      "column": 23,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+      "line": 800,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/settlements' resolves to nonregistered first-party 'lib/actions/settlements.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 41,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 71,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 78,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 85,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 87,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 93,
+      "column": 44,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 108,
+      "column": 9,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 133,
+      "column": 8,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 134,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 162,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 163,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "line": 168,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 1,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '../load-env-helper' resolves to nonregistered first-party 'tests/load-env-helper.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 2,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'vitest' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 3,
+      "column": 1,
+      "kind": "external-module-specifier",
+      "detail": "static-import external/bare specifier 'pg' — outside first-party closure"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 4,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/db' resolves to nonregistered first-party 'lib/db.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 5,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/scripts/fixture-db' resolves to nonregistered first-party 'scripts/fixture-db.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 6,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/crypto' resolves to nonregistered first-party 'lib/crypto.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 7,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import './helpers' resolves to nonregistered first-party 'tests/unit/helpers.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 8,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/actions/settlements' resolves to nonregistered first-party 'lib/actions/settlements.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 9,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/lifecycle' resolves to nonregistered first-party 'lib/lifecycle.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 10,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/lifecycle/purchase-payments' resolves to nonregistered first-party 'lib/lifecycle/purchase-payments.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 11,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/canonical-json' resolves to nonregistered first-party 'lib/canonical-json.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 12,
+      "column": 1,
+      "kind": "resolved-nonregistered-import",
+      "detail": "static-import '@/lib/evidence/approval-primitives' resolves to nonregistered first-party 'lib/evidence/approval-primitives.ts'"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 45,
+      "column": 18,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 87,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 92,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 97,
+      "column": 30,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 108,
+      "column": 24,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 110,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 115,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 116,
+      "column": 35,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 123,
+      "column": 35,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 131,
+      "column": 44,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 133,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 139,
+      "column": 44,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 154,
+      "column": 34,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 229,
+      "column": 22,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 255,
+      "column": 26,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 274,
+      "column": 8,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 275,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 320,
+      "column": 10,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 366,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 367,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 374,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 376,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 377,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 378,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 378,
+      "column": 60,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 378,
+      "column": 101,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 379,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 387,
+      "column": 59,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 398,
+      "column": 61,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 408,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 420,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 427,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 471,
+      "column": 32,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 498,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 499,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 499,
+      "column": 94,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 499,
+      "column": 130,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 499,
+      "column": 179,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 499,
+      "column": 230,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 499,
+      "column": 275,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 511,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 518,
+      "column": 52,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 521,
+      "column": 60,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 522,
+      "column": 62,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 523,
+      "column": 61,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 524,
+      "column": 61,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 524,
+      "column": 104,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '1' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 530,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 564,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 582,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 614,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 623,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 656,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 708,
+      "column": 19,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 724,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 747,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 763,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 765,
+      "column": 59,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 771,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 776,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 812,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 844,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 849,
+      "column": 12,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    },
+    {
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "line": 851,
+      "column": 30,
+      "kind": "numeric-literal-element-read",
+      "detail": "numeric literal key '0' cannot spell a capability property"
+    }
+  ],
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.15.0",
+    "typescript": "5.9.3",
+    "timezone": "America/Los_Angeles",
+    "locale": "en-US"
+  },
+  "restrictions": [
+    "exact immutable arrangement-helper corpus only",
+    "no general JavaScript/TypeScript soundness claim",
+    "numeric TypeScript types are not runtime proof — never used by this auditor",
+    "exact pins are finite legacy exceptions bound to file bytes/positions/expressions/producer rationales",
+    "any drift invalidates audit and reliance",
+    "auditor output is compensating evidence, not substitute scanner hardening or pack/heavy validation"
+  ],
+  "read_only_execution": true,
+  "read_only_execution_witness": {
+    "post_scan_input_rehash_mutation_free": true,
+    "mechanism": "every registered corpus file re-hashed after all scanning; byte equality is machine proof of input non-mutation"
+  },
+  "working_tree_cleanliness_witness": {
+    "git_worktree_present": true,
+    "porcelain_empty": true,
+    "note": "cleanliness of the audited tree relative to its git index; null when the audited tree is not a git work tree — cleanliness is then unverifiable and relied-upon byte hashes alone bind identity"
+  },
+  "raw_output_sha256": "441340f60ccfa5c3c6fcb9910560ac75cac9401b15a7e210ec357cfc55933d9f",
+  "canonical_output_sha256": "387b804b585c3795ef0a9fe3ba21c289ba50805d7635172795f0dc81a463f4e4"
+}

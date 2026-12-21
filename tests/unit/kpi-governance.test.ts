@@ -1,5 +1,7 @@
+import { randomBytes } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { computeAndStoreKpis, computeOperatingKpis } from '@/lib/kpi';
 import { firstOrganization, firstUser, suffix } from './helpers';
 
@@ -26,11 +28,17 @@ describe('KPI, governance, workflow, and notification controls', () => {
   it('stores snapshots and creates management alerts with immutable audit-linked records', async () => {
     const organizationId = await firstOrganization();
     const actor = await firstUser();
+    const sessionTokenHash = randomBytes(32).toString('hex');
+    await migrationFixtureDb(async (db) => db.query(
+      `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at)
+       values($1,$2,true,now()+interval '1 hour')`,
+      [actor, sessionTokenHash]
+    ));
     await withDbContext({ actorType: 'management', organizationId }, async (db) => {
       await db.query(`update kpi_metric_definitions set alert_operator='lte',alert_threshold=100 where organization_id=$1 and metric_key='negative_settlement_frequency'`, [organizationId]);
       try {
         await db.query(`delete from notifications where kpi_alert_event_id is not null`);
-        const stored = await computeAndStoreKpis(db, organizationId, actor, '2026-10-01', '2026-12-31');
+        const stored = await computeAndStoreKpis(db, organizationId, actor, '2026-10-01', '2026-12-31', 'selected_date_range', sessionTokenHash);
         expect(stored.length).toBeGreaterThan(10);
         const snapshots = await db.query<{ count: string }>(`select count(*)::text count from kpi_snapshots where period_start='2026-10-01' and period_end='2026-12-31'`);
         expect(Number(snapshots.rows[0]!.count)).toBeGreaterThan(10);

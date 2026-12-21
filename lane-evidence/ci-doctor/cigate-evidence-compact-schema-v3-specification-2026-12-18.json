@@ -1,0 +1,126 @@
+{
+ "schema": "ci-doctor/cigate-evidence-compact-schema-v3-specification/v1",
+ "generatedAt": "2026-12-18T12:14:00Z",
+ "author": "ci-doctor",
+ "status": "implementation-ready-specification-no-landing-authorization",
+ "recommendation": {
+  "newArtifactSchema": "phase12-ci-gate-evidence/v3",
+  "summary": [
+   "remove non-authoritative chainEvidence[].cumulativeDiffFiles entirely",
+   "serialize canonically as UTF-8 JSON.stringify(artifact,null,1) without BOM or trailing newline",
+   "byte-copy collector output into freeze-package membership instead of parse/reserialize",
+   "refuse pre-publication when serialized artifact exceeds 500000 bytes",
+   "support v2.1 read-only for historical audit reproduction while new runs emit v3 only"
+  ],
+  "whyV3NotV22": "deleting a formerly required chain-link property is a breaking artifact-shape change even though certification semantics are unchanged"
+ },
+ "defectEvidence": {
+  "artifact": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+  "bytes": 570849,
+  "sha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+  "policyLimitBytes": 500000,
+  "excessBytes": 70849,
+  "chainEntries": 886,
+  "entriesWithBothDiffLists": 884,
+  "cumulativeRows": 2941,
+  "ownRows": 2786,
+  "uniquePaths": 1389,
+  "chainEvidenceBytes": 503562,
+  "authoritativeFields": [
+   "chainEvidence[].ownDiffBaseSha",
+   "chainEvidence[].ownDiffFiles"
+  ],
+  "nonAuthoritativeField": "chainEvidence[].cumulativeDiffFiles"
+ },
+ "sizeOracle": {
+  "measurementBasis": "exact canonical run-1 object transformed programmatically; UTF-8 JSON byte lengths without trailing newline unless stated",
+  "currentCollectorIndent2NewlineBytes": 616129,
+  "currentCanonicalPackageIndent1Bytes": 570849,
+  "currentMinifiedBytes": 507263,
+  "omitCumulativeIndent1Bytes": 352893,
+  "omitCumulativePolicyHeadroomBytes": 147107,
+  "omitCumulativeInternedIndent1Bytes": 296198,
+  "interningAdditionalSavingsBytes": 56695,
+  "omitCumulativeColumnarIndent1Bytes": 300901,
+  "columnarAdditionalSavingsBytes": 51992,
+  "omitCumulativeColumnarInternedIndent1Bytes": 244221,
+  "currentMinifiedOverLimitBytes": 7263,
+  "conclusion": "omitting non-authoritative cumulative arrays is sufficient; formatting alone is insufficient; interning/columnar/gzip are unnecessary initial complexity"
+ },
+ "v3Contract": {
+  "topLevelSchema": "phase12-ci-gate-evidence/v3",
+  "harnessProvenanceSchemaMustEqualTopLevelSchema": true,
+  "chainEntryExactKeys": [
+   "sha",
+   "greenPushRunSkippedHeavy",
+   "ownDiffBaseSha",
+   "ownDiffFiles"
+  ],
+  "cumulativeDiffFiles": "must-not-appear-even-as-null-or-empty-array",
+  "skippedHeavyRequiresOwnDiffEvidence": true,
+  "nonSkippedOwnDiffFieldsExactlyNull": true,
+  "ownDiffFiles": "non-empty unique sorted strings when non-null",
+  "canonicalSerialization": "utf8(JSON.stringify(artifact,null,1)); no BOM; no trailing newline",
+  "maximumSerializedBytes": 500000
+ },
+ "integrationRequirements": {
+  "lib/phase12-ci-gate-evidence.ts": "version-aware parsing; v2.1 read-only compatibility; strict v3 shape; unchanged authoritative CIG-004 own-diff evaluation",
+  "scripts/validate-phase12-ci-gate-evidence.ts": "emit v3 only; stop cumulative collection; canonical serialization; pre-write byte budget refusal",
+  "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": "validate schema/pin/size and byte-copy collector output atomically",
+  "lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs": "continue exact byte-copying; fixture members remain explicitly nonbinding",
+  "scripts/assemble-rc-g24-uat-rollup.mjs": "transcribe ciGateLinkage.schema dynamically and refuse malformed/missing artifact schema",
+  "lib/rc-g24-uat-rollup.ts": "explicit supported schema set; version-aware re-evaluation; require linkage.schema equality with embedded artifact schema",
+  "tests": [
+   "tests/unit/phase12-ci-gate-evidence.test.ts",
+   "tests/unit/rc-g24-uat-rollup.test.ts",
+   "tests/fixtures/certification/adversarial-probes.json",
+   "harness producer/assembler positive controls"
+  ]
+ },
+ "machineVerifiedAdjacentGaps": [
+  {
+   "gap": "ci-gate artifact is not currently byte-copied by member production despite verified-copy wording",
+   "evidence": "produce-freeze-members parses input then writeStaged reserializes JSON.stringify(obj,null,1)",
+   "requiredClosure": "parse/validate input but copy exact bytes for ci-gate-evidence.json"
+  },
+  {
+   "gap": "rollup linkage schema transcription is not independently validated against embedded artifact schema",
+   "evidence": "validator pins artifact schema and checks other copied linkage booleans; assembler hardcodes linkage schema v2.1 while claiming transcription errors cannot pass",
+   "requiredClosure": "dynamic transcription plus exact validator equality check"
+  }
+ ],
+ "positiveControlsRequired": [
+  "v2.1 historical fixture equivalence",
+  "v3 semantic equivalence",
+  "v3 cumulativeDiffFiles anti-inflation rejection",
+  "exact chain-entry shape rejection for extra/missing keys",
+  "skipped link missing own-diff evidence fails closed",
+  "non-skipped link non-null own-diff payload malformed",
+  "duplicate empty or unsorted ownDiffFiles malformed",
+  "top-level/provenance schema consistency",
+  "unknown v2.2/v4/missing schema fail closed",
+  "500000-byte boundary accepted and 500001-byte artifact refused pre-publication",
+  "run-1-shaped transformed corpus exactly 352893 indent-1 bytes with 147107 bytes headroom",
+  "collector-output/member sha256 byte identity and one-byte mutation refusal",
+  "atomic refusal leaves no partial six-member output",
+  "rollup linkage.schema mismatch is a finding",
+  "scratch scanner rehearsal passes for v3 run-1-shaped member",
+  "independent prelanding review for validation machinery"
+ ],
+ "nonGoals": [
+  "mutating compacting deleting or rewriting immutable run-1 artifact",
+  "authorizing exact-object scanner exception patch",
+  "claiming v3 alone clears current scanner red while historical object remains at tip",
+  "resolving CIG-004 merge-push diff semantics",
+  "resolving emitter/launcher identity-laundering run-2 blocker",
+  "weakening RC-G24 re-evaluation exact-hash linkage or chain-termination closure",
+  "compression or opaque evidence substitution in initial repair"
+ ],
+ "governance": {
+  "channel": "post-freeze validation-machinery batch; CTO authorization required",
+  "independentReviewRequired": true,
+  "implementationAuthorized": false,
+  "relationshipToExistingExceptionPatch": "independent governance input; v3 prevents recurrence but does not dispose the immutable oversize run-1 object already in canon",
+  "cig004Coupling": "semantic-neutral storage schema; own-diff fields store whichever authoritative diff semantics CTO ultimately ratifies"
+ }
+}

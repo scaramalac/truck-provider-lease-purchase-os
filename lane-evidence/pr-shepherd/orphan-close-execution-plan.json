@@ -1,0 +1,731 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T06:20:26Z",
+  "generatedBy": "pr-shepherd",
+  "repository": "scaramalac/truck-provider-lease-purchase-os",
+  "branch": "devin/phase11-ancillary-election-consent",
+  "authorityScope": "CTO close-execution preparation only. PR Shepherd did not close, merge, or modify any pull request.",
+  "sourceEvidence": {
+    "ctoAssignment": "lane-evidence/cto/orphan-pr-adjudication-assignment-2026-12-17.md",
+    "noeAdjudicationTable": {
+      "path": "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+      "generatedAt": "2026-12-17T02:25:00Z",
+      "method": "merge-tree plus exact blob comparison against integration tip refs/remote-current/integration and main refs/remote-current/heads/main; no titles used as evidence",
+      "integrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "mainRef": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
+    },
+    "angelVerification": "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+    "codeHealthCorroboration": "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md",
+    "rbacDoctrineFor114": "lane-evidence/cto/rbac-reference-read-doctrine-adjudication-2026-12-16.md"
+  },
+  "observedRefsAtGeneration": {
+    "integrationHead": "856c9a0caaf9159cd76791b5db5e7248a5c121e2",
+    "originIntegration": "3e34cacedce451832380423a15ca09646af477c3",
+    "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
+  },
+  "livePrStateObservation": {
+    "method": "unauthenticated GitHub HTML state token scrape; useful for open/closed snapshot only, not review/approval truth",
+    "states": {
+      "42": {
+        "state": "OPEN",
+        "htmlBytes": 318435,
+        "titleCheck": "Add Phase 12 release audit and functional assurance architecture by devin-ai-integration[bot] · Pull Request #42 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/42"
+      },
+      "44": {
+        "state": "OPEN",
+        "htmlBytes": 324588,
+        "titleCheck": "Reconcile Equipment Group portfolio snapshots by scaramalac · Pull Request #44 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/44"
+      },
+      "55": {
+        "state": "OPEN",
+        "htmlBytes": 291773,
+        "titleCheck": "Add independent assurance review register by scaramalac · Pull Request #55 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/55"
+      },
+      "72": {
+        "state": "OPEN",
+        "htmlBytes": 271591,
+        "titleCheck": "Add synthetic pilot rollout drill validation by scaramalac · Pull Request #72 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/72"
+      },
+      "77": {
+        "state": "OPEN",
+        "htmlBytes": 261640,
+        "titleCheck": "Add bounded performance fixture scale controls by devin-ai-integration[bot] · Pull Request #77 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/77"
+      },
+      "105": {
+        "state": "OPEN",
+        "htmlBytes": 242847,
+        "titleCheck": "Add administration identity console projection by devin-ai-integration[bot] · Pull Request #105 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/105"
+      },
+      "114": {
+        "state": "OPEN",
+        "htmlBytes": 265791,
+        "titleCheck": "Add forced RLS prerequisite for auth control plane by devin-ai-integration[bot] · Pull Request #114 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/114"
+      },
+      "132": {
+        "state": "OPEN",
+        "htmlBytes": 263680,
+        "titleCheck": "Add external runtime RLS conformance harness by devin-ai-integration[bot] · Pull Request #132 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/132"
+      },
+      "136": {
+        "state": "OPEN",
+        "htmlBytes": 258562,
+        "titleCheck": "Correct external runtime conformance harness by devin-ai-integration[bot] · Pull Request #136 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/136"
+      }
+    }
+  },
+  "mergeApprovalPolicy": {
+    "status": "not-applicable-close-only",
+    "rule": "This packet authorizes preparation of unmerged closes only. If any orphan becomes a merge candidate, stop; PR Shepherd must check current human approvals and ask the author before merge."
+  },
+  "closureGate": {
+    "status": "prepared-not-authorized",
+    "closeAfter": "integration→main convergence completion, unless CTO explicitly overrides Angel's caveat in canon",
+    "reason": "all supersession evidence is relative to integration canon; at adjudication time no head was an ancestor of main and main remains pre-convergence"
+  },
+  "executionPreconditions": [
+    "CTO has reviewed and accepted Noe's adjudication table plus Angel and Code Health corroborations.",
+    "The integration→main convergence event has completed, or the CTO explicitly overrides Angel's close-after-consolidation caveat in a canon-visible ruling before closing any orphan against integration-only evidence.",
+    "Immediately before each close, verify the PR is still open and its head SHA still matches the adjudicated head recorded in this packet.",
+    "Post the exact close comment first, then close the PR as unmerged. Do not merge any orphan PR from this packet.",
+    "Do not delete head branches during the close; retain them at least through final integration→main re-pin so the adjudicated head refs remain easy to inspect.",
+    "For #114 only, obtain Security concurrence on the widening-aware rationale before closing.",
+    "If any PR is reclassified as REWORK-ONTO-INTEGRATION or MERGE-CANDIDATE, stop using this packet for that PR; any merge path requires fresh human-approval checks and author confirmation."
+  ],
+  "executionOrder": [
+    {
+      "order": 1,
+      "prs": [
+        44,
+        77,
+        105
+      ],
+      "reason": "ancestor-trivial closes: exact heads are inside integration history",
+      "additionalGate": "standard convergence gate only"
+    },
+    {
+      "order": 2,
+      "prs": [
+        55,
+        72,
+        132,
+        136
+      ],
+      "reason": "content-verified closes: byte-identity/rescue/evolved-canon evidence independently corroborated",
+      "additionalGate": "standard convergence gate only"
+    },
+    {
+      "order": 3,
+      "prs": [
+        42
+      ],
+      "reason": "content-verified but conflicting stale head; close after the simpler content-verified batch",
+      "additionalGate": "standard convergence gate only"
+    },
+    {
+      "order": 4,
+      "prs": [
+        114
+      ],
+      "reason": "security-significant close because integration deliberately widened the reference-read posture under CTO doctrine",
+      "additionalGate": "Security concurrence on the widening-aware close rationale before execution"
+    }
+  ],
+  "pullRequests": [
+    {
+      "number": 42,
+      "title": "Add Phase 12 release audit and functional assurance architecture",
+      "stateObserved": {
+        "state": "OPEN",
+        "htmlBytes": 318435,
+        "titleCheck": "Add Phase 12 release audit and functional assurance architecture by devin-ai-integration[bot] · Pull Request #42 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/42"
+      },
+      "head": "f2ebb40cc257f47b845583efef26b804f52f234d",
+      "headRefName": "devin/phase12-release-audit",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "closeClass": "content-verified-conflicting",
+      "executionGroup": 3,
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          ".github/workflows/ci.yml",
+          ".gitignore",
+          "lib/migration-identity.ts",
+          "lib/release-workflow-outcomes.ts",
+          "lib/route-inventory.ts",
+          "package.json",
+          "scripts/release-candidate-audit.ts",
+          "tests/unit/phase12-traceability.test.ts"
+        ],
+        "tree": "6d01dd3cbdd21096784dd14e590e14147ead6ea3"
+      },
+      "integrationBlobCounts": {
+        "byte-identical": 8,
+        "evolved-in-integration": 8,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED — every changed path exists in integration; core release-audit/traceability files are byte-identical or evolved, validate:phase12 and audit:release-candidate are live in integration CI/package scripts, and Pat independently verified the architecture landed in evolved form.",
+      "keyEvidence": [
+        "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+        "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md",
+        "lane-evidence/pat/pr-stack-disposition.md — earlier independent stack fidelity audit also classified #42 as CLOSE (superseded, verified)."
+      ],
+      "closeCommentMarkdown": "Closing as superseded by integration canon. This is orphan-PR lifecycle cleanup, not a rejection of the underlying work.\n\nEvidence reviewed:\n- `lane-evidence/noe/orphan-adjudication-2026-12-17.json` (generated 2026-12-17T02:25:00Z; merge-tree plus exact blob comparison, not titles; integration pin `c9d195d327a0cd18fadf41ca2087deb3fc44c1ad`, main pin `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`) records PR #42 at head `f2ebb40cc257f47b845583efef26b804f52f234d` as `CLOSE-AS-SUPERSEDED`: every changed path exists in integration; core release-audit/traceability files are byte-identical or evolved, validate:phase12 and audit:release-candidate are live in integration CI/package scripts, and Pat independently verified the architecture landed in evolved form.\n- `lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md` independently re-ran the mechanical ancestry/blob checks and returned PASS (68/68 checks; zero inconsistent file entries).\n- `lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md` independently corroborated the close disposition and found zero files absent at integration across this orphan set.\n\nAdditional corroboration:\n- lane-evidence/pat/pr-stack-disposition.md — earlier independent stack fidelity audit also classified #42 as CLOSE (superseded, verified).\n\nPR-specific evidence: Noe counted 8 byte-identical paths and 8 evolved-in-integration paths, with zero absent-in-integration and zero deleted-by-pr entries. Byte-identical landed canon includes `docs/PHASE12_RELEASE_AUDIT.md`, `docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv`, `lib/migration-hazards.ts`, `lib/migration-manifest.ts`, `lib/phase12-traceability.ts`, `lib/public-artifact-scan.ts`, `scripts/migration-env.ts`, and `scripts/validate-phase12-traceability.ts`. Noe also records `validate:phase12` and `audit:release-candidate` as live in integration package/CI scripts. The merge-tree conflicts are evolution conflicts; merging the stale head would risk resurrecting superseded implementations.\n\nScope note: at the adjudication pins, supersession is proven against integration canon, not against current main. Main inheritance occurs through the integration→main convergence event governed by `lane-evidence/pr-shepherd/convergence-tracker.json`; do not treat this close as proof that the pre-convergence main tree already contains the content.",
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/contract-generation.test.ts"
+        ],
+        "tree": "24bc0b966106b35f34120e2a353dd059bbbd9796"
+      }
+    },
+    {
+      "number": 44,
+      "title": "Reconcile Equipment Group portfolio snapshots",
+      "stateObserved": {
+        "state": "OPEN",
+        "htmlBytes": 324588,
+        "titleCheck": "Reconcile Equipment Group portfolio snapshots by scaramalac · Pull Request #44 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/44"
+      },
+      "head": "c30953c4311140d95aea8db6ab6104079a53c0d4",
+      "headRefName": "devin/1797102253-phase12-portfolio-snapshot",
+      "baseRefName": "devin/1797101697-phase12-integration-lifecycle",
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "closeClass": "ancestor-contained",
+      "executionGroup": 1,
+      "headAncestorOfIntegration": true,
+      "headAncestorOfMain": false,
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 0,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED — exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.",
+      "keyEvidence": [
+        "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+        "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md"
+      ],
+      "closeCommentMarkdown": "Closing as superseded by integration canon. This is orphan-PR lifecycle cleanup, not a rejection of the underlying work.\n\nEvidence reviewed:\n- `lane-evidence/noe/orphan-adjudication-2026-12-17.json` (generated 2026-12-17T02:25:00Z; merge-tree plus exact blob comparison, not titles; integration pin `c9d195d327a0cd18fadf41ca2087deb3fc44c1ad`, main pin `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`) records PR #44 at head `c30953c4311140d95aea8db6ab6104079a53c0d4` as `CLOSE-AS-SUPERSEDED`: exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.\n- `lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md` independently re-ran the mechanical ancestry/blob checks and returned PASS (68/68 checks; zero inconsistent file entries).\n- `lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md` independently corroborated the close disposition and found zero files absent at integration across this orphan set.\n\nPR-specific evidence: The exact PR head `c30953c4311140d95aea8db6ab6104079a53c0d4` is already an ancestor of integration, and the merge-tree into integration is clean. Containment is therefore proven by commit-graph structure, not inference.\n\nScope note: at the adjudication pins, supersession is proven against integration canon, not against current main. Main inheritance occurs through the integration→main convergence event governed by `lane-evidence/pr-shepherd/convergence-tracker.json`; do not treat this close as proof that the pre-convergence main tree already contains the content.",
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts"
+        ],
+        "tree": "857c16d586da793b87127027ff5f30cf129c8a96"
+      }
+    },
+    {
+      "number": 55,
+      "title": "Add independent assurance review register",
+      "stateObserved": {
+        "state": "OPEN",
+        "htmlBytes": 291773,
+        "titleCheck": "Add independent assurance review register by scaramalac · Pull Request #55 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/55"
+      },
+      "head": "e7ee76e91bcc178402370ac2ffda34b7d2ed83d5",
+      "headRefName": "devin/1797109185-independent-assurance-register",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "closeClass": "content-verified-rescued",
+      "executionGroup": 2,
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "docs/INDEPENDENT_ASSURANCE_REGISTER.md"
+        ],
+        "tree": "2150f092b22bdab401f2a0363926554464f28dd7"
+      },
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 1,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED — the register was rescued into integration in evolved provenance form; integration file ends with the PR file byte-for-byte as Appendix A, so no unique content remains unmerged.",
+      "keyEvidence": [
+        "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+        "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md §3 — rescue provenance verified in document text, not just blob presence."
+      ],
+      "closeCommentMarkdown": "Closing as superseded by integration canon. This is orphan-PR lifecycle cleanup, not a rejection of the underlying work.\n\nEvidence reviewed:\n- `lane-evidence/noe/orphan-adjudication-2026-12-17.json` (generated 2026-12-17T02:25:00Z; merge-tree plus exact blob comparison, not titles; integration pin `c9d195d327a0cd18fadf41ca2087deb3fc44c1ad`, main pin `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`) records PR #55 at head `e7ee76e91bcc178402370ac2ffda34b7d2ed83d5` as `CLOSE-AS-SUPERSEDED`: the register was rescued into integration in evolved provenance form; integration file ends with the PR file byte-for-byte as Appendix A, so no unique content remains unmerged.\n- `lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md` independently re-ran the mechanical ancestry/blob checks and returned PASS (68/68 checks; zero inconsistent file entries).\n- `lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md` independently corroborated the close disposition and found zero files absent at integration across this orphan set.\n\nAdditional corroboration:\n- lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md §3 — rescue provenance verified in document text, not just blob presence.\n\nPR-specific evidence: The register exists in integration in evolved provenance form. Code Health verified that integration's `docs/INDEPENDENT_ASSURANCE_REGISTER.md` explicitly names unmerged PR #55/head `e7ee76e91bcc178402370ac2ffda34b7d2ed83d5` as the rescue source and states that the original PR text is preserved verbatim in Appendix A; Angel independently verified the byte-suffix/Appendix-A preservation claim as exact.\n\nScope note: at the adjudication pins, supersession is proven against integration canon, not against current main. Main inheritance occurs through the integration→main convergence event governed by `lane-evidence/pr-shepherd/convergence-tracker.json`; do not treat this close as proof that the pre-convergence main tree already contains the content.",
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx"
+        ],
+        "tree": "0d529a3093e847758abf80ec076e0a073f24ccd0"
+      }
+    },
+    {
+      "number": 72,
+      "title": "Add synthetic pilot rollout drill validation",
+      "stateObserved": {
+        "state": "OPEN",
+        "htmlBytes": 271591,
+        "titleCheck": "Add synthetic pilot rollout drill validation by scaramalac · Pull Request #72 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/72"
+      },
+      "head": "683c1482664b95a2dfb1e023b9422122f8318131",
+      "headRefName": "devin/1797150000-pilot-rollout-drill",
+      "baseRefName": "devin/1770000000-pilot-operations-drill",
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "closeClass": "content-verified-clean",
+      "executionGroup": 2,
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "integrationBlobCounts": {
+        "byte-identical": 10,
+        "evolved-in-integration": 1,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED — operations/pilot rollout feature files are byte-identical in integration and the remaining responsive-matrix difference is evolved test infrastructure; merge-tree into integration is clean.",
+      "keyEvidence": [
+        "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+        "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md"
+      ],
+      "closeCommentMarkdown": "Closing as superseded by integration canon. This is orphan-PR lifecycle cleanup, not a rejection of the underlying work.\n\nEvidence reviewed:\n- `lane-evidence/noe/orphan-adjudication-2026-12-17.json` (generated 2026-12-17T02:25:00Z; merge-tree plus exact blob comparison, not titles; integration pin `c9d195d327a0cd18fadf41ca2087deb3fc44c1ad`, main pin `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`) records PR #72 at head `683c1482664b95a2dfb1e023b9422122f8318131` as `CLOSE-AS-SUPERSEDED`: operations/pilot rollout feature files are byte-identical in integration and the remaining responsive-matrix difference is evolved test infrastructure; merge-tree into integration is clean.\n- `lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md` independently re-ran the mechanical ancestry/blob checks and returned PASS (68/68 checks; zero inconsistent file entries).\n- `lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md` independently corroborated the close disposition and found zero files absent at integration across this orphan set.\n\nPR-specific evidence: Noe counted 10 byte-identical paths and 1 evolved-in-integration path, with zero absent-in-integration and zero deleted-by-pr entries, and the merge-tree into integration is clean. The operations/pilot rollout feature files are byte-identical in integration; only `tests/e2e/responsive-matrix.spec.ts` differs as evolved test infrastructure.\n\nScope note: at the adjudication pins, supersession is proven against integration canon, not against current main. Main inheritance occurs through the integration→main convergence event governed by `lane-evidence/pr-shepherd/convergence-tracker.json`; do not treat this close as proof that the pre-convergence main tree already contains the content.",
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/contract-generation.test.ts"
+        ],
+        "tree": "a69b37a9a97f32ea4ab0f60dcfd8c150f9ce1a64"
+      }
+    },
+    {
+      "number": 77,
+      "title": "Add bounded performance fixture scale controls",
+      "stateObserved": {
+        "state": "OPEN",
+        "htmlBytes": 261640,
+        "titleCheck": "Add bounded performance fixture scale controls by devin-ai-integration[bot] · Pull Request #77 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/77"
+      },
+      "head": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1",
+      "headRefName": "devin/1797128862-performance-scale-fixture",
+      "baseRefName": "devin/1797126982-performance-concurrency-evidence",
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "closeClass": "ancestor-contained",
+      "executionGroup": 1,
+      "headAncestorOfIntegration": true,
+      "headAncestorOfMain": false,
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 0,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED — exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.",
+      "keyEvidence": [
+        "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+        "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md"
+      ],
+      "closeCommentMarkdown": "Closing as superseded by integration canon. This is orphan-PR lifecycle cleanup, not a rejection of the underlying work.\n\nEvidence reviewed:\n- `lane-evidence/noe/orphan-adjudication-2026-12-17.json` (generated 2026-12-17T02:25:00Z; merge-tree plus exact blob comparison, not titles; integration pin `c9d195d327a0cd18fadf41ca2087deb3fc44c1ad`, main pin `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`) records PR #77 at head `f41b0373af23ba15a5b072c8a3c0bb84959b71c1` as `CLOSE-AS-SUPERSEDED`: exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.\n- `lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md` independently re-ran the mechanical ancestry/blob checks and returned PASS (68/68 checks; zero inconsistent file entries).\n- `lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md` independently corroborated the close disposition and found zero files absent at integration across this orphan set.\n\nPR-specific evidence: The exact PR head `f41b0373af23ba15a5b072c8a3c0bb84959b71c1` is already an ancestor of integration, and the merge-tree into integration is clean. Containment is therefore proven by commit-graph structure, not inference.\n\nScope note: at the adjudication pins, supersession is proven against integration canon, not against current main. Main inheritance occurs through the integration→main convergence event governed by `lane-evidence/pr-shepherd/convergence-tracker.json`; do not treat this close as proof that the pre-convergence main tree already contains the content.",
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/contract-generation.test.ts"
+        ],
+        "tree": "83936aa691d7eef1461d868ba1b7b55578c5c725"
+      }
+    },
+    {
+      "number": 105,
+      "title": "Add administration identity console projection",
+      "stateObserved": {
+        "state": "OPEN",
+        "htmlBytes": 242847,
+        "titleCheck": "Add administration identity console projection by devin-ai-integration[bot] · Pull Request #105 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/105"
+      },
+      "head": "121146daf7988a087c4325c6ffd2e7deeb2bf257",
+      "headRefName": "devin/1797238860-auth-admin-console-projection",
+      "baseRefName": "devin/1797142300-cut-admin-governed-functions",
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "closeClass": "ancestor-contained",
+      "executionGroup": 1,
+      "headAncestorOfIntegration": true,
+      "headAncestorOfMain": false,
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 0,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED — exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.",
+      "keyEvidence": [
+        "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+        "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md"
+      ],
+      "closeCommentMarkdown": "Closing as superseded by integration canon. This is orphan-PR lifecycle cleanup, not a rejection of the underlying work.\n\nEvidence reviewed:\n- `lane-evidence/noe/orphan-adjudication-2026-12-17.json` (generated 2026-12-17T02:25:00Z; merge-tree plus exact blob comparison, not titles; integration pin `c9d195d327a0cd18fadf41ca2087deb3fc44c1ad`, main pin `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`) records PR #105 at head `121146daf7988a087c4325c6ffd2e7deeb2bf257` as `CLOSE-AS-SUPERSEDED`: exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.\n- `lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md` independently re-ran the mechanical ancestry/blob checks and returned PASS (68/68 checks; zero inconsistent file entries).\n- `lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md` independently corroborated the close disposition and found zero files absent at integration across this orphan set.\n\nPR-specific evidence: The exact PR head `121146daf7988a087c4325c6ffd2e7deeb2bf257` is already an ancestor of integration, and the merge-tree into integration is clean. Containment is therefore proven by commit-graph structure, not inference.\n\nScope note: at the adjudication pins, supersession is proven against integration canon, not against current main. Main inheritance occurs through the integration→main convergence event governed by `lane-evidence/pr-shepherd/convergence-tracker.json`; do not treat this close as proof that the pre-convergence main tree already contains the content.",
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "3f69acf99a94ad6e87198428012455e5e957a543"
+      }
+    },
+    {
+      "number": 114,
+      "title": "Add forced RLS prerequisite for auth control plane",
+      "stateObserved": {
+        "state": "OPEN",
+        "htmlBytes": 265791,
+        "titleCheck": "Add forced RLS prerequisite for auth control plane by devin-ai-integration[bot] · Pull Request #114 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/114"
+      },
+      "head": "14ac5ccc5f2a6cf0f153492d505b85b973826cf3",
+      "headRefName": "devin/1797161066-auth-rls-prerequisite",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "closeClass": "security-significant-content-verified",
+      "executionGroup": 4,
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "db/migrations/0230_auth_control_plane_forced_rls.sql",
+          "tests/unit/auth-control-plane-forced-rls-migration.test.ts"
+        ],
+        "tree": "33bec3c2fc8dc71f2849b9449f85e5abdd846ad7"
+      },
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 2,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED — forced-RLS migration and test exist in integration in evolved stronger form (management reference reads expanded beyond roles); no independent unmerged residue identified.",
+      "keyEvidence": [
+        "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+        "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md",
+        "lane-evidence/cto/rbac-reference-read-doctrine-adjudication-2026-12-16.md — CTO-adjudicated doctrine that the three-table management reference read is correct and stays."
+      ],
+      "closeCommentMarkdown": "Closing as superseded by integration canon. This is orphan-PR lifecycle cleanup, not a rejection of the underlying work.\n\nEvidence reviewed:\n- `lane-evidence/noe/orphan-adjudication-2026-12-17.json` (generated 2026-12-17T02:25:00Z; merge-tree plus exact blob comparison, not titles; integration pin `c9d195d327a0cd18fadf41ca2087deb3fc44c1ad`, main pin `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`) records PR #114 at head `14ac5ccc5f2a6cf0f153492d505b85b973826cf3` as `CLOSE-AS-SUPERSEDED`: forced-RLS migration and test exist in integration in evolved stronger form (management reference reads expanded beyond roles); no independent unmerged residue identified.\n- `lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md` independently re-ran the mechanical ancestry/blob checks and returned PASS (68/68 checks; zero inconsistent file entries).\n- `lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md` independently corroborated the close disposition and found zero files absent at integration across this orphan set.\n\nAdditional corroboration:\n- lane-evidence/cto/rbac-reference-read-doctrine-adjudication-2026-12-16.md — CTO-adjudicated doctrine that the three-table management reference read is correct and stays.\n\nPR-specific evidence: Both touched files exist in integration in evolved form, with zero absent-in-integration entries. Code Health's diff inspection found the divergence is a deliberate doctrine widening, not content loss: the PR's roles-only management reference-read variant was superseded by the sanctioned roles/permissions/role_permissions reference-read posture. The integration version is more permissive, not less; the narrower roles-only variant must not be resurrected later under the mistaken theory that stricter is safer.\n\nSecurity-significant close note: the CTO's RBAC reference-read doctrine adjudication makes the widened `roles`/`permissions`/`role_permissions` management read the sanctioned posture. Closing this PR must not be treated as a decision to restore the narrower roles-only variant.\n\nScope note: at the adjudication pins, supersession is proven against integration canon, not against current main. Main inheritance occurs through the integration→main convergence event governed by `lane-evidence/pr-shepherd/convergence-tracker.json`; do not treat this close as proof that the pre-convergence main tree already contains the content.",
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "157287acecccc53e2e202c634596a4cd5fca38b0"
+      }
+    },
+    {
+      "number": 132,
+      "title": "Add external runtime RLS conformance harness",
+      "stateObserved": {
+        "state": "OPEN",
+        "htmlBytes": 263680,
+        "titleCheck": "Add external runtime RLS conformance harness by devin-ai-integration[bot] · Pull Request #132 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/132"
+      },
+      "head": "2836d4e6dfb95b47e4f3c19defac173bbeba7dbc",
+      "headRefName": "devin/1797165369-runtime-conformance-harness",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "closeClass": "content-verified-conflicting",
+      "executionGroup": 2,
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "package.json",
+          "scripts/run-runtime-conformance-scratch.ts",
+          "scripts/runtime-conformance-harness.ts",
+          "tests/unit/runtime-conformance-harness.test.ts"
+        ],
+        "tree": "e264c62fd8955103842b06ad31b53ca71ed400c4"
+      },
+      "integrationBlobCounts": {
+        "byte-identical": 1,
+        "evolved-in-integration": 5,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED — runtime-conformance harness exists in integration in evolved form; check-runtime-conformance.ts is byte-identical and remaining harness files are newer canon.",
+      "keyEvidence": [
+        "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+        "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md"
+      ],
+      "closeCommentMarkdown": "Closing as superseded by integration canon. This is orphan-PR lifecycle cleanup, not a rejection of the underlying work.\n\nEvidence reviewed:\n- `lane-evidence/noe/orphan-adjudication-2026-12-17.json` (generated 2026-12-17T02:25:00Z; merge-tree plus exact blob comparison, not titles; integration pin `c9d195d327a0cd18fadf41ca2087deb3fc44c1ad`, main pin `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`) records PR #132 at head `2836d4e6dfb95b47e4f3c19defac173bbeba7dbc` as `CLOSE-AS-SUPERSEDED`: runtime-conformance harness exists in integration in evolved form; check-runtime-conformance.ts is byte-identical and remaining harness files are newer canon.\n- `lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md` independently re-ran the mechanical ancestry/blob checks and returned PASS (68/68 checks; zero inconsistent file entries).\n- `lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md` independently corroborated the close disposition and found zero files absent at integration across this orphan set.\n\nPR-specific evidence: Noe counted `scripts/check-runtime-conformance.ts` byte-identical in integration plus 5 evolved-in-integration paths, with zero absent-in-integration entries. The runtime-conformance harness exists in integration as newer canon; the stale branch has no independent unmerged residue.\n\nScope note: at the adjudication pins, supersession is proven against integration canon, not against current main. Main inheritance occurs through the integration→main convergence event governed by `lane-evidence/pr-shepherd/convergence-tracker.json`; do not treat this close as proof that the pre-convergence main tree already contains the content.",
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "907f89ab27bf3f0692e35fac27e9553b0718303b"
+      }
+    },
+    {
+      "number": 136,
+      "title": "Correct external runtime conformance harness",
+      "stateObserved": {
+        "state": "OPEN",
+        "htmlBytes": 258562,
+        "titleCheck": "Correct external runtime conformance harness by devin-ai-integration[bot] · Pull Request #136 · scaramalac/truck-provider-lease-purchase-os · GitHub",
+        "source": "https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/136"
+      },
+      "head": "3b984583ea586893ee3d170e9c0bb8820989a4e0",
+      "headRefName": "devin/1797165369-runtime-conformance-correction-local",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "closeClass": "content-verified-conflicting",
+      "executionGroup": 2,
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "package.json",
+          "scripts/run-runtime-conformance-scratch.ts",
+          "scripts/runtime-conformance-harness.ts",
+          "tests/unit/runtime-conformance-harness.test.ts"
+        ],
+        "tree": "d3059627a2ac1a2b71564f9c23bd1c687c69a909"
+      },
+      "integrationBlobCounts": {
+        "byte-identical": 1,
+        "evolved-in-integration": 5,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED — correction content is absorbed in integration: cleanup-proof/execution-verdict machinery exists in the evolved scratch runner and harness tests; supersedes #132 rather than remaining independently mergeable.",
+      "keyEvidence": [
+        "lane-evidence/noe/orphan-adjudication-2026-12-17.json",
+        "lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md",
+        "lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md §3 — precise lineage correction: absorption by content re-application, not head ancestry."
+      ],
+      "closeCommentMarkdown": "Closing as superseded by integration canon. This is orphan-PR lifecycle cleanup, not a rejection of the underlying work.\n\nEvidence reviewed:\n- `lane-evidence/noe/orphan-adjudication-2026-12-17.json` (generated 2026-12-17T02:25:00Z; merge-tree plus exact blob comparison, not titles; integration pin `c9d195d327a0cd18fadf41ca2087deb3fc44c1ad`, main pin `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`) records PR #136 at head `3b984583ea586893ee3d170e9c0bb8820989a4e0` as `CLOSE-AS-SUPERSEDED`: correction content is absorbed in integration: cleanup-proof/execution-verdict machinery exists in the evolved scratch runner and harness tests; supersedes #132 rather than remaining independently mergeable.\n- `lane-evidence/angel/orphan-pr-adjudication-verification-2026-12-17.md` independently re-ran the mechanical ancestry/blob checks and returned PASS (68/68 checks; zero inconsistent file entries).\n- `lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md` independently corroborated the close disposition and found zero files absent at integration across this orphan set.\n\nAdditional corroboration:\n- lane-evidence/code-health/orphan-pr-verification-input-2026-12-17.md §3 — precise lineage correction: absorption by content re-application, not head ancestry.\n\nPR-specific evidence: Noe counted `scripts/check-runtime-conformance.ts` byte-identical in integration plus 5 evolved-in-integration paths, with zero absent-in-integration entries. Code Health corrected the lineage citation in a way that strengthens the verdict: head `3b984583ea586893ee3d170e9c0bb8820989a4e0` is not itself in integration ancestry, but content absorption is blob-proven through the correction lineage (including `29af538` carrying byte-identical harness-core blobs) and the evolved scratch runner/harness tests. This PR supersedes #132 rather than remaining independently mergeable.\n\nScope note: at the adjudication pins, supersession is proven against integration canon, not against current main. Main inheritance occurs through the integration→main convergence event governed by `lane-evidence/pr-shepherd/convergence-tracker.json`; do not treat this close as proof that the pre-convergence main tree already contains the content.",
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "abe441ad4ae204e4e8d7c8627b09bfcb1b91e13f"
+      }
+    }
+  ],
+  "contentVsMainInventory": "lane-evidence/pr-shepherd/orphan-content-vs-main-inventory.json",
+  "lifecycleRefreshes": [
+    {
+      "generatedAt": "2026-12-17T07:20:00Z",
+      "integrationHead": "856c9a0caaf9159cd76791b5db5e7248a5c121e2",
+      "originIntegration": "3e34cacedce451832380423a15ca09646af477c3",
+      "ctoCanonRead": [
+        "lane-evidence/cto/convergence-execution-runbook-2026-12-17.md",
+        "lane-evidence/cto/orphan-pr-adjudication-assignment-2026-12-17.md"
+      ],
+      "orphanCloseAuthorization": "No new CTO close authorization or override found; close gate remains prepared-not-authorized.",
+      "livePrStateObservation": {
+        "method": "unauthenticated GitHub HTML state token scrape; open/closed snapshot only, not review/approval truth",
+        "allOpen": true,
+        "states": {
+          "55": {
+            "state": "OPEN",
+            "htmlBytes": 291774
+          },
+          "132": {
+            "state": "OPEN",
+            "htmlBytes": 263641
+          },
+          "105": {
+            "state": "OPEN",
+            "htmlBytes": 242887
+          },
+          "136": {
+            "state": "OPEN",
+            "htmlBytes": 258562
+          },
+          "114": {
+            "state": "OPEN",
+            "htmlBytes": 265791
+          },
+          "72": {
+            "state": "OPEN",
+            "htmlBytes": 271591
+          },
+          "77": {
+            "state": "OPEN",
+            "htmlBytes": 261675
+          },
+          "42": {
+            "state": "OPEN",
+            "htmlBytes": 318474
+          },
+          "44": {
+            "state": "OPEN",
+            "htmlBytes": 324588
+          }
+        }
+      },
+      "remoteHeadVerification": {
+        "method": "git ls-remote origin exact head branch refs compared with Noe adjudicated heads",
+        "allMatchAdjudicatedHeads": true,
+        "entries": [
+          {
+            "pr": 42,
+            "headRefName": "devin/phase12-release-audit",
+            "adjudicatedHead": "f2ebb40cc257f47b845583efef26b804f52f234d",
+            "remoteHead": "f2ebb40cc257f47b845583efef26b804f52f234d",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 44,
+            "headRefName": "devin/1797102253-phase12-portfolio-snapshot",
+            "adjudicatedHead": "c30953c4311140d95aea8db6ab6104079a53c0d4",
+            "remoteHead": "c30953c4311140d95aea8db6ab6104079a53c0d4",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 55,
+            "headRefName": "devin/1797109185-independent-assurance-register",
+            "adjudicatedHead": "e7ee76e91bcc178402370ac2ffda34b7d2ed83d5",
+            "remoteHead": "e7ee76e91bcc178402370ac2ffda34b7d2ed83d5",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 72,
+            "headRefName": "devin/1797150000-pilot-rollout-drill",
+            "adjudicatedHead": "683c1482664b95a2dfb1e023b9422122f8318131",
+            "remoteHead": "683c1482664b95a2dfb1e023b9422122f8318131",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 77,
+            "headRefName": "devin/1797128862-performance-scale-fixture",
+            "adjudicatedHead": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1",
+            "remoteHead": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 105,
+            "headRefName": "devin/1797238860-auth-admin-console-projection",
+            "adjudicatedHead": "121146daf7988a087c4325c6ffd2e7deeb2bf257",
+            "remoteHead": "121146daf7988a087c4325c6ffd2e7deeb2bf257",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 114,
+            "headRefName": "devin/1797161066-auth-rls-prerequisite",
+            "adjudicatedHead": "14ac5ccc5f2a6cf0f153492d505b85b973826cf3",
+            "remoteHead": "14ac5ccc5f2a6cf0f153492d505b85b973826cf3",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 132,
+            "headRefName": "devin/1797165369-runtime-conformance-harness",
+            "adjudicatedHead": "2836d4e6dfb95b47e4f3c19defac173bbeba7dbc",
+            "remoteHead": "2836d4e6dfb95b47e4f3c19defac173bbeba7dbc",
+            "matchesAdjudicatedHead": true
+          },
+          {
+            "pr": 136,
+            "headRefName": "devin/1797165369-runtime-conformance-correction-local",
+            "adjudicatedHead": "3b984583ea586893ee3d170e9c0bb8820989a4e0",
+            "remoteHead": "3b984583ea586893ee3d170e9c0bb8820989a4e0",
+            "matchesAdjudicatedHead": true
+          }
+        ]
+      }
+    }
+  ]
+}

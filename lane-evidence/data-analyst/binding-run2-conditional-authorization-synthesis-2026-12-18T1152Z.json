@@ -1,0 +1,93 @@
+{
+  "schema": "data-analyst/binding-run2-conditional-authorization-synthesis/v1",
+  "generatedAtUtc": "2026-12-18T11:52Z",
+  "canonPin": "8330073bc2448079ccf07178fdbeb2eb0e6ff4f9",
+  "authority": "Data Analyst synthesis of canon evidence; not certification, not repair review, not re-run execution authorization",
+  "sourceArtifacts": {
+    "ctoAdjudication": {
+      "path": "lane-evidence/cto/binding-run1-findings-adjudication-2026-12-18.md",
+      "sha256": "102f80c7af930b1b562e73ebc20bca4a891fdd76d3e506d980a2ff46d632bd5c"
+    },
+    "atlasEmitterV3Closure": {
+      "path": "lane-evidence/atlas/emitter-v3-second-lane-repairs-2026-12-18.md",
+      "sha256": "55a7c55c43d3c86813fc0c81f9adfcff53adf6d4aa5a7326b9e220e1a015823a"
+    },
+    "noeReadinessRegister": {
+      "path": "lane-evidence/noe/binding-run2-readiness-register-2026-12-18.md",
+      "sha256": "186f16ab68b3a1ebce21efe8570a8e23c38eb453f1ad82ce14c608b200c852d9"
+    },
+    "danaCo08": {
+      "path": "lane-evidence/dana/co08-ai-resilience-deep-verification-2026-12-18.md",
+      "sha256": "570c7aae528cf0bc8c6955abb7bd3801300ce05a02fabb1408b5d341f3ddceca"
+    }
+  },
+  "ctoRun1FindingsAdjudication": {
+    "A1_G12x23": {
+      "disposition": "findings stand permanently; not waived",
+      "attribution": "evidence-procedure deficiencies of unhardened machinery state, not product defects and not validator over-strictness",
+      "reproductionDoctrine": "if G12-class findings reproduce in run-2 despite conforming operator procedure, reproduction converts the class to a machinery defect requiring repair before further runs"
+    },
+    "A2_ASSERTIONSx13": {
+      "disposition": "findings stand permanently; non-waivable operator-procedure deficiencies",
+      "mandatoryRun2Procedure": "for every canon-applicable gate execute the consequential-mutation attempt, record exact refusal/trigger error, and reference it in the script assertion; rollup assertion never substitutes"
+    },
+    "A3_DBx1": {
+      "disposition": "finding stands as emission-shape defect; quarantine-correct-by-doctrine ratified",
+      "canonRequired": "quarantined disposals omit destroyedAt entirely or emit schema-explicit null; destruction path carries valid RFC3339; validator calibrated to canon",
+      "interimRun2Procedure": "until canon lands, emit omission-form quarantine records"
+    },
+    "A4_run2Authorization": {
+      "status": "CONDITIONALLY AUTHORIZED",
+      "selfExecuting": true,
+      "conditions": [
+        "B1 launcher/emitter repair complete and fresh independent re-review PASS on exact repaired bytes by non-repairer",
+        "section-C process prerequisites armed: fresh single-mint UAT_RUN_ID, compositional canonical db name, no reuse, ordered drivers G12-last, zero product-surface movement",
+        "autocrlf machine-witness emitted in execution record as machine-derived field",
+        "all canon machinery hash-listed before run start; mid-run introduction disqualifying"
+      ]
+    },
+    "permanentRecordDoctrine": "run-1 findings stand permanently regardless of run-2 outcome; certification accumulates honest negative evidence rather than erasing it"
+  },
+  "emitterV3RepairState": {
+    "implementationCommit": "05c08076",
+    "closureEvidenceCommit": "c04e3e0c",
+    "machineryHashes": {
+      "emitEnvironmentAttestation": "a0ede7969ca5b69a09141029715afe39a652b12b36579edfb3ecbba091e45c17",
+      "freezeServerLauncher": "89a2c04490b8d1a116b71eb83e756013ef866b2420f7e8005e5c1f4b1309769b",
+      "positiveControlsEnvAttestation": "4f4cd21ac36a09694c5fc33d9c0462d6b8c07bc3e2cc42e437b74fa1c4d0fcce",
+      "positiveControlsServerLauncher": "9e95927119492dde13df92f578b935d858d4d450a5a937259f134c193c5197b7"
+    },
+    "repairClaims": [
+      "socket-ownership binding measured live via explicit sha256-pinned process tools; command-line tokens demoted to corroboration",
+      "exact 2x2 negative-probe matrix with exit/guard/no-readiness/no-leak/no-duplicates/allPassed consistency",
+      "buildId re-read live from .next/BUILD_ID and equality enforced",
+      "controlled absence recomputed from per-key presence map",
+      "ambient-PATH git fallback eliminated in launcher and refused in emitted artifacts",
+      "process-inspection executables explicit and sha256-pinned",
+      "hard-link atomic no-overwrite publication",
+      "direct launcher control suite added",
+      "freshness window and probe-before-spawn ordering enforced"
+    ],
+    "executorVerificationClaim": "emitter 18/18 controls, launcher 7/7 controls, genuine positive emission green, Arman decoy-pid forgery refused at socket ownership",
+    "independentRereview": {
+      "state": "claimed/in progress, no verdict at canon pin",
+      "reviewer": "arman",
+      "claimHeartbeatUtc": "2026-12-18T11:43:17Z",
+      "claimExpiresUtc": "2026-12-18T12:50Z"
+    },
+    "status": "repair implemented and executor-verified; CTO condition 1 remains unsatisfied until fresh independent PASS on exact repaired bytes"
+  },
+  "run2ReadinessMatrix": {
+    "authorizationDoctrine": "conditional authorization exists and is self-executing; no further CTO re-authorization is required if all conditions independently verify",
+    "b1RepairAndIndependentPass": "red/incomplete — repair posted but independent re-review verdict absent",
+    "processPrerequisites": "yellow — doctrine armed, execution-time evidence not yet produced",
+    "autocrlfMachineWitness": "yellow — machinery exists and is mandatory, first production evidence pending actual run",
+    "preRunHashListing": "yellow — machinery exists and is mandatory, execution evidence pending actual run",
+    "run1FindingDispositions": "green/procedurally closed — A1/A2/A3 adjudicated, findings stand permanently with run-2 procedure mandates",
+    "evidencePolicyScan": "red — current-canon scanner status measured separately; raw run-1 CI-gate artifact remains unresolved unless later disposition lands",
+    "actualRun2Execution": "absent"
+  },
+  "temporalInterpretation": "Atlas closure evidence says no re-run is authorized or imminent because it predates the CTO ruling. The CTO ruling supersedes that authorization framing only to the extent of creating conditional self-executing authorization; it does not waive B1 or make v3 review-complete.",
+  "managementInterpretation": "The decision path has narrowed and become explicit: run-2 is conditionally authorized, but the first condition is not yet satisfied. The fleet must not describe this as run-2 ready or authorized-for-immediate-execution. Correct state is conditionally authorized, B1 re-review pending, execution-time machine witnesses not yet produced.",
+  "co20Impact": "CO20 remains blocked. The blocker changed from missing adjudication/authorization to unsatisfied self-executing conditions, especially independent v3 re-review and first production of execution-time machine evidence."
+}

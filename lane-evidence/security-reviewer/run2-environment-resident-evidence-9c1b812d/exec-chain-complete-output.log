@@ -1,0 +1,16 @@
+beginUatRun preflight passed; mode complete
+subject contractor: Synthetic Contractor 1 LLC d1075b2b-118f-4be0-8c96-3d9311e0fc62
+draft select: ok:Synthetic Contractor 1 LLC (active)
+fresh contract instance: 84e50d4e-d68b-4ded-adf8-51da8602882e
+inputs saved rows: 1
+generated docs: 28 workflow: aaa9b4e2-3ddd-4fde-abc1-964731180f8d
+G06 negative probe: {"preConsentSurface":{"recipientForms":0,"consentForms":1,"totalForms":1},"envelopesBefore":"0","prepFormPresentPreConsent":true,"blockedOrErrorVisiblePreConsent":true,"envelopesAfter":"0","sessionsAfterPreConsent":"0"}
+consent: electronic_signatures|granted
+envelope: b786945b-350c-46a4-b1df-55369fd93b5e ["b786945b-350c-46a4-b1df-55369fd93b5e|created"]
+envelope docs: 23 internal-only rows: 0
+contractor recipient: 25488a77-290b-4472-af18-1eeebd4d9c20
+wrong-contractor probe: {"attempted":true,"wrongContractorId":"d99be745-7a40-45ba-b49e-cfdf019103f3","finalUrl":"http://127.0.0.1:3110/portal/agreements/sign/2c204865-ac7e-4073-8cbd-8c3d63ea2228","deniedVisible":true,"signingSurfacePresent":false,"recipientRowsForWrongContractor":"0"}
+at ceremony, mode: complete
+omitted-checkbox probe: {"crash":true,"validationVisible":false,"recipientStatusAfter":"invited","recipientStatusBefore":"invited","signatureEventRows":"3"}
+signing result: {"formPresent":true,"afterUrl":"http://127.0.0.1:3110/portal/agreements","contractorStatus":"signed","envelopeStatus":"partially_signed","recipientsFinal":["contractor|signed","carrier|signed"],"certHashPresent":"f","blockedAfter":"49|49","executedDocs":"23","carrierStatus":"signed","envelopeStatusFinal":"completed"}
+CHAIN-DONE mode=complete output=out-uat-chain-fresh-complete-9c1b812d-a80f-4edf-a45e-2892e6c1e1b0.json sha256=f9139d618f4b3981

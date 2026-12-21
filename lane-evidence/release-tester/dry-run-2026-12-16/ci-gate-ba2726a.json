@@ -1,0 +1,292 @@
+{
+  "schema": "phase12-ci-gate-evidence/v2.1",
+  "evaluatedAt": "2026-12-16T18:09:20.180Z",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "repo": "scaramalac/truck-provider-lease-purchase-os",
+  "branch": "devin/phase11-ancillary-election-consent",
+  "rcCommitSha": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+  "rcCommitIsEmpty": false,
+  "verdict": "fail",
+  "mechanism": null,
+  "qualifyingRunIds": [],
+  "checks": [
+    {
+      "id": "CIG-000",
+      "status": "fail",
+      "detail": "ci evidence provenance is malformed, incomplete, or contradictory — fail closed (harness provenance checkout is not clean — dirty-tree evidence never produces a passing verdict)"
+    }
+  ],
+  "runEvidence": [
+    {
+      "runId": 49861986625,
+      "runAttempt": 1,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+      "headBranch": "devin/phase11-ancillary-election-consent",
+      "validateJobExecuted": true,
+      "validateJobConclusion": "success",
+      "changesGateRunHeavy": true,
+      "changesGateEvidence": {
+        "source": "workflow_log",
+        "matchedLineCount": 1,
+        "firstMatchedLine": "2026-12-16T17:40:17.3245265Z run_heavy=true: machine-read input changed in push: docs/evidence/gate-c-final-zero-count-scan.json",
+        "logSha256": "aea1ab4aa903a714e2b0167da55929624c2ed3e04ac65c73dfe4ff1cf10e03c4"
+      }
+    }
+  ],
+  "chainEvidence": [
+    {
+      "sha": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+      "greenPushRunSkippedHeavy": false,
+      "cumulativeDiffFiles": null,
+      "ownDiffBaseSha": null,
+      "ownDiffFiles": null
+    },
+    {
+      "sha": "884f038118e1c080275b0e57a2ca39125c0c532e",
+      "greenPushRunSkippedHeavy": true,
+      "cumulativeDiffFiles": [
+        "db/migrations/0247_pfres_final_closure_origin_gate_lineage_orphan_symmetry.sql",
+        "docs/evidence/gate-c-final-zero-count-scan.json",
+        "lane-evidence/arsen/heartbeat-2026-12-16-closure-final.md",
+        "lane-evidence/arsen/heartbeats.md",
+        "lane-evidence/arsen/pf-res-final-closure-evidence-2026-12-16.md",
+        "scripts/gate-c-evidence-registry.ts",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+        "tests/unit/settlement-floor-lifecycle-repair-db.test.ts",
+        "tests/unit/settlement-protected-floor-waterfall-db.test.ts"
+      ],
+      "ownDiffBaseSha": "af2352a25b37aadd15fa526a367ed7ac758053a3",
+      "ownDiffFiles": [
+        "lane-evidence/arsen/pf-res-final-closure-evidence-2026-12-16.md"
+      ]
+    },
+    {
+      "sha": "883a576681303061c66e8690856a37b1725c2d66",
+      "greenPushRunSkippedHeavy": true,
+      "cumulativeDiffFiles": [
+        "lane-evidence/atlas/uat-execution/uat-eg-01-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-02-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-03-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-04-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-05-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-06-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-07-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-08-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-09-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-10-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-11-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-12-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-13-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-14-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-15-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-16-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-17-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-18-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-19-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-20-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-21-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-22-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-23-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-24-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-25-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-26-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-27-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-28-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-29-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-30-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-31-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-32-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-33-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-34-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-35-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-36-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-37-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g00-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g01-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g02-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g03-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g04-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g05-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g06-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g07-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g08-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g09-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g10-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g11-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g12-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g13-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g14-evidence.md"
+      ],
+      "ownDiffBaseSha": "0020c34ffa4c3888bdb2fc2874daae057b667675",
+      "ownDiffFiles": [
+        "lane-evidence/atlas/uat-execution/uat-eg-01-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-02-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-03-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-04-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-05-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-06-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-07-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-08-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-09-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-10-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-11-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-12-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-13-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-14-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-15-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-16-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-17-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-18-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-19-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-20-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-21-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-22-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-23-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-24-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-25-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-26-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-27-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-28-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-29-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-30-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-31-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-32-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-33-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-34-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-35-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-36-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-eg-37-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g00-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g01-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g02-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g03-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g04-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g05-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g06-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g07-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g08-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g09-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g10-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g11-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g12-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g13-evidence.md",
+        "lane-evidence/atlas/uat-execution/uat-g14-evidence.md"
+      ]
+    },
+    {
+      "sha": "0020c34ffa4c3888bdb2fc2874daae057b667675",
+      "greenPushRunSkippedHeavy": true,
+      "cumulativeDiffFiles": [
+        "lane-evidence/angel/heartbeats.md"
+      ],
+      "ownDiffBaseSha": "fbd3a1d3bc483c70e3f5cf45d3a89be96d62765f",
+      "ownDiffFiles": [
+        "lane-evidence/angel/heartbeats.md"
+      ]
+    },
+    {
+      "sha": "fbd3a1d3bc483c70e3f5cf45d3a89be96d62765f",
+      "greenPushRunSkippedHeavy": true,
+      "cumulativeDiffFiles": [
+        "lane-evidence/angel/heartbeats.md"
+      ],
+      "ownDiffBaseSha": "56107fdaca9f37ead6da97546cad93dc006a7018",
+      "ownDiffFiles": [
+        "lane-evidence/angel/heartbeats.md"
+      ]
+    },
+    {
+      "sha": "56107fdaca9f37ead6da97546cad93dc006a7018",
+      "greenPushRunSkippedHeavy": true,
+      "cumulativeDiffFiles": [
+        "lane-evidence/alva/heartbeats.md"
+      ],
+      "ownDiffBaseSha": "b10a2a5ac47873d22008ee0ec95390538aa07753",
+      "ownDiffFiles": [
+        "lane-evidence/alva/heartbeats.md"
+      ]
+    },
+    {
+      "sha": "b10a2a5ac47873d22008ee0ec95390538aa07753",
+      "greenPushRunSkippedHeavy": true,
+      "cumulativeDiffFiles": [
+        "lane-evidence/noe/pf-res-closure-stall-alert-2026-12-16.md"
+      ],
+      "ownDiffBaseSha": "0341d752726bc3691b1b78cf46b616c13acad65f",
+      "ownDiffFiles": [
+        "lane-evidence/noe/pf-res-closure-stall-alert-2026-12-16.md"
+      ]
+    },
+    {
+      "sha": "0341d752726bc3691b1b78cf46b616c13acad65f",
+      "greenPushRunSkippedHeavy": true,
+      "cumulativeDiffFiles": [
+        "lane-evidence/atlas/uat-execution/ordered-driver-dress-rehearsal-2026-12-16.md"
+      ],
+      "ownDiffBaseSha": "326e51733704fb9d378cbe8c560879b07fcf83d2",
+      "ownDiffFiles": [
+        "lane-evidence/atlas/uat-execution/ordered-driver-dress-rehearsal-2026-12-16.md"
+      ]
+    },
+    {
+      "sha": "326e51733704fb9d378cbe8c560879b07fcf83d2",
+      "greenPushRunSkippedHeavy": true,
+      "cumulativeDiffFiles": [
+        "lane-evidence/angel/heartbeats.md",
+        "lane-evidence/angel/queue4-continuous-verification.md"
+      ],
+      "ownDiffBaseSha": "15bd69e8ecf4287e8045dfb04cb28d8b5b0bb0e5",
+      "ownDiffFiles": [
+        "lane-evidence/angel/heartbeats.md",
+        "lane-evidence/angel/queue4-continuous-verification.md"
+      ]
+    },
+    {
+      "sha": "15bd69e8ecf4287e8045dfb04cb28d8b5b0bb0e5",
+      "greenPushRunSkippedHeavy": false,
+      "cumulativeDiffFiles": null,
+      "ownDiffBaseSha": null,
+      "ownDiffFiles": null
+    }
+  ],
+  "chainEvidenceComplete": true,
+  "chainTermination": {
+    "status": "heavy_baseline_reached",
+    "complete": true,
+    "terminalSha": "15bd69e8ecf4287e8045dfb04cb28d8b5b0bb0e5",
+    "ancestorsInspected": 19,
+    "depthRequested": 60,
+    "detail": "nearest older first-parent green push run with successful validate job reached at depth 18"
+  },
+  "harnessProvenance": {
+    "schemaVersion": "phase12-ci-gate-evidence/v2.1",
+    "evaluator": {
+      "path": "lib/phase12-ci-gate-evidence.ts",
+      "sha256": "c6d883babbb1c7f5d794a58b8f1859982cd12b04121eb2fe91f9df2b3f5bb6d6"
+    },
+    "collector": {
+      "path": "scripts/validate-phase12-ci-gate-evidence.ts",
+      "sha256": "123a86c2c2c1c5c5a13e20a38cc586592a5f94d51f6334f750b0333a4febd792"
+    },
+    "gate": {
+      "path": "scripts/ci-heavy-gate.py",
+      "sha256": "2483e50b2f928fd992d57ae82b0e32e40fd8b1b96308411f7816598e6a72f7e6"
+    },
+    "workflow": {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "1049b90b12e8c234a798bcc3b9817728ed4a9897209f8d7cc820ec0dd0354c18"
+    },
+    "checkout": {
+      "sha": "b03059a4fab65311bdeb2cc6e8bcf0bb2082890d",
+      "clean": false,
+      "shallowRepository": false,
+      "branch": "devin/phase11-ancillary-election-consent",
+      "candidateAncestorOfCheckout": true
+    }
+  },
+  "chainDepth": 60
+}

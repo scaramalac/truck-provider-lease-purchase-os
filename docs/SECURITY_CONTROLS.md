@@ -18,9 +18,15 @@ This document records implemented controls and honest limitations. It is not a p
 - Journal posting is transactional, balanced, batch-controlled, period-controlled, reversal-linked, legal-entity constrained, and separation-of-duties controlled. Posted ledger records reject ordinary mutation/deletion.
 - Production consequential actions are blocked server-side and in database triggers until evidence-backed multi-domain launch-gate approvals exist.
 
+## Contractor signing write isolation
+
+Migration `0224` makes contractor signing-ceremony writes execute only through registered narrow security-definer functions. Those functions require the original PostgreSQL login role to resolve to the contractor actor class through `runtime_actor_role_policy`; they do not read or elevate the mutable `app.actor_type` GUC. Contractor and anonymous request roles are read-only on signing projection tables and on trigger-protected evidence tables except for the three reviewed transitional compatibility exceptions in `docs/contractor-write-path-matrix.md` (`audit_events`, `evidence_references`, and `performance_access_logs`). Management and system lanes intentionally retain their existing transitional privileges in this migration.
+
+This is actor-class write isolation, not complete evidentiary user or contractor context binding. Organization, contractor, and user GUCs remain transaction-local consistency and confused-deputy-reduction inputs. A production legal signature activation still requires server-issued context binding, real provider sandbox evidence, independent legal/compliance review, and controlled least-privilege lanes for the remaining compatibility exceptions.
+
 ## Privileged database execution paths
 
-`systemDb` bypasses row-level security by setting the database actor type to `system`. Current use is limited to:
+`systemDb` connects through the dedicated controlled system database role. It does not bypass row-level security through a mutable actor GUC, but system-lane policies and broad transitional table privileges still make it a privileged path. Current use is limited to:
 
 - migrations and synthetic seeding;
 - reading authentication membership/permission context;

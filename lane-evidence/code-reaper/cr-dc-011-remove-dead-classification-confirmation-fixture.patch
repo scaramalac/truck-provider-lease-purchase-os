@@ -1,0 +1,42 @@
+--- a/tests/unit/pass-through-correction-test-helper.ts
++++ b/tests/unit/pass-through-correction-test-helper.ts
+@@ -45,39 +45,3 @@
+   if (prepared.status === 'conflict' || reviewed.status === 'conflict' || approved.status === 'conflict') throw new Error('pass-through correction approval fixture conflict');
+   return { evidenceReferenceId: evidence.id, approvalEventId: approved.id, sourceReference };
+ }
+-
+-export async function createClassificationConfirmationApprovalFixture(db: PoolClient, input: {
+-  organizationId: string;
+-  chargeEventId: string;
+-  preparedBy: string;
+-  reviewedBy: string;
+-  approvedBy: string;
+-  tag: string;
+-}) {
+-  const sourceReference = `classification-confirmation:${input.chargeEventId}`;
+-  const evidence = await recordEvidenceReference(db, {
+-    organizationId: input.organizationId,
+-    evidenceType: 'bank_reconciliation',
+-    evidenceHash: hash64(`${sourceReference}:${input.tag}`),
+-    purpose: 'Synthetic reconciliation evidence for ancillary classification confirmation',
+-    sourceSystem: 'synthetic_financial_review',
+-    externalReference: sourceReference,
+-    idempotencyKey: randomUUID(),
+-    submittedBy: input.preparedBy,
+-    actorType: 'management'
+-  });
+-  if (evidence.status === 'conflict') throw new Error('classification confirmation evidence fixture conflict');
+-  const base = {
+-    organizationId: input.organizationId,
+-    subjectType: 'other',
+-    subjectId: input.chargeEventId,
+-    approvalScope: 'financial',
+-    sourceReference,
+-    actorType: 'management' as const
+-  };
+-  const prepared = await recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: input.preparedBy, idempotencyKey: randomUUID() });
+-  const reviewed = await recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: input.reviewedBy, priorEventId: prepared.status === 'conflict' ? '' : prepared.id, evidenceReferenceId: evidence.id, decisionReason: 'classification confirmation reviewed', idempotencyKey: randomUUID() });
+-  const approved = await recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: input.approvedBy, priorEventId: reviewed.status === 'conflict' ? '' : reviewed.id, evidenceReferenceId: evidence.id, decisionReason: 'classification confirmation approved', idempotencyKey: randomUUID() });
+-  if (prepared.status === 'conflict' || reviewed.status === 'conflict' || approved.status === 'conflict') throw new Error('classification confirmation approval fixture conflict');
+-  return { evidenceReferenceId: evidence.id, approvalEventId: approved.id, sourceReference };
+-}

@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-19T06:11:41.192Z",
+  "probe": "probe-co20-reports-exports-delta-positive.mjs",
+  "rowHashes": {
+    "mdSha256": "b484dcada615503cb59d5eace7aa1d8a31c3e39d220cfc8331488762fa02c3a8",
+    "csvSha256": "6cebc79aae30233d4dbb2fbbbb319a4e30dc3c19332e941165cb5359f4718ddf",
+    "mdBytes": 2325,
+    "csvBytes": 3465
+  },
+  "groups": {
+    "traceabilityConsistency": {
+      "phase11AndPhase12RowsPresentExactCurrentLength": true,
+      "rowHashesMatchClaimedCurrentRows": true,
+      "matrixCsvImplementationEvidenceStatusEqual": true,
+      "csvClassificationPartialAndReleaseCandidateBlockerYes": true,
+      "csvSurfacesAndTestsMatchClaimedInventory": true,
+      "csvMigrationsReferenceLegalSchemaRateCountAndAuditParity": true,
+      "csvHonestlyRecordsBoundedAuditPdfAndSimultaneousRateDefects": true,
+      "pass": true
+    },
+    "routeAuthGovernanceAndResponse": {
+      "routeUsesExactFourReportEnum": true,
+      "routeUsesExactThreeFormatEnum": true,
+      "unknownReportOrFormatReturns404BeforeAuth": true,
+      "dualManagementPermissionChecksExactAndOrdered": true,
+      "reportRowsAreOrganizationScopedThroughManagementContext": true,
+      "guardUsesActorOrganizationManagementAndOrganizationGrain": true,
+      "guardRunsBeforeAllArtifactByteGeneration": true,
+      "guardRejectionReturnsBeforeGenerationAndEvidence": true,
+      "exactBytesComputedBeforeFingerprintAndEvidence": true,
+      "evidenceBindsArtifactFormatPurposeGrainRowsBytesAndHash": true,
+      "attachmentFilenameSyntheticAndFormatSpecific": true,
+      "responseHeadersIncludePrivateNoStoreAndNosniff": true,
+      "contentTypesExactForCsvXlsxPdf": true,
+      "pass": true
+    },
+    "reportDataAndSerializationSemantics": {
+      "inventoryQueryOrganizationScopedOrderedAndBoundary": true,
+      "dependencyQueryOrganizationScopedJoinsAndBoundary": true,
+      "readinessQueryIncludesBlockedAndNotApplicableFieldsWithBoundary": true,
+      "auditQueryOnlyLegalWorkflowEventsNewest5000AndPayloadExcerpt1000": true,
+      "auditQueryDoesNotReadGenericAuditEventsTable": true,
+      "csvUsesSharedSpreadsheetSafeEscape": true,
+      "csvControlCharactersRemovedBeforeFormulaNeutralization": true,
+      "xlsxCarriesEveryQueryRowWithoutTruncationAndUsesInlineStrings": true,
+      "xlsxXmlEscapesAndFormulaNeutralizesText": true,
+      "pdfSummaryLimitsRowsTo32AndFieldsTo7": true,
+      "pdfHasExplicitAdditionalRowsOmittedNoticeWhenRowsTruncated": true,
+      "pdfHasNoExplicitFieldTruncationNoticeDespiteSevenFieldCap": true,
+      "pdfHasTwoMegabyteOutputSafetyLimit": true,
+      "pdfCarriesSyntheticNonproductionDisclaimer": true,
+      "pass": true
+    },
+    "controlledExportGovernanceSurface": {
+      "exactRateLimitsManagement60Per60AndContractor12Per60": true,
+      "exactScopeCapsAndNoContractorOrganizationGrain": true,
+      "grainForbiddenCheckedBeforeScopeAndRate": true,
+      "exactDecisionCodesAndStatusesPresent": true,
+      "nonIntegerNegativeRowsFailClosed": true,
+      "countPathUsesGovernedAuditHelperAndNeverSystemDbInGovernanceModule": true,
+      "countHelperUsesActorRequestRuntimeContextAndPublicQualifiedFunction": true,
+      "countHelperValidatesWindowPositiveIntegerWithinOneDay": true,
+      "noDirectAuditEventsSelectInCountHelper": true,
+      "evidenceReferenceRecordsPurposeRowsBytesAndContentFingerprintFlag": true,
+      "evidenceAfterHashUsesExactArtifactHashWhenSupplied": true,
+      "exportPurposeSanitizesControlWhitespaceAndCaps120": true,
+      "simultaneousRequestLimitationHonestlyDocumentedInGovernanceModule": true,
+      "pass": true
+    },
+    "migrationAndSchemaSurface": {
+      "legalWorkflowFoundationContainsReportTables": true,
+      "legalSchemaMigrations0107Through0110PresentAndRelevant": true,
+      "contractorAuditSelectDeniedByActorTypePolicy": true,
+      "contractorAuditInsertScopedToOwnContractor": true,
+      "migration0237CreatesExactSecurityDefinerFunction": true,
+      "actorClassDerivedOnlyFromRegisteredRuntimeRole": true,
+      "unregisteredCredentialRejectedFailClosed": true,
+      "organizationScopeValidatedAgainstTransactionContext": true,
+      "countedActorPinnedToTransactionUserContext": true,
+      "windowPositiveIntegerWithinOneDay": true,
+      "countQueryCardinalityOnlyAndDerivedActorClass": true,
+      "executeRevokedFromPublicAndPolicyExactlyManagementContractor": true,
+      "privilegesAlignedAtomicallyAndOwnershipValidated": true,
+      "pass": true
+    },
+    "testInventoryTruthfulness": {
+      "legalReportsTestCoversExactInventoryDependencyReadinessAuditBoundaries": true,
+      "legalReportsTestCoversFormulaNeutralizationAndArtifactSignatures": true,
+      "exportGovernanceTestCoversExactFingerprintRateScopeGrainBoundaries": true,
+      "wiringTestCoversGuardEvidencePurposeHashOrderingAndExactRouteInventory": true,
+      "rateCountTestCoversActorOrganizationWindowLaneAndPgTempProbes": true,
+      "secdefTestCoversDirectReadParameterTamperPrivilegeAndShadowClasses": true,
+      "e2eCoversAuthenticatedInventoryCsvEvidenceAndReadinessXlsx": true,
+      "pass": true
+    },
+    "absenceAndKnownBoundaryClaims": {
+      "boundedScanFindsOnlyOneExecutableLegalApiCallFile": true,
+      "noRouteLevelUnauthenticatedOrPermissionDenialTestFoundByBoundedScan": true,
+      "deadlineAndCompletenessEvidenceExportsAbsentByBoundedImplementationScan": true,
+      "noPdfCompletenessTestBeyondSummaryBoundaryFoundByBoundedScan": true,
+      "noAuditCompletenessBeyondBoundedSliceTestFoundByBoundedScan": true,
+      "noSimultaneousRequestRateCountTestFoundByBoundedScan": true,
+      "matrixHonestlyClassifiesPartialAndRcBlockingDefects": true,
+      "pass": true
+    }
+  },
+  "diagnostics": {
+    "legalApiCallFiles": [
+      "tests/e2e/legal-workflows.spec.ts"
+    ],
+    "legalApiDenialTestFiles": [],
+    "completenessExportHits": [],
+    "simultaneousRateTestFiles": [],
+    "pdfCompletenessTestFiles": [],
+    "auditCompletenessBeyondSliceTestFiles": [],
+    "scannedFiles": 691
+  },
+  "totals": {
+    "groupCount": 7,
+    "passingGroups": 7,
+    "controlCount": 74,
+    "passingControls": 74,
+    "failingControls": []
+  },
+  "pass": true
+}

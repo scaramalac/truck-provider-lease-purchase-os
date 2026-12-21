@@ -13,6 +13,8 @@ This is a configuration plan, not purchase authorization. Do not purchase servic
 
 Production credentials and databases must not be shared with development. Use separate managed projects, databases, storage buckets, secrets, and access policies. Destructive reset requires `ALLOW_DESTRUCTIVE_RESET=1` and a local database host in addition to non-production `APP_ENV`.
 
+Local and CI environment files are split by process lane: `.env` is request-safe configuration for the Next server, while `.env.operations` holds controlled migration/system credentials loaded only by operational scripts and test harnesses. The request server fails closed if either controlled credential variable is present in its own process environment.
+
 ## Current implementation deviations
 
 1. Authentication/MFA is implemented directly in the application for the local foundation. Supabase Auth or another managed authentication provider should be evaluated before production; migrating must preserve MFA, invitation, reset, revocation, contractor scoping, and audit requirements.
@@ -64,4 +66,4 @@ Management should create these accounts using company-owned email aliases and a 
 - launch gates still disabled until required legal, financial, security, and management approvals are recorded with evidence
 
 
-`MIGRATION_DATABASE_URL` may identify a separate migration/database-owner role; if omitted, migration scripts use `DATABASE_URL`. Application runtime validation should use a lower-privilege runtime role that cannot execute schema migrations.
+`MIGRATION_DATABASE_URL` must identify the migration/database-owner role for migration execution. The migration runner fails closed when it is omitted rather than falling back to `DATABASE_URL` runtime credentials. Application runtime validation should use a lower-privilege runtime role that cannot execute schema migrations.

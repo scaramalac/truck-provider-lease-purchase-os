@@ -1,0 +1,96 @@
+diff --git a/scripts/gate-c-parameter-matrix-scan.ts b/scripts/gate-c-parameter-matrix-scan.ts
+index 16185d4f..c4f5f1dc 100644
+--- a/scripts/gate-c-parameter-matrix-scan.ts
++++ b/scripts/gate-c-parameter-matrix-scan.ts
+@@ -166,6 +166,20 @@ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>):
+       if (ts.isIdentifier(node.expression) && node.expression.text === 'eval') {
+         dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'eval' });
+       }
++      if (ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'eval') {
++        dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'property-eval' });
++      }
++      if (!ts.isIdentifier(node.expression) && !ts.isPropertyAccessExpression(node.expression)) {
++        let indirectEval = false;
++        const probe = (sub: ts.Node) => {
++          if (ts.isIdentifier(sub) && sub.text === 'eval') indirectEval = true;
++          ts.forEachChild(sub, probe);
++        };
++        probe(node.expression);
++        if (indirectEval) {
++          dynamicCodePrimitives.push({ line: lineOf(source, node.getStart(source)), primitive: 'indirect-eval' });
++        }
++      }
+       const exemptCallee = ts.isIdentifier(node.expression) && exemptCallees.has(node.expression.text);
+       if (ts.isPropertyAccessExpression(node.expression) && ts.isIdentifier(node.expression.expression) && MUTATING_ARRAY_METHODS.has(node.expression.name.text)) {
+         note(mutatedNames, node.expression.expression.text, node);
+@@ -207,6 +221,30 @@ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>):
+     ts.forEachChild(node, visit);
+   };
+   visit(source);
++  const aliasEdges = new Map<string, string>();
++  const collectAliases = (node: ts.Node) => {
++    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isIdentifier(node.initializer)) {
++      aliasEdges.set(node.name.text, node.initializer.text);
++    }
++    ts.forEachChild(node, collectAliases);
++  };
++  collectAliases(source);
++  let changed = true;
++  while (changed) {
++    changed = false;
++    for (const [alias, target] of aliasEdges) {
++      for (const map of [mutatedNames, escapedNames]) {
++        const aliasLines = map.get(alias);
++        if (!aliasLines) continue;
++        const targetLines = map.get(target) ?? [];
++        const missing = aliasLines.filter((line) => !targetLines.includes(line));
++        if (missing.length > 0) {
++          map.set(target, [...targetLines, ...missing]);
++          changed = true;
++        }
++      }
++    }
++  }
+   return { mutatedNames, escapedNames, dynamicCodePrimitives };
+ }
+ 
+diff --git a/tests/unit/gate-c-parameter-matrix.test.ts b/tests/unit/gate-c-parameter-matrix.test.ts
+index 1c366271..70c9acd3 100644
+--- a/tests/unit/gate-c-parameter-matrix.test.ts
++++ b/tests/unit/gate-c-parameter-matrix.test.ts
+@@ -242,4 +242,35 @@ describe('Gate-C arrangement parameter matrix', () => {
+     const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+     expect(kinds(violations)).toContain('dynamic_code_primitive');
+   });
++
++  it('positive control: indirect eval via sequence-expression callee fails closed', () => {
++    const root = scratchRoot((source) => source + "\n(0, eval)('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('indirect-eval');
++  });
++
++  it('positive control: globalThis.eval property-access invocation fails closed', () => {
++    const root = scratchRoot((source) => source + "\nglobalThis.eval('1');\n", ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('dynamic_code_primitive');
++  });
++
++  it('positive control: mutation through an aliased const binding fails closed on the original', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const PERMISSIONS_ALIAS = PERMISSIONS;\nPERMISSIONS_ALIAS.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('mutable_security_const');
++  });
++
++  it('positive control: transitive alias chains propagate mutation to the root binding', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const PERMISSIONS_ALIAS_ONE = PERMISSIONS;\nconst PERMISSIONS_ALIAS_TWO = PERMISSIONS_ALIAS_ONE;\nPERMISSIONS_ALIAS_TWO.splice(0, 1, 'auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('mutable_security_const');
++  });
+ });

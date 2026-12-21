@@ -1,0 +1,66 @@
+{
+ "artifactType": "server-launcher-attestation",
+ "schemaVersion": 1,
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "generatedAt": "2026-12-19T14:59:48.452Z",
+ "server": {
+  "pid": 99999999,
+  "host": "127.0.0.1",
+  "port": 4199,
+  "baseUrl": "http://127.0.0.1:4199",
+  "spawnedAt": "2026-12-19T15:00:48.452Z",
+  "buildId": "forged-decoy-build",
+  "commandLine": "node next start --hostname 127.0.0.1 --port 4199",
+  "readinessStatusAtLaunch": 200
+ },
+ "spawnEnvironmentEvidence": {
+  "controlledKeysPresentInSpawnEnv": {
+   "DATABASE_URL_SYSTEM": false,
+   "MIGRATION_DATABASE_URL": false
+  },
+  "controlledAbsenceByConstruction": true
+ },
+ "negativeStartupProbes": {
+  "executedAt": "2026-12-19T15:00:18.452Z",
+  "exitCode": 0,
+  "allPassed": true,
+  "probes": [
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "DATABASE_URL_SYSTEM",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "nonempty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   },
+   {
+    "key": "MIGRATION_DATABASE_URL",
+    "valueKind": "empty",
+    "sawGuardEvidence": true,
+    "sawReadiness": false,
+    "leakedSecret": false
+   }
+  ]
+ },
+ "toolProvenance": {
+  "git": {
+   "path": "/usr/bin/git",
+   "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+  },
+  "node": "/home/ubuntu/.nvm/versions/node/v24.22.3/bin/node",
+  "nodeVersion": "v24.22.3"
+ }
+}

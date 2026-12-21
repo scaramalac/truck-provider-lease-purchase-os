@@ -1,0 +1,31 @@
+# Compliance V5 oracle-manifest wiring currentness evidence
+generated_utc: 2026-12-17T12:25:31Z
+reviewed_head: b84ec55540c622d4fb3906a039091d4207eb3950
+
+## command 1: V5 fixture harness/helper diff since fixture canon-review head
+git diff --name-status 29b0792397e0fca6358b0bea9079cf65dec1d89a..b84ec55540c622d4fb3906a039091d4207eb3950 -- tests/helpers/v5-golden-fixtures.ts tests/unit/v5-golden-fixture-harness.test.ts scripts/validate-v5-reference-fixtures.ts
+
+
+# end command 1 output; no path lines means controlled scope unchanged/absent as required
+
+## command 2: product oracle-manifest target status
+git ls-files --error-unmatch tests/fixtures/v5/oracle-manifest.json
+
+error: pathspec 'tests/fixtures/v5/oracle-manifest.json' did not match any file(s) known to git
+Did you forget to 'git add'?
+# end command 2 output; no path lines means controlled scope unchanged/absent as required
+
+## command 3: contract-generation controlled scope diff from remediation-spec baseline
+git diff --name-status 6d23280f225b8438ed6e386be75b93fcd85ecf16..b84ec55540c622d4fb3906a039091d4207eb3950 -- lib/contracts lib/actions/legal-workflow.ts app/(authenticated)/lease-agreements legal-package lib/legal-workflow lib/finance/equipment-group.ts lib/actions/lifecycle.ts
+
+
+# end command 3 output; no path lines means controlled scope unchanged/absent as required
+
+## command 4: controlled legal-package scope diff from Illinois/V5 baseline
+git diff --name-status dff7e6a8d86a0cbadf34e51e8a36033f222a3533..b84ec55540c622d4fb3906a039091d4207eb3950 -- legal-package scripts/generate-legal-package-documents.ts scripts/validate-legal-package.ts lib/legal-package.ts tests/unit/legal-parity.test.ts
+
+
+# end command 4 output; no path lines means controlled scope unchanged/absent as required
+
+note: QA oracle-manifest wiring patch remains unlanded batch input; tests/fixtures/v5/oracle-manifest.json is absent on integration at reviewed head.
+mechanical_scan_exit: 0

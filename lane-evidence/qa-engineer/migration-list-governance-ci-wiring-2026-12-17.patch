@@ -1,0 +1,105 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index d06faeae..41acb494 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -100,6 +100,12 @@ jobs:
+       - id: migration_repeatability
+         name: Verify migration repeatability
+         run: npm run db:migrate
++      - id: migration_list_governance
++        name: Verify migration list governance
++        run: |
++          set -e
++          npm run validate:migration-list
++          node scripts/sync-migration-list.mjs --manifest .release-evidence/migration-list-sync-manifest.json
+       - id: database_seed
+         run: npm run db:seed
+         env:
+diff --git a/docs/phase12-rc-validation-plan.md b/docs/phase12-rc-validation-plan.md
+index 62a5c7fc..39cc4faa 100644
+--- a/docs/phase12-rc-validation-plan.md
++++ b/docs/phase12-rc-validation-plan.md
+@@ -118,7 +118,7 @@ These gates are partially implemented in workflow steps and partially inside the
+ | RC-D04 runtime privilege alignment | CI `align_runtime_database_access` and `verify_actor_runtime_privileges` | each lane privilege check exits 0 | any lane fails, privilege drift, or runtime fallback to migration identity |
+ | RC-D05 runtime role topology isolation | CI `verify_runtime_role_topology` | exits 0; membership/isolation matches deployment scripts | nonzero exit or unexpected membership inheritance |
+ | RC-D06 migration/runtime identity separation | audit check `MIG-002` | `pass`: migration database identity distinct from runtime identity | `fail` in production-like mode; warning prevents `RC_COMPLETE` because separation is not demonstrable |
+-| RC-D07 migration manifest/database exactness | audit check `MIG-004` | `pass`: applied migration filenames/hashes exactly match checkout manifest; no missing/unexpected/mismatched rows | any mismatch or missing `schema_migrations` evidence |
++| RC-D07 migration manifest/database exactness | CI `migration_list_governance` plus audit check `MIG-004` | `pass`: dynamic migration reconciliation control remains present; migration filename governance accepts the chain; applied migration filenames/hashes exactly match checkout manifest; no missing/unexpected/mismatched rows | static-list drift, planner/generator rejection, any mismatch, or missing `schema_migrations` evidence |
+ | RC-D08 migration numbering governance | audit check `MIG-001` | for `RC_COMPLETE`, `pass`: no duplicate prefixes, nonstandard filenames, or missing sequence numbers | warning is a disclosed blocker, not silent acceptance |
+ | RC-D09 migration approval/lock/external history | audit check `MIG-003` | for `RC_COMPLETE`, control implemented and pass | current warning remains release-completion blocker |
+ | RC-D10 forced RLS critical tables | audit check `SEC-001` plus runtime conformance | `pass`: required tenant-isolated tables exist and RLS enabled/forced; runtime probes produce zero-row/denied outcomes where required | missing table/RLS disabled/vacuous probe/unexpected visibility |
+@@ -162,7 +162,7 @@ These gates are partially implemented in workflow steps and partially inside the
+ 
+ The audit's workflow-outcome evaluator requires successful outcomes for these same-job steps:
+ 
+-`checkout`, `setup_node`, `npm_ci`, `npm_audit`, `secret_scan`, `host_absolute_path_scan`, `create_ci_database_roles`, `configure_ci_environment`, `provision_runtime_actor_roles`, `database_migrations`, `migration_repeatability`, `database_seed`, `backup_restore_verification`, `backup_restore_evidence_upload`, `align_runtime_database_access`, `verify_runtime_role_topology`, `verify_actor_runtime_privileges`, `runtime_conformance_scratch`, `gate_c_scan`, `lint`, `public_export`, `typecheck`, `legal_validation`, `phase12_validation`, `unit_tests`, `cut_auth_suite`, `build`, `frontend_performance`, `request_server_environment_probe`, `request_server_environment_attestation`, `request_server_environment_attestation_upload`, `playwright_install`, `e2e_tests`, `lifecycle_simulation`, `synthetic_lifecycle_evidence_upload`, `performance_smoke`, `performance_smoke_evidence_upload`, `audit_chain`, `integration_contracts`.
++`checkout`, `setup_node`, `npm_ci`, `npm_audit`, `secret_scan`, `host_absolute_path_scan`, `create_ci_database_roles`, `configure_ci_environment`, `provision_runtime_actor_roles`, `database_migrations`, `migration_repeatability`, `migration_list_governance`, `database_seed`, `backup_restore_verification`, `backup_restore_evidence_upload`, `align_runtime_database_access`, `verify_runtime_role_topology`, `verify_actor_runtime_privileges`, `runtime_conformance_scratch`, `gate_c_scan`, `lint`, `public_export`, `typecheck`, `legal_validation`, `phase12_validation`, `unit_tests`, `cut_auth_suite`, `build`, `frontend_performance`, `request_server_environment_probe`, `request_server_environment_attestation`, `request_server_environment_attestation_upload`, `playwright_install`, `e2e_tests`, `lifecycle_simulation`, `synthetic_lifecycle_evidence_upload`, `performance_smoke`, `performance_smoke_evidence_upload`, `audit_chain`, `integration_contracts`.
+ 
+ Pass: every listed step outcome is exactly `success`. Fail: any missing, skipped, failed, cancelled, or unreported outcome. Warning outside CI is non-authoritative. `lib/release-workflow-outcomes.ts` must match this list exactly; an implementation omission is a nonconforming evaluator, not a relaxation of this plan. Self-referential capture/audit/upload steps cannot be required inside the captured outcome set unless the capture mechanism is redesigned and independently verified.
+ 
+diff --git a/lib/integrated-validation-manifest.ts b/lib/integrated-validation-manifest.ts
+index 99207d17..ff125256 100644
+--- a/lib/integrated-validation-manifest.ts
++++ b/lib/integrated-validation-manifest.ts
+@@ -68,7 +68,7 @@ export const INTEGRATED_PROBES: readonly IntegratedProbeDefinition[] = Object.fr
+   { id: 'signature-webhook-intake-isolation', class: 'legal-signature-security', required: true, requiresNegativeControl: true, artifactKey: 'signatureWebhookIntakeIsolation', existingCoverage: Object.freeze([]) },
+   { id: 'signature-execution-boundary', class: 'legal-signature-security', required: true, requiresNegativeControl: true, artifactKey: 'signatureExecutionBoundary', existingCoverage: Object.freeze([]) },
+   { id: 'integration-merge-composition-reconciliation', class: 'provenance/composition', required: true, requiresNegativeControl: false, artifactKey: 'integrationMergeCompositionReconciliation', existingCoverage: Object.freeze([]) },
+-  { id: 'migration-dynamic-manifest-governance', class: 'migration', required: true, requiresNegativeControl: true, artifactKey: 'migrationDynamicManifestGovernance', existingCoverage: Object.freeze([]) },
++  { id: 'migration-dynamic-manifest-governance', class: 'migration', required: true, requiresNegativeControl: true, artifactKey: 'migrationDynamicManifestGovernance', existingCoverage: Object.freeze(['tests/unit/migration-list-sync.test.ts', 'tests/unit/database-foundation.test.ts']) },
+   { id: 'migration-renumber-preservation', class: 'migration', required: true, requiresNegativeControl: true, artifactKey: 'migrationRenumberPreservation', existingCoverage: Object.freeze([]) },
+   { id: 'migration-immutability-hash-lineage', class: 'schema-integrity', required: true, requiresNegativeControl: true, artifactKey: 'migrationImmutabilityHashLineage', existingCoverage: Object.freeze([]) },
+   { id: 'product-evidence-surface-separation', class: 'provenance/surface', required: true, requiresNegativeControl: false, artifactKey: 'productEvidenceSurfaceSeparation', existingCoverage: Object.freeze([]) },
+diff --git a/lib/release-workflow-outcomes.ts b/lib/release-workflow-outcomes.ts
+index 9192c837..a7759e12 100644
+--- a/lib/release-workflow-outcomes.ts
++++ b/lib/release-workflow-outcomes.ts
+@@ -12,6 +12,7 @@ export const requiredCiOutcomeSteps = [
+   'provision_runtime_actor_roles',
+   'database_migrations',
+   'migration_repeatability',
++  'migration_list_governance',
+   'database_seed',
+   'backup_restore_verification',
+   'backup_restore_evidence_upload',
+diff --git a/scripts/release-candidate-audit.ts b/scripts/release-candidate-audit.ts
+index 8999e2bf..dc362a89 100644
+--- a/scripts/release-candidate-audit.ts
++++ b/scripts/release-candidate-audit.ts
+@@ -198,6 +198,7 @@ async function publicArtifactInputPaths() {
+     '.simulation-evidence/synthetic-lifecycle-evidence.json',
+     '.performance-evidence/performance-smoke.json',
+     '.release-evidence/workflow-step-outcomes.json',
++    '.release-evidence/migration-list-sync-manifest.json',
+     '.release-evidence/auth-cut-results.json',
+     '.release-evidence/integration-contracts.json',
+     '.runtime-conformance/current/scratch-run-summary.json',
+@@ -816,6 +817,7 @@ async function main() {
+     'phase12-release-candidate-audit.json',
+     'phase12-release-candidate-audit.md',
+     'migration-manifest.json',
++    'migration-list-sync-manifest.json',
+     'functional-route-coverage.json',
+     'workflow-step-outcomes.json',
+     'auth-cut-results.json',
+diff --git a/tests/unit/phase12-traceability.test.ts b/tests/unit/phase12-traceability.test.ts
+index a27587f7..08120cda 100644
+--- a/tests/unit/phase12-traceability.test.ts
++++ b/tests/unit/phase12-traceability.test.ts
+@@ -77,6 +77,8 @@ describe('Phase 12 consolidated requirements traceability', () => {
+     expect(ci).toContain('npm run test:runtime-conformance-scratch');
+     expect(ci).toContain('npm run scan:gate-c -- --implementation-commit "$GATE_C_IMPLEMENTATION_COMMIT" --out .gate-c-evidence/gate-c-report.json');
+     expect(ci).toContain('npm run validate:gate-c-scan');
++    expect(ci).toContain('npm run validate:migration-list');
++    expect(ci.indexOf('node scripts/sync-migration-list.mjs --manifest .release-evidence/migration-list-sync-manifest.json')).toBeGreaterThan(ci.indexOf('npm run validate:migration-list'));
+     expect(ci).toContain('node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100');
+     expect(ci).toContain('npm run test:frontend-performance');
+     const plan = readFileSync('docs/phase12-rc-validation-plan.md', 'utf8');
+@@ -93,6 +95,7 @@ describe('Phase 12 consolidated requirements traceability', () => {
+       'runtime-conformance-negative-control.json',
+       'gate-c-report.json',
+       'gate-c-summary.json',
++      'migration-list-sync-manifest.json',
+       'frontend-performance.json'
+     ]) {
+       expect(source).toContain(`'${artifactName}'`);

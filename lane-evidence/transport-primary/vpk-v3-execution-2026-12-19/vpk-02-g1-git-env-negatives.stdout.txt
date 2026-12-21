@@ -1,0 +1,5 @@
+PASS G1-A GIT_CONFIG untracked-suppression cannot green-shape checkout-clean — witness=false rc=0
+PASS G1-B GIT_CONFIG autocrlf fabrication cannot falsify measured config — configValue=false rc=0
+PASS G1-C inherited GIT_DIR cannot redirect measurement to foreign repo — measured=de97c460 fixture=de97c460 foreign=0f4ec78a rc=0
+PASS G1-D missing explicit git executable refuses — rc=2
+VPK-02: 4 pass, 0 fail

@@ -17,7 +17,6 @@ type SimulatorState = {
   equipment_auction_discount_percent: number;
   equipment_auction_purchase_price: number;
   equipment_reconditioning_repairs_cost: number;
-  equipment_contractor_selling_price: number;
   equipment_financing_down_payment: number;
   equipment_financing_term_months: number;
   equipment_financing_weekly_installment: number;
@@ -41,7 +40,6 @@ const controls: { key: keyof SimulatorState; label: string; min: number; max: nu
   { key: 'equipment_auction_discount_percent', unit: 'percent', label: 'Auction discount %', min: 0, max: 50, step: 1, group: 'Acquisition' },
   { key: 'equipment_auction_purchase_price', unit: 'currency', label: 'Auction price (0=derive)', min: 0, max: 90000, step: 500, group: 'Acquisition' },
   { key: 'equipment_reconditioning_repairs_cost', unit: 'currency', label: 'Reconditioning cost', min: 0, max: 15000, step: 250, group: 'Acquisition' },
-  { key: 'equipment_contractor_selling_price', unit: 'currency', label: 'Contractor selling price', min: 30000, max: 90000, step: 500, group: 'Acquisition' },
   { key: 'equipment_financing_down_payment', unit: 'currency', label: 'Down payment', min: 0, max: 20000, step: 100, group: 'Financing' },
   { key: 'equipment_financing_term_months', unit: 'months', label: 'Term months', min: 12, max: 36, step: 6, group: 'Financing' },
   { key: 'equipment_financing_weekly_installment', unit: 'currency', label: 'Weekly installment', min: 0, max: 1000, step: 5, group: 'Financing' },
@@ -77,7 +75,6 @@ export function EquipmentCapitalSimulator() {
     equipment_auction_discount_percent: DEFAULT_FINANCIAL_INPUTS.equipment_auction_discount_percent,
     equipment_auction_purchase_price: DEFAULT_FINANCIAL_INPUTS.equipment_auction_purchase_price,
     equipment_reconditioning_repairs_cost: DEFAULT_FINANCIAL_INPUTS.equipment_reconditioning_repairs_cost,
-    equipment_contractor_selling_price: DEFAULT_FINANCIAL_INPUTS.equipment_contractor_selling_price,
     equipment_financing_down_payment: DEFAULT_FINANCIAL_INPUTS.equipment_financing_down_payment,
     equipment_financing_term_months: DEFAULT_FINANCIAL_INPUTS.equipment_financing_term_months,
     equipment_financing_weekly_installment: DEFAULT_FINANCIAL_INPUTS.equipment_financing_weekly_installment,
@@ -130,7 +127,7 @@ export function EquipmentCapitalSimulator() {
   }
 
   return <div className="space-y-5">
-    <div className="rounded-2xl border border-warning/40 bg-warning/10 p-4 text-sm text-foreground"><strong>Synthetic capital deployment simulator.</strong> Inputs are modeling assumptions only. They do not approve financing terms, activate funding, purchase equipment, alter contracts, or use contractor escrow/reserve funds.</div>
+    <div className="rounded-2xl border border-warning/40 bg-warning/10 p-4 text-sm text-foreground"><strong>Synthetic capital deployment simulator.</strong> Inputs are modeling assumptions only. They do not approve financing terms, activate funding, purchase equipment, alter contracts, or use contractor escrow/reserve funds. Equipment cash price is derived from documented vehicle purchase cost plus documented pre-sale reconditioning cost plus the fixed 25 percent program markup; the markup percentage is not editable.</div>
     {projectionResult.error ? <div role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 p-4 text-sm text-foreground"><strong>Invalid simulator assumption.</strong> {projectionResult.error}. Choose a supported value to resume the projection; unsupported intermediate input is not treated as a valid financing term.</div> : null}
     <div className="grid gap-3 lg:grid-cols-3">
       {groups.map(({ group, controls: groupControls }) => <section key={group} className="rounded-2xl border border-border bg-panel/40 p-4"><h3 className="text-sm font-bold tracking-tight">{group}</h3><div className="mt-3 space-y-3">{groupControls.map((control) => <label key={control.key} className="block text-xs font-medium"><span className="mb-1 flex items-center justify-between gap-2"><span>{control.label}</span><span className="text-muted">{displayControlValue(state[control.key], control.unit)}</span></span><input aria-label={`${control.label} simulator slider`} className="w-full accent-blue-600" type="range" min={control.min} max={control.max} step={control.step} value={state[control.key]} onChange={(event) => update(control.key, Number(event.target.value))} /><input aria-label={`${control.label} simulator numeric input`} className={inputClass} type="number" min={control.min} max={control.max} step={control.step} value={state[control.key]} onChange={(event) => update(control.key, Number(event.target.value))} /></label>)}</div></section>)}

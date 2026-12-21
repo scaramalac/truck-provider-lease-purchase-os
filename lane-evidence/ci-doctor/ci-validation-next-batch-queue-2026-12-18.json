@@ -1,0 +1,103 @@
+{
+ "schema": "ci-doctor/ci-validation-next-batch-queue/v1",
+ "generatedAt": "2026-12-18T12:38:00Z",
+ "author": "ci-doctor",
+ "status": "routing-composition-input-no-landing-authorization",
+ "base": {
+  "canonAssessedThrough": "6facdc45",
+  "productPin": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "freezePosture": "hard freeze; off-branch/staging-batch work only"
+ },
+ "textualComposabilityProbe": {
+  "method": "temporary git index; sequential git -c core.autocrlf=false apply --cached at current canon index",
+  "order": [
+   "backup-artifact-upload-hidden-v1.patch",
+   "evidence-dependency-entrypoint-fileurl-v1.patch",
+   "db-pool-cli-exit-cleanup-v1.patch",
+   "evidence-artifact-size-scan-lstree-batch-v1.patch",
+   "evidence-artifact-cigate-exact-object-exception-v1.patch"
+  ],
+  "result": "all-five-applied-textually",
+  "boundary": "textual composability only; not combined behavioral validation",
+  "windowsCaveat": "working-tree apply checks may false-fail from CRLF; use canon/index bytes or core.autocrlf=false"
+ },
+ "recommendedImmediateSequence": [
+  "CTO decision on run-1 exact-object exception versus alternative disposition",
+  "second independent review of ls-tree scanner-performance patch",
+  "independent reviews of backup upload, entrypoint, and db-pool cleanup patches",
+  "emitter v5 repair and fresh non-repairer adversarial review",
+  "off-branch compact CI-gate schema v3 implementation with positive controls",
+  "single next validation-infrastructure staging batch only after required dual PASSes and CTO authorization"
+ ],
+ "nonAuthorizations": [
+  "no product/test/scripts/docs/evidence mutation",
+  "no exact-object exception approval",
+  "no CIG-004 semantic decision",
+  "no run-2 authorization"
+ ],
+ "queueAPatchReadyHygiene": [
+  {
+   "item": "evidence-artifact ls-tree batch performance",
+   "patch": "lane-evidence/ci-doctor/evidence-artifact-size-scan-lstree-batch-v1.patch",
+   "sha256": "31630f8b788f42c747f6a4e1e03a0fa5c71e84151315afb486814942bb450136",
+   "status": "one independent PASS from code-health e18e0c09; 10s vs 219s; byte-identical failure output",
+   "nextAction": "second non-author independent PASS then next batch"
+  },
+  {
+   "item": "backup artifact upload hidden/no-files hardening",
+   "patch": "lane-evidence/ci-doctor/backup-artifact-upload-hidden-v1.patch",
+   "sha256": "9398fff8f516edd66e43de948cef8ff6353139f455aed772520369639814d418",
+   "status": "patch-ready; no independent review found",
+   "nextAction": "independent review"
+  },
+  {
+   "item": "evidence-dependency entrypoint fileURL normalization",
+   "patch": "lane-evidence/ci-doctor/evidence-dependency-entrypoint-fileurl-v1.patch",
+   "sha256": "82305e77285d11bcde391885b62d41a69be13fa0b9aa9cfd793c985848c947b9",
+   "status": "patch-ready; no independent review found",
+   "nextAction": "independent review"
+  },
+  {
+   "item": "pooled CLI exit-tail cleanup",
+   "patch": "lane-evidence/ci-doctor/db-pool-cli-exit-cleanup-v1.patch",
+   "sha256": "a8172759839a8697d6a6603c76e460f9b978e55d20c5705a3414e99b9185c437",
+   "status": "patch-ready with type/lint/focused/stress evidence; no independent review found",
+   "nextAction": "independent review; post-landing CI timing comparison"
+  }
+ ],
+ "queueBGovernanceContingent": {
+  "item": "run-1 ci-gate exact-object scanner exception",
+  "patch": "lane-evidence/ci-doctor/evidence-artifact-cigate-exact-object-exception-v1.patch",
+  "sha256": "a3933ec1dfb42dc5db6bfed97cfda9521630a56a6acc6e465033146a66ade8d2",
+  "targetArtifactSha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+  "targetArtifactBytes": 570849,
+  "status": "mechanically exact and independently verified readiness; CTO policy decision required",
+  "effectBoundary": "only disposition that clears existing historical-object scan red; v3 schema prevents recurrence but does not clear it"
+ },
+ "queueCSchemaImplementation": {
+  "specificationCommit": "a1f8cdb0",
+  "specification": "lane-evidence/ci-doctor/cigate-evidence-compact-schema-v3-specification-2026-12-18.md",
+  "status": "implementation-ready specification; no patch yet",
+  "requiredImplementation": [
+   "version-aware phase12-ci-gate-evidence/v3 parser with v2.1 read-only compatibility",
+   "remove cumulativeDiffFiles from new artifacts",
+   "canonical indent-1 serialization end-to-end",
+   "500000-byte pre-publication fail-closed budget",
+   "byte-exact collector-output package copying",
+   "dynamic validator-checked ciGateLinkage.schema transcription",
+   "specified positive-control matrix"
+  ],
+  "cig004Boundary": "semantic-neutral storage schema; coordinate overlapping evaluator files but do not preempt CTO diff-semantics decision"
+ },
+ "queueDRun2Blocker": {
+  "item": "environment-attestation emitter v4",
+  "reviewCommit": "6facdc45",
+  "verdict": "FAIL for binding reliance",
+  "blockingFindings": [
+   "creation-after-claimed-spawn emits green readiness-200 and false consistentWithLauncherSpawn true",
+   "nonexistent different-path git provenance with zero hash emits green",
+   "EA-C21 green-emission control label untruthful"
+  ],
+  "batchBoundary": "harness lives in lane-evidence, outside frozen product batch, but remains immediate A4 run-2 blocker"
+ }
+}

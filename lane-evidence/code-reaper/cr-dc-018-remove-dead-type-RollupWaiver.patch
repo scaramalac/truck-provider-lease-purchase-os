@@ -1,0 +1,27 @@
+diff --git a/lib/rc-g24-uat-rollup.ts b/lib/rc-g24-uat-rollup.ts
+index 3bef4fea..90f39aa3 100644
+--- a/lib/rc-g24-uat-rollup.ts
++++ b/lib/rc-g24-uat-rollup.ts
+@@ -131,22 +131,6 @@ export interface ScriptRecord {
+   productionApprovalClaimsPresent: false;
+ }
+ 
+-export interface RollupWaiver {
+-  waiverId: string;
+-  scriptId: string;
+-  stepIds: string[];
+-  failureClass: 'cosmetic' | 'evidence_critical' | 'operational_blocking' | 'legal_boundary_critical';
+-  authorityName: string;
+-  authorityRole: string;
+-  decisionArtifactRef: ArtifactRef;
+-  exactScope: string;
+-  rationale: string;
+-  compensatingControls: string[];
+-  expiry: string;
+-  appliesToCommit: string;
+-  productionInferenceForbidden: true;
+-}
+-
+ // ---------- expected inventory ----------
+ 
+ export const GLOBAL_SCRIPT_IDS: readonly string[] = Object.freeze(

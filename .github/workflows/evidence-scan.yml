@@ -1,0 +1,28 @@
+name: evidence-scan
+
+on:
+  push:
+    paths:
+      - 'lane-evidence/**'
+      - 'docs/**'
+      - '**.md'
+
+concurrency:
+  group: evidence-scan-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run scan:secrets
+      - run: npm run scan:host-paths
+      - run: npm run scan:evidence-artifacts
+      - run: npm run scan:ci-concurrency
+      - run: npm run scan:uat-harness

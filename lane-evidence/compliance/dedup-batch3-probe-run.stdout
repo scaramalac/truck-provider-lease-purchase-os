@@ -1,0 +1,51 @@
+PASS seven-name provider union
+PASS webhook-auth capability typed on adapter interface
+PASS synthetic adapter declares synthetic_hmac_sha256
+PASS deterministic envelope-id from idempotency key
+PASS process-local Map storage
+PASS service envelope creation surface
+PASS service embedded sessions surface
+PASS service webhook intake surface
+PASS service tamper quarantine surface
+PASS service reconciliation evidence
+PASS migration 0111 exists
+PASS migration 0112 exists
+PASS migration 0113 exists
+PASS migration 0117 exists
+PASS migration 0135 exists
+PASS migration 0137 exists
+PASS migration 0155 exists
+PASS webhook entrypoint exists
+PASS test file exists: signature-provider
+PASS test file exists: signature-service
+PASS test file exists: signature-webhook-control-plane
+PASS test file exists: signature-webhook-hardening
+PASS test file exists: legal-lifecycle-operations
+PASS terminal regression prevention test credited
+PASS register provider BoldSign
+PASS register provider Dropbox Sign
+PASS register provider SignNow
+PASS register provider PandaDoc
+PASS register provider DocuSign
+PASS register provider Adobe Acrobat Sign
+PASS register dated 2026-12-12
+PASS BoldSign transparent candidate caveat
+PASS PandaDoc webhook retry limitation
+PASS DocuSign custom pricing flag
+PASS seven decision controls
+PASS no automated register coverage in tests
+PASS P11-010 impl verbatim
+PASS P11-010 evidence verbatim
+PASS P11-010 status verbatim
+PASS P11-010 col6 five files exactly
+PASS P11-010 actual classification Implemented-but-not-independently-verified
+PASS P11-010 CL-DOC-R1 reverse recurrence
+PASS P11-011 impl verbatim
+PASS P11-011 evidence verbatim
+PASS P11-011 status verbatim
+PASS P11-011 col6 honest zero-coverage entry
+PASS P11-011 actual classification Partially implemented
+PASS P11-011 CL-DOC-R1 forward recurrence
+PASS P11-011 residual 14 rows
+PASS P11-011 residual enumeration exact
+50/50 PASS

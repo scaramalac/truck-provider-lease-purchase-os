@@ -1,0 +1,24 @@
+probe_started=2026-12-18T19:47:04Z
+repo_head=d10abec5792826a5003070551bd8b48d52cc5f70
+canonical_target=lane-evidence/atlas/uat-execution/harness/gen-freeze-env.sh
+canonical_target_sha256_expected=191733a1e520353766eca5087124437efcc5d4edae82e99b9cca88d22bc5628a
+executed_copy_sha256=191733a1e520353766eca5087124437efcc5d4edae82e99b9cca88d22bc5628a
+PASS T6-A adversarial metachar env sourcing byte-exact/zero-execution
+PASS T6-B1 generated env uuid->db-runtag->output-runtag composition exact
+PASS T6-B2 journal genesis preserves same runUuid/pin/db identity
+PASS T6-C1 posix inside-repo spelling refuses
+PASS T6-C2 drive-letter inside-repo spelling refuses
+PASS T6-C3 uppercase drive-letter inside-repo spelling refuses
+PASS T6-C4 extended-length inside-repo spelling refuses
+PASS T6-C5 UNC spelling refuses
+PASS T6-C6 backslash extended-length spelling refuses
+PASS T6-C7 relative outside root emitted canonical-absolute/cwd-independent
+PASS T6-D legitimate posix/drive/relative outside spellings accepted
+PASS T6-E1 live driver preflight accepts canonical composition shape
+PASS T6-E2 live driver preflight accepts genuine legacy sha-prefix shape
+PASS T6-E3 live driver preflight refuses wrong runtag
+PASS T6-E4 live driver preflight refuses wrong compositional pin
+PASS T6-E5 live driver preflight refuses legacy non-prefix
+probe_finished=2026-12-18T19:51:25Z
+16/16 probes pass
+scratch_preserved_for_forensics=/tmp/tmp.ilqJfvSaCC

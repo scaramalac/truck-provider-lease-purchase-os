@@ -1,0 +1,39 @@
+
+> truck-provider-lease-purchase-os@0.1.0 dev
+> next dev -p 3110
+
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3110
+- Network:       http://192.168.1.211:3110
+- Environments: .env
+✓ Ready in 23.3s
+✓ Running next.config.ts took 1675ms
+- Experiments (use with caution):
+  · serverActions
+
+○ Compiling /login ...
+ GET /login 200 in 9.4s (next.js: 5.6s, proxy.ts: 17ms, application-code: 3.8s)
+ GET /login 200 in 1440ms (next.js: 386ms, proxy.ts: 10ms, application-code: 1044ms)
+ GET /login 200 in 676ms (next.js: 55ms, proxy.ts: 8ms, application-code: 613ms)
+⚠ Blocked cross-origin request to Next.js dev resource /_next/hmr from "127.0.0.1".
+Cross-origin access to Next.js dev resources is blocked by default for safety.
+
+To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+
+// next.config.js
+module.exports = {
+  allowedDevOrigins: ['127.0.0.1'],
+}
+
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ POST /login 303 in 2.5s (next.js: 37ms, proxy.ts: 13ms, application-code: 2.5s)
+○ Compiling /mfa-setup ...
+ GET /mfa-setup 200 in 7.1s (next.js: 6.0s, proxy.ts: 15ms, application-code: 1064ms)
+ POST /mfa-setup 303 in 1930ms (next.js: 106ms, proxy.ts: 10ms, application-code: 1815ms)
+ GET /mfa-setup 200 in 1315ms (next.js: 24ms, proxy.ts: 10ms, application-code: 1280ms)
+ POST /mfa-setup 303 in 1521ms (next.js: 430ms, proxy.ts: 10ms, application-code: 1081ms)
+○ Compiling /dashboard ...
+ GET /dashboard 200 in 25.1s (next.js: 16.8s, proxy.ts: 9ms, application-code: 8.3s)
+ GET /dashboard 200 in 11.2s (next.js: 376ms, proxy.ts: 35ms, application-code: 10.8s)
+ GET /dashboard 200 in 5.9s (next.js: 130ms, proxy.ts: 9ms, application-code: 5.7s)
+ GET /dashboard 200 in 4.2s (next.js: 42ms, proxy.ts: 9ms, application-code: 4.1s)

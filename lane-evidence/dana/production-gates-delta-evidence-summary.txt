@@ -1,0 +1,26 @@
+DANA production-approval-gates traceability delta evidence summary
+Generated: 2026-12-19T05:34:00Z
+Evidence HEAD: 7fbca1cb8f4ea98cb56087a084e04b18ad8b8b42
+Scope: P11-035 Production approval gates row in docs/PHASE11_REQUIREMENTS_TRACEABILITY.md and docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+
+Rows verified:
+- Phase 11 markdown row length 2751 bytes, sha256 b7ca90ac44e4dec3a730781a910df28ba168d2447c4082a1291f9d5f7e26d5de
+- Phase 12 CSV row length 4051 bytes, sha256 2fd3a6ad2f056843f235b9f3c775254706ebd5b6beb3b3ecf7bfd37250628a92
+
+Executed results:
+- Positive/static probe: PASS, 7/7 groups, 75/75 controls; 684 implementation files scanned; zero productionActivation/writeback-true hits; zero all-four-domain unlock test files; zero provider/security approval-artifact test files.
+- Pure integration provider contracts Vitest: PASS, 1/1 file, 43/43 tests.
+- Traceability Vitest (phase11 legal manifest + phase12 traceability): PASS, 2/2 files, 31/31 tests.
+- TypeScript typecheck: PASS.
+- Migration-list validation: PASS, 244 migrations synchronized.
+- Phase 12 structural validation: PASS, 175 requirements.
+- DB-dependent database-foundation/lifecycle-idempotency/auth-production-isolation attempt: INCONCLUSIVE, 47 failed / 3 passed / 3 files. All 47 failures are environment-before-assertion failures caused by missing local DATABASE_URL/AUTH_SECRET/MIGRATION_DATABASE_URL estate; this is not a product assertion failure.
+
+Verdict summary:
+P11-035 is corroborated as written in bounded static/pure scope. Legal production authorization is schema-hard-disabled, artifact-backed multi-domain launch gates exist for enumerated non-synthetic consequential writes, /compliance implements permission-separated evidence-backed approval submission with exact-retry deduplication, mock providers remain development-only/no-writeback, and no positive artifact-complete production unlock test is present under the bounded inventory. This corroborates traceability only; it is not production readiness, not runtime certification, and causes no CO01-CO20 matrix upgrade.
+
+Precision observations that do not defeat the row:
+- The contractor gate is implemented at activation (contractors.status='active') through the production_enrollment gate; 'enrollment' is shorthand for that consequential activation boundary.
+- Escrow launch-gate branches cover contribution/deposit and principal disbursement/deduction/refund/withdrawal transaction types; interest/reversal/correction types are outside those named launch-gate branches.
+- The contract-execution negative test is a combined missing-counsel/missing-launch-gate negative. Because counsel approval is absent and the counsel check precedes the launch-gate check, it does not isolate the launch-gate branch.
+- Migration 0116 is the current composite restoration of ancillary activation controls and explicitly retains the Phase 11 legal-execution authorization gate introduced in 0114.

@@ -1,0 +1,42 @@
+{
+  "artifact": "g14-derivation-crlf-refusal-validation-2026-12-18",
+  "validatedAt": "2026-12-18T11:58:00Z",
+  "baseCommit": "8f7763fb8f90152dbb531dfe0e902b293e44a9fd",
+  "patch": {
+    "file": "lane-evidence/qa-engineer/g14-derivation-crlf-refusal-corrective-2026-12-18.patch",
+    "sha256": "b3b34791ef56bf1cb31999e3910f4e8529e51c7797484054dd050ed643793d3f",
+    "bytes": 7336,
+    "crBytes": 0,
+    "applyCheck": "pass-against-pristine-head",
+    "surfaces": [
+      "lib/rc-g24-g14-applicability.ts",
+      "tests/unit/rc-g24-uat-rollup.test.ts"
+    ],
+    "insertions": 70,
+    "deletions": 11
+  },
+  "prePatchEmpiricalBaseline": {
+    "host": "windows autocrlf=true, eg-meta.json working-tree carries 310 CR bytes vs 0 in blob",
+    "positiveControlsPrePatch": "FAIL on this host \u2014 byte-exact rederivation mismatches canonical artifact with misattributed error (stale/drifted/substituted); verified by stashing patch and re-running: a valid on-disk freeze package exits 0 / correct cross-reference positive control both red on pristine HEAD bytes",
+    "interpretation": "HV-3 consequence worse than documented in audit: the RT-G24V-01 positive control surface is host-dependent today \u2014 green on Linux CI, red on Windows CRLF checkouts, with wrong-cause error attribution"
+  },
+  "postPatchValidation": {
+    "focusedVitest": "56/56 pass on the same CRLF Windows host (was 52/55 with 3 host-dependent failures)",
+    "newControls": [
+      "lib negative: CRLF eg-meta refuses, errors[0] contains CR byte, no hash emitted",
+      "lib negative: CRLF canon refuses identically",
+      "cli negative: CR-contaminated eg-meta through real validator CLI exits 2 with exact CR attribution"
+    ],
+    "typecheck": "tsc --noEmit exit 0, empty log",
+    "focusedEslint": "exit 0, empty log",
+    "nonRegression": "byte-exact reproduction of committed g14-applicability.json from canonical LF blob inputs: 5,865 bytes identical",
+    "hostIndependence": "positive CLI controls now materialize canonical-LF fixture copies per test \u2014 suite outcome invariant to checkout EOL state"
+  },
+  "designChoice": {
+    "selected": "refuse-on-CR (fail-closed) before any hashing/parsing",
+    "alternativeConsidered": "silent CRLF-to-LF normalization",
+    "rationale": "fleet-ratified mitigation doctrine is blob-byte extraction rather than working-tree trust; silent normalization would let procedural provenance violations pass invisibly \u2014 the exact hidden-provenance class of the alva measurement erratum. Refusal converts hidden provenance error into explicit operator procedure. The alternative remains available to the batch owner by trivial amendment if doctrine prefers normalization."
+  },
+  "boundary": "patch is batch input only; nothing product-side landed; no freeze bypass; composes with atlas validator-invocation machinery which already extracts blob bytes procedurally \u2014 this patch converts that procedure into structural machine enforcement",
+  "authorizesNothing": true
+}

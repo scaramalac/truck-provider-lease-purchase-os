@@ -1,0 +1,43 @@
+{
+  "generatedUtc": "2026-12-18T06:23:29.251Z",
+  "gitHead": "39b73dc3d46174f3512040cfa2559487fa05e9dc",
+  "scope": "pure local CO06-adjacent KPI/performance-control primitives; no DB-backed KPI, evidence UX, autonomous runtime, recipe, entitlement, or partner workflow certified",
+  "positiveControls": {
+    "kpiPeriodControls": {
+      "validMonthlyAccepted": true,
+      "incompleteMonthRejected": true,
+      "validQuarterAccepted": true,
+      "invalidQuarterRejected": true,
+      "validYearToDateAccepted": true,
+      "wrongYearToDateStartRejected": true,
+      "reversedPeriodRejected": true,
+      "pass": true
+    },
+    "scoringControls": {
+      "defaultPolicyValid": true,
+      "weightsTotalExactly100": true,
+      "regressionRawExact": true,
+      "regressionGradeExact": true,
+      "safetyRawBeforeCeilingExact": true,
+      "safetyCeilingAppliedExact": true,
+      "safetyReviewRequired": true,
+      "sparseCoverageInsufficient": true,
+      "disputedNotStandard": true,
+      "missingDataRulePresent": true,
+      "prohibitedUseRulePresent": true,
+      "pass": true
+    },
+    "exposureControls": {
+      "adverseRateExact": true,
+      "exposureNormalizationExact": true,
+      "missingMetricWithheld": true,
+      "pass": true
+    },
+    "determinismControls": {
+      "stableHashKeyOrderIndependent": true,
+      "stableHashShape": true,
+      "pass": true
+    }
+  },
+  "pass": true
+}

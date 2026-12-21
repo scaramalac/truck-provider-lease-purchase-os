@@ -1,0 +1,16 @@
+{
+  "schema": "ci-doctor/cigate-schema-v3-run2-generation-critical-path/v1",
+  "generatedAtUtc": "2026-12-18T15:34:00Z",
+  "canonAtWriting": "5994780770925ca288c3bde2b39692fe80fcdca2",
+  "status": "routing-escalation-only",
+  "implementationPatchSha256": "dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20",
+  "hardeningPatchSha256": "6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d",
+  "reviewState": "first independent PASS only; second non-author PASS and CTO batch authorization missing",
+  "criticalFact": "v3 must land before run-2 CI-gate artifact generation because byte-copy doctrine makes post-hoc transformation invalid as collector output",
+  "requestedRouting": [
+    "expedited second review plus minimal authorized batch",
+    "explicit v2.1 storage-shape acceptance",
+    "hold at member production pending disposition"
+  ],
+  "authorizesNothing": true
+}

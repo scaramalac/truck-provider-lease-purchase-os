@@ -1,0 +1,36 @@
+{
+  "artifactType": "server-launcher-attestation",
+  "schemaVersion": 1,
+  "commitSha": "44658329b019cfb9b0ccd2137c7e2bd2a9dbd0b0",
+  "server": {
+    "pid": 1064,
+    "host": "127.0.0.1",
+    "port": 3110,
+    "baseUrl": "http://127.0.0.1:3110",
+    "spawnedAt": "2026-12-18T11:08:17.930Z",
+    "buildId": "forged-decoy-build",
+    "commandLine": "decoy token carrier — not a next server",
+    "readinessStatusAtLaunch": 200
+  },
+  "spawnEnvironmentEvidence": {
+    "controlledKeysPresentInSpawnEnv": {
+      "DATABASE_URL_SYSTEM": false,
+      "MIGRATION_DATABASE_URL": false
+    },
+    "controlledAbsenceByConstruction": true
+  },
+  "negativeStartupProbes": {
+    "executedAt": "2026-12-18T11:08:17.931Z",
+    "exitCode": 0,
+    "allPassed": true,
+    "probes": [
+      {
+        "key": "DATABASE_URL_SYSTEM",
+        "valueKind": "nonempty",
+        "sawGuardEvidence": true,
+        "sawReadiness": false,
+        "leakedSecret": false
+      }
+    ]
+  }
+}

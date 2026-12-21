@@ -1,0 +1,182 @@
+module	consumer_count	consumers_sample
+scripts/generate-legal-package-documents.ts	0	
+scripts/generate-phase11-legal-manifest.ts	0	
+components/ancillary/ancillary-calculator.tsx	1	app/(authenticated)/ancillary-revenue/page.tsx
+components/ancillary/ancillary-charts.tsx	1	app/(authenticated)/ancillary-revenue/page.tsx
+components/contractors/contractor-directory.tsx	1	app/(authenticated)/contractors/page.tsx
+components/equipment/equipment-directory.tsx	1	app/(authenticated)/equipment/page.tsx
+components/finance/equipment-capital-simulator.tsx	1	app/(authenticated)/equipment-financing/page.tsx
+components/finance/profitability-dashboard.tsx	1	app/(authenticated)/profitability/page.tsx
+components/forms/document-upload-form.tsx	1	app/(authenticated)/legal-documents/page.tsx
+components/forms/invite-user-form.tsx	1	app/(authenticated)/administration/page.tsx
+components/kpi/kpi-trend-chart.tsx	1	app/(authenticated)/operating-kpis/page.tsx
+components/legal/legal-document-library.tsx	1	app/(authenticated)/legal-documents/page.tsx
+components/operations/acceptance-readiness-planner.tsx	1	app/(authenticated)/operations/page.tsx
+components/performance/analytics-visuals.tsx	1	app/(authenticated)/performance/analytics/page.tsx
+components/shell/app-shell.tsx	1	app/(authenticated)/layout.tsx
+components/shell/theme-switcher.tsx	1	components/shell/app-shell.tsx
+components/uat/uat-walkthrough.tsx	1	app/(authenticated)/uat/page.tsx
+components/ui/autosaved-textarea.tsx	1	app/portal/page.tsx
+components/ui/validated-input.tsx	1	app/portal/page.tsx
+deploy/scripts/check-runtime-role-topology.ts	1	tests/unit/runtime-role-topology.test.ts
+lib/actions/decisions.ts	1	app/(authenticated)/administration/decisions/page.tsx
+lib/actions/equipment-group.ts	1	app/(authenticated)/equipment-financing/page.tsx
+lib/actions/financial-scenarios.ts	1	components/finance/profitability-dashboard.tsx
+lib/actions/integrations.ts	1	app/(authenticated)/integrations/page.tsx
+lib/actions/legal-documents.ts	1	app/(authenticated)/legal-documents/[templateId]/page.tsx
+lib/actions/performance-analytics.ts	1	app/(authenticated)/performance/analytics/page.tsx
+lib/integrations/eld-gps-reference-mapping.ts	1	tests/unit/eld-gps-reconciliation-edge-cases.test.ts
+lib/integrations/tms-reference-mapping.ts	1	tests/unit/integration-provider-contracts.test.ts
+lib/legal-workflow/fact-derivation.ts	1	lib/legal-workflow/persistence.ts
+lib/operations/pilot-rollout.ts	1	tests/unit/operations-pilot-rollout.test.ts
+lib/performance/ingestion.ts	1	tests/unit/performance-scoring.test.ts
+scripts/attest-request-server-environment.ts	1	(package.json/CI entry point)
+scripts/backup-restore-test.ts	1	(package.json/CI entry point)
+scripts/calculate-performance-scores.ts	1	(package.json/CI entry point)
+scripts/check-request-server-env.ts	1	(package.json/CI entry point)
+scripts/check-runtime-conformance.ts	1	(package.json/CI entry point)
+scripts/export-public-allowlist.ts	1	(package.json/CI entry point)
+scripts/frontend-performance-audit.ts	1	(package.json/CI entry point)
+scripts/gate-c-reanchor.ts	1	(package.json/CI entry point)
+scripts/generate-gate-c-scan-artifact.ts	1	(package.json/CI entry point)
+scripts/performance-smoke.ts	1	(package.json/CI entry point)
+scripts/release-candidate-audit.ts	1	(package.json/CI entry point)
+scripts/reset-db.ts	1	(package.json/CI entry point)
+scripts/run-runtime-conformance-scratch.ts	1	(package.json/CI entry point)
+scripts/secret-scan.ts	1	(package.json/CI entry point)
+scripts/seed.ts	1	(package.json/CI entry point)
+scripts/simulate-lifecycle.ts	1	(package.json/CI entry point)
+scripts/validate-integration-contracts.ts	1	(package.json/CI entry point)
+scripts/validate-legal-package.ts	1	(package.json/CI entry point)
+scripts/validate-phase12-ci-gate-evidence.ts	1	(package.json/CI entry point)
+scripts/validate-phase12-traceability.ts	1	(package.json/CI entry point)
+scripts/verify-audit-chain.ts	1	(package.json/CI entry point)
+components/dashboard/executive-charts.tsx	2	app/(authenticated)/dashboard/page.tsx, app/(authenticated)/equipment-financing/page.tsx
+components/forms/reset-request-form.tsx	2	app/(authenticated)/administration/page.tsx, app/reset-password/page.tsx
+components/operations/commercial-capacity-simulator.tsx	2	app/(authenticated)/operations/page.tsx, tests/unit/operations-business-systems.test.ts
+components/settlement-statement.tsx	2	app/(authenticated)/settlements/[id]/page.tsx, app/portal/settlements/[id]/page.tsx
+components/ui/form-classes.ts	2	components/ui/interactive-table.tsx, components/ui/primitives.tsx
+lib/actions/documents.ts	2	components/forms/document-upload-form.tsx, tests/unit/rob-validation-guards-2.test.ts
+lib/actions/master-data.ts	2	app/(authenticated)/equipment/page.tsx, tests/unit/rob-management-lifecycle-gates.test.ts
+lib/actions/performance-operations.ts	2	app/(authenticated)/performance/operations/page.tsx, app/(authenticated)/performance/screening/page.tsx
+lib/actions/supplemental.ts	2	app/(authenticated)/compliance/page.tsx, tests/unit/rob-validation-guards-2.test.ts
+lib/ancillary/tax-deadline-notifications.ts	2	lib/actions/ancillary.ts, tests/unit/recipient-resolution-cutover.test.ts
+lib/audit-evidence-read-inventory.ts	2	tests/unit/audit-evidence-read-inventory.test.ts, tests/unit/export-governance-wiring.test.ts
+lib/audit-fallback-exception.ts	2	tests/unit/audit-fallback-exception.test.ts, tests/unit/request-system-credential-inventory.test.ts
+lib/auth/authority-recipients.ts	2	lib/kpi.ts, tests/unit/recipient-resolution-cutover.test.ts
+lib/auth/token-issuance.ts	2	lib/actions/admin-users.ts, tests/unit/auth-security.test.ts
+lib/contracts/document-selection.ts	2	lib/contracts/generation.ts, tests/unit/contract-generation.test.ts
+lib/documents/access.ts	2	app/api/documents/[documentId]/download/route.ts, tests/unit/document-access-boundary.test.ts
+lib/finance/catalog-scenario.ts	2	app/(authenticated)/ancillary-revenue/page.tsx, app/(authenticated)/profitability/page.tsx
+lib/finance/scenario-store.ts	2	lib/actions/financial-scenarios.ts, tests/unit/financial-scenarios.test.ts
+lib/integrations/contract-runner.ts	2	scripts/validate-integration-contracts.ts, tests/unit/integration-contract-runner.test.ts
+lib/integrations/retry-executor.ts	2	lib/integrations/contract-runner.ts, tests/unit/integration-contract-runner.test.ts
+lib/integrations/retry.ts	2	lib/integrations/retry-executor.ts, tests/unit/integration-provider-contracts.test.ts
+lib/legal-workflow/contractor-signing.ts	2	lib/actions/legal-workflow.ts, tests/unit/contractor-signing-isolation.test.ts
+lib/legal-workflow/envelope-status.ts	2	lib/legal-workflow/lifecycle-operations.ts, lib/legal-workflow/signature-service.ts
+lib/legal-workflow/reports.ts	2	app/api/legal-workflows/[report]/[format]/route.ts, tests/unit/legal-reports.test.ts
+lib/migration-hazards.ts	2	lib/migration-manifest.ts, tests/unit/phase12-traceability.test.ts
+lib/migration-manifest.ts	2	scripts/release-candidate-audit.ts, tests/unit/phase12-traceability.test.ts
+lib/performance/analytics.ts	2	app/(authenticated)/performance/analytics/page.tsx, tests/unit/performance-analytics.test.ts
+lib/performance/engine.ts	2	lib/performance/ingestion.ts, tests/unit/performance-scoring.test.ts
+lib/performance/policy-backtest.ts	2	app/(authenticated)/performance/policy/page.tsx, tests/unit/performance-pipeline.test.ts
+lib/phase12-ci-gate-evidence.ts	2	scripts/validate-phase12-ci-gate-evidence.ts, tests/unit/phase12-ci-gate-evidence.test.ts
+lib/public-artifact-scan.ts	2	scripts/release-candidate-audit.ts, tests/unit/phase12-traceability.test.ts
+lib/release-workflow-outcomes.ts	2	scripts/release-candidate-audit.ts, tests/unit/phase12-traceability.test.ts
+lib/route-inventory.ts	2	scripts/release-candidate-audit.ts, tests/unit/phase12-traceability.test.ts
+scripts/gate-c-positive-controls.ts	2	scripts/generate-gate-c-scan-artifact.ts, tests/unit/nonproduction-fixture-db.test.ts
+scripts/migration-database-url.ts	2	scripts/fixture-db.ts, scripts/migrate.ts
+scripts/run-cut-auth-suite.ts	2	tests/unit/cut-auth-evidence.test.ts, (package.json/CI entry point)
+scripts/scrub-inventory-scan.ts	2	tests/unit/scrub-inventory-scan.test.ts, (package.json/CI entry point)
+lib/actions/contracts.ts	3	app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx, app/(authenticated)/lease-agreements/page.tsx, tests/unit/rob-management-lifecycle-gates.test.ts
+lib/actions/launch-gates.ts	3	app/(authenticated)/compliance/page.tsx, tests/unit/rob-validation-guards-2.test.ts, tests/unit/rob-validation-guards-hardening.test.ts
+lib/auth/identity-projection.ts	3	app/(authenticated)/compliance/page.tsx, app/(authenticated)/legal-documents/[templateId]/page.tsx, tests/unit/auth-identity-display-cutover.test.ts
+lib/contractor-earnings.ts	3	app/portal/page.tsx, lib/kpi.ts, tests/unit/contractor-earnings.test.ts
+lib/contracts/docx-writer.ts	3	lib/contracts/rendering.ts, scripts/generate-legal-package-documents.ts, tests/unit/contract-rendering.test.ts
+lib/contracts/generation.ts	3	lib/actions/contracts.ts, tests/unit/contract-generation.test.ts, tests/unit/legal-signature-fixture.ts
+lib/documents/upload.ts	3	lib/actions/documents.ts, lib/integrations/datatruck-import.ts, tests/unit/document-upload-idempotency.test.ts
+lib/integrations/datatruck-import.ts	3	lib/actions/integrations.ts, scripts/simulate-lifecycle.ts, tests/unit/datatruck-import-state.test.ts
+lib/integrations/idempotency.ts	3	lib/integrations/contract-runner.ts, tests/unit/integration-provider-contracts.test.ts, tests/unit/tms-settlement-import-reconciliation.test.ts
+lib/legal-package.ts	3	scripts/seed.ts, scripts/validate-legal-package.ts, tests/unit/legal-package.test.ts
+lib/legal-workflow/lifecycle-operations.ts	3	lib/actions/legal-workflow.ts, tests/unit/legal-lifecycle-operations.test.ts, tests/unit/legal-management-rls.test.ts
+lib/migration-identity.ts	3	scripts/fixture-db.ts, scripts/migration-env.ts, scripts/release-candidate-audit.ts
+lib/operations/pilot-operations.ts	3	lib/operations/pilot-rollout.ts, tests/unit/operations-pilot-operations.test.ts, tests/unit/operations-pilot-rollout.test.ts
+lib/phase12-traceability.ts	3	scripts/release-candidate-audit.ts, scripts/validate-phase12-traceability.ts, tests/unit/phase12-traceability.test.ts
+scripts/host-absolute-path-scan.ts	3	scripts/run-cut-auth-suite.ts, tests/unit/host-absolute-path-scan.test.ts, (package.json/CI entry point)
+scripts/migrate.ts	3	tests/unit/migration-runner.test.ts, tests/unit/runtime-actor-identity.test.ts, (package.json/CI entry point)
+scripts/performance-seed.ts	3	scripts/seed.ts, tests/unit/performance-fixture-scale.test.ts, tests/unit/performance-pipeline.test.ts
+scripts/runtime-conformance-harness.ts	3	scripts/check-runtime-conformance.ts, scripts/run-runtime-conformance-scratch.ts, tests/unit/runtime-conformance-harness.test.ts
+components/ui/confirm-submit-button.tsx	4	app/(authenticated)/ancillary-revenue/page.tsx, app/(authenticated)/equipment/page.tsx, app/(authenticated)/escrow-reserves/page.tsx, app/(authenticated)/settlements/page.tsx
+lib/actions/governance.ts	4	app/(authenticated)/compliance/page.tsx, app/(authenticated)/operating-kpis/page.tsx, tests/unit/rob-validation-guards-2.test.ts, tests/unit/rob-validation-guards-hardening.test.ts
+lib/ancillary/terms.ts	4	app/portal/page.tsx, lib/actions/ancillary.ts, scripts/simulate-lifecycle.ts, tests/unit/ancillary-consent-test-helper.ts
+lib/auth/production-isolation.ts	4	instrumentation.ts, lib/actions/auth.ts, lib/auth/session.ts, tests/unit/auth-production-isolation.test.ts
+lib/contractor-write-gate.ts	4	lib/actions/ancillary.ts, lib/actions/legal-workflow.ts, lib/actions/lifecycle.ts, lib/actions/performance.ts
+lib/contracts/rendering.ts	4	app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx, lib/contracts/generation.ts, tests/unit/contract-rendering.test.ts, tests/unit/purchase-credit-rr061.test.ts
+lib/cut-call-path-inventory.ts	4	tests/unit/audit-fallback-exception.test.ts, tests/unit/auth-identity-display-cutover.test.ts, tests/unit/cut-call-path-inventory.test.ts, tests/unit/governed-function-inventory.test.ts
+lib/escrow.ts	4	lib/actions/escrow.ts, scripts/simulate-lifecycle.ts, tests/unit/financial-assurance-golden.test.ts, tests/unit/settlement-escrow.test.ts
+lib/legal-parity.ts	4	scripts/validate-legal-package.ts, tests/unit/contract-generation.test.ts, tests/unit/legal-package.test.ts, tests/unit/legal-parity.test.ts
+lib/legal-workflow/signing-action-errors.ts	4	app/(authenticated)/legal-workflows/[workflowId]/page.tsx, app/portal/agreements/sign/[sessionId]/page.tsx, lib/actions/legal-workflow.ts, tests/unit/signing-action-errors.test.ts
+lib/lifecycle/purchase-credit.ts	4	lib/actions/lifecycle.ts, lib/actions/settlements.ts, scripts/simulate-lifecycle.ts, tests/unit/purchase-credit-rr061.test.ts
+lib/lifecycle/purchase-payment-allocation.ts	4	lib/actions/settlements.ts, lib/lifecycle/purchase-payments.ts, scripts/seed.ts, scripts/simulate-lifecycle.ts
+lib/pdf-renderer.ts	4	lib/contracts/rendering.ts, lib/legal-package.ts, scripts/validate-legal-package.ts, tests/unit/legal-parity.test.ts
+lib/performance/policy-config.ts	4	lib/actions/performance.ts, lib/performance/calculation-service.ts, lib/performance/policy-backtest.ts, tests/unit/performance-rolling.test.ts
+lib/performance/reports.ts	4	app/api/reports/performance.csv/route.ts, app/api/reports/performance.pdf/route.ts, app/api/reports/performance.xlsx/route.ts, tests/unit/performance-analytics.test.ts
+lib/request-server-environment.ts	4	instrumentation.ts, scripts/attest-request-server-environment.ts, scripts/check-request-server-env.ts, tests/unit/request-server-environment.test.ts
+scripts/env-files.ts	4	scripts/load-env.ts, scripts/run-runtime-conformance-scratch.ts, tests/load-env-helper.ts, tests/unit/request-server-environment.test.ts
+scripts/gate-c-evidence-registry.ts	4	scripts/gate-c-evidence-scan.ts, scripts/gate-c-positive-controls.ts, scripts/gate-c-reanchor.ts, scripts/generate-gate-c-scan-artifact.ts
+scripts/gate-c-evidence-scan.ts	4	scripts/gate-c-positive-controls.ts, scripts/gate-c-reanchor.ts, scripts/generate-gate-c-scan-artifact.ts, tests/unit/nonproduction-fixture-db.test.ts
+components/charts/measured-responsive-container.tsx	5	components/ancillary/ancillary-charts.tsx, components/dashboard/executive-charts.tsx, components/finance/equipment-capital-simulator.tsx, components/finance/profitability-dashboard.tsx, components/kpi/kpi-trend-chart.tsx
+components/charts/palette.ts	5	app/(authenticated)/dashboard/page.tsx, app/(authenticated)/equipment-financing/page.tsx, components/dashboard/executive-charts.tsx, components/finance/equipment-capital-simulator.tsx, components/finance/profitability-dashboard.tsx
+components/performance/score-visuals.tsx	5	app/(authenticated)/performance/design-system/page.tsx, app/(authenticated)/performance/page.tsx, app/(authenticated)/performance/policy/page.tsx, app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx, app/portal/performance/page.tsx
+components/ui/interactive-table.tsx	5	app/(authenticated)/administration/decisions/page.tsx, app/(authenticated)/disputes/page.tsx, app/(authenticated)/escrow-reserves/page.tsx, app/(authenticated)/settlements/page.tsx, components/ui/primitives.tsx
+lib/actions/performance.ts	5	app/(authenticated)/performance/policy/page.tsx, app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx, app/portal/performance/page.tsx, tests/unit/rob-portal-write-gate.test.ts, tests/unit/rob-validation-guards-2.test.ts
+lib/finance/scenario-validation.ts	5	app/api/finance/profitability-pdf/route.ts, lib/actions/financial-scenarios.ts, lib/finance/scenario-store.ts, tests/unit/equipment-group.test.ts, tests/unit/financial-scenarios.test.ts
+lib/legal-workflow/rules-engine.ts	5	lib/contracts/document-selection.ts, lib/legal-workflow/fact-derivation.ts, lib/legal-workflow/persistence.ts, tests/unit/legal-workflow-persistence.test.ts, tests/unit/legal-workflow-rules.test.ts
+lib/lifecycle/purchase-payments.ts	5	lib/actions/lifecycle.ts, lib/validation-guards.ts, tests/unit/purchase-credit-rr061.test.ts, tests/unit/purchase-payment-idempotency.test.ts, tests/unit/settlement-tractor-payment-linkage.test.ts
+lib/pdf-fonts.ts	5	app/api/finance/profitability-pdf/route.ts, app/api/portal/performance-report.pdf/route.ts, lib/legal-workflow/reports.ts, lib/pdf-renderer.ts, lib/performance/reports.ts
+lib/performance/calculation-service.ts	5	lib/performance/policy-backtest.ts, scripts/calculate-performance-scores.ts, scripts/performance-seed.ts, tests/unit/performance-pipeline.test.ts, tests/unit/performance-rolling.test.ts
+lib/settlements.ts	5	lib/actions/escrow.ts, lib/actions/settlements.ts, scripts/simulate-lifecycle.ts, tests/unit/financial-assurance-golden.test.ts, tests/unit/settlement-escrow.test.ts
+lib/uuid.ts	5	app/(authenticated)/legal-workflows/[workflowId]/page.tsx, app/(authenticated)/legal-workflows/sign/[sessionId]/page.tsx, app/(authenticated)/settlements/[id]/page.tsx, app/portal/agreements/sign/[sessionId]/page.tsx, app/portal/settlements/[id]/page.tsx
+scripts/migration-env.ts	5	scripts/backup-restore-test.ts, scripts/calculate-performance-scores.ts, scripts/reset-db.ts, scripts/simulate-lifecycle.ts, tests/unit/phase12-traceability.test.ts
+components/charts/measured-chart.tsx	6	components/ancillary/ancillary-charts.tsx, components/charts/measured-responsive-container.tsx, components/dashboard/executive-charts.tsx, components/finance/equipment-capital-simulator.tsx, components/finance/profitability-dashboard.tsx, components/kpi/kpi-trend-chart.tsx
+lib/actions/auth.ts	6	app/(authenticated)/layout.tsx, app/login/page.tsx, app/mfa-setup/page.tsx, app/portal/page.tsx, app/select-organization/page.tsx, tests/unit/cut-core-auth-conformance.test.ts
+lib/actions/legal-workflow.ts	6	app/(authenticated)/legal-workflows/[workflowId]/page.tsx, app/(authenticated)/legal-workflows/sign/[sessionId]/page.tsx, app/portal/agreements/page.tsx, app/portal/agreements/sign/[sessionId]/page.tsx, tests/unit/rob-portal-write-gate.test.ts, tests/unit/signing-action-errors.test.ts
+lib/finance/equipment-group-accounting.ts	6	lib/actions/equipment-group.ts, lib/actions/lifecycle.ts, lib/actions/settlements.ts, lib/lifecycle/purchase-credit.ts, lib/lifecycle/purchase-payments.ts, tests/unit/equipment-accounting-actor-cutover.test.ts
+lib/integrations/csv.ts	6	lib/integrations/datatruck-import.ts, lib/performance/ingestion.ts, scripts/simulate-lifecycle.ts, tests/unit/datatruck-csv.test.ts, tests/unit/integration-reconciliation-edge-cases.test.ts, tests/unit/tms-settlement-import-reconciliation.test.ts
+lib/kpi.ts	6	app/(authenticated)/operating-kpis/page.tsx, lib/actions/governance.ts, scripts/simulate-lifecycle.ts, tests/unit/kpi-governance.test.ts, tests/unit/kpi-operating-calculations.test.ts, tests/unit/recipient-resolution-cutover.test.ts
+lib/legal-workflow/persistence.ts	6	app/(authenticated)/legal-workflows/page.tsx, lib/actions/legal-workflow.ts, lib/contracts/generation.ts, scripts/seed.ts, tests/unit/legal-workflow-persistence.test.ts, tests/unit/legal-workflow-rls.test.ts
+lib/performance/financial-correlation.ts	6	app/(authenticated)/performance/analytics/page.tsx, app/api/reports/performance.csv/route.ts, app/api/reports/performance.pdf/route.ts, app/api/reports/performance.xlsx/route.ts, lib/performance/reports.ts, tests/unit/performance-pipeline.test.ts
+lib/actions/admin-users.ts	7	app/(authenticated)/administration/page.tsx, app/accept-invite/page.tsx, app/reset-password/page.tsx, components/forms/invite-user-form.tsx, components/forms/reset-request-form.tsx, tests/unit/admin-users-cut-conformance.test.ts
+lib/actions/escrow.ts	7	app/(authenticated)/escrow-reserves/page.tsx, tests/unit/escrow-disbursement-reversal.test.ts, tests/unit/escrow-permission-boundary.test.ts, tests/unit/rob-escrow-interest-reversal-netting.test.ts, tests/unit/rob-validation-guards-2.test.ts, tests/unit/rob-validation-guards-hardening.test.ts
+lib/operations/business-systems.ts	7	app/(authenticated)/operations/page.tsx, components/operations/acceptance-readiness-planner.tsx, components/operations/commercial-capacity-simulator.tsx, lib/operations/pilot-operations.ts, lib/operations/pilot-rollout.ts, tests/unit/operations-business-systems.test.ts
+lib/actions/ancillary.ts	8	app/(authenticated)/ancillary-revenue/page.tsx, app/portal/page.tsx, tests/unit/ancillary-charge-permission-boundary.test.ts, tests/unit/rob-management-lifecycle-gates.test.ts, tests/unit/rob-portal-write-gate.test.ts, tests/unit/rob-validation-guards-2.test.ts
+lib/contracts/field-dictionary.ts	8	app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx, lib/actions/contracts.ts, lib/contracts/document-selection.ts, lib/contracts/generation.ts, lib/contracts/rendering.ts, tests/unit/contract-generation.test.ts
+lib/env.ts	8	lib/actions/admin-users.ts, lib/auth/production-isolation.ts, lib/crypto.ts, lib/db.ts, scripts/migration-env.ts, scripts/performance-smoke.ts
+lib/finance/exporters.ts	8	app/api/audit/export/route.ts, app/api/finance/general-ledger.csv/route.ts, app/api/reports/ancillary/route.ts, app/portal/statement.csv/route.ts, components/finance/profitability-dashboard.tsx, lib/legal-workflow/reports.ts
+lib/legal-document-access.ts	8	app/(authenticated)/legal-documents/[templateId]/page.tsx, app/(authenticated)/legal-documents/page.tsx, app/api/legal-documents/package-zip/route.ts, app/api/legal-documents/template/[templateId]/redline/route.ts, app/api/legal-documents/version/[versionId]/docx/route.ts, app/api/legal-documents/version/[versionId]/html/route.ts
+lib/validation-guards.ts	8	lib/actions/ancillary.ts, lib/actions/documents.ts, lib/actions/escrow.ts, lib/actions/governance.ts, lib/actions/launch-gates.ts, lib/actions/performance.ts
+lib/actions/lifecycle.ts	9	app/(authenticated)/contractors/page.tsx, app/(authenticated)/disputes/page.tsx, app/(authenticated)/equipment/page.tsx, app/(authenticated)/ownership-progress/page.tsx, app/portal/page.tsx, tests/unit/lifecycle-transition.test.ts
+lib/actions/settlements.ts	9	app/(authenticated)/settlements/page.tsx, tests/unit/ancillary-settlement-cycle.test.ts, tests/unit/correction-action-permission-boundary.test.ts, tests/unit/purchase-credit-rr061.test.ts, tests/unit/rob-portal-write-gate.test.ts, tests/unit/rob-validation-guards-2.test.ts
+lib/canonical-json.ts	9	lib/actions/settlements.ts, lib/ancillary/terms.ts, lib/evidence/approval-primitives.ts, lib/integrations/contracts.ts, lib/integrations/idempotency.ts, lib/integrations/mock-providers.ts
+lib/finance/equipment-group.ts	9	components/finance/equipment-capital-simulator.tsx, components/finance/profitability-dashboard.tsx, lib/actions/lifecycle.ts, lib/contracts/rendering.ts, lib/finance/engine.ts, lib/finance/scenario-validation.ts
+lib/integrations/mock-providers.ts	9	lib/integrations/contract-runner.ts, scripts/validate-integration-contracts.ts, tests/unit/accounting-journal-export-reconciliation.test.ts, tests/unit/eld-gps-reconciliation-edge-cases.test.ts, tests/unit/integration-contract-runner.test.ts, tests/unit/integration-provider-contracts.test.ts
+lib/evidence/approval-primitives.ts	10	lib/actions/ancillary.ts, lib/actions/settlements.ts, lib/integrations/datatruck-import.ts, scripts/simulate-lifecycle.ts, tests/unit/ancillary-database-controls.test.ts, tests/unit/evidence-approval-primitives.test.ts
+lib/legal-workflow/signature-service.ts	10	app/api/webhooks/signature/[provider]/[organizationId]/route.ts, lib/actions/legal-workflow.ts, tests/unit/contractor-signing-isolation.test.ts, tests/unit/legal-lifecycle-operations.test.ts, tests/unit/legal-management-rls.test.ts, tests/unit/legal-signature-fixture.ts
+lib/finance/ancillary.ts	11	components/ancillary/ancillary-calculator.tsx, components/finance/profitability-dashboard.tsx, lib/actions/ancillary.ts, lib/finance/catalog-scenario.ts, lib/finance/engine.ts, lib/finance/scenario-validation.ts
+lib/finance/engine.ts	11	app/(authenticated)/profitability/page.tsx, app/api/finance/profitability-pdf/route.ts, components/finance/equipment-capital-simulator.tsx, components/finance/profitability-dashboard.tsx, lib/finance/scenario-validation.ts, tests/unit/equipment-group.test.ts
+lib/integrations/contracts.ts	11	lib/integrations/contract-runner.ts, lib/integrations/eld-gps-reference-mapping.ts, lib/integrations/idempotency.ts, lib/integrations/mock-providers.ts, lib/integrations/retry-executor.ts, lib/integrations/retry.ts
+lib/storage.ts	11	app/api/documents/[documentId]/download/route.ts, lib/actions/documents.ts, lib/actions/escrow.ts, lib/actions/legal-workflow.ts, lib/contracts/generation.ts, lib/integrations/datatruck-import.ts
+lib/performance/scoring.ts	12	app/(authenticated)/performance/design-system/page.tsx, app/(authenticated)/performance/page.tsx, app/(authenticated)/performance/policy/page.tsx, app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx, app/portal/performance/page.tsx, components/performance/score-visuals.tsx
+scripts/load-env.ts	12	scripts/backup-restore-test.ts, scripts/calculate-performance-scores.ts, scripts/fixture-db.ts, scripts/frontend-performance-audit.ts, scripts/migrate.ts, scripts/performance-smoke.ts
+lib/legal-workflow/signature-provider.ts	13	app/api/webhooks/signature/[provider]/[organizationId]/route.ts, lib/integrations/mock-providers.ts, lib/legal-workflow/contractor-signing.ts, lib/legal-workflow/lifecycle-operations.ts, lib/legal-workflow/signature-service.ts, tests/e2e/legal-signing.spec.ts
+lib/lifecycle.ts	13	app/(authenticated)/contractors/[id]/page.tsx, app/(authenticated)/dashboard/page.tsx, app/(authenticated)/equipment-financing/page.tsx, app/(authenticated)/equipment/page.tsx, app/(authenticated)/ownership-progress/page.tsx, app/(authenticated)/performance/analytics/page.tsx
+lib/export-evidence.ts	15	app/api/audit/export/route.ts, app/api/documents/[documentId]/download/route.ts, app/api/finance/general-ledger.csv/route.ts, app/api/finance/profitability-pdf/route.ts, app/api/legal-documents/package-zip/route.ts, app/api/legal-documents/template/[templateId]/redline/route.ts
+lib/export-governance.ts	16	app/api/audit/export/route.ts, app/api/documents/[documentId]/download/route.ts, app/api/finance/general-ledger.csv/route.ts, app/api/finance/profitability-pdf/route.ts, app/api/legal-documents/package-zip/route.ts, app/api/legal-documents/template/[templateId]/redline/route.ts
+lib/auth/session.ts	24	app/(authenticated)/administration/page.tsx, app/(authenticated)/compliance/page.tsx, app/(authenticated)/dashboard/page.tsx, app/(authenticated)/escrow-reserves/page.tsx, app/(authenticated)/legal-documents/[templateId]/page.tsx, app/api/audit/export/route.ts
+lib/mfa.ts	26	app/mfa-setup/page.tsx, lib/actions/auth.ts, scripts/frontend-performance-audit.ts, tests/e2e/accessibility-management.spec.ts, tests/e2e/ancillary-services.spec.ts, tests/e2e/auth-shell.spec.ts
+lib/audit.ts	33	app/api/documents/[documentId]/download/route.ts, app/api/legal-documents/package-zip/route.ts, lib/actions/admin-users.ts, lib/actions/ancillary.ts, lib/actions/auth.ts, lib/actions/contracts.ts
+lib/crypto.ts	41	app/mfa-setup/page.tsx, lib/actions/admin-users.ts, lib/actions/auth.ts, lib/auth/session.ts, scripts/frontend-performance-audit.ts, tests/e2e/accessibility-management.spec.ts
+components/ui/primitives.tsx	59	app/(authenticated)/administration/decisions/page.tsx, app/(authenticated)/administration/page.tsx, app/(authenticated)/ancillary-revenue/page.tsx, app/(authenticated)/compliance/page.tsx, app/(authenticated)/contractors/[id]/page.tsx, app/(authenticated)/contractors/page.tsx
+scripts/fixture-db.ts	67	scripts/frontend-performance-audit.ts, scripts/gate-c-positive-controls.ts, scripts/runtime-conformance-harness.ts, scripts/seed.ts, scripts/simulate-lifecycle.ts, tests/contracts/auth-cut-conformance.test.ts
+lib/auth/guard.ts	74	app/(authenticated)/administration/decisions/page.tsx, app/(authenticated)/administration/page.tsx, app/(authenticated)/ancillary-revenue/page.tsx, app/(authenticated)/compliance/page.tsx, app/(authenticated)/contractors/[id]/page.tsx, app/(authenticated)/contractors/page.tsx
+lib/db.ts	168	app/(authenticated)/administration/decisions/page.tsx, app/(authenticated)/administration/page.tsx, app/(authenticated)/ancillary-revenue/page.tsx, app/(authenticated)/compliance/page.tsx, app/(authenticated)/contractors/[id]/page.tsx, app/(authenticated)/contractors/page.tsx

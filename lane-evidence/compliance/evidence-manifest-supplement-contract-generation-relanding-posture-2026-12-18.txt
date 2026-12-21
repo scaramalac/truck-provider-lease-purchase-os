@@ -1,0 +1,22 @@
+Compliance additive evidence-manifest supplement - contract-generation re-landing posture
+generated_utc: 2026-12-18T08:48:51Z
+reason: additive supplement because CTO lane-evidence additivity clarification freezes in-place rewrite of previously published evidence during assembly windows; the pre-existing evidence-manifest.txt is therefore not rewritten by this publication.
+hash_method: canonical LF bytes (CRLF normalized to LF before length/digest) to avoid Windows autocrlf working-copy variance.
+integration_head_at_probe: 87590f3e1e22285d932858fe509579b7ed5b4674
+posture probe command: python lane-evidence/compliance/probe-contract-generation-relanding-posture.py > lane-evidence/compliance/contract-generation-relanding-posture-probe.txt 2> lane-evidence/compliance/contract-generation-relanding-posture-probe-stderr.txt
+posture probe observed exit code: 0
+posture validation command: python lane-evidence/compliance/validate-contract-generation-relanding-posture.py > lane-evidence/compliance/contract-generation-relanding-posture-validation.txt 2> lane-evidence/compliance/contract-generation-relanding-posture-validation-stderr.txt
+posture validation observed exit code: 0
+
+lane-evidence/compliance/probe-contract-generation-relanding-posture.py: canonical_lf_bytes=11736 canonical_lf_sha256=8df0c72a9d2b69e70abb04590059e53250b3117546b3a8ca7263ba3b7eb910ee
+lane-evidence/compliance/contract-generation-relanding-posture-probe.txt: canonical_lf_bytes=3455 canonical_lf_sha256=e8533d1db7c50528f43af2fd1854fead1cb85520725baa80451d3d72a529d230
+lane-evidence/compliance/contract-generation-relanding-posture-probe-run.txt: canonical_lf_bytes=237 canonical_lf_sha256=50d8bd1db087e60dfdee0469bbac6d122938c856761c91b4f437dbff8b148ba9
+lane-evidence/compliance/contract-generation-relanding-posture-probe-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/contract-generation-relanding-posture-probe-exit.txt: canonical_lf_bytes=1 canonical_lf_sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/contract-generation-relanding-posture-2026-12-18.md: canonical_lf_bytes=20619 canonical_lf_sha256=a707e8a4242c75c1d6b3a536f35ffcfe0efb430ddaa38ccd0aac79927e8885e9
+lane-evidence/compliance/contract-generation-relanding-posture-currentness-2026-12-18.txt: canonical_lf_bytes=12998 canonical_lf_sha256=0b73ac693138def9d75a3fbb91edba1497773af7a85b4bf2a444725456324d06
+lane-evidence/compliance/validate-contract-generation-relanding-posture.py: canonical_lf_bytes=5621 canonical_lf_sha256=c859776cb66b33eb498c482e56c3a299b98a34d7ec1a04d09cfad1e3b23b58e5
+lane-evidence/compliance/contract-generation-relanding-posture-validation.txt: canonical_lf_bytes=234 canonical_lf_sha256=614274b4e384a328e929853b51662bc380124387d5e05ccb19f0341be6fc5944
+lane-evidence/compliance/contract-generation-relanding-posture-validation-run.txt: canonical_lf_bytes=250 canonical_lf_sha256=bcf6654fa4710a5da4318406b24795115516c456ab82bdb48e54fb821bb1e87f
+lane-evidence/compliance/contract-generation-relanding-posture-validation-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/contract-generation-relanding-posture-validation-exit.txt: canonical_lf_bytes=1 canonical_lf_sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9

@@ -1,0 +1,69 @@
+{
+  "schema": "data-analyst/pin-ratification-binding-status/v1",
+  "generatedAtUtc": "2026-12-18T09:34Z",
+  "canonPin": "63ad6092f79f400c4dc6169f3b49fb49ad14a14a",
+  "pinRatification": {
+    "ctoCommit": "8ff2b8eaaccb1aa1022bd299325b68e185491e92",
+    "artifactPath": "lane-evidence/cto/pin-ratification-and-authority-designation-2026-12-18.md",
+    "artifactSha256": "c681c8fe0320110bdfd637f06d90d2e8296abf43b6378c6586f4c0f365bc5403",
+    "designatedSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "status": "ratified-pin",
+    "designatedAt": "2026-12-18T09:25:00Z",
+    "machineConsumabilityNote": "CTO artifact is Markdown containing a JSON designation block, not a standalone .json file; semantic authority is explicit, but collector acceptance of the exact file format must be verified rather than assumed"
+  },
+  "pinGateResolution": {
+    "exactCommitHeavyValidation": "closed \u2014 run 50256871146, 55/55 steps, ubuntu-latest per CTO ruling",
+    "restrictionInventory": "closed \u2014 carried verbatim per CTO ruling",
+    "exactIntegratedValidationPack": "explicitly not a pre-pin gate; convergence-track A4 item",
+    "gmR3FinalAudit": "explicitly recorded-restriction fast-follow, not pin blocker",
+    "bindingRun": "explicitly post-pin evidence production, not pre-pin gate"
+  },
+  "bindingRun": {
+    "atlasStatusCommit": "5c8e9d11376773ed391540bed3c359db538060ca",
+    "status": "executing/in-flight at canon pin",
+    "runIdentity": "2b470085-0d41-4139-9447-32e9ccd79273",
+    "database": "lease_purchase_os_rc_4d5fb191_2b4700850d41",
+    "witnessedControls": [
+      "core.autocrlf=input configured before first checkout",
+      "zero CR bytes in working tree",
+      "checkout clean at start after one voided operator-dirty identity",
+      "database absent before provisioning and present after",
+      "244/244 migrations clean through 0248",
+      "seed complete",
+      "production build clean",
+      "loopback-only server port 3110",
+      "serverAppEnv=test witnessed",
+      "request-server environment attestation passed",
+      "beginUatRun preflight passed live",
+      "ordered drivers executing with G12-last invariant"
+    ],
+    "operatorNotes": [
+      "first run identity voided before provisioning due dirty checkout; fail-closed machinery worked",
+      "UAT_DB_USER=lpos_ci operator-set per documented runbook parameter",
+      "UAT_OWNER_EMAIL=synthetic.owner@example.invalid operator-set",
+      "detailed README driver order differs from terse checklist middle ordering, but both share G12-last invariant"
+    ],
+    "notComplete": true
+  },
+  "gmr3": {
+    "implementationPackageCommit": "56b58d9c9f40868c23cd8f67ef1652a17eadadf1",
+    "plutoProbeFailCommit": "79bca370385506002bb4139026513fd60d8732e0",
+    "noeRoutingCommit": "a0df3a91a878f2e64c783e1b6ef385ccb05a1c86",
+    "status": "auditor v3 FAIL; CTO unsatisfiability adjudication requested",
+    "materialDefects": [
+      "exact-input binding not fail-closed on dirty working tree",
+      "constructible zero-finding static proxy channel remains",
+      "post-batch matrix drift unresolved and handoff byte-unchanged wording inaccurate"
+    ],
+    "positiveEvidence": "clean exact-tree run passes with 596 witnesses and targeted process/dynamic/Object mutation positive controls fail closed",
+    "pinImpact": "no pin bytes change; GM-R3 already carried as not-certified restriction; binding run not blocked per Noe framing, pending CTO adjudication"
+  },
+  "machineryAndEvidenceState": {
+    "rtG24v01DispositionCommit": "79f481ea50128dd692297b87525dc80d196b7630",
+    "rtG24v01Status": "content adjudication-ready; wiring circularity documented; Option A ceremony composition recommended for imminent ceremony, B/C for batch-2 machinery",
+    "syntheticEmailStaticVerificationCommit": "e10a938e40373cb6a638cd1ce60efc3fd2152fbf",
+    "syntheticEmailStaticStatus": "PASS statically: zero info@truckprovider.com literals, example.invalid estate only; behavioral canary/portal/negative/sign-in controls deferred to binding execution surfaces",
+    "witnessHardeningV4Commit": "e8d9b22873b3332f085387d52f4ff97b78833428",
+    "witnessHardeningV4Status": "PASS for v4 claimed scope, including 40/40 positive controls; not binding certification and live behavioral evidence remains pre-landing dev-server scoped"
+  }
+}

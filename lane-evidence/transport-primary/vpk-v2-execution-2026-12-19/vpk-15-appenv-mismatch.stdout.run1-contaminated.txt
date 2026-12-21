@@ -1,0 +1,5 @@
+PASS VPK-15-0 launcher recorded APP_ENV=production — {"APP_ENV":"production","allowlistRationale":"APP_ENV only — certification-relevant operational mode, not a credential; no other operator values recorded"}
+FAIL VPK-15-1 emitter refuses APP_ENV construction/exec substitution — rc=2 emit-environment-attestation fails closed: listener socket on 127.0.0.1:41100 is owned by pid 28986, not the launcher-recorded pid 33901 — exact-identity bindin
+FAIL VPK-15-2 untampered artifact emits rc=0 (non-vacuity) — rc=2 emit-environment-attestation fails closed: listener socket on 127.0.0.1:41100 is owned by pid 28986, not the launcher-re
+VPK-15: 1 pass, 2 fail
+VPK-15 artifacts retained at /tmp/vpk15-rUdswp

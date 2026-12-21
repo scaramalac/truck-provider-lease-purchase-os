@@ -1,0 +1,141 @@
+{
+  "checks": [
+    {
+      "details": {
+        "actual": "de4917f98613e47e9207f95493a4f2c4d03e19ab",
+        "expected": "de4917f98613e47e9207f95493a4f2c4d03e19ab"
+      },
+      "name": "execution-head-exact",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "shape": [
+          "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+          "5f6c2b4bd5ba2a375a8c55e1b8e0a2e83f047895",
+          "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+          "44b340e59e16953c88a8c7ae01603b7ad1d71e33"
+        ]
+      },
+      "name": "landed-merge-object-shape",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "changedFiles": []
+      },
+      "name": "zero-product-surface-movement-since-landing",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "bytes": 10501,
+        "expectedSha256": "610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56",
+        "sha256": "610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56"
+      },
+      "name": "op5-patch-artifact-canonical-identity",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "count": 244,
+        "expectedCount": 244,
+        "tipByNumericInspection": "0248_posting_batches_source_unique_constraint_rename.sql"
+      },
+      "name": "migration-chain-inventory",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "exitCode": 0,
+        "requiredTokensPresent": true,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutSha256": "332b4549da04eae867bf66aecbf7627d3db442304480cdbf013accb801d04131"
+      },
+      "name": "validate-migration-list-cli",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "canonicalSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81",
+        "exitCode": 0,
+        "migrationCount": 244,
+        "tipEntry": {
+          "filename": "0248_posting_batches_source_unique_constraint_rename.sql",
+          "legacyZSuffix": false,
+          "numericIdentifier": 248,
+          "ordinal": 244,
+          "sha256": "9c62cf8e8be9ddf6a383953da65e56b3752dc1036d8925e63edf04c69e146c2b"
+        }
+      },
+      "name": "machine-manifest-generation",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "missingTokens": [],
+        "repeatIndex": 3937,
+        "seedIndex": 4319,
+        "stepIndex": 4050,
+        "stepOccurrences": 1
+      },
+      "name": "ci-workflow-step-wiring",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "occurrences": 1
+      },
+      "name": "release-outcome-step-wiring",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "missingTokens": []
+      },
+      "name": "integrated-probe-coverage-wiring",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "occurrences": 2
+      },
+      "name": "release-audit-artifact-wiring",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "missingTokens": []
+      },
+      "name": "phase12-plan-wiring",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "missingTokens": []
+      },
+      "name": "phase12-traceability-control-wiring",
+      "result": "pass"
+    },
+    {
+      "details": {
+        "dynamicControlPresent": true,
+        "staticArrayAnchorPresent": false
+      },
+      "name": "dynamic-reconciliation-control-present",
+      "result": "pass"
+    }
+  ],
+  "executionHead": "de4917f98613e47e9207f95493a4f2c4d03e19ab",
+  "failedChecks": [],
+  "landedMergeCommit": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "lane": "qa-engineer",
+  "measurements": {
+    "manifestCanonicalSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81",
+    "migrationCount": 244,
+    "productSurfaceMovementFiles": 0
+  },
+  "posture": "evidence-only post-landing verification; no certification, pin, or product mutation authorization",
+  "schemaVersion": "qa-migration-list-postlanding-verification-v1",
+  "verdict": "pass"
+}

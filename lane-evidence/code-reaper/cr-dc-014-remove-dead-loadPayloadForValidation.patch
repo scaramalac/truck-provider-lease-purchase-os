@@ -1,0 +1,17 @@
+--- a/lib/contracts/generation.ts
++++ b/lib/contracts/generation.ts
+@@ -37,14 +37,6 @@
+   return Number(inserted.rows[0]?.count ?? 0);
+ }
+ 
+-export async function loadPayloadForValidation(db: PoolClient, organizationId: string, contractInstanceId: string) {
+-  const result = await db.query<{ payload: ContractTransactionPayload; locked_at: Date | null; id: string }>(
+-    `select id,payload,locked_at from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`,
+-    [organizationId, contractInstanceId]
+-  );
+-  return result.rows[0] ?? null;
+-}
+-
+ export async function saveTransactionInput(db: PoolClient, input: {
+   organizationId: string;
+   contractInstanceId: string;

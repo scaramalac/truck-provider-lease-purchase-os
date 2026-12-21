@@ -11,10 +11,12 @@ storage/*
 !storage/.gitkeep
 postgres-data
 *.log
+!lane-evidence/**/*.log
 
 .storage
 !.env.staging.example
 !.env.production.example
+!.env.operations.example
 tsconfig.tsbuildinfo
 
 dist/
@@ -22,5 +24,11 @@ dist/
 .backup-evidence
 .simulation-evidence
 .performance-evidence
+.release-evidence
+.deployment-attestation
+.runtime-conformance
 
 .frontend-performance
+
+.gate-c-scanner-*
+.gate-c-evidence

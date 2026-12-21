@@ -1,0 +1,69 @@
+{
+  "artifact": "integration-write-lock-product-movement/v1",
+  "author": "ci-doctor",
+  "generatedAtUtc": "2026-12-18T07:02:49Z",
+  "canonAtPublication": "7cae886c4414e7942c91dc0b349cffd7602a9051",
+  "status": "urgent-additive-coordination-evidence-no-product-bytes-changed",
+  "window": {
+    "ctoRulingCommit": "ea780a44",
+    "ctoRulingTimeUtc": "2026-12-18T06:45:00Z",
+    "gzipCompactionCommit": "d1ace73c",
+    "gzipCompactionTimeUtc": "2026-12-18T06:46:50Z",
+    "rebuildTriggerCommit": "0024908d",
+    "rebuildTriggerTimeUtc": "2026-12-18T06:48:04Z",
+    "replacementLockVisibleAtPublication": false
+  },
+  "movement": {
+    "firstPostWindowNonLaneEvidenceCommit": {
+      "commit": "daa7062d",
+      "timeUtc": "2026-12-18T06:56:02Z",
+      "subject": "docs(technical-writer): correct generation artifact determinism semantics"
+    },
+    "productChainCommits": [
+      "87cb4ec5",
+      "c9b044fe",
+      "4cffc609",
+      "a532a601",
+      "07415036",
+      "53ae0f70",
+      "9289c4cd",
+      "f2fd1aa0",
+      "05e8d5d5",
+      "4325b7ea"
+    ],
+    "measuredRange": "daa7062d^..d5fdcd31",
+    "shortstat": "67 files changed, 6335 insertions(+), 1220 deletions(-)",
+    "topLevelCounts": {
+      "lib": 20,
+      "tests": 18,
+      "lane-evidence": 11,
+      "db": 7,
+      "app": 6,
+      "docs": 3,
+      "scripts": 1,
+      "legal-package": 1
+    },
+    "productSurfaceExamples": [
+      "app/api/audit/export/route.ts",
+      "db/migrations/0248_reference_only_legal_manifest_eligibility.sql",
+      "db/migrations/0254_controlled_settlement_dispute_lifecycle_event.sql",
+      "lib/actions/canonical-contract-artifacts.ts",
+      "lib/contracts/canonical-artifact-store.ts",
+      "scripts/generate-phase11-legal-manifest.ts",
+      "tests/unit/signing-readiness-canonical-evidence.test.ts"
+    ]
+  },
+  "trees": {
+    "d1ace73c": "21a192bff338335a841bcc2ec4f0b1b45c88714b",
+    "ff6c6e2d": "8b9291f7b89efbb5e7652228038e5c93cfe35aa6",
+    "daa7062d": "4097d62910e06f3d9a9c4c25f08ce67915df84bd",
+    "d5fdcd31": "07be6707c9c560159b7a250522b7daabbe92fec4",
+    "7cae886c": "d2381ac67046f9010410b28be0a574aa313aa6fa"
+  },
+  "proceduralConsequence": "CTO must explicitly disposition product-surface integration movement after replacement window/write-lock opening before Release Tester captures a replacement base; no visible replacement staging commit is claimed invalid because none is visible at publication.",
+  "nonClaims": [
+    "no inference about intent or authorization elsewhere",
+    "no product bytes changed by this evidence",
+    "no landing, rollback, or pin authorization"
+  ]
+}

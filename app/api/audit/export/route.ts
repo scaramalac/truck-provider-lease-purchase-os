@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSessionUser, getUserContext } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { exportPurpose, recordExportEvidence } from '@/lib/export-evidence';
+import { enforceControlledExportGuard, fingerprintExportContent } from '@/lib/export-governance';
 import { csvEscape } from '@/lib/finance/exporters';
 
 function validDateInput(value: string) {
@@ -28,10 +29,14 @@ export async function GET(request: Request) {
      order by created_at desc limit 1000`,
     [action, entityType, context.organizationId, dateFrom, dateTo]
   ));
+  // The guard runs before byte generation so a rejected export is never generated.
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: session.userId, actorType: 'management', grain: 'organization', rowCount: rows.rows.length });
+  if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const header = 'event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash\n';
   const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.action,row.entity_type,row.entity_id,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id,row.previous_chain_hash,row.chain_hash].map(csvEscape).join(',')).join('\n');
+  const content = header + body + '\n';
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId!, actorUserId: session.userId, artifact: 'audit_evidence', format: 'csv', purpose: exportPurpose(url.searchParams.get('purpose')), rowCount: rows.rows.length });
+    await recordExportEvidence(db, { organizationId: context.organizationId!, actorUserId: session.userId, artifact: 'audit_evidence', format: 'csv', purpose: exportPurpose(url.searchParams.get('purpose')), grain: 'organization', rowCount: rows.rows.length, byteLength: Buffer.byteLength(content, 'utf8'), artifactHash: fingerprintExportContent(content) });
   });
-  return new NextResponse(header + body + '\n', { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="audit-evidence.csv"', 'cache-control': 'private,no-store' } });
+  return new NextResponse(content, { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="audit-evidence.csv"', 'cache-control': 'private,no-store' } });
 }

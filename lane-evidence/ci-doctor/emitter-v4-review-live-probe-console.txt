@@ -1,0 +1,45 @@
+C:\Users\scara\AppData\Local\Temp\ci-doctor-v4-live-cvmINr\emitter-v4-independent-live-probe-report.json
+[
+ {
+  "probe": "baseline-exact-owner",
+  "exitCode": 0,
+  "artifactWritten": true,
+  "stderrTail": ""
+ },
+ {
+  "probe": "ancestor-pid",
+  "exitCode": 2,
+  "artifactWritten": false,
+  "stderrTail": "emit-environment-attestation fails closed: listener socket on 127.0.0.1:3110 is owned by pid 20764, not the launcher-recorded pid 25872 — exact-identity binding refused: readiness "
+ },
+ {
+  "probe": "missing-git-provenance",
+  "exitCode": 2,
+  "artifactWritten": false,
+  "stderrTail": "emit-environment-attestation fails closed: launcher artifact carries no toolProvenance — the pin-establishment chain is unauditable, refused unconditionally (V3-F2)\n"
+ },
+ {
+  "probe": "postspawn-ordering",
+  "exitCode": 2,
+  "artifactWritten": false,
+  "stderrTail": "emit-environment-attestation fails closed: probe execution completion postdates server spawn — the probes must establish fail-closed startup BEFORE the binding server launches; bot"
+ },
+ {
+  "probe": "creation-before-claimed-spawn",
+  "exitCode": 2,
+  "artifactWritten": false,
+  "stderrTail": "emit-environment-attestation fails closed: socket-owner creation time predates launcher-recorded spawn 2026-12-18T10:03:48.445Z — pid-reuse substitution class refused: the process "
+ },
+ {
+  "probe": "creation-after-claimed-spawn",
+  "exitCode": 0,
+  "artifactWritten": true,
+  "stderrTail": ""
+ },
+ {
+  "probe": "unmeasured-different-git-provenance",
+  "exitCode": 0,
+  "artifactWritten": true,
+  "stderrTail": ""
+ }
+]

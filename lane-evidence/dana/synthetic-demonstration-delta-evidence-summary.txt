@@ -1,0 +1,18 @@
+DANA CO20 synthetic-demonstration traceability delta evidence summary
+Generated UTC: 2026-12-18T20:59:30Z
+Evidence HEAD: 42992c00e2c72b377ed15fabb52e5f1232cefd84
+Scope: P11-034 Synthetic demonstration transactions expanded traceability row only; additive lane evidence; no product mutation.
+
+Executed results:
+- positive/static probe: FAIL FOR ROW PRECISION, 3/5 groups passed, 44/46 boolean controls passed. The failing controls are intentional row-accuracy findings: the browser preparation action is not restricted to TP-LP-001 and includes generated eligible documents in awaiting_internal_approval/approved/ready states, so the shared row browser single-document-envelope wording is not corroborated.
+- envelope-selection static analysis: PASS as analysis execution, 29 generated B_STANDARD accelerated-fixture documents selected and 24 satisfy the browser preparation filters under the representative fixture facts. This is static lower-bound evidence, not browser execution.
+- seed/checklist, representative-rendering/adjacent-operations, and missing-end-to-end probe groups: PASS in bounded static scope.
+- pure Vitest: PASS, 4/4 files, 53/53 tests.
+- typecheck: PASS.
+- validate:migration-list: PASS, 244 migrations synchronized.
+- validate:phase12: PASS structurally, 175 requirements; structural validation only.
+- DB-backed contract/fact/signing/lifecycle attempt: INCONCLUSIVE, 17 failed / 4 passed across 4 files; failures occurred before assertions for missing MIGRATION_DATABASE_URL or DATABASE_URL/AUTH_SECRET local environment. The 4 passes do not establish DB-backed signing/package behavior.
+
+Harness honesty note: Dana initially produced a 43/43-control probe PASS that incorrectly treated direct unit single-document envelope inputs as sufficient corroboration of the browser path. Self-review detected that prepareSyntheticSigningPackageAction selects a broader generated-document set. The initial run is preserved as a superseded artifact; the corrected final probe intentionally fails the row-precision controls.
+
+Boundary: Windows development/fast-follow evidence only, non-certifying under CTO Linux pivot. Zero-hit absence scans are bounded exact-vocabulary scans, not mathematical proof of absence. End-to-end legal lifecycle scenario demonstrations remain absent under the bounded scan; no CO01-CO20 matrix upgrade.

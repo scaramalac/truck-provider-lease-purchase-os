@@ -1,0 +1,185 @@
+{
+  "artifact": "matrix-gmr3-ci-doctor-review-2026-12-17",
+  "blockingFindings": [
+    {
+      "id": "CI-GMR3-1",
+      "severity": "blocking",
+      "summary": "dynamic eval capability remains bypassable through bracket access and aliases/rebinding",
+      "zeroFindingProbes": [
+        "globalThis-bracket-eval",
+        "direct-eval-alias",
+        "property-eval-alias"
+      ]
+    },
+    {
+      "id": "CI-GMR3-2",
+      "severity": "blocking",
+      "summary": "const immutability is not machine-proven; assignment aliases, object aliases, and computed method mutation bypass alias propagation",
+      "zeroFindingProbes": [
+        "assignment-alias-push",
+        "object-alias-push",
+        "computed-push"
+      ]
+    },
+    {
+      "id": "CI-GMR3-3",
+      "probes": [
+        "inner-shadow-false-positive",
+        "shadow-identifier-overwrite-false-negative"
+      ],
+      "severity": "blocking",
+      "summary": "alias propagation is file-wide and scope-insensitive, causing both inner-shadow false positives and shadow-overwrite false negatives"
+    }
+  ],
+  "candidateCanonicalLfSha256": "dc7ce8ff2de2101a8566cb641ee4d8cdd7d2e6ec71d6c2cec2769e24917e587a",
+  "candidatePatch": "lane-evidence/code-health/matrix-gmr3-v1.patch",
+  "canonAtReview": "056723bf",
+  "confirmedDetections": [
+    "indirect-sequence-eval",
+    "globalThis-dot-eval",
+    "const-alias-push",
+    "no-line-shift-const-alias-push"
+  ],
+  "generatedAtUtc": "2026-12-17T11:37:30.319414Z",
+  "mechanicalReplay": {
+    "applyCheck": "pass",
+    "diffCheck": "pass",
+    "focusedVitest": "pass-30-of-30",
+    "realTreeMatrixBaseline": "pass-zero-violations",
+    "typecheck": "pass-exit-0"
+  },
+  "nonBlockingObservations": [
+    {
+      "id": "CI-GMR3-OBS-1",
+      "summary": "mutation positive controls also emit line-pinning violations and assert only containment"
+    }
+  ],
+  "probeLog": "lane-evidence/ci-doctor/matrix-gmr3-ci-doctor-probes-2026-12-17.jsonl",
+  "probes": [
+    {
+      "allKinds": [
+        "dynamic_code_primitive"
+      ],
+      "count": 1,
+      "details": [
+        "dynamic evaluation primitive 'indirect-eval' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ],
+      "kind": "dynamic_code_primitive",
+      "name": "control-indirect-sequence-eval"
+    },
+    {
+      "allKinds": [
+        "dynamic_code_primitive"
+      ],
+      "count": 1,
+      "details": [
+        "dynamic evaluation primitive 'property-eval' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ],
+      "kind": "dynamic_code_primitive",
+      "name": "control-globalThis-dot-eval"
+    },
+    {
+      "allKinds": [],
+      "count": 0,
+      "details": [],
+      "kind": "dynamic_code_primitive",
+      "name": "evasion-globalThis-bracket-eval"
+    },
+    {
+      "allKinds": [],
+      "count": 0,
+      "details": [],
+      "kind": "dynamic_code_primitive",
+      "name": "evasion-direct-eval-alias"
+    },
+    {
+      "allKinds": [],
+      "count": 0,
+      "details": [],
+      "kind": "dynamic_code_primitive",
+      "name": "evasion-property-eval-alias"
+    },
+    {
+      "allKinds": [
+        "unapproved_call_site",
+        "missing_approved_call_site",
+        "mutable_security_const"
+      ],
+      "count": 1,
+      "details": [
+        "const array 'PERMISSIONS' resolved in security position is mutated or escapes to unanalyzable code at line(s) 74; the matrix certifies initializer contents, not runtime mutation \u2014 indirect permission arrays must be immutable and unshadowed"
+      ],
+      "kind": "mutable_security_const",
+      "name": "control-const-alias-push"
+    },
+    {
+      "allKinds": [
+        "unapproved_call_site",
+        "missing_approved_call_site"
+      ],
+      "count": 0,
+      "details": [],
+      "kind": "mutable_security_const",
+      "name": "evasion-assignment-alias-push"
+    },
+    {
+      "allKinds": [
+        "unapproved_call_site",
+        "missing_approved_call_site"
+      ],
+      "count": 0,
+      "details": [],
+      "kind": "mutable_security_const",
+      "name": "evasion-object-alias-push"
+    },
+    {
+      "allKinds": [
+        "unapproved_call_site",
+        "missing_approved_call_site"
+      ],
+      "count": 0,
+      "details": [],
+      "kind": "mutable_security_const",
+      "name": "evasion-computed-push"
+    },
+    {
+      "allKinds": [
+        "mutable_security_const"
+      ],
+      "details": [
+        "const array 'PERMISSIONS' resolved in security position is mutated or escapes to unanalyzable code at line(s) 262; the matrix certifies initializer contents, not runtime mutation \u2014 indirect permission arrays must be immutable and unshadowed"
+      ],
+      "mutableCount": 1,
+      "name": "inner-shadow-false-positive"
+    },
+    {
+      "allKinds": [
+        "mutable_security_const"
+      ],
+      "details": [
+        "const array 'PERMISSIONS' resolved in security position is mutated or escapes to unanalyzable code at line(s) 264; the matrix certifies initializer contents, not runtime mutation \u2014 indirect permission arrays must be immutable and unshadowed"
+      ],
+      "mutableCount": 1,
+      "name": "shadow-overwrite-false-negative"
+    },
+    {
+      "allKinds": [
+        "mutable_security_const"
+      ],
+      "details": [
+        "const array 'PERMISSIONS' resolved in security position is mutated or escapes to unanalyzable code at line(s) 260; the matrix certifies initializer contents, not runtime mutation \u2014 indirect permission arrays must be immutable and unshadowed"
+      ],
+      "mutableCount": 1,
+      "name": "no-line-shift-const-alias-push"
+    },
+    {
+      "allKinds": [],
+      "details": [],
+      "mutableCount": 0,
+      "name": "shadow-identifier-overwrite-false-negative"
+    }
+  ],
+  "recommendation": "amend to v2; prefer narrow prohibition of eval and security-array aliasing over partial dataflow; require freeze or fail closed on unproven indirect arrays",
+  "reviewer": "ci-doctor",
+  "verdict": "FAIL-do-not-batch-as-GM-R-closure-as-is"
+}

@@ -1,0 +1,13 @@
+head=6f21e4899714819c802ed8ef4ec026b8faa71121
+autocrlf=input
+package_json_cr_count=0 verified before patch
+$ git apply --check
+apply_check_rc=0
+$ git apply
+apply_rc=0
+syntax checks
+syntax PASS lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs
+syntax PASS lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs
+syntax PASS lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs
+syntax PASS lane-evidence/atlas/uat-execution/harness/git-evidence.mjs
+syntax PASS lane-evidence/atlas/uat-execution/harness/witness-server-app-env-ui.mjs

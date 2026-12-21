@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { requirePermission } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
 import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { postEquipmentGroupJournal } from '@/lib/finance/equipment-group-accounting';
@@ -44,6 +45,8 @@ export async function recordEquipmentAcquisitionAction(formData: FormData) {
     depreciationBeforePlacementCents: centsValue(formData.get('depreciationBeforePlacementCents'))
   };
   const landed = parsed.auctionPurchasePriceCents + Object.values(components).reduce((sum, amount) => sum + amount, 0);
+  const sessionTokenHash = await getSessionTokenHash();
+  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const valuation = await db.query<{ id: string }>(
       `insert into equipment_market_valuations(organization_id,equipment_unit_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)
@@ -59,6 +62,7 @@ export async function recordEquipmentAcquisitionAction(formData: FormData) {
     await postEquipmentGroupJournal(db, {
       organizationId: context.organizationId,
       actorUserId: context.session.userId,
+      sessionTokenHash,
       entryDate: parsed.acquisitionDate,
       sourceReference: `equipment-acquisition-${acquisition.rows[0]!.id}`,
       memo: 'Synthetic Equipment Group auction acquisition capitalization; actual acquisition prohibited without authorization',

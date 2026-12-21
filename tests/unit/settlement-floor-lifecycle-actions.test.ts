@@ -1,0 +1,803 @@
+import '../load-env-helper';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
+import { firstOrganization, firstUser, suffix } from './helpers';
+import { approveReconciliationExceptionAction, approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, transitionFloorDeferralDisputeAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
+
+const mocks = vi.hoisted(() => ({
+  requirePermission: vi.fn()
+}));
+
+vi.mock('@/lib/auth/guard', () => ({
+  requirePermission: mocks.requirePermission
+}));
+
+vi.mock('next/navigation', () => ({
+  redirect: (path: string) => {
+    throw new Error(`redirect:${path}`);
+  }
+}));
+
+let actorUserId = '';
+
+async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
+  actorUserId = userId;
+  await expect(action(formData)).rejects.toThrow(`redirect:${path}`);
+}
+
+function settlementForm(input: Record<string, string>) {
+  const form = new FormData();
+  for (const [key, value] of Object.entries(input)) form.set(key, value);
+  return form;
+}
+
+function addDays(dateIso: string, days: number) {
+  const date = new Date(`${dateIso}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+async function createContractFreightFixture(tag: string, periodStart: string, freightAmountCents: number) {
+  const organizationId = await firstOrganization();
+  const ownerId = await firstUser();
+  return migrationFixtureDb(async (db) => {
+    // Strict temporal ordering and open-deferral recoupment sweeping make shared
+    // seed contractors nondeterministic across tests: every fixture is an isolated
+    // contractor with its own contract instance (org-level config version reused,
+    // no purchase schedule, so tractor installment coverage does not apply).
+    const contractor = await db.query<{ id: string }>(
+      `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
+      [organizationId, `Synthetic Lifecycle Action ${tag}`]
+    );
+    const contractorId = contractor.rows[0]!.id;
+    const configVersion = await db.query<{ config_version_id: string }>(
+      `select config_version_id from contract_instances where organization_id=$1 limit 1`,
+      [organizationId]
+    );
+    if (!configVersion.rows[0]) throw new Error('seed config version required');
+    const contract = await db.query<{ id: string }>(
+      `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,executable,synthetic,program_option_code)
+       values($1,$2,$3,'verified-35-document-blank-package','counsel_unresolved','draft',false,true,'B_STANDARD') returning id`,
+      [organizationId, contractorId, configVersion.rows[0]!.config_version_id]
+    );
+    const contractInstanceId = contract.rows[0]!.id;
+    await db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+      [organizationId, contractorId, contractInstanceId, `LIFECYCLE-FREIGHT-${tag}`, periodStart, freightAmountCents]
+    );
+    const actorIds: string[] = [];
+    for (const role of ['prepare', 'approve', 'correct']) {
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`${tag}-${role}@example.invalid`, `Synthetic ${role}`, ]);
+      await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      actorIds.push(user.rows[0]!.id);
+    }
+    void ownerId;
+    return { organizationId, contractInstanceId, contractorId, actorIds };
+  });
+}
+
+describe('PF-RES-1 lifecycle-aware ledger effects (posting activation)', () => {
+  beforeEach(() => {
+    actorUserId = '';
+    mocks.requirePermission.mockImplementation(async () => ({
+      organizationId: currentOrganizationId,
+      session: { userId: actorUserId },
+      roles: ['company_owner'],
+      permissions: [],
+      contractorIds: []
+    }));
+  });
+
+  let currentOrganizationId = '';
+
+  // Posting requires an open accounting period covering period_end; seed periods
+  // span 2025-12..2026-12, so lifecycle windows live inside that range. Isolated
+  // per-test contractors make overlap/temporal collision with seed occupancy impossible.
+  function lifecycleWeeks(tag: string) {
+    const weekOffset = (parseInt(tag, 16) % 36) * 7;
+    const week1Start = addDays('2026-01-05', weekOffset);
+    return {
+      week1Start,
+      week1End: addDays(week1Start, 6),
+      week2Start: addDays(week1Start, 7),
+      week2End: addDays(week1Start, 13)
+    };
+  }
+
+  async function draftWeek(fixture: Awaited<ReturnType<typeof createContractFreightFixture>>, start: string, end: string, preparer: string, extra: Record<string, string> = {}) {
+    await expectActionRedirect(createSettlementDraftAction, settlementForm({
+      contractorId: fixture.contractorId,
+      contractInstanceId: fixture.contractInstanceId,
+      periodStart: start,
+      periodEnd: end,
+      ...extra
+    }), preparer, '/settlements?draft=created');
+    const statement = await systemDb(async (db) => db.query<{ id: string }>(
+      `select id from settlement_statements where organization_id=$1 and contractor_id=$2 and period_start=$3::date and status='draft'`,
+      [fixture.organizationId, fixture.contractorId, start]
+    ));
+    return statement.rows[0]!.id;
+  }
+
+  async function approveAndPost(statementId: string, approver: string, poster: string) {
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: statementId }), approver, '/settlements?approved=1');
+    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: statementId }), poster, '/settlements?posted=1');
+  }
+
+  async function viewTotal(organizationId: string, contractorId: string) {
+    const rows = await systemDb(async (db) => db.query<{ total: string; count: string }>(
+      `select coalesce(sum(amount_outstanding_cents),0)::text total,count(*)::text count from settlement_floor_deferral_open_balances where organization_id=$1 and contractor_id=$2`,
+      [organizationId, contractorId]
+    ));
+    return { total: Number(rows.rows[0]?.total), count: Number(rows.rows[0]?.count) };
+  }
+
+  it('deferral facts persist at draft with full lineage but stay economically inert until the origin posts', async () => {
+    const tag = suffix();
+    const { week1Start, week1End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver, corrector] = fixture.actorIds;
+
+    const statementId = await draftWeek(fixture, week1Start, week1End, preparer!, {
+      authorizedDeductionCents: '500000',
+      authorizedDeductionBasis: 'synthetic lifecycle deduction authorization',
+      authorizedDeductionProtectionClass: 'carrier_controlled_market_driven'
+    });
+
+    // intent records persist in the fact table with lineage...
+    const facts = await systemDb(async (db) => db.query<{ count: string; total: string }>(
+      `select count(*)::text count,coalesce(sum(amount_cents),0)::text total from settlement_floor_deferrals where organization_id=$1 and origin_settlement_statement_id=$2`,
+      [fixture.organizationId, statementId]
+    ));
+    expect(Number(facts.rows[0]?.count)).toBeGreaterThan(0);
+    const originalTotal = Number(facts.rows[0]?.total);
+    expect(originalTotal).toBeGreaterThan(0);
+
+    // ...but the economic view admits nothing draft-originated: inert by construction.
+    const inert = await viewTotal(fixture.organizationId, fixture.contractorId);
+    expect(inert.count).toBe(0);
+    expect(inert.total).toBe(0);
+    const draftEvents = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_floor_deferral_events where organization_id=$1 and contractor_id=$2`,
+      [fixture.organizationId, fixture.contractorId]
+    ));
+    expect(draftEvents.rows[0]?.count).toBe('0');
+
+    // approval alone must not activate anything either.
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: statementId }), approver!, '/settlements?approved=1');
+    expect((await viewTotal(fixture.organizationId, fixture.contractorId)).total).toBe(0);
+
+    // posting is the activation boundary.
+    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: statementId }), corrector!, '/settlements?posted=1');
+    const activated = await viewTotal(fixture.organizationId, fixture.contractorId);
+    expect(activated.total).toBe(originalTotal);
+  });
+
+  it('recoupment economic effects activate exactly at posting with :posting-activation lineage', async () => {
+    const tag = suffix();
+    const { week1Start, week1End, week2Start, week2End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver, corrector] = fixture.actorIds;
+
+    const week1Id = await draftWeek(fixture, week1Start, week1End, preparer!, {
+      authorizedDeductionCents: '500000',
+      authorizedDeductionBasis: 'synthetic lifecycle deduction authorization',
+      authorizedDeductionProtectionClass: 'carrier_controlled_market_driven'
+    });
+    await approveAndPost(week1Id, approver!, corrector!);
+    const activatedTotal = (await viewTotal(fixture.organizationId, fixture.contractorId)).total;
+    expect(activatedTotal).toBeGreaterThan(0);
+
+    // week 2 draft: recoupment LINES persist as reconstruction records, but no
+    // events exist and balances do not move before posting.
+    await systemDb(async (db) => db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `LIFECYCLE-FREIGHT-W2-${tag}`, week2Start, 600_000]
+    ));
+    const week2Id = await draftWeek(fixture, week2Start, week2End, preparer!);
+    const recoupmentLines = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type='protected_floor_recoupment'`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(Number(recoupmentLines.rows[0]?.count)).toBeGreaterThan(0);
+    const prePostEvents = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_floor_deferral_events where organization_id=$1 and settlement_statement_id=$2`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(prePostEvents.rows[0]?.count).toBe('0');
+    expect((await viewTotal(fixture.organizationId, fixture.contractorId)).total).toBe(activatedTotal);
+
+    // posting reconstructs the events exactly, marked as activated economic facts.
+    await approveAndPost(week2Id, approver!, corrector!);
+    const events = await systemDb(async (db) => db.query<{ count: string; total: string; marked: string }>(
+      `select count(*)::text count,coalesce(sum(amount_cents),0)::text total,
+              count(*) filter (where source_reference like '%:posting-activation')::text marked
+         from settlement_floor_deferral_events where organization_id=$1 and settlement_statement_id=$2 and event_type='recoupment'`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(Number(events.rows[0]?.count)).toBe(Number(recoupmentLines.rows[0]?.count));
+    expect(events.rows[0]?.marked).toBe(events.rows[0]?.count);
+    const reduced = (await viewTotal(fixture.organizationId, fixture.contractorId)).total;
+    expect(reduced).toBe(activatedTotal - Number(events.rows[0]?.total));
+    expect(reduced).toBeLessThan(activatedTotal);
+  });
+
+  it('unposted void cancels originated intent exactly, releases freight rows, and frees the period', async () => {
+    const tag = suffix();
+    const { week1Start, week1End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, , corrector] = fixture.actorIds;
+
+    const statementId = await draftWeek(fixture, week1Start, week1End, preparer!, {
+      authorizedDeductionCents: '500000',
+      authorizedDeductionBasis: 'synthetic lifecycle deduction authorization',
+      authorizedDeductionProtectionClass: 'carrier_controlled_market_driven'
+    });
+
+    await expectActionRedirect(voidSettlementAction, settlementForm({
+      settlementId: statementId,
+      voidReason: 'synthetic lifecycle void of an unposted draft'
+    }), corrector!, '/settlements?voided=1');
+
+    // originated deferral intent is cancelled exactly — and because nothing ever
+    // activated, no recoupment or reversal events exist anywhere.
+    const events = await systemDb(async (db) => db.query<{ cancellations: string; cancellation_total: string; recoupments: string; reversals: string }>(
+      `select count(*) filter (where event_type='deferral_cancellation')::text cancellations,
+              coalesce(sum(amount_cents) filter (where event_type='deferral_cancellation'),0)::text cancellation_total,
+              count(*) filter (where event_type='recoupment')::text recoupments,
+              count(*) filter (where event_type='recoupment_reversal')::text reversals
+         from settlement_floor_deferral_events where organization_id=$1 and contractor_id=$2`,
+      [fixture.organizationId, fixture.contractorId]
+    ));
+    expect(Number(events.rows[0]?.cancellations)).toBeGreaterThan(0);
+    expect(Number(events.rows[0]?.cancellation_total)).toBeGreaterThan(0);
+    expect(events.rows[0]?.recoupments).toBe('0');
+    expect(events.rows[0]?.reversals).toBe('0');
+    expect((await viewTotal(fixture.organizationId, fixture.contractorId)).total).toBe(0);
+
+    // freight rows return to the pre-settlement selectable state with linkage nulled.
+    const freight = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from freight_transactions where organization_id=$1 and contractor_id=$2 and status='approved_for_settlement' and settlement_statement_id is null`,
+      [fixture.organizationId, fixture.contractorId]
+    ));
+    expect(Number(freight.rows[0]?.count)).toBeGreaterThan(0);
+    const stillLinked = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from freight_transactions where organization_id=$1 and settlement_statement_id=$2`,
+      [fixture.organizationId, statementId]
+    ));
+    expect(stillLinked.rows[0]?.count).toBe('0');
+
+    // negative control: double void rejected; period freed for reissue.
+    await expectActionRedirect(voidSettlementAction, settlementForm({ settlementId: statementId, voidReason: 'double void probe' }), corrector!, '/settlements?error=not-voidable');
+    await systemDb(async (db) => db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `LIFECYCLE-FREIGHT-REISSUE-${tag}`, week1Start, 60_000]
+    ));
+    await expectActionRedirect(createSettlementDraftAction, settlementForm({
+      contractorId: fixture.contractorId,
+      contractInstanceId: fixture.contractInstanceId,
+      periodStart: week1Start,
+      periodEnd: week1End
+    }), preparer!, '/settlements?draft=created');
+  });
+
+  it('void refuses posted/journal-linked statements', async () => {
+    const tag = suffix();
+    const { week1Start, week1End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver, corrector] = fixture.actorIds;
+    const statementId = await draftWeek(fixture, week1Start, week1End, preparer!);
+    // posted statements are outside void scope entirely.
+    await approveAndPost(statementId, approver!, corrector!);
+    await expectActionRedirect(voidSettlementAction, settlementForm({ settlementId: statementId, voidReason: 'posted void probe' }), corrector!, '/settlements?error=not-voidable');
+  });
+
+  it('overlap rejection blocks any overlapping active settlement period at draft creation', async () => {
+    const tag = suffix();
+    const { week1Start, week1End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer] = fixture.actorIds;
+    await draftWeek(fixture, week1Start, week1End, preparer!);
+    // partial overlap: shifted by three days — rejected at the database boundary.
+    await systemDb(async (db) => db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `LIFECYCLE-FREIGHT-OVL-${tag}`, addDays(week1Start, 3), 60_000]
+    ));
+    await expectActionRedirect(createSettlementDraftAction, settlementForm({
+      contractorId: fixture.contractorId,
+      contractInstanceId: fixture.contractInstanceId,
+      periodStart: addDays(week1Start, 3),
+      periodEnd: addDays(week1End, 3)
+    }), preparer!, '/settlements?error=overlapping-settlement-period');
+  });
+
+describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal lineage)', () => {
+  it('correction writes exactly paired reversals and reverse-order unwinding keeps the origin corrigible', async () => {
+    const tag = suffix();
+    const { week1Start, week1End, week2Start, week2End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver, corrector] = fixture.actorIds;
+
+    const week1Id = await draftWeek(fixture, week1Start, week1End, preparer!, {
+      authorizedDeductionCents: '500000',
+      authorizedDeductionBasis: 'synthetic lifecycle deduction authorization',
+      authorizedDeductionProtectionClass: 'carrier_controlled_market_driven'
+    });
+    await approveAndPost(week1Id, approver!, corrector!);
+
+    await systemDb(async (db) => db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `LIFECYCLE-FREIGHT-C2W2-${tag}`, week2Start, 600_000]
+    ));
+    const week2Id = await draftWeek(fixture, week2Start, week2End, preparer!);
+    await approveAndPost(week2Id, approver!, corrector!);
+
+    const activeBefore = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_floor_deferral_events
+        where organization_id=$1 and settlement_statement_id=$2 and event_type='recoupment'`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(Number(activeBefore.rows[0]?.count)).toBeGreaterThan(0);
+
+    // correct the week-2 recouping statement: compensating reversals must carry exact
+    // structured pairing lineage back to their original recoupment events.
+    await expectActionRedirect(reverseSettlementAction, settlementForm({
+      settlementId: week2Id,
+      reversalReason: 'synthetic correction pairing probe'
+    }), corrector!, '/settlements?reversed=1');
+
+    // every reversal written for this correction pairs exactly back to a week-2 recoupment
+    const correctionReversals = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count
+         from settlement_floor_deferral_events e
+        where e.organization_id=$1 and e.event_type='recoupment_reversal'
+          and e.reverses_event_id in (
+            select original.id from settlement_floor_deferral_events original
+             where original.organization_id=$1 and original.settlement_statement_id=$2
+               and original.event_type='recoupment')`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(Number(correctionReversals.rows[0]?.count)).toBe(Number(activeBefore.rows[0]?.count));
+
+    // after the full reverse-order unwind the origin must remain corrigible (C-2):
+    // reversal rows alone never cause permanent incorrigibility.
+    await expectActionRedirect(reverseSettlementAction, settlementForm({
+      settlementId: week1Id,
+      reversalReason: 'synthetic origin correction after unwind'
+    }), corrector!, '/settlements?reversed=1');
+
+    const netRecouped = await systemDb(async (db) => db.query<{ total: string }>(
+      `select coalesce(sum(case when e.event_type='recoupment' then e.amount_cents when e.event_type='recoupment_reversal' then -e.amount_cents else 0 end),0)::text total
+         from settlement_floor_deferral_events e
+        where e.organization_id=$1 and e.contractor_id=$2`,
+      [fixture.organizationId, fixture.contractorId]
+    ));
+    expect(Number(netRecouped.rows[0]?.total)).toBe(0);
+  });
+  it('CAPORDER regression: same-transaction multi-line recoupment insertion enforces the weekly cap atomically at posting', async () => {
+    const tag = suffix();
+    const { week1Start, week1End, week2Start, week2End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver, corrector] = fixture.actorIds;
+
+    const week1Id = await draftWeek(fixture, week1Start, week1End, preparer!, {
+      authorizedDeductionCents: '500000',
+      authorizedDeductionBasis: 'synthetic lifecycle deduction authorization',
+      authorizedDeductionProtectionClass: 'carrier_controlled_market_driven'
+    });
+    await approveAndPost(week1Id, approver!, corrector!);
+
+    await systemDb(async (db) => db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `CAPORDER-FREIGHT-W2-${tag}`, week2Start, 600_000]
+    ));
+    const week2Id = await draftWeek(fixture, week2Start, week2End, preparer!);
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week2Id }), approver!, '/settlements?approved=1');
+
+    // inflate the draft's recoupment lines beyond the weekly cap through the
+    // bypass lane the trigger exists to close: duplicate the generated lines.
+    const capRow = await systemDb(async (db) => db.query<{ cap: string }>(
+      `select protected_floor_recoupment_cap_cents::text cap from settlement_statements where organization_id=$1 and id=$2`,
+      [fixture.organizationId, week2Id]
+    ));
+    const cap = Number(capRow.rows[0]?.cap ?? 0);
+    expect(cap).toBeGreaterThan(0);
+    const lines = await systemDb(async (db) => db.query<{ id: string; amount: string; deferral: string }>(
+      `select id, amount_cents::text amount, floor_deferral_id::text deferral from settlement_lines
+        where organization_id=$1 and settlement_statement_id=$2 and line_type='protected_floor_recoupment' order by amount_cents`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(lines.rows.length).toBeGreaterThan(0);
+    const smallest = Math.min(...lines.rows.map((row) => Math.abs(Number(row.amount))));
+    const existing = lines.rows.reduce((sum, row) => sum + Math.abs(Number(row.amount)), 0);
+    const copies = Math.max(1, Math.ceil((cap + smallest - existing) / smallest));
+    for (let index = 0; index < copies; index += 1) {
+      const src2 = lines.rows[0]!;
+      await systemDb(async (db) => db.query(
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,floor_deferral_id,waterfall_tier)
+         values($1,$2,'protected_floor_recoupment','caporder inflation copy',$3,'protected-floor deferral ledger',$4,$5,'protected_floor_recoupment')`,
+        [fixture.organizationId, week2Id, Number(src2.amount), `${tag}-caporder-copy-${index}`, src2.deferral]
+      ));
+    }
+
+    // posting must reject: row two of the reconstruction sees row one's
+    // capacity consumption inside the same transaction and the whole posting
+    // rolls back — the statement stays unposted and no events persist.
+    actorUserId = corrector!;
+    await expect(postSettlementAction(settlementForm({ settlementId: week2Id }))).rejects.toThrow(/exceeds 25 percent|recoupment cap|capacity/i);
+    const after = await systemDb(async (db) => db.query<{ status: string; events: string }>(
+      `select ss.status,
+              (select count(*)::text from settlement_floor_deferral_events e
+                where e.organization_id=ss.organization_id and e.settlement_statement_id=ss.id and e.event_type='recoupment') events
+         from settlement_statements ss where ss.organization_id=$1 and ss.id=$2`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(after.rows[0]?.events).toBe('0');
+    expect(after.rows[0]?.status).not.toBe('posted');
+  });
+});
+});
+
+describe('PF-RES-4 posting-time line/event correspondence', () => {
+  beforeEach(() => {
+    actorUserId = '';
+    mocks.requirePermission.mockImplementation(async () => ({
+      organizationId: currentOrganizationId,
+      session: { userId: actorUserId },
+      roles: ['company_owner'],
+      permissions: [],
+      contractorIds: []
+    }));
+  });
+
+  let currentOrganizationId = '';
+
+
+
+  it('orphan recoupment lines are rejected at the database insert boundary', async () => {
+    const tag = suffix();
+    const weekOffset = (parseInt(tag, 16) % 36) * 7;
+    const week1Start = addDays('2026-01-05', weekOffset);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const statement = await systemDb(async (db) => db.query<{ id: string }>(
+      `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,synthetic)
+       values($1,$2,date '2026-06-01',date '2026-06-07','draft',100000,0,77000,0,77000,'synthetic_test',$3,true) returning id`,
+      [fixture.organizationId, fixture.contractorId, `${tag}-orphan-host`]
+    ));
+    // PF-RES-4 negative control: fixture/direct-sql poisoning with an unlineaged
+    // recoupment line never even persists — the 0242 enforcement rejects it at insert.
+    await expect(systemDb(async (db) => db.query(
+      `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,waterfall_tier)
+       values($1,$2,'protected_floor_recoupment','orphan recoupment probe',-100,'protected-floor deferral ledger',$3,'protected_floor_recoupment')`,
+      [fixture.organizationId, statement.rows[0]!.id, `${tag}-orphan-line`]
+    ))).rejects.toThrow(/exact deferral lineage/);
+  });
+
+  it('posting fails closed when a recouped deferral becomes dispute-frozen after the draft', async () => {
+    const tag = suffix();
+    const weekOffset = (parseInt(tag, 16) % 36) * 7;
+    const week1Start = addDays('2026-01-05', weekOffset);
+    const week1End = addDays(week1Start, 6);
+    const week2Start = addDays(week1Start, 7);
+    const week2End = addDays(week1Start, 13);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver, corrector] = fixture.actorIds;
+
+    // week 1 posted: deferral facts activate.
+    await expectActionRedirect(createSettlementDraftAction, settlementForm({
+      contractorId: fixture.contractorId,
+      contractInstanceId: fixture.contractInstanceId,
+      periodStart: week1Start,
+      periodEnd: week1End,
+      authorizedDeductionCents: '500000',
+      authorizedDeductionBasis: 'synthetic freeze-at-activation deduction authorization',
+      authorizedDeductionProtectionClass: 'carrier_controlled_market_driven'
+    }), preparer!, '/settlements?draft=created');
+    const week1 = await systemDb(async (db) => db.query<{ id: string }>(
+      `select id from settlement_statements where organization_id=$1 and contractor_id=$2 and period_start=$3::date and status='draft'`,
+      [fixture.organizationId, fixture.contractorId, week1Start]
+    ));
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week1.rows[0]!.id }), approver!, '/settlements?approved=1');
+    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: week1.rows[0]!.id }), corrector!, '/settlements?posted=1');
+
+    // week 2 draft sweeps the activated deferral into a recoupment line.
+    await systemDb(async (db) => db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `LIFECYCLE-FREIGHT-FRZ-${tag}`, week2Start, 600_000]
+    ));
+    await expectActionRedirect(createSettlementDraftAction, settlementForm({
+      contractorId: fixture.contractorId,
+      contractInstanceId: fixture.contractInstanceId,
+      periodStart: week2Start,
+      periodEnd: week2End
+    }), preparer!, '/settlements?draft=created');
+    const week2 = await systemDb(async (db) => db.query<{ id: string }>(
+      `select id from settlement_statements where organization_id=$1 and contractor_id=$2 and period_start=$3::date and status='draft'`,
+      [fixture.organizationId, fixture.contractorId, week2Start]
+    ));
+    const week2Id = week2.rows[0]!.id;
+    const recoupmentLines = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type='protected_floor_recoupment'`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(Number(recoupmentLines.rows[0]?.count)).toBeGreaterThan(0);
+
+    // the deferral dispute-freezes AFTER the draft is created but BEFORE posting.
+    const deferral = await systemDb(async (db) => db.query<{ id: string }>(
+      `select id from settlement_floor_deferrals where organization_id=$1 and contractor_id=$2 order by created_at limit 1`,
+      [fixture.organizationId, fixture.contractorId]
+    ));
+    await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm({
+      deferralId: deferral.rows[0]!.id,
+      disputeStatus: 'disputed_frozen',
+      disputeReason: 'synthetic dispute freeze between draft and posting'
+    }), corrector!, '/settlements?dispute-transition=recorded');
+
+    // posting must fail closed: a frozen amount must never be collected, and the
+    // activation-time trigger is the enforcement boundary. Nothing activates.
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week2Id }), approver!, '/settlements?approved=1');
+    actorUserId = corrector!;
+    await expect(postSettlementAction(settlementForm({ settlementId: week2Id }))).rejects.toThrow(/frozen/);
+    const state = await systemDb(async (db) => db.query<{ status: string; events: string }>(
+      `select ss.status,(select count(*)::text from settlement_floor_deferral_events where organization_id=$1 and settlement_statement_id=$2) events
+         from settlement_statements ss where ss.organization_id=$1 and ss.id=$2`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(state.rows[0]?.status).toBe('approved');
+    expect(state.rows[0]?.events).toBe('0');
+  });
+});
+
+describe('PF-RES-3 dispute transition action', () => {
+  beforeEach(() => {
+    actorUserId = '';
+    mocks.requirePermission.mockImplementation(async () => ({
+      organizationId: currentOrganizationId,
+      session: { userId: actorUserId },
+      roles: ['company_owner'],
+      permissions: [],
+      contractorIds: []
+    }));
+  });
+
+  let currentOrganizationId = '';
+
+  async function createDisputeFixture(tag: string) {
+    const organizationId = await firstOrganization();
+    currentOrganizationId = organizationId;
+    return migrationFixtureDb(async (db) => {
+      const contractor = await db.query<{ id: string }>(
+        `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
+        [organizationId, `Synthetic Dispute Action ${tag}`]
+      );
+      const statement = await db.query<{ id: string }>(
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
+         values($1,$2,date '2026-05-04',date '2026-05-10','draft',100000,0,77000,0,77000,'synthetic_test',$3,true,10000,77000,16750,'[]'::jsonb,true) returning id`,
+        [organizationId, contractor.rows[0]!.id, `${tag}-statement`]
+      );
+      const line = await db.query<{ id: string }>(
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,waterfall_tier)
+         values($1,$2,'trailer_rental','trailer partial',-2000,'trailer authorization',$3,'trailer_program_rent') returning id`,
+        [organizationId, statement.rows[0]!.id, `${tag}-trailer-partial`]
+      );
+      const deferral = await db.query<{ id: string }>(
+        `insert into settlement_floor_deferrals(organization_id,contractor_id,origin_settlement_statement_id,origin_settlement_line_id,source_line_type,waterfall_tier,description,contractual_basis,amount_cents,source_reference,synthetic)
+         values($1,$2,$3,$4,'trailer_rental','trailer_program_rent','trailer deferral','trailer authorization',5000,$5,true) returning id`,
+        [organizationId, contractor.rows[0]!.id, statement.rows[0]!.id, line.rows[0]!.id, `${tag}-deferral`]
+      );
+      await db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, statement.rows[0]!.id]);
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`dispute-${tag}@example.invalid`, `Dispute ${tag}`]);
+      await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
+      return { organizationId, contractorId: contractor.rows[0]!.id, deferralId: deferral.rows[0]!.id, correctorId: user.rows[0]!.id };
+    });
+  }
+
+  async function freeze(fixture: { deferralId: string; correctorId: string }) {
+    await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm({
+      deferralId: fixture.deferralId,
+      disputeStatus: 'disputed_frozen',
+      disputeReason: 'contractor good-faith dispute evidence received'
+    }), fixture.correctorId, '/settlements?dispute-transition=recorded');
+  }
+
+  it('records freeze transitions idempotently through the governed action', async () => {
+    const tag = suffix();
+    const fixture = await createDisputeFixture(tag);
+    await freeze(fixture);
+    const frozen = await systemDb(async (db) => db.query<{ dispute_status: string }>(
+      `select dispute_status from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(frozen.rows[0]?.dispute_status).toBe('disputed_frozen');
+
+    // idempotent retry of the same transition: no duplicate event, no error
+    await freeze(fixture);
+    const eventCount = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_floor_deferral_dispute_events where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(eventCount.rows[0]?.count).toBe('1');
+  });
+
+  it('rejects final determination without a documented outcome and freeze carrying one', async () => {
+    const tag = suffix();
+    const fixture = await createDisputeFixture(tag);
+    await freeze(fixture);
+    // negative: final determination without an outcome is not a lawful determination
+    await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm({
+      deferralId: fixture.deferralId,
+      disputeStatus: 'finally_determined',
+      disputeReason: 'missing outcome probe'
+    }), fixture.correctorId, '/settlements?error=dispute-outcome-required');
+    const statusAfter = await systemDb(async (db) => db.query<{ dispute_status: string }>(
+      `select dispute_status from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(statusAfter.rows[0]?.dispute_status).toBe('disputed_frozen');
+    // negative: a freeze transition carrying an outcome is malformed
+    const second = await createDisputeFixture(suffix());
+    await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm({
+      deferralId: second.deferralId,
+      disputeStatus: 'disputed_frozen',
+      disputeReason: 'outcome-in-freeze probe',
+      disputeOutcome: 'contractor_caused'
+    }), second.correctorId, '/settlements?error=invalid-dispute-transition');
+  });
+
+  it('contractor_caused determination restores recoupment eligibility with no write-off', async () => {
+    const tag = suffix();
+    const fixture = await createDisputeFixture(tag);
+    await freeze(fixture);
+    await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm({
+      deferralId: fixture.deferralId,
+      disputeStatus: 'finally_determined',
+      disputeReason: 'dispute finally determined contractor-caused under the contractual dispute process',
+      disputeOutcome: 'contractor_caused'
+    }), fixture.correctorId, '/settlements?dispute-transition=recorded');
+    const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
+      `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(determined.rows[0]?.dispute_status).toBe('finally_determined');
+    // collectible: the full balance survives — no cancellation may write any of it off
+    expect(determined.rows[0]?.amount_outstanding_cents).toBe('5000');
+    const cancellations = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_floor_deferral_events where organization_id=$1 and settlement_floor_deferral_id=$2 and event_type='deferral_cancellation'`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(cancellations.rows[0]?.count).toBe('0');
+    const outcomes = await systemDb(async (db) => db.query<{ determination_outcome: string }>(
+      `select determination_outcome from settlement_floor_deferral_dispute_events where organization_id=$1 and settlement_floor_deferral_id=$2 and dispute_status='finally_determined'`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(outcomes.rows[0]?.determination_outcome).toBe('contractor_caused');
+  });
+
+  it('not_contractor_caused determination writes off exactly the remaining balance, never recouped', async () => {
+    const tag = suffix();
+    const fixture = await createDisputeFixture(tag);
+    await freeze(fixture);
+    await expectActionRedirect(transitionFloorDeferralDisputeAction, settlementForm({
+      deferralId: fixture.deferralId,
+      disputeStatus: 'finally_determined',
+      disputeReason: 'dispute finally determined not contractor-caused under the contractual dispute process',
+      disputeOutcome: 'not_contractor_caused'
+    }), fixture.correctorId, '/settlements?dispute-transition=recorded');
+    const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
+      `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(determined.rows[0]?.dispute_status).toBe('finally_determined');
+    expect(determined.rows[0]?.amount_outstanding_cents).toBe('0');
+    const cancellation = await systemDb(async (db) => db.query<{ count: string; total: string }>(
+      `select count(*)::text count,coalesce(sum(amount_cents),0)::text total from settlement_floor_deferral_events where organization_id=$1 and settlement_floor_deferral_id=$2 and event_type='deferral_cancellation'`,
+      [fixture.organizationId, fixture.deferralId]
+    ));
+    expect(cancellation.rows[0]?.count).toBe('1');
+    expect(cancellation.rows[0]?.total).toBe('5000');
+  });
+});
+
+describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
+  beforeEach(() => {
+    actorUserId = '';
+    mocks.requirePermission.mockImplementation(async () => ({
+      organizationId: currentOrganizationId,
+      session: { userId: actorUserId },
+      roles: ['company_owner'],
+      permissions: [],
+      contractorIds: []
+    }));
+  });
+
+  let currentOrganizationId = '';
+
+  async function insertOpenReconciliation(tag: string) {
+    const organizationId = await firstOrganization();
+    currentOrganizationId = organizationId;
+    return systemDb(async (db) => {
+      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 limit 1`, [organizationId]);
+      const row = await db.query<{ id: string }>(
+        `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+         values($1,$2,'settlement_source_to_statement',date '2026-06-01',date '2026-06-07',1000,990,'open') returning id`,
+        [organizationId, entity.rows[0]!.id]
+      );
+      return { organizationId, reconciliationId: row.rows[0]!.id };
+    });
+  }
+
+  it('open rows transition to exception through the governed triage path with no attribution', async () => {
+    const tag = suffix();
+    const { organizationId, reconciliationId } = await insertOpenReconciliation(tag);
+    const userId = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
+      [`${tag}-triage@example.invalid`]
+    )).then((rows) => rows.rows[0]!.id);
+    await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
+    const state = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null; approved_exception_reason: string | null; approved_exception_at: string | null }>(
+      `select status,approved_by,approved_exception_reason,approved_exception_at::text from reconciliation_records where organization_id=$1 and id=$2`,
+      [organizationId, reconciliationId]
+    ));
+    expect(state.rows[0]?.status).toBe('exception');
+    // triage is not a disposition: every attribution field stays null.
+    expect(state.rows[0]?.approved_by).toBeNull();
+    expect(state.rows[0]?.approved_exception_reason).toBeNull();
+    expect(state.rows[0]?.approved_exception_at).toBeNull();
+
+    // the full lifecycle is now reachable: triaged rows take the attributed disposition.
+    await expectActionRedirect(approveReconciliationExceptionAction, settlementForm({
+      reconciliationId,
+      dispositionReason: 'synthetic disposition of a triaged reconciliation exception'
+    }), userId, '/settlements?reconciliationException=approved');
+    const disposed = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null }>(
+      `select status,approved_by from reconciliation_records where organization_id=$1 and id=$2`,
+      [organizationId, reconciliationId]
+    ));
+    expect(disposed.rows[0]?.status).toBe('approved_exception');
+    expect(disposed.rows[0]?.approved_by).toBe(userId);
+  });
+
+  it('triage refuses rows that are not open', async () => {
+    const tag = suffix();
+    const { reconciliationId } = await insertOpenReconciliation(tag);
+    const userId = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
+      [`${tag}-triage@example.invalid`]
+    )).then((rows) => rows.rows[0]!.id);
+    await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
+    // second triage attempt: the row is now exception, not open — refused.
+    await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?error=reconciliation-not-triagable');
+  });
+
+  it('OBS-V-51-4: attribution columns are rejected on non-approved rows at the database boundary', async () => {
+    const tag = suffix();
+    const organizationId = await firstOrganization();
+    const actor = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic attribution probe actor','active',false) returning id`,
+      [`${tag}-attribution-probe@example.invalid`]
+    ));
+    await expect(systemDb(async (db) => db.query(
+      `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status,approved_by)
+       select $1,id,'settlement_source_to_statement',date '2026-06-01',date '2026-06-07',1000,1000,'matched',$2 from legal_entities where organization_id=$1 limit 1`,
+      [organizationId, actor.rows[0]!.id]
+    ))).rejects.toThrow(/reconciliation_records_approved_exception_disposition_ck/);
+  });
+});

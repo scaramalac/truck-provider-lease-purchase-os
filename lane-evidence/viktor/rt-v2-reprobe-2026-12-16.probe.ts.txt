@@ -1,0 +1,174 @@
+// VIKTOR independent adversarial re-probe — RT v2 CI-gate harness (failover directive 0cf4e73).
+// Probes BEYOND the embedded 18-probe regression suite: evaluator-level schema/
+// invariant bypass attempts plus extractRunHeavyOutput edge cases.
+// Scratch verification only — not for commit to integration.
+import { evaluatePhase12CiGateEvidence, extractRunHeavyOutput, type RcCiRun, type ChainLink } from '../../lib/phase12-ci-gate-evidence';
+
+const rcSha = 'a'.repeat(40);
+const otherSha = 'b'.repeat(40);
+
+function gateEv(runHeavy: boolean | null, source: 'workflow_log' | 'unavailable' | 'conflicting' | 'fetch_failed' = 'workflow_log') {
+  return {
+    source,
+    matchedLineCount: source === 'workflow_log' ? 1 : 0,
+    firstMatchedLine: source === 'workflow_log' ? `run_heavy=${String(runHeavy)}: probe` : null,
+    logSha256: source === 'workflow_log' ? '0'.repeat(64) : null
+  };
+}
+
+function run(overrides: Partial<RcCiRun> = {}): RcCiRun {
+  return {
+    runId: 5001, runAttempt: 1, event: 'push', status: 'completed', conclusion: 'success',
+    headSha: rcSha, validateJobExecuted: true, validateJobConclusion: 'success',
+    changesGateRunHeavy: true, changesGateEvidence: gateEv(true), ...overrides
+  };
+}
+
+function input(overrides: Record<string, unknown> = {}) {
+  return {
+    rcCommitSha: rcSha, runs: [] as RcCiRun[], rcCommitIsEmpty: false,
+    chain: [] as ChainLink[], chainEvidenceComplete: true, ...overrides
+  } as Parameters<typeof evaluatePhase12CiGateEvidence>[0];
+}
+
+const results: { id: string; expected: string; actual: string; detail: string }[] = [];
+function probe(id: string, expected: 'pass' | 'fail', actual: 'pass' | 'fail', detail: string) {
+  results.push({ id, expected, actual, detail });
+  console.log(`${actual === expected ? 'OK  ' : 'DIFF'} ${id}: expected=${expected} actual=${actual} — ${detail}`);
+}
+
+// V1 — KEY: empty chain + complete=true + qualifying run. Vacuous CIG-004?
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()] }));
+  const cig004 = v.checks.find((c) => c.id === 'CIG-004');
+  probe('V1-empty-chain-vacuous', 'fail', v.verdict, `chain=[] complete=true → verdict=${v.verdict}, CIG-004=${cig004?.status}: ${cig004?.detail}`);
+}
+// V2 — empty chain but a skipped-heavy link would need diff; sanity: non-empty docs-only chain passes
+{
+  const chain: ChainLink[] = [{ sha: otherSha, greenPushRunSkippedHeavy: true, cumulativeDiffFiles: ['docs/x.md'] }];
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain }));
+  probe('V2-docs-only-chain', 'pass', v.verdict, `docs-only skip link → ${v.verdict}`);
+}
+// V3 — partial chain provenance (complete=false) → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainEvidenceComplete: false }));
+  probe('V3-incomplete-chain', 'fail', v.verdict, `complete=false → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V4 — skipped link null diff → CIG-004 fail
+{
+  const chain: ChainLink[] = [{ sha: otherSha, greenPushRunSkippedHeavy: true, cumulativeDiffFiles: null }];
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain }));
+  probe('V4-null-diff', 'fail', v.verdict, `null diff → ${v.verdict}`);
+}
+// V5 — whitespace-only diff entries collapse to empty → fail
+{
+  const chain: ChainLink[] = [{ sha: otherSha, greenPushRunSkippedHeavy: true, cumulativeDiffFiles: ['   ', ''] }];
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain }));
+  probe('V5-blank-diff', 'fail', v.verdict, `blank diff → ${v.verdict}`);
+}
+// V6 — internal inconsistency: executed=true but conclusion='skipped'
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ validateJobExecuted: true, validateJobConclusion: 'skipped' })] }));
+  probe('V6-executed-but-skipped', 'fail', v.verdict, `executed+skipped → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V7 — internal inconsistency: executed=false but conclusion='success'
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ validateJobExecuted: false, validateJobConclusion: 'success' })] }));
+  probe('V7-notexecuted-but-success', 'fail', v.verdict, `!executed+success → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V8 — gate evidence source 'conflicting' → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ changesGateRunHeavy: null, changesGateEvidence: gateEv(null, 'conflicting') })] }));
+  probe('V8-conflicting-gate', 'fail', v.verdict, `conflicting → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V9 — gate evidence source 'fetch_failed' → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ changesGateRunHeavy: null, changesGateEvidence: gateEv(null, 'fetch_failed') })] }));
+  probe('V9-fetch-failed-gate', 'fail', v.verdict, `fetch_failed → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V10 — gate evidence source 'unavailable' (no matched line) → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ changesGateRunHeavy: null, changesGateEvidence: gateEv(null, 'unavailable') })] }));
+  probe('V10-unavailable-gate', 'fail', v.verdict, `unavailable → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V11 — headSha foreign but valid 40-hex → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ headSha: otherSha })] }));
+  probe('V11-foreign-headsha', 'fail', v.verdict, `headSha=b*40 vs rc=a*40 → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V12 — headSha uppercase hex → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ headSha: 'A'.repeat(40) })] }));
+  probe('V12-uppercase-headsha', 'fail', v.verdict, `uppercase → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V13 — rcCommitIsEmpty wrong type → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], rcCommitIsEmpty: 'yes' as unknown as boolean }));
+  probe('V13-empty-provenance-type', 'fail', v.verdict, `rcCommitIsEmpty='yes' → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V14 — runAttempt=0 → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ runAttempt: 0 })] }));
+  probe('V14-attempt-zero', 'fail', v.verdict, `attempt=0 → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V15 — chain link sha malformed → CIG-000
+{
+  const chain: ChainLink[] = [{ sha: 'not-a-sha', greenPushRunSkippedHeavy: false, cumulativeDiffFiles: null }];
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain }));
+  probe('V15-bad-chain-sha', 'fail', v.verdict, `chain sha malformed → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// V16 — duplicate (runId,runAttempt): fabricated qualifying copy + real docs-only skip, same ids
+{
+  const real = run({ runId: 6001, runAttempt: 1, validateJobExecuted: false, validateJobConclusion: 'skipped', changesGateRunHeavy: false, changesGateEvidence: gateEv(false) });
+  const forged = run({ runId: 6001, runAttempt: 1 });
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [real, forged] }));
+  probe('V16-duplicate-runid', 'fail', v.verdict, `dup runId/attempt fabricated-qualifying → ${v.verdict} qualifying=${JSON.stringify(v.qualifyingRunIds)} (schema has no uniqueness check — collector-trust boundary)`);
+}
+// V17 — workflow_dispatch attempt-2 only (no attempt-1 row) → dispatch exempt from original-attempt rule
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ event: 'workflow_dispatch', runAttempt: 2 })] }));
+  probe('V17-dispatch-attempt2-only', 'pass', v.verdict, `dispatch attempt=2 alone → ${v.verdict} mech=${v.mechanism} (dispatch always heavy — re-run of dispatch is not the retracted push-rerun class)`);
+}
+// V18 — push attempt-2 qualifying, attempt-1 row entirely absent → fail
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ runAttempt: 2 })] }));
+  probe('V18-push-attempt2-no-attempt1', 'fail', v.verdict, `push attempt=2 w/o attempt1 → ${v.verdict}`);
+}
+// V19 — qualifying run + retracted rerun coexisting → pass; is CIG-003 emitted at all?
+{
+  const legit = run({ runId: 7001 });
+  const origSkip = run({ runId: 7002, runAttempt: 1, validateJobExecuted: false, validateJobConclusion: 'skipped', changesGateRunHeavy: false, changesGateEvidence: gateEv(false) });
+  const rerun = run({ runId: 7002, runAttempt: 2 });
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [legit, origSkip, rerun] }));
+  const cig003 = v.checks.find((c) => c.id === 'CIG-003');
+  probe('V19-retracted-plus-legit', 'pass', v.verdict, `qualifying + retracted rerun → ${v.verdict}; CIG-003 check emitted=${cig003 !== undefined} (silent when qualifying>0 — audit-trail note)`);
+}
+// V20 — non-push event skips gate-evidence schema requirement but still can't qualify
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ event: 'pull_request', changesGateRunHeavy: null, changesGateEvidence: undefined })] }));
+  probe('V20-pr-no-gate-evidence', 'fail', v.verdict, `PR run no gate evidence → ${v.verdict} (schema skips gate-evidence for non-push; CIG-001 rejects)`);
+}
+// V21 — extractRunHeavyOutput edge cases
+{
+  const e1 = extractRunHeavyOutput('run_heavy=true. trailing period');
+  const e2 = extractRunHeavyOutput('prefix_run_heavy=false embedded');
+  const e3 = extractRunHeavyOutput('run_heavy=true and later run_heavy=false');
+  console.log(`OK   V21-extract-edges: period-suffix value=${e1.value} matches=${e1.matchCount} | substring-inject value=${e2.value} matches=${e2.matchCount} | two-lines value=${e3.value} conflicting=${e3.conflicting}`);
+  results.push({ id: 'V21-extract-edges', expected: 'info', actual: 'info', detail: `period→${e1.value}/${e1.matchCount}; substring→${e2.value}/${e2.matchCount}; conflict→${e3.value}/${e3.conflicting}` });
+}
+// V22 — skipped link whose diff is only a machine-read carve-out nested under docs/
+{
+  const chain: ChainLink[] = [{ sha: otherSha, greenPushRunSkippedHeavy: true, cumulativeDiffFiles: ['docs/evidence/x.json'] }];
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain }));
+  probe('V22-machine-read-docs', 'fail', v.verdict, `docs/evidence/ carve-out → ${v.verdict}`);
+}
+// V23 — chain link with skippedHeavy=false + null diff + malformed nothing else → pass (nothing to verify)
+{
+  const chain: ChainLink[] = [{ sha: otherSha, greenPushRunSkippedHeavy: false, cumulativeDiffFiles: null }];
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain }));
+  probe('V23-heavy-link-null-diff', 'pass', v.verdict, `heavy link null diff → ${v.verdict}`);
+}
+
+const diffs = results.filter((r) => r.expected !== 'info' && r.actual !== r.expected);
+console.log(`\n=== ${results.length} probes, ${diffs.length} expectation diffs ===`);
+for (const d of diffs) console.log(`DIFF ${d.id}: ${d.detail}`);

@@ -1,0 +1,45 @@
+{
+  "schema": "ci-doctor/control-corrective-smoke/v1",
+  "dateUtc": "2026-12-19T07:05Z",
+  "lane": "ci-doctor",
+  "platform": "win32",
+  "certifyingPosixEvidence": false,
+  "patch": {
+    "artifact": "lane-evidence/ci-doctor/ea-c21-real-launcher-corrective-v1.patch",
+    "sha256": "cd2c5ff38b7324135071bf4a270d9948ac09439fa6d35752f4f5b6d22fccc5fa",
+    "postimageBlob": "b19fa6c8c8028281bc9944c252ae300cfbbab9d2",
+    "postimageCanonicalLfSha256": "c4da123de97a20f2128f05def5a1a0f1047891e489592ad86c38247988683962"
+  },
+  "result": {
+    "exitCode": 0,
+    "summary": "32/32 controls pass",
+    "eaC21Pass": true,
+    "stderrBytes": 0,
+    "serverReadyMs": 460,
+    "serverPort": 4888,
+    "serverPid": 2640,
+    "postRunFetchToPort4888": "fetch_error",
+    "postRunPid2640Visible": false
+  },
+  "artifacts": {
+    "stdout": {
+      "path": "lane-evidence/ci-doctor/ea-c21-real-launcher-windows-smoke-stdout-2026-12-19.txt",
+      "sha256": "e80ef905a9bf1e902b3f6204d916872eae5610966d6debf4d835a1867685a1a2"
+    },
+    "stderr": {
+      "path": "lane-evidence/ci-doctor/ea-c21-real-launcher-windows-smoke-stderr-2026-12-19.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "serverLog": {
+      "path": "lane-evidence/ci-doctor/ea-c21-real-launcher-windows-smoke-server-2026-12-19.log",
+      "sha256": "e850e17c71e8bbcb4b0ab45dd2fe9de16605bd25129751791b38950b734f095c"
+    }
+  },
+  "hygiene": {
+    "initialBuildWithoutDatabaseUrlAndAuthSecretFailed": true,
+    "buildWithSyntheticRunShapeExit": 0,
+    "runtimeLoadableDotenvPresent": false,
+    "canonicalControlRestoredSha256": "7044e1f3111753fecca8a9a1993176f9769b0766bc114d2ebdfc6dda3f72a104",
+    "canonicalHarnessMutationRemains": false
+  }
+}

@@ -1,0 +1,53 @@
+
+> truck-provider-lease-purchase-os@0.1.0 validate:v5-reference-fixtures
+> tsx scripts/validate-v5-reference-fixtures.ts
+
+{
+  "status": "valid",
+  "referenceFixtures": {
+    "sourceKind": "environment",
+    "sourceFile": "08_Reference_Test_Fixtures.json",
+    "sha256": "706187379dda34ea5db1a153099185916551b2888a07a8ab0a4eb208b5dfec8c",
+    "byteLength": 3024,
+    "syntheticOnly": true,
+    "caseCount": 12,
+    "expectedCaseCount": 12,
+    "caseIds": [
+      "V5-F01",
+      "V5-F02",
+      "V5-F03",
+      "V5-F04",
+      "V5-F05",
+      "V5-F06",
+      "V5-F07",
+      "V5-F08",
+      "V5-F09",
+      "V5-F10",
+      "V5-F11",
+      "V5-F12"
+    ]
+  },
+  "goldenFixtureSpec": {
+    "sourceKind": "environment",
+    "sourceFile": "07_Golden_Fixtures.md",
+    "sha256": "535b9802c959615096d07c0fc628f7bfb6c3808b72bd357c7e7927a9afa4e1d3",
+    "byteLength": 3451,
+    "syntheticOnly": true,
+    "itemCount": 12,
+    "expectedItemCount": 12,
+    "itemIds": [
+      "V4-G01",
+      "V4-G02",
+      "V4-G03",
+      "V4-G04",
+      "V4-G05",
+      "V4-G06",
+      "V4-G07",
+      "V4-G08",
+      "V4-G09",
+      "V4-G10",
+      "V4-G11",
+      "V4-G12"
+    ]
+  }
+}

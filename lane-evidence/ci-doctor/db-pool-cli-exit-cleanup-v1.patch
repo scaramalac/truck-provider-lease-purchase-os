@@ -1,0 +1,216 @@
+diff --git a/scripts/calculate-performance-scores.ts b/scripts/calculate-performance-scores.ts
+index 26936cff..725ded50 100644
+--- a/scripts/calculate-performance-scores.ts
++++ b/scripts/calculate-performance-scores.ts
+@@ -1,4 +1,5 @@
+ import './load-env';
++import { closeDbPools } from './db-pool-cleanup';
+ import { migrationDatabaseUrl } from './migration-env';
+ import { systemDb } from '@/lib/db';
+ import { calculatePerformanceSnapshots } from '@/lib/performance/calculation-service';
+@@ -12,7 +13,7 @@ async function main() {
+   console.log(JSON.stringify(result));
+ }
+ 
+-main().catch((error) => {
++main().then(closeDbPools).catch((error) => {
+   console.error(error);
+   process.exit(1);
+ });
+diff --git a/scripts/db-pool-cleanup.ts b/scripts/db-pool-cleanup.ts
+new file mode 100644
+index 00000000..ca2ce884
+--- /dev/null
++++ b/scripts/db-pool-cleanup.ts
+@@ -0,0 +1,7 @@
++export async function closeDbPools(): Promise<void> {
++  const pools = global.__lposPgPools;
++  if (!pools) return;
++  const entries = [...pools.values()];
++  pools.clear();
++  await Promise.all(entries.map((pool) => pool.end().catch(() => undefined)));
++}
+diff --git a/scripts/frontend-performance-audit.ts b/scripts/frontend-performance-audit.ts
+index 4d93e989..ede1429f 100644
+--- a/scripts/frontend-performance-audit.ts
++++ b/scripts/frontend-performance-audit.ts
+@@ -2,6 +2,7 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { chromium, type Page } from '@playwright/test';
+ import './load-env';
++import { closeDbPools } from './db-pool-cleanup';
+ import { migrationFixtureDb } from './fixture-db';
+ import { encryptSecret } from '../lib/crypto';
+ import { generateTotpCode } from '../lib/mfa';
+@@ -105,7 +106,7 @@ async function main() {
+   console.log(JSON.stringify(output, null, 2));
+ }
+ 
+-main().catch((error) => {
++main().then(closeDbPools).catch((error) => {
+   console.error(error);
+   process.exit(1);
+ });
+diff --git a/scripts/performance-smoke.ts b/scripts/performance-smoke.ts
+index e454ddbc..73eb1964 100644
+--- a/scripts/performance-smoke.ts
++++ b/scripts/performance-smoke.ts
+@@ -4,6 +4,7 @@ import { performance } from 'node:perf_hooks';
+ import { Client } from 'pg';
+ import { systemDb } from '@/lib/db';
+ import { getEnv } from '@/lib/env';
++import { closeDbPools } from './db-pool-cleanup';
+ 
+ type QueryCase = {
+   name: string;
+@@ -263,7 +264,7 @@ async function main() {
+   console.log(`performance smoke passed: ${evidence.results.length} query groups, concurrency ${concurrency}, slowest serial p95 ${slowest.p95Ms}ms (${slowest.name}), slowest concurrent p95 ${slowestConcurrent.concurrent.p95Ms}ms (${slowestConcurrent.name})`);
+ }
+ 
+-main().catch((error) => {
++main().then(closeDbPools).catch((error) => {
+   console.error(error);
+   process.exit(1);
+ });
+diff --git a/scripts/release-candidate-audit.ts b/scripts/release-candidate-audit.ts
+index dc362a89..5c7d408d 100644
+--- a/scripts/release-candidate-audit.ts
++++ b/scripts/release-candidate-audit.ts
+@@ -11,6 +11,7 @@ import { validatePhase12Traceability } from '@/lib/phase12-traceability';
+ import { assessApplicationRouteCoverage, inventoryApplicationRoutes, summarizeApplicationRouteCoverage } from '@/lib/route-inventory';
+ import { scanPublicArtifactText, type PublicArtifactScanFinding } from '@/lib/public-artifact-scan';
+ import { evaluateRequiredCiOutcomeSteps } from '@/lib/release-workflow-outcomes';
++import { closeDbPools } from './db-pool-cleanup';
+ 
+ type CheckStatus = 'pass' | 'warn' | 'fail';
+ 
+@@ -855,7 +856,7 @@ async function main() {
+   if (statusCounts.fail) process.exit(1);
+ }
+ 
+-main().catch(async (error) => {
++main().then(closeDbPools).catch(async (error) => {
+   console.error(error);
+   try {
+     const evidenceDir = '.release-evidence';
+diff --git a/scripts/runtime-conformance-harness.ts b/scripts/runtime-conformance-harness.ts
+index b44b54ab..612f3472 100644
+--- a/scripts/runtime-conformance-harness.ts
++++ b/scripts/runtime-conformance-harness.ts
+@@ -4,6 +4,7 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import type { ClientBase } from 'pg';
+ import { withDbContext } from '@/lib/db';
++import { closeDbPools } from './db-pool-cleanup';
+ import { migrationFixtureDb, runtimeLaneProbeDb } from './fixture-db';
+ 
+ export const runtimeConformanceTargetTables = [
+@@ -71,14 +72,6 @@ export function validateRuntimeConformanceScratchUrls(config: RuntimeConformance
+   }
+ }
+ 
+-async function closeWithDbContextPools() {
+-  const pools = global.__lposPgPools;
+-  if (!pools) return;
+-  const entries = [...pools.values()];
+-  pools.clear();
+-  await Promise.all(entries.map((pool) => pool.end().catch(() => undefined)));
+-}
+-
+ function exactKeys(row: Record<string, unknown> | undefined) {
+   return row ? Object.keys(row) : [];
+ }
+@@ -811,7 +804,7 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
+     artifact.arrangementFailure = details as unknown as JsonValue;
+     failures.push(`arrangement:${details.failureText ? 'failed' : 'unknown'}`);
+   } finally {
+-    await closeWithDbContextPools();
++    await closeDbPools();
+   }
+ 
+   artifact.failures = failures as unknown as JsonValue;
+diff --git a/scripts/seed.ts b/scripts/seed.ts
+index 4e906c27..7ce58bd3 100755
+--- a/scripts/seed.ts
++++ b/scripts/seed.ts
+@@ -1,6 +1,7 @@
+ import './load-env';
+ import bcrypt from 'bcryptjs';
+ import crypto from 'node:crypto';
++import { closeDbPools } from './db-pool-cleanup';
+ import { migrationFixtureDb } from './fixture-db';
+ import { getEnv } from '@/lib/env';
+ import { importLegalPackage } from '@/lib/legal-package';
+@@ -1082,7 +1083,7 @@ async function main() {
+   });
+ }
+ 
+-main().catch((error) => {
++main().then(closeDbPools).catch((error) => {
+   console.error(error);
+   process.exit(1);
+ });
+diff --git a/scripts/verify-audit-chain.ts b/scripts/verify-audit-chain.ts
+index 2047a872..6cbb1c16 100644
+--- a/scripts/verify-audit-chain.ts
++++ b/scripts/verify-audit-chain.ts
+@@ -1,6 +1,7 @@
+ import './load-env';
+ import crypto from 'node:crypto';
+ import { systemDb } from '@/lib/db';
++import { closeDbPools } from './db-pool-cleanup';
+ 
+ type AuditChainRow = {
+   organization_id: string | null;
+@@ -117,7 +118,7 @@ async function main() {
+   console.log(`audit chain verification passed: ${verifiedCount} chained events across ${rowsByOrganization.size} organization scopes`);
+ }
+ 
+-main().catch((error) => {
++main().then(closeDbPools).catch((error) => {
+   console.error(error);
+   process.exit(1);
+ });
+diff --git a/tests/unit/db-pool-cleanup.test.ts b/tests/unit/db-pool-cleanup.test.ts
+new file mode 100644
+index 00000000..d0b89015
+--- /dev/null
++++ b/tests/unit/db-pool-cleanup.test.ts
+@@ -0,0 +1,37 @@
++import { describe, expect, it, afterEach } from 'vitest';
++import type { Pool } from 'pg';
++import { closeDbPools } from '@/scripts/db-pool-cleanup';
++
++const originalPools = global.__lposPgPools;
++
++function fakePool(end: () => Promise<void>) {
++  return { end } as unknown as Pool;
++}
++
++afterEach(() => {
++  global.__lposPgPools = originalPools;
++});
++
++describe('closeDbPools', () => {
++  it('ends every registered pool and clears the registry so CLI processes can exit', async () => {
++    const ended: string[] = [];
++    global.__lposPgPools = new Map([
++      ['one', fakePool(async () => { ended.push('one'); })],
++      ['two', fakePool(async () => { ended.push('two'); })]
++    ]);
++
++    await closeDbPools();
++
++    expect(ended.sort()).toEqual(['one', 'two']);
++    expect(global.__lposPgPools?.size).toBe(0);
++  });
++
++  it('clears the registry even when an individual pool close rejects', async () => {
++    global.__lposPgPools = new Map([
++      ['rejecting', fakePool(async () => { throw new Error('synthetic close failure'); })]
++    ]);
++
++    await expect(closeDbPools()).resolves.toBeUndefined();
++    expect(global.__lposPgPools?.size).toBe(0);
++  });
++});

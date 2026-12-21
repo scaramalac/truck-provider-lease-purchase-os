@@ -5,10 +5,17 @@ import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } fr
 import { systemDb } from '@/lib/db';
 import { firstContractor, firstOrganization, suffix } from './helpers';
 
+function addDays(dateIso: string, days: number) {
+  const date = new Date(`${dateIso}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
 const baseInput = {
   grossLinehaulCents: 1_000_000,
   accessorialPassThroughCents: 100_000,
   contractorPercent: 77,
+  revenueProducingWorkAcceptedCompleted: true,
   tractorPaymentCents: 65_000,
   trailerRentalCents: 35_000,
   irpChargeCents: 6_500,
@@ -20,14 +27,13 @@ const baseInput = {
   authorizedDeductionCents: 0,
   maintenanceReserveContributionCents: 10_000,
   tireReserveContributionCents: 5_000,
-  escrowContributionCents: 7_500,
   adjustmentCreditCents: 0,
   adjustmentDebitCents: 0,
   fuelAdministrationBasis: 'documented fuel authorization',
   insuranceBasis: 'documented insurance authorization',
   maintenanceReserveBasis: 'documented maintenance authorization',
   tireReserveBasis: 'documented tire authorization',
-  escrowBasis: 'documented escrow authorization'
+  adjustmentDebitBasis: undefined
 };
 
 describe('settlement and escrow exact calculations', () => {
@@ -35,13 +41,12 @@ describe('settlement and escrow exact calculations', () => {
     expect(percentOfCents(10_001, 77)).toBe(7_701);
     const result = calculateSettlement(baseInput, 'unit-test');
     expect(result.contractorCompensationCents).toBe(870_000);
-    expect(result.totalDeductionsCents).toBe(137_100);
-    expect(result.netSettlementCents).toBe(732_900);
+    expect(result.totalDeductionsCents).toBe(129_600);
+    expect(result.netSettlementCents).toBe(740_400);
     expect(result.lines.find((line) => line.lineType === 'accessorial_pass_through')?.amountCents).toBe(100_000);
   });
 
   it('requires documented basis for every variable deduction, reserve, and adjustment', () => {
-    expect(() => calculateSettlement({ ...baseInput, escrowBasis: undefined }, 'basis-test')).toThrow(/security escrow contribution requires documented/);
     expect(() => calculateSettlement({ ...baseInput, adjustmentDebitCents: 100 }, 'basis-test')).toThrow(/adjustment debit requires documented/);
   });
 
@@ -50,13 +55,21 @@ describe('settlement and escrow exact calculations', () => {
     const result = calculateSettlement({ ...baseInput, iftaAdministrationChargeCents: 923, iftaAdministrationBasis: 'IFTA administration enrollment SYN-IFTA-1', supplementalInsuranceChargeCents: 7958, supplementalInsuranceBasis: 'Voluntary physical damage enrollment SYN-PD-1 pending activation controls' }, 'supplemental-test');
     expect(result.lines.find((line) => line.lineType === 'ifta_administration_charge')?.amountCents).toBe(-923);
     expect(result.lines.find((line) => line.lineType === 'supplemental_insurance_charge')?.amountCents).toBe(-7958);
-    expect(result.totalDeductionsCents).toBe(137_100 + 923 + 7958);
+    expect(result.totalDeductionsCents).toBe(129_600 + 923 + 7958);
     expect(() => calculateSettlement({ ...baseInput, iftaAdministrationChargeCents: 923 }, 'missing-ifta-basis')).toThrow(/IFTA administration charge requires documented/);
     expect(() => calculateSettlement({ ...baseInput, supplementalInsuranceChargeCents: 100 }, 'missing-insurance-basis')).toThrow(/supplemental insurance charge requires documented/);
   });
 
   it('marks negative settlements for review instead of silently zeroing them', () => {
-    const result = calculateSettlement({ ...baseInput, grossLinehaulCents: 10_000, accessorialPassThroughCents: 0 }, 'negative-test');
+    const result = calculateSettlement({
+      ...baseInput,
+      grossLinehaulCents: 10_000,
+      accessorialPassThroughCents: 0,
+      tractorPaymentCents: 0,
+      adjustmentDebitCents: 8_000,
+      adjustmentDebitBasis: 'documented finally determined contractor-caused chargeback',
+      adjustmentDebitProtectionClass: 'finally_determined_contractor_caused'
+    }, 'negative-test');
     expect(result.netSettlementCents).toBeLessThan(0);
     expect(result.negativeHandling).toBe('requires_review');
   });
@@ -89,12 +102,12 @@ describe('settlement and escrow database controls', () => {
     let firstStatementId = '';
     await systemDb(async (db) => {
       const statement = await db.query<{ id: string }>(
-        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,date '2026-12-01',date '2026-12-07','draft',$3,true) returning id`,
-        [organizationId, contractorId, `basis-test-${tag}`]
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,$4::date,$5::date,'draft',$3,true) returning id`,
+        [organizationId, contractorId, `basis-test-${tag}`, addDays('1950-01-02', parseInt(tag, 16) % 20000), addDays('1950-01-08', parseInt(tag, 16) % 20000)]
       );
       firstStatementId = statement.rows[0]!.id;
       await db.query(
-        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference) values($1,$2,'authorized_deduction','documented deduction',-100,'written authorization',$3)`,
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,waterfall_tier) values($1,$2,'authorized_deduction','documented deduction',-100,'written authorization',$3,'chargebacks_and_other_debits')`,
         [organizationId, firstStatementId, `deduction-source-${tag}`]
       );
     });
@@ -106,11 +119,11 @@ describe('settlement and escrow database controls', () => {
     });
     await systemDb(async (db) => {
       const second = await db.query<{ id: string }>(
-        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,date '2026-12-08',date '2026-12-14','draft',$3,true) returning id`,
-        [organizationId, contractorId, `basis-test-2-${tag}`]
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,$4::date,$5::date,'draft',$3,true) returning id`,
+        [organizationId, contractorId, `basis-test-2-${tag}`, addDays('1950-01-09', parseInt(tag, 16) % 20000), addDays('1950-01-15', parseInt(tag, 16) % 20000)]
       );
       await expect(db.query(
-        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference) values($1,$2,'authorized_deduction','duplicate deduction',-100,'written authorization',$3)`,
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,waterfall_tier) values($1,$2,'authorized_deduction','duplicate deduction',-100,'written authorization',$3,'chargebacks_and_other_debits')`,
         [organizationId, second.rows[0]!.id, `deduction-source-${tag}`]
       )).rejects.toThrow(/duplicate key/);
     });
@@ -121,7 +134,7 @@ describe('settlement and escrow database controls', () => {
       const organizationId = await firstOrganization();
       const tag = suffix();
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Canonical Escrow Regression ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true) returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',true) returning id`, [organizationId, contractor.rows[0]!.id]);
       await db.query(
         `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values
          ($1,$2,date '2026-01-01',1,'deposit',1000000,1000000,0,'Canonical opening principal',true),

@@ -1,0 +1,22 @@
+Compliance additive evidence-manifest supplement - dedup-batch3 P11-010/011 package
+generated_utc: 2026-12-19T12:42:56Z
+reason: additive supplement because lane-evidence publication doctrine forbids in-place rewrite of previously published evidence.
+hash_method: canonical LF bytes (CRLF normalized to LF before length/digest).
+integration_head_at_supplement_generation: 1a395c79747699687803d3d12641294c00f3d43d
+package compact probe command: python lane-evidence/compliance/probe-dedup-batch3-p11010-011.py
+package compact probe observed exit code: 0
+package validation command: python lane-evidence/compliance/validate-dedup-batch3-package.py
+package validation observed exit code: 0
+
+lane-evidence/compliance/dedup-batch3-p11010-011-canon-review-2026-12-19.md: canonical_lf_bytes=6561 canonical_lf_sha256=d8cec6c8a12086aadbab87e5ec4ce45e6abc22558938fcac00d1a981cb5d3794
+lane-evidence/compliance/dedup-batch3-currentness-2026-12-19.txt: canonical_lf_bytes=3181 canonical_lf_sha256=0a74f3b58a07cc75a04d7b8e95a873f7a216ca026f36483e1d260d181c1ddde0
+lane-evidence/compliance/probe-dedup-batch3-p11010-011.py: canonical_lf_bytes=5388 canonical_lf_sha256=0a32f8ca969438bf06bb9940e1e4df0c8d2112746bf498ae85b8e1c0df95e44f
+lane-evidence/compliance/validate-dedup-batch3-package.py: canonical_lf_bytes=1227 canonical_lf_sha256=91941212fc8624e6f42c3c6df75f50223398d53cf429b44cb12bc2d9ffedfe19
+lane-evidence/compliance/dedup-batch3-p11010-011-probe.txt: canonical_lf_bytes=1905 canonical_lf_sha256=7070b9362c5494bb108c160583d73955382e021734b895f8a3e37802f7baa23f
+lane-evidence/compliance/dedup-batch3-probe-run.stdout: canonical_lf_bytes=1905 canonical_lf_sha256=7070b9362c5494bb108c160583d73955382e021734b895f8a3e37802f7baa23f
+lane-evidence/compliance/dedup-batch3-probe-run.stderr: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/dedup-batch3-probe-exit.txt: canonical_lf_bytes=1 canonical_lf_sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/dedup-batch3-static-validation.txt: canonical_lf_bytes=534 canonical_lf_sha256=88fc6ac04f8dfaaa64c3763142fc8a8d6c6c87a93be664b4dd000b441e7226bd
+lane-evidence/compliance/dedup-batch3-validator-run.txt: canonical_lf_bytes=57 canonical_lf_sha256=1aac83789edff633df009ad189575d5dedfba3353d39290b2b89ea893bcc3122
+lane-evidence/compliance/dedup-batch3-validator-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/dedup-batch3-validator-exit.txt: canonical_lf_bytes=1 canonical_lf_sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9

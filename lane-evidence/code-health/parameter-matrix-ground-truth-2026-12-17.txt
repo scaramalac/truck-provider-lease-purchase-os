@@ -1,0 +1,129 @@
+=== tests/unit/admin-optimistic-concurrency.test.ts :: createSessionUser
+found=true bodySha256=2bdd7936867c590e2db12d6d17f67fb1bab17fb4605f7d047f7af01b4e9c33d2
+emailDomains=["example.invalid"]
+  call line=64 enclosing=<module> perms=["governance.manage"] roles=[] nonstatic=false
+  call line=299 enclosing=<module> perms=["finance.scenario.approve","finance.scenario.archive","finance.scenario.delete"] roles=[] nonstatic=false
+  call line=345 enclosing=<module> perms=["operations.kpi.manage"] roles=[] nonstatic=false
+=== tests/unit/admin-optimistic-concurrency.test.ts :: createGovernanceSession
+found=true bodySha256=86cd0fdfc597bb4e3537fbcf86369676245221a6e6b9385da3a5ecb8026820cf
+emailDomains=[]
+  call line=71 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=139 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=193 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=251 enclosing=<module> perms=[] roles=[] nonstatic=false
+=== tests/unit/escrow-interest-concurrency.test.ts :: createSessionUser
+found=true bodySha256=9ffffc4eadadfb386bc39d53f528555b6456d5d7b783e25ea8ea4644ba715db0
+emailDomains=["example.invalid"]
+  call line=104 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=105 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=106 enclosing=<module> perms=[] roles=["accounting","financial_controller"] nonstatic=false
+  call line=107 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+=== tests/unit/settlement-floor-lifecycle-actions.test.ts :: createContractFreightFixture
+found=true bodySha256=1db836d14d602cf74d4cdaa1ec8b4fac9bf4487579014bfea1d0838124afdeff
+emailDomains=["synthetic.test"]
+  call line=141 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=183 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=234 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=295 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=307 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=329 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=393 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=476 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=499 enclosing=<module> perms=[] roles=[] nonstatic=false
+=== tests/unit/general-ledger-export.test.ts :: createBaseFixture
+found=true bodySha256=02c38edf18bca109ce7e18547464a115a3d4688d620a76c716cfb90cb547e766
+emailDomains=["example.invalid"]
+  call line=128 enclosing=createStandardLedgerFixture perms=[] roles=[] nonstatic=false
+  call line=214 enclosing=createCapFixture perms=[] roles=[] nonstatic=false
+  call line=360 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=383 enclosing=<module> perms=[] roles=[] nonstatic=false
+  call line=425 enclosing=<module> perms=[] roles=[] nonstatic=false
+=== tests/unit/ancillary-charge-permission-boundary.test.ts :: createSessionUser
+found=true bodySha256=b2847066de96af9e0408f592299815ad370c9ae49ddb445199765dd36bdb2195
+emailDomains=["example.invalid"]
+  call line=120 enclosing=<module> perms=[] roles=["executive_management"] nonstatic=false
+  call line=121 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+=== tests/unit/correction-action-permission-boundary.test.ts :: createSessionUser
+found=true bodySha256=c93fd9e532d3de05568710efaadb422ecc6b83ff65ae22d5c64d932e711dd059
+emailDomains=["example.invalid"]
+  call line=146 enclosing=createActors perms=[] roles=["dispatcher"] nonstatic=false
+  call line=147 enclosing=createActors perms=[] roles=[] nonstatic=true
+  call line=148 enclosing=createActors perms=[] roles=["accounting"] nonstatic=false
+  call line=149 enclosing=createActors perms=[] roles=["company_owner"] nonstatic=false
+  call line=150 enclosing=createActors perms=[] roles=["company_owner"] nonstatic=false
+  call line=151 enclosing=createActors perms=[] roles=["company_owner"] nonstatic=false
+=== tests/unit/escrow-disbursement-reversal.test.ts :: createSessionUser
+found=true bodySha256=efc884705b1b28c44808b69d62ebf98db3550c900c6f42810c9d45b010478814
+emailDomains=["example.invalid"]
+  call line=122 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=123 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=124 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=125 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=126 enclosing=<module> perms=[] roles=["executive_management"] nonstatic=false
+=== tests/unit/escrow-permission-boundary.test.ts :: createSessionUser
+found=true bodySha256=b806f35dddd24491d0005f77a13dfe8b677aa4e557d1316f907bacb11dff1d00
+emailDomains=["example.invalid"]
+  call line=128 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=129 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=130 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=131 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=132 enclosing=<module> perms=[] roles=["executive_management"] nonstatic=false
+  call line=133 enclosing=<module> perms=[] roles=["executive_management"] nonstatic=false
+  call line=186 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+=== tests/unit/lifecycle-state-idempotency.test.ts :: createSessionUser
+found=true bodySha256=738f839c92f79a8a56717db34bda82ee1cc69b4e9951a241963d4624177ee4e6
+emailDomains=["example.invalid"]
+  call line=70 enclosing=<module> perms=["launch_gate.approve_business"] roles=[] nonstatic=false
+  call line=71 enclosing=<module> perms=["launch_gate.approve_business"] roles=[] nonstatic=false
+  call line=161 enclosing=<module> perms=["contractor.onboarding.manage"] roles=[] nonstatic=false
+  call line=250 enclosing=<module> perms=["title.manage"] roles=[] nonstatic=false
+=== tests/unit/lifecycle-transition.test.ts :: createSessionUser
+found=true bodySha256=771af898076b13b5e234c32e3d6f9696b9c81e467b965a2e8eee925c6a69f74c
+emailDomains=["example.invalid"]
+  call line=74 enclosing=<module> perms=[] roles=["company_owner"] nonstatic=false
+  call line=122 enclosing=<module> perms=[] roles=["company_owner"] nonstatic=false
+  call line=161 enclosing=<module> perms=[] roles=["company_owner"] nonstatic=false
+=== tests/unit/purchase-credit-rr061.test.ts :: createSessionUser
+found=true bodySha256=525d20e3609c467d93537cfc13ba062fd8cb75748f04a18704e3c9d8a0949014
+emailDomains=["example.invalid"]
+  call line=59 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=60 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=61 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=62 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=63 enclosing=<module> perms=[] roles=["company_owner"] nonstatic=false
+=== tests/unit/rob-escrow-interest-reversal-netting.test.ts :: createSessionUser
+found=true bodySha256=6c100f129960677fd55cd424d51e0ae0b42f6485ebc7706ca9919e970ef86bc0
+emailDomains=["example.invalid"]
+  call line=90 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=91 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=92 enclosing=<module> perms=[] roles=["accounting","financial_controller"] nonstatic=false
+  call line=93 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=94 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+=== tests/unit/rob-validation-guards-2.test.ts :: createSessionUser
+found=true bodySha256=39a7f7c4f648487678ca70c4108566f3438566a9d612509f142f6e8901ce0b2f
+emailDomains=["example.invalid"]
+  call line=77 enclosing=<module> perms=["ancillary.manage","governance.manage","settlement.import","settlement.draft","contractor.onboarding.manage","launch_gate.approve_legal","documents.write","performance.coach","performance.read_self","escrow.reconcile","escrow.post_draft","escrow.approve_disbursement"] roles=[] nonstatic=false
+=== tests/unit/rob-validation-guards-hardening.test.ts :: createSessionUser
+found=true bodySha256=1d4cef274f11e136a67ab6157280b5b3f3d8b2e0f1ff8247fadb6cc811351272
+emailDomains=["example.invalid"]
+  call line=99 enclosing=<module> perms=[] roles=[] nonstatic=true
+=== tests/unit/rob-validation-guards.test.ts :: createSessionUser
+found=true bodySha256=c9c40563f8c355748d4e55eef9fe365830c8fa0c5dcc49e046ba3d9ba638e074
+emailDomains=["example.invalid"]
+  call line=76 enclosing=<module> perms=["ancillary.manage","escrow.verify_interest","escrow.post_draft"] roles=[] nonstatic=false
+=== tests/unit/settlement-permission-boundary.test.ts :: createSessionUser
+found=true bodySha256=7166032be1e71f19a4b79a31242110661140fd15c50fec90ced2c3068929c05c
+emailDomains=["example.invalid"]
+  call line=142 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=143 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=144 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=145 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=146 enclosing=<module> perms=[] roles=["executive_management"] nonstatic=false
+=== tests/unit/settlement-tractor-payment-linkage.test.ts :: createSessionUser
+found=true bodySha256=252fae17d6accf6a82abc47fb71d11e7948a4b67c41782a6eaf3ac6e2eb2aa8d
+emailDomains=["example.invalid"]
+  call line=59 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=60 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=61 enclosing=<module> perms=[] roles=["accounting"] nonstatic=false
+  call line=62 enclosing=<module> perms=[] roles=["financial_controller"] nonstatic=false
+  call line=63 enclosing=<module> perms=[] roles=["company_owner"] nonstatic=false

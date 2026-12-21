@@ -1,0 +1,34 @@
+{
+  "artifact": "scan-373-text-correction-validation-2026-12-17",
+  "author": "ci-doctor",
+  "candidateCanonicalLfSha256": "e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf",
+  "candidatePatch": "lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patch",
+  "canonAtValidation": "7d306566",
+  "compositionWithHashOnly": {
+    "hashOnlyPatchSha256": "2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c",
+    "hashOnlyThenScan373": "pass",
+    "scan373Alone": "pass",
+    "scan373ThenHashOnly": "pass"
+  },
+  "generatedAtUtc": "2026-12-17T11:42:01.880619Z",
+  "independenceNote": "ci-doctor is implementer and does not count as independent reviewer",
+  "outOfScope": [
+    "scan-365",
+    "scan-366 parallel boilerplate pending Security/CTO adjudication"
+  ],
+  "scope": "scan-373 justification text only",
+  "status": "batch-candidate-only-not-landed",
+  "validation": {
+    "gateCScanCore": "pass-exit-0",
+    "patchedRegistrySha256": "448ab7a3407c1159763373fc3fce1f8c9130a7fa9c26e1a88b2d02fa2ea0929c",
+    "positiveControls": "pass-59-of-59",
+    "queryCallCount": 3459,
+    "registryEntryCount": 400,
+    "requiredEntryCount": 389,
+    "rows": 474,
+    "scannerRevisionSha256": "b9594fdd79c8a7babf8feea76c75a40cac7a631c3476aef7efe3b7728ed91662",
+    "staleOrUnmatchedExemptionCount": 0,
+    "typecheck": "pass-exit-0",
+    "violations": 0
+  }
+}

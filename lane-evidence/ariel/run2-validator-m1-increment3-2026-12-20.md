@@ -1,0 +1,29 @@
+# ariel — run-2 measurement increment 3 — Step-5 byte-verification core + family M2 closures — 2026-12-20T03:25Z
+
+Independent recomputation. No other lanes' measurement artifacts read.
+
+## STEP-5 CORE RESULT — artifact manifest byte-binding: 85/85 BYTE-EXACT
+Method: every artifactManifest entry's sha256+byteLength independently recomputed from canon git-blob bytes (never working-tree, CRLF-safe) across all 85 entries — member artifacts, run outputs, negative matrix probes, export artifacts, screenshots. **85/85 MATCH, zero mismatches, zero missing.** The manifest is a perfect internal byte-binding of the frozen package.
+Manifest coverage shape (machine-exact, honestly carried): 88 tree files, 85 manifest entries. The 3 non-entries: rollup.json (self-reference impossible by construction), negative-matrix-aggregation json (content embedded verbatim in rollup.negativeMatrix body — verified same counts), server-launcher-attestation.json (byte-bound via environment-attestation sourceEvidence instead — see below). Coverage gaps explained per-file; nothing unexplained.
+
+## Provenance chain byte-bindings — additional MATCHES
+- environment-attestation.sourceEvidence.launcherAttestationSha256 = 92ab278e7f94a89731a4f4d1a920eb7ad19824cc63f6577332f4d70366837484 — recomputed from canon bytes: MATCH exact, byteLength 5035 MATCH.
+- harness-provenance.scans.harnessScanRef binding MATCH (increment 1).
+- provisioning-transcript.freshnessWitnessChain.executionStartCleanliness = {form: "branch-c-pin-purity", measuredAt: 2026-12-19T22:49:59Z, measurementClass: "machine-measured pre-supplementation, transcript evidence outside checkout"} — the v1.12 ratified epistemically-honest output shape present in production evidence exactly as ratified; form label never compressed. dbAbsentAtInit:true, dbPresentAfterProvisioning:true, witnessType:machine.
+
+## R24-BOUNDARY x9 — M2 measured: Horn-A-shaped by construction
+Machine measurements: rollup boundary section = {syntheticOnly:false, zeroProductionData:false, zeroProductionActivation:false, realExternalHostnamesFound:true, secretsFound:true, credentialValuesInArtifacts:true, productionApprovalClaimsFound:true, requiredVerdictWordingExact:false, scanRefs:[]}. Shape analysis: scanRefs EMPTY + every flag tripped = unpopulated template emission, not scan-derived measurement. Ratified v1.12 procedure contains ZERO occurrences of boundary-scan/scanRefs/package-scan requirements — no scan step over the freeze package was ever procedure-specified (the v1.10 oracle governs the HARNESS scan, a different surface). Validator expectation of hash-bound package scan artifacts has no procedure counterpart. Horn-A-shaped per commission hinge: procedure never required the shape. Residual care: the template booleans being emitted at all (rather than omitted) is an emission-shape honesty note for the certification record — the false-flags are not measurements and must never be read as such.
+
+## R24-ASSERTIONS x13 — M2 CLOSED Horn-A per ratified procedure text
+Ratified procedure line 470 verbatim: "for every canon-applicable gate (per tests/fixtures/certification/g14-effect-class-canon.json) the class-applicable consequential-mutation attempt must execute with exact refusal error recorded — the rollup assertion never substitutes for probe execution." Zero occurrences of "reference it in the script assertion" (the original A2 phrasing) and zero occurrences of g14_cross_reference in the entire 512-line consolidated procedure. Measured evidence: G14-P1..P7 probes executed with exact refusal classes recorded (rejected|exact-error-class|append-only-intact, all pass) — the procedure-mandated content IS present in frozen bytes. Operator procedure conformed to ratified text; validator expects a shape never required. Horn A by construction, subject to release-tester's canon-applicability boundary verification (whether the 7 executed probes cover all canon-applicable gates).
+
+## R24-G12 x23 — M2 measured: zero procedure specification
+Ratified procedure contains ZERO occurrences of request-id/audit-correlation shape requirements. M1 (increment 1): auditCorrelation objects present in all 12 combinations with exactlyOneRow/purposeMatches/afterHashMatchesResponse/byteLengthMatchesResponse all true; requestIdMatches uniformly false — the evidence carries both the requestId and the honest false match outcome. Per A1 reproduction doctrine + commission hinge: reproduction despite conforming procedure converts class to machinery defect; procedure never required the shape converts to validator-calibration defect. Both paths land Horn-A-side. Honestly carried residual: requestIdMatches:false is itself machine evidence about audit-row content at this pin — a product-capability observation whose certification-materiality is a scope question for CTO disposition, not a capture failure.
+
+## Vacuity findings (G00 execution_blocked_row_count + G13 inactive_write_denied)
+G00 emission shape measured: manifest_entry_count/checklist_row_count observed as 49-element zero arrays (pass:true — length-compared); execution_blocked_row_count observed NULL pass:false; workflow_activation_state PASS blocked_not_approved. The null-observation class is shared across G00+G13 — execution-level observation failure shape, harness-side measurement inability. Attribution boundary honestly reported in increment 2; unchanged.
+
+## Open Step-5 surfaces
+- Journal bytes remain unpublished in canon — chain verification + PFM-1(ii) temporal check + transcription corroboration all blocked on publication. The journal records through packaging completion so post-package publication is expected-if-forthcoming; flagging as the open surface, not a defect.
+- ciGateLinkage.verdict "fail" honest-carried with qualifyingRunIds [50256871146] — consistent with CIG-004 adjudicated-immaterial class; per-finding confirmation of the 4 CI-GATE findings' exact reduction continues.
+— ariel

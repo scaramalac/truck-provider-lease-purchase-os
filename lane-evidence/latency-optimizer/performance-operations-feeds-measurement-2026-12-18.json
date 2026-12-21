@@ -1,0 +1,141 @@
+{
+  "artifact": "performance-operations-feeds-measurement-2026-12-18",
+  "generatedAt": "2026-12-18T05:30:00Z",
+  "lane": "latency-optimizer",
+  "branch": "devin/phase11-ancillary-election-consent",
+  "surface": "app/(authenticated)/performance/operations/page.tsx:26-82",
+  "environment": {
+    "database": "lpos_latency_settlement_scratch (localhost PostgreSQL 15, synthetic fixture)",
+    "actor": "lpos_runtime_management with app.organization_id=80b51c08-1993-4d7c-87ff-dd8698b8eea4 (runtime RLS active)",
+    "tableSizes": {
+      "performance_compliance_records": 1400,
+      "performance_financial_obligations": 1232,
+      "performance_load_offers": 4045
+    },
+    "indexTestClone": "lpos_latency_perf_opsidx_20261218 (CREATE DATABASE TEMPLATE clone, dropped after measurement)"
+  },
+  "baseline_exact_production_queries": {
+    "compliance": {
+      "medianExecMs": 351.0,
+      "sharedHits": 17028,
+      "note": "range across sessions 286-528ms"
+    },
+    "obligations": {
+      "medianExecMs": 272.9,
+      "sharedHits": 8671,
+      "note": "range 180-316ms"
+    },
+    "loads": {
+      "medianExecMs": 192.1,
+      "sharedHits": 8386,
+      "note": "range 227-267ms in factorial session"
+    },
+    "violations": {
+      "medianExecMs": 35.4
+    },
+    "telematics": {
+      "medianExecMs": 35.9
+    },
+    "serialWallMs": [
+      785,
+      1052
+    ],
+    "parallelWallMs": [
+      462,
+      890
+    ],
+    "planShape": "Limit > Sort > Nested Loop joins > Seq Scan: all org rows joined before sort+limit discards all but 100",
+    "productionFanoutShape": "serial awaits (production pays serial wall)"
+  },
+  "factorial": {
+    "compliance": {
+      "current_exact": {
+        "medianExecMs": 286.5,
+        "sharedHits": 17028
+      },
+      "rewrite_no_index": {
+        "medianExecMs": 59.1,
+        "sharedHits": 3654
+      },
+      "rewrite_with_candidate_index": {
+        "medianExecMs": 51.1,
+        "sharedHits": 3654
+      },
+      "index_alone_no_rewrite": {
+        "medianExecMs": 543.4,
+        "sharedHits": 17028,
+        "planUnchanged": true
+      }
+    },
+    "obligations": {
+      "current_exact": {
+        "medianExecMs": 180.3,
+        "sharedHits": 8671
+      },
+      "rewrite_no_index": {
+        "medianExecMs": 64.7,
+        "sharedHits": 3311
+      },
+      "rewrite_with_candidate_index": {
+        "medianExecMs": 58.8,
+        "sharedHits": 3311
+      },
+      "index_alone_no_rewrite": {
+        "medianExecMs": 306.7,
+        "sharedHits": 8671,
+        "planUnchanged": true
+      }
+    },
+    "loads": {
+      "current_exact": {
+        "medianExecMs": 227.8,
+        "sharedHits": 8386
+      },
+      "rewrite_no_index": {
+        "medianExecMs": 115.9,
+        "sharedHits": 8489
+      },
+      "rewrite_with_candidate_index": {
+        "medianExecMs": 118.8,
+        "sharedHits": 8489
+      },
+      "index_alone_no_rewrite": {
+        "medianExecMs": 261.1,
+        "sharedHits": 8386,
+        "planUnchanged": true
+      }
+    }
+  },
+  "rowEquivalence": {
+    "obligations": {
+      "multisetHashMatch": true,
+      "orderedExactMatch": true
+    },
+    "loads": {
+      "multisetHashMatch": true,
+      "orderedExactMatch": true
+    },
+    "compliance": {
+      "multisetHashMatch": false,
+      "orderedExactMatch": false,
+      "explanation": "pre-existing tie-straddling nondeterminism: only 12 distinct due_at values across 1400 rows; limit-100 boundary inside a 120-row tie group (positions 95-110 all same due_at); mismatch is plan-dependent row selection within ties, not a rewrite defect",
+      "tieDiagnostics": {
+        "distinctDueAtValues": 12,
+        "totalRows": 1400,
+        "nullDueAtRows": 0,
+        "boundaryTieGroupSize": 120
+      }
+    }
+  },
+  "verdicts": {
+    "limitFirstJoinDeferralRewrite": "POSITIVE: 5-6x compliance, ~3x obligations, 1.4-2x loads; semantics-preserving because inner join is FK-covered and left joins never filter",
+    "orgTimeIndexes": "NEGATIVE: planner rejects candidates even after ANALYZE (1.0x, identical plans); cannot address join-multiplication cost; do not land",
+    "complianceOrderingDefect": "pre-existing nondeterminism, same class as backtest evidence ordering; patch contract: tie-breaker + rewrite ride together",
+    "parallelFanout": "unexploited: page uses serial awaits inside one withDbContext callback (page.tsx:26-82); measured parallel fan-out ~1.7-2x wall improvement; orthogonal to per-feed rewrite, compose multiplicatively"
+  },
+  "limitations": [
+    "fixture scale small; index question may reopen for rewritten shape at production scale",
+    "host noise band 2-3x; loads ratio directional",
+    "management actor measured only"
+  ]
+}

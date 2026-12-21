@@ -26,12 +26,12 @@ const manifest = JSON.parse(fs.readFileSync('legal-package/phase11-legal-documen
 const inventory = JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as Array<{ document_id: string; slug: string }>;
 
 describe('Phase 11 legal document manifest', () => {
-  it('covers every document in the authoritative 41-document inventory exactly once', () => {
-    expect(manifest.coverage.inventoryDocumentCount).toBe(41);
-    expect(manifest.coverage.manifestDocumentCount).toBe(41);
+  it('covers every document in the authoritative 49-document inventory exactly once', () => {
+    expect(manifest.coverage.inventoryDocumentCount).toBe(49);
+    expect(manifest.coverage.manifestDocumentCount).toBe(49);
     expect(manifest.coverage.completeInventoryCoverage).toBe(true);
     expect(manifest.coverage.unassignedInventoryDocumentIds).toEqual([]);
-    expect(new Set(manifest.documents.map((document) => document.documentId)).size).toBe(41);
+    expect(new Set(manifest.documents.map((document) => document.documentId)).size).toBe(49);
     expect(manifest.documents.map((document) => document.documentId).sort()).toEqual(inventory.map((document) => document.document_id).sort());
   });
 

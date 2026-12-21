@@ -3,9 +3,33 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.head.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run_heavy: ${{ steps.gate.outputs.run_heavy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: gate
+        env:
+          GATE_EVENT_NAME: ${{ github.event_name }}
+          GATE_BEFORE: ${{ github.event.before }}
+          GATE_SHA: ${{ github.sha }}
+          GATE_REPO: ${{ github.repository }}
+          GATE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci-heavy-gate.py
+
   validate:
+    needs: changes
+    if: needs.changes.outputs.run_heavy == 'true'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -19,79 +43,238 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - id: checkout
+        uses: actions/checkout@v4
+      - id: setup_node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm audit
-      - run: npm run scan:secrets
-      - name: Create non-superuser CI database role
+      - id: npm_ci
+        run: npm ci
+      - id: npm_audit
+        run: npm audit
+      - id: secret_scan
+        run: npm run scan:secrets
+      - id: host_absolute_path_scan
+        run: npm run scan:host-paths
+      - id: evidence_artifact_size_scan
+        run: npm run scan:evidence-artifacts
+      - id: ci_concurrency_scan
+        run: npm run scan:ci-concurrency
+      - id: uat_harness_scan
+        run: npm run scan:uat-harness
+      - id: create_ci_database_roles
+        name: Create non-superuser CI migration database role
         run: |
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_ci password 'ci-local-only' createdb"
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create database lease_purchase_os owner lpos_ci"
-          psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_runtime_ci password 'ci-local-only'"
           psql postgresql://postgres:postgres@localhost:5432/lease_purchase_os -v ON_ERROR_STOP=1 -c "create extension if not exists btree_gist"
-      - name: Configure ephemeral CI environment
+      - id: configure_ci_environment
+        name: Configure ephemeral CI environment
         run: |
           AUTH_SECRET=$(openssl rand -hex 32)
           OWNER_PASSWORD=$(openssl rand -base64 24 | tr -dc 'A-Za-z0-9' | head -c 24)
           echo "::add-mask::${AUTH_SECRET}"
           echo "::add-mask::${OWNER_PASSWORD}"
-          printf '%s\n' "DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" "APP_ENV=test" "APP_URL=http://127.0.0.1:3100" "AUTH_SECRET=${AUTH_SECRET}" "APP_VERSION=${GITHUB_SHA::12}" "MIGRATION_DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" > .env
+          printf '%s\n' \
+            "DATABASE_URL=postgresql://lpos_runtime_anonymous:ci-local-only@localhost:5432/lease_purchase_os" \
+            "DATABASE_URL_MANAGEMENT=postgresql://lpos_runtime_management:ci-local-only@localhost:5432/lease_purchase_os" \
+            "DATABASE_URL_CONTRACTOR=postgresql://lpos_runtime_contractor:ci-local-only@localhost:5432/lease_purchase_os" \
+            "APP_ENV=test" \
+            "APP_URL=http://127.0.0.1:3100" \
+            "AUTH_SECRET=${AUTH_SECRET}" \
+            "APP_VERSION=${GITHUB_SHA::12}" > .env
+          printf '%s\n' \
+            "DATABASE_URL_SYSTEM=postgresql://lpos_runtime_system:ci-local-only@localhost:5432/lease_purchase_os" \
+            "MIGRATION_DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" > .env.operations
           echo "SEED_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
           echo "E2E_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
-      - run: npm run db:migrate
-      - name: Verify migration repeatability
+      - id: provision_runtime_actor_roles
+        name: Provision separated synthetic CI runtime actor roles
+        run: python3 deploy/scripts/provision-runtime-roles.py
+        env:
+          PROVISIONING_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      - id: database_migrations
         run: npm run db:migrate
-      - run: npm run db:seed
+      - id: migration_repeatability
+        name: Verify migration repeatability
+        run: npm run db:migrate
+      - id: migration_list_governance
+        name: Verify migration list governance
+        run: |
+          set -e
+          npm run validate:migration-list
+          node scripts/sync-migration-list.mjs --manifest .release-evidence/migration-list-sync-manifest.json
+      - id: database_seed
+        run: npm run db:seed
         env:
           SEED_OWNER_PASSWORD: ${{ env.SEED_OWNER_PASSWORD }}
-      - name: Verify coordinated database and document backup restoration
+      - id: freeze_seed_readiness
+        name: Verify freeze seed readiness before test mutation
+        run: npm run test:freeze-seed-readiness
+      - id: backup_restore_verification
+        name: Verify coordinated database and document backup restoration
         run: npm run test:backup-restore
-      - name: Upload backup restoration evidence
+      - id: backup_restore_evidence_upload
+        name: Upload backup restoration evidence
         uses: actions/upload-artifact@v4
         with:
           name: backup-restore-evidence
           path: .backup-evidence/*-evidence.json
           retention-days: 30
-      - name: Grant least-privilege CI runtime database access
+      - id: align_runtime_database_access
+        name: Verify registry-backed runtime privilege alignment
         run: |
-          psql postgresql://postgres:postgres@localhost:5432/lease_purchase_os -v ON_ERROR_STOP=1 <<'SQL'
-          grant usage on schema public to lpos_runtime_ci;
-          grant select, insert, update, delete on all tables in schema public to lpos_runtime_ci;
-          grant execute on all functions in schema public to lpos_runtime_ci;
-          grant usage on all sequences in schema public to lpos_runtime_ci;
-          revoke update, delete on audit_events, escrow_transactions, escrow_interest_postings, purchase_payment_events from lpos_runtime_ci;
-          SQL
-      - name: Switch application validation to runtime database role
-        run: sed -i "s|^DATABASE_URL=.*|DATABASE_URL=postgresql://lpos_runtime_ci:ci-local-only@localhost:5432/lease_purchase_os|" .env
-      - run: npm run lint
-      - run: npm run export:public
-      - run: npm run typecheck
-      - run: npm run validate:legal
-      - run: npm run test
-      - run: npm run build
-      - run: npx playwright install chromium
-      - run: npm run test:e2e
+          url="$(grep '^MIGRATION_DATABASE_URL=' .env.operations | cut -d= -f2-)"
+          test -n "$url"
+          MIGRATION_DATABASE_URL="$url" bash deploy/scripts/grant-runtime-access.sh
+      - id: verify_runtime_role_topology
+        name: Verify runtime role topology and membership isolation
+        run: |
+          url="$(grep '^MIGRATION_DATABASE_URL=' .env.operations | cut -d= -f2-)"
+          test -n "$url"
+          MIGRATION_DATABASE_URL="$url" bash deploy/scripts/check-runtime-role-topology.sh
+      - id: verify_actor_runtime_privileges
+        name: Verify aligned per-actor CI runtime privileges
+        run: |
+          for variable in DATABASE_URL DATABASE_URL_MANAGEMENT DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM; do
+            env_file=".env"
+            if [[ "$variable" == "DATABASE_URL_SYSTEM" ]]; then env_file=".env.operations"; fi
+            url="$(grep "^${variable}=" "$env_file" | cut -d= -f2-)"
+            test -n "$url"
+            DATABASE_URL="$url" bash deploy/scripts/check-runtime-privileges.sh
+          done
+      - id: runtime_conformance_scratch
+        name: Prove runtime conformance in isolated positive/negative scratch databases
+        run: npm run test:runtime-conformance-scratch
+        env:
+          RUNTIME_CONFORMANCE_0230_MIGRATION_PATH: db/migrations/0230_auth_control_plane_forced_rls.sql
+          RUNTIME_CONFORMANCE_0230_SHA256: a5d55a48e67d2bb30af5d80975d0c1c6a7362725465a6c38a57e52269e01e6f2
+          RUNTIME_CONFORMANCE_ARTIFACT_DIR: .runtime-conformance/current
+          RUNTIME_CONFORMANCE_HEAD_SHA: ${{ github.sha }}
+      - id: gate_c_scan
+        name: Verify pinned Gate-C zero-count scan and positive controls
+        run: |
+          npm run scan:gate-c -- --implementation-commit "$GATE_C_IMPLEMENTATION_COMMIT" --out .gate-c-evidence/gate-c-report.json
+          npm run validate:gate-c-scan
+        env:
+          GATE_C_IMPLEMENTATION_COMMIT: ${{ github.sha }}
+      - id: lint
+        run: npm run lint
+      - id: public_export
+        run: npm run export:public
+      - id: typecheck
+        run: npm run typecheck
+      - id: evidence_dependency_scan
+        name: Verify product/evidence dependency boundary
+        run: npm run scan:evidence-dependencies
+      - id: legal_validation
+        run: npm run validate:legal
+      - id: phase12_validation
+        run: npm run validate:phase12
+      - id: unit_tests
+        run: npm run test
+      - id: cut_auth_suite
+        name: Run auth control-plane CUT suite
+        run: npm run test:cut-auth
+      - id: build
+        run: npm run build
+      - id: frontend_performance
+        name: Collect authenticated frontend performance evidence from the production build
+        run: |
+          npx playwright install chromium
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100 &
+          server_pid=$!
+          trap 'kill $server_pid 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3100/login >/dev/null 2>&1; then break; fi
+            if ! kill -0 $server_pid 2>/dev/null; then echo 'production server exited before readiness'; exit 1; fi
+            sleep 1
+            if [ "$attempt" -eq 60 ]; then echo 'production server readiness timed out'; exit 1; fi
+          done
+          npm run test:frontend-performance
+      - id: request_server_environment_probe
+        name: Verify request server refuses controlled operations credentials
+        run: npm run test:request-server-env
+      - id: request_server_environment_attestation
+        name: Attest staging-like request server environment isolation
+        run: npm run attest:request-server-env
+        env:
+          DATABASE_URL_SYSTEM: controlled-system-attestation-canary
+          MIGRATION_DATABASE_URL: controlled-migration-attestation-canary
+      - id: request_server_environment_attestation_upload
+        name: Upload request server environment attestation
+        uses: actions/upload-artifact@v4
+        with:
+          name: request-server-environment-attestation
+          path: .deployment-attestation/request-server-environment.json
+          retention-days: 30
+          if-no-files-found: error
+      - id: playwright_install
+        run: npx playwright install chromium
+      - id: e2e_tests
+        run: npm run test:e2e
         env:
           E2E_OWNER_PASSWORD: ${{ env.E2E_OWNER_PASSWORD }}
-      - name: Verify comprehensive synthetic lifecycle simulation and idempotent replay
+      - id: playwright_failure_diagnostics_upload
+        name: Upload Playwright failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 30
+      - id: lifecycle_simulation
+        name: Verify comprehensive synthetic lifecycle simulation and idempotent replay
         run: npm run simulate:lifecycle && npm run simulate:lifecycle
-      - name: Upload synthetic lifecycle evidence
+      - id: synthetic_lifecycle_evidence_upload
+        name: Upload synthetic lifecycle evidence
         uses: actions/upload-artifact@v4
         with:
           name: synthetic-lifecycle-evidence
           path: .simulation-evidence/synthetic-lifecycle-evidence.json
           retention-days: 30
-      - name: Run database performance smoke test
+      - id: performance_smoke
+        name: Run database performance smoke test
         run: npm run test:performance
-      - name: Upload performance smoke evidence
+      - id: performance_smoke_evidence_upload
+        name: Upload performance smoke evidence
         uses: actions/upload-artifact@v4
         with:
           name: performance-smoke-evidence
           path: .performance-evidence/performance-smoke.json
           retention-days: 30
-      - name: Verify audit-chain integrity after lifecycle simulation
+      - id: audit_chain
+        name: Verify audit-chain integrity after lifecycle simulation
         run: npm run verify:audit-chain
+      - id: integration_contracts
+        name: Validate synthetic integration provider contracts
+        run: npm run validate:integration-contracts
+      - id: workflow_step_outcomes_capture
+        name: Capture workflow step outcomes for release evidence
+        if: always()
+        env:
+          CHECKOUT_SHA: ${{ github.sha }}
+          WORKFLOW_STEP_OUTCOMES: ${{ toJSON(steps) }}
+        run: |
+          mkdir -p .release-evidence
+          printf '%s\n' "$WORKFLOW_STEP_OUTCOMES" > .release-evidence/workflow-step-outcomes.json
+      - id: release_candidate_audit
+        name: Run Phase 12 release-candidate audit
+        if: always()
+        env:
+          CHECKOUT_SHA: ${{ github.sha }}
+          WORKFLOW_STEP_OUTCOMES: ${{ toJSON(steps) }}
+        run: npm run audit:release-candidate
+      - id: release_candidate_audit_evidence_upload
+        name: Upload Phase 12 release-candidate audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase12-release-candidate-audit-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: .release-evidence
+          retention-days: 30
+          if-no-files-found: error
+          include-hidden-files: true

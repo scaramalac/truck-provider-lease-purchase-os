@@ -1,0 +1,152 @@
+{
+  "base": {
+    "workflow_bytes": 12125,
+    "workflow_file": ".github/workflows/ci.yml",
+    "workflow_git_blob_sha1": "41acb494b90203142df8b896a6feb75ab592cae5",
+    "workflow_sha256": "23a5336a3b8bd9b39a010aadcd6fab011e5f57182a8b7e236dfe2a32f7e2e229"
+  },
+  "boundaries": [
+    "candidate proposal only; no committed workflow change made by CI Doctor",
+    "independent prelanding review requested before use in certification machinery",
+    "adjacent synthetic/performance uploads also default to warn but exact hidden-file paths did upload in this run; broadening fail-closed upload policy is left as a separate review decision"
+  ],
+  "exact_sha_observation": {
+    "artifact_api_observation": {
+      "absent_artifact": "backup-restore-evidence",
+      "http_status": 200,
+      "present_artifacts": [
+        {
+          "expired": false,
+          "id": 17210625288,
+          "name": "phase12-release-candidate-audit-50256871146-1-4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+          "size_in_bytes": 443544
+        },
+        {
+          "expired": false,
+          "id": 17209961441,
+          "name": "synthetic-lifecycle-evidence",
+          "size_in_bytes": 10544
+        },
+        {
+          "expired": false,
+          "id": 17209427330,
+          "name": "performance-smoke-evidence",
+          "size_in_bytes": 1188
+        },
+        {
+          "expired": false,
+          "id": 17208904442,
+          "name": "request-server-environment-attestation",
+          "size_in_bytes": 1161
+        }
+      ],
+      "queried_at_utc": "2026-12-18T08:54:06Z",
+      "total_count": 4
+    },
+    "canonical_log": "lane-evidence/ariel/trigger4-ci-verification-4d5fb191/validate-job-50256871146.log.gz",
+    "ci_run_id": 50256871146,
+    "commit_sha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+    "log_witnesses": [
+      {
+        "line": 650,
+        "meaning": "backup restoration succeeded and wrote .backup-evidence/2026-12-18T08-29-57-170Z-evidence.json",
+        "timestamp": "2026-12-18T08:30:15.7343451Z"
+      },
+      {
+        "line": 654,
+        "meaning": "upload-artifact configured with path .backup-evidence/*-evidence.json",
+        "timestamp": "2026-12-18T08:30:16.6112783Z"
+      },
+      {
+        "line": 666,
+        "meaning": "upload-artifact warned no files found and uploaded no artifact",
+        "timestamp": "2026-12-18T08:30:16.7561854Z"
+      }
+    ],
+    "tree_sha": "44b340e59e16953c88a8c7ae01603b7ad1d71e33",
+    "validate_job_id": 155005715488
+  },
+  "impact": {
+    "ci_truthfulness": "upload step and job stayed green because if-no-files-found defaulted to warn",
+    "evidence_retention": "failed silently; required backup restoration evidence was not retained as a run artifact",
+    "functional_backup_restore_validation": "passed; this proposal does not dispute exact-SHA heavy-validation green"
+  },
+  "lane": "ci-doctor",
+  "patch": {
+    "bytes": 505,
+    "cr_bytes": 0,
+    "exact_diff_lines": [
+      "+          if-no-files-found: error",
+      "+          include-hidden-files: true"
+    ],
+    "file": "lane-evidence/ci-doctor/backup-artifact-upload-hidden-v1.patch",
+    "files_changed": [
+      ".github/workflows/ci.yml"
+    ],
+    "git_blob_sha1": "27a39d5af2eb1d5fd683d0a265c8fdab7310c515",
+    "nul_bytes": 0,
+    "sha256": "9398fff8f516edd66e43de948cef8ff6353139f455aed772520369639814d418"
+  },
+  "patched_exact_bytes": {
+    "workflow_bytes": 12197,
+    "workflow_git_blob_sha1": "174173e740c18749e72b0f90bcb8bbd3bd7253ba",
+    "workflow_sha256": "4df6692926492c58d86da46e4dfb191509c46e7aa2f4a2f9cc65c73fa122716b"
+  },
+  "published_at_utc": "2026-12-18T08:54:06Z",
+  "review_request": "Independent prelanding review requested for the next validation-infrastructure batch.",
+  "root_cause": {
+    "hidden_definition": "upstream upload-artifact documentation defines hidden files as files beginning with dot or files within folders beginning with dot",
+    "if_no_files_found_default": "warn",
+    "in_repo_precedent": "phase12 release-candidate audit upload for .release-evidence already sets include-hidden-files: true",
+    "include_hidden_files_default": false,
+    "mechanism": "wildcard enumeration inside .backup-evidence did not match the just-created evidence file; warning did not fail the step"
+  },
+  "schema_version": "ci-doctor-backup-artifact-upload-gap-proposal/v1",
+  "status": "candidate-patch-proposed-not-landed",
+  "subject": "backup-restore-evidence artifact missing from exact-SHA green CI because hidden-directory wildcard upload only warned",
+  "validation": {
+    "patch_apply_check_landed_merge": {
+      "command": "git -c core.autocrlf=false apply --check backup-artifact-upload-hidden-v1.patch in clean LF landed-merge file tree",
+      "exit_code": 0
+    },
+    "patch_apply_exact_bytes": {
+      "exit_code": 0,
+      "matches_independently_constructed_target": true,
+      "postapply_cr_bytes": 0,
+      "postapply_sha256": "4df6692926492c58d86da46e4dfb191509c46e7aa2f4a2f9cc65c73fa122716b"
+    },
+    "upload_inventory": {
+      "backup_restore_evidence": {
+        "if_no_files_found": "default-warn",
+        "include_hidden_files": false,
+        "path": ".backup-evidence/*-evidence.json",
+        "wildcard_under_hidden_directory": true
+      },
+      "phase12_release_candidate_audit": {
+        "if_no_files_found": "error",
+        "include_hidden_files": true,
+        "path": ".release-evidence"
+      }
+    },
+    "yaml_parse_base": {
+      "backup_upload_with_keys": [
+        "name",
+        "path",
+        "retention-days"
+      ],
+      "exit_code": 0
+    },
+    "yaml_parse_patched": {
+      "backup_upload_with_keys": [
+        "name",
+        "path",
+        "retention-days",
+        "if-no-files-found",
+        "include-hidden-files"
+      ],
+      "exit_code": 0,
+      "if_no_files_found": "error",
+      "include_hidden_files": true
+    }
+  }
+}

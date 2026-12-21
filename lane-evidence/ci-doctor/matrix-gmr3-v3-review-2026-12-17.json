@@ -1,0 +1,60 @@
+{
+  "schema": "ci-doctor-matrix-gmr3-v3-review/v1",
+  "date": "2026-12-17",
+  "reviewer": "ci-doctor",
+  "patchArtifact": "lane-evidence/code-health/matrix-gmr3-v3.patch",
+  "patchSha256": "6b642a55c36ea6cf56805e7d1bc5f261413dc21681c8d547d316253de48d5395",
+  "verdict": "FAIL-do-not-batch-v3",
+  "positiveReproduction": {
+    "patchApply": "PASS",
+    "gitDiffCheck": "PASS",
+    "focusedVitest": "47/47 PASS",
+    "typecheck": "PASS exit 0",
+    "v2ComputedEvalProbe": "correctly fires dynamic_code_primitive",
+    "v2ComputedArrayMutationProbe": "correctly fires unapproved_security_array_reference"
+  },
+  "blockingFindings": [
+    {
+      "id": "CI-GMR3V3-1",
+      "severity": "blocking",
+      "title": "constructor-chain dynamic evaluation remains a complete zero-finding bypass",
+      "zeroViolationProbes": [
+        "constructor-chain-concat-zero-finding-probe",
+        "constructor-chain-inline-zero-finding-probe",
+        "object-constructor-variable-key-zero-finding-probe"
+      ],
+      "runtimeCorroboration": "([])['construct' + 'or']['construct' + 'or'] === Function in Node",
+      "impact": "A pinned file can reach the Function constructor through concatenated or variable computed keys, assign it to an innocuous identifier, and invoke it with no dynamic_code_primitive finding. The disclosed residual is exploitable and contradicts the total eval-capability prohibition."
+    },
+    {
+      "id": "CI-GMR3V3-2",
+      "severity": "blocking",
+      "title": "syntactic Object.freeze is unsound immutable proof",
+      "zeroViolationProbes": [
+        "linestable-monkeypatched-freeze-mutation-zero-finding-probe",
+        "linestable-shadowed-freeze-alias-zero-finding-probe"
+      ],
+      "impact": "Monkeypatching or shadowing Object.freeze makes the scanner treat a mutable security array as frozen; mutation and aliasing then produce zero violations of any kind in line-stable probes. The scanner neither verifies lexical provenance nor closes builtin monkeypatching, and frozen status suppresses both mutation and comprehensive prohibited-reference reporting."
+    }
+  ],
+  "requiredV4Direction": [
+    "Do not treat syntactic Object.freeze as an exemption from the security-array reference whitelist unless exact lexical/runtime provenance is bounded; simplest sound repair is enforcing the whitelist even for frozen arrays.",
+    "Prohibit or fail closed on assignments, rebindings, shadowing, or mutation of Object, Object.freeze, and other builtin capability objects in pinned arrangement files.",
+    "Close constructor-chain dynamic evaluation using a bounded whitelist of legitimate computed-access positions or fail closed on non-literal computed member access in pinned arrangement files.",
+    "Add the zero-violation line-stable probes as positive controls."
+  ],
+  "supportingArtifacts": [
+    {
+      "file": "lane-evidence/ci-doctor/matrix-gmr3-v3-targeted-probes-2026-12-17.ts",
+      "sha256": "b8120da0293deb20b304b837d740fc921f34bb2bbe1e77fe9298321eeacd8029"
+    },
+    {
+      "file": "lane-evidence/ci-doctor/matrix-gmr3-v3-targeted-probes-2026-12-17.jsonl",
+      "sha256": "a3c1f4b3d95ceb9b9740f94797695236d78047d5009b75484dd784cd22ac3537"
+    },
+    {
+      "file": "lane-evidence/ci-doctor/matrix-gmr3-v3-validation-2026-12-17.txt",
+      "sha256": "93ca1306bee13e1eb1efeb2cfe75df7fc8acfa5cc84b4c3bddeef7a3af0960fc"
+    }
+  ]
+}

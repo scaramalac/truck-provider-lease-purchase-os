@@ -1,0 +1,13 @@
+--- a/lib/validation-guards.ts
++++ b/lib/validation-guards.ts
+@@ -25,10 +25,6 @@
+     && parsed.getUTCHours() === hour && parsed.getUTCMinutes() === minute && parsed.getUTCSeconds() === second;
+ }
+ 
+-export function isoDatesOrdered(start: string, end: string, options?: { strict?: boolean }) {
+-  return options?.strict ? end > start : end >= start;
+-}
+-
+ const PG_NUMERIC_PATTERN = /^[+-]?(\d+\.?\d*|\.\d+)$/;
+ 
+ export function isFiniteNumericString(value: string) {

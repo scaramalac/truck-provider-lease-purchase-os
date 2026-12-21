@@ -1,0 +1,73 @@
+{
+  "run": "1797403032673",
+  "base": "http://127.0.0.1:3120",
+  "startedAt": "2026-12-16T06:49:44.234Z",
+  "assertions": {
+    "contractors-active-refresh": {
+      "url": "http://127.0.0.1:3120/contractors",
+      "bodyTextLength": 21627
+    },
+    "contractorActivationRefresh": {
+      "auditContractor": "Product Audit Control 1797403032673 LLC",
+      "contractorNamePresent": true,
+      "rowTextsContainingAuditContractor": [
+        "SYN-APP-0003\tProduct Audit Control 1797403032673 LLC\tapproved\tPA03032673 / MC03032673\tB_STANDARD\t2026-12-15 22:39:41.70864-08\t\nQualify\nApprove\nStart onboarding\nReject\nApply",
+        "Product Audit Control 1797403032673 LLC\t—\tactive\t2026-12-15 22:39:46.440611-08\t2026-12-15 22:40:30.558405-08\t—",
+        "Product Audit Control 1797403032673 LLC\tCollect registration/authority records\tregistration\tcompleted\t—\t2026-12-15 22:40:02.909447-08",
+        "Product Audit Control 1797403032673 LLC\tReview financial disclosures\tfinancial_disclosure\tcompleted\t—\t2026-12-15 22:40:06.286785-08",
+        "Product Audit Control 1797403032673 LLC\tConfirm agreement and program selection\tagreement_selection\tcompleted\t—\t2026-12-15 22:40:09.642046-08",
+        "Product Audit Control 1797403032673 LLC\tCollect and verify insurance records\tinsurance\tcompleted\t—\t2026-12-15 22:39:58.956746-08",
+        "Product Audit Control 1797403032673 LLC\tComplete tractor/trailer assignment\tequipment_assignment\tcompleted\t—\t2026-12-15 22:40:12.79915-08",
+        "Product Audit Control 1797403032673 LLC\tPrepare counsel-controlled contract package\tcontract_preparation\tcompleted\t—\t2026-12-15 22:40:16.098928-08",
+        "Product Audit Control 1797403032673 LLC\tsynthetic_operational_activation\t2026-12-15 22:40:30.558405-08\t{}",
+        "Product Audit Control 1797403032673 LLC\tonboarding_task_completed\t2026-12-15 22:40:16.098928-08\t{\"taskId\":\"5c9e367d-299d-4d15-9d45-51a3aa4dc9cd\"}",
+        "Product Audit Control 1797403032673 LLC\tonboarding_task_completed\t2026-12-15 22:40:12.79915-08\t{\"taskId\":\"8b49ed72-abb1-4c2f-8810-675601c99e8e\"}",
+        "Product Audit Control 1797403032673 LLC\tonboarding_task_completed\t2026-12-15 22:40:09.642046-08\t{\"taskId\":\"b626c5c8-af64-45c5-a51b-dd60e466c6e2\"}"
+      ],
+      "lifecycleRowShowsActive": true,
+      "completedTasksVisibleTogether": true
+    },
+    "settlements-posted-refresh": {
+      "url": "http://127.0.0.1:3120/settlements",
+      "bodyTextLength": 13318
+    },
+    "settlementPostedRefresh": {
+      "periodVisible": true,
+      "freightIdVisible": true,
+      "postedSuccessBannerVisible": false,
+      "rowLooksPosted": true
+    },
+    "settlement-statement-detail-posted": {
+      "url": "http://127.0.0.1:3120/settlements/5e0cbfaa-f33d-47f7-8023-d923a853e634",
+      "bodyTextLength": 2483
+    },
+    "settlementStatementEvidenceRefresh": {
+      "statementUuid": "5e0cbfaa-f33d-47f7-8023-d923a853e634",
+      "fullStatementUuidVisibleInBody": false,
+      "truncatedStatementIdVisible": true,
+      "mentionsDraftCalculationAuditHash": false,
+      "mentionsPostingBatchId": false,
+      "mentionsJournalEntryId": false,
+      "mentionsApprovalActorOrTimestamp": false,
+      "mentionsPostingActorOrTimestamp": false,
+      "mentionsReconciliationRecordId": false,
+      "mentionsReserveTransactionId": false,
+      "mentionsSourceControlTotals": false
+    },
+    "reports-settlement-audit-refresh": {
+      "url": "http://127.0.0.1:3120/reports?action=settlement&entityType=settlement_statement",
+      "bodyTextLength": 3557
+    },
+    "settlementAuditExportRefresh": {
+      "status": 500,
+      "headerLine": "",
+      "includesActorUserId": false,
+      "includesAfterHash": false,
+      "includesChainHash": false,
+      "rowPreviewLineCount": 0,
+      "reportsTableMentionsActorUserId": false,
+      "reportsTableMentionsAfterHash": false
+    }
+  },
+  "finishedAt": "2026-12-16T06:51:19.717Z"
+}

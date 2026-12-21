@@ -20,6 +20,7 @@ const navigation: ShellNavSection[] = [
     title: 'Contractors and Operations',
     items: [
       { label: 'Contractors', href: '/contractors', description: 'Contractor lifecycle and profiles' },
+      { label: 'Operations Readiness', href: '/operations', description: 'Acceptance, pilot and scaling workflows' },
       { label: 'Equipment', href: '/equipment', description: 'Tractors, trailers and assignments' },
       { label: 'Ownership Progress', href: '/ownership-progress', description: 'Purchase schedules and payoff milestones' },
       { label: 'Lease Agreements', href: '/lease-agreements', description: 'Contract lifecycle and preparation' },
@@ -67,6 +68,7 @@ const permissions: Record<string, string> = {
   '/settlements': 'settlement.read',
   '/escrow-reserves': 'escrow.read',
   '/operating-kpis': 'operations.kpi.read',
+  '/operations': 'operations.kpi.read',
   '/performance': 'performance.read',
   '/compliance': 'launch_gate.read',
   '/disputes': 'dispute.read',

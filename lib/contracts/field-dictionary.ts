@@ -141,7 +141,7 @@ export const CONTRACT_FIELD_DICTIONARY: ContractFieldDefinition[] = [
   { key: 'trailerVin', label: 'Trailer VIN', type: 'string', required: true, source: 'equipment_record', validation: '8–32 characters after trimming', crossDocumentDependencies: ['equipment-schedule', 'trailer-interchange-lease-addendum'] },
   { key: 'purchasePriceCents', label: 'Purchase price', type: 'integer_cents', required: true, source: 'management_input', validation: `$${30000}–$${70000}; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure', 'driver-facing-total-cost-disclosure'] },
   { key: 'downPaymentCents', label: 'Down payment', type: 'integer_cents', required: true, source: 'management_input', validation: `configurable down payment; zero remains the default program baseline; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure'] },
-  { key: 'weeklyPaymentCents', label: 'Weekly payment', type: 'integer_cents', required: true, source: 'management_input', validation: `$500–$750 per week; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'settlement-deduction-chargeback-authorization'] },
+  { key: 'weeklyPaymentCents', label: 'Weekly payment', type: 'integer_cents', required: true, source: 'management_input', validation: `$500–$750 per week accelerated ownership / $500–$850 per week walk-away lease; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'settlement-deduction-chargeback-authorization'] },
   { key: 'paymentTermMonths', label: 'Payment term', type: 'integer', required: true, source: 'management_input', validation: '12, 18, 24, 30, or 36 months', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-schedule'] },
   { key: 'startupDeferralWeeks', label: 'Startup deferral weeks', type: 'integer', required: true, source: 'management_input', validation: 'integer 0–8', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure'] },
   { key: 'residualAmountCents', label: 'Residual amount', type: 'integer_cents', required: true, source: 'management_input', validation: moneyValidation, crossDocumentDependencies: ['equipment-purchase-financial-disclosure', 'title-transfer-bill-sale-lien-release'] },
@@ -194,7 +194,12 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
   if (cents(input.purchasePriceCents) && (input.purchasePriceCents < 3_000_000 || input.purchasePriceCents > 7_000_000)) errors.push('purchasePriceCents must be between $30,000 and $70,000');
   if (cents(input.downPaymentCents) && input.downPaymentCents < 0) errors.push('downPaymentCents must be nonnegative');
   if (cents(input.downPaymentCents) && cents(input.purchasePriceCents) && input.downPaymentCents > input.purchasePriceCents) errors.push('down payment cannot exceed purchase price');
-  if (cents(input.weeklyPaymentCents) && (input.weeklyPaymentCents < 50_000 || input.weeklyPaymentCents > 75_000)) errors.push('weeklyPaymentCents must be between $500 and $750');
+  if (cents(input.weeklyPaymentCents)) {
+    const walkaway = input.transactionType === 'walkaway_lease';
+    const maximumWeeklyPaymentCents = walkaway ? 85_000 : 75_000;
+    const maximumWeeklyPaymentLabel = walkaway ? '$850' : '$750';
+    if (input.weeklyPaymentCents < 50_000 || input.weeklyPaymentCents > maximumWeeklyPaymentCents) errors.push(`weeklyPaymentCents must be between $500 and ${maximumWeeklyPaymentLabel} for the selected transaction type`);
+  }
   if (![12,18,24,30,36].includes(input.paymentTermMonths)) errors.push('paymentTermMonths must be 12, 18, 24, 30, or 36');
   if (!Number.isSafeInteger(input.startupDeferralWeeks) || input.startupDeferralWeeks < 0 || input.startupDeferralWeeks > 8) errors.push('startupDeferralWeeks must be an integer from 0 through 8');
   if (!Number.isSafeInteger(input.paymentTermWeeks) || input.paymentTermWeeks <= 0) errors.push('paymentTermWeeks must be a positive integer');

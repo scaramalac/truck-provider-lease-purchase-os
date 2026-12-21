@@ -1,0 +1,9 @@
+PASS LA-C1: SL-G5: launcher refuses to run without explicit --git — no ambient fallback exists
+PASS LA-C2: SL-G5: launcher refuses relative --git path — ambient-resolution shape refused
+PASS LA-C3: launcher refuses nonexistent --git executable
+PASS LA-C4: launcher refuses when output artifact already exists — fail-fast before any work (SL-G7)
+PASS LA-C5: launcher refuses controlled credential keys in --set-env — construction-level exclusion
+PASS LA-C6: launcher refuses malformed --pin — exact-pin evidence requires exact shape
+PASS LA-C7: launcher refuses malformed --set-env pairs — key shape validated
+
+7/7 controls pass

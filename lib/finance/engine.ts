@@ -1,5 +1,5 @@
 import { calculateAncillaryPortfolio, type AncillaryServiceModelInput } from '@/lib/finance/ancillary';
-import { projectEquipmentGroupPortfolio, type EquipmentGroupValuationEvidence } from '@/lib/finance/equipment-group';
+import { projectEquipmentGroupPortfolio, type EquipmentGroupInputShape } from '@/lib/finance/equipment-group';
 
 export const WEEKS_PER_YEAR = 52;
 export const MONTHS_PER_YEAR = 12;
@@ -62,42 +62,9 @@ export type FinancialInputs = {
   indiana_registration_licensing_expense_annual: number;
   indiana_recurring_operating_cost_increase_annual: number;
   indiana_authorized_insurance_compensation_change_annual: number;
-  equipment_group_enabled: number;
-  equipment_trucks_purchased_count: number;
-  equipment_trucks_sold_count: number;
-  equipment_initial_acquisition_capital: number;
-  equipment_fair_market_value: number;
-  equipment_auction_discount_percent: number;
-  equipment_auction_purchase_price: number;
-  equipment_auction_buyer_fees: number;
-  equipment_transportation_cost: number;
-  equipment_inspection_certification_cost: number;
-  equipment_reconditioning_repairs_cost: number;
-  equipment_taxes_title_cost: number;
-  equipment_inventory_holding_cost: number;
-  equipment_depreciation_before_placement: number;
-  equipment_contractor_selling_price: number;
-  equipment_placement_delay_months: number;
-  equipment_monthly_holding_cost_per_truck: number;
-  equipment_financing_enabled: number;
-  equipment_financing_down_payment: number;
-  equipment_financing_term_months: number;
-  equipment_financing_weekly_installment: number;
-  equipment_financing_startup_deferral_weeks: number;
-  equipment_financing_interest_rate_percent: number;
-  equipment_financing_residual_payment: number;
-  equipment_financing_early_payoff_month: number;
-  equipment_financing_default_rate_percent: number;
-  equipment_financing_credit_loss_percent: number;
-  equipment_financing_cost_of_capital_percent: number;
-  equipment_financing_repossession_recovery_cost_per_default: number;
-  equipment_reinvest_collections_enabled: number;
-  equipment_minimum_liquidity_reserve: number;
-  equipment_external_funding_available: number;
-  equipment_group_valuation_evidence?: EquipmentGroupValuationEvidence;
   ancillary_service_catalog?: AncillaryServiceModelInput[];
   separately_modeled_cost_entity_allocations?: Partial<Record<'escrow_interest_expense_annual' | 'onboarding_recruiting_cost_annual' | 'legal_compliance_cost_annual' | 'equipment_recovery_remarketing_cost_annual' | 'defaults_uncollectible_cost_annual' | 'additional_management_cost_annual', 'carrier' | 'equipment_owner' | 'other'>>;
-};
+} & EquipmentGroupInputShape;
 
 export const DEFAULT_FINANCIAL_INPUTS: FinancialInputs = {
   annual_freight_revenue_per_truck: 500000,
@@ -171,16 +138,15 @@ export const DEFAULT_FINANCIAL_INPUTS: FinancialInputs = {
   equipment_taxes_title_cost: 0,
   equipment_inventory_holding_cost: 0,
   equipment_depreciation_before_placement: 0,
-  equipment_contractor_selling_price: 60000,
   equipment_placement_delay_months: 1,
   equipment_monthly_holding_cost_per_truck: 0,
   equipment_financing_enabled: 1,
   equipment_financing_down_payment: 0,
   equipment_financing_term_months: 24,
-  equipment_financing_weekly_installment: 576.92,
+  equipment_financing_weekly_installment: 516.82,
   equipment_financing_startup_deferral_weeks: 0,
   equipment_financing_interest_rate_percent: 0,
-  equipment_financing_residual_payment: 0.32,
+  equipment_financing_residual_payment: 0.72,
   equipment_financing_early_payoff_month: 0,
   equipment_financing_default_rate_percent: 5,
   equipment_financing_credit_loss_percent: 2,
@@ -309,6 +275,8 @@ export function ancillaryContribution(inputs: FinancialInputs) {
   };
 }
 
+export const INDIANA_RELOCATION_NOT_USED = true;
+
 export function indianaRelocationComparison(inputs: FinancialInputs) {
   const ancillary = ancillaryContribution(inputs);
   const illinoisLiabilityAnnual = inputs.liability_insurance_weekly * WEEKS_PER_YEAR;
@@ -323,7 +291,7 @@ export function indianaRelocationComparison(inputs: FinancialInputs) {
   const registrationLicensingExpense = inputs.indiana_registration_licensing_expense_annual;
   const compensationChange = inputs.indiana_authorized_insurance_compensation_change_annual;
   const carrierRecurringProfitImpact = carrierRetainedSavings + compensationChange - recurringOperatingCostIncrease - registrationLicensingExpense;
-  const enabled = inputs.indiana_relocation_scenario_enabled === 1;
+  const enabled = inputs.indiana_relocation_scenario_enabled === 1 && !INDIANA_RELOCATION_NOT_USED;
   const firstYearProfitImpact = enabled ? carrierRecurringProfitImpact - inputs.indiana_relocation_one_time_cost : 0;
   const subsequentYearProfitImpact = enabled ? carrierRecurringProfitImpact : 0;
   const monthlySavings = grossInsuranceAndOperatingSavings / MONTHS_PER_YEAR;
@@ -331,25 +299,25 @@ export function indianaRelocationComparison(inputs: FinancialInputs) {
     scenarioEnabled: enabled,
     illinoisLiabilityInsuranceAnnual: roundMoney(illinoisLiabilityAnnual),
     illinoisPhysicalDamageActualPremiumAnnual: roundMoney(illinoisPhysicalDamageAnnual),
-    indianaModeledLiabilitySavingsAnnual: roundMoney(liabilitySavings),
-    indianaModeledPhysicalDamageSavingsAnnual: roundMoney(physicalDamageSavings),
-    indianaOtherOperatingSavingsAnnual: roundMoney(otherSavings),
-    indianaTotalModeledAnnualSavings: roundMoney(grossInsuranceAndOperatingSavings),
-    indianaTotalModeledMonthlySavings: roundMoney(monthlySavings),
-    contractorPremiumSavingsAnnual: roundMoney(contractorPremiumSavings),
-    carrierRetainedInsuranceSavingsAnnual: roundMoney(carrierRetainedSavings),
-    authorizedInsuranceCompensationChangeAnnual: roundMoney(compensationChange),
-    registrationLicensingExpenseAnnual: roundMoney(registrationLicensingExpense),
-    recurringOperatingCostIncreaseAnnual: roundMoney(recurringOperatingCostIncrease),
+    indianaModeledLiabilitySavingsAnnual: roundMoney(enabled ? liabilitySavings : 0),
+    indianaModeledPhysicalDamageSavingsAnnual: roundMoney(enabled ? physicalDamageSavings : 0),
+    indianaOtherOperatingSavingsAnnual: roundMoney(enabled ? otherSavings : 0),
+    indianaTotalModeledAnnualSavings: roundMoney(enabled ? grossInsuranceAndOperatingSavings : 0),
+    indianaTotalModeledMonthlySavings: roundMoney(enabled ? monthlySavings : 0),
+    contractorPremiumSavingsAnnual: roundMoney(enabled ? contractorPremiumSavings : 0),
+    carrierRetainedInsuranceSavingsAnnual: roundMoney(enabled ? carrierRetainedSavings : 0),
+    authorizedInsuranceCompensationChangeAnnual: roundMoney(enabled ? compensationChange : 0),
+    registrationLicensingExpenseAnnual: roundMoney(enabled ? registrationLicensingExpense : 0),
+    recurringOperatingCostIncreaseAnnual: roundMoney(enabled ? recurringOperatingCostIncrease : 0),
     carrierRecurringProfitImpactAnnual: roundMoney(enabled ? carrierRecurringProfitImpact : 0),
     firstYearProfitImpact: roundMoney(firstYearProfitImpact),
     subsequentYearProfitImpact: roundMoney(subsequentYearProfitImpact),
-    relocationOneTimeCost: roundMoney(inputs.indiana_relocation_one_time_cost),
+    relocationOneTimeCost: roundMoney(enabled ? inputs.indiana_relocation_one_time_cost : 0),
     relocationBreakEvenMonths: enabled && carrierRecurringProfitImpact > 0 ? roundMoney(inputs.indiana_relocation_one_time_cost / (carrierRecurringProfitImpact / MONTHS_PER_YEAR)) : null,
     supplementalNetContributionBeforeRelocationSavings: roundMoney(ancillary.iftaNet + ancillary.physicalDamageInsuranceNet),
-    historicalAgreementTreatment: 'Illinois historical agreements and addresses remain unchanged; Indiana is a separate effective-dated scenario only',
-    factualActivationRequirement: 'actual garaging, operational substance, registration, insurance, tax and jurisdiction evidence required before production changes',
-    status: 'MODELING ONLY — genuine Indiana operations, filings, insurance eligibility, licensing, tax, employment/contractor-classification, and counsel review required before activation'
+    historicalAgreementTreatment: 'Illinois historical agreements and addresses remain unchanged; Indiana relocation is not used',
+    factualActivationRequirement: 'not applicable — Indiana relocation is not used because Illinois is permanent under the owner decision',
+    status: 'NOT USED — Illinois is permanent under the owner decision; Indiana relocation machinery is retained but inactive, no relocation scenario is populated, and no Indiana assumption affects carrier economics'
   };
 }
 

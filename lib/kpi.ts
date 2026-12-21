@@ -1,4 +1,5 @@
 import type { PoolClient } from 'pg';
+import { resolveOrganizationAuthorityRecipientIds } from '@/lib/auth/authority-recipients';
 import { CONTRACTOR_EARNINGS_METHODOLOGY } from './contractor-earnings';
 
 export type KpiReportingMode =
@@ -286,36 +287,44 @@ function alertTriggered(operator: string | null, threshold: number | null, value
   return value === threshold;
 }
 
-export async function computeAndStoreKpis(db: PoolClient, organizationId: string, actorUserId: string, periodStart: string, periodEnd: string, reportingMode: KpiReportingMode = 'selected_date_range') {
+export async function computeAndStoreKpis(db: PoolClient, organizationId: string, actorUserId: string, periodStart: string, periodEnd: string, reportingMode: KpiReportingMode, sessionTokenHash: string | null) {
   const computations = await computeOperatingKpis(db, organizationId, periodStart, periodEnd, reportingMode);
+  const definitionsResult = await db.query<{ id: string; metric_key: string; name: string; alert_operator: string | null; alert_threshold: string | null }>(`select id,metric_key,name,alert_operator,alert_threshold::text from kpi_metric_definitions where organization_id=$1 and active=true`, [organizationId]);
+  const definitionsByKey = new Map(definitionsResult.rows.map((row) => [row.metric_key, row]));
+  let alertRecipientIds: string[] | null = null;
   const stored: Array<{ metricKey: string; valueText: string; alert: boolean; dataQualityStatus: string }> = [];
   for (const computation of computations) {
-    const definition = await db.query<{ id: string; name: string; alert_operator: string | null; alert_threshold: string | null }>(`select id,name,alert_operator,alert_threshold::text from kpi_metric_definitions where organization_id=$1 and metric_key=$2 and active=true`, [organizationId, computation.metricKey]);
-    if (!definition.rows[0]) continue;
+    const definitionRow = definitionsByKey.get(computation.metricKey);
+    if (!definitionRow) continue;
     const snapshot = await db.query<{ id: string }>(
       `insert into kpi_snapshots(organization_id,metric_definition_id,period_start,period_end,cohort_key,numerator,denominator,value_numeric,value_text,data_quality_status,source_summary,computed_by)
        values($1,$2,$3::date,$4::date,$12,$5,$6,$7,$8,$9,$10,$11)
        on conflict(organization_id,metric_definition_id,period_start,period_end,cohort_key) do update set numerator=excluded.numerator,denominator=excluded.denominator,value_numeric=excluded.value_numeric,value_text=excluded.value_text,data_quality_status=excluded.data_quality_status,source_summary=excluded.source_summary,computed_by=excluded.computed_by,computed_at=now()
        returning id`,
-      [organizationId, definition.rows[0].id, periodStart, periodEnd, computation.numerator, computation.denominator, computation.value, computation.valueText, computation.dataQualityStatus, JSON.stringify(computation.sourceSummary), actorUserId, reportingMode]
+      [organizationId, definitionRow.id, periodStart, periodEnd, computation.numerator, computation.denominator, computation.value, computation.valueText, computation.dataQualityStatus, JSON.stringify(computation.sourceSummary), actorUserId, reportingMode]
     );
-    const threshold = definition.rows[0].alert_threshold === null ? null : Number(definition.rows[0].alert_threshold);
-    const triggered = computation.dataQualityStatus !== INSUFFICIENT && alertTriggered(definition.rows[0].alert_operator, threshold, computation.value);
+    const threshold = definitionRow.alert_threshold === null ? null : Number(definitionRow.alert_threshold);
+    const triggered = computation.dataQualityStatus !== INSUFFICIENT && alertTriggered(definitionRow.alert_operator, threshold, computation.value);
     if (triggered) {
       const alert = await db.query<{ id: string }>(
         `insert into kpi_alert_events(organization_id,kpi_snapshot_id,severity,title,message)
          values($1,$2,'warning',$3,$4)
          on conflict(organization_id,kpi_snapshot_id) do update set severity=excluded.severity,title=excluded.title,message=excluded.message,status='open'
          returning id`,
-        [organizationId, snapshot.rows[0]!.id, `${definition.rows[0].name} outside target`, `${computation.valueText}; investigate causes and data quality. Do not use this alert for automatic contractor punishment.`]
+        [organizationId, snapshot.rows[0]!.id, `${definitionRow.name} outside target`, `${computation.valueText}; investigate causes and data quality. Do not use this alert for automatic contractor punishment.`]
       );
-      const recipients = await db.query<{ user_id: string }>(`select distinct user_id from user_roles where organization_id=$1 and role_code in ('company_owner','executive_management','compliance') and revoked_at is null`, [organizationId]);
-      for (const recipient of recipients.rows) {
-        const existing = await db.query(`select id from notifications where organization_id=$1 and recipient_user_id=$2 and kpi_alert_event_id=$3`, [organizationId, recipient.user_id, alert.rows[0]!.id]);
-        if (!existing.rows[0]) {
-          await db.query(`insert into notifications(organization_id,recipient_user_id,kpi_alert_event_id,severity,title,body,action_url) values($1,$2,$3,'warning',$4,$5,'/operating-kpis')`, [organizationId, recipient.user_id, alert.rows[0]!.id, `${definition.rows[0].name} alert`, `${computation.valueText}. Review data quality and operational causes. Never use this alert for automatic contractor punishment.`]);
-        }
-      }
+      alertRecipientIds ??= await resolveOrganizationAuthorityRecipientIds(db, {
+        organizationId,
+        sessionTokenHash,
+        roleCodes: ['company_owner', 'executive_management', 'compliance']
+      });
+      await db.query(
+        `insert into notifications(organization_id,recipient_user_id,kpi_alert_event_id,severity,title,body,action_url)
+         select $1,r.recipient_user_id,$3,'warning',$4,$5,'/operating-kpis'
+         from (select distinct recipient_user_id from unnest($2::uuid[]) u(recipient_user_id)) r
+         where not exists(select 1 from notifications n where n.organization_id=$1 and n.recipient_user_id=r.recipient_user_id and n.kpi_alert_event_id=$3)`,
+        [organizationId, alertRecipientIds, alert.rows[0]!.id, `${definitionRow.name} alert`, `${computation.valueText}. Review data quality and operational causes. Never use this alert for automatic contractor punishment.`]
+      );
     }
     stored.push({ metricKey: computation.metricKey, valueText: computation.valueText, alert: triggered, dataQualityStatus: computation.dataQualityStatus });
   }

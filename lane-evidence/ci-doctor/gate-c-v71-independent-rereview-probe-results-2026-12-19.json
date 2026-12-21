@@ -1,0 +1,111 @@
+{
+  "schema": "ci-doctor-gate-c-v71-independent-probes/v1",
+  "results": [
+    {
+      "name": "baseline-unmutated",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "direct-eval-positive-control",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "dynamic evaluation primitive 'capability-eval' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "static-node-vm-default-import",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "dynamic evaluation primitive 'static-import-node:vm' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "process-getbuiltinmodule-node-vm",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "dynamic evaluation primitive 'capability-host-process' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "array-prototype-push-tamper",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "dynamic evaluation primitive 'prototype-access' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "bare-object-alias-freeze-tamper",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "dynamic evaluation primitive 'builtin-alias-Object' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "static-node-inspector-subpath-import",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "static-bare-process-alias-import",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "dynamic-import-data-url-uppercase",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "dynamic evaluation primitive 'dynamic-import-nonfirstparty' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "dynamic-import-data-url-whitespace",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "dynamic evaluation primitive 'dynamic-import-nonfirstparty' in pinned arrangement-helper file; dynamic code execution bypasses the static call-site model and is prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "dynamic-import-unapproved-first-party-literal",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "parenthesized-object-alias-freeze-tamper",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "ts-import-equals-node-vm",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    }
+  ]
+}

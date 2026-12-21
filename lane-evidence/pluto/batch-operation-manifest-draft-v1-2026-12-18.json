@@ -1,0 +1,754 @@
+{
+  "manifest_version": "draft-1",
+  "status": "draft_non_authorizing_not_assembled",
+  "generated_by": "pluto",
+  "generated_at_utc": "2026-12-18T03:45:13Z",
+  "purpose": "machine-readable draft of runbook-v2 batch operations to reduce later Release Tester assembly errors; not staging, assembly, landing, pin, certification, or implementation authorization",
+  "source_runbook": {
+    "path": "lane-evidence/noe/batch-assembly-runbook-v2-2026-12-18.md",
+    "sha256": "9df8037541a4e6faddca4b5b1fee6cb19f0cff21f1268f170b4e6724ca845ea1",
+    "authoritative_order": "one byte-restore operation plus 13 ordered base patch operations; optional validator v3 may be operation 14 only if CTO-ratified"
+  },
+  "inventory_schema_reference": {
+    "path": "lane-evidence/pluto/staging-artifact-inventory-schema-specification-2026-12-18.md",
+    "sha256": "f48191af4aa065fb053dbc9edce965ddb9909668e8d8d7ec945c1298eee2c415"
+  },
+  "global_hard_gates_not_discharged_by_this_manifest": [
+    "owner/CTO assembly-window authorization and integration write-lock",
+    "exact base capture before staging",
+    "synthetic-estate exact-unit second/complementary coverage completed or accepted by CTO",
+    "validator-v3 explicit batch-scope plus complementary-axis disposition if included",
+    "GM-R3 design disposition before assembly",
+    "pin restrictions remain pin-time only",
+    "all deferred/excluded items remain excluded"
+  ],
+  "operations": [
+    {
+      "operation_id": "op00-gatec-byte-restore",
+      "ordinal": 0,
+      "type": "byte_restore",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "source_object": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b:docs/evidence/gate-c-final-zero-count-scan.json",
+        "target_path": "docs/evidence/gate-c-final-zero-count-scan.json",
+        "expected_blob_id": "d659bd5ae3d75a709a676b7e34f2fa364ed91e72",
+        "expected_byte_count": 4558301,
+        "expected_file_sha256": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5",
+        "verification": {
+          "source_object_type_verified": "commit",
+          "blob_exists_verified": true,
+          "blob_byte_count_verified": 4558301,
+          "blob_sha256_verified": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5"
+        }
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "docs/evidence/gate-c-final-zero-count-scan.json"
+        ],
+        "source": "explicit runbook byte-restore target"
+      },
+      "dependencies": {
+        "ordered_after": [],
+        "atomic_group": null,
+        "runbook_ordering": "must precede ordered patch operations in the manifest composition record",
+        "semantic_dependency_detail": "byte-exact immutable evidence restore; no regeneration or rewrite"
+      },
+      "preflight_checks": [
+        "verify source object and blob identity",
+        "verify core.autocrlf/attributes cannot mutate bytes",
+        "capture pre-write filesystem state/hash",
+        "write bytes using binary-safe git object capture",
+        "verify post-write byte count 4558301, sha256, and git hash-object blob id exact"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "exact reverse method is not specified in runbook v2; Release Tester must record pre-restore byte state and prove restoration/reversion behavior by byte comparison without mutating the immutable source object",
+        "failure_rule": "any CRLF mutation, regeneration, compression rewrite, formatting normalization, byte-count mismatch, or unknown reverse state invalidates composition evidence"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op01-ivc-r9-r11-repair",
+      "ordinal": 1,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/release-tester/ivc-r9-r11-repair-staged.patch",
+        "sha256": "8f1c06d05f5511c39e83a6a6fee503c2ef3f0ac06a40e3a284caa9b0d7833828",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "lib/integrated-validation-collector.ts",
+          "scripts/integrated-validation-collect.ts",
+          "tests/unit/integrated-validation-collector.test.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op00-gatec-byte-restore"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond the global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op02-ivc-cleanup-surfacing-amendment",
+      "ordinal": 2,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/release-tester/ivc-cleanup-surfacing-amendment-staged.patch",
+        "sha256": "ac1a82a9e748ea8b349268db108c1d7a48a7643a31f6031267f218861ea05916",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "scripts/integrated-validation-collect.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op01-ivc-r9-r11-repair"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond the global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op03-settlement-overlap-test-isolation-repair",
+      "ordinal": 3,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/noe/settlement-overlap-test-isolation-repair-2026-12-17.patch",
+        "sha256": "f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "tests/unit/ancillary-accounting-lifecycle.test.ts",
+          "tests/unit/correction-action-permission-boundary.test.ts",
+          "tests/unit/helpers.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op02-ivc-cleanup-surfacing-amendment"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond the global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op04-migration-eol-canonical-hash-hardening",
+      "ordinal": 4,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch",
+        "sha256": "2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "lib/migration-manifest.ts",
+          "scripts/migrate.ts",
+          "scripts/sync-migration-list.mjs",
+          "tests/unit/migration-list-sync.test.ts",
+          "tests/unit/migration-runner.test.ts",
+          "tests/unit/phase12-traceability.test.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op03-settlement-overlap-test-isolation-repair"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond the global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op05-migration-list-governance-ci-wiring",
+      "ordinal": 5,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch",
+        "sha256": "610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          ".github/workflows/ci.yml",
+          "docs/phase12-rc-validation-plan.md",
+          "lib/integrated-validation-manifest.ts",
+          "lib/release-workflow-outcomes.ts",
+          "scripts/release-candidate-audit.ts",
+          "tests/unit/phase12-traceability.test.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op04-migration-eol-canonical-hash-hardening"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond the global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op06-hash-only-matching",
+      "ordinal": 6,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch",
+        "sha256": "2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "scripts/gate-c-evidence-registry.ts",
+          "scripts/gate-c-evidence-scan.ts",
+          "scripts/gate-c-positive-controls.ts",
+          "scripts/generate-gate-c-scan-artifact.ts",
+          "tests/unit/nonproduction-fixture-db.test.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op05-migration-list-governance-ci-wiring"
+        ],
+        "atomic_group": "synthetic-estate-atomic-unit-with-hash-only-dependency",
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": true,
+        "note": "Runbook v2 gate 1.3 requires the synthetic-estate exact unit to have valid second/complementary independent coverage explicitly completed or accepted by CTO; atomicity with hash-only Gate-C matching is mandatory."
+      }
+    },
+    {
+      "operation_id": "op07-scan-365-366-373-text-correction",
+      "ordinal": 7,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/ci-doctor/scan-365-366-373-text-correction-ci-doctor-v2.patch",
+        "sha256": "f37082d5c26c4f08da725cc7ae7c433c441e6fcf40ba467b40cec560c522ed75",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "scripts/gate-c-evidence-registry.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op06-hash-only-matching"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond the global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op08-rt-g24v-01-repair",
+      "ordinal": 8,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/release-tester/rt-g24v-01-repair-staged.patch",
+        "sha256": "26d65d1d389a5cfb88d0391be219368992ebbdcd0b867e035193ff0c71e2eefb",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          ".gitattributes",
+          "lib/rc-g24-g14-applicability.ts",
+          "scripts/derive-g14-applicability.ts",
+          "scripts/validate-rc-g24-uat-rollup.ts",
+          "tests/fixtures/certification/g14-applicability.json",
+          "tests/fixtures/certification/g14-effect-class-canon.json",
+          "tests/unit/rc-g24-uat-rollup.test.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op07-scan-365-366-373-text-correction"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond the global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op09-rc-rollup-compositional-dbname-repair",
+      "ordinal": 9,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/noe/rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch",
+        "sha256": "3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "lib/rc-g24-uat-rollup.ts",
+          "tests/unit/rc-g24-uat-rollup.test.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op08-rt-g24v-01-repair"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond the global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op10-synthetic-email-universal-sweep-v2",
+      "ordinal": 10,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/noe/synthetic-email-universal-sweep-v2-2026-12-17.patch",
+        "sha256": "cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+          "scripts/frontend-performance-audit.ts",
+          "scripts/runtime-conformance-harness.ts",
+          "scripts/seed.ts",
+          "scripts/simulate-lifecycle.ts",
+          "tests/e2e/accessibility-management.spec.ts",
+          "tests/e2e/ancillary-services.spec.ts",
+          "tests/e2e/auth-shell.spec.ts",
+          "tests/e2e/contractor-portal.spec.ts",
+          "tests/e2e/contractor-ui.spec.ts",
+          "tests/e2e/kpi-governance.spec.ts",
+          "tests/e2e/legal-documents.spec.ts",
+          "tests/e2e/legal-signing.spec.ts",
+          "tests/e2e/legal-workflows.spec.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/e2e/mobile-accessibility.spec.ts",
+          "tests/e2e/performance-analytics.spec.ts",
+          "tests/e2e/performance-intelligence.spec.ts",
+          "tests/e2e/performance-operations.spec.ts",
+          "tests/e2e/phase12-functional-assurance.spec.ts",
+          "tests/e2e/profitability.spec.ts",
+          "tests/e2e/responsive-matrix.spec.ts",
+          "tests/e2e/settlement-escrow.spec.ts",
+          "tests/e2e/uat.spec.ts",
+          "tests/e2e/ui-foundation.spec.ts",
+          "tests/unit/auth-control-plane-foundation.test.ts",
+          "tests/unit/auth-production-isolation.test.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/contract-rendering.test.ts",
+          "tests/unit/helpers.ts",
+          "tests/unit/legal-signature-fixture.ts",
+          "tests/unit/settlement-floor-lifecycle-actions.test.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op09-rc-rollup-compositional-dbname-repair"
+        ],
+        "atomic_group": "synthetic-estate-atomic-unit-with-hash-only-dependency",
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": true,
+        "note": "Runbook v2 gate 1.3 requires the synthetic-estate exact unit to have valid second/complementary independent coverage explicitly completed or accepted by CTO; atomicity with hash-only Gate-C matching is mandatory."
+      }
+    },
+    {
+      "operation_id": "op11-synthetic-email-matrix-repin-companion",
+      "ordinal": 11,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/noe/synthetic-email-matrix-repin-companion-2026-12-17.patch",
+        "sha256": "f4d36048c03498be942895908606338515869574b7c47cd38376a05dda0dca13",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "scripts/gate-c-parameter-matrix.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op10-synthetic-email-universal-sweep-v2"
+        ],
+        "atomic_group": "synthetic-estate-atomic-unit-with-hash-only-dependency",
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": true,
+        "note": "Runbook v2 gate 1.3 requires the synthetic-estate exact unit to have valid second/complementary independent coverage explicitly completed or accepted by CTO; atomicity with hash-only Gate-C matching is mandatory."
+      }
+    },
+    {
+      "operation_id": "op12-settlement-matrix-line-repin-companion",
+      "ordinal": 12,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/noe/settlement-matrix-line-repin-companion-2026-12-17.patch",
+        "sha256": "06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "scripts/gate-c-parameter-matrix.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op11-synthetic-email-matrix-repin-companion"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": false,
+        "note": "No operation-specific CTO disposition is identified in runbook v2 beyond the global hard gates/assembly authorization."
+      }
+    },
+    {
+      "operation_id": "op13-gatec-registry-synthetic-email-repin-companion",
+      "ordinal": 13,
+      "type": "patch",
+      "inclusion": "required_base_operation",
+      "artifact": {
+        "path": "lane-evidence/noe/gatec-registry-synthetic-email-repin-companion-2026-12-17.patch",
+        "sha256": "d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "scripts/gate-c-evidence-registry.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op12-settlement-matrix-line-repin-companion"
+        ],
+        "atomic_group": "synthetic-estate-atomic-unit-with-hash-only-dependency",
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": true,
+        "note": "Runbook v2 gate 1.3 requires the synthetic-estate exact unit to have valid second/complementary independent coverage explicitly completed or accepted by CTO; atomicity with hash-only Gate-C matching is mandatory."
+      }
+    },
+    {
+      "operation_id": "op14-optional-synthetic-email-estate-validator-v3",
+      "ordinal": 14,
+      "type": "patch",
+      "inclusion": "optional_only_if_cto_ratified",
+      "artifact": {
+        "path": "lane-evidence/pluto/synthetic-email-estate-validator-v3-2026-12-17.patch",
+        "sha256": "05532a17fb3321a23062c7ce1914082f4598ffb6e6202757ce63d90d139cf16e",
+        "sha256_verified": true,
+        "verification_method": "sha256sum equivalent Python hashlib.sha256 over exact artifact bytes"
+      },
+      "expected_touch_surfaces": {
+        "files": [
+          "package.json",
+          "scripts/validate-synthetic-email-estate.ts",
+          "tests/helpers/synthetic-email-estate.ts",
+          "tests/unit/synthetic-email-estate-validator.test.ts"
+        ],
+        "source": "mechanically parsed patch diff headers; patch-declared paths only, not semantic impact analysis"
+      },
+      "dependencies": {
+        "ordered_after": [
+          "op13-gatec-registry-synthetic-email-repin-companion"
+        ],
+        "atomic_group": null,
+        "runbook_ordering": "exact ordinal order is mandatory; no reordering or cherry-picking is authorized",
+        "semantic_dependency_detail": "not specified in runbook v2 unless explicitly stated in atomic_groups"
+      },
+      "preflight_checks": [
+        "verify artifact path exact and sha256 exact before application",
+        "verify captured base/staging tree is clean and matches recorded exact base",
+        "run git apply --check against the current ordered staging tree immediately before application",
+        "stop on any hash/apply mismatch; no improvisation repair inside staging"
+      ],
+      "reverse_checks": {
+        "required": true,
+        "method": "reverse-apply check in exact reverse ordinal order in scratch/controlled composition; record per-operation reverse_apply_check, reverse_cleanliness, unexpected files, and digest evidence according to the artifact-inventory schema",
+        "failure_rule": "any reverse uncertainty/failure is non-evidence unless explicitly CTO-classified; current batch doctrine expects all true"
+      },
+      "cto_disposition": {
+        "global_assembly_window_required": true,
+        "operation_specific_disposition_required": true,
+        "note": "Runbook v2 gate 1.5 requires explicit CTO batch-scope plus complementary-axis review disposition before optional inclusion; exact re-preflight is required after insertion."
+      }
+    }
+  ],
+  "atomic_groups": [
+    {
+      "atomic_group_id": "synthetic-estate-atomic-unit-with-hash-only-dependency",
+      "operations": [
+        "op06-hash-only-matching",
+        "op10-synthetic-email-universal-sweep-v2",
+        "op11-synthetic-email-matrix-repin-companion",
+        "op13-gatec-registry-synthetic-email-repin-companion"
+      ],
+      "basis": "runbook v2 gate 1.3: synthetic-estate exact unit atomicity with hash-only Gate-C matching is mandatory",
+      "cherry_picking_prohibited": true,
+      "note": "This group records the dependency/atomicity rule; it does not replace exact ordinal application order."
+    }
+  ],
+  "unknowns_not_invented": [
+    "semantic dependency details beyond explicit runbook atomicity and mandatory ordering",
+    "exact reverse mechanics for byte restore op00 beyond byte-state proof",
+    "production meaning or legal/synthetic doctrine disposition of any operation",
+    "whether optional op14 will be included"
+  ],
+  "non_authorizations": [
+    "no staging branch creation",
+    "no patch application",
+    "no assembly",
+    "no landing",
+    "no pin",
+    "no CTO decision",
+    "no production activation",
+    "no validation evidence claim",
+    "no certification claim"
+  ]
+}

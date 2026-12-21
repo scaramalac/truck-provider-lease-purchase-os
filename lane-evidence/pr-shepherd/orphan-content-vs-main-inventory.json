@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T06:23:02Z",
+  "generatedBy": "pr-shepherd",
+  "purpose": "Content-vs-main inventory for orphan PR lifecycle preparation, derived mechanically from Noe adjudication table after publication.",
+  "method": "merge-tree plus exact blob comparison against integration tip refs/remote-current/integration and main refs/remote-current/heads/main; no titles used as evidence",
+  "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+  "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+  "summary": {
+    "prCount": 9,
+    "headsAncestorOfMain": 0,
+    "headsAncestorOfIntegration": 3,
+    "mergeTreeIntoMainClean": 0,
+    "mergeTreeIntoMainConflict": 9,
+    "mergeTreeIntoIntegrationClean": 4,
+    "mergeTreeIntoIntegrationConflict": 5,
+    "closeDisposition": "all CLOSE-AS-SUPERSEDED relative to integration canon; none are main-contained at the adjudication main pin"
+  },
+  "pullRequests": [
+    {
+      "pr": 42,
+      "title": "Add Phase 12 release audit and functional assurance architecture",
+      "head": "f2ebb40cc257f47b845583efef26b804f52f234d",
+      "headRefName": "devin/phase12-release-audit",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "headAncestorOfMain": false,
+      "headAncestorOfIntegration": false,
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/contract-generation.test.ts"
+        ],
+        "tree": "24bc0b966106b35f34120e2a353dd059bbbd9796"
+      },
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          ".github/workflows/ci.yml",
+          ".gitignore",
+          "lib/migration-identity.ts",
+          "lib/release-workflow-outcomes.ts",
+          "lib/route-inventory.ts",
+          "package.json",
+          "scripts/release-candidate-audit.ts",
+          "tests/unit/phase12-traceability.test.ts"
+        ],
+        "tree": "6d01dd3cbdd21096784dd14e590e14147ead6ea3"
+      },
+      "contentVsMainStatus": "not-contained-in-pre-convergence-main; merge-tree-into-main-conflicts",
+      "contentVsIntegrationStatus": "CLOSE-AS-SUPERSEDED — every changed path exists in integration; core release-audit/traceability files are byte-identical or evolved, validate:phase12 and audit:release-candidate are live in integration CI/package scripts, and Pat independently verified the architecture landed in evolved form.",
+      "integrationBlobCounts": {
+        "byte-identical": 8,
+        "evolved-in-integration": 8,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
+    },
+    {
+      "pr": 44,
+      "title": "Reconcile Equipment Group portfolio snapshots",
+      "head": "c30953c4311140d95aea8db6ab6104079a53c0d4",
+      "headRefName": "devin/1797102253-phase12-portfolio-snapshot",
+      "baseRefName": "devin/1797101697-phase12-integration-lifecycle",
+      "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "headAncestorOfMain": false,
+      "headAncestorOfIntegration": true,
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts"
+        ],
+        "tree": "857c16d586da793b87127027ff5f30cf129c8a96"
+      },
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "contentVsMainStatus": "not-contained-in-pre-convergence-main; merge-tree-into-main-conflicts",
+      "contentVsIntegrationStatus": "CLOSE-AS-SUPERSEDED — exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.",
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 0,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
+    },
+    {
+      "pr": 55,
+      "title": "Add independent assurance review register",
+      "head": "e7ee76e91bcc178402370ac2ffda34b7d2ed83d5",
+      "headRefName": "devin/1797109185-independent-assurance-register",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "headAncestorOfMain": false,
+      "headAncestorOfIntegration": false,
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx"
+        ],
+        "tree": "0d529a3093e847758abf80ec076e0a073f24ccd0"
+      },
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "docs/INDEPENDENT_ASSURANCE_REGISTER.md"
+        ],
+        "tree": "2150f092b22bdab401f2a0363926554464f28dd7"
+      },
+      "contentVsMainStatus": "not-contained-in-pre-convergence-main; merge-tree-into-main-conflicts",
+      "contentVsIntegrationStatus": "CLOSE-AS-SUPERSEDED — the register was rescued into integration in evolved provenance form; integration file ends with the PR file byte-for-byte as Appendix A, so no unique content remains unmerged.",
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 1,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
+    },
+    {
+      "pr": 72,
+      "title": "Add synthetic pilot rollout drill validation",
+      "head": "683c1482664b95a2dfb1e023b9422122f8318131",
+      "headRefName": "devin/1797150000-pilot-rollout-drill",
+      "baseRefName": "devin/1770000000-pilot-operations-drill",
+      "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "headAncestorOfMain": false,
+      "headAncestorOfIntegration": false,
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/contract-generation.test.ts"
+        ],
+        "tree": "a69b37a9a97f32ea4ab0f60dcfd8c150f9ce1a64"
+      },
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "contentVsMainStatus": "not-contained-in-pre-convergence-main; merge-tree-into-main-conflicts",
+      "contentVsIntegrationStatus": "CLOSE-AS-SUPERSEDED — operations/pilot rollout feature files are byte-identical in integration and the remaining responsive-matrix difference is evolved test infrastructure; merge-tree into integration is clean.",
+      "integrationBlobCounts": {
+        "byte-identical": 10,
+        "evolved-in-integration": 1,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
+    },
+    {
+      "pr": 77,
+      "title": "Add bounded performance fixture scale controls",
+      "head": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1",
+      "headRefName": "devin/1797128862-performance-scale-fixture",
+      "baseRefName": "devin/1797126982-performance-concurrency-evidence",
+      "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "headAncestorOfMain": false,
+      "headAncestorOfIntegration": true,
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/contract-generation.test.ts"
+        ],
+        "tree": "83936aa691d7eef1461d868ba1b7b55578c5c725"
+      },
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "contentVsMainStatus": "not-contained-in-pre-convergence-main; merge-tree-into-main-conflicts",
+      "contentVsIntegrationStatus": "CLOSE-AS-SUPERSEDED — exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.",
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 0,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
+    },
+    {
+      "pr": 105,
+      "title": "Add administration identity console projection",
+      "head": "121146daf7988a087c4325c6ffd2e7deeb2bf257",
+      "headRefName": "devin/1797238860-auth-admin-console-projection",
+      "baseRefName": "devin/1797142300-cut-admin-governed-functions",
+      "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "headAncestorOfMain": false,
+      "headAncestorOfIntegration": true,
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "3f69acf99a94ad6e87198428012455e5e957a543"
+      },
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "contentVsMainStatus": "not-contained-in-pre-convergence-main; merge-tree-into-main-conflicts",
+      "contentVsIntegrationStatus": "CLOSE-AS-SUPERSEDED — exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.",
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 0,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
+    },
+    {
+      "pr": 114,
+      "title": "Add forced RLS prerequisite for auth control plane",
+      "head": "14ac5ccc5f2a6cf0f153492d505b85b973826cf3",
+      "headRefName": "devin/1797161066-auth-rls-prerequisite",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "headAncestorOfMain": false,
+      "headAncestorOfIntegration": false,
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "157287acecccc53e2e202c634596a4cd5fca38b0"
+      },
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "db/migrations/0230_auth_control_plane_forced_rls.sql",
+          "tests/unit/auth-control-plane-forced-rls-migration.test.ts"
+        ],
+        "tree": "33bec3c2fc8dc71f2849b9449f85e5abdd846ad7"
+      },
+      "contentVsMainStatus": "not-contained-in-pre-convergence-main; merge-tree-into-main-conflicts",
+      "contentVsIntegrationStatus": "CLOSE-AS-SUPERSEDED — forced-RLS migration and test exist in integration in evolved stronger form (management reference reads expanded beyond roles); no independent unmerged residue identified.",
+      "integrationBlobCounts": {
+        "byte-identical": 0,
+        "evolved-in-integration": 2,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
+    },
+    {
+      "pr": 132,
+      "title": "Add external runtime RLS conformance harness",
+      "head": "2836d4e6dfb95b47e4f3c19defac173bbeba7dbc",
+      "headRefName": "devin/1797165369-runtime-conformance-harness",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "headAncestorOfMain": false,
+      "headAncestorOfIntegration": false,
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "907f89ab27bf3f0692e35fac27e9553b0718303b"
+      },
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "package.json",
+          "scripts/run-runtime-conformance-scratch.ts",
+          "scripts/runtime-conformance-harness.ts",
+          "tests/unit/runtime-conformance-harness.test.ts"
+        ],
+        "tree": "e264c62fd8955103842b06ad31b53ca71ed400c4"
+      },
+      "contentVsMainStatus": "not-contained-in-pre-convergence-main; merge-tree-into-main-conflicts",
+      "contentVsIntegrationStatus": "CLOSE-AS-SUPERSEDED — runtime-conformance harness exists in integration in evolved form; check-runtime-conformance.ts is byte-identical and remaining harness files are newer canon.",
+      "integrationBlobCounts": {
+        "byte-identical": 1,
+        "evolved-in-integration": 5,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
+    },
+    {
+      "pr": 136,
+      "title": "Correct external runtime conformance harness",
+      "head": "3b984583ea586893ee3d170e9c0bb8820989a4e0",
+      "headRefName": "devin/1797165369-runtime-conformance-correction-local",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "mainPin": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+      "integrationPin": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+      "headAncestorOfMain": false,
+      "headAncestorOfIntegration": false,
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "abe441ad4ae204e4e8d7c8627b09bfcb1b91e13f"
+      },
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "package.json",
+          "scripts/run-runtime-conformance-scratch.ts",
+          "scripts/runtime-conformance-harness.ts",
+          "tests/unit/runtime-conformance-harness.test.ts"
+        ],
+        "tree": "d3059627a2ac1a2b71564f9c23bd1c687c69a909"
+      },
+      "contentVsMainStatus": "not-contained-in-pre-convergence-main; merge-tree-into-main-conflicts",
+      "contentVsIntegrationStatus": "CLOSE-AS-SUPERSEDED — correction content is absorbed in integration: cleanup-proof/execution-verdict machinery exists in the evolved scratch runner and harness tests; supersedes #132 rather than remaining independently mergeable.",
+      "integrationBlobCounts": {
+        "byte-identical": 1,
+        "evolved-in-integration": 5,
+        "absent-in-integration": 0,
+        "deleted-by-pr": 0,
+        "unknown": 0
+      },
+      "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
+    }
+  ]
+}

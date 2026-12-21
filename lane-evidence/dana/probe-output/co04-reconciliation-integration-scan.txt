@@ -1,0 +1,6 @@
+command: git grep -n -i -E 'restricted cash|bank transaction|unbilled|duplicate bank|earned.*invoiced.*collected|reserve opening|1,000 unique|1000 unique|replay.*twice|late correction|credential revocation|unmapped driver' -- app lib tests db scripts || true
+utc: 2026-12-17T17:41:55Z
+head: 72b052ea403831147996df1dce8efda8474860ab
+scripts/seed.ts:970:        await postOpeningEntry('2026-01-01', 'canonical-reserve-opening-principal', 'Canonical synthetic reserve opening principal', [
+tests/e2e/settlement-escrow.spec.ts:106:    await db.query(`select post_journal_entry($1,$2,$3,$4,date '2026-01-01',$5,$6::jsonb,$7,null)`, [organizationId, entity.rows[0]!.id, batch.rows[0]!.id, period.rows[0]!.id, 'Synthetic workflow reserve opening principal', JSON.stringify([
+exit:0

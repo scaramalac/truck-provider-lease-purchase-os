@@ -1,0 +1,23 @@
+Compliance additive evidence-manifest supplement — G14 CRLF-refusal corrective review
+generated_utc: 2026-12-18T13:05:18Z
+reason: additive supplement because CTO lane-evidence additivity clarification freezes in-place rewrite of previously published evidence during assembly windows; the pre-existing evidence-manifest.txt is therefore not rewritten by this publication.
+hash_method: canonical LF bytes (CRLF normalized to LF before length/digest) to avoid Windows autocrlf working-copy variance.
+integration_head_at_probe: 747fb854228b680ce087c647d67accab2ffdab13
+g14 crlf refusal probe command: python lane-evidence/compliance/probe-g14-crlf-refusal-review.py > lane-evidence/compliance/g14-crlf-refusal-probe-run.txt 2> lane-evidence/compliance/g14-crlf-refusal-probe-stderr.txt
+g14 crlf refusal probe observed exit code: 0
+g14 crlf refusal validation command: python lane-evidence/compliance/validate-g14-crlf-refusal-review.py > lane-evidence/compliance/g14-crlf-refusal-review-validation-run.txt 2> lane-evidence/compliance/g14-crlf-refusal-review-validation-stderr-run.txt
+g14 crlf refusal validation observed exit code: 0
+
+lane-evidence/compliance/g14-crlf-refusal-canon-review-2026-12-18.md: canonical_lf_bytes=14371 canonical_lf_sha256=b199225d7367970ea89b1a7af9cc62214391a9a410906589a6875ad57eac6f2e
+lane-evidence/compliance/g14-crlf-refusal-currentness-2026-12-18.txt: canonical_lf_bytes=4054 canonical_lf_sha256=bbe4004ddf38d60e28c08efdc9fe4a3393a7eebc62d6baf71e649e4cb415359b
+lane-evidence/compliance/g14-crlf-refusal-probe-exit.txt: canonical_lf_bytes=2 canonical_lf_sha256=9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+lane-evidence/compliance/g14-crlf-refusal-probe-run.txt: canonical_lf_bytes=791 canonical_lf_sha256=fcaf3b67309b828c361d4791699a6d63313df8783eef0f693b68f64570c874eb
+lane-evidence/compliance/g14-crlf-refusal-probe-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/g14-crlf-refusal-probe.txt: canonical_lf_bytes=791 canonical_lf_sha256=fcaf3b67309b828c361d4791699a6d63313df8783eef0f693b68f64570c874eb
+lane-evidence/compliance/g14-crlf-refusal-review-validation-exit.txt: canonical_lf_bytes=2 canonical_lf_sha256=9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+lane-evidence/compliance/g14-crlf-refusal-review-validation-run.txt: canonical_lf_bytes=47 canonical_lf_sha256=ebf8927e657d2482f17a10200949f48f2c43f0de06c684c7ccc095dcab559eb5
+lane-evidence/compliance/g14-crlf-refusal-review-validation-stderr-run.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/g14-crlf-refusal-review-validation-stderr.txt: canonical_lf_bytes=0 canonical_lf_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/g14-crlf-refusal-review-validation.txt: canonical_lf_bytes=47 canonical_lf_sha256=ebf8927e657d2482f17a10200949f48f2c43f0de06c684c7ccc095dcab559eb5
+lane-evidence/compliance/probe-g14-crlf-refusal-review.py: canonical_lf_bytes=15244 canonical_lf_sha256=3d7fc1ac6ae6430b5731266a0087adc6de8c80c282690a9ed5a6972f1782ba0c
+lane-evidence/compliance/validate-g14-crlf-refusal-review.py: canonical_lf_bytes=4283 canonical_lf_sha256=581f56253e842968f50ca68304db7cf6e0d2f17d0f70cea75a30594446aa8ca6

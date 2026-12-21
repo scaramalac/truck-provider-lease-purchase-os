@@ -41,7 +41,7 @@ Phase 9 redesigned the shell as a premium responsive SaaS workspace:
 | Operating KPIs | KPI definitions/snapshots, data-quality status, cohort trends, alerts; insufficient data is shown honestly |
 | Compliance | launch gates, IFTA/insurance/relocation controls, governance controls, risks, corrective actions, workflows, notification center |
 | Disputes | synthetic dispute intake, status/evidence tracking, resolution records |
-| Legal Documents | 41-document blank legal package, immutable versions, HTML/DOCX/PDF parity, redlines, dependencies, approval status |
+| Legal Documents | controlled blank legal package, immutable versions, HTML/DOCX/PDF parity, redlines, dependencies, approval status |
 | Reports | authorized audit search/export, supplemental control totals, ancillary control export |
 | Integrations | Datatruck CSV upload/preview/validation/approval/import history; no production write-back |
 | Administration | users, roles, invitations, organization selection, management decision register, security/session administration |

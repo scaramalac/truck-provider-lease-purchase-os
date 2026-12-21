@@ -1,0 +1,24 @@
+DANA P11-036 reports/exports traceability-delta evidence summary
+Generated UTC: 2026-12-19T06:14:00Z
+Evidence HEAD after fetch/rebase: 67004bc37607e7984f1c2c475a699fec6659f27d
+
+Rows verified:
+- docs/PHASE11_REQUIREMENTS_TRACEABILITY.md Reports/exports row sha256 b484dcada615503cb59d5eace7aa1d8a31c3e39d220cfc8331488762fa02c3a8 length 2325
+- docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv P11-036 row sha256 6cebc79aae30233d4dbb2fbbbb319a4e30dc3c19332e941165cb5359f4718ddf length 3465
+Rows remained unchanged after rebase; incoming remote movement since Dana's claim was lane-evidence-only (non-lane count 0).
+
+Executed results:
+- positive/static probe: PASS, 7/7 groups, 74/74 controls, 691 scanned git-tracked implementation/test files. Probe PASS means measured static state matched expectations, including the explicitly measured absence of a field-specific PDF truncation notice; it is not a claim that every row sentence is precisely true.
+- pure controlled-export governance + wiring vitest: PASS, 2/2 files, 16/16 tests.
+- legal serialization focused vitest: PASS, 1/1 selected test, 2 DB-backed tests skipped by filter.
+- controlled-export-rate-count static wiring focused vitest: PASS, 3/3 selected tests, 13 live DB tests skipped by filter.
+- phase11 legal manifest + phase12 traceability vitest: PASS, 2/2 files, 31/31 tests.
+- typecheck: PASS.
+- migration-list validation: PASS, 244 migrations synchronized, manifest sha256 aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81.
+- phase12 structural validation: PASS, 175 requirements.
+- DB-dependent combined attempt: INCONCLUSIVE, 21 failed / 4 passed / 25 total. Failures are environmental ZodError failures before product assertions because DATABASE_URL and AUTH_SECRET are absent on the Windows host. Vitest groups some parameterized cases into one detailed ZodError block, but all failing cases follow the same fixture/env setup path.
+- Browser/e2e execution: not run; requires an application/database estate unavailable locally.
+
+Primary verdict: P11-036 is substantially corroborated in bounded static/pure scope but is not fully corroborated as written because the PDF truncation-notice sentence is overbroad: the implementation has an additional-rows omission notice only when row count exceeds 32, and it has no field/column-specific notice for the first-7-fields truncation. All other core route, governance, migration, evidence, serialization, test-inventory, and absence claims were corroborated within the declared bounded scope.
+
+Windows-produced development evidence is non-certifying under the CTO Linux pivot. CO01-CO20 matrix unchanged; CO20 remains blocked/canon incomplete.

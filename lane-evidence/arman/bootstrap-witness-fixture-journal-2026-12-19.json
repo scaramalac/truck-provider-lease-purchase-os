@@ -1,0 +1,58 @@
+{
+ "schema": "freeze-execution-journal/2",
+ "pin": "dd86b2c8b6fccedf885b546a75574ef85e62eda9",
+ "dbName": "probe_db",
+ "runUuid": "11111111-2222-4333-8444-555555555555",
+ "createdAt": "2026-12-19T05:36:02.321Z",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "entries": [
+  {
+   "seq": 1,
+   "key": "checkoutCleanAtStart",
+   "value": true,
+   "recordedAt": "2026-12-19T05:36:02.590Z",
+   "prevEntryHash": "606c58af375080f29f1523b19c66d7ed4dc80e5a88da8246adf3dacbb4d5d9ea",
+   "witness": {
+    "type": "machine",
+    "kind": "checkout-clean",
+    "command": "git status --porcelain --untracked-files=all (explicit measurement env) + exact dotenv-loadable absence enumeration + pin-bound HEAD + whitelist-bounded residue",
+    "observed": {
+     "dirtyFileCount": 0,
+     "headSha": "dd86b2c8b6fccedf885b546a75574ef85e62eda9",
+     "dirtyFiles": [],
+     "headBindsToPin": true,
+     "journalPin": "dd86b2c8b6fccedf885b546a75574ef85e62eda9",
+     "dotenvLoadableResidue": [],
+     "ignoredResidueInventoryCount": 1,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\lane-work\\arman\\lane-evidence\\arman\\bootstrap-witness-fixture-2026-12-19\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    }
+   },
+   "entryHash": "39d2d5e9d00d874cc9e7a6702f7a9157c1f29d6f4f38e0ba5eae42bfff2d1dc9"
+  }
+ ]
+}

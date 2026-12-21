@@ -1,0 +1,77 @@
+--- initial evidence server: owner posting separation failure (digest 1928687795) ---
+271-    at async _ (C:\Users\scara\lane-work\product-engineer\.next\server\chunks\_0r-b82bpuy6bf._.js:1:3215)
+272:⨯ error: separation of duties violation: approver cannot post the same batch
+273-    at C:\Users\scara\lane-work\alva\node_modules\pg\lib\client.js:694:17
+274-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+275-    at async C:\Users\scara\lane-work\product-engineer\.next\server\chunks\ssr\product-engineer_lib_actions_settlements_ts_1cof1pkx650k8._.js:238:1677
+276-    at async h (C:\Users\scara\lane-work\product-engineer\.next\server\chunks\ssr\_0b-xz_q9w9p51._.js:106:40128)
+277-    at async K (C:\Users\scara\lane-work\product-engineer\.next\server\chunks\ssr\product-engineer_lib_actions_settlements_ts_1cof1pkx650k8._.js:214:1015)
+278-    at async t1 (C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-page-turbo.runtime.prod.js:18:3454)
+279-    at async C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-page-turbo.runtime.prod.js:18:1868
+280-    at async t0 (C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-page-turbo.runtime.prod.js:17:12275)
+281-    at async sy (C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-page-turbo.runtime.prod.js:282:2231)
+282-    at async l (C:\Users\scara\lane-work\product-engineer\.next\server\chunks\ssr\0eet_next_dist_1emqfw0-akf15._.js:1:11406) {
+283-  length: 231,
+284-  severity: 'ERROR',
+285-  code: 'P0001',
+286-  detail: undefined,
+287-  hint: undefined,
+288-  position: undefined,
+289-  internalPosition: undefined,
+290-  internalQuery: undefined,
+291-  where: 'PL/pgSQL function post_journal_entry(uuid,uuid,uuid,uuid,date,text,jsonb,uuid,uuid) line 37 at RAISE',
+292-  schema: undefined,
+293-  table: undefined,
+294-  column: undefined,
+295-  dataType: undefined,
+296-  constraint: undefined,
+297-  file: 'pl_exec.c',
+298-  line: '3927',
+299-  routine: 'exec_stmt_raise',
+300-  digest: '1928687795'
+301-}
+302-⨯ Error: DATABASE_URL_SYSTEM is required for controlled system-lane database access
+
+--- refreshed evidence server: export system-lane failure and owner reversal separation failure (digest 4203600045) ---
+5-✓ Running next.config.ts took 4.2s
+6:⨯ Error: DATABASE_URL_SYSTEM is required for controlled system-lane database access
+7-    at C:\Users\scara\lane-work\product-engineer\.next\server\chunks\[root-of-the-server]__0bw5a5l7uz-7e._.js:108:32461
+8-    at h (C:\Users\scara\lane-work\product-engineer\.next\server\chunks\[root-of-the-server]__0bw5a5l7uz-7e._.js:108:32622)
+9-    at C:\Users\scara\lane-work\product-engineer\.next\server\chunks\[root-of-the-server]__0bw5a5l7uz-7e._.js:108:33330
+10-    at C:\Users\scara\lane-work\product-engineer\.next\server\chunks\product-engineer_lib_audit_ts_0x3lx-76r7ks8._.js:3:470
+11-    at b.organizationId (C:\Users\scara\lane-work\product-engineer\.next\server\chunks\product-engineer_lib_1kcahcp9pynqi._.js:1:1196)
+12-    at C:\Users\scara\lane-work\product-engineer\.next\server\chunks\product-engineer_lib_1kcahcp9pynqi._.js:1:1310
+13-    at C:\Users\scara\lane-work\product-engineer\.next\server\chunks\_0lh7nfwmnqh7h._.js:4:533
+14-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+15-    at async r5.renderToResponse (C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:5:17069)
+16-    at async r5.executeRequest (C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-route-turbo.runtime.prod.js:5:20226)
+17:⨯ error: separation of duties violation: approver cannot post the same batch
+18-    at C:\Users\scara\lane-work\alva\node_modules\pg\lib\client.js:694:17
+19-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+20-    at async C:\Users\scara\lane-work\product-engineer\.next\server\chunks\ssr\product-engineer_lib_actions_settlements_ts_1cof1pkx650k8._.js:114:594
+21-    at async h (C:\Users\scara\lane-work\product-engineer\.next\server\chunks\ssr\_0b-xz_q9w9p51._.js:106:40128)
+22-    at async J (C:\Users\scara\lane-work\product-engineer\.next\server\chunks\ssr\product-engineer_lib_actions_settlements_ts_1cof1pkx650k8._.js:93:511)
+23-    at async t1 (C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-page-turbo.runtime.prod.js:18:3454)
+24-    at async C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-page-turbo.runtime.prod.js:18:1868
+25-    at async t0 (C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-page-turbo.runtime.prod.js:17:12275)
+26-    at async sy (C:\Users\scara\lane-work\alva\node_modules\next\dist\compiled\next-server\app-page-turbo.runtime.prod.js:282:2231)
+27-    at async l (C:\Users\scara\lane-work\product-engineer\.next\server\chunks\ssr\0eet_next_dist_1emqfw0-akf15._.js:1:11406) {
+28-  length: 231,
+29-  severity: 'ERROR',
+30-  code: 'P0001',
+31-  detail: undefined,
+32-  hint: undefined,
+33-  position: undefined,
+34-  internalPosition: undefined,
+35-  internalQuery: undefined,
+36-  where: 'PL/pgSQL function post_journal_entry(uuid,uuid,uuid,uuid,date,text,jsonb,uuid,uuid) line 37 at RAISE',
+37-  schema: undefined,
+38-  table: undefined,
+39-  column: undefined,
+40-  dataType: undefined,
+41-  constraint: undefined,
+42-  file: 'pl_exec.c',
+43-  line: '3927',
+44-  routine: 'exec_stmt_raise',
+45-  digest: '4203600045'
+46-}

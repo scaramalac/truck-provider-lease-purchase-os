@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-16T07:16:58.838Z",
+  "assertions": {
+    "settlement-before-reversal-controller": {
+      "url": "http://127.0.0.1:3120/settlements",
+      "bodyTextLength": 10374
+    },
+    "settlement-after-reversal-controller": {
+      "url": "http://127.0.0.1:3120/settlements?reversed=1",
+      "bodyTextLength": 10453
+    },
+    "settlementReversalProbe": {
+      "reverseControlVisible": true,
+      "beforeStatusPostedVisible": true,
+      "finalUrl": "http://127.0.0.1:3120/settlements?reversed=1",
+      "successBannerVisible": true,
+      "correctedRowVisible": true,
+      "postedRowStillVisible": false,
+      "applicationErrorVisible": false
+    },
+    "settlement-detail-after-reversal-controller": {
+      "url": "http://127.0.0.1:3120/settlements/5e0cbfaa-f33d-47f7-8023-d923a853e634",
+      "bodyTextLength": 2251
+    },
+    "settlementReversalDetail": {
+      "statusCorrectedVisible": true,
+      "originalLinesStillVisible": true,
+      "reversalLineageOrJournalVisible": false,
+      "postingBatchOrJournalIdVisible": false
+    }
+  },
+  "finishedAt": "2026-12-16T07:18:09.408Z"
+}

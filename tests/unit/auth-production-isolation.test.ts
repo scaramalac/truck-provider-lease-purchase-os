@@ -14,7 +14,7 @@ describe('production demo authentication isolation', () => {
     process.env.APP_ENV = 'development';
     process.env.ALLOW_PREVIEW_DEMO_MFA_BYPASS = 'true';
     expect(previewDemoMfaBypassEnabled(PREVIEW_DEMO_OWNER_EMAIL)).toBe(true);
-    expect(previewDemoMfaBypassEnabled('info@truckprovider.com')).toBe(false);
+    expect(previewDemoMfaBypassEnabled('synthetic.owner@example.invalid')).toBe(false);
   });
 
   it('rejects inherited preview exceptions and synthetic seed users in production', async () => {
@@ -23,8 +23,16 @@ describe('production demo authentication isolation', () => {
     await expect(assertProductionAuthenticationIsolation()).rejects.toThrow(/preview demo MFA bypass/);
 
     process.env.ALLOW_PREVIEW_DEMO_MFA_BYPASS = 'false';
-    await expect(assertProductionAuthenticationIsolation()).rejects.toThrow(/synthetic seed credentials or users/);
+    await expect(assertProductionAuthenticationIsolation()).rejects.toThrow(/production authentication isolation check failed/);
     expect(previewDemoMfaBypassEnabled(PREVIEW_DEMO_OWNER_EMAIL)).toBe(false);
+  });
+
+  it('delegates synthetic identity detection to the governed attestation function', () => {
+    const source = readFileSync('lib/auth/production-isolation.ts', 'utf8');
+    expect(source).toContain('select auth_assert_production_isolation()');
+    expect(source).not.toContain('from users');
+    expect(source).not.toContain('%@example.invalid');
+    expect(source).not.toContain('synthetic %');
   });
 
   it('registers the production fail-closed guard as a server startup dependency', () => {

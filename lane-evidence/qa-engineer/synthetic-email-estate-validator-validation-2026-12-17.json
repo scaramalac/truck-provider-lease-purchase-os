@@ -1,0 +1,126 @@
+{
+  "artifact": "synthetic-email-estate-validator-validation-2026-12-17",
+  "recordedAtUtc": "2026-12-17T17:34:50Z",
+  "status": "prepared-batch-input-not-landed",
+  "baseCommit": "2e5b99fed7c8e0a35ac7e984ea2265604a425504",
+  "observedCanon": "468a66a38db89fe79878b73cdc8826e1fda94ca8",
+  "productSurfaceDeltaBetweenBaseAndObservedCanon": 0,
+  "patch": {
+    "path": "lane-evidence/qa-engineer/synthetic-email-estate-validator-2026-12-17.patch",
+    "sha256": "7a9a3be5cbefd4749824d771c0a2b9b705d90b0ddfc53ab88587d3558722080d",
+    "bytes": 22584,
+    "lines": 481,
+    "lfCount": 481,
+    "crlfCount": 0,
+    "loneCrCount": 0,
+    "changedFiles": [
+      "package.json",
+      "scripts/validate-synthetic-email-estate.ts",
+      "tests/helpers/synthetic-email-estate.ts",
+      "tests/unit/synthetic-email-estate-validator.test.ts"
+    ]
+  },
+  "exactPatchControls": {
+    "reverseApply": "pass",
+    "newFilesRemovedByReverse": "pass",
+    "packageJsonRevertedByReverse": "pass",
+    "applyCheckAfterReverse": "pass",
+    "reapply": "pass",
+    "gitDiffCheck": "pass"
+  },
+  "staticValidation": {
+    "typecheck": "pass",
+    "focusedEslint": "pass",
+    "focusedUnitTests": {
+      "status": "pass",
+      "testFiles": "1/1",
+      "tests": "4/4",
+      "durationSeconds": 14.89
+    }
+  },
+  "scratchDatabaseValidation": {
+    "database": "lease_purchase_os_qa_seedsem_v5",
+    "schemaMigrationThrough": "0248",
+    "schemaMigrationStatus": "pass",
+    "fullSeedAttempt": "terminated for host-capacity reasons during the large performance-fixture transaction; scratch-only uncommitted arrangement, no shared or production state affected",
+    "minimalExplicitEstate": {
+      "users": 1,
+      "contractors": 1,
+      "activeCompanyOwnerSubjects": 1,
+      "allArrangedEmailsExampleInvalid": true
+    },
+    "validatorRun": {
+      "command": "MIGRATION_DATABASE_URL=<scratch migration url> SYNTHETIC_EMAIL_SCRATCH_DATABASE=lease_purchase_os_qa_seedsem_v5 SYNTHETIC_EMAIL_NEGATIVE_PROBE=1 npm run validate:synthetic-email-estate",
+      "exitCode": 1,
+      "status": "fail",
+      "expectedPreSweepFailures": [
+        "unannotated production-shaped email literals remain: 41",
+        "unannotated non-example.invalid identity email literals remain: 7"
+      ],
+      "unexpectedDatabaseFailures": []
+    },
+    "staticScanObserved": {
+      "scannedFiles": 689,
+      "occurrenceCount": 48,
+      "negativeControlCount": 0,
+      "violationCount": 48,
+      "productionViolationCount": 41,
+      "identityViolationCount": 7,
+      "identityViolations": [
+        "tests/unit/auth-control-plane-foundation.test.ts:540",
+        "tests/unit/auth-control-plane-foundation.test.ts:556",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:72",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:607",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:752",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:783",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts:795"
+      ]
+    },
+    "databaseInspectionObserved": {
+      "users": {
+        "total": 1,
+        "nonExampleCount": 0
+      },
+      "contractors": {
+        "total": 1,
+        "withEmail": 1,
+        "nullEmail": 0,
+        "nonExampleCount": 0
+      },
+      "companyOwner": {
+        "activeSubjectCount": 1,
+        "activeExampleInvalidCount": 1,
+        "nonExampleCount": 0
+      }
+    },
+    "negativeCanary": {
+      "status": "pass",
+      "scratchDatabaseGuard": "exact SYNTHETIC_EMAIL_SCRATCH_DATABASE/current_database match required",
+      "detectionLane": "migration-owner conformance oracle",
+      "arrangementLane": "raw migration-owner fixture arrangement only",
+      "insertedProductionShapedUserDetected": true,
+      "arrangementDeleted": true,
+      "postProbeResidualCount": 0
+    }
+  },
+  "boundary": {
+    "databaseInspectionMeaning": "nonsecret synthetic estate/conformance data only",
+    "staticIdentityScanMeaning": "transparent heuristic identity-context scan; deliberate violation-injection controls must be explicitly annotated or rotated",
+    "notEvidenceFor": [
+      "runtime application behavior",
+      "portal signing or UI behavior",
+      "legal-signing behavior",
+      "lifecycle simulation behavior",
+      "runtime-conformance harness behavior",
+      "fresh full application seed correctness",
+      "production readiness"
+    ]
+  },
+  "nonClaims": [
+    "synthetic-email sweep implementation is not landed or reviewed by this artifact",
+    "no product-side landing occurred",
+    "no freeze bypass or batch-scope decision is claimed",
+    "no complete db:seed validation is claimed",
+    "no production or shared database mutation occurred"
+  ]
+}

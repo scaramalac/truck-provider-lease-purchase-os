@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 /tmp/pluto-v2-exact
+
+
+ Test Files  4 passed (4)
+      Tests  102 passed (102)
+   Start at  07:38:06
+   Duration  5.78s (tests 83%, import 10%, transform 7%)
+
+    Isolate  4 workers spawned · ~104ms startup each (spawn + environment, per file)
+             at least ~311ms faster with isolate: false — reuses workers across files instead of one per file
+

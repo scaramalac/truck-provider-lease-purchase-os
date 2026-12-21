@@ -1,0 +1,204 @@
+{
+  "generated_utc": "2026-12-17T03:53:50Z",
+  "probe": "compliance-independent-v5-golden-fixture-canon-review",
+  "confidential_oracle_values_copied": false,
+  "reference_fixture": {
+    "path_present": true,
+    "sha256": "706187379dda34ea5db1a153099185916551b2888a07a8ab0a4eb208b5dfec8c",
+    "byte_length": 3024,
+    "case_count": 12
+  },
+  "golden_fixture_spec": {
+    "path_present": true,
+    "sha256": "535b9802c959615096d07c0fc628f7bfb6c3808b72bd357c7e7927a9afa4e1d3",
+    "byte_length": 3451,
+    "numbered_item_count": 12
+  },
+  "checks": [
+    {
+      "caseId": "SOURCE",
+      "check": "reference fixture hash matches QA-recorded approved source identity",
+      "status": "pass"
+    },
+    {
+      "caseId": "SOURCE",
+      "check": "golden doctrine hash matches QA-recorded approved source identity",
+      "status": "pass"
+    },
+    {
+      "caseId": "SOURCE",
+      "check": "exact V5-F01..F12 case coverage",
+      "status": "pass"
+    },
+    {
+      "caseId": "SOURCE",
+      "check": "reference fixture is explicitly synthetic",
+      "status": "pass"
+    },
+    {
+      "caseId": "SOURCE",
+      "check": "golden doctrine is explicitly synthetic",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F01",
+      "check": "cumulative recipe counts equal ordered increment prefixes",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F01",
+      "check": "marketplace increment is separately counted",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F02",
+      "check": "monthly total equals exact sum of plan and add-on inputs",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F02",
+      "check": "annual total equals monthly times twelve",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F03",
+      "check": "core ARR equals core MRR times twelve",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F03",
+      "check": "combined annualized total equals core plus add-on MRR times twelve",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F03",
+      "check": "blended monthly value uses the stated customer mix denominator",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F04",
+      "check": "platform share equals described rate times GMV before adjustments",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F05",
+      "check": "verified single business effect is the only billable external action",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F06",
+      "check": "gross economic benefit equals itemized benefit sum",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F06",
+      "check": "net economic benefit equals gross minus itemized cost",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F06",
+      "check": "annualized value equals sustained monthly net times twelve",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F06",
+      "check": "capacity value remains separately labeled and is not additional cash benefit",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F07",
+      "check": "duplicated discovery keeps one unique benefit identifier",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F07",
+      "check": "net contribution deducts incremental cost once",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F08",
+      "check": "collecting an existing receivable creates cash but no new revenue",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F09",
+      "check": "W-2 gross wages equal eligible revenue times wage rate",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F09",
+      "check": "W-2 loaded labor cost equals wages plus employer burden",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F09",
+      "check": "W-2 modeled profit deducts loaded labor and direct operating costs",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F10",
+      "check": "unknown external result blocks blind retry and billable action",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F11",
+      "check": "managed OO gross compensation equals eligible gross times approved share",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F11",
+      "check": "managed OO carrier retention is the complement of owner gross",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F11",
+      "check": "managed OO carrier contribution deducts service cost and adds only actual rental margin",
+      "status": "pass"
+    },
+    {
+      "caseId": "V5-F12",
+      "check": "changed approval payload or revoked credentials blocks execution and billing",
+      "status": "pass"
+    },
+    {
+      "caseId": "V4-GOLDEN",
+      "check": "golden doctrine parses as exactly twelve ordered items",
+      "status": "pass"
+    },
+    {
+      "caseId": "V4-GOLDEN",
+      "check": "legacy LP rates are not replaced by managed-OO rates",
+      "status": "pass"
+    },
+    {
+      "caseId": "V4-GOLDEN",
+      "check": "contractor deductions are prohibited in W-2 route",
+      "status": "pass"
+    },
+    {
+      "caseId": "V4-GOLDEN",
+      "check": "observed 1099 classification remains unresolved",
+      "status": "pass"
+    },
+    {
+      "caseId": "V4-GOLDEN",
+      "check": "backdated edits are prohibited",
+      "status": "pass"
+    },
+    {
+      "caseId": "V4-GOLDEN",
+      "check": "employee earned pay is not withheld through LP reserve rules",
+      "status": "pass"
+    },
+    {
+      "caseId": "V4-GOLDEN",
+      "check": "actual/modeled/observed/attributable epistemic labels are distinguished",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0
+  }
+}

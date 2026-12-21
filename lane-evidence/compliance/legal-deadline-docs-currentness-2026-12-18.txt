@@ -1,0 +1,50 @@
+# Compliance legal-deadline documentation canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: f2cebeffe281e222141bafe1928db3c1a41cb511
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 3b7eacf80b964d970cd1283b22caa2c792059e7d
+3b7eacf80b964d970cd1283b22caa2c792059e7d
+d99fe66f6f0521b9db9f5f97327241d1f43a187a
+docs(technical-writer): correct legal deadline engine semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 3b7eacf80b964d970cd1283b22caa2c792059e7d
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/legal-deadline-engine-semantics-repair-2026-12-18.md
+# exit_code=0
+
+## controlled-surface drift check
+  $ git diff --name-only 3b7eacf80b964d970cd1283b22caa2c792059e7d..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output; exit_code=0
+
+## exact occurrence boundary
+  controlled app/lib/db/tests/scripts/legal-package scan for `legal_deadlines`
+  db/migrations/0106_legal_workflow_foundation.sql
+  app/(authenticated)/legal-workflows/page.tsx
+# no other occurrence; exit_code=0
+
+## compact canon probe
+$ python lane-evidence/compliance/probe-legal-deadline-docs-review.py
+legal deadline engine documentation canon compact probe
+reviewed_head=f2cebeffe281e222141bafe1928db3c1a41cb511
+checks_passed=34/34
+# exit_code=0
+
+## static documentation tests at reviewed-head working tree
+$ npx vitest run tests/unit/phase11-legal-manifest.test.ts tests/unit/phase12-traceability.test.ts
+Test Files  2 passed (2)
+Tests  31 passed (31)
+# exit_code=0
+
+## phase12 static validation at reviewed-head working tree
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+# exit_code=0
+
+## structural validator
+$ python lane-evidence/compliance/validate-legal-deadline-docs-review.py
+validation ok: legal-deadline-docs-review errors=0 required_needles=55
+# exit_code=0

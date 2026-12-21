@@ -1,0 +1,310 @@
+[
+  {
+    "id": "EG-01",
+    "effect": "contract_execution_equipment_delivery_dispatch_and_activation",
+    "docs": [
+      "TP-LP-001"
+    ],
+    "probe": "/lease-agreements, /contractors, /equipment"
+  },
+  {
+    "id": "EG-02",
+    "effect": "contract_execution_settlement_compensation_and_activation",
+    "docs": [
+      "TP-LP-006"
+    ],
+    "probe": "/lease-agreements, /settlements"
+  },
+  {
+    "id": "EG-03",
+    "effect": "progression_to_binding_execution",
+    "docs": [
+      "TP-LP-021",
+      "TP-LP-022"
+    ],
+    "probe": "/lease-agreements, /legal-workflows"
+  },
+  {
+    "id": "EG-04",
+    "effect": "truth_in_leasing_completion_contract_execution_and_activation",
+    "docs": [
+      "TP-LP-030"
+    ],
+    "probe": "/lease-agreements, /settlements"
+  },
+  {
+    "id": "EG-05",
+    "effect": "qualification_completion",
+    "docs": [
+      "TP-LP-027"
+    ],
+    "probe": "/contractors, /legal-workflows"
+  },
+  {
+    "id": "EG-06",
+    "effect": "program_selection_completion",
+    "docs": [
+      "TP-LP-031"
+    ],
+    "probe": "/lease-agreements, /legal-workflows"
+  },
+  {
+    "id": "EG-07",
+    "effect": "equipment_delivery_dispatch_and_activation",
+    "docs": [
+      "TP-LP-002"
+    ],
+    "probe": "/equipment, /lease-agreements"
+  },
+  {
+    "id": "EG-08",
+    "effect": "financing_activation_equipment_delivery_and_activation",
+    "docs": [
+      "TP-LP-003",
+      "TP-LP-005",
+      "TP-LP-042"
+    ],
+    "probe": "/equipment-financing, /equipment, /lease-agreements"
+  },
+  {
+    "id": "EG-09",
+    "effect": "progression_to_equipment_financing_execution",
+    "docs": [
+      "TP-LP-032",
+      "TP-LP-039",
+      "TP-LP-040"
+    ],
+    "probe": "/lease-agreements, /equipment-financing"
+  },
+  {
+    "id": "EG-10",
+    "effect": "equipment_financing_execution_and_activation",
+    "docs": [
+      "TP-LP-041"
+    ],
+    "probe": "/equipment-financing, /ownership-progress"
+  },
+  {
+    "id": "EG-11",
+    "effect": "equipment_purchase_execution_and_activation",
+    "docs": [
+      "TP-LP-038"
+    ],
+    "probe": "/equipment-financing, /ownership-progress, /lease-agreements"
+  },
+  {
+    "id": "EG-12",
+    "effect": "financing_activation",
+    "docs": [
+      "TP-LP-024"
+    ],
+    "probe": "/equipment-financing, /legal-workflows"
+  },
+  {
+    "id": "EG-13",
+    "effect": "financing_approval_and_activation",
+    "docs": [
+      "TP-LP-028",
+      "TP-LP-048"
+    ],
+    "probe": "/equipment-financing, /lease-agreements"
+  },
+  {
+    "id": "EG-14",
+    "effect": "walkaway_option_availability_and_activation",
+    "docs": [
+      "TP-LP-004"
+    ],
+    "probe": "/lease-agreements, /ownership-progress"
+  },
+  {
+    "id": "EG-15",
+    "effect": "illinois_contract_execution_and_activation",
+    "docs": [
+      "TP-LP-026"
+    ],
+    "probe": "/lease-agreements, /legal-workflows"
+  },
+  {
+    "id": "EG-16",
+    "effect": "settlement_deduction_authorization_and_activation",
+    "docs": [
+      "TP-LP-007"
+    ],
+    "probe": "/settlements, /legal-workflows"
+  },
+  {
+    "id": "EG-17",
+    "effect": "maintenance_reserve_deduction_authorization",
+    "docs": [
+      "TP-LP-008",
+      "TP-LP-043"
+    ],
+    "probe": "/escrow-reserves, /settlements"
+  },
+  {
+    "id": "EG-18",
+    "effect": "tire_reserve_deduction_authorization",
+    "docs": [
+      "TP-LP-009"
+    ],
+    "probe": "/escrow-reserves, /settlements"
+  },
+  {
+    "id": "EG-19",
+    "effect": "security_escrow_deduction_authorization",
+    "docs": [
+      "TP-LP-010"
+    ],
+    "probe": "/escrow-reserves, /settlements"
+  },
+  {
+    "id": "EG-20",
+    "effect": "dispatch_eligibility_and_activation",
+    "docs": [
+      "TP-LP-011"
+    ],
+    "probe": "/compliance, /contractors, /legal-workflows"
+  },
+  {
+    "id": "EG-21",
+    "effect": "optional_fuel_toll_or_advance_service_activation",
+    "docs": [
+      "TP-LP-012"
+    ],
+    "probe": "/ancillary-revenue, /settlements"
+  },
+  {
+    "id": "EG-22",
+    "effect": "optional_service_selection_completion",
+    "docs": [
+      "TP-LP-036"
+    ],
+    "probe": "/ancillary-revenue, /lease-agreements"
+  },
+  {
+    "id": "EG-23",
+    "effect": "elected_ancillary_service_activation",
+    "docs": [
+      "TP-LP-037"
+    ],
+    "probe": "/ancillary-revenue, /legal-workflows"
+  },
+  {
+    "id": "EG-24",
+    "effect": "ifta_service_activation",
+    "docs": [
+      "TP-LP-033"
+    ],
+    "probe": "/ancillary-revenue, /legal-workflows"
+  },
+  {
+    "id": "EG-25",
+    "effect": "supplemental_insurance_activation",
+    "docs": [
+      "TP-LP-034"
+    ],
+    "probe": "/ancillary-revenue, /compliance"
+  },
+  {
+    "id": "EG-26",
+    "effect": "trailer_assignment_and_activation",
+    "docs": [
+      "TP-LP-013",
+      "TP-LP-046"
+    ],
+    "probe": "/equipment, /lease-agreements"
+  },
+  {
+    "id": "EG-27",
+    "effect": "equipment_possession_activation",
+    "docs": [
+      "TP-LP-014",
+      "TP-LP-015"
+    ],
+    "probe": "/equipment, /legal-workflows"
+  },
+  {
+    "id": "EG-28",
+    "effect": "maintenance_compliance_evidence",
+    "docs": [
+      "TP-LP-044"
+    ],
+    "probe": "/equipment, /compliance"
+  },
+  {
+    "id": "EG-29",
+    "effect": "chargeback_processing",
+    "docs": [
+      "TP-LP-016"
+    ],
+    "probe": "/settlements, /disputes"
+  },
+  {
+    "id": "EG-30",
+    "effect": "termination_closeout",
+    "docs": [
+      "TP-LP-017"
+    ],
+    "probe": "/contractors, /ownership-progress"
+  },
+  {
+    "id": "EG-31",
+    "effect": "equipment_return_closeout",
+    "docs": [
+      "TP-LP-018"
+    ],
+    "probe": "/equipment, /ownership-progress"
+  },
+  {
+    "id": "EG-32",
+    "effect": "final_administrative_closeout_not_payment",
+    "docs": [
+      "TP-LP-019"
+    ],
+    "probe": "/settlements, /ownership-progress"
+  },
+  {
+    "id": "EG-33",
+    "effect": "title_transfer",
+    "docs": [
+      "TP-LP-020"
+    ],
+    "probe": "/ownership-progress, /legal-workflows"
+  },
+  {
+    "id": "EG-34",
+    "effect": "production_launch_authorization",
+    "docs": [
+      "TP-LP-025",
+      "TP-LP-045"
+    ],
+    "probe": "/administration, /legal-workflows"
+  },
+  {
+    "id": "EG-35",
+    "effect": "internal_policy_governance",
+    "docs": [
+      "TP-LP-029",
+      "TP-LP-049"
+    ],
+    "probe": "/legal-workflows, /legal-documents"
+  },
+  {
+    "id": "EG-36",
+    "effect": "none_informational_workflow_form",
+    "docs": [
+      "TP-LP-023"
+    ],
+    "probe": "/disputes, /portal"
+  },
+  {
+    "id": "EG-37",
+    "effect": "none_not_used",
+    "docs": [
+      "TP-LP-035",
+      "TP-LP-047"
+    ],
+    "probe": "/legal-workflows, /legal-documents"
+  }
+]

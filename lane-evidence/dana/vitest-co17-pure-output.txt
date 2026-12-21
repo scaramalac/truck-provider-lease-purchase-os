@@ -1,0 +1,116 @@
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ✓ tests/unit/financial-reconciliation.test.ts > final synthetic financial reconciliation > preserves the exact permit charge, cost, gross contribution, markup and margin regression 8ms
+ ✓ tests/unit/financial-reconciliation.test.ts > final synthetic financial reconciliation > gives disabled services zero portfolio contribution while preserving legacy duplicate prevention 3ms
+ ✓ tests/unit/financial-reconciliation.test.ts > final synthetic financial reconciliation > excludes government and premium pass-through amounts from commercial profit and separates unapproved compensation opportunity 3ms
+ ✓ tests/unit/financial-reconciliation.test.ts > final synthetic financial reconciliation > reconciles every program profit bridge exactly after ancillary, dormant Indiana, escrow-interest and incremental entity expenses 11ms
+ ✓ tests/unit/financial-reconciliation.test.ts > final synthetic financial reconciliation > reconciles fleet totals to the same per-program engine without attributing equipment-owner earnings to Truck Provider 21ms
+ ✓ tests/unit/financial-reconciliation.test.ts > final synthetic financial reconciliation > keeps legacy IFTA/IRP/ELD/fuel/insurance ancillary arithmetic separate and does not include Equipment Group profit in carrier margin 28ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves canonical per-program profitability baselines 16ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves 5/5/5 fleet separation baselines 13ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves trailer-inclusive contractor comparison baselines 2ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > models supplemental IFTA and physical damage assumptions separately from government pass-throughs 31ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > integrates enabled catalog services without double-counting legacy services and separates entity economics 5ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > uses carrier operating profit after applicable incremental expenses for the target assessment and exposes a profit bridge 2ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > gates Indiana relocation economics as not used while retaining inactive machinery 4ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > rejects invalid fleet sizes rather than fabricating financial projections 5ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > charts sensitivity from the shared engine rather than hard-coded outputs 5ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollout exercise construction > builds a deterministic wave 1 rollout and rollback drill plan 63ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollout exercise construction > uses wave-specific duration and exit evidence 8ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollout exercise construction > rejects readiness waves and invalid dates 4ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollout evidence evaluation > requires evidence in dependency order 4ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollout evidence evaluation > is ready only when every rollout and rollback evidence artifact is present 3ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollback drill evaluation > requires every rollback action before completion 2ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollback drill evaluation > separates missing action blocking from missing evidence 1ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollback drill evaluation > requires a pause or stop decision when mandatory stop-work is active 2ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollback drill evaluation > is ready for a complete evidence-backed pause drill 1ms
+ ✓ tests/unit/operations-pilot-rollout.test.ts > synthetic rollback drill evaluation > requires an explicit management decision 2ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control definitions and deterministic schedule > models daily first-month and weekly operating controls with evidence boundaries 13ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control definitions and deterministic schedule > builds deterministic daily and weekly occurrence due dates 49ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control definitions and deterministic schedule > caps daily controls at the first month while continuing weekly controls 4ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control definitions and deterministic schedule > rejects invalid deterministic schedule inputs 4ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control execution state machine > requires every evidence item before completion 3ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control execution state machine > fails closed on unknown evidence and premature completion 2ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control execution state machine > rejects control events that move backward in time 2ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control execution state machine > keeps exception-open controls incomplete until exceptions resolve 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control execution state machine > blocks execution during stop-work and restores the prior state when cleared 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control execution state machine > does not let one occurrence completion satisfy another occurrence 3ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot control execution state machine > derives overdue status without treating completed work as overdue 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot exception taxonomy, escalation, and stop-work evaluation > assigns deterministic escalation due dates by taxonomy 2ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot exception taxonomy, escalation, and stop-work evaluation > does not mark resolved exceptions overdue 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot exception taxonomy, escalation, and stop-work evaluation > evaluates mandatory stop-work only for unresolved mandatory categories 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > pilot exception taxonomy, escalation, and stop-work evaluation > rejects invalid exception chronology 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > wave promotion eligibility > allows wave 1 to wave 2 promotion only with clean reconciliation evidence and explicit decision 2ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > wave promotion eligibility > returns evidence_required when procedural metrics pass but evidence is absent 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > wave promotion eligibility > blocks wave 1 promotion before four consecutive clean weekly reconciliations 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > wave promotion eligibility > blocks population expansion beyond the target wave cap 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > wave promotion eligibility > blocks promotion for mandatory stop-work triggers 2ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > wave promotion eligibility > requires readiness approvals before entering wave 1 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > wave promotion eligibility > treats wave 3 as terminal for controlled pilot promotion 1ms
+ ✓ tests/unit/operations-pilot-operations.test.ts > wave promotion eligibility > validates wave identifiers and metric shapes 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > declares mock-only capabilities without production activation or writeback 17ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > pulls deterministic synthetic fixture records with control totals and cursors 6ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects operations outside declared capabilities instead of inventing provider behavior 4ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > fails closed outside synthetic development use 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > reconciles matching and mismatched control totals explicitly 3ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > accepts accounting pushes as deterministic synthetic acknowledgements only 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > declares the exact fuel-card provider capability contract 4ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > simulates electronic-signature send-envelope pushes and pulls envelope status records 6ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > detects electronic-signature legal-state reconciliation diffs without mutating either side 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > validates synthetic HMAC webhook fixtures and rejects tampered bodies 12ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 positive control: signed-then-withdrawn consent produces exactly the governed diff, never auto-applied 3ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 positive control: signed with current affirmative consent reconciles clean 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 fail-closed classes: expired, unprojected, and unconfirmed consent each surface governed diffs on signed evidence 3ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 hardening: granted consent with unprojected or false intent fails closed, and unrecognized consent actions never reconcile clean 6ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 evidence classification: unsigned envelopes on withdrawn consent reconcile clean; provider-side evidence triggers consent verification 4ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > fuel-card positive control: one election-linked and one unlinked deduction produces exactly one diff without opt-in 3ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > does not allow a request payload flag to disable fuel election reconciliation 5ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel-card election linkage at the wrong contractor or service grain 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > accepts a complete exact fuel election-linkage projection as reconciled evidence only 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel deduction linkage without signed affirmative election evidence 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel deduction linkage when settlement and provider amounts differ 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel deduction linkage when the settlement amount is absent 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects malformed rows inside a fuel linkage projection instead of silently dropping them 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects orphan fuel settlement linkage rows that have no derived provider transaction 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel settlement linkage rows missing their provider transaction identity 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects duplicate fuel election-linkage projections as ambiguous instead of selecting one silently 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > freezes Datatruck fixture records so pull consumers cannot tamper reconciliation evidence 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > detaches Datatruck reconciliation evidence from later fixture object mutation 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > fails Datatruck reconciliation closed on malformed cursors instead of throwing outside the adapter result 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > keeps Datatruck control totals scoped to the exact selected entity window 3ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > detects control-total tampering during reconciliation 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > replays adapter pull and reconciliation operations idempotently 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > replays identical idempotent operations and rejects key reuse for changed requests 3ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > does not memoize retryable failures, so the same key can retry and succeed 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > serializes concurrent same-key execution in the development store 7ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > uses bounded application-owned retry decisions 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > declares the exact provider-neutral TMS capability contract 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > pulls generic TMS dispatch, load, and settlement fixture records with control totals 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > reconciles TMS settlement-import projections as read-only diffs that are never auto-applied 3ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > surfaces settlement control-totals mismatch as a diff and never auto-applies it 1ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > reference implementation mapping covers every generic TMS entity type and conforms to declared vendor capabilities 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > reference implementation conformance fails closed when a vendor capability is missing 0ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > replays TMS pulls idempotently without duplicating settlement evidence 1ms
+ ✓ tests/unit/operations-business-systems.test.ts > management acceptance framework > uses unique evidence-bound external approval items without representing approval as complete 7ms
+ ✓ tests/unit/operations-business-systems.test.ts > operational readiness workflow > keeps professional and pilot stages evidence-bound when no evidence is present 2ms
+ ✓ tests/unit/operations-business-systems.test.ts > operational readiness workflow > marks every stage ready only when every required evidence item is hypothetically present 1ms
+ ✓ tests/unit/operations-business-systems.test.ts > operational readiness workflow > keeps pilot authorization blocked when only UAT signoff is missing 1ms
+ ✓ tests/unit/operations-business-systems.test.ts > synthetic pilot workflow > preserves controlled population and duration limits 1ms
+ ✓ tests/unit/operations-business-systems.test.ts > synthetic pilot workflow > builds sequential weekly synthetic pilot checkpoints without activating enrollment 3ms
+ ✓ tests/unit/operations-business-systems.test.ts > synthetic pilot workflow > rejects invalid pilot schedule dates 2ms
+ ✓ tests/unit/operations-business-systems.test.ts > commercial scaling capacity simulation > limits fleet expansion by monthly equipment availability even when onboarding capacity is higher 2ms
+ ✓ tests/unit/operations-business-systems.test.ts > commercial scaling capacity simulation > never exceeds the sustainable staffing capacity limit 1ms
+ ✓ tests/unit/operations-business-systems.test.ts > commercial scaling capacity simulation > reports raw staffing capacity separately from a lower fleet target 1ms
+ ✓ tests/unit/operations-business-systems.test.ts > commercial scaling capacity simulation > reports when target scale is reached and tracks unused equipment inventory 1ms
+ ✓ tests/unit/operations-business-systems.test.ts > commercial scaling capacity simulation > reports an already satisfied target as month zero rather than month one 0ms
+ ✓ tests/unit/operations-business-systems.test.ts > commercial scaling capacity simulation > surfaces every tied capacity bottleneck rather than hiding tied constraints 1ms
+ ✓ tests/unit/operations-business-systems.test.ts > commercial scaling capacity simulation > exposes unstaffed existing workload instead of reporting exact-fit utilization 1ms
+ ✓ tests/unit/operations-business-systems.test.ts > commercial scaling capacity simulation > labels mathematically uncapped staffing capacity without rendering raw Infinity 35ms
+ ✓ tests/unit/operations-business-systems.test.ts > commercial scaling capacity simulation > validates unsupported scaling assumptions instead of silently modeling them 1ms
+
+ Test Files  6 passed (6)
+      Tests  107 passed (107)
+   Start at  08:51:45
+   Duration  1.25s (import 45%, tests 32%, transform 16%, worker 8%)
+

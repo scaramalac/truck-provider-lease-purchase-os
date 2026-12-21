@@ -1,0 +1,15 @@
+PASS G5-1 emitter labels /proc/environ as exec-time INITIAL environment
+PASS G5-2 no liveRuntime overclaim strings in emitter
+PASS G5-3 exe comparison canonicalizes both sides (realpathSync)
+PASS G5-4 cwd comparison canonicalized
+PASS G5-5 deleted-exe refused
+PASS G5-6 cwd mutability disclosed in artifact
+PASS G5-7 emitter verifies exec-time NODE_ENV=production
+PASS G5-8 emitter exact-matches non-secret operational values
+PASS G5-9 emitter constructs whitelist measurement env
+PASS G5-9 launcher constructs whitelist measurement env
+PASS G5-9 journal constructs whitelist measurement env
+INFO emitter spawn sites without inline env — lines 262 (multi-line calls may carry env on following lines — analyst verifies)
+INFO launcher spawn sites without inline env — none on single-line scan
+INFO journal spawn sites without inline env — none on single-line scan
+VPK-06: 11 pass, 0 fail

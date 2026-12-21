@@ -72,6 +72,8 @@ export type AncillaryServiceEconomics = {
   markupOnCostPercent: number;
   recurringMonthlyRevenueCents: number;
   recurringAnnualRevenueCents: number;
+  enabled: boolean;
+  legacyModeled: boolean;
   includedInModel: boolean;
   roundingPolicy: string;
 };
@@ -198,7 +200,7 @@ export function calculateAncillaryServiceEconomics(input: AncillaryServiceModelI
   const exactCommercial = commercialPerEvent * annualEvents;
   const exactGross = exactCommercial - input.actualCostCents * annualEvents;
   const recurring = ['weekly','monthly','quarterly','annual'].includes(input.billingFrequency);
-  const legalApprovalStatus = input.legalApprovalStatus ?? ((compensationPercent > 0 || referral > 0) ? 'pending' : 'not_required');
+  const legalApprovalStatus = input.legalApprovalStatus ?? 'pending';
   const legallyApprovedForRevenue = legalApprovalStatus === 'approved' || legalApprovalStatus === 'not_required';
   return {
     key: input.key,
@@ -230,7 +232,9 @@ export function calculateAncillaryServiceEconomics(input: AncillaryServiceModelI
     markupOnCostPercent: input.actualCostCents * annualEvents > 0 ? exactGross * 100 / (input.actualCostCents * annualEvents) : 0,
     recurringMonthlyRevenueCents: recurring ? monthlyBillable : 0,
     recurringAnnualRevenueCents: recurring ? annualBillable : 0,
-    includedInModel: input.enabled !== false && input.alreadyIncludedInLegacyModel !== true,
+    enabled: input.enabled !== false,
+    legacyModeled: input.enabled !== false && input.alreadyIncludedInLegacyModel === true,
+    includedInModel: input.enabled !== false && input.alreadyIncludedInLegacyModel !== true && legallyApprovedForRevenue,
     roundingPolicy: ROUNDING_POLICY
   };
 }
@@ -238,6 +242,8 @@ export function calculateAncillaryServiceEconomics(input: AncillaryServiceModelI
 export function calculateAncillaryPortfolio(inputs: AncillaryServiceModelInput[]) {
   const services = inputs.map(calculateAncillaryServiceEconomics);
   const included = services.filter((service) => service.includedInModel);
+  const unapproved = services.filter((service) => service.enabled && !service.legacyModeled && !service.legallyApprovedForRevenue);
+  const legacy = services.filter((service) => service.legacyModeled);
   const sum = (selector: (service: AncillaryServiceEconomics) => number) => included.reduce((total, service) => total + selector(service), 0);
   const annualCommercial = sum((service) => service.annualCommercialRevenueCents);
   const annualGross = sum((service) => service.annualGrossContributionCents);
@@ -262,7 +268,10 @@ export function calculateAncillaryPortfolio(inputs: AncillaryServiceModelInput[]
     totalMonthlyNetContributionCents: sum((service) => service.monthlyNetContributionCents),
     totalAnnualNetContributionCents: sum((service) => service.annualNetContributionCents),
     approvedAnnualNetContributionCents: sum((service) => service.approvedAnnualNetContributionCents),
-    unapprovedAnnualNetContributionCents: sum((service) => service.unapprovedAnnualNetContributionCents),
+    unapprovedAnnualNetContributionCents: unapproved.reduce((total, service) => total + service.annualNetContributionCents, 0),
+    legacyAnnualNetContributionCents: legacy.reduce((total, service) => total + service.annualNetContributionCents, 0),
+    legacyApprovedAnnualNetContributionCents: legacy.reduce((total, service) => total + service.approvedAnnualNetContributionCents, 0),
+    legacyUnapprovedAnnualNetContributionCents: legacy.reduce((total, service) => total + service.unapprovedAnnualNetContributionCents, 0),
     annualNetContributionByEntityCents: annualNetByEntity,
     annualCommercialRevenueByEntityCents: annualCommercialByEntity,
     blendedGrossMarginPercent: annualCommercial > 0 ? annualGross * 100 / annualCommercial : 0,

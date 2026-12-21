@@ -1,0 +1,50 @@
+{
+  "artifact": "migration-manifest-eol-canonicality/v1",
+  "generatedAt": "2026-12-17T08:49:00Z",
+  "integrationHead": "e483450cf8744f138cf314c3d5ba109e66e7cf4b",
+  "qaWorktreeManifest": {
+    "sha256": "91f6f01e0b59e9e311dc38b7db63ab522af7701f9f7bbf700939bcf942dd324b",
+    "migrationCount": 244,
+    "schemaVersion": "migration-list-sync/v1",
+    "ordering": "numeric-then-documented-legacy-z"
+  },
+  "ciDoctorManifest": {
+    "sha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81",
+    "migrationCount": 244,
+    "schemaVersion": "migration-list-sync/v1",
+    "ordering": "numeric-then-documented-legacy-z"
+  },
+  "entryHashDifferenceCount": 231,
+  "firstDifference": {
+    "filename": "0001_foundation.sql",
+    "qaWorktreeSha256": "25d2c92d8b746a695f429484680f5dc16bc704ccf2826eb011fff5be992da058",
+    "canonicalSha256": "a9125a3bbaa091dfcc4d717ca283ffc9bacb42cdf2279efa133d70bf44d486e1",
+    "qaOrdinal": 1
+  },
+  "worktreeEolCounts": {
+    "crlfOnly": 231,
+    "lfOnly": 13,
+    "mixedOrLoneCr": 0
+  },
+  "sample0001": {
+    "worktreeBytes": 51423,
+    "worktreeCrlfCount": 1179,
+    "worktreeLfCount": 1179,
+    "worktreeSha256": "25d2c92d8b746a695f429484680f5dc16bc704ccf2826eb011fff5be992da058",
+    "gitBlobBytes": 50244,
+    "gitBlobCrlfCount": 0,
+    "gitBlobLfCount": 1179,
+    "gitBlobSha256": "a9125a3bbaa091dfcc4d717ca283ffc9bacb42cdf2279efa133d70bf44d486e1"
+  },
+  "ciEntriesMismatchingGitBlobs": 0,
+  "gitBlobManifestReconstructionSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81",
+  "syntheticLedgerProbe": {
+    "database": "lease_purchase_os",
+    "access": "read-only hash comparison; no migrations executed and no rows mutated",
+    "ledgerRows": 244,
+    "missingMigrationFiles": 0,
+    "rawWorktreeHashMismatches": 231,
+    "lfNormalizedHashMismatches": 0,
+    "firstRawMismatch": "0001_foundation.sql"
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "generatedUtc": "2026-12-18T04:45:43.276Z",
+  "gitHead": "0eacec4d6ec495c903c5e28a470664a76142adef",
+  "scope": "tracked app/lib/db/tests/scripts/docs email-domain inventory; generated docs/evidence excluded",
+  "limitation": "domain inventory only; it does not determine whether operational-domain use is authorized or canon-compliant",
+  "scannedFileCount": 778,
+  "totalOccurrences": 159,
+  "domains": [
+    {
+      "domain": "example.invalid",
+      "count": 84,
+      "sampleFiles": [
+        "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "lib/auth/production-isolation.ts",
+        "scripts/fixtures/synthetic-datatruck-lifecycle.csv",
+        "scripts/frontend-performance-audit.ts",
+        "scripts/performance-seed.ts",
+        "scripts/runtime-conformance-harness.ts",
+        "scripts/seed.ts"
+      ],
+      "sampleLocalParts": [
+        "adversarial-signer",
+        "c",
+        "carrier",
+        "carrier-signer",
+        "changed-signer",
+        "concurrency-signer",
+        "concurrent-carrier",
+        "concurrent-signer"
+      ],
+      "sampleOccurrences": [
+        {
+          "file": "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+          "line": 124,
+          "localPart": "lessor"
+        },
+        {
+          "file": "app/(authenticated)/uat/page.tsx",
+          "line": 45,
+          "localPart": "uat.contractor101"
+        },
+        {
+          "file": "app/(authenticated)/uat/page.tsx",
+          "line": 70,
+          "localPart": "synthetic.contractor1"
+        },
+        {
+          "file": "lib/auth/production-isolation.ts",
+          "line": 4,
+          "localPart": "demo.owner.review"
+        },
+        {
+          "file": "scripts/fixtures/synthetic-datatruck-lifecycle.csv",
+          "line": 2,
+          "localPart": "sim.evidence.contractor101"
+        },
+        {
+          "file": "scripts/frontend-performance-audit.ts",
+          "line": 87,
+          "localPart": "synthetic.contractor1"
+        },
+        {
+          "file": "scripts/performance-seed.ts",
+          "line": 829,
+          "localPart": "synthetic.controller"
+        },
+        {
+          "file": "scripts/performance-seed.ts",
+          "line": 829,
+          "localPart": "synthetic.accounting"
+        }
+      ],
+      "classification": "reserved-synthetic-target"
+    },
+    {
+      "domain": "truckprovider.com",
+      "count": 41,
+      "sampleFiles": [
+        "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+        "scripts/frontend-performance-audit.ts",
+        "scripts/runtime-conformance-harness.ts",
+        "scripts/seed.ts",
+        "scripts/simulate-lifecycle.ts",
+        "tests/e2e/accessibility-management.spec.ts",
+        "tests/e2e/ancillary-services.spec.ts",
+        "tests/e2e/auth-shell.spec.ts"
+      ],
+      "sampleLocalParts": [
+        "info"
+      ],
+      "sampleOccurrences": [
+        {
+          "file": "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+          "line": 119,
+          "localPart": "info"
+        },
+        {
+          "file": "scripts/frontend-performance-audit.ts",
+          "line": 9,
+          "localPart": "info"
+        },
+        {
+          "file": "scripts/runtime-conformance-harness.ts",
+          "line": 128,
+          "localPart": "info"
+        },
+        {
+          "file": "scripts/seed.ts",
+          "line": 107,
+          "localPart": "info"
+        },
+        {
+          "file": "scripts/simulate-lifecycle.ts",
+          "line": 484,
+          "localPart": "info"
+        },
+        {
+          "file": "tests/e2e/accessibility-management.spec.ts",
+          "line": 10,
+          "localPart": "info"
+        },
+        {
+          "file": "tests/e2e/ancillary-services.spec.ts",
+          "line": 8,
+          "localPart": "info"
+        },
+        {
+          "file": "tests/e2e/auth-shell.spec.ts",
+          "line": 10,
+          "localPart": "info"
+        }
+      ],
+      "classification": "operational-owner-domain-requires-canon-disposition"
+    },
+    {
+      "domain": "db.example.com",
+      "count": 27,
+      "sampleFiles": [
+        "tests/unit/phase13-environment-validation.test.ts",
+        "tests/unit/request-server-environment.test.ts",
+        "tests/unit/runtime-actor-identity.test.ts"
+      ],
+      "sampleLocalParts": [
+        "anonymous-password",
+        "backup-password",
+        "contractor-password",
+        "management-password",
+        "migration-password",
+        "runtime-password",
+        "secret",
+        "system-password"
+      ],
+      "sampleOccurrences": [
+        {
+          "file": "tests/unit/phase13-environment-validation.test.ts",
+          "line": 16,
+          "localPart": "anonymous-password"
+        },
+        {
+          "file": "tests/unit/phase13-environment-validation.test.ts",
+          "line": 17,
+          "localPart": "management-password"
+        },
+        {
+          "file": "tests/unit/phase13-environment-validation.test.ts",
+          "line": 18,
+          "localPart": "contractor-password"
+        },
+        {
+          "file": "tests/unit/phase13-environment-validation.test.ts",
+          "line": 19,
+          "localPart": "migration-password"
+        },
+        {
+          "file": "tests/unit/phase13-environment-validation.test.ts",
+          "line": 20,
+          "localPart": "backup-password"
+        },
+        {
+          "file": "tests/unit/phase13-environment-validation.test.ts",
+          "line": 91,
+          "localPart": "system-password"
+        },
+        {
+          "file": "tests/unit/phase13-environment-validation.test.ts",
+          "line": 110,
+          "localPart": "migration-password"
+        },
+        {
+          "file": "tests/unit/phase13-environment-validation.test.ts",
+          "line": 128,
+          "localPart": "system-password"
+        }
+      ],
+      "classification": "reserved-example-or-test-domain"
+    },
+    {
+      "domain": "synthetic.test",
+      "count": 3,
+      "sampleFiles": [
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts"
+      ],
+      "sampleLocalParts": [
+        "attribution-probe",
+        "triage"
+      ],
+      "sampleOccurrences": [
+        {
+          "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+          "line": 752,
+          "localPart": "triage"
+        },
+        {
+          "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+          "line": 783,
+          "localPart": "triage"
+        },
+        {
+          "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+          "line": 795,
+          "localPart": "attribution-probe"
+        }
+      ],
+      "classification": "reserved-example-or-test-domain"
+    },
+    {
+      "domain": "db.acme-logistics.example",
+      "count": 1,
+      "sampleFiles": [
+        "tests/unit/phase12-traceability.test.ts"
+      ],
+      "sampleLocalParts": [
+        "supersecretpassword"
+      ],
+      "sampleOccurrences": [
+        {
+          "file": "tests/unit/phase12-traceability.test.ts",
+          "line": 140,
+          "localPart": "supersecretpassword"
+        }
+      ],
+      "classification": "reserved-example-or-test-domain"
+    },
+    {
+      "domain": "db.internal.example.net",
+      "count": 1,
+      "sampleFiles": [
+        "scripts/scrub-inventory-scan.ts"
+      ],
+      "sampleLocalParts": [
+        "S3cr3tPassw0rd"
+      ],
+      "sampleOccurrences": [
+        {
+          "file": "scripts/scrub-inventory-scan.ts",
+          "line": 653,
+          "localPart": "S3cr3tPassw0rd"
+        }
+      ],
+      "classification": "reserved-example-or-test-domain"
+    },
+    {
+      "domain": "db.prod.internal",
+      "count": 1,
+      "sampleFiles": [
+        "tests/unit/scrub-inventory-scan.test.ts"
+      ],
+      "sampleLocalParts": [
+        "p"
+      ],
+      "sampleOccurrences": [
+        {
+          "file": "tests/unit/scrub-inventory-scan.test.ts",
+          "line": 25,
+          "localPart": "p"
+        }
+      ],
+      "classification": "requires-review"
+    },
+    {
+      "domain": "example.com",
+      "count": 1,
+      "sampleFiles": [
+        "scripts/scrub-inventory-scan.ts"
+      ],
+      "sampleLocalParts": [
+        "a"
+      ],
+      "sampleOccurrences": [
+        {
+          "file": "scripts/scrub-inventory-scan.ts",
+          "line": 684,
+          "localPart": "a"
+        }
+      ],
+      "classification": "reserved-example-or-test-domain"
+    }
+  ],
+  "summary": {
+    "exampleInvalidCount": 84,
+    "truckproviderComCount": 41,
+    "requiresReviewDomains": [
+      "db.prod.internal"
+    ]
+  }
+}

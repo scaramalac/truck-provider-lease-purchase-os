@@ -1,0 +1,113 @@
+# Compliance G1 APC v1.7 canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: 97a5b558df8df59a436f323bc4aa15714a60b1e6
+integration_head_at_generation: 97a5b558df8df59a436f323bc4aa15714a60b1e6
+design_branch_head_at_generation: d229953ff8c116f7da03b51ebaffd1bbb5097fc9
+
+## reviewed design commit identity
+  $ git show -s --format=%H%n%P%n%s bb802704fc24e49ddc5c9833d7d162dee3dbb82f
+bb802704fc24e49ddc5c9833d7d162dee3dbb82f
+a217dbeaa220d3e39630e3132b643039794ef743
+docs(software-factory): correct G1 extraction inventory anchors
+# exit_code=0
+
+## reviewed design commit name-status
+  $ git diff-tree --no-commit-id --name-status -r bb802704fc24e49ddc5c9833d7d162dee3dbb82f
+M	docs/HYBRID_OPERATING_MODEL_ACCEPTANCE_PROBE_CONTRACT.md
+M	docs/HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE.json
+M	docs/HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json
+# exit_code=0
+
+## software-factory publication commit identity
+  $ git show -s --format=%H%n%P%n%s d229953ff8c116f7da03b51ebaffd1bbb5097fc9
+d229953ff8c116f7da03b51ebaffd1bbb5097fc9
+bb802704fc24e49ddc5c9833d7d162dee3dbb82f
+lane-evidence(software-factory): queue G1 probe v1.7 corrective
+# exit_code=0
+
+## software-factory publication commit name-status
+  $ git diff-tree --no-commit-id --name-status -r d229953ff8c116f7da03b51ebaffd1bbb5097fc9
+A	lane-evidence/software-factory/g1-acceptance-probe-v17-extraction-inventory-anchors-2026-12-18.md
+# exit_code=0
+
+## QA v1.7 review commit identity
+  $ git show -s --format=%H%n%P%n%s 8c33109bd739d499a5b056f84d3fcf2e22d92951
+8c33109bd739d499a5b056f84d3fcf2e22d92951
+e23f10603a7fb155507a749b71814ba80ed97304
+qa-engineer: G1 APC v1.7 machine-consumability review — PASS-WITH-WARNINGS 64/64, defect cluster closed
+# exit_code=0
+
+## QA v1.7 review commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 8c33109bd739d499a5b056f84d3fcf2e22d92951
+A	lane-evidence/qa-engineer/g1-apc-v17-machine-consumability-review-2026-12-18.md
+A	lane-evidence/qa-engineer/g1-apc-v17-machine-consumability-validation-2026-12-18.json
+M	lane-evidence/qa-engineer/heartbeats.md
+A	lane-evidence/qa-engineer/validate-g1-apc-v17-machine-consumability.py
+# exit_code=0
+
+## compact independent canon probe
+$ python lane-evidence/compliance/probe-g1-apc-v17-canon-review.py
+PASS design commit exact subject
+PASS design commit exact parent
+PASS design commit exact three-artifact scope
+PASS design commit touched no controlled product/legal/validation implementation surface
+PASS publication commit exactly additive software-factory evidence file
+PASS exact LF identity HYBRID_OPERATING_MODEL_ACCEPTANCE_PROBE_CONTRACT.md
+PASS exact LF identity HYBRID_OPERATING_MODEL_DESIGN_EXTRACTION_PROFILE.json
+PASS exact LF identity HYBRID_OPERATING_MODEL_PROBE_COVERAGE_MATRIX.json
+PASS exact LF identity HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md
+PASS exact LF identity HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md
+PASS exact LF identity HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md
+PASS exact LF identity HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md
+PASS exact LF identity HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md
+PASS exact LF identity HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md
+PASS acceptance contract self-identifies v1.7
+PASS profile v11 supersedes v10 exactly
+PASS matrix v15 schema/status exact
+PASS all matrix rows use v1.7/v15
+PASS matrix population exact
+PASS requirement binding cardinality exact
+PASS inventory total exact
+PASS per-artifact inventory cardinality exact
+PASS APC form census exact
+PASS all 1808 extracted-byte digests recompute exactly
+PASS all Markdown inventory byte spans exactly match declared source-line spans
+PASS APC zero blank digest-participating inventory entries
+PASS APC zero leaf items selecting Markdown headings
+PASS APC 53/53 canonical headings select true heading lines containing requirement IDs
+PASS APC table-row inventory entries select table lines
+PASS 52/52 matrix probe headings covered exactly once by congruent canonical-heading entries
+PASS zero overlapping inventory byte ranges
+PASS HS-PROBE-EVIDENCE-3 retired with successor tombstone
+PASS HS-PROBE-EVIDENCE-4 active exactly once with three direct references
+PASS HS-PROBE-EVIDENCE-4 inventory entry selects exact v4 heading
+PASS inventory ID delta exactly evidence-v3 retired/evidence-v4 added
+PASS v10-to-v11 APC source-line correction exactly uniform two-line shift after insertion
+PASS v1.5 ProbeEnvironmentRef amendment inserted exactly two physical lines and deleted none
+PASS inserted lines exactly executionHostPlatform/evidenceRelianceClass
+PASS v1.6/v1.7 physical line count remains 1505
+PASS value/process exactness sentence verbatim exactly twice
+PASS builder-emitted monetaryPositions doctrine present
+PASS Linux binding-certifying reliance doctrine present
+PASS blank-line/form-classification doctrine explicit
+PASS bootstrap semantic coverage boundary explicit
+PASS implementation authorization boundary explicit
+RESULT 45/45 PASS
+# exit_code=0
+
+## Compliance-adapted QA machine-consumability validator
+$ python lane-evidence/compliance/probe-g1-apc-v17-machine-consumability.py --commit bb802704fc24e49ddc5c9833d7d162dee3dbb82f --json-out lane-evidence/compliance/g1-apc-v17-machine-consumability-probe.json
+
+verdict=pass-with-warnings hard_checks_passed=64/64 failedChecks=0 warnings=1
+required_gates=v17-canonical-heading-form-content-congruence,v17-markdown-heading-coverage,v17-requirement-binding-probe-section-exactness
+# exit_code=0
+
+## independent QA v1.7 machine-consumability validation already in integration canon
+
+qa_commit=8c33109bd739d499a5b056f84d3fcf2e22d92951 verdict=pass-with-warnings hard_checks_passed=64/64 failedChecks=0 warnings=1
+
+## structural validator
+$ python lane-evidence/compliance/validate-g1-apc-v17-canon-review.py
+validation ok: g1-apc-v17-canon-review errors=0 required_needles=59
+# exit_code=0
+

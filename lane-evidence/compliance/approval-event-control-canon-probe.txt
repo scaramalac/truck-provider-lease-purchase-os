@@ -1,0 +1,26 @@
+approval-event-control-review-probe
+commit=4208d7771a464d5fe256ca8dddf8e8728663d6ce
+PASS reviewed commit identity exact
+PASS commit changed exact path set (matrix md + artifact only, no CSV)
+PASS commit touched no controlled product/legal implementation surface
+PASS ancillary has exactly ONE recordApprovalEvent call site (artifact claims 2)
+PASS settlements has exactly TWO recordApprovalEvent call sites (artifact claims 3)
+PASS datatruck has exactly THREE recordApprovalEvent call sites at 422/499/536
+PASS datatruck approved-stage call at line 536
+PASS artifact inventory claims exact counts 2/3 and omits approved-stage line 536
+PASS committed datatruck batch test is master-data-only freightCount zero
+PASS test never exercises freight-row approval chain
+PASS 0158z exists with operation-scoped keying enforcement
+PASS 0158 exists with scope-relevance validation trigger
+PASS later enforcement migration exists 0180
+PASS later enforcement migration exists 0196
+PASS later enforcement migration exists 0199
+PASS exactly one approval-event supporting row
+PASS row cites only 0144/0146/0149/0150/0152 migration layers
+PASS row migration mechanics needles accurate for cited layers
+PASS row claims datatruck suites cover adoption chains
+PASS row does mention datatruck three-stage lifecycle (row more accurate than artifact on this point)
+PASS 0149 exact-stage-lineage migration exists with stage machinery
+PASS 0152 chain-serialization indexes exact
+PASS row unchanged at integration head
+summary: 23/23 PASS

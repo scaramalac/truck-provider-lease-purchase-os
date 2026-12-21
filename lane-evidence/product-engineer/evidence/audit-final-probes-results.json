@@ -1,0 +1,113 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "startedAt": "2026-12-16T07:02:01.631Z",
+  "assertions": {
+    "stopwork-statement-detail-security-escrow": {
+      "url": "http://127.0.0.1:3120/settlements/f0cdcd36-28fa-4fc3-a637-7ae91adb93b5",
+      "bodyTextLength": 2275
+    },
+    "securityEscrowDraftDetail": {
+      "statementId": "f0cdcd36-28fa-4fc3-a637-7ae91adb93b5",
+      "escrowLineVisible": true,
+      "escrowAmountVisible": true,
+      "stopWorkWarningVisible": false,
+      "statusVisibleDraft": true
+    },
+    "stopwork-statement-detail-arranged-exception": {
+      "url": "http://127.0.0.1:3120/settlements/f0cdcd36-28fa-4fc3-a637-7ae91adb93b5",
+      "bodyTextLength": 2277
+    },
+    "arrangedReconciliationExceptionSurface": {
+      "controlArrangementRows": [
+        {
+          "id": "3a7a1a56-6dd6-41aa-8bf2-ad82c92cf985",
+          "reconciliation_type": "settlement_source_to_statement",
+          "status": "exception"
+        }
+      ],
+      "exceptionStatusVisible": true,
+      "explicitStopWorkInstructionVisible": false,
+      "correctiveActionInputVisible": false
+    },
+    "stopwork-owner-after-approve": {
+      "url": "http://127.0.0.1:3120/settlements?approved=1",
+      "bodyTextLength": 14768
+    },
+    "combinedStopWorkApprovalProbe": {
+      "statementId": "f0cdcd36-28fa-4fc3-a637-7ae91adb93b5",
+      "approveControlVisible": true,
+      "approvalSuccessVisible": false,
+      "approvedRowVisible": false,
+      "genericApplicationErrorVisible": false,
+      "stopWorkExplanationVisible": false,
+      "finalUrl": "http://127.0.0.1:3120/settlements?approved=1"
+    },
+    "dispute-status-under-review": {
+      "url": "http://127.0.0.1:3120/disputes",
+      "bodyTextLength": 2021
+    },
+    "disputeStatusTransition": {
+      "subject": "Product audit settlement concern 1797403032673",
+      "underReviewVisibleNearSubject": true,
+      "updateControlsOnly": [
+        "disputeId",
+        "status",
+        "resolutionSummary",
+        "disputeId",
+        "status",
+        "resolutionSummary"
+      ],
+      "evidenceLinkageControlsPresent": false,
+      "escalationControlsPresent": true
+    },
+    "portal-after-posted-settlement": {
+      "url": "http://127.0.0.1:3120/portal",
+      "bodyTextLength": 7002
+    },
+    "portalAfterPostedSettlement": {
+      "postedPeriodVisible": true,
+      "postedStatusVisible": true,
+      "netVisible": true,
+      "noSettlementHistoryMessageStillVisible": false,
+      "disputeSubjectVisible": true,
+      "disputeUnderReviewVisible": true,
+      "statementCsvControlVisible": true
+    },
+    "portal-settlement-detail-posted": {
+      "url": "http://127.0.0.1:3120/portal/settlements/5e0cbfaa-f33d-47f7-8023-d923a853e634",
+      "bodyTextLength": 1593
+    },
+    "portalSettlementDetailEvidence": {
+      "statementUuid": "5e0cbfaa-f33d-47f7-8023-d923a853e634",
+      "statementRendered": true,
+      "mentionsDraftCalculationAuditHash": false,
+      "mentionsPostingBatchId": false,
+      "mentionsJournalEntryId": false,
+      "mentionsApprovalActorOrTimestamp": false,
+      "mentionsReconciliationRecordId": false
+    }
+  },
+  "steps": {
+    "security-escrow-and-arranged-exception-approval": {
+      "ok": true,
+      "detail": {
+        "statementId": "f0cdcd36-28fa-4fc3-a637-7ae91adb93b5",
+        "approveVisible": true
+      },
+      "at": "2026-12-16T07:03:55.315Z"
+    },
+    "dispute-status-transition": {
+      "ok": true,
+      "detail": "Product audit settlement concern 1797403032673",
+      "at": "2026-12-16T07:04:11.282Z"
+    },
+    "portal-settlement-visibility": {
+      "ok": true,
+      "detail": {
+        "postedPeriodVisible": true
+      },
+      "at": "2026-12-16T07:04:36.162Z"
+    }
+  },
+  "finishedAt": "2026-12-16T07:04:45.324Z"
+}

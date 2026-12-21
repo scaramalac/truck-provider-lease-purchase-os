@@ -2,7 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret } from '../../lib/crypto';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 
 test.setTimeout(180000);
@@ -13,23 +14,23 @@ function password() {
   return value;
 }
 
+const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
 async function signIn(page: Page, email: string, destination: RegExp) {
-  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(
-    `select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]
-  ));
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [email, encryptSecret(knownTestTotpSecret)]
+    );
+    await db.query(`update users set mfa_enabled=true where email=$1`, [email]);
+  });
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password());
-  if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (!enrollment.rows[0] && email === 'info@truckprovider.com') {
-    await page.waitForURL(/mfa-setup/);
-    const uri = await page.locator('textarea').inputValue();
-    const secret = new URL(uri).searchParams.get('secret');
-    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-    await page.getByRole('button', { name: 'Confirm MFA' }).click();
-  }
   await page.waitForURL(destination);
 }
 
@@ -55,7 +56,7 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 test('management performance command center, immutable scorecard, policy workspace and design reference render', async ({ page }) => {
-  await signIn(page, 'info@truckprovider.com', /dashboard/);
+  await signIn(page, 'synthetic.owner@example.invalid', /dashboard/);
   await page.goto('/performance');
   await expect(page.getByRole('heading', { name: 'Performance Intelligence' })).toBeVisible();
   await expect(page.getByText(/not an FMCSA, CSA, SMS, insurance or government rating/i)).toBeVisible();
@@ -78,10 +79,23 @@ test('management performance command center, immutable scorecard, policy workspa
   await expect(page.getByText('Metric-level calculation evidence')).toBeVisible();
   await expect(page.getByText('Coaching and improvement workflow')).toBeVisible();
   await expect(page.getByText(/cannot be offset by revenue/i).first()).toBeVisible();
+
+  const suffix = Date.now().toString().slice(-8);
+  const snapshotId = page.url().split('/').pop()!;
+  const dataQualityLimitation = `Synthetic data-quality regression ${suffix}`;
+  const insertedAssessment = await systemDb(async (db) => db.query<{ id: string }>(
+    `insert into performance_data_quality_assessments(organization_id,contractor_id,driver_id,snapshot_id,assessment_scope,scope_reference,status,coverage_percent,limitations)
+     select organization_id,contractor_id,driver_id,id,'scorecard',$2,'provisional',72.5,$3
+     from performance_score_snapshots where id=$1 returning id`,
+    [snapshotId, `scorecard:${snapshotId}`, dataQualityLimitation]
+  ));
+  expect(insertedAssessment.rows).toHaveLength(1);
+  await page.reload();
+  await expect(page.getByText(dataQualityLimitation)).toBeVisible();
+  await expect(page.getByText('provisional', { exact: true }).first()).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await expectNoSeriousAxe(page);
 
-  const suffix = Date.now().toString().slice(-8);
   await page.getByLabel('Identified issue').fill(`Synthetic coaching regression ${suffix}`);
   await page.getByLabel('Evidence summary').fill('Synthetic verified evidence summary for regression testing.');
   await page.getByLabel('Applicable standard').fill('Synthetic company coaching standard');

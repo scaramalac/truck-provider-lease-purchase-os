@@ -1,0 +1,1485 @@
+{
+  "schema": "gmr3-v3-control-harness-output/v1",
+  "harness_sha256": "52511adf81cccd25ba26a59f23f995b60fadd78195cd1c69b9e069980b6f3eea",
+  "auditor_path": "C:\\Users\\scara\\lane-work\\code-health\\lane-evidence\\code-health\\gmr3-v3\\gmr3-arrangement-helper-compensating-audit-v3.mjs",
+  "registry_path": "C:\\Users\\scara\\lane-work\\code-health\\lane-evidence\\code-health\\gmr3-v3\\gmr3-exact-corpus-pin-registry-v1.json",
+  "control_root": "C:\\Users\\scara\\lane-work\\controltree",
+  "probe_host": "tests/unit/escrow-interest-concurrency.test.ts",
+  "total_controls": 65,
+  "passed": 65,
+  "failed": 0,
+  "all_pass": true,
+  "cleanliness": {
+    "probe_host_restored_sha256_match": true,
+    "pinned_admin_restored_sha256_match": true,
+    "scratch_registry_restored_sha256_match": true,
+    "evidence_registry_untouched_sha256_match": true
+  },
+  "results": [
+    {
+      "type": "positive",
+      "id": "pc-01a-process-capability-direct",
+      "spec": "direct process capability access",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "reflective-or-process-capability-access",
+        "capability-identifier-reference"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 316,
+          "detail": "reflective/process capability '.getBuiltinModule' accessed in 'process.getBuiltinModule'"
+        },
+        {
+          "rule": "capability-identifier-reference",
+          "line": 316,
+          "detail": "capability identifier 'process' referenced — receiver-insensitive total prohibition"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-01b-process-capability-globalThis",
+      "spec": "globalThis process capability access",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "reflective-or-process-capability-access",
+        "capability-identifier-reference"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 316,
+          "detail": "reflective/process capability '.getBuiltinModule' accessed in 'globalThis.process.getBuiltinModule'"
+        },
+        {
+          "rule": "capability-identifier-reference",
+          "line": 316,
+          "detail": "capability identifier 'globalThis' referenced — receiver-insensitive total prohibition"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-01c-process-capability-aliased",
+      "spec": "aliased process capability method",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "capability-identifier-reference",
+        "reflective-or-process-capability-access"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "capability-identifier-reference",
+          "line": 316,
+          "detail": "capability identifier 'process' referenced — receiver-insensitive total prohibition"
+        },
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 316,
+          "detail": "reflective/process capability '.chdir' accessed in 'aliasedProcess.chdir'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-01d-process-capability-destructured",
+      "spec": "destructured process capability acquisition",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "binding-capability-destructuring",
+        "capability-identifier-reference"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "binding-capability-destructuring",
+          "line": 316,
+          "detail": "binding destructuring acquires capability property 'chdir'"
+        },
+        {
+          "rule": "capability-identifier-reference",
+          "line": 316,
+          "detail": "capability identifier 'process' referenced — receiver-insensitive total prohibition"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-02a-object-capability-direct",
+      "spec": "direct Object reflective capability access",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "reflective-or-process-capability-access",
+        "object-namespace-nonallowlisted-shape"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 316,
+          "detail": "reflective/process capability '.getOwnPropertyNames' accessed in 'Object.getOwnPropertyNames'"
+        },
+        {
+          "rule": "object-namespace-nonallowlisted-shape",
+          "line": 316,
+          "detail": "Object namespace referenced outside the finite allowlist shape Object.entries — exact-corpus capability inventory closure"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-02b-object-capability-globalThis",
+      "spec": "globalThis Object reflective capability access",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 3,
+      "rules_present": [
+        "reflective-or-process-capability-access",
+        "capability-identifier-reference",
+        "object-namespace-nonallowlisted-shape"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 316,
+          "detail": "reflective/process capability '.getPrototypeOf' accessed in 'globalThis.Object.getPrototypeOf'"
+        },
+        {
+          "rule": "capability-identifier-reference",
+          "line": 316,
+          "detail": "capability identifier 'globalThis' referenced — receiver-insensitive total prohibition"
+        },
+        {
+          "rule": "object-namespace-nonallowlisted-shape",
+          "line": 316,
+          "detail": "Object namespace referenced outside the finite allowlist shape Object.entries — exact-corpus capability inventory closure"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-02c-object-capability-aliased",
+      "spec": "aliased Object reflective capability method",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "object-namespace-nonallowlisted-shape",
+        "reflective-or-process-capability-access"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "object-namespace-nonallowlisted-shape",
+          "line": 316,
+          "detail": "Object namespace referenced outside the finite allowlist shape Object.entries — exact-corpus capability inventory closure"
+        },
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 316,
+          "detail": "reflective/process capability '.defineProperty' accessed in 'aliasedObject.defineProperty'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-02d-object-capability-reflect",
+      "spec": "reflective Object capability through Reflect identifier",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "reflective-or-process-capability-access",
+        "capability-identifier-reference"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 316,
+          "detail": "reflective/process capability '.getPrototypeOf' accessed in 'Reflect.getPrototypeOf'"
+        },
+        {
+          "rule": "capability-identifier-reference",
+          "line": 316,
+          "detail": "capability identifier 'Reflect' referenced — receiver-insensitive total prohibition"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-03-capability-destructuring-acquisition",
+      "spec": "v1 destructured capability acquisition probe",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "binding-capability-destructuring"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "binding-capability-destructuring",
+          "line": 316,
+          "detail": "binding destructuring acquires capability property 'constructor'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-04a-dynamic-proto-write",
+      "spec": "v1 dynamic __proto__ object write probe",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "computed-capability-key-literal"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "computed-capability-key-literal",
+          "line": 316,
+          "detail": "computed capability key literal '__proto__'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-04b-proto-object-literal-key",
+      "spec": "object literal __proto__ mutation form",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "proto-object-literal-key"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "proto-object-literal-key",
+          "line": 316,
+          "detail": "object literal __proto__ property is a prototype mutation channel"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-05-type-assertion-proto-write",
+      "spec": "v1 object-through-type-assertion write probe",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "computed-capability-key-literal"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "computed-capability-key-literal",
+          "line": 316,
+          "detail": "computed capability key literal '__proto__'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-06-numeric-type-confusion-read",
+      "spec": "v2 numeric type-confusion read (GM-B1 exact probe)",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "unpinned-nonliteral-computed-read"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 318,
+          "detail": "nonliteral computed read key 'confusedIndex' is neither numeric literal nor exactly pin-matched — fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-07-cross-file-dynamic-import-registered",
+      "spec": "v2 cross-file dynamic import of registered helper (GM-B2 exact probe shape)",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "registered-helper-cross-file-import"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "registered-helper-cross-file-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './admin-optimistic-concurrency.test' resolves to registered arrangement-helper file 'tests/unit/admin-optimistic-c"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-08-unregistered-identifier-computed-read",
+      "spec": "unregistered identifier computed read even when TypeScript reports number",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "unpinned-nonliteral-computed-read"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 318,
+          "detail": "nonliteral computed read key 'numericTypedIndex' is neither numeric literal nor exactly pin-matched — fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-09-dynamic-primitive-write-unpinned",
+      "spec": "dynamic primitive write outside the exact registry",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "unpinned-dynamic-computed-write"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unpinned-dynamic-computed-write",
+          "line": 318,
+          "detail": "dynamic computed write 'writeTarget[dynamicKey] = 'primitive-value'' is not exactly pin-matched — fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-10a-nonliteral-dynamic-import",
+      "spec": "nonliteral dynamic import form",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "nonliteral-module-specifier"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "nonliteral-module-specifier",
+          "line": 317,
+          "detail": "dynamic-import specifier is not a string literal — fail closed 'import(dynamicSpecifier)'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-10b-unresolvable-dynamic-import",
+      "spec": "unresolvable literal dynamic import form",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "unresolvable-module-specifier"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unresolvable-module-specifier",
+          "line": 316,
+          "detail": "dynamic-import specifier './definitely-nonexistent-module-zzz-qzx' cannot be resolved — fail closed; candidates: tests/unit/definitely-nonex"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-11a-computed-concat-key",
+      "spec": "computed concatenated key construction",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "unpinned-nonliteral-computed-read"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 317,
+          "detail": "nonliteral computed read key ''construct' + 'or'' is neither numeric literal nor exactly pin-matched — fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-11b-computed-template-key",
+      "spec": "computed template key construction",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "unpinned-nonliteral-computed-read"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 318,
+          "detail": "nonliteral computed read key '`con${templatePiece}or`' is neither numeric literal nor exactly pin-matched — fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-15-alias-dynamic-import-registered",
+      "spec": "tsconfig-alias dynamic import of registered helper bypasses cross-file closure",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "registered-helper-cross-file-import"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "registered-helper-cross-file-import",
+          "line": 316,
+          "detail": "dynamic-import specifier '@/tests/unit/admin-optimistic-concurrency.test' resolves to registered arrangement-helper file 'tests/unit/admin-o"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-16-alias-static-import-registered",
+      "spec": "tsconfig-alias static import of registered helper bypasses cross-file closure",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "registered-helper-cross-file-import"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "registered-helper-cross-file-import",
+          "line": 316,
+          "detail": "static-import specifier '@/tests/unit/admin-optimistic-concurrency.test' resolves to registered arrangement-helper file 'tests/unit/admin-op"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-18-import-equals-registered",
+      "spec": "import-equals require of registered helper bypasses cross-file closure",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "registered-helper-cross-file-import"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "registered-helper-cross-file-import",
+          "line": 316,
+          "detail": "require-call specifier './admin-optimistic-concurrency.test' resolves to registered arrangement-helper file 'tests/unit/admin-optimistic-con"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-19a-lookupGetter-acquisition",
+      "spec": "lookupGetter capability acquisition asymmetry",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "reflective-or-process-capability-access"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 317,
+          "detail": "reflective/process capability '.__lookupGetter__' accessed in 'getterHost.__lookupGetter__'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-19b-lookupSetter-acquisition",
+      "spec": "lookupSetter capability acquisition asymmetry",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "reflective-or-process-capability-access"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 317,
+          "detail": "reflective/process capability '.__lookupSetter__' accessed in 'setterHost.__lookupSetter__'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-20-unicode-escape-capability-key",
+      "spec": "unicode-escape cooked capability key in computed literal",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "computed-capability-key-literal"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "computed-capability-key-literal",
+          "line": 317,
+          "detail": "computed capability key literal 'constructor'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-11c-computed-template-specifier",
+      "spec": "template-constructed module specifier",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "nonliteral-module-specifier"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "nonliteral-module-specifier",
+          "line": 317,
+          "detail": "dynamic-import specifier is not a string literal — fail closed 'import(`./${specPiece}-optimistic-concurrency.test`)'"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-26-setprototypeof-direct",
+      "spec": "Object.setPrototypeOf prototype-chain mutation (ci-doctor capability-inventory probe shape)",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "reflective-or-process-capability-access",
+        "object-namespace-nonallowlisted-shape"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "reflective-or-process-capability-access",
+          "line": 316,
+          "detail": "reflective/process capability '.setPrototypeOf' accessed in 'Object.setPrototypeOf'"
+        },
+        {
+          "rule": "object-namespace-nonallowlisted-shape",
+          "line": 316,
+          "detail": "Object namespace referenced outside the finite allowlist shape Object.entries — exact-corpus capability inventory closure"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-27-process-env-write",
+      "spec": "process.env mutation — process-global state mutation (ci-doctor capability-inventory probe shape)",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "capability-identifier-reference"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "capability-identifier-reference",
+          "line": 316,
+          "detail": "capability identifier 'process' referenced — receiver-insensitive total prohibition"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-28-new-proxy-interposition",
+      "spec": "new Proxy order-dependent behavioral interposition (ci-doctor capability-inventory probe shape)",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "capability-identifier-reference",
+        "unpinned-nonliteral-computed-read"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "capability-identifier-reference",
+          "line": 316,
+          "detail": "capability identifier 'Proxy' referenced — receiver-insensitive total prohibition"
+        },
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 316,
+          "detail": "nonliteral computed read key 'k as string' is neither numeric literal nor exactly pin-matched — fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-29-object-nonentries-static",
+      "spec": "Object static member outside finite allowlist (Object.keys) — namespace shape closure",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "object-namespace-nonallowlisted-shape"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "object-namespace-nonallowlisted-shape",
+          "line": 316,
+          "detail": "Object namespace referenced outside the finite allowlist shape Object.entries — exact-corpus capability inventory closure"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-30-object-entries-mutation",
+      "spec": "Object.entries chain write — namespace mutation of the allowlisted shape",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "object-namespace-mutation"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "object-namespace-mutation",
+          "line": 316,
+          "detail": "Object namespace chain written, updated, or deleted — namespace mutation fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-31a-capability-module-vm-static",
+      "spec": "node:vm static import — execution-capability module specifier prohibition",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "capability-module-specifier"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "capability-module-specifier",
+          "line": 316,
+          "detail": "static-import specifier 'node:vm' is an execution-capability module — exact-corpus finite inventory fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-31b-capability-module-process-renamed",
+      "spec": "renamed node:process import — specifier prohibition is binding-name-independent (identifier-prohibition bypass probe)",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "capability-module-specifier"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "capability-module-specifier",
+          "line": 316,
+          "detail": "static-import specifier 'node:process' is an execution-capability module — exact-corpus finite inventory fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-31c-capability-module-vm-dynamic",
+      "spec": "node:vm dynamic import — execution-capability module specifier prohibition",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "capability-module-specifier"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "capability-module-specifier",
+          "line": 316,
+          "detail": "dynamic-import specifier 'node:vm' is an execution-capability module — exact-corpus finite inventory fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive",
+      "id": "pc-32-unapproved-dynamic-import",
+      "spec": "nonregistered first-party dynamic import WITHOUT approved edge pin is a hard finding — the ci-doctor minimum viable closure itself",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier '../../scripts/gate-c-parameter-matrix' resolves to nonregistered first-party 'scripts/gate-c-parameter-matrix.ts' "
+        }
+      ]
+    },
+    {
+      "type": "positive-indirection",
+      "id": "pc-17-indirection-into-registered-helper",
+      "spec": "re-export indirection into registered helper through nonregistered intermediate (spec 6.2)",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "registered-helper-indirect-import"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-indirection-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-indirection-fixture"
+        },
+        {
+          "rule": "registered-helper-indirect-import",
+          "line": null,
+          "detail": "transitive dependency 'tests/unit/gm-control-indirection-fixture.ts' re-export specifier './admin-optimistic-concurrency.test' resolves to r"
+        }
+      ]
+    },
+    {
+      "type": "positive-indirection",
+      "id": "pc-21-nonliteral-edge-in-dependency",
+      "spec": "nonliteral static edge inside transitive dependency is nonexhaustive — fail closed",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "nonexhaustive-resolution"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-nonliteral-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-nonliteral-fixture.t"
+        },
+        {
+          "rule": "nonexhaustive-resolution",
+          "line": null,
+          "detail": "transitive dependency 'tests/unit/gm-control-nonliteral-fixture.ts' contains nonliteral dynamic-import specifier — exhaustive static resolut"
+        }
+      ]
+    },
+    {
+      "type": "positive-indirection",
+      "id": "pc-22-unresolvable-edge-in-dependency",
+      "spec": "unresolvable static edge inside transitive dependency is nonexhaustive — fail closed",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "nonexhaustive-resolution"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-nonliteral-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-nonliteral-fixture.t"
+        },
+        {
+          "rule": "nonexhaustive-resolution",
+          "line": null,
+          "detail": "transitive dependency 'tests/unit/gm-control-nonliteral-fixture.ts' static-import specifier './definitely-missing-dependency-zzz-qzx' is unr"
+        }
+      ]
+    },
+    {
+      "type": "positive-indirection",
+      "id": "pc-25-registered-file-parse-error",
+      "spec": "parse error in registered file is fail-closed, never partial-AST evidence",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 1,
+      "rules_present": [
+        "registered-file-parse-error"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "registered-file-parse-error",
+          "line": null,
+          "detail": "registered arrangement-helper file 'tests/unit/escrow-interest-concurrency.test.ts' has 2 parse diagnostic(s) — partial-AST scanning is not "
+        }
+      ]
+    },
+    {
+      "type": "positive-proxy",
+      "id": "pc-23a-proxy-eval-in-dependency",
+      "spec": "eval acquisition inside nonregistered first-party dependency — import proxy channel",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "dependency-capability-identifier-reference"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-proxy-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-proxy-fixture.ts' without"
+        },
+        {
+          "rule": "dependency-capability-identifier-reference",
+          "line": 1,
+          "detail": "capability identifier 'eval' referenced in transitive dependency 'tests/unit/gm-control-proxy-fixture.ts' — import proxy channel fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive-proxy",
+      "id": "pc-23b-proxy-reflective-in-dependency",
+      "spec": "reflective capability access inside dependency — import proxy channel",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "dependency-reflective-or-process-capability-access"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-proxy-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-proxy-fixture.ts' without"
+        },
+        {
+          "rule": "dependency-reflective-or-process-capability-access",
+          "line": 1,
+          "detail": "reflective/process capability '.getPrototypeOf' accessed in transitive dependency 'tests/unit/gm-control-proxy-fixture.ts' — import proxy ch"
+        }
+      ]
+    },
+    {
+      "type": "positive-proxy",
+      "id": "pc-23c-proxy-destructured-capability-in-dependency",
+      "spec": "destructured capability acquisition inside dependency — import proxy channel",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "dependency-binding-capability-destructuring"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-proxy-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-proxy-fixture.ts' without"
+        },
+        {
+          "rule": "dependency-binding-capability-destructuring",
+          "line": 1,
+          "detail": "capability destructuring of 'constructor' in transitive dependency 'tests/unit/gm-control-proxy-fixture.ts' — import proxy channel fail clos"
+        }
+      ]
+    },
+    {
+      "type": "positive-proxy",
+      "id": "pc-23d-proxy-computed-capability-literal-in-dependency",
+      "spec": "computed capability key literal inside dependency — import proxy channel",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "dependency-computed-capability-key-literal"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-proxy-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-proxy-fixture.ts' without"
+        },
+        {
+          "rule": "dependency-computed-capability-key-literal",
+          "line": 2,
+          "detail": "computed capability key literal '__proto__' in transitive dependency 'tests/unit/gm-control-proxy-fixture.ts' — import proxy channel fail cl"
+        }
+      ]
+    },
+    {
+      "type": "positive-proxy",
+      "id": "pc-23e-proxy-constructor-in-dependency",
+      "spec": "new Proxy interposition inside nonregistered first-party dependency — import proxy channel",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "dependency-capability-identifier-reference"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-proxy-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-proxy-fixture.ts' without"
+        },
+        {
+          "rule": "dependency-capability-identifier-reference",
+          "line": 2,
+          "detail": "capability identifier 'Proxy' referenced in transitive dependency 'tests/unit/gm-control-proxy-fixture.ts' — import proxy channel fail close"
+        }
+      ]
+    },
+    {
+      "type": "positive-proxy",
+      "id": "pc-23f-process-mutation-in-dependency",
+      "spec": "process.env write inside dependency — process-global state mutation through import proxy channel",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "dependency-process-namespace-mutation"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-proxy-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-proxy-fixture.ts' without"
+        },
+        {
+          "rule": "dependency-process-namespace-mutation",
+          "line": 1,
+          "detail": "process namespace chain written, updated, or deleted in transitive dependency — process-global state mutation fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive-proxy",
+      "id": "pc-23h-process-capability-escape-in-dependency",
+      "spec": "bare process reference (aliasing) outside property chain in dependency — capability escape closure",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "dependency-process-capability-escape"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-proxy-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-proxy-fixture.ts' without"
+        },
+        {
+          "rule": "dependency-process-capability-escape",
+          "line": 1,
+          "detail": "bare process reference outside property-access chain in transitive dependency — process capability escape fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive-proxy-precision",
+      "id": "pc-23g-legitimate-process-read-in-dependency",
+      "spec": "precision: legitimate process.env read in dependency does NOT fire (sound invariant)",
+      "pass": true,
+      "dependency_finding_count": 0,
+      "sample": []
+    },
+    {
+      "type": "positive-proxy",
+      "id": "pc-23i-capability-module-in-dependency",
+      "spec": "node:vm import inside dependency — execution-capability module through import proxy channel",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "dependency-capability-module-specifier"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 316,
+          "detail": "dynamic-import specifier './gm-control-proxy-fixture' resolves to nonregistered first-party 'tests/unit/gm-control-proxy-fixture.ts' without"
+        },
+        {
+          "rule": "dependency-capability-module-specifier",
+          "line": 1,
+          "detail": "execution-capability module specifier 'node:vm' in transitive dependency 'tests/unit/gm-control-proxy-fixture.ts' — import proxy channel fai"
+        }
+      ]
+    },
+    {
+      "type": "positive-proxy-precision",
+      "id": "pc-24-legitimate-platform-use-in-dependency",
+      "spec": "precision: legitimate platform global/window use in dependency does NOT fire (sound invariant)",
+      "pass": true,
+      "dependency_finding_count": 0,
+      "sample": []
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-12-stale-pin-file-hash",
+      "spec": "stale pin file hash must fail closed",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 24,
+      "rules_present": [
+        "unpinned-nonliteral-computed-read",
+        "unmatched-pin",
+        "stale-pin-file-hash"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 113,
+          "detail": "nonliteral computed read key 'winnerIndex' is neither numeric literal nor exactly pin-matched — fail closed"
+        },
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 118,
+          "detail": "nonliteral computed read key 'loserIndex' is neither numeric literal nor exactly pin-matched — fail closed"
+        },
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 120,
+          "detail": "nonliteral computed read key 'loserIndex' is neither numeric literal nor exactly pin-matched — fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-13-wrong-pin-position",
+      "spec": "wrong pin line/column must fail closed rather than suppress",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unpinned-nonliteral-computed-read",
+        "unmatched-pin"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 113,
+          "detail": "nonliteral computed read key 'winnerIndex' is neither numeric literal nor exactly pin-matched — fail closed"
+        },
+        {
+          "rule": "unmatched-pin",
+          "line": 114,
+          "detail": "pin 'pin-numeric-01-L113' did not match any corpus occurrence — fail closed"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-14a-duplicate-pin",
+      "spec": "duplicate pin must fail closed",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 3,
+      "rules_present": [
+        "pin-registry-error"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "pin count 11 is not exactly 10"
+        },
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "duplicate pin id 'pin-numeric-01-L113'"
+        },
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "registry sorted_pin_digest mismatch"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-14b-extra-pin",
+      "spec": "extra pin must fail closed",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 4,
+      "rules_present": [
+        "unmatched-pin",
+        "pin-registry-error"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unmatched-pin",
+          "line": 999,
+          "detail": "pin 'pin-extra-unmatched-99' did not match any corpus occurrence — fail closed"
+        },
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "pin count 11 is not exactly 10"
+        },
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "pin 'pin-extra-unmatched-99' digest mismatch — canonical fields do not hash to recorded pin_digest"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-14c-missing-pin",
+      "spec": "missing pin must fail closed",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 3,
+      "rules_present": [
+        "unpinned-nonliteral-computed-read",
+        "pin-registry-error"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unpinned-nonliteral-computed-read",
+          "line": 113,
+          "detail": "nonliteral computed read key 'winnerIndex' is neither numeric literal nor exactly pin-matched — fail closed"
+        },
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "pin count 9 is not exactly 10"
+        },
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "registry sorted_pin_digest mismatch"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-14d-digest-tampered-pin",
+      "spec": "digest-tampered pin content must fail closed",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "pin-registry-error"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "pin 'pin-numeric-01-L113' digest mismatch — canonical fields do not hash to recorded pin_digest"
+        },
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "registry sorted_pin_digest mismatch"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-33-missing-edge-unpinning",
+      "spec": "removing one approved edge un-pins its legitimate dynamic import — count error AND unapproved-import finding",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "pin-registry-error"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 189,
+          "detail": "dynamic-import specifier '@/app/(authenticated)/escrow-reserves/page' resolves to nonregistered first-party 'app/(authenticated)/escrow-rese"
+        },
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "approved edge count 2 is not exactly 3"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-34-stale-edge-target-hash",
+      "spec": "mutation of an edge target file invalidates the approval — stale target hash fail closed",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 3,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "unmatched-approved-edge",
+        "stale-edge-target-hash"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 285,
+          "detail": "dynamic-import specifier '@/lib/contracts/rendering' resolves to nonregistered first-party 'lib/contracts/rendering.ts' without exact approv"
+        },
+        {
+          "rule": "unmatched-approved-edge",
+          "line": 285,
+          "detail": "approved edge 'edge-03' did not match any corpus dynamic-import occurrence exactly (file+sha+position+specifier+target+target-sha) — fail cl"
+        },
+        {
+          "rule": "stale-edge-target-hash",
+          "line": 285,
+          "detail": "edge 'edge-03' target 'lib/contracts/rendering.ts' sha256 does not match approved target bytes — approval invalidated by target mutation, fa"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-35-edge-position-tamper",
+      "spec": "wrong edge line/column must fail closed rather than suppress — digests recomputed so ONLY position is wrong",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "unmatched-approved-edge"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 189,
+          "detail": "dynamic-import specifier '@/app/(authenticated)/escrow-reserves/page' resolves to nonregistered first-party 'app/(authenticated)/escrow-rese"
+        },
+        {
+          "rule": "unmatched-approved-edge",
+          "line": 190,
+          "detail": "approved edge 'edge-01' did not match any corpus dynamic-import occurrence exactly (file+sha+position+specifier+target+target-sha) — fail cl"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-36-extra-edge",
+      "spec": "extra fabricated approved edge breaks exact-count — fail closed",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 2,
+      "rules_present": [
+        "unmatched-approved-edge",
+        "pin-registry-error"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unmatched-approved-edge",
+          "line": 1,
+          "detail": "approved edge 'edge-99-fabricated' did not match any corpus dynamic-import occurrence exactly (file+sha+position+specifier+target+target-sha"
+        },
+        {
+          "rule": "pin-registry-error",
+          "line": null,
+          "detail": "approved edge count 4 is not exactly 3"
+        }
+      ]
+    },
+    {
+      "type": "positive-tamper",
+      "id": "pc-37-stale-edge-importer-hash",
+      "spec": "mutation of an edge importer file invalidates the approval — importer sha mismatch fail closed (pin-class staleness symmetric)",
+      "pass": true,
+      "exit_code": 1,
+      "finding_count": 3,
+      "rules_present": [
+        "unapproved-nonregistered-dynamic-import",
+        "unmatched-approved-edge",
+        "stale-edge-importer-hash"
+      ],
+      "missing_rules": [],
+      "forbidden_rules_present": [],
+      "sample_findings": [
+        {
+          "rule": "unapproved-nonregistered-dynamic-import",
+          "line": 189,
+          "detail": "dynamic-import specifier '@/app/(authenticated)/escrow-reserves/page' resolves to nonregistered first-party 'app/(authenticated)/escrow-rese"
+        },
+        {
+          "rule": "unmatched-approved-edge",
+          "line": 189,
+          "detail": "approved edge 'edge-01' did not match any corpus dynamic-import occurrence exactly (file+sha+position+specifier+target+target-sha) — fail cl"
+        },
+        {
+          "rule": "stale-edge-importer-hash",
+          "line": 189,
+          "detail": "edge 'edge-01' importer sha256 does not match actual corpus file — fail closed"
+        }
+      ]
+    },
+    {
+      "type": "negative",
+      "id": "nc-01-numeric-literal-read",
+      "spec": "numeric literal computed reads remain witnesses",
+      "pass": true,
+      "exit_code": 0,
+      "finding_count": 0,
+      "unexpected_findings": [],
+      "missing_witness_kinds": []
+    },
+    {
+      "type": "negative",
+      "id": "nc-02-nonregistered-firstparty-import",
+      "spec": "STATIC literal import of nonregistered first-party subject remains a witness with exact resolution (dynamic form is prohibited by the edge registry — see pc-32)",
+      "pass": true,
+      "exit_code": 0,
+      "finding_count": 0,
+      "unexpected_findings": [],
+      "missing_witness_kinds": []
+    },
+    {
+      "type": "negative",
+      "id": "nc-04-legitimate-object-entries",
+      "spec": "precision: legitimate Object.entries iteration in registered file does NOT fire — allowlist exact",
+      "pass": true,
+      "exit_code": 0,
+      "finding_count": 0,
+      "unexpected_findings": [],
+      "missing_witness_kinds": []
+    },
+    {
+      "type": "negative",
+      "id": "nc-03-external-module-specifier",
+      "spec": "external package specifier is a classified witness, never silent",
+      "pass": true,
+      "exit_code": 0,
+      "finding_count": 0,
+      "unexpected_findings": [],
+      "missing_witness_kinds": []
+    }
+  ]
+}

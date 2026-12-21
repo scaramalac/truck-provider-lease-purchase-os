@@ -1,0 +1,38 @@
+{
+  "freightFeed": {
+    "medianMs": 471.7,
+    "hits": 8082,
+    "plan": [
+      "Limit rows=100 hits=8082",
+      "  Sort rows=100 hits=8082",
+      "    Nested Loop rows=3867 hits=8082",
+      "      Seq Scan freight_transactions rows=3867 hits=7962",
+      "      Memoize rows=1 hits=120",
+      "        Index Scan contractors via contractors_org_id_idx rows=1 hits=120"
+    ]
+  },
+  "linesFeed": {
+    "medianMs": 947.8,
+    "hits": 23648,
+    "plan": [
+      "Limit rows=150 hits=23648",
+      "  Sort rows=150 hits=23648",
+      "    Nested Loop rows=10617 hits=23648",
+      "      Seq Scan settlement_statements rows=338 hits=920",
+      "      Index Scan settlement_lines via settlement_lines_statement_idx rows=31 hits=22728",
+      "        Index Scan settlement_statements via settlement_statements_contractor_period_idx rows=0 hits=0"
+    ]
+  },
+  "kpiSettlementFeed": {
+    "medianMs": 84.7,
+    "hits": 1036,
+    "plan": [
+      "Limit rows=12 hits=1036",
+      "  Sort rows=12 hits=1036",
+      "    Nested Loop rows=338 hits=1036",
+      "      Seq Scan settlement_statements rows=338 hits=920",
+      "      Memoize rows=1 hits=116",
+      "        Index Scan contractors via contractors_org_id_idx rows=1 hits=116"
+    ]
+  }
+}

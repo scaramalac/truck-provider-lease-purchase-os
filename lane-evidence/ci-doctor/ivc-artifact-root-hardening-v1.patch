@@ -1,0 +1,95 @@
+diff --git a/scripts/validate-integrated-validation-pack.ts b/scripts/validate-integrated-validation-pack.ts
+index 9158064a..6b183ed2 100644
+--- a/scripts/validate-integrated-validation-pack.ts
++++ b/scripts/validate-integrated-validation-pack.ts
+@@ -7,7 +7,7 @@
+ // Usage:
+ //   tsx scripts/validate-integrated-validation-pack.ts \
+ //     --pack <path> --candidate-sha <40hex> --candidate-tree-hash <40hex> \
+-//     --artifact-root <dir>
++//     --artifact-root <bundle-root>
+ //
+ // Exit codes: 0 pass; 3 conditional (lawful waivers only); 2 fail; 1 usage/io.
+ // Mirrors rc-g24 rollup exit semantics. Synthetic certification machinery
+@@ -37,7 +37,12 @@ function main(): number {
+   const candidateTreeHash = args['candidate-tree-hash'];
+   const artifactRoot = args['artifact-root'];
+   if (!packPath || !candidateSha || !candidateTreeHash || !artifactRoot) {
+-    console.error('usage: --pack --candidate-sha --candidate-tree-hash --artifact-root are required');
++    console.error('usage: --pack --candidate-sha --candidate-tree-hash --artifact-root are required; artifact-root is the bundle root containing artifacts/');
++    return 1;
++  }
++  const resolvedArtifactRoot = path.resolve(artifactRoot);
++  if (path.basename(resolvedArtifactRoot).toLowerCase() === 'artifacts' && !fs.existsSync(path.join(resolvedArtifactRoot, 'artifacts'))) {
++    console.error('usage error: --artifact-root must be the bundle root containing the artifacts/ directory, not the inner artifacts directory itself');
+     return 1;
+   }
+ 
+@@ -55,7 +60,7 @@ function main(): number {
+       // Real recomputation over artifact bytes — never echo recorded values.
+       // IVC-R1: containment enforced at the resolution layer too — any path
+       // escaping the artifact root resolves as unreadable (fail closed).
+-      const root = path.resolve(artifactRoot);
++      const root = resolvedArtifactRoot;
+       const target = path.resolve(root, artifactRefPath);
+       if (target !== root && !target.startsWith(root + path.sep)) {
+         return null;
+diff --git a/tests/unit/integrated-validation-pack-cli.test.ts b/tests/unit/integrated-validation-pack-cli.test.ts
+new file mode 100644
+index 00000000..4a71fc08
+--- /dev/null
++++ b/tests/unit/integrated-validation-pack-cli.test.ts
+@@ -0,0 +1,53 @@
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { spawnSync } from 'node:child_process';
++import { describe, expect, it } from 'vitest';
++
++const scriptPath = path.resolve('scripts/validate-integrated-validation-pack.ts');
++const candidateSha = 'a'.repeat(40);
++const candidateTreeHash = 'b'.repeat(40);
++
++function bundleFixture() {
++  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ivc-pack-cli-'));
++  const bundleRoot = path.join(root, 'pack-output');
++  fs.mkdirSync(path.join(bundleRoot, 'artifacts', '_inputs'), { recursive: true });
++  return bundleRoot;
++}
++
++function runValidator(bundleRoot: string) {
++  return spawnSync(
++    process.execPath,
++    [
++      '--import',
++      'tsx',
++      scriptPath,
++      '--pack',
++      path.join(bundleRoot, 'integrated-validation-pack.json'),
++      '--candidate-sha',
++      candidateSha,
++      '--candidate-tree-hash',
++      candidateTreeHash,
++      '--artifact-root',
++      bundleRoot
++    ],
++    { encoding: 'utf8' }
++  );
++}
++
++describe('integrated validation pack validator CLI artifact-root shape', () => {
++  it('fails fast when artifact-root is the inner artifacts directory', () => {
++    const bundleRoot = bundleFixture();
++    const result = runValidator(path.join(bundleRoot, 'artifacts'));
++    expect(result.status).toBe(1);
++    expect(result.stderr).toContain('--artifact-root must be the bundle root containing the artifacts/ directory');
++  });
++
++  it('does not confuse a bundle root with the inner artifacts shape error', () => {
++    const bundleRoot = bundleFixture();
++    const result = runValidator(bundleRoot);
++    expect(result.status).toBe(1);
++    expect(result.stderr).toContain('pack unreadable');
++    expect(result.stderr).not.toContain('not the inner artifacts directory itself');
++  });
++});

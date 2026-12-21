@@ -1,0 +1,8 @@
+UAT_RC_SHA 0123456789abcdef0123456789abcdef01234567 != HEAD 1ef505270ad6875547eb934c8ff3b9f9f36455ba
+working tree is not clean - RC evidence requires exact committed state
+.next/BUILD_ID missing - no build provenance
+mutating runs require a fresh disposable database named lease_purchase_os_rc_<sha8+>; got 'lease_purchase_os_rc_01234567_aaaa1111bbbb'
+synthetic canary query failed: spawnSync psql ENOENT
+organization canary failed: spawnSync psql ENOENT
+migration manifest verification failed: spawnSync psql ENOENT
+request-server attestation unreadable/invalid: ENOENT: no such file or directory, open 'C:\Users\scara\lane-work\ci-doctor\.deployment-attestation\request-server-environment.json'

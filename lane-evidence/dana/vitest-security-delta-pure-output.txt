@@ -1,0 +1,185 @@
+$ PATH=lane-evidence/dana/test-bin:$PATH npx vitest run document-security request-server-environment phase13-environment-validation -t selected-nonbackup-tests
+note: full unfiltered phase13 file was not host-conclusive on this Windows/POSIX-shim host; backup subprocess tests are outside the P11-032 request-credential surface and were deselected
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ❯ tests/unit/phase13-environment-validation.test.ts (16 tests | 12 failed | 4 skipped) 869858ms
+   ❯ Phase 13 database role isolation validation (16)
+     × accepts distinct runtime, migration, and backup database roles in controlled-operations validation 106768ms
+     × validates a request-serving environment without controlled system or migration credentials 26350ms
+     × hard-fails when DATABASE_URL_SYSTEM is present in a default request-serving environment 32005ms
+     × hard-fails when DATABASE_URL_SYSTEM is present even with an empty value in an explicit request-serving environment 34931ms
+     × hard-fails when MIGRATION_DATABASE_URL is present in a default request-serving environment 51358ms
+     × hard-fails when MIGRATION_DATABASE_URL is present even with an empty value in an explicit request-serving environment 28065ms
+     × allows a distinct DATABASE_URL_SYSTEM only in controlled-operations validation 122485ms
+     × still rejects shared controlled-system and request runtime database roles in controlled-operations validation 98216ms
+     × rejects runtime and migration URLs with the same user but different passwords 60539ms
+     × rejects runtime and backup URLs with the same user but different passwords 110283ms
+     × rejects migration and backup URLs with the same user but different passwords 123515ms
+     × accepts unrelated connection parameters while comparing role identities 75285ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > accepts distinct runtime, migration, and backup database roles in controlled-operations validation
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:77:3
+     75|
+     76| describe('Phase 13 database role isolation validation', () => {
+     77|   it('accepts distinct runtime, migration, and backup database roles i…
+       |   ^
+     78|     const result = runValidate(environment(), 'controlled-operations');
+     79|     expect(result.status).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > validates a request-serving environment without controlled system or migration credentials
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:83:3
+     81|   });
+     82|
+     83|   it('validates a request-serving environment without controlled syste…
+       |   ^
+     84|     const result = runValidate(requestEnvironment(), 'request-serving'…
+     85|     expect(result.status).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > hard-fails when DATABASE_URL_SYSTEM is present in a default request-serving environment
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:89:3
+     87|   });
+     88|
+     89|   it('hard-fails when DATABASE_URL_SYSTEM is present in a default requ…
+       |   ^
+     90|     const result = runValidate(requestEnvironment({
+     91|       DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_system:system-pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > hard-fails when DATABASE_URL_SYSTEM is present even with an empty value in an explicit request-serving environment
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:99:3
+     97|   });
+     98|
+     99|   it('hard-fails when DATABASE_URL_SYSTEM is present even with an empt…
+       |   ^
+    100|     const result = runValidate(requestEnvironment({
+    101|       DATABASE_URL_SYSTEM: ''
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > hard-fails when MIGRATION_DATABASE_URL is present in a default request-serving environment
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:108:3
+    106|   });
+    107|
+    108|   it('hard-fails when MIGRATION_DATABASE_URL is present in a default r…
+       |   ^
+    109|     const result = runValidate(requestEnvironment({
+    110|       MIGRATION_DATABASE_URL: 'postgresql://lpos_migration:migration-p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > hard-fails when MIGRATION_DATABASE_URL is present even with an empty value in an explicit request-serving environment
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:117:3
+    115|   });
+    116|
+    117|   it('hard-fails when MIGRATION_DATABASE_URL is present even with an e…
+       |   ^
+    118|     const result = runValidate(requestEnvironment({
+    119|       MIGRATION_DATABASE_URL: ''
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > allows a distinct DATABASE_URL_SYSTEM only in controlled-operations validation
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:126:3
+    124|   });
+    125|
+    126|   it('allows a distinct DATABASE_URL_SYSTEM only in controlled-operati…
+       |   ^
+    127|     const result = runValidate(environment({
+    128|       DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_system:system-pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > still rejects shared controlled-system and request runtime database roles in controlled-operations validation
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:134:3
+    132|   });
+    133|
+    134|   it('still rejects shared controlled-system and request runtime datab…
+       |   ^
+    135|     const result = runValidate(environment({
+    136|       DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_management:syste…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > rejects runtime and migration URLs with the same user but different passwords
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:142:3
+    140|   });
+    141|
+    142|   it('rejects runtime and migration URLs with the same user but differ…
+       |   ^
+    143|     const result = runValidate(environment({
+    144|       MIGRATION_DATABASE_URL: 'postgresql://lpos_runtime_anonymous:mig…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > rejects runtime and backup URLs with the same user but different passwords
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:150:3
+    148|   });
+    149|
+    150|   it('rejects runtime and backup URLs with the same user but different…
+       |   ^
+    151|     const result = runValidate(environment({
+    152|       BACKUP_DATABASE_URL: 'postgresql://lpos_runtime_anonymous:backup…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > rejects migration and backup URLs with the same user but different passwords
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:158:3
+    156|   });
+    157|
+    158|   it('rejects migration and backup URLs with the same user but differe…
+       |   ^
+    159|     const result = runValidate(environment({
+    160|       MIGRATION_DATABASE_URL: 'postgresql://lpos_backup:migration-pass…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/unit/phase13-environment-validation.test.ts > Phase 13 database role isolation validation > accepts unrelated connection parameters while comparing role identities
+TestTimeoutError: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/phase13-environment-validation.test.ts:167:3
+    165|   });
+    166|
+    167|   it('accepts unrelated connection parameters while comparing role ide…
+       |   ^
+    168|     const result = runValidate(environment({
+    169|       DATABASE_URL: 'postgresql://lpos_runtime_anonymous:runtime-passw…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  12 failed | 17 passed | 4 skipped (33)
+   Start at  11:28:43
+   Duration  906.47s (tests 100%)
+
+vitest_rc=1

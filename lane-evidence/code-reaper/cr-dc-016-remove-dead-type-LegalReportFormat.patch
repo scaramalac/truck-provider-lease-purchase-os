@@ -1,0 +1,12 @@
+diff --git a/lib/legal-workflow/reports.ts b/lib/legal-workflow/reports.ts
+index 93ec66d2..3db07b69 100644
+--- a/lib/legal-workflow/reports.ts
++++ b/lib/legal-workflow/reports.ts
+@@ -5,7 +5,6 @@ import { csvEscape as sharedCsvEscape, spreadsheetColumnName, xmlSpreadsheetText
+ import { pdfBoldFont, pdfRegularFont } from '@/lib/pdf-fonts';
+ 
+ export type LegalReportType = 'inventory' | 'dependency_matrix' | 'readiness' | 'audit';
+-export type LegalReportFormat = 'csv' | 'xlsx' | 'pdf';
+ export type LegalReportRow = Record<string, string | number | boolean | null>;
+ 
+ const reportTitles: Record<LegalReportType, string> = {

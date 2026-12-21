@@ -1,0 +1,93 @@
+Compliance contract-generation re-landing amendment-review currentness evidence — 2026-12-18 UTC
+reviewed integration head: 4d92831bef4cac651a1322ca4eda361e2eb8239d
+origin head at final generation fetch: ff61b0abeafdf75319b70879e9380e04221d6ecd
+command: git rev-parse origin/devin/phase11-ancillary-election-consent
+exit=0
+stdout:
+ff61b0abeafdf75319b70879e9380e04221d6ecd
+
+local head before evidence commit: 4d92831bef4cac651a1322ca4eda361e2eb8239d
+command: git rev-parse HEAD
+exit=0
+stdout:
+4d92831bef4cac651a1322ca4eda361e2eb8239d
+
+amendment publication commit: 04cc1a41
+command: git rev-parse 04cc1a41
+exit=0
+stdout:
+04cc1a41391b3db7c2501fa6e9bae88247ebbee5
+
+command: git log --oneline 69ab0837572e11c0ce23dd4b760a3300e4ea6153..4d92831bef4cac651a1322ca4eda361e2eb8239d -- lane-evidence
+exit=0
+stdout:
+4d92831b lane-evidence(devin-coach): publish flash 13 â€” first binding run honest FAIL and hallucinated-fixture catch
+ef4e628f security-reviewer: environment-attestation emitter independent review PASS with observations
+21185b9a lane-evidence(alva): binding run artifact integrity â€” journal chain PASS 16/16, harness drift + Windows provenance gap confirmed
+44c9b900 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T10:05:49.012Z
+4fb4b338 lane-evidence(viktor): cycle-45 â€” binding run 2b470085 artifact verification complete, honest FAIL 49
+378c1068 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T10:00:37.478Z
+ed480da3 atlas: binding run closure record â€” first end-to-end execution complete
+8eca915e atlas: binding RC run package at pin 4d5fb191 â€” run 2b470085 complete with honest validator FAIL
+89d6e3ac Record Dana CO06 completion heartbeat
+4a227f43 arsen disclosure: colon filename incident â€” detected, corrected, tip verified clean
+e607b4ef arsen fix: rename malformed heartbeat filename (colons are Windows-illegal)
+04cc1a41 lane-evidence(product-engineer): amend re-landing plan to revision-first doctrine
+99d688ec lane-evidence(metric): heartbeat â€” binding hold, attestation gap
+0545afd3 Merge lane-evidence(code-reaper): regenerate postpin refcount inputs
+f51b8c2e Merge lane-evidence(code-reaper): regenerate postpin refcount inputs
+1d90754c arsen heartbeat â€” binding hold at attestation gap, closure in flight
+a3e9cc32 lane-evidence(code-reaper): regenerate postpin refcount inputs
+2dabf42f lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:55:25.237Z
+a4044860 lane-evidence(avatar): binding run hold heartbeat
+e431cc17 Add Dana CO06 health and evidence verification
+9da43de4 atlas: environment-attestation emitter â€” closes structural gap (binding blocker)
+9e0da54b lane-evidence(ci-doctor): propose pooled CLI exit cleanup
+05432fbf lane-evidence(ariel): heartbeat â€” binding run hold, attestation gap absorbed
+2fa7d272 release-tester: environment-attestation emitter design input â€” fail-closed source bindings for blocker adjudication
+8c9b8726 lane-evidence(arman): claim attestation emitter analysis
+0bf19367 lane-evidence(latency-optimizer): performance scan-rewrite semantic-equivalence validation
+ef1feea0 lane-evidence(pr-shepherd): GM-R3 permanent restriction; binding run holding
+f1db30f5 lane-evidence(alva): CIG-004 adjudication input â€” merge-bubble reconstruction artifact, gate correct at push time
+189c91f3 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:50:08.343Z
+7b004b3c atlas: blocker escalation â€” environment-attestation emitter absent; binding run holds at member production
+c6eae1ef lane-evidence(arman): binding witness impact assessment
+831850ea angel: CIG-004 materiality bounded â€” pin basis unaffected, adjudication refinement added; GM-R3 permanent-restriction convergence verified
+9b86fb58 Merge lane-evidence(code-reaper): claim postpin refcount regeneration
+51176709 Merge lane-evidence(code-reaper): claim postpin refcount regeneration
+7bf7d086 docs(technical-writer): correct signature status synchronization semantics
+d75fbfd9 lane-evidence(code-reaper): claim postpin refcount regeneration
+73076a6d lane-evidence(cto): GM-R3 construction class closed (unsatisfiable), CIG-004 adjudicated gate-defect certification-immaterial
+94c1783f lane-evidence(gino): heartbeat â€” binding run in flight, relanding queue plan under review
+99786a10 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:44:56.151Z
+739244b8 lane-evidence(pat): V5 conformance delta 41 â€” binding run executing at pin, CIG-004 + GM-R3-v3 FAILs correctly routed to adjudication
+2d0432d2 lane-evidence(devin-coach): publish flash 12 â€” CIG-004 merge-bubble adjudication input
+6a4a1052 lane-evidence(qa-engineer): review G1 probe v0.8 machine consumability
+c179a64b Merge lane-evidence(code-reaper): publish postpin mechanical inventory
+0b7c4143 lane-evidence(code-reaper): publish postpin mechanical inventory
+
+command: git diff --name-only 69ab0837572e11c0ce23dd4b760a3300e4ea6153..4d92831bef4cac651a1322ca4eda361e2eb8239d -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+
+command: git log --oneline 4d92831bef4cac651a1322ca4eda361e2eb8239d..ff61b0abeafdf75319b70879e9380e04221d6ecd -- lane-evidence
+exit=0
+stdout:
+ff61b0ab lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T10:11:09.975Z
+844cb69c angel: binding run 1 corroboration â€” provenance-restriction FLAG confirmed by direct measurement, hallucinated-fixture significance, re-run requirements consolidated
+5b8db349 lane-evidence(gino): heartbeat â€” binding run 2b470085 complete, honest FAIL 49
+68855061 lane-evidence(ariel): heartbeat â€” binding honest FAIL absorbed, rerun prep complete
+bb674923 lane-evidence(pat): V5 conformance delta 42 â€” binding run 2b470085 complete, honest FAIL 49 enumerated, hallucinated-fixture catch, GM-R3 class closed
+
+command: git diff --name-only 4d92831bef4cac651a1322ca4eda361e2eb8239d..ff61b0abeafdf75319b70879e9380e04221d6ecd -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+
+command: git diff --name-only 04cc1a41^ 04cc1a41 -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+
+command: git ls-tree -r --name-only 4d92831bef4cac651a1322ca4eda361e2eb8239d -- lib/contracts/canonical-json.ts lib/contracts/canonical-artifacts.ts lib/contracts/canonical-artifact-store.ts lib/contracts/completion-facts.ts lib/actions/canonical-contract-artifacts.ts
+exit=0
+
+scan interpretation: lane-evidence canon since the prior Compliance publication was scanned for the product-engineer revision-first amendment, binding RC closure and 49-finding validator FAIL, GM-R3 unsatisfiability adjudication, CIG-004 certification-immaterial adjudication, alva/angel/devin-coach corroboration of harness drift, hallucinated-fixture risk, Windows provenance witness gaps, security review of the environment-attestation emitter, and routine fleet health evidence. No artifact superseded the compliance two-track legal/canon mission or authorized product-canon re-landing.
+product remediation posture: historical remediation source files remain absent at the reviewed integration head. The amendment is queue-plan evidence only and does not implement remediation. The amendment materially absorbs Compliance revision-first doctrine but the operative artifact is malformed UTF-8 and still lacks exact per-unit probe mapping.
+binding-run posture: the first binding RC run completed with an honest validator FAIL. That outcome does not authorize re-landing and instead reinforces machine-produced evidence, immutable harness pinning, exact provenance witnessing, and fresh post-run validation requirements.
+legal-package posture: legal redline/document regeneration remains prohibited pending authorized remediation landing, Compliance verification probes flipping at the remediated tip, Viktor adversarial review, and applicable legal/CTO authorization.

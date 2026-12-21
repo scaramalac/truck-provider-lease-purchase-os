@@ -1,0 +1,126 @@
+{
+  "before": {
+    "hist": {
+      "medianMs": 5844.1,
+      "hits": 40839,
+      "samples": [
+        5333.1,
+        5628.5,
+        5844.1,
+        6104.9,
+        6222.9
+      ],
+      "planNodes": [
+        "Limit rows=100 hits=40839",
+        "  Sort rows=100 hits=40839",
+        "    Nested Loop rows=20000 hits=40839",
+        "      Nested Loop rows=20000 hits=40768",
+        "        Seq Scan equipment_history_events rows=20000 hits=40625",
+        "          Seq Scan equipment_assignments rows=0 hits=0",
+        "        Materialize rows=35 hits=143",
+        "          Seq Scan equipment_units rows=70 hits=143",
+        "            Seq Scan equipment_assignments rows=0 hits=0",
+        "            Bitmap Heap Scan equipment_assignments rows=0 hits=0",
+        "              Bitmap Index Scan via no_overlapping_equipment_assignments rows=0 hits=0",
+        "      Materialize rows=18 hits=71",
+        "        Seq Scan contractors rows=35 hits=71"
+      ]
+    },
+    "assign": {
+      "medianMs": 7685.2,
+      "hits": 16700,
+      "samples": [
+        6392.9,
+        6701.4,
+        7685.2,
+        8049.4,
+        8446
+      ],
+      "planNodes": [
+        "Limit rows=100 hits=16700",
+        "  Sort rows=100 hits=16700",
+        "    Hash Join rows=8070 hits=16700",
+        "      Nested Loop rows=8070 hits=16622",
+        "        Seq Scan equipment_assignments rows=8070 hits=16342",
+        "        Memoize rows=1 hits=280",
+        "          Index Scan equipment_units via equipment_units_id_organization_id_key rows=1 hits=280",
+        "            Bitmap Heap Scan equipment_assignments rows=0 hits=0",
+        "              Bitmap Index Scan via equipment_assignments_equipment_dates rows=0 hits=0",
+        "            Index Scan equipment_assignments via no_overlapping_equipment_assignments rows=0 hits=0",
+        "      Hash rows=38 hits=78",
+        "        Seq Scan contractors rows=38 hits=78"
+      ]
+    },
+    "histRows": {
+      "hash": "46e15ea953895641",
+      "count": 100
+    },
+    "assignRows": {
+      "hash": "1f2f005cc15524dc",
+      "count": 100
+    }
+  },
+  "after": {
+    "hist": {
+      "medianMs": 293.9,
+      "hits": 426,
+      "samples": [
+        239.3,
+        269.2,
+        293.9,
+        361.2,
+        404.1
+      ],
+      "planNodes": [
+        "Limit rows=100 hits=426",
+        "  Nested Loop rows=100 hits=426",
+        "    Nested Loop rows=100 hits=355",
+        "      Index Scan equipment_history_events via equipment_history_events_org_occurred_idx rows=100 hits=212",
+        "        Seq Scan equipment_assignments rows=0 hits=0",
+        "      Materialize rows=37 hits=143",
+        "        Seq Scan equipment_units rows=70 hits=143",
+        "          Seq Scan equipment_assignments rows=0 hits=0",
+        "          Bitmap Heap Scan equipment_assignments rows=0 hits=0",
+        "            Bitmap Index Scan via no_overlapping_equipment_assignments rows=0 hits=0",
+        "    Materialize rows=19 hits=71",
+        "      Seq Scan contractors rows=35 hits=71"
+      ]
+    },
+    "assign": {
+      "medianMs": 527,
+      "hits": 557,
+      "samples": [
+        129.3,
+        248.9,
+        527,
+        575.1,
+        618.8
+      ],
+      "planNodes": [
+        "Limit rows=100 hits=557",
+        "  Nested Loop rows=100 hits=557",
+        "    Nested Loop rows=100 hits=486",
+        "      Index Scan equipment_assignments via equipment_assignments_org_assigned_idx rows=100 hits=206",
+        "      Memoize rows=1 hits=280",
+        "        Index Scan equipment_units via equipment_units_id_organization_id_key rows=1 hits=280",
+        "          Bitmap Heap Scan equipment_assignments rows=0 hits=0",
+        "            Bitmap Index Scan via equipment_assignments_equipment_dates rows=0 hits=0",
+        "          Index Scan equipment_assignments via no_overlapping_equipment_assignments rows=0 hits=0",
+        "    Materialize rows=18 hits=71",
+        "      Seq Scan contractors rows=35 hits=71"
+      ]
+    },
+    "histRows": {
+      "hash": "46e15ea953895641",
+      "count": 100
+    },
+    "assignRows": {
+      "hash": "1f2f005cc15524dc",
+      "count": 100
+    }
+  },
+  "equivalence": {
+    "hist": "EXACT-multiset",
+    "assign": "EXACT-multiset"
+  }
+}

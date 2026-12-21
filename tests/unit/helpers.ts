@@ -1,6 +1,7 @@
 import '../load-env-helper';
-import { randomBytes } from 'node:crypto';
+import type { PoolClient } from 'pg'; import { randomBytes } from 'node:crypto';
 import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 
 export function suffix() {
   return randomBytes(4).toString('hex');
@@ -15,8 +16,8 @@ export async function firstOrganization() {
 }
 
 export async function firstUser() {
-  return systemDb(async (db) => {
-    const result = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`);
+  return migrationFixtureDb(async (db) => {
+    const result = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid' limit 1`);
     if (!result.rows[0]) throw new Error('seed user missing');
     return result.rows[0].id;
   });
@@ -28,6 +29,17 @@ export async function firstContractor(organizationId: string) {
     if (!result.rows[0]) throw new Error('seed contractor missing');
     return result.rows[0].id;
   });
+}
+
+
+export async function createIsolatedContractor(db: PoolClient, organizationId: string, tag: string, label: string, portalUserId: string) {
+    const contractor = await db.query<{ id: string }>(
+      `insert into contractors(organization_id,legal_name,status,activated_at,synthetic) values($1,$2,'active',now(),true) returning id`,
+      [organizationId, `Synthetic ${label} isolation ${tag}`]
+    );
+    const contractorId = contractor.rows[0]!.id;
+    await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, contractorId, portalUserId]);
+    return contractorId;
 }
 
 export function hash64(value: string) {

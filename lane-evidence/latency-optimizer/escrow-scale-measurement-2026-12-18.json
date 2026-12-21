@@ -1,0 +1,107 @@
+{
+  "results": {
+    "accounts": {
+      "management": {
+        "medianMs": 8682.6,
+        "hits": 56551,
+        "samples": [
+          5915,
+          7917.3,
+          8682.6,
+          11161.5,
+          14139.4
+        ]
+      },
+      "owner": {
+        "medianMs": 528.9,
+        "hits": 568,
+        "samples": [
+          233.5,
+          335.5,
+          528.9,
+          569.1,
+          1086.9
+        ]
+      },
+      "rlsMultiplier": 16.4
+    },
+    "transactions": {
+      "management": {
+        "medianMs": 308.9,
+        "hits": 1113,
+        "samples": [
+          169.8,
+          300.4,
+          308.9,
+          351.8,
+          861.9
+        ]
+      },
+      "owner": {
+        "medianMs": 11,
+        "hits": 439,
+        "samples": [
+          3.8,
+          7.7,
+          11,
+          20.5,
+          53.8
+        ]
+      },
+      "rlsMultiplier": 28
+    },
+    "periods": {
+      "management": {
+        "medianMs": 56.2,
+        "hits": 32,
+        "samples": [
+          14.8,
+          40.5,
+          56.2,
+          61.9,
+          80.2
+        ]
+      },
+      "owner": {
+        "medianMs": 0.5,
+        "hits": 10,
+        "samples": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          8.8
+        ]
+      },
+      "rlsMultiplier": 111.4
+    },
+    "accountsPlan": [
+      "Sort rows=76 hits=56551",
+      "  Aggregate rows=76 hits=56551",
+      "    Incremental Sort rows=27615 hits=56551",
+      "      Nested Loop rows=27615 hits=56551",
+      "        Nested Loop rows=76 hits=332",
+      "          Index Scan escrow_accounts via escrow_accounts_pkey rows=76 hits=180",
+      "          Memoize rows=1 hits=152",
+      "            Index Scan contractors via contractors_org_id_idx rows=1 hits=152",
+      "        Index Scan escrow_transactions via escrow_transactions_escrow_account_id_sequence_number_key rows=363 hits=56219",
+      "          Index Scan escrow_accounts via escrow_accounts_organization_id_contractor_id_account_type_key rows=0 hits=0"
+    ],
+    "transactionsPlan": [
+      "Limit rows=200 hits=1113",
+      "  Incremental Sort rows=200 hits=1113",
+      "    Nested Loop rows=223 hits=1113",
+      "      Nested Loop rows=223 hits=961",
+      "        Index Scan escrow_transactions via escrow_transactions_org_date_idx rows=223 hits=657",
+      "          Index Scan escrow_accounts via escrow_accounts_organization_id_contractor_id_account_type_key rows=0 hits=0",
+      "        Memoize rows=1 hits=304",
+      "          Index Scan escrow_accounts via escrow_accounts_id_organization_id_key rows=1 hits=304",
+      "      Memoize rows=1 hits=152",
+      "        Index Scan contractors via contractors_org_id_idx rows=1 hits=152"
+    ]
+  },
+  "scale": {
+    "a": 76,
+    "t": 27615
+  }
+}

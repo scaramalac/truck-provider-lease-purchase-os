@@ -1,0 +1,92 @@
+{
+ "artifactType": "environment-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-19T06:19:44.288Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "baseUrl": "http://127.0.0.1:41100",
+ "nodeVersion": "v24.22.3",
+ "platform": "linux/x64",
+ "buildId": "HYgEZMNvpKIGVwBMIlao8",
+ "serverStartedAt": "2026-12-19T06:19:43.245Z",
+ "readinessStatus": 200,
+ "controlledCredentialsPresent": {
+  "DATABASE_URL_SYSTEM": false,
+  "MIGRATION_DATABASE_URL": false
+ },
+ "negativeStartupProbesPassed": true,
+ "fieldProvenance": {
+  "commitSha": "git rev-parse HEAD in emitting checkout via explicit sha256-pinned --git executable, equality with --pin enforced",
+  "buildId": ".next/BUILD_ID re-read live in emitting checkout; exact equality with launcher artifact enforced — never transcription",
+  "serverStartedAt": "transcribed from launcher server.spawnedAt after ordering/freshness validation — machine-recorded at spawn by the server parent",
+  "readinessStatus": "live GET http://127.0.0.1:41100/login at emission time, against the socket-ownership-bound server identity",
+  "controlledCredentialsPresent": "recomputed from launcher spawn-env per-key construction evidence with internal consistency enforced",
+  "negativeStartupProbesPassed": "full 2x2 matrix machine-validated from launcher same-run execution of the pin-tree probe — never the self-asserted summary",
+  "baseUrl": "transcribed from launcher attestation after exact socket-ownership binding — the launcher-recorded pid itself owns the listener socket on the exact host/port, exact equality, no family relaxation"
+ },
+ "serverIdentityCorroboration": {
+  "pid": 22670,
+  "socketOwnerPid": 22670,
+  "socketOwnershipBinding": "listener socket owned by exactly the launcher-recorded pid — measured via explicit inspection executables; no family relaxation exists",
+  "exactPidEquality": true,
+  "socketOwnerCreationTime": {
+   "processCreatedAt": "2026-12-19T06:19:43.060Z",
+   "spawnedAt": "2026-12-19T06:19:43.245Z",
+   "deltaMs": -185,
+   "consistentWithLauncherSpawn": true
+  },
+  "processIdentityEvidence": {
+   "method": "posix-exe-environ-corroboration",
+   "exeLinkBindsLauncherNodeCanonical": true,
+   "controlledKeysAbsentInExecEnvironment": true,
+   "telemetryMarkerPresentInExecEnvironment": true,
+   "operatorSetEnvKeysPresentInExecEnvironment": [
+    "APP_ENV",
+    "AUTH_SECRET",
+    "DATABASE_URL",
+    "DATABASE_URL_ANONYMOUS",
+    "DATABASE_URL_CONTRACTOR",
+    "DATABASE_URL_MANAGEMENT"
+   ],
+   "nodeEnvProductionVerifiedInExecEnvironment": true,
+   "nonSecretOperationalValuesExactMatch": [
+    "APP_ENV"
+   ],
+   "commObserved": "next-server (v1",
+   "semantics": "proc_pid_environ(5): /proc/pid/environ is the INITIAL exec-time environment — post-exec mutation is not reflected here and this measurement never claims otherwise. it corroborates that the process was EXEC-ed with the launcher-constructed environment. post-exec dotenv reintroduction is closed by the independent launcher dotenv gate (WIT-F3 immediate pre-spawn measurement), not by this measurement",
+   "note": "environ content never recorded — presence/absence booleans only; the self-rename cannot touch the exec-time environ region",
+   "cwdIsMutableCurrentState": true,
+   "checkoutAnchorMethod": "posix-cwd-canonical-exact-equality"
+  },
+  "checkoutAnchored": true,
+  "verifiedAt": "2026-12-19T06:19:44.288Z"
+ },
+ "freshnessEvidence": {
+  "spawnedAt": "2026-12-19T06:19:43.245Z",
+  "probesExecutedAt": "2026-12-19T06:19:43.242Z",
+  "emittedAt": "2026-12-19T06:19:44.288Z",
+  "spawnAgeMinutesAtEmission": 0.02,
+  "maxAgeMinutes": 240
+ },
+ "sourceEvidence": {
+  "launcherAttestationPath": "launcher.json",
+  "launcherAttestationSha256": "739ff79fdb7070455cd97c4be4f589bbec5bc1fc07045de31d61fa346cecfb94",
+  "launcherAttestationByteLength": 4984
+ },
+ "toolProvenance": {
+  "git": {
+   "path": "/usr/bin/git",
+   "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+  },
+  "processInspection": {
+   "path": "/usr/bin/ss",
+   "sha256": "a6a9249ec45d1b80117665bf0fc86d75e6c1e843cb51ebcb5ac0cdf95a44ce69"
+  },
+  "getconf": {
+   "path": "/usr/bin/getconf",
+   "sha256": "8c9b5892f4154c6b3c363c3615b33bd865b375850c304b3d96512b88203225c3"
+  },
+  "measuredClockTicksPerSecond": 100
+ }
+}

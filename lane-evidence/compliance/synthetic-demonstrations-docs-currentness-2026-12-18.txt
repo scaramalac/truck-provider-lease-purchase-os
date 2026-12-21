@@ -1,0 +1,254 @@
+# Compliance synthetic-demonstrations documentation canon-review currentness evidence
+generated_utc: 2026-12-18
+reviewed_integration_head: db606a350959892e6cd26c7733011185775a4413
+
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 9cb36d7440e9cb0937c4105e2aaf7853ac942976
+9cb36d7440e9cb0937c4105e2aaf7853ac942976
+1a4944f24c8073f6897758096c5f29aa8bf5a2ba
+docs(technical-writer): correct synthetic demonstration precision semantics
+# exit_code=0
+
+## reviewed commit name-status
+  $ git diff-tree --no-commit-id --name-status -r 9cb36d7440e9cb0937c4105e2aaf7853ac942976
+M	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+M	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+A	lane-evidence/technical-writer/synthetic-demonstrations-precision-repair-2026-12-18.md
+# exit_code=0
+
+## controlled-surface drift check
+  $ git diff --name-only 9cb36d7440e9cb0937c4105e2aaf7853ac942976..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## P11-034 row persistence check
+  $ python -c "import csv; rows=list(csv.DictReader(open('docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv',encoding='utf-8'))); r=next(x for x in rows if x['requirement_id']=='P11-034'); print(r['phase12_classification'],r['release_candidate_blocker'],len(r['implementation_location']))"
+Partially implemented yes 1573
+# exit_code=0
+
+## browser preparation action exact selection shape
+  $ python -c "from pathlib import Path; s=Path('lib/actions/legal-workflow.ts').read_text(); a=s.index('export async function prepareSyntheticSigningPackageAction'); b=s.index('export async function beginSyntheticSigningAction',a); x=s[a:b]; print('has_generated_filter=', 'rdi.generated_document_id is not null' in x); print('has_awaiting_internal_approval=', 'awaiting_internal_approval' in x); print('has_tp_lp_001_restriction=', 'TP-LP-001' in x); print('passes_documentIds_array=', 'documentInstanceIds: documentIds' in x)"
+has_generated_filter= True
+has_awaiting_internal_approval= True
+has_tp_lp_001_restriction= False
+passes_documentIds_array= True
+# exit_code=0
+
+## index/worktree newline provenance
+  $ git ls-files --eol docs/PHASE11_REQUIREMENTS_TRACEABILITY.md docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv lane-evidence/technical-writer/synthetic-demonstrations-precision-repair-2026-12-18.md
+i/lf    w/crlf  attr/                 	docs/PHASE11_REQUIREMENTS_TRACEABILITY.md
+i/crlf  w/crlf  attr/                 	docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv
+i/lf    w/crlf  attr/                 	lane-evidence/technical-writer/synthetic-demonstrations-precision-repair-2026-12-18.md
+# exit_code=0
+
+## compact canon probe
+  $ python lane-evidence/compliance/probe-synthetic-demonstrations-docs-review.py
+synthetic-demonstrations documentation canon compact probe
+checks_passed=66/66
+# exit_code=0
+
+## static envelope-selection reproduction output
+$ npx tsx lane-evidence/dana/synthetic-demonstration-envelope-selection-analysis.ts
+{
+  "generatedUtc": "2026-12-19T05:29:10.259Z",
+  "gitHead": "db606a350959892e6cd26c7733011185775a4413",
+  "purpose": "Static lower-bound analysis of which generated B_STANDARD accelerated-fixture documents satisfy prepareSyntheticSigningPackageAction selection filters.",
+  "selectedGeneratedDocumentCount": 29,
+  "prepareCandidateCount": 24,
+  "prepareCandidates": [
+    {
+      "documentId": "TP-LP-001",
+      "slug": "independent-contractor-operating-agreement",
+      "requiredStatus": "required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-002",
+      "slug": "equipment-lease-part-376-addendum",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-003",
+      "slug": "lease-purchase-agreement",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-005",
+      "slug": "equipment-schedule",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-032",
+      "slug": "equipment-purchase-financial-disclosure",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "conditional",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-006",
+      "slug": "compensation-accessorial-addendum",
+      "requiredStatus": "required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-007",
+      "slug": "settlement-deduction-chargeback-authorization",
+      "requiredStatus": "required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-008",
+      "slug": "maintenance-reserve-agreement",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-010",
+      "slug": "security-escrow-agreement",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-013",
+      "slug": "trailer-interchange-lease-addendum",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-021",
+      "slug": "driver-facing-total-cost-disclosure",
+      "requiredStatus": "required",
+      "signatureRequirement": "conditional",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-022",
+      "slug": "business-training-acknowledgment",
+      "requiredStatus": "required",
+      "signatureRequirement": "conditional",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-026",
+      "slug": "illinois-compliance-structural-addendum",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-027",
+      "slug": "independent-contractor-1099-onboarding-certification",
+      "requiredStatus": "required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-028",
+      "slug": "equipment-group-tri-party-lease-consent",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-030",
+      "slug": "part-376-schedule-a-operating-cost-allocation",
+      "requiredStatus": "required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-031",
+      "slug": "trailer-program-selection-cost-disclosure",
+      "requiredStatus": "required",
+      "signatureRequirement": "conditional",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-036",
+      "slug": "optional-services-election-disclosure",
+      "requiredStatus": "required",
+      "signatureRequirement": "conditional",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-038",
+      "slug": "equipment-purchase-agreement",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-039",
+      "slug": "equipment-financing-cost-payment-disclosure",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "conditional",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-040",
+      "slug": "contractor-equipment-financing-election-acknowledgment",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-042",
+      "slug": "startup-deferral-confirmation",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-043",
+      "slug": "preventive-maintenance-schedule",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    },
+    {
+      "documentId": "TP-LP-048",
+      "slug": "related-party-disclosure-attachment",
+      "requiredStatus": "conditionally_required",
+      "signatureRequirement": "required",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel"
+    }
+  ],
+  "conclusion": "The browser preparation action is not accurately described as a single-document envelope path for this fixture."
+}
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+$ npx vitest run tests/unit/phase11-legal-manifest.test.ts tests/unit/phase12-traceability.test.ts
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/compliance
+
+
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+   Start at  21:34:28
+   Duration  641ms (import 61%, tests 21%, transform 14%, worker 4%)
+
+vitest_exit=0
+$ npx tsx scripts/validate-phase12-traceability.ts
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+phase12_exit=0
+$ node scripts/sync-migration-list.mjs --check
+sync-migration-list: dynamic reconciliation conformant (244 migrations)
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+migration_list_exit=0
+
+## structural validator
+$ python lane-evidence/compliance/validate-synthetic-demonstrations-docs-review.py
+validation ok: synthetic-demonstrations-docs-review errors=0 required_needles=107

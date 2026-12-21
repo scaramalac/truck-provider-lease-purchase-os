@@ -1,0 +1,36 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "startedAt": "2026-12-16T07:41:17.260Z",
+  "assertions": {
+    "settlement-duplicate-freight-rejection": {
+      "url": "http://127.0.0.1:3120/settlements?error=duplicate-freight",
+      "bodyTextLength": 14213
+    },
+    "settlement-duplicate-freight-rejection-refresh": {
+      "url": "http://127.0.0.1:3120/settlements?error=duplicate-freight",
+      "bodyTextLength": 14309
+    },
+    "duplicateFreightRejection": {
+      "externalRecordId": "PE-AUDIT-1797403032673",
+      "duplicateErrorInUrl": true,
+      "friendlyBannerVisible": true,
+      "initialCaptureBannerVisible": false,
+      "applicationErrorVisible": false,
+      "duplicateRowCountVisible": 1
+    }
+  },
+  "steps": {
+    "duplicate-freight-rejection": {
+      "ok": true,
+      "detail": {
+        "externalRecordId": "PE-AUDIT-1797403032673",
+        "duplicateErrorInUrl": true,
+        "friendlyBannerVisible": true,
+        "initialCaptureBannerVisible": false,
+        "applicationErrorVisible": false,
+        "duplicateRowCountVisible": 1
+      },
+      "at": "2026-12-16T07:41:47.446Z"
+    }
+  }
+}

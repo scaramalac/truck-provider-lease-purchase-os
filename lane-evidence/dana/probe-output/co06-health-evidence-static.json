@@ -1,0 +1,668 @@
+{
+  "generatedUtc": "2026-12-18T09:45:16.187Z",
+  "gitHead": "400bfb2a157ba8d2c0b5a7b5055c241a070762f9",
+  "limitation": "static literal/regex/co-occurrence scan only; zero-hit vocabulary is an evidence gap, not proof that no differently named capability exists; docs hits are design/plan evidence, not executed implementation evidence; DB/live/browser/API behavior not executed",
+  "scanned": {
+    "productFileCount": 680,
+    "docsFileCount": 93
+  },
+  "canonicalNeedleHitCounts": {
+    "product": {
+      "business health index": 0,
+      "business_health_index": 0,
+      "health index": 0,
+      "71.95": 0,
+      "approximately 72": 0,
+      "internal repair transfer": 0,
+      "intercompany elimination": 0,
+      "eliminate the revenue": 0,
+      "eliminated revenue": 0,
+      "eliminated expense": 0,
+      "revenue stage": 0,
+      "recognized revenue": 0,
+      "recognized versus cash": 0,
+      "cash receipts": 0,
+      "fuel cost missing": 0,
+      "labor cost missing": 0,
+      "incomplete net margin": 0,
+      "stale state": 0,
+      "source lag": 0,
+      "data lag": 0,
+      "evidence drawer": 0,
+      "export equality": 0,
+      "drill-through export equality": 0,
+      "ingestion freshness": 0,
+      "analytics queue": 0,
+      "repeat-safe reprocessing": 0,
+      "financial calculation version provenance": 0,
+      "tenant-scoped AI quotas": 0,
+      "tabletop exercise": 0,
+      "ransomware": 0,
+      "legal injunction": 0,
+      "eligibility failure": 0,
+      "adverse action": 11,
+      "duplicate payment": 2,
+      "ELD outage": 0,
+      "FMCSA API outage": 0,
+      "billing outage": 0,
+      "audit evidence gap": 0
+    },
+    "docs": {
+      "business health index": 0,
+      "business_health_index": 0,
+      "health index": 0,
+      "71.95": 0,
+      "approximately 72": 0,
+      "internal repair transfer": 0,
+      "intercompany elimination": 0,
+      "eliminate the revenue": 0,
+      "eliminated revenue": 0,
+      "eliminated expense": 0,
+      "revenue stage": 0,
+      "recognized revenue": 0,
+      "recognized versus cash": 0,
+      "cash receipts": 0,
+      "fuel cost missing": 0,
+      "labor cost missing": 0,
+      "incomplete net margin": 0,
+      "stale state": 0,
+      "source lag": 0,
+      "data lag": 0,
+      "evidence drawer": 0,
+      "export equality": 0,
+      "drill-through export equality": 0,
+      "ingestion freshness": 0,
+      "analytics queue": 0,
+      "repeat-safe reprocessing": 0,
+      "financial calculation version provenance": 0,
+      "tenant-scoped AI quotas": 0,
+      "tabletop exercise": 0,
+      "ransomware": 2,
+      "legal injunction": 0,
+      "eligibility failure": 0,
+      "adverse action": 8,
+      "duplicate payment": 0,
+      "ELD outage": 0,
+      "FMCSA API outage": 0,
+      "billing outage": 0,
+      "audit evidence gap": 0
+    }
+  },
+  "canonicalNeedleHitFiles": {
+    "product": {
+      "business health index": [],
+      "business_health_index": [],
+      "health index": [],
+      "71.95": [],
+      "approximately 72": [],
+      "internal repair transfer": [],
+      "intercompany elimination": [],
+      "eliminate the revenue": [],
+      "eliminated revenue": [],
+      "eliminated expense": [],
+      "revenue stage": [],
+      "recognized revenue": [],
+      "recognized versus cash": [],
+      "cash receipts": [],
+      "fuel cost missing": [],
+      "labor cost missing": [],
+      "incomplete net margin": [],
+      "stale state": [],
+      "source lag": [],
+      "data lag": [],
+      "evidence drawer": [],
+      "export equality": [],
+      "drill-through export equality": [],
+      "ingestion freshness": [],
+      "analytics queue": [],
+      "repeat-safe reprocessing": [],
+      "financial calculation version provenance": [],
+      "tenant-scoped AI quotas": [],
+      "tabletop exercise": [],
+      "ransomware": [],
+      "legal injunction": [],
+      "eligibility failure": [],
+      "adverse action": [
+        "app/(authenticated)/performance/analytics/page.tsx",
+        "app/(authenticated)/performance/page.tsx",
+        "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "app/api/portal/performance-report.pdf/route.ts",
+        "app/portal/performance/page.tsx",
+        "lib/performance/reports.ts",
+        "lib/performance/scoring.ts",
+        "scripts/performance-seed.ts",
+        "tests/e2e/performance-intelligence.spec.ts",
+        "tests/unit/performance-analytics.test.ts"
+      ],
+      "duplicate payment": [
+        "app/(authenticated)/ownership-progress/page.tsx",
+        "tests/unit/escrow-interest-concurrency.test.ts"
+      ],
+      "ELD outage": [],
+      "FMCSA API outage": [],
+      "billing outage": [],
+      "audit evidence gap": []
+    },
+    "docs": {
+      "business health index": [],
+      "business_health_index": [],
+      "health index": [],
+      "71.95": [],
+      "approximately 72": [],
+      "internal repair transfer": [],
+      "intercompany elimination": [],
+      "eliminate the revenue": [],
+      "eliminated revenue": [],
+      "eliminated expense": [],
+      "revenue stage": [],
+      "recognized revenue": [],
+      "recognized versus cash": [],
+      "cash receipts": [],
+      "fuel cost missing": [],
+      "labor cost missing": [],
+      "incomplete net margin": [],
+      "stale state": [],
+      "source lag": [],
+      "data lag": [],
+      "evidence drawer": [],
+      "export equality": [],
+      "drill-through export equality": [],
+      "ingestion freshness": [],
+      "analytics queue": [],
+      "repeat-safe reprocessing": [],
+      "financial calculation version provenance": [],
+      "tenant-scoped AI quotas": [],
+      "tabletop exercise": [],
+      "ransomware": [
+        "docs/INCIDENT_RESPONSE.md",
+        "docs/phase13-production-infrastructure-spec.md"
+      ],
+      "legal injunction": [],
+      "eligibility failure": [],
+      "adverse action": [
+        "docs/PHASE10_ALGORITHM_LIMITATIONS_CALIBRATION.md",
+        "docs/PHASE10_ARCHITECTURE.md",
+        "docs/PHASE10_INTEGRATION_REQUIREMENTS.md",
+        "docs/PHASE10_LEGAL_PRIVACY_REGISTER.md",
+        "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/phase11-execution-gate-uat-scripts.md",
+        "docs/ui-inventory/ROUTE_INVENTORY.md"
+      ],
+      "duplicate payment": [],
+      "ELD outage": [],
+      "FMCSA API outage": [],
+      "billing outage": [],
+      "audit evidence gap": []
+    }
+  },
+  "canonicalRegexHitFiles": {
+    "product": {
+      "canonicalBusinessHealthWeightTuple": [],
+      "intercompanyThousandFixture": [],
+      "revenueCashBridge": [],
+      "exportUiApiEquality": [
+        "app/(authenticated)/reports/page.tsx",
+        "lib/actions/ancillary.ts",
+        "lib/actions/escrow.ts",
+        "lib/actions/settlements.ts",
+        "lib/finance/equipment-group.ts",
+        "lib/integrated-validation-manifest.ts",
+        "lib/integrations/contracts.ts",
+        "lib/integrations/mock-providers.ts",
+        "lib/legal-parity.ts",
+        "lib/operations/pilot-operations.ts",
+        "lib/rc-g24-uat-rollup.ts",
+        "scripts/assemble-rc-g24-uat-rollup.mjs",
+        "tests/unit/controlled-export-rate-count.test.ts",
+        "tests/unit/export-governance-wiring.test.ts",
+        "tests/unit/general-ledger-export.test.ts",
+        "tests/unit/phase12-traceability.test.ts"
+      ]
+    },
+    "docs": {
+      "canonicalBusinessHealthWeightTuple": [],
+      "intercompanyThousandFixture": [],
+      "revenueCashBridge": [],
+      "exportUiApiEquality": [
+        "docs/FINAL_TARGETED_RELEASE_CANDIDATE.md",
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+        "docs/REQUIREMENTS_TRACEABILITY.md",
+        "docs/scrub-inventory-scanner-spec.md"
+      ]
+    }
+  },
+  "cooccurrenceFiles": {
+    "product": {
+      "executiveConsolidationElimination": [],
+      "executiveKpiRevenueCashBridge": [
+        "app/(authenticated)/uat/page.tsx",
+        "scripts/release-candidate-audit.ts",
+        "scripts/seed.ts"
+      ],
+      "healthIndexImplementation": [],
+      "analyticsResilienceImplementation": [],
+      "evidenceUxImplementation": [
+        "app/(authenticated)/escrow-reserves/page.tsx",
+        "app/(authenticated)/operating-kpis/page.tsx",
+        "app/(authenticated)/uat/page.tsx",
+        "app/portal/page.tsx",
+        "app/portal/performance/page.tsx",
+        "db/migrations/0050_kpi_governance_workflow_notifications.sql",
+        "db/migrations/0098_performance_intelligence_foundation.sql",
+        "lib/actions/escrow.ts",
+        "lib/kpi.ts",
+        "lib/performance/scoring.ts",
+        "scripts/performance-seed.ts",
+        "scripts/seed.ts"
+      ],
+      "tabletopExecutionEvidence": []
+    },
+    "docs": {
+      "executiveConsolidationEliminationPlan": [],
+      "executiveKpiRevenueCashBridgePlan": [
+        "docs/REQUIREMENTS_TRACEABILITY.md"
+      ],
+      "healthIndexDesign": [
+        "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"
+      ],
+      "analyticsResiliencePlan": [],
+      "evidenceUxPlan": [
+        "docs/FINANCIAL_ANALYTICS.md",
+        "docs/PHASE10_ARCHITECTURE.md",
+        "docs/phase18-bi-saas-architecture-spec.md",
+        "docs/ui-inventory/ROUTE_INVENTORY.md"
+      ],
+      "tabletopPlan": []
+    }
+  },
+  "expectedAdjacentSurfaces": {
+    "kpiMethodologyAndMissingData": [
+      {
+        "file": "lib/kpi.ts",
+        "exists": true,
+        "sha256": "4fa7b0e0a7c2d3c8dceb33ee7aa56a8304fcb6febb2bb1b1e27324e5a8367427",
+        "bytes": 32240,
+        "hits": {
+          "computeOperatingKpis": [
+            66,
+            291
+          ],
+          "insufficient_data": [
+            46,
+            50
+          ],
+          "dataQualityStatus": [
+            46,
+            69,
+            295,
+            304,
+            307,
+            329
+          ],
+          "sourceSummary": [
+            47,
+            68,
+            69,
+            304
+          ],
+          "median_weekly_contractor_net": [
+            138
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/(authenticated)/operating-kpis/page.tsx",
+        "exists": true,
+        "sha256": "a0bdd39c65463ba4cfe1c49ec81f5506459a13267fd92ceab886ccecd463968b",
+        "bytes": 13163,
+        "hits": {
+          "Missing data is shown as insufficient rather than zero": [
+            51
+          ],
+          "KPI methodology and source drill-down": [
+            75
+          ],
+          "insufficient data": [
+            18,
+            61,
+            72,
+            73,
+            80,
+            81,
+            82
+          ],
+          "synthetic measurement": [
+            73
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/kpi-governance.test.ts",
+        "exists": true,
+        "sha256": "4f7f4625b834c96cb2f4fcfa5a230474549ecb1b6609c71cba05db3531f26098",
+        "bytes": 6030,
+        "hits": {
+          "computes genuine missing-data states without substituting zero": [
+            9
+          ],
+          "insufficient_data": [
+            16,
+            23
+          ],
+          "requires evidence before governance verification": [
+            55
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/unit/kpi-operating-calculations.test.ts",
+        "exists": true,
+        "sha256": "c7eb9bfba94986272619d56be6e7795ca7d2244a62f01d806fc38e7834851347",
+        "bytes": 15082,
+        "hits": {
+          "calculates ownership, earnings, decline, deadhead, reserve, refund, and retention metrics": [
+            8
+          ],
+          "expense_record_complete": [
+            44,
+            50,
+            120
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "performanceEvidenceUx": [
+      {
+        "file": "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx",
+        "exists": true,
+        "sha256": "c1c5de6fe0aa7dda95da378504e686faad20873e4d4ebe2bc40804125e57389d",
+        "bytes": 24533,
+        "hits": {
+          "Metric-level calculation evidence": [
+            110
+          ],
+          "Exact numerator/denominator exposure": [
+            110
+          ],
+          "Calculation hash": [
+            93
+          ],
+          "missing/provisional; not treated as zero": [
+            99
+          ],
+          "Safety ceiling cannot be offset": [
+            92
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/(authenticated)/performance/analytics/page.tsx",
+        "exists": true,
+        "sha256": "32b476b7cddd7d55fa34dab4ce7ddf771d4b56f4680abe86c874a8e5cbbcdb25",
+        "bytes": 21847,
+        "hits": {
+          "Unavailable actual financial datasets": [
+            110
+          ],
+          "This is a forecast model, not realized profit": [
+            123
+          ],
+          "Association is not causation": [
+            105
+          ],
+          "human review required": [
+            145
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "lib/performance/reports.ts",
+        "exists": true,
+        "sha256": "4566614bd6f88db6ce2d5247593748e79ebc22a64f08b212a4f8a0f10aa78c9c",
+        "bytes": 7457,
+        "hits": {
+          "performanceRowsToCsv": [
+            8
+          ],
+          "performanceRowsToXlsx": [
+            16
+          ],
+          "performanceRowsToPdf": [
+            32
+          ],
+          "Additional rows omitted from PDF summary": [
+            59
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/api/reports/performance.csv/route.ts",
+        "exists": true,
+        "sha256": "e78fdf0365a14a99b230c6b7624721c1aa84a38a1914ea4803f9ee18587d433a",
+        "bytes": 2605,
+        "hits": {
+          "getPerformanceProfitabilityRows": [
+            6,
+            14
+          ],
+          "recordExportEvidence": [
+            4,
+            24
+          ],
+          "artifactHash": [
+            24
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/api/reports/performance.xlsx/route.ts",
+        "exists": true,
+        "sha256": "8c0332bfc5cda1edae16531007fb6a226ca35e3666984d7fe34654d40ec14f9f",
+        "bytes": 2689,
+        "hits": {
+          "getPerformanceProfitabilityRows": [
+            6,
+            14
+          ],
+          "recordExportEvidence": [
+            4,
+            24
+          ],
+          "artifactHash": [
+            24
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/api/reports/performance.pdf/route.ts",
+        "exists": true,
+        "sha256": "c85d6f06a8b7c918dd199b6b34a3c1122b1278d636e7563bff8ef96ef0901bf3",
+        "bytes": 2561,
+        "hits": {
+          "getPerformanceProfitabilityRows": [
+            5,
+            13
+          ],
+          "recordExportEvidence": [
+            3,
+            23
+          ],
+          "artifactHash": [
+            23
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "accessibilityAndResponsiveUx": [
+      {
+        "file": "tests/e2e/accessibility-management.spec.ts",
+        "exists": true,
+        "sha256": "f96f40d2b6131678f85377a301c7a2c0628cf4b4971d4bd6b7efb5a2726e4400",
+        "bytes": 4741,
+        "hits": {
+          "accessibility": [
+            43,
+            44,
+            45,
+            55,
+            89,
+            90
+          ],
+          "management": [
+            49,
+            77
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/e2e/mobile-accessibility.spec.ts",
+        "exists": true,
+        "sha256": "a685fff2c5306aa551f93c4ee3823f856e8562312d683ecc294015a131edbee6",
+        "bytes": 6094,
+        "hits": {
+          "mobile": [
+            13,
+            35,
+            64,
+            65,
+            86
+          ],
+          "accessibility": [
+            35,
+            39,
+            40,
+            59,
+            60,
+            90,
+            91
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "tests/e2e/responsive-matrix.spec.ts",
+        "exists": true,
+        "sha256": "aa3a730e68744dd5afe2713a7f68a11abac353c670423b3a517c3bd272ab7a0b",
+        "bytes": 7390,
+        "hits": {
+          "responsive": [
+            93,
+            107,
+            116
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "app/(authenticated)/performance/page.tsx",
+        "exists": true,
+        "sha256": "6ae378aa25683acf4b9cbcfa81ed89f05b4bd44024447df8ccab2e23a4da9704",
+        "bytes": 49811,
+        "hits": {
+          "color": [
+            7,
+            30,
+            31,
+            33,
+            273,
+            311,
+            328
+          ],
+          "aria": [
+            257,
+            284,
+            319
+          ],
+          "text": [
+            3,
+            4,
+            28,
+            79,
+            82,
+            83,
+            86,
+            87
+          ]
+        },
+        "missingNeedles": []
+      }
+    ],
+    "ancillaryIntercompanyAdjacency": [
+      {
+        "file": "db/migrations/0053_ancillary_revenue_optional_services.sql",
+        "exists": true,
+        "sha256": "80a626358dbb3fa906b622a84c3bde5bc9249815feac7c544a3f778a759126e6",
+        "bytes": 27285,
+        "hits": {
+          "Intercompany ancillary receivable": [
+            407
+          ],
+          "Ancillary collections and intercompany clearing": [
+            408
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "docs/fee-deduction-taxonomy.md",
+        "exists": true,
+        "sha256": "db5943003f5f8cfa88d323fab586e300723f84bc3755798bc496fb5d10800ef6",
+        "bytes": 15772,
+        "hits": {
+          "intercompany": [
+            44,
+            85
+          ],
+          "equipment-financing ledger cycle": [
+            85
+          ],
+          "not per-settlement deduction types": [
+            85
+          ]
+        },
+        "missingNeedles": []
+      },
+      {
+        "file": "scripts/seed.ts",
+        "exists": true,
+        "sha256": "06c25996efa5a084f6d896708bf27ad4206a06c5afa1cbf26182f9f1979d3f68",
+        "bytes": 111128,
+        "hits": {
+          "Intercompany service-provider receivable": [
+            877
+          ]
+        },
+        "missingNeedles": []
+      }
+    ]
+  },
+  "summary": {
+    "productCanonicalLiteralTotalHits": 13,
+    "docsCanonicalLiteralTotalHits": 10,
+    "productCanonicalRegexHitCount": 16,
+    "docsCanonicalRegexHitCount": 4,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": [],
+    "productExecutiveEliminationCooccurrenceCount": 0,
+    "productExecutiveRevenueCashBridgeCooccurrenceCount": 3,
+    "productHealthIndexCooccurrenceCount": 0,
+    "productAnalyticsResilienceCooccurrenceCount": 0,
+    "productEvidenceUxCooccurrenceCount": 12,
+    "productTabletopCooccurrenceCount": 0,
+    "docsExecutiveEliminationCooccurrenceCount": 0,
+    "docsHealthIndexCooccurrenceCount": 1
+  }
+}

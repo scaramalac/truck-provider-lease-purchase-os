@@ -1,0 +1,35 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/nonproduction-fixture-db.test.ts > non-production migration-owner fixture access > machine-ratchets AUTH-B target-table access and makes sign-in ciphertext read-backs absolute
+AssertionError: expected { unresolved_sql_count: +0, …(10) } to deeply equal { unresolved_sql_count: +0, …(10) }
+
+- Expected
++ Received
+
+  {
+    "conformance_oracle_dml_count": 0,
+    "physical_wrapper_unproven_count": 0,
+-   "post_behavior_evidence_in_migration_fixture_count": 0,
++   "post_behavior_evidence_in_migration_fixture_count": 2,
+    "runtime_exact_target_dml_count": 0,
+    "sensitive_evidence_output_count": 0,
+    "sign_in_arrangement_secret_ciphertext_readback_count": 0,
+    "stale_or_unmatched_exemption_count": 0,
+-   "unclassified_exact_target_access_count": 0,
++   "unclassified_exact_target_access_count": 4,
+    "unjustified_target_free_migration_fixture_callback_count": 0,
+    "unresolved_interpolated_sql_count": 0,
+    "unresolved_sql_count": 0,
+  }
+
+ ❯ tests/unit/nonproduction-fixture-db.test.ts:125:8
+    123|       physical_wrapper_unproven_count: evaluation.counts.physical_wrap…
+    124|       unjustified_target_free_migration_fixture_callback_count: evalua…
+    125|     }).toEqual({
+       |        ^
+    126|       unresolved_sql_count: 0,
+    127|       unresolved_interpolated_sql_count: 0,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

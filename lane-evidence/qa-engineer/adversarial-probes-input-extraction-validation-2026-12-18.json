@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-18T14:10:00Z",
+  "corrective": "HV-2 v2 \u2014 adversarial-probes input-specification extraction (corrected per compliance HV2C-R1..R3)",
+  "baseCommit": "4c224e21d5d68c3ad09666b3048cac8718f4748e",
+  "predecessor": {
+    "v1PatchSha256": "4aa387e4f11e69e36ea5e9b2a5b0d04fde9b3a7473554f5b4e2da4cfa6f3e9ab",
+    "disposition": "superseded \u2014 partial hygiene only; compliance HV2C-R1..R3 HOLD"
+  },
+  "sourceFixture": {
+    "sha256": "a74881f2fb6339eaf6039154d008830b52a275ace6024b7bb60edfb45e17e164",
+    "bytes": 28803,
+    "lines": 864,
+    "provenance": "git blob extraction \u2014 never unverified host-checkout bytes"
+  },
+  "resultFixture": {
+    "sha256": "5ac7de5a2474190b8c961cde5ea556d7ceb29cbbabfba8d6ee475d8f20d695d7",
+    "bytes": 14359,
+    "lines": 461,
+    "crBytes": 0
+  },
+  "patch": {
+    "sha256": "1f080aa9db0b550e7971356dba74005dfcf0f339ad6d8615ed72cc784317aa0a",
+    "bytes": 21087,
+    "crBytes": 0,
+    "insertions": 1,
+    "deletions": 404
+  },
+  "extraction": {
+    "topLevelRemoved": [
+      "evaluatedAt",
+      "summary"
+    ],
+    "perProbeRemoved": [
+      "actualVerdict",
+      "mechanism",
+      "verdictMatchesExpectation",
+      "qualifyingRunIds",
+      "checks"
+    ],
+    "perProbeRetained": [
+      "id",
+      "doctrine",
+      "expectedVerdict",
+      "input"
+    ],
+    "schemaDisposition": {
+      "from": "release-tester-phase12-ci-gate-probes/v1",
+      "to": "release-tester-phase12-ci-gate-probes/v2",
+      "reasoning": "entry shape materially changes from evaluation-record to input-specification; zero consumers bind the label in controlled surfaces (machine-verified), so the bump is descriptive provenance rather than a governed contract; the label remains informal with no schema-validation machinery"
+    },
+    "probeCount": 18,
+    "probeIds": [
+      "P0-positive-commit-selection",
+      "P1-docs-only-skip-absent-validate",
+      "P2-docs-only-skip-real-api-shape",
+      "P3-retracted-manual-rerun-only",
+      "P4-manual-rerun-original-attempt-missing",
+      "P5-retracted-rerun-bypass-real-api-shape",
+      "P6-changes-gate-provenance-null",
+      "P7-changes-gate-provenance-contradictory",
+      "P8-empty-commit-provenance-unknown",
+      "P9-malformed-zero-attempt",
+      "P17-foreign-head-sha-provenance-ignored",
+      "P10-workflow-dispatch-positive",
+      "P11-pull-request-never-qualifies",
+      "P12-chain-non-documentation-content",
+      "P13-chain-machine-read-documentation",
+      "P14-chain-empty-diff",
+      "P15-chain-diff-evidence-missing",
+      "P16-chain-genuinely-docs-only-positive"
+    ],
+    "inputSurvival": "all 18 inputs byte-deep preserved \u2014 json.dumps(sort_keys=True) equality per probe verified at build time",
+    "zeroResidualOutputKeys": "recursive walk of result fixture finds zero occurrences of the five removed key names at any depth",
+    "preservedScalars": {
+      "syntheticDevelopmentEvidenceOnly": true,
+      "productionAuthorization": false
+    }
+  },
+  "consumerProof": {
+    "method": "repo-wide grep for adversarial-probes fixture references across app/lib/scripts/tests/.github controlled surfaces, then per-consumer property-access enumeration",
+    "consumers": [
+      {
+        "file": "tests/unit/phase12-ci-gate-evidence.test.ts",
+        "role": "live control \u2014 parses fixture",
+        "accesses": [
+          "artifact.results",
+          "probe.id",
+          "probe.input",
+          "probe.expectedVerdict"
+        ],
+        "accessesRemovedKeys": false
+      },
+      {
+        "file": "tests/unit/evidence-dependency-scan.test.ts",
+        "role": "scanner calibration \u2014 path as string literal in synthetic source text only",
+        "accessesFile": false,
+        "accessesRemovedKeys": false
+      },
+      {
+        "file": "lib/phase12-ci-gate-evidence.ts",
+        "role": "evaluator \u2014 produces live verdict fields; never reads fixture (absent from fixture-path grep)",
+        "accessesRemovedKeys": false
+      },
+      {
+        "file": "scripts/validate-phase12-ci-gate-evidence.ts",
+        "role": "emits live evaluation output; never reads fixture",
+        "accessesRemovedKeys": false
+      },
+      {
+        "file": "lib/rc-g24-uat-rollup.ts / scripts/assemble-rc-g24-uat-rollup.mjs",
+        "role": "consume a different artifact family (UAT rollup); absent from fixture-path grep",
+        "accessesRemovedKeys": false
+      }
+    ],
+    "conclusion": "zero consumers of any removed key in any controlled surface"
+  },
+  "mechanismDisposition": "option-1 extraction per compliance preference; mechanism expectations remain expressed in doctrine prose and are independently exercised by live unit assertions (test lines 141-175) on synthetic inputs; structured expectedMechanism pinning would be a test-enforcement-semantics change requiring doctrine decision \u2014 documented as possible follow-up, not performed",
+  "applicationVerification": {
+    "method": "pristine git-blob bytes in isolated temp git repo; git apply --check then git apply; staged blob hash compared",
+    "applyCheck": "PASS",
+    "postApplyStagedBlobSha256": "5ac7de5a2474190b8c961cde5ea556d7ceb29cbbabfba8d6ee475d8f20d695d7",
+    "matchesCandidate": true,
+    "crlfDisclosure": "on autocrlf=true hosts the working-tree file materializes with CRLF (461 CR bytes observed) but git normalization produces the canonical LF blob exactly; LF-stripped working bytes hash-equal the candidate \u2014 consistent with HV-3 doctrine; operators must verify blob identity, never unverified host-checkout bytes"
+  },
+  "liveControlEvidence": {
+    "command": "npx vitest run tests/unit/phase12-ci-gate-evidence.test.ts",
+    "result": "30/30 PASS (1 test file)",
+    "note": "run against patched working tree before revert; includes live re-evaluation of all 18 probes requiring zero mismatches"
+  },
+  "posture": "batch input only \u2014 not landed; working tree reverted to pristine a74881f2 bytes; no freeze bypass; no certification inference"
+}

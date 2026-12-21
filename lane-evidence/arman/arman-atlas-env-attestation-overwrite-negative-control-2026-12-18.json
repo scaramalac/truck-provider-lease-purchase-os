@@ -1,0 +1,31 @@
+{
+ "artifactType": "environment-attestation",
+ "schemaVersion": 1,
+ "syntheticDevelopmentEvidenceOnly": true,
+ "productionAuthorization": false,
+ "generatedAt": "2026-12-18T10:16:23.595Z",
+ "commitSha": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+ "baseUrl": "http://127.0.0.1:3110",
+ "nodeVersion": "v24.15.0",
+ "platform": "win32/x64",
+ "buildId": "AVgWOHr9cZ06ITWMSkgzt",
+ "serverStartedAt": "2026-12-18T09:33:48.445Z",
+ "readinessStatus": 200,
+ "controlledCredentialsPresent": {
+  "DATABASE_URL_SYSTEM": false,
+  "MIGRATION_DATABASE_URL": false
+ },
+ "negativeStartupProbesPassed": true,
+ "fieldProvenance": {
+  "commitSha": "git rev-parse HEAD in emitting checkout, equality with --pin enforced",
+  "buildId": ".next/BUILD_ID read live",
+  "serverStartedAt": "Win32_Process CreationDate machine query, exact-one-anchored-process rule",
+  "readinessStatus": "live GET http://127.0.0.1:3110/login at emission time",
+  "controlledCredentialsPresent": "machine transcription of deployment-attestation controlledCredentialEvidence presence groups",
+  "negativeStartupProbesPassed": "derived: zero present controlled credentials + no controlled-value leak + proof path present in deployment attestation"
+ },
+ "sourceEvidence": {
+  "deploymentAttestationPath": "request-server-environment.json",
+  "deploymentAttestationSha256": "3c0b7f9cea26a9704e75b329132b5812237f2c9285788d8020abbfe9ddb90684"
+ }
+}

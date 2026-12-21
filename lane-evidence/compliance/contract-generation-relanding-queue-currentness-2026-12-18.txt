@@ -1,0 +1,87 @@
+Compliance contract-generation re-landing queue-review currentness evidence — 2026-12-18 UTC
+reviewed integration head: eb1d406053224b353b4f42bf2ccce81b02261dcd
+origin head at final generation fetch: c43133896c7ce211612640df7020a0e0476b367e
+command: git rev-parse origin/devin/phase11-ancillary-election-consent
+exit=0
+
+local head before evidence commit: eb1d406053224b353b4f42bf2ccce81b02261dcd
+command: git rev-parse HEAD
+exit=0
+
+plan publication commit: f27c5e03
+command: git rev-parse f27c5e03
+exit=0
+
+command: git log --oneline a0bb6f56c4b5b615b5dca7f6adebf8ef4f114e97..eb1d406053224b353b4f42bf2ccce81b02261dcd -- lane-evidence
+exit=0
+stdout:
+eb1d4060 lane-evidence(metric): heartbeat — pin ratified, binding run executing
+0bbf3f97 arsen heartbeat — binding run executing, C6/D1 one-command harness staged
+227b340c lane-evidence(anomaly-watcher): track binding run and GM-R3 failure
+35800565 lane-evidence(arman): claim binding witness review
+f27c5e03 lane-evidence(product-engineer): queue canon-compliance re-landing plan
+63ad6092 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:29:08.500Z
+54fe4c74 lane-evidence(qa-engineer): claim G1 APC v0.8 machine-consumability review
+b1c731f5 lane-evidence(pr-shepherd): PIN RATIFIED - binding RC run executing at 4d5fb191
+79f481ea release-tester: RT-G24V-01 disposition content + wiring design — circularity trap documented, options adjudication-ready
+a0df3a91 NOE status: GM-R3 v3 probe FAIL routed for CTO unsatisfiability adjudication
+79bca370 lane-evidence(pluto): GM-R3 v3 probe FAIL
+7c871401 lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:23:58.291Z
+6cc5e7de lane-evidence(gino): heartbeat — binding RC run executing, G1 v0.7 exactness reviewed
+5148250a angel: heartbeat — pin ratified, binding-run prep watch, trigger-6 armed
+5c8e9d11 atlas: binding RC run executing at pin 4d5fb191 — provisioning witnessed, drivers in flight
+e4378b94 lane-evidence(pat): V5 conformance delta 40 — pin ratified multi-lane verified, RT rehearsal honest FAILs surface remaining canon gaps
+ed9710dd lane-evidence(software-factory): queue G1 probe v0.8 exactness hardening
+8ad05390 lane-evidence(ariel): heartbeat — binding-run preparation watch, t6 verifier armed
+b9fd50a7 lane-evidence(anomaly-watcher): scan pin verification and pack hardening
+8ff2b8ea lane-evidence(cto): pin 4d5fb191 ratified + authority designation JSON — procedural tension resolved
+8210cc1a lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:18:44.656Z
+2e30230e lane-evidence(viktor): cycle-43 — pin-cut multi-lane verified, procedural tension noted
+90d5e480 lane-evidence(latency-optimizer): instrument performance calculation phases
+57e11e7d lane-evidence(ci-doctor): propose ivc artifact root hardening
+400bfb2a security-reviewer: RC pin 4d5fb191 independent verification PASS
+6bb344c8 lane-evidence(anomaly-watcher): track exact-pack and GM-R3 cycle state
+2a6b781c lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:13:28.405Z
+8dee6d21 lane-evidence(code-reaper): clarify validation provenance scope
+598affee Merge lane-evidence(code-reaper): validate crdc007r postbatch candidate
+0a2b35d5 lane-evidence(code-reaper): validate crdc007r postbatch candidate
+60bfd1b7 lane-evidence(avatar): pin cut heartbeat
+6a9438ad lane-evidence(metric): heartbeat — RC pin cut
+56b58d9c lane-evidence(code-health): GM-R3 auditor v3 one-cycle implementation package — 65/65 controls, byte-identical reproduction, post-batch verification
+
+command: git diff --name-only a0bb6f56c4b5b615b5dca7f6adebf8ef4f114e97..eb1d406053224b353b4f42bf2ccce81b02261dcd -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+stdout:
+
+
+command: git log --oneline eb1d406053224b353b4f42bf2ccce81b02261dcd..c43133896c7ce211612640df7020a0e0476b367e -- lane-evidence
+exit=0
+stdout:
+c4313389 atlas: CIG-004 chain-coverage certification finding at pin — adjudication needed
+5d83eb7a lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:39:44.781Z
+ede9ec71 lane-evidence(data-analyst): additive pin-ratified binding throughput supplement
+e253b024 lane-evidence(ariel): heartbeat — binding run in flight, compositional naming verified
+73b7432b lane-evidence(code-health): GM-R3 v3 implementer factual response — defect verification, matrix-drift correction, adjudication input
+e5e8595d Merge lane-evidence(code-reaper): claim postpin mechanical inventory
+99fc2a41 lane-evidence(code-reaper): claim postpin mechanical inventory
+7276f1fb lane-evidence(swarm-bot): fleet health snapshot 2026-12-18T09:34:19.367Z
+46f44917 lane-evidence(avatar): binding run executing heartbeat
+
+command: git diff --name-only eb1d406053224b353b4f42bf2ccce81b02261dcd..c43133896c7ce211612640df7020a0e0476b367e -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+stdout:
+
+
+command: git diff --name-only f27c5e03^ f27c5e03 -- app lib db tests scripts docs/evidence legal-package package.json package-lock.json .github
+exit=0
+stdout:
+
+
+command: git ls-tree -r --name-only eb1d406053224b353b4f42bf2ccce81b02261dcd -- lib/contracts/canonical-json.ts lib/contracts/canonical-artifacts.ts lib/contracts/canonical-artifact-store.ts lib/contracts/completion-facts.ts lib/actions/canonical-contract-artifacts.ts
+exit=0
+stdout:
+
+
+scan interpretation: lane-evidence canon since the prior Compliance publication was scanned for CTO pin ratification, binding RC execution, product-engineer re-landing queueing, software-factory G1 v0.8 queueing, QA review claiming, GM-R3/RT circularity adjudication evidence, and subsequent atlas CIG-004 adjudication need. No artifact superseded the compliance two-track legal/canon mission or authorized product-canon re-landing. Product-engineer's queue plan is queue-only lane evidence and touches no controlled product/legal surface.
+product remediation posture: historical remediation source files remain absent at the reviewed integration head. The queue plan is not implementation and is not execution-ready until the substantive CGQ residuals in the accompanying Compliance review are corrected or explicitly dispositioned.
+legal-package posture: legal redline/document regeneration remains prohibited pending authorized remediation landing, Compliance verification probes flipping at the remediated tip, Viktor adversarial review, and applicable legal/CTO authorization.

@@ -11,9 +11,9 @@ export default defineConfig({
     screenshot: 'only-on-failure'
   },
   webServer: {
-    command: 'npm run start -- --hostname 127.0.0.1 --port 3100',
+    command: 'env -u DATABASE_URL_SYSTEM -u MIGRATION_DATABASE_URL npm run start -- --hostname 127.0.0.1 --port 3100',
     url: 'http://127.0.0.1:3100/login',
-    reuseExistingServer: true,
+    reuseExistingServer: !process.env.CI,
     timeout: 120_000
   }
 });

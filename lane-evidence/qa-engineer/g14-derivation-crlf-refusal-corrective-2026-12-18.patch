@@ -1,0 +1,138 @@
+diff --git a/lib/rc-g24-g14-applicability.ts b/lib/rc-g24-g14-applicability.ts
+index d507b2a6..efb8220f 100644
+--- a/lib/rc-g24-g14-applicability.ts
++++ b/lib/rc-g24-g14-applicability.ts
+@@ -28,6 +28,18 @@ export function deriveG14Applicability(input: {
+   canonBytes: Buffer;
+ }): { artifact: Record<string, unknown>; errors: string[] } {
+   const errors: string[] = [];
++  for (const [label, bytes] of [
++    ['eg-meta', input.egMetaBytes],
++    ['canon', input.canonBytes]
++  ] as const) {
++    const crIndex = bytes.indexOf(0x0d);
++    if (crIndex !== -1) {
++      errors.push(
++        `${label} input contains a CR byte at offset ${crIndex} — derivation input identity is defined over canonical LF bytes only; supply exact canonical bytes (e.g. git blob extraction), never host-checkout bytes`
++      );
++    }
++  }
++  if (errors.length > 0) return { artifact: {}, errors };
+   let egMetaRaw: unknown;
+   let canonRaw: unknown;
+   try {
+diff --git a/tests/unit/rc-g24-uat-rollup.test.ts b/tests/unit/rc-g24-uat-rollup.test.ts
+index 7ef1b1a9..10dcd188 100644
+--- a/tests/unit/rc-g24-uat-rollup.test.ts
++++ b/tests/unit/rc-g24-uat-rollup.test.ts
+@@ -1244,12 +1244,22 @@ describe('rc-g24 inventory-drift guard', () => {
+ // pre-repair control was dead. Non-vacuity: each control would fail against
+ // the pre-repair CLI (which never injected applicability at all).
+ 
+-function g14CliArgs(): string[] {
++function canonicalFixtureDir(): string {
+   const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
++  const dir = mkdtempSync(path.join(tmpdir(), 'rcg24-canon-fixtures-'));
++  for (const name of ['eg-meta.json', 'g14-effect-class-canon.json', 'g14-applicability.json']) {
++    const canonical = readFileSync(path.join(fixtures, name)).toString('utf8').split('\r\n').join('\n');
++    writeFileSync(path.join(dir, name), canonical);
++  }
++  return dir;
++}
++
++function g14CliArgs(): string[] {
++  const canonical = canonicalFixtureDir();
+   return [
+-    '--eg-meta', path.join(fixtures, 'eg-meta.json'),
+-    '--g14-canon', path.join(fixtures, 'g14-effect-class-canon.json'),
+-    '--g14-applicability', path.join(fixtures, 'g14-applicability.json')
++    '--eg-meta', path.join(canonical, 'eg-meta.json'),
++    '--g14-canon', path.join(canonical, 'g14-effect-class-canon.json'),
++    '--g14-applicability', path.join(canonical, 'g14-applicability.json')
+   ];
+ }
+ 
+@@ -1311,11 +1321,11 @@ describe('RT-G24V-01 production-path positive controls (real CLI)', () => {
+ 
+   it('absent applicability input fails closed — invocation refuses validation', () => {
+     const packageDir = writeFixturePackage(buildValidFixture());
+-    const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
++    const canonical = canonicalFixtureDir();
+     const { exitCode, output } = runCli([
+       '--package', packageDir, '--expected-branch', BRANCH,
+-      '--eg-meta', path.join(fixtures, 'eg-meta.json'),
+-      '--g14-canon', path.join(fixtures, 'g14-effect-class-canon.json')
++      '--eg-meta', path.join(canonical, 'eg-meta.json'),
++      '--g14-canon', path.join(canonical, 'g14-effect-class-canon.json')
+     ]);
+     expect(exitCode).toBe(2);
+     expect(output).toContain('usage');
+@@ -1331,21 +1341,48 @@ describe('RT-G24V-01 production-path positive controls (real CLI)', () => {
+     expect(corrupted).not.toBe(artifactBytes);
+     const corruptedPath = path.join(packageDir, 'corrupted-applicability.json');
+     writeFileSync(corruptedPath, corrupted);
++    const canonical = canonicalFixtureDir();
+     const { exitCode, output } = runCli([
+       '--package', packageDir, '--expected-branch', BRANCH,
+-      '--eg-meta', path.join(fixtures, 'eg-meta.json'),
+-      '--g14-canon', path.join(fixtures, 'g14-effect-class-canon.json'),
++      '--eg-meta', path.join(canonical, 'eg-meta.json'),
++      '--g14-canon', path.join(canonical, 'g14-effect-class-canon.json'),
+       '--g14-applicability', corruptedPath
+     ]);
+     expect(exitCode).toBe(2);
+     expect(output).toContain('g14 applicability input refuses validation');
+   }, 150000);
+ 
++  it('CR-contaminated derivation input fails closed with exact CR attribution through the real CLI path', () => {
++    const packageDir = writeFixturePackage(buildValidFixture());
++    const outPath = path.join(packageDir, 'rollup-validation.json');
++    const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
++    const crlfDir = mkdtempSync(path.join(tmpdir(), 'rcg24-crlf-fixtures-'));
++    const crlfEgMeta = readFileSync(path.join(fixtures, 'eg-meta.json'))
++      .toString('utf8')
++      .split('\r\n')
++      .join('\n')
++      .split('\n')
++      .join('\r\n');
++    writeFileSync(path.join(crlfDir, 'eg-meta.json'), crlfEgMeta);
++    const canonical = canonicalFixtureDir();
++    const { exitCode, output } = runCli([
++      '--package', packageDir, '--expected-branch', BRANCH,
++      '--eg-meta', path.join(crlfDir, 'eg-meta.json'),
++      '--g14-canon', path.join(canonical, 'g14-effect-class-canon.json'),
++      '--g14-applicability', path.join(canonical, 'g14-applicability.json'),
++      '--out', outPath
++    ]);
++    expect(exitCode).toBe(2);
++    expect(output).toContain('CR byte');
++  }, 150000);
++
+   it('derivation itself fails closed on canon/eg-meta drift', async () => {
+     const { deriveG14Applicability } = await import('../../lib/rc-g24-g14-applicability');
+     const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
+-    const egMetaBytes = readFileSync(path.join(fixtures, 'eg-meta.json'));
+-    const canonBytes = readFileSync(path.join(fixtures, 'g14-effect-class-canon.json'));
++    const canonicalLfBytes = (file: string): Buffer =>
++      Buffer.from(readFileSync(file).toString('utf8').split('\r\n').join('\n'), 'utf8');
++    const egMetaBytes = canonicalLfBytes(path.join(fixtures, 'eg-meta.json'));
++    const canonBytes = canonicalLfBytes(path.join(fixtures, 'g14-effect-class-canon.json'));
+     // positive: canonical inputs derive cleanly with the expected inventory
+     const clean = deriveG14Applicability({ egMetaBytes, canonBytes });
+     expect(clean.errors).toEqual([]);
+@@ -1354,5 +1391,15 @@ describe('RT-G24V-01 production-path positive controls (real CLI)', () => {
+     const driftedCanon = Buffer.from(canonBytes.toString('utf8').replace('title_transfer', 'title_transfer_mutated'));
+     const drifted = deriveG14Applicability({ egMetaBytes, canonBytes: driftedCanon });
+     expect(drifted.errors.length).toBeGreaterThan(0);
++    // negative: CR-contaminated input refuses derivation fail-closed before any hashing
++    const crlfEgMeta = Buffer.from(egMetaBytes.toString('utf8').split('\n').join('\r\n'), 'utf8');
++    const crContaminated = deriveG14Applicability({ egMetaBytes: crlfEgMeta, canonBytes });
++    expect(crContaminated.errors.length).toBeGreaterThan(0);
++    expect(crContaminated.errors[0]).toContain('CR byte');
++    expect(crContaminated.artifact.sourceEgMetaSha256).toBeUndefined();
++    const crlfCanon = Buffer.from(canonBytes.toString('utf8').split('\n').join('\r\n'), 'utf8');
++    const crCanon = deriveG14Applicability({ egMetaBytes, canonBytes: crlfCanon });
++    expect(crCanon.errors.length).toBeGreaterThan(0);
++    expect(crCanon.errors[0]).toContain('CR byte');
+   });
+ });

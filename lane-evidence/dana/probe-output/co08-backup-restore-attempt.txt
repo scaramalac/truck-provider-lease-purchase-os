@@ -1,0 +1,22 @@
+
+> truck-provider-lease-purchase-os@0.1.0 test:backup-restore
+> tsx scripts/backup-restore-test.ts
+
+[
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]

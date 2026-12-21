@@ -1,0 +1,80 @@
+246:2026-12-18T08:27:58.9472645Z ##[group]Run npm run scan:evidence-artifacts
+247:2026-12-18T08:27:58.9473121Z [36;1mnpm run scan:evidence-artifacts[0m
+251:2026-12-18T08:27:59.0310728Z > truck-provider-lease-purchase-os@0.1.0 scan:evidence-artifacts
+297:2026-12-18T08:28:08.9681886Z [36;1m  "MIGRATION_DATABASE_URL=***localhost:5432/lease_purchase_os" > .env.operations[0m
+322:2026-12-18T08:28:09.4154110Z 0158z_approval_keying_lineage_bounds.sql is a documented legacy z-suffix migration retained only for historical bootstrap ordering
+323:2026-12-18T08:28:09.4156194Z 0181z_legacy_quarantine_transition.sql is a documented legacy z-suffix migration retained only for historical bootstrap ordering
+324:2026-12-18T08:28:09.4158082Z 0204z_financial_approval_role_bootstrap.sql is a documented legacy z-suffix migration retained only for historical bootstrap ordering
+364:2026-12-18T08:28:10.2875941Z applying 0040_settlement_escrow_operational_accounting.sql
+368:2026-12-18T08:28:10.3522935Z applying 0044_escrow_settlement_line_linkage.sql
+392:2026-12-18T08:28:10.8123938Z applying 0068_escrow_interest_end_exclusive_ranges.sql
+570:2026-12-18T08:28:15.5827626Z migrations complete
+582:2026-12-18T08:28:15.8919503Z 0158z_approval_keying_lineage_bounds.sql is a documented legacy z-suffix migration retained only for historical bootstrap ordering
+583:2026-12-18T08:28:15.8921017Z 0181z_legacy_quarantine_transition.sql is a documented legacy z-suffix migration retained only for historical bootstrap ordering
+584:2026-12-18T08:28:15.8922505Z 0204z_financial_approval_role_bootstrap.sql is a documented legacy z-suffix migration retained only for historical bootstrap ordering
+586:2026-12-18T08:28:16.5140185Z migrations complete
+589:2026-12-18T08:28:16.5374903Z [36;1mnpm run validate:migration-list[0m
+590:2026-12-18T08:28:16.5375345Z [36;1mnode scripts/sync-migration-list.mjs --manifest .release-evidence/migration-list-sync-manifest.json[0m
+597:2026-12-18T08:28:16.6187763Z > truck-provider-lease-purchase-os@0.1.0 validate:migration-list
+598:2026-12-18T08:28:16.6188487Z > node scripts/sync-migration-list.mjs --check
+600:2026-12-18T08:28:16.6599527Z sync-migration-list: dynamic reconciliation conformant (244 migrations)
+601:2026-12-18T08:28:16.6600808Z sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+602:2026-12-18T08:28:16.7065954Z sync-migration-list: dynamic reconciliation conformant (244 migrations)
+603:2026-12-18T08:28:16.7070314Z sync-migration-list: wrote machine manifest .release-evidence/migration-list-sync-manifest.json sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+667:2026-12-18T08:30:16.7645220Z ##[group]Run url="$(grep '^MIGRATION_DATABASE_URL=' .env.operations | cut -d= -f2-)"
+668:2026-12-18T08:30:16.7645713Z [36;1murl="$(grep '^MIGRATION_DATABASE_URL=' .env.operations | cut -d= -f2-)"[0m
+670:2026-12-18T08:30:16.7646351Z [36;1mMIGRATION_DATABASE_URL="$url" bash deploy/scripts/grant-runtime-access.sh[0m
+677:2026-12-18T08:30:17.3913300Z ##[group]Run url="$(grep '^MIGRATION_DATABASE_URL=' .env.operations | cut -d= -f2-)"
+678:2026-12-18T08:30:17.3914014Z [36;1murl="$(grep '^MIGRATION_DATABASE_URL=' .env.operations | cut -d= -f2-)"[0m
+680:2026-12-18T08:30:17.3914983Z [36;1mMIGRATION_DATABASE_URL="$url" bash deploy/scripts/check-runtime-role-topology.sh[0m
+710:2026-12-18T08:30:18.2754321Z   RUNTIME_CONFORMANCE_0230_MIGRATION_PATH: db/migrations/0230_auth_control_plane_forced_rls.sql
+777:2026-12-18T08:32:49.3994504Z ##[group]Run npm run scan:evidence-dependencies
+778:2026-12-18T08:32:49.3994834Z [36;1mnpm run scan:evidence-dependencies[0m
+785:2026-12-18T08:32:49.4838192Z > truck-provider-lease-purchase-os@0.1.0 scan:evidence-dependencies
+786:2026-12-18T08:32:49.4838676Z > tsx scripts/evidence-dependency-scan.ts
+789:2026-12-18T08:32:51.3772172Z   "schema": "product-evidence-dependency-scan/v2",
+913:2026-12-18T08:33:29.8067676Z  [32m✓[39m tests/unit/escrow-disbursement-reversal.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1730[2mms[22m[39m
+917:2026-12-18T08:33:30.1359773Z    [32m✓[39m migration 0225 auth control-plane foundation [2m(11)[22m
+962:2026-12-18T08:33:48.0598637Z  [32m✓[39m tests/unit/escrow-interest-concurrency.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1513[2mms[22m[39m
+963:2026-12-18T08:33:48.0599704Z    [32m✓[39m escrow interest concurrency regression (live database) [2m(4)[22m
+969:2026-12-18T08:33:48.4802914Z  [32m✓[39m tests/unit/escrow-posting-batch-source-unique-binding.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1404[2mms[22m[39m
+970:2026-12-18T08:33:48.4804326Z    [32m✓[39m posting_batches_source_unique catch binding (migration 0248) [2m(5)[22m
+981:2026-12-18T08:33:51.2042663Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mapplies temporary migrations in numeric order and remains idempotent
+984:2026-12-18T08:33:51.2102034Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mapplies temporary migrations in numeric order and remains idempotent
+987:2026-12-18T08:33:51.2131503Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mapplies temporary migrations in numeric order and remains idempotent
+988:2026-12-18T08:33:51.2132908Z [22m[39mmigrations complete
+990:2026-12-18T08:33:51.2607089Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mapplies temporary migrations in numeric order and remains idempotent
+991:2026-12-18T08:33:51.2623573Z [22m[39mmigrations complete
+993:2026-12-18T08:33:51.6812933Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mfails closed when an applied migration hash changes and does not apply later migrations
+996:2026-12-18T08:33:51.6943544Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mfails closed when an applied migration hash changes and does not apply later migrations
+997:2026-12-18T08:33:51.6971566Z [22m[39mmigrations complete
+999:2026-12-18T08:33:52.2073155Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mrecords and revalidates canonical LF hashes for CRLF migration worktree bytes
+1002:2026-12-18T08:33:52.2184299Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mrecords and revalidates canonical LF hashes for CRLF migration worktree bytes
+1003:2026-12-18T08:33:52.2191045Z [22m[39mmigrations complete
+1005:2026-12-18T08:33:52.2622912Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mrecords and revalidates canonical LF hashes for CRLF migration worktree bytes
+1006:2026-12-18T08:33:52.2624957Z [22m[39mmigrations complete
+1008:2026-12-18T08:33:52.6783985Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mfails closed when a recorded applied migration file is missing
+1011:2026-12-18T08:33:52.6797702Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mfails closed when a recorded applied migration file is missing
+1014:2026-12-18T08:33:52.6832011Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mfails closed when a recorded applied migration file is missing
+1015:2026-12-18T08:33:52.6839647Z [22m[39mmigrations complete
+1017:2026-12-18T08:33:52.8678657Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mfails closed when a lower-numbered migration appears after a higher-numbered migration applied
+1020:2026-12-18T08:33:52.8691089Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mfails closed when a lower-numbered migration appears after a higher-numbered migration applied
+1023:2026-12-18T08:33:52.8715490Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mfails closed when a lower-numbered migration appears after a higher-numbered migration applied
+1024:2026-12-18T08:33:52.8727192Z [22m[39mmigrations complete
+1026:2026-12-18T08:33:53.5081311Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mpermits the documented 0204z legacy bootstrap only after the same-numbered base migration
+1029:2026-12-18T08:33:53.8217969Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mpermits the documented 0204z legacy bootstrap only after the same-numbered base migration
+1030:2026-12-18T08:33:53.8221896Z [22m[39mmigrations complete
+1032:2026-12-18T08:33:53.8353543Z [90mstderr[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mpermits the documented 0204z legacy bootstrap only after the same-numbered base migration
+1033:2026-12-18T08:33:53.8363609Z [22m[39m0204z_financial_approval_role_bootstrap.sql is a documented legacy z-suffix migration retained only for historical bootstrap ordering
+1034:2026-12-18T08:33:53.8365786Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mpermits the documented 0204z legacy bootstrap only after the same-numbered base migration
+1038:2026-12-18T08:33:53.8422721Z [90mstdout[2m | tests/unit/migration-runner.test.ts[2m > [22m[2mmigration execution governance[2m > [22m[2mpermits the documented 0204z legacy bootstrap only after the same-numbered base migration
+1039:2026-12-18T08:33:53.8424400Z [22m[39mmigrations complete
+1041:2026-12-18T08:33:53.9303906Z  [32m✓[39m tests/unit/migration-runner.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 2910[2mms[22m[39m
+1042:2026-12-18T08:33:53.9305272Z    [32m✓[39m migration execution governance [2m(8)[22m
+1043:2026-12-18T08:33:53.9306845Z      [33m[2m✓[22m[39m applies temporary migrations in numeric order and remains idempotent[33m 557[2mms[22m[39m
+1044:2026-12-18T08:33:53.9315619Z      [33m[2m✓[22m[39m fails closed when an applied migration hash changes and does not apply later migrations[33m 338[2mms[22m[39m
+1045:2026-12-18T08:33:53.9317187Z      [33m[2m✓[22m[39m records and revalidates canonical LF hashes for CRLF migration worktree bytes[33m 389[2mms[22m[39m
+1047:2026-12-18T08:33:53.9320239Z      [33m[2m✓[22m[39m permits the documented 0204z legacy bootstrap only after the same-numbered base migration[33m 501[2mms[22m[39m
+1050:2026-12-18T08:33:54.6601904Z    [32m✓[39m non-production migration-owner fixture access [2m(17)[22m
+1062:2026-12-18T08:33:57.3951927Z  [32m✓[39m tests/unit/rob-escrow-interest-reversal-netting.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1021[2mms[22m[39m
+1063:2026-12-18T08:33:57.3953132Z    [32m✓[39m escrow interest payment reversal netting [2m(2)[22m

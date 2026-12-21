@@ -1,5 +1,5 @@
 import { getSessionUser, getUserContext } from '@/lib/auth/session';
-import { systemDb, withDbContext } from '@/lib/db';
+import { withDbContext } from '@/lib/db';
 
 export type AuthorizedDocument = {
   id: string;
@@ -15,27 +15,51 @@ export type AuthorizedDocument = {
   actor_type: 'management' | 'contractor';
 };
 
+type DocumentRow = Omit<AuthorizedDocument, 'actor_type'>;
+
+const documentSelect = `
+  select id,organization_id,contractor_id,storage_key,original_filename,content_type,sha256,quarantined_at,malware_scan_status,contractor_visible
+    from document_objects
+   where id=$1 and organization_id=$2
+`;
+
+async function readScopedDocument(documentId: string, actorType: 'management' | 'contractor', organizationId: string, userId: string, contractorId?: string | null) {
+  const documents = await withDbContext({ actorType, organizationId, contractorId: contractorId ?? null, userId }, async (db) => db.query<DocumentRow>(
+    actorType === 'contractor' ? `${documentSelect} and contractor_id=$3 and contractor_visible` : documentSelect,
+    actorType === 'contractor' ? [documentId, organizationId, contractorId ?? null] : [documentId, organizationId]
+  ));
+  const document = documents.rows[0];
+  if (!document || document.organization_id !== organizationId) return null;
+  if (actorType === 'contractor' && (!contractorId || document.contractor_id !== contractorId || !document.contractor_visible)) return null;
+  if (document.quarantined_at || !['clean', 'not_required'].includes(document.malware_scan_status)) return null;
+  return { ...document, actor_type: actorType };
+}
+
 export async function authorizeDocumentAccess(documentId: string): Promise<AuthorizedDocument | null> {
   const session = await getSessionUser();
   if (!session) return null;
   if ((session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) return null;
-  const documentIdentity = await systemDb(async (db) => db.query<Pick<AuthorizedDocument, 'id' | 'organization_id' | 'contractor_id' | 'contractor_visible'>>(
-    'select id,organization_id,contractor_id,contractor_visible from document_objects where id=$1',
-    [documentId]
-  ));
-  const identity = documentIdentity.rows[0];
-  if (!identity) return null;
-  const context = await getUserContext(session.userId, identity.organization_id);
-  if (!context.organizationIds.includes(identity.organization_id)) return null;
-  const actorType = context.roles.includes('contractor') ? 'contractor' : 'management';
-  const contractorId = actorType === 'contractor' ? context.contractorIds.find((id) => id === identity.contractor_id) ?? null : null;
-  if (actorType === 'contractor' && (!contractorId || !identity.contractor_visible)) return null;
-  if (actorType === 'management' && !context.permissions.has('documents.download')) return null;
-  const documents = await withDbContext({ actorType, organizationId: identity.organization_id, contractorId }, async (db) => db.query<Omit<AuthorizedDocument, 'actor_type'>>(
-    'select id,organization_id,contractor_id,storage_key,original_filename,content_type,sha256,quarantined_at,malware_scan_status,contractor_visible from document_objects where id=$1',
-    [documentId]
-  ));
-  const document = documents.rows[0];
-  if (!document || document.quarantined_at || !['clean','not_required'].includes(document.malware_scan_status)) return null;
-  return { ...document, actor_type: actorType };
+
+  const access = await getUserContext(session.userId, session.selectedOrganizationId);
+  const orderedOrganizationIds = access.organizationId
+    ? [access.organizationId, ...access.organizationIds.filter((organizationId) => organizationId !== access.organizationId)]
+    : access.organizationIds;
+
+  for (const organizationId of orderedOrganizationIds) {
+    const context = organizationId === access.organizationId
+      ? access
+      : await getUserContext(session.userId, organizationId);
+    if (context.managementPermissions.has('documents.download')) {
+      const document = await readScopedDocument(documentId, 'management', organizationId, session.userId);
+      if (document) return document;
+    }
+
+    if (!context.roles.includes('contractor')) continue;
+    for (const contractorId of context.contractorIds) {
+      const document = await readScopedDocument(documentId, 'contractor', organizationId, session.userId, contractorId);
+      if (document) return document;
+    }
+  }
+
+  return null;
 }

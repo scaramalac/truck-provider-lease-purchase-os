@@ -31,7 +31,7 @@ function jurisdiction(value: string | null | undefined): LegalTransactionFacts['
 
 function lifecycleTrigger(eventType: string): string | null {
   const normalized = eventType.toLowerCase().replace(/[\s-]+/g, '_');
-  const direct = new Set(['equipment_delivery','cargo_or_property_damage_claim','voluntary_or_walkaway_exit','equipment_return','final_settlement','payoff_or_title_transfer','settlement_dispute','indiana_relocation_review','launch_review']);
+  const direct = new Set(['equipment_delivery','cargo_or_property_damage_claim','voluntary_or_walkaway_exit','equipment_return','final_settlement','payoff_or_title_transfer','settlement_dispute','launch_review']);
   if (direct.has(normalized)) return normalized;
   if (['delivery_completed','equipment_delivered'].includes(normalized)) return 'equipment_delivery';
   if (['cargo_claim','property_damage_claim'].includes(normalized)) return 'cargo_or_property_damage_claim';

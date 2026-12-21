@@ -1,0 +1,10 @@
+PASS PC-C1 — exit=2 outside-write=false stderr=packaging fails closed: driver name '../../pc-c1-outside-canary' is not a strict lowercase
+PASS PC-C2 — exit=2 stderr=packaging fails closed: malformed evidence ref '../../../../etc/passwd-shape' in driver 'v
+PASS PC-C3 — exit=2 ambiguity-detected=true
+PASS PC-C4 — exit=0 (byte-identical duplicates accepted as same evidence)
+PASS PC-C5 — exit=2 outside-write=false
+PASS PC-C7 — exit=0 flat-bytes-bound-as-export=false (must stay unbound: missing evidence, never misclassified)
+PASS PC-C7b — exit=0 export-bytes-bound-into-export-artifacts=true
+PASS PC-C6 — exit=0 (valid inputs still scan and exit 0)
+
+positive controls: 8/8 pass

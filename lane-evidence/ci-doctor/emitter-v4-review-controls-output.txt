@@ -1,0 +1,26 @@
+PASS EA-C1: emitter refuses ambient-PATH git — explicit executable mandatory
+PASS EA-C2: emitter refuses overwrite of an existing attestation — atomic no-overwrite (SL-G7)
+PASS EA-C3: emitter refuses forged artifactType — wrong-class source
+PASS EA-C4: emitter refuses source artifact pinned to a different commit
+PASS EA-C5: SL-G2: emitter refuses incomplete probe matrix — one probe record is not execution evidence
+PASS EA-C5b: SL-G2: emitter refuses duplicate probe cells — substitution surface closed
+PASS EA-C5c: SL-G2: emitter refuses probe readiness=true — fail-closed startup violation surfaced
+PASS EA-C5d: SL-G2: emitter refuses nonzero probe exit code
+PASS EA-C6: SL-G4: emitter refuses controlled-absence assertion inconsistent with per-key evidence
+PASS EA-C7: SL-G1: emitter refuses when no listener socket exists — socket-ownership binding mandatory
+PASS EA-C8: emitter refuses mixed-identity source — baseUrl not binding the recorded port
+PASS EA-C9: emitter refuses wrong-pin checkout even with valid artifacts — exact-pin evidence only
+PASS EA-C10: emitter refuses launcher artifact missing per-key spawn presence — never defaulted
+PASS EA-C11: SL-G3: emitter refuses forged buildId — build identity measured live, never transcribed
+PASS EA-C12: SL-G5: emitter refuses launcher artifact produced through ambient-PATH git
+PASS EA-C13: SL-G9: emitter refuses stale launcher artifact beyond the freshness window
+PASS EA-C14: SL-G3: emitter refuses inverted probe/spawn ordering — probes must precede server launch
+PASS EA-C15: SL-G6: emitter refuses ambient process-inspection executable
+PASS EA-C16: V3-F1: emitter refuses ancestor-pid substitution — exact socket-owner equality mandatory
+PASS EA-C17: V3-F2: emitter refuses launcher artifact with toolProvenance absent entirely
+PASS EA-C18: V3-F2: emitter refuses launcher git provenance with malformed sha256
+PASS EA-C19: V3-F2: emitter refuses same-path git provenance whose hash mismatches the live executable
+PASS EA-C20: V3-F3: emitter refuses probes completing after spawn — even inside the old 60s tolerance
+PASS EA-C21: residual-4: exact-owner positive control — live server spawned, owned, measured, green emission
+
+24/24 controls pass

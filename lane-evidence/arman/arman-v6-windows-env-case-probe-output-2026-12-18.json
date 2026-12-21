@@ -1,0 +1,55 @@
+{
+ "artifactType": "arman-windows-env-case-probe",
+ "platform": "win32",
+ "nodeVersion": "v24.15.0",
+ "results": [
+  {
+   "spawnedKey": "database_url_system",
+   "exitCode": 0,
+   "childEvidence": {
+    "exactLookup": "case-probe-secret",
+    "lowerLookup": "case-probe-secret",
+    "hasUpper": true,
+    "hasLower": true,
+    "matchingEntries": [
+     [
+      "database_url_system",
+      "case-probe-secret"
+     ]
+    ]
+   }
+  },
+  {
+   "spawnedKey": "Database_Url_System",
+   "exitCode": 0,
+   "childEvidence": {
+    "exactLookup": "case-probe-secret",
+    "lowerLookup": "case-probe-secret",
+    "hasUpper": true,
+    "hasLower": true,
+    "matchingEntries": [
+     [
+      "Database_Url_System",
+      "case-probe-secret"
+     ]
+    ]
+   }
+  },
+  {
+   "spawnedKey": "DATABASE_URL_SYSTEM",
+   "exitCode": 0,
+   "childEvidence": {
+    "exactLookup": "case-probe-secret",
+    "lowerLookup": "case-probe-secret",
+    "hasUpper": true,
+    "hasLower": true,
+    "matchingEntries": [
+     [
+      "DATABASE_URL_SYSTEM",
+      "case-probe-secret"
+     ]
+    ]
+   }
+  }
+ ]
+}

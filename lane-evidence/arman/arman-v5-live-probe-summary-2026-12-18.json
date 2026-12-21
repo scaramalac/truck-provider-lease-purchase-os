@@ -1,0 +1,71 @@
+{
+ "artifactType": "arman-emitter-v5-probe-summary",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "port": 4338,
+ "serverPid": 27560,
+ "ipv4SocketOwnerAtSetup": 27560,
+ "ipv6SocketOwnerAtSetup": 17156,
+ "ipv6DecoyPid": 17156,
+ "ipv6ReadinessAtSetup": 200,
+ "serverProcessRow": {
+  "ProcessId": 27560,
+  "ParentProcessId": 27508,
+  "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\next\\dist\\bin\\next start --hostname 127.0.0.1 --port 4338"
+ },
+ "processCreatedAtObserved": "2026-12-18T13:07:04.2285611Z",
+ "actualSpawnedAt": "2026-12-18T13:07:04.223Z",
+ "readinessAtSetup": 200,
+ "emitterSha256": "9ce0808a9046cb63a301ca55624f442fecc4b1fea0947bfeb0230ed43fd3cf97",
+ "serverLogSha256": "63a0ba2200963c026fec6a4a78d516c381ed43ebc720479347f05ead71201e6b",
+ "results": [
+  {
+   "mode": "baseline-exact",
+   "exitCode": 0,
+   "outputExists": true,
+   "stderr": ""
+  },
+  {
+   "mode": "ancestor-pid",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: listener socket on 127.0.0.1:4338 is owned by pid 27560, not the launcher-recorded pid 27508 — exact-identity binding refused: readiness "
+  },
+  {
+   "mode": "missing-git-provenance",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher artifact carries no toolProvenance — the pin-establishment chain is unauditable, refused unconditionally (V3-F2)\n"
+  },
+  {
+   "mode": "provenance-nonexistent-path",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher-recorded git 'C:/definitely-not-present/git.exe' is not the run-pinned emitter --git 'C:/Program Files/Git/cmd/git.exe' — single"
+  },
+  {
+   "mode": "provenance-wrong-executable",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: launcher-recorded git 'C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe' is not the run-pinned emitter --git 'C:/Program Files/G"
+  },
+  {
+   "mode": "postspawn-ordering",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: probe execution completion postdates server spawn — the probes must establish fail-closed startup BEFORE the binding server launches; bot"
+  },
+  {
+   "mode": "creation-after-claimed-spawn",
+   "exitCode": 2,
+   "outputExists": false,
+   "stderr": "emit-environment-attestation fails closed: socket-owner creation time postdates launcher-recorded spawn return by 300.0s — impossible for the spawned process itself: pid-reuse subs"
+  },
+  {
+   "mode": "host-mismatch-ipv6-readiness",
+   "exitCode": 0,
+   "outputExists": true,
+   "stderr": ""
+  }
+ ],
+ "completedAt": "2026-12-18T13:07:35.604Z"
+}

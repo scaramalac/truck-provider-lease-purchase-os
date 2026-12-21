@@ -41,7 +41,7 @@ describe('synthetic lifecycle database controls', () => {
     const tag = suffix();
     const accountId = await systemDb(async (db) => {
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Escrow Contiguous ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'security_escrow') returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'maintenance_reserve') returning id`, [organizationId, contractor.rows[0]!.id]);
       await db.query(
         `insert into escrow_interest_periods(organization_id,escrow_account_id,period_start,period_end,applicable_rate_percent,day_count_convention,interest_convention,methodology_status,interest_cents,principal_day_cents,calculation_evidence)
          values($1,$2,date '2026-01-01',date '2026-04-01',5,'actual/actual end-exclusive','simple','provisional',0,0,'{}'::jsonb),

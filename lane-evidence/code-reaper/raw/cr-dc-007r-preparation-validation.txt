@@ -1,0 +1,17 @@
+CR-DC-007R preparation validation
+base_commit=4d5fb191232258b5ee9a7cea54bb2a2f4ef45810
+patch_sha256=3ddc0df461f6034bcc95bf48760b06c305b320484f9fcda423a557c45120dcfc
+scope=mechanical only; no typecheck eslint unit e2e db build uat
+forward_apply_check=exit0 <empty>
+forward_apply=exit0 <empty>
+diff_check=exit0 <empty>
+patched_bytes_exact=exit0 exact
+reverse_apply_check=exit0 <empty>
+reverse_apply=exit0 <empty>
+reverse_restored_exact=exit0 exact
+pre_patch_occurrences: Browser=1 signInOwner=1 recipient_systemDb=1 rob_systemDb=1
+post_patch_expected_occurrences: Browser=0 signInOwner=0 recipient_systemDb=0 rob_systemDb=0
+Browser_modified_count=0
+signInOwner_modified_count=0
+recipient_systemDb_modified_count=0
+rob_systemDb_modified_count=0

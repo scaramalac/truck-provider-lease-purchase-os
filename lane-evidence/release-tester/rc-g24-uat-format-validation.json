@@ -1,0 +1,716 @@
+{
+  "schema": "release-tester-rc-g24-format-validation/v1",
+  "generatedAt": "2026-12-16T06:21:48.245079+00:00",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "inputs": {
+    "uatScriptDocument": "docs/phase11-execution-gate-uat-scripts.md",
+    "atlasEvidenceDirectory": "lane-evidence/atlas/uat-execution",
+    "currentHeadAtValidation": "4d08b0eb0a7446431af37c21305e14fb64aae452",
+    "requirementsInterpretation": {
+      "rcG24": "docs/phase12-rc-validation-plan.md lines 107 and 76: every script needs execution evidence pinned to the exact RC commit; failures fixed/re-executed or formally waived; rollup with synthetic-only non-authorization wording",
+      "evidenceMinimum": "docs/phase11-execution-gate-uat-scripts.md lines 31-52: exact commit/environment, role, timestamps, object ids, filenames, negative evidence, protocol verdict, synthetic boundary"
+    }
+  },
+  "summary": {
+    "requiredScriptCount": 52,
+    "requiredGlobalCount": 15,
+    "requiredExecutionGateCount": 37,
+    "presentCount": 4,
+    "missingCount": 48,
+    "missingGlobalCount": 11,
+    "missingExecutionGateCount": 37,
+    "statusCounts": {
+      "MATERIAL_FORMAT_GAPS": 3,
+      "INVALID_PARTIAL_PASS": 1,
+      "MISSING_EVIDENCE": 48
+    },
+    "fullyFormatConformingCount": 0,
+    "rcG24SatisfiedCount": 0,
+    "verdict": "FAIL"
+  },
+  "environmentBaselineChecks": {
+    "environmentBaselineFilePresent": true,
+    "baselineCommit": "7a63e227c73d7fdb564b1a3c5519b0060369cd5b",
+    "baselineCommitExists": true,
+    "baselineCommitAncestorOfCurrentHead": true,
+    "currentHeadAtValidation": "4d08b0eb0a7446431af37c21305e14fb64aae452",
+    "baselineCommitEqualsCurrentHead": false,
+    "explicitCiRunOrArtifactUrl": false,
+    "baseUrlRecorded": true,
+    "nodeVersionRecorded": true,
+    "npmVersionRecorded": true,
+    "migrationVersionRecorded": true,
+    "seedVersionOrHashRecorded": false,
+    "organizationIdRecordedSomewhere": true,
+    "organizationNameExplicitlyRecorded": false,
+    "contractorIdRecordedSomewhere": false,
+    "contractInstanceIdRecordedSomewhere": false,
+    "workflowInstanceIdRecordedSomewhere": true,
+    "migrationWorkaroundLanguagePresent": true,
+    "environmentUrlConsistencyIssue": true
+  },
+  "rollupChecks": {
+    "rollupFilesFound": [],
+    "verdictRollupPresent": false,
+    "requiredNonAuthorizationWordingInRollup": false,
+    "failureWaiverOrReexecutionRecordsFound": []
+  },
+  "screenshotFileChecks": [
+    {
+      "file": "g00-00-post-login.png",
+      "bytes": 148493,
+      "pngSignature": true
+    },
+    {
+      "file": "g00-01-legal-workflows-command-center.png",
+      "bytes": 678309,
+      "pngSignature": true
+    },
+    {
+      "file": "g00-02-workflow-detail.png",
+      "bytes": 2295404,
+      "pngSignature": true
+    },
+    {
+      "file": "g01-01-workflow-status.png",
+      "bytes": 2295404,
+      "pngSignature": true
+    },
+    {
+      "file": "g02-01-missing-docs-card.png",
+      "bytes": 678519,
+      "pngSignature": true
+    },
+    {
+      "file": "g03-01-after-recalculate.png",
+      "bytes": 2295514,
+      "pngSignature": true
+    }
+  ],
+  "scriptResults": [
+    {
+      "scriptId": "UAT-G00",
+      "present": true,
+      "status": "MATERIAL_FORMAT_GAPS",
+      "rcG24Satisfied": false,
+      "evidenceFile": "lane-evidence/atlas/uat-execution\\uat-g00-evidence.md",
+      "duplicateEvidenceFiles": [],
+      "dispositionRaw": "pass",
+      "verdict": "PASS",
+      "partialScopeLanguageDetected": false,
+      "commitUnderTest": "7a63e227c73d7fdb564b1a3c5519b0060369cd5b",
+      "commitMatchesBaseline": true,
+      "started": "2026-12-16T04:00:20.375Z",
+      "finished": "2026-12-16T04:03:17.899Z",
+      "operatorRolesPresent": [],
+      "uuidCount": 2,
+      "workflowIdRecorded": true,
+      "screenshotResolution": [
+        {
+          "reference": "g00-02",
+          "matchingFiles": [
+            "g00-02-workflow-detail.png"
+          ],
+          "exactFilenameInText": false
+        }
+      ],
+      "syntheticBoundaryPresent": true,
+      "gaps": [
+        "disposition verdict is not uppercase protocol literal",
+        "no required operator role code recorded in the script evidence",
+        "screenshot reference g00-02 is not an exact filename with extension"
+      ]
+    },
+    {
+      "scriptId": "UAT-G01",
+      "present": true,
+      "status": "MATERIAL_FORMAT_GAPS",
+      "rcG24Satisfied": false,
+      "evidenceFile": "lane-evidence/atlas/uat-execution\\uat-g01-evidence.md",
+      "duplicateEvidenceFiles": [],
+      "dispositionRaw": "pass",
+      "verdict": "PASS",
+      "partialScopeLanguageDetected": false,
+      "commitUnderTest": "7a63e227c73d7fdb564b1a3c5519b0060369cd5b",
+      "commitMatchesBaseline": true,
+      "started": "2026-12-16T04:00:20.375Z",
+      "finished": "2026-12-16T04:03:17.899Z",
+      "operatorRolesPresent": [],
+      "uuidCount": 2,
+      "workflowIdRecorded": true,
+      "screenshotResolution": [
+        {
+          "reference": "g00-02",
+          "matchingFiles": [
+            "g00-02-workflow-detail.png"
+          ],
+          "exactFilenameInText": false
+        },
+        {
+          "reference": "g01-01",
+          "matchingFiles": [
+            "g01-01-workflow-status.png"
+          ],
+          "exactFilenameInText": false
+        }
+      ],
+      "syntheticBoundaryPresent": true,
+      "gaps": [
+        "disposition verdict is not uppercase protocol literal",
+        "no required operator role code recorded in the script evidence",
+        "screenshot reference g00-02 is not an exact filename with extension",
+        "screenshot reference g01-01 is not an exact filename with extension"
+      ]
+    },
+    {
+      "scriptId": "UAT-G02",
+      "present": true,
+      "status": "MATERIAL_FORMAT_GAPS",
+      "rcG24Satisfied": false,
+      "evidenceFile": "lane-evidence/atlas/uat-execution\\uat-g02-evidence.md",
+      "duplicateEvidenceFiles": [],
+      "dispositionRaw": "pass",
+      "verdict": "PASS",
+      "partialScopeLanguageDetected": false,
+      "commitUnderTest": "7a63e227c73d7fdb564b1a3c5519b0060369cd5b",
+      "commitMatchesBaseline": true,
+      "started": "2026-12-16T04:00:20.375Z",
+      "finished": "2026-12-16T04:03:17.899Z",
+      "operatorRolesPresent": [],
+      "uuidCount": 2,
+      "workflowIdRecorded": true,
+      "screenshotResolution": [
+        {
+          "reference": "g02-01",
+          "matchingFiles": [
+            "g02-01-missing-docs-card.png"
+          ],
+          "exactFilenameInText": false
+        }
+      ],
+      "syntheticBoundaryPresent": true,
+      "gaps": [
+        "disposition verdict is not uppercase protocol literal",
+        "no required operator role code recorded in the script evidence",
+        "screenshot reference g02-01 is not an exact filename with extension"
+      ]
+    },
+    {
+      "scriptId": "UAT-G03",
+      "present": true,
+      "status": "INVALID_PARTIAL_PASS",
+      "rcG24Satisfied": false,
+      "evidenceFile": "lane-evidence/atlas/uat-execution\\uat-g03-evidence.md",
+      "duplicateEvidenceFiles": [],
+      "dispositionRaw": "pass (partial scope \u2014 management-side deterministic-resolution assertions only; contractor-portal `/portal/agreements` comparison continuation pending, will be recorded as a supplement to this record)",
+      "verdict": "PASS",
+      "partialScopeLanguageDetected": true,
+      "commitUnderTest": "7a63e227c73d7fdb564b1a3c5519b0060369cd5b",
+      "commitMatchesBaseline": true,
+      "started": "2026-12-16T04:00:20.375Z",
+      "finished": "2026-12-16T04:03:17.899Z",
+      "operatorRolesPresent": [
+        "MGMT-LEGAL",
+        "CONTRACTOR-UAT"
+      ],
+      "uuidCount": 2,
+      "workflowIdRecorded": true,
+      "screenshotResolution": [
+        {
+          "reference": "g03-01",
+          "matchingFiles": [
+            "g03-01-after-recalculate.png"
+          ],
+          "exactFilenameInText": false
+        }
+      ],
+      "syntheticBoundaryPresent": true,
+      "gaps": [
+        "disposition verdict is not uppercase protocol literal",
+        "PASS disposition is qualified by partial/deferred scope, so the full script is not executed",
+        "screenshot reference g03-01 is not an exact filename with extension"
+      ]
+    },
+    {
+      "scriptId": "UAT-G04",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G05",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G06",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G07",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G08",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G09",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G10",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G11",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G12",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G13",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "UAT-G14",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-01",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-02",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-03",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-04",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-05",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-06",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-07",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-08",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-09",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-10",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-11",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-12",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-13",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-14",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-15",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-16",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-17",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-18",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-19",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-20",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-21",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-22",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-23",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-24",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-25",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-26",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-27",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-28",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-29",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-30",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-31",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-32",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-33",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-34",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-35",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-36",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    },
+    {
+      "scriptId": "EG-37",
+      "present": false,
+      "status": "MISSING_EVIDENCE",
+      "rcG24Satisfied": false,
+      "gaps": [
+        "no execution record exists for this required script"
+      ],
+      "evidenceFile": null
+    }
+  ]
+}

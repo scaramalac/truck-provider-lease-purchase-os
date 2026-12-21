@@ -1,0 +1,687 @@
+{
+  "generatedAt": "2026-12-17T02:25:00Z",
+  "generatedBy": "noe",
+  "method": "merge-tree plus exact blob comparison against integration tip refs/remote-current/integration and main refs/remote-current/heads/main; no titles used as evidence",
+  "integrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
+  "mainRef": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+  "adjudications": [
+    {
+      "pr": 42,
+      "title": "Add Phase 12 release audit and functional assurance architecture",
+      "head": "f2ebb40cc257f47b845583efef26b804f52f234d",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "headRefName": "devin/phase12-release-audit",
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeBaseWithIntegration": "2c16ac982c068930899688e167569b6d90529f7d",
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          ".github/workflows/ci.yml",
+          ".gitignore",
+          "lib/migration-identity.ts",
+          "lib/release-workflow-outcomes.ts",
+          "lib/route-inventory.ts",
+          "package.json",
+          "scripts/release-candidate-audit.ts",
+          "tests/unit/phase12-traceability.test.ts"
+        ],
+        "tree": "6d01dd3cbdd21096784dd14e590e14147ead6ea3"
+      },
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/contract-generation.test.ts"
+        ],
+        "tree": "24bc0b966106b35f34120e2a353dd059bbbd9796"
+      },
+      "blobComparisonVsIntegration": {
+        "counts": {
+          "byte-identical": 8,
+          "evolved-in-integration": 8,
+          "absent-in-integration": 0,
+          "deleted-by-pr": 0,
+          "unknown": 0
+        },
+        "files": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "status": "M",
+            "headBlob": "038c77fba8ea2b33e689bffbc4d5187a7493b04d",
+            "integrationBlob": "dcc92c5dd6020ebda444539d2142678db4950dd3",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": ".gitignore",
+            "status": "M",
+            "headBlob": "761b903b2a08c397a189d82f6ee6c16d6b987e4a",
+            "integrationBlob": "4d3abd610b3592eb27bea0a7deb28d584509e404",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "docs/PHASE12_RELEASE_AUDIT.md",
+            "status": "A",
+            "headBlob": "2577900543239e44abb9148682a9b4810d048f21",
+            "integrationBlob": "2577900543239e44abb9148682a9b4810d048f21",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+            "status": "A",
+            "headBlob": "6c4cc1b0edc02c20598bea0da00852c0c366c4d2",
+            "integrationBlob": "6c4cc1b0edc02c20598bea0da00852c0c366c4d2",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "lib/migration-hazards.ts",
+            "status": "A",
+            "headBlob": "2e13ef8393a7fa4f8b230a30873c0375c72dd93e",
+            "integrationBlob": "2e13ef8393a7fa4f8b230a30873c0375c72dd93e",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "lib/migration-identity.ts",
+            "status": "A",
+            "headBlob": "44c04e97ea22c0338d295ad0cf7c7aa9c5d9c81a",
+            "integrationBlob": "34f1380bcb5b9ea8a1123dd43543a34c13ada159",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "lib/migration-manifest.ts",
+            "status": "A",
+            "headBlob": "6f1ef8e64d353b988fb6e159091ec08d52662b88",
+            "integrationBlob": "6f1ef8e64d353b988fb6e159091ec08d52662b88",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "lib/phase12-traceability.ts",
+            "status": "A",
+            "headBlob": "fdf659690d401ef5b2c69158fbe0dab2865892b7",
+            "integrationBlob": "fdf659690d401ef5b2c69158fbe0dab2865892b7",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "lib/public-artifact-scan.ts",
+            "status": "A",
+            "headBlob": "ee991b6b2d003b728e82fb6d348bd54581220f8e",
+            "integrationBlob": "ee991b6b2d003b728e82fb6d348bd54581220f8e",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "lib/release-workflow-outcomes.ts",
+            "status": "A",
+            "headBlob": "d85a6e7d3de763378de89392dab3fe74488e6b96",
+            "integrationBlob": "9192c837dbf83b114a2ddd3802b34918e3dac29a",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "lib/route-inventory.ts",
+            "status": "A",
+            "headBlob": "f17134276d5929806adb8470eac96e0500c898db",
+            "integrationBlob": "b332dadfd9a2e7634c65d8683a0570a3654d83e4",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "package.json",
+            "status": "M",
+            "headBlob": "086a9233453db7cb5c52ad58f651bc3d6e201959",
+            "integrationBlob": "f6850581266ac73bc5713107dfd480e38856ebf3",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "scripts/migration-env.ts",
+            "status": "M",
+            "headBlob": "94e4335b233d8ccf3885e6b5c9553b390222efd3",
+            "integrationBlob": "94e4335b233d8ccf3885e6b5c9553b390222efd3",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "scripts/release-candidate-audit.ts",
+            "status": "A",
+            "headBlob": "1b5e4f7eaf69acaf2d520dcb293a378364c33a3a",
+            "integrationBlob": "8999e2bff1578fd280887f60d189e5913f1bbb9f",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "scripts/validate-phase12-traceability.ts",
+            "status": "A",
+            "headBlob": "b753df037f2913fd79a590e5b5cc4c2f0953b93c",
+            "integrationBlob": "b753df037f2913fd79a590e5b5cc4c2f0953b93c",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "tests/unit/phase12-traceability.test.ts",
+            "status": "A",
+            "headBlob": "475d63743731c4961182616c14838d709b65bf79",
+            "integrationBlob": "a27587f7f67ec54dc5e772717501e74538a513a6",
+            "comparison": "evolved-in-integration"
+          }
+        ]
+      },
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED \u2014 every changed path exists in integration; core release-audit/traceability files are byte-identical or evolved, validate:phase12 and audit:release-candidate are live in integration CI/package scripts, and Pat independently verified the architecture landed in evolved form.",
+      "angelVerificationFocus": "spot-check byte-identity/ancestry claims and confirm no semantic residual hidden in evolved blobs"
+    },
+    {
+      "pr": 44,
+      "title": "Reconcile Equipment Group portfolio snapshots",
+      "head": "c30953c4311140d95aea8db6ab6104079a53c0d4",
+      "baseRefName": "devin/1797101697-phase12-integration-lifecycle",
+      "headRefName": "devin/1797102253-phase12-portfolio-snapshot",
+      "headAncestorOfIntegration": true,
+      "headAncestorOfMain": false,
+      "mergeBaseWithIntegration": "c30953c4311140d95aea8db6ab6104079a53c0d4",
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts"
+        ],
+        "tree": "857c16d586da793b87127027ff5f30cf129c8a96"
+      },
+      "blobComparisonVsIntegration": {
+        "counts": {
+          "byte-identical": 0,
+          "evolved-in-integration": 0,
+          "absent-in-integration": 0,
+          "deleted-by-pr": 0,
+          "unknown": 0
+        },
+        "files": []
+      },
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED \u2014 exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.",
+      "angelVerificationFocus": "spot-check byte-identity/ancestry claims and confirm no semantic residual hidden in evolved blobs"
+    },
+    {
+      "pr": 55,
+      "title": "Add independent assurance review register",
+      "head": "e7ee76e91bcc178402370ac2ffda34b7d2ed83d5",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "headRefName": "devin/1797109185-independent-assurance-register",
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeBaseWithIntegration": "8ba5ac8d9dbdb305c01981897802660890da84b0",
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "docs/INDEPENDENT_ASSURANCE_REGISTER.md"
+        ],
+        "tree": "2150f092b22bdab401f2a0363926554464f28dd7"
+      },
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx"
+        ],
+        "tree": "0d529a3093e847758abf80ec076e0a073f24ccd0"
+      },
+      "blobComparisonVsIntegration": {
+        "counts": {
+          "byte-identical": 0,
+          "evolved-in-integration": 1,
+          "absent-in-integration": 0,
+          "deleted-by-pr": 0,
+          "unknown": 0
+        },
+        "files": [
+          {
+            "path": "docs/INDEPENDENT_ASSURANCE_REGISTER.md",
+            "status": "A",
+            "headBlob": "3012041995b738ba2b6d36671d00f76bb808d8a9",
+            "integrationBlob": "bc1a6aec9a28714e648a8afd9da502bd9200fa70",
+            "comparison": "evolved-in-integration"
+          }
+        ]
+      },
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED \u2014 the register was rescued into integration in evolved provenance form; integration file ends with the PR file byte-for-byte as Appendix A, so no unique content remains unmerged.",
+      "angelVerificationFocus": "spot-check byte-identity/ancestry claims and confirm no semantic residual hidden in evolved blobs"
+    },
+    {
+      "pr": 72,
+      "title": "Add synthetic pilot rollout drill validation",
+      "head": "683c1482664b95a2dfb1e023b9422122f8318131",
+      "baseRefName": "devin/1770000000-pilot-operations-drill",
+      "headRefName": "devin/1797150000-pilot-rollout-drill",
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeBaseWithIntegration": "07196831606802e0d0bc83f5e18b0585d80f48eb",
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/contract-generation.test.ts"
+        ],
+        "tree": "a69b37a9a97f32ea4ab0f60dcfd8c150f9ce1a64"
+      },
+      "blobComparisonVsIntegration": {
+        "counts": {
+          "byte-identical": 10,
+          "evolved-in-integration": 1,
+          "absent-in-integration": 0,
+          "deleted-by-pr": 0,
+          "unknown": 0
+        },
+        "files": [
+          {
+            "path": "app/(authenticated)/layout.tsx",
+            "status": "M",
+            "headBlob": "435919dd2c4ee95684fd9d71d0eef53cbee40a20",
+            "integrationBlob": "435919dd2c4ee95684fd9d71d0eef53cbee40a20",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "app/(authenticated)/operations/page.tsx",
+            "status": "A",
+            "headBlob": "ff34c3bafde3400906648520d10acf4de9be8e76",
+            "integrationBlob": "ff34c3bafde3400906648520d10acf4de9be8e76",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "components/operations/acceptance-readiness-planner.tsx",
+            "status": "A",
+            "headBlob": "41d39ab0679ea2b6584d6d108a9acbfa184082bc",
+            "integrationBlob": "41d39ab0679ea2b6584d6d108a9acbfa184082bc",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "components/operations/commercial-capacity-simulator.tsx",
+            "status": "A",
+            "headBlob": "3e9ab429b628f80bb38736551ff2d044fac062d0",
+            "integrationBlob": "3e9ab429b628f80bb38736551ff2d044fac062d0",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "lib/operations/business-systems.ts",
+            "status": "A",
+            "headBlob": "356bedc8a97c2adb67da58588bd81da362be5ddf",
+            "integrationBlob": "356bedc8a97c2adb67da58588bd81da362be5ddf",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "lib/operations/pilot-operations.ts",
+            "status": "A",
+            "headBlob": "4c51e257cf765a85a0bf10a2e35b45f4f2e7b734",
+            "integrationBlob": "4c51e257cf765a85a0bf10a2e35b45f4f2e7b734",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "lib/operations/pilot-rollout.ts",
+            "status": "A",
+            "headBlob": "b2833df81c6e37697f438ae28ff17868133a9bb9",
+            "integrationBlob": "b2833df81c6e37697f438ae28ff17868133a9bb9",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "tests/e2e/responsive-matrix.spec.ts",
+            "status": "M",
+            "headBlob": "d133bec8b973ba5ca958552a1f9d28aad2c6435f",
+            "integrationBlob": "876962bc867d338e442e2355e348c0893bb68ee2",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "tests/unit/operations-business-systems.test.ts",
+            "status": "A",
+            "headBlob": "04e05ad7ff94b4daaceac118716e74dd8c7f6026",
+            "integrationBlob": "04e05ad7ff94b4daaceac118716e74dd8c7f6026",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "tests/unit/operations-pilot-operations.test.ts",
+            "status": "A",
+            "headBlob": "c4f2dbea8d129809fca186d98a2c029bd662582b",
+            "integrationBlob": "c4f2dbea8d129809fca186d98a2c029bd662582b",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "tests/unit/operations-pilot-rollout.test.ts",
+            "status": "A",
+            "headBlob": "22534e5d9265e6947f9b46327f4b15153854b36b",
+            "integrationBlob": "22534e5d9265e6947f9b46327f4b15153854b36b",
+            "comparison": "byte-identical"
+          }
+        ]
+      },
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED \u2014 operations/pilot rollout feature files are byte-identical in integration and the remaining responsive-matrix difference is evolved test infrastructure; merge-tree into integration is clean.",
+      "angelVerificationFocus": "spot-check byte-identity/ancestry claims and confirm no semantic residual hidden in evolved blobs"
+    },
+    {
+      "pr": 77,
+      "title": "Add bounded performance fixture scale controls",
+      "head": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1",
+      "baseRefName": "devin/1797126982-performance-concurrency-evidence",
+      "headRefName": "devin/1797128862-performance-scale-fixture",
+      "headAncestorOfIntegration": true,
+      "headAncestorOfMain": false,
+      "mergeBaseWithIntegration": "f41b0373af23ba15a5b072c8a3c0bb84959b71c1",
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/contract-generation.test.ts"
+        ],
+        "tree": "83936aa691d7eef1461d868ba1b7b55578c5c725"
+      },
+      "blobComparisonVsIntegration": {
+        "counts": {
+          "byte-identical": 0,
+          "evolved-in-integration": 0,
+          "absent-in-integration": 0,
+          "deleted-by-pr": 0,
+          "unknown": 0
+        },
+        "files": []
+      },
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED \u2014 exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.",
+      "angelVerificationFocus": "spot-check byte-identity/ancestry claims and confirm no semantic residual hidden in evolved blobs"
+    },
+    {
+      "pr": 105,
+      "title": "Add administration identity console projection",
+      "head": "121146daf7988a087c4325c6ffd2e7deeb2bf257",
+      "baseRefName": "devin/1797142300-cut-admin-governed-functions",
+      "headRefName": "devin/1797238860-auth-admin-console-projection",
+      "headAncestorOfIntegration": true,
+      "headAncestorOfMain": false,
+      "mergeBaseWithIntegration": "121146daf7988a087c4325c6ffd2e7deeb2bf257",
+      "mergeTreeIntoIntegration": {
+        "result": "clean",
+        "conflictFiles": [],
+        "tree": "035f0ccb90113b84e63c740b8d7d8bf6a7781fb6"
+      },
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "3f69acf99a94ad6e87198428012455e5e957a543"
+      },
+      "blobComparisonVsIntegration": {
+        "counts": {
+          "byte-identical": 0,
+          "evolved-in-integration": 0,
+          "absent-in-integration": 0,
+          "deleted-by-pr": 0,
+          "unknown": 0
+        },
+        "files": []
+      },
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED \u2014 exact PR head is already an ancestor of integration, so all content is fully contained; merge-tree into integration is clean.",
+      "angelVerificationFocus": "spot-check byte-identity/ancestry claims and confirm no semantic residual hidden in evolved blobs"
+    },
+    {
+      "pr": 114,
+      "title": "Add forced RLS prerequisite for auth control plane",
+      "head": "14ac5ccc5f2a6cf0f153492d505b85b973826cf3",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "headRefName": "devin/1797161066-auth-rls-prerequisite",
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeBaseWithIntegration": "a592f0f45b886a056fb27dc37a7114d6c07cd9aa",
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "db/migrations/0230_auth_control_plane_forced_rls.sql",
+          "tests/unit/auth-control-plane-forced-rls-migration.test.ts"
+        ],
+        "tree": "33bec3c2fc8dc71f2849b9449f85e5abdd846ad7"
+      },
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "157287acecccc53e2e202c634596a4cd5fca38b0"
+      },
+      "blobComparisonVsIntegration": {
+        "counts": {
+          "byte-identical": 0,
+          "evolved-in-integration": 2,
+          "absent-in-integration": 0,
+          "deleted-by-pr": 0,
+          "unknown": 0
+        },
+        "files": [
+          {
+            "path": "db/migrations/0230_auth_control_plane_forced_rls.sql",
+            "status": "A",
+            "headBlob": "ecb44ead01f939450bd3c3b713a4dfd822bd9d82",
+            "integrationBlob": "391f50e23aa53b126260c4a6ddf5849be860c845",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "tests/unit/auth-control-plane-forced-rls-migration.test.ts",
+            "status": "A",
+            "headBlob": "2b3f705ea5fa1f6628719224179cf1a5cac994f8",
+            "integrationBlob": "c13035ca1d2fc5dc0a634cd9d80879b5caed6838",
+            "comparison": "evolved-in-integration"
+          }
+        ]
+      },
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED \u2014 forced-RLS migration and test exist in integration in evolved stronger form (management reference reads expanded beyond roles); no independent unmerged residue identified.",
+      "angelVerificationFocus": "spot-check byte-identity/ancestry claims and confirm no semantic residual hidden in evolved blobs"
+    },
+    {
+      "pr": 132,
+      "title": "Add external runtime RLS conformance harness",
+      "head": "2836d4e6dfb95b47e4f3c19defac173bbeba7dbc",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "headRefName": "devin/1797165369-runtime-conformance-harness",
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeBaseWithIntegration": "b527b4ec5c5a09f01deefc2c14498cb13f5daf1b",
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "package.json",
+          "scripts/run-runtime-conformance-scratch.ts",
+          "scripts/runtime-conformance-harness.ts",
+          "tests/unit/runtime-conformance-harness.test.ts"
+        ],
+        "tree": "e264c62fd8955103842b06ad31b53ca71ed400c4"
+      },
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "907f89ab27bf3f0692e35fac27e9553b0718303b"
+      },
+      "blobComparisonVsIntegration": {
+        "counts": {
+          "byte-identical": 1,
+          "evolved-in-integration": 5,
+          "absent-in-integration": 0,
+          "deleted-by-pr": 0,
+          "unknown": 0
+        },
+        "files": [
+          {
+            "path": ".gitignore",
+            "status": "M",
+            "headBlob": "df3c637c7cf5e207a9b02e46642efe10eb47c063",
+            "integrationBlob": "4d3abd610b3592eb27bea0a7deb28d584509e404",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "package.json",
+            "status": "M",
+            "headBlob": "04a165c67b4fb9482dbaec7edb6a21d9a4960ea6",
+            "integrationBlob": "f6850581266ac73bc5713107dfd480e38856ebf3",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "scripts/check-runtime-conformance.ts",
+            "status": "A",
+            "headBlob": "a721df1d1f19ee25b3c7c33142aea257bdd9c262",
+            "integrationBlob": "a721df1d1f19ee25b3c7c33142aea257bdd9c262",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "scripts/run-runtime-conformance-scratch.ts",
+            "status": "A",
+            "headBlob": "7a71593d58e233e4e83bb83f83f724f5cde4661a",
+            "integrationBlob": "c59ae9dbf5c612d452791ff9628780ad22cfcaad",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "scripts/runtime-conformance-harness.ts",
+            "status": "A",
+            "headBlob": "c1453a0af79971cc5cd04e07cda92e2f1461183b",
+            "integrationBlob": "395b224f2d0e7b167962a604e38f86ee5bdf2348",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "tests/unit/runtime-conformance-harness.test.ts",
+            "status": "A",
+            "headBlob": "01ac2e4a648b092d7e7c33acb437fc21bfe384a0",
+            "integrationBlob": "40aeb17814e97dc25943e0fe91df3d73ba5441b0",
+            "comparison": "evolved-in-integration"
+          }
+        ]
+      },
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED \u2014 runtime-conformance harness exists in integration in evolved form; check-runtime-conformance.ts is byte-identical and remaining harness files are newer canon.",
+      "angelVerificationFocus": "spot-check byte-identity/ancestry claims and confirm no semantic residual hidden in evolved blobs"
+    },
+    {
+      "pr": 136,
+      "title": "Correct external runtime conformance harness",
+      "head": "3b984583ea586893ee3d170e9c0bb8820989a4e0",
+      "baseRefName": "devin/phase11-ancillary-election-consent",
+      "headRefName": "devin/1797165369-runtime-conformance-correction-local",
+      "headAncestorOfIntegration": false,
+      "headAncestorOfMain": false,
+      "mergeBaseWithIntegration": "78516abd3559f7e28ad6e7535f1650d4d691070b",
+      "mergeTreeIntoIntegration": {
+        "result": "conflict",
+        "conflictFiles": [
+          "package.json",
+          "scripts/run-runtime-conformance-scratch.ts",
+          "scripts/runtime-conformance-harness.ts",
+          "tests/unit/runtime-conformance-harness.test.ts"
+        ],
+        "tree": "d3059627a2ac1a2b71564f9c23bd1c687c69a909"
+      },
+      "mergeTreeIntoMain": {
+        "result": "conflict",
+        "conflictFiles": [
+          "app/mfa-setup/page.tsx",
+          "app/portal/page.tsx",
+          "lib/actions/admin-users.ts",
+          "lib/auth/token-issuance.ts",
+          "tests/e2e/lifecycle.spec.ts",
+          "tests/unit/auth-security.test.ts",
+          "tests/unit/contract-generation.test.ts",
+          "tests/unit/database-foundation.test.ts"
+        ],
+        "tree": "abe441ad4ae204e4e8d7c8627b09bfcb1b91e13f"
+      },
+      "blobComparisonVsIntegration": {
+        "counts": {
+          "byte-identical": 1,
+          "evolved-in-integration": 5,
+          "absent-in-integration": 0,
+          "deleted-by-pr": 0,
+          "unknown": 0
+        },
+        "files": [
+          {
+            "path": ".gitignore",
+            "status": "M",
+            "headBlob": "df3c637c7cf5e207a9b02e46642efe10eb47c063",
+            "integrationBlob": "4d3abd610b3592eb27bea0a7deb28d584509e404",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "package.json",
+            "status": "M",
+            "headBlob": "01abf2d6d68998e81f3cfecb13dfdb125b5c0913",
+            "integrationBlob": "f6850581266ac73bc5713107dfd480e38856ebf3",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "scripts/check-runtime-conformance.ts",
+            "status": "A",
+            "headBlob": "a721df1d1f19ee25b3c7c33142aea257bdd9c262",
+            "integrationBlob": "a721df1d1f19ee25b3c7c33142aea257bdd9c262",
+            "comparison": "byte-identical"
+          },
+          {
+            "path": "scripts/run-runtime-conformance-scratch.ts",
+            "status": "A",
+            "headBlob": "3793714cc23c165d88be6c2064039cbe96d567ff",
+            "integrationBlob": "c59ae9dbf5c612d452791ff9628780ad22cfcaad",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "scripts/runtime-conformance-harness.ts",
+            "status": "A",
+            "headBlob": "4c940e0b4bd579e4be74550648753b5b6d3c32e1",
+            "integrationBlob": "395b224f2d0e7b167962a604e38f86ee5bdf2348",
+            "comparison": "evolved-in-integration"
+          },
+          {
+            "path": "tests/unit/runtime-conformance-harness.test.ts",
+            "status": "A",
+            "headBlob": "da8dafc1182f53f13503d51d4846f5e149bd20b1",
+            "integrationBlob": "40aeb17814e97dc25943e0fe91df3d73ba5441b0",
+            "comparison": "evolved-in-integration"
+          }
+        ]
+      },
+      "disposition": "CLOSE-AS-SUPERSEDED",
+      "oneLineRationale": "CLOSE-AS-SUPERSEDED \u2014 correction content is absorbed in integration: cleanup-proof/execution-verdict machinery exists in the evolved scratch runner and harness tests; supersedes #132 rather than remaining independently mergeable.",
+      "angelVerificationFocus": "spot-check byte-identity/ancestry claims and confirm no semantic residual hidden in evolved blobs"
+    }
+  ]
+}

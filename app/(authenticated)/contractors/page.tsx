@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import {
@@ -40,7 +41,8 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
       title="Contractor lifecycle management"
       description="Application, qualification, onboarding, compliance records, program selection, activation status, disputes, termination and post-title lifecycle are tracked without authorizing real contractor enrollment."
     />
-    {params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{params.error === 'invalid-application' ? 'Application rejected. Check required fields, email format, experience, and program selection.' : 'Action failed. Verify required onboarding/compliance state and references.'}</p> : null}
+    {params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{params.error === 'invalid-application' ? 'Application rejected. Check required fields, email format, experience, program selection, and one-time request key.' : params.error === 'application-idempotency-conflict' ? 'Application rejected: this one-time request key was already used with different application details.' : params.error === 'invalid-application-transition' ? 'Application review rejected because the application is already in a later or terminal state.' : params.error === 'invalid-lifecycle-transition' ? 'Lifecycle transition rejected. The transition is not valid from the contractor\'s current state.' : 'Action failed. Verify required onboarding/compliance state and references.'}</p> : null}
+    {params.duplicate === 'application' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate application retry recognized. The original application and lifecycle event were preserved without a second contractor record.</p> : null}
 
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
       <MetricCard label="Contractors" value={metrics.total} detail="all synthetic lifecycle records" tone="blue" icon={<UsersRound className="h-5 w-5" />} />
@@ -53,7 +55,7 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
     <ContractorDirectory rows={directoryRows} />
 
     <Card title="Submit synthetic contractor application">
-      <form action={submitContractorApplicationAction} className="grid gap-4 md:grid-cols-4 xl:grid-cols-5"><input type="hidden" name="organizationId" value={context.organizationId} />
+      <form action={submitContractorApplicationAction} className="grid gap-4 md:grid-cols-4 xl:grid-cols-5"><input type="hidden" name="organizationId" value={context.organizationId} /><input type="hidden" name="submissionKey" value={randomUUID()} />
         <Field label="Legal name"><input className={inputClass} name="legalName" required /></Field>
         <Field label="Email"><input className={inputClass} name="email" type="email" /></Field>
         <Field label="Phone"><input className={inputClass} name="phone" /></Field>

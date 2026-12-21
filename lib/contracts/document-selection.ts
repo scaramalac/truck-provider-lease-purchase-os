@@ -76,5 +76,6 @@ export function selectApplicableContractDocuments(payload: ContractTransactionPa
 export const INTERNAL_POLICY_OR_CHECKLIST_SLUGS = new Set([
   'same-day-launch-readiness-checklist',
   'downtime-repair-market-hardship-policy',
-  'indiana-relocation-governance-checklist'
+  'indiana-relocation-governance-checklist',
+  'indiana-relocation-evidence-artifact-set'
 ]);

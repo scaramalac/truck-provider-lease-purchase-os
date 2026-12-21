@@ -1,0 +1,11 @@
+CLOSED WIT-C1: cross-pin checkout-clean witness refuses (FM-V3 pin binding present)
+CLOSED WIT-C2: missing checkout witness headSha refuses (CI-FM-1 closed)
+CLOSED WIT-C3: createdAt header mutation detected through genesis-bound chain (CI-FM-2 closed)
+CLOSED WIT-C4: ancient lifecycle timestamp refuses (FM-V4 fabrication bound present)
+CLOSED WIT-C5: valid fixture is non-vacuous: passes upstream gates and reaches explicit psql configuration refusal
+OPEN WIT-G1: operator-supplied lifecycle timestamps accepted even though no provisioning command executed; mark self-assertion remains
+OPEN WIT-G2: journal CLI accepts operator-entered serverAppEnv; producer later rejects type, but the witness-only input boundary is inconsistent
+OPEN WIT-G3: machine-typed checkout witness with wrong kind passes witness validation and reaches the later psql gate
+OPEN WIT-G4: server-app-env witness succeeds with no server process/readiness/proof input; it records only the witness shell APP_ENV
+
+summary: CLOSED=5 OPEN=4 ERROR=0 scratch=C:\Users\scara\AppData\Local\Temp\arman-witness-Rlctad

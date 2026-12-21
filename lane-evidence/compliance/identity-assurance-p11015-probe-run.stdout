@@ -1,0 +1,22 @@
+PASS authentication_level CHECK in 0106
+PASS recipients table in 0106
+PASS recipients table NOT created in 0111
+PASS authentication_method free-text in 0111
+PASS authentication_method has no CHECK constraint
+PASS labels in idempotency hash input
+PASS labels inserted verbatim into recipient rows
+PASS no transformation of authentication level
+PASS zero identity-proofing surfaces
+PASS fixtures supply enhanced label
+PASS fixtures supply standard label
+PASS no direct persisted-value assertions
+PASS impl verbatim
+PASS evidence verbatim
+PASS status verbatim
+PASS classification Partially implemented
+PASS col6 honest indirect-coverage annotation
+PASS artifact narrative accurate
+PASS artifact discloses dependency-attribution correction
+PASS 10 rows remain claim
+PASS residual enumeration exact
+21/21 PASS

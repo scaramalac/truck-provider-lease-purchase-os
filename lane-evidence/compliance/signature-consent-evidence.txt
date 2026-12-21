@@ -1,0 +1,825 @@
+# Electronic consent, package intent, artifact-hash binding, and synthetic execution evidence
+
+
+## lib/actions/legal-workflow.ts:66-84
+66: export async function grantElectronicConsentAction(formData: FormData) {
+67:   const context = await requireContractorContext('legal.workflow.read_self');
+68:   const parsed = z.object({ typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
+69:   const capture = await requestCaptureEvidence();
+70:   const consentId = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
+71:     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/agreements?error=contractor-not-active');
+72:     return recordContractorElectronicConsent(db, {
+73:     consentDocumentVersion: 'synthetic-electronic-consent-v1',
+74:     typedLegalName: parsed.typedLegalName,
+75:     affirmativeConsent: affirmative(formData.get('electronicConsent')),
+76:     affirmativeIntent: affirmative(formData.get('signatureIntent')),
+77:     identityAssertion: affirmative(formData.get('identityAssertion')),
+78:     ipAddress: capture.ipAddress,
+79:     userAgent: capture.userAgent
+80:   });
+81:   });
+82:   await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'legal.electronic_consent_granted', entityType: 'electronic_consent_record', entityId: consentId });
+83:   revalidatePath('/portal/agreements');
+84:   redirect('/portal/agreements');
+
+
+## lib/actions/legal-workflow.ts:87-123
+87: export async function prepareSyntheticSigningPackageAction(formData: FormData) {
+88:   const context = await requirePermission('legal.signature.manage');
+89:   const parsed = z.object({ workflowInstanceId: z.string().uuid() }).parse(Object.fromEntries(formData));
+90:   if (!affirmative(formData.get('syntheticReadinessAcknowledgment'))) throw new Error('synthetic readiness acknowledgement is required');
+91: 
+92:   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+93:     const workflow = await db.query<{ contractor_id: string; contractor_email: string | null; contractor_name: string; status: string }>(
+94:       `select wi.contractor_id,c.email::text contractor_email,c.legal_name contractor_name,wi.status
+95:          from legal_workflow_instances wi join contractors c on c.id=wi.contractor_id and c.organization_id=wi.organization_id
+96:         where wi.organization_id=$1 and wi.id=$2`,
+97:       [context.organizationId, parsed.workflowInstanceId]
+98:     );
+99:     const row = workflow.rows[0];
+100:     if (!row) throw new Error('legal workflow not found');
+101:     const documents = await db.query<{ id: string; document_identifier: string }>(
+102:       `select rdi.id,me.document_identifier
+103:          from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+104:         where rdi.organization_id=$1 and rdi.workflow_instance_id=$2
+105:           and rdi.generated_document_id is not null
+106:           and rdi.requirement_status in ('required','conditionally_required','optional')
+107:           and me.signature_requirement in ('required','conditional')
+108:           and me.electronic_signature_eligibility like 'provisional_eligible%'
+109:           and rdi.state in ('awaiting_internal_approval','approved_for_presentation','ready_for_signature')
+110:         order by me.document_identifier`,
+111:       [context.organizationId, parsed.workflowInstanceId]
+112:     );
+113:     if (documents.rows.length === 0) throw new Error('no generated transaction-specific signature-ready documents exist for this workflow');
+114:     for (const document of documents.rows) {
+115:       await db.query(`update legal_required_document_instances set state='ready_for_signature',updated_at=now() where organization_id=$1 and id=$2 and state <> 'ready_for_signature'`, [context.organizationId, document.id]);
+116:     }
+117:     await db.query(
+118:       `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_user_id,actor_type,event_payload)
+119:        values($1,$2,'synthetic_signature_readiness_acknowledged',$3,'management',$4::jsonb)`,
+120:       [context.organizationId, parsed.workflowInstanceId, context.session.userId, JSON.stringify({ nonbindingSynthetic: true, notLegalApproval: true, documentCount: documents.rows.length })]
+121:     );
+122:     const documentIds = documents.rows.map((document) => document.id);
+123:     const recipients = [
+
+
+## lib/actions/legal-documents.ts:1-31
+1: 'use server';
+2: 
+3: import { redirect } from 'next/navigation';
+4: import { requireManagementContext } from '@/lib/auth/guard';
+5: import { withDbContext } from '@/lib/db';
+6: import { auditLog } from '@/lib/audit';
+7: 
+8: export async function recordLegalDocumentApprovalAction(formData: FormData) {
+9:   const templateId = String(formData.get('templateId') ?? '');
+10:   const versionId = String(formData.get('versionId') ?? '');
+11:   const approvalType = String(formData.get('approvalType') ?? 'management');
+12:   const status = String(formData.get('status') ?? 'approved');
+13:   const decisionText = String(formData.get('decisionText') ?? '').trim();
+14:   if (!templateId || !versionId || !decisionText) redirect(`/legal-documents/${templateId}?approvalError=missing`);
+15:   const permission = approvalType === 'attorney' ? 'contracts.counsel_approve' : approvalType === 'technical' ? 'integrations.manage' : 'contracts.business_approve';
+16:   const context = await requireManagementContext(permission);
+17:   if (!['management','attorney','business','technical'].includes(approvalType) || !['approved','rejected'].includes(status)) redirect(`/legal-documents/${templateId}?approvalError=invalid`);
+18:   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+19:     const version = await db.query(`select id from legal_document_versions where id=$1 and organization_id=$2 and template_id=$3`, [versionId, context.organizationId, templateId]);
+20:     if (!version.rows[0]) return null;
+21:     const inserted = await db.query<{ id: string }>(
+22:       `insert into legal_document_approvals(organization_id,template_id,version_id,approval_type,status,approver_user_id,decision_text,decided_at)
+23:        values($1,$2,$3,$4,$5,$6,$7,now()) returning id`,
+24:       [context.organizationId, templateId, versionId, approvalType, status, context.session.userId, decisionText]
+25:     );
+26:     return inserted.rows[0]!;
+27:   });
+28:   if (!result) redirect('/legal-documents?approvalError=not-found');
+29:   await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: `legal.${approvalType}_${status}`, entityType: 'legal_document_version', entityId: versionId, approvalReference: result.id, afterReference: { decisionText } });
+30:   redirect(`/legal-documents/${templateId}?approvalRecorded=1`);
+31: }
+
+
+## db/migrations/0029_legal_document_lifecycle.sql:24-44
+24: create table legal_document_versions (
+25:   id uuid primary key default gen_random_uuid(),
+26:   organization_id uuid not null references organizations(id),
+27:   template_id uuid not null,
+28:   version text not null,
+29:   status text not null,
+30:   counsel_review_status text not null,
+31:   html_content text not null,
+32:   html_sha256 text not null check (html_sha256 ~ '^[0-9a-f]{64}$'),
+33:   docx_bytes bytea not null,
+34:   docx_sha256 text not null check (docx_sha256 ~ '^[0-9a-f]{64}$'),
+35:   source_sections jsonb not null,
+36:   source_hash text not null check (source_hash ~ '^[0-9a-f]{64}$'),
+37:   immutable boolean not null default true,
+38:   created_by uuid references users(id),
+39:   created_at timestamptz not null default now(),
+40:   superseded_at timestamptz,
+41:   foreign key (template_id, organization_id) references legal_document_templates(id, organization_id),
+42:   unique (organization_id, template_id, version),
+43:   unique (id, organization_id)
+44: );
+
+
+## db/migrations/0029_legal_document_lifecycle.sql:95-112
+95: create table legal_document_approvals (
+96:   id uuid primary key default gen_random_uuid(),
+97:   organization_id uuid not null references organizations(id),
+98:   template_id uuid not null,
+99:   version_id uuid not null,
+100:   approval_type text not null check (approval_type in ('management','attorney','business','technical')),
+101:   status text not null default 'pending' check (status in ('pending','approved','rejected','superseded')),
+102:   approver_user_id uuid references users(id),
+103:   decision_text text,
+104:   evidence_document_id uuid,
+105:   created_at timestamptz not null default now(),
+106:   decided_at timestamptz,
+107:   foreign key (template_id, organization_id) references legal_document_templates(id, organization_id),
+108:   foreign key (version_id, organization_id) references legal_document_versions(id, organization_id),
+109:   foreign key (evidence_document_id, organization_id) references document_objects(id, organization_id),
+110:   unique (id, organization_id),
+111:   check ((status = 'pending' and decided_at is null) or (status <> 'pending'))
+112: );
+
+
+## lib/contracts/rendering.ts:265-285
+265: export function scanUnresolvedContractFields(documentSlug: string, sections: ContractSection[]): UnresolvedFieldReportEntry[] {
+266:   const entries: UnresolvedFieldReportEntry[] = [];
+267:   for (const section of sections) {
+268:     for (const rawLine of section.body.split(/\n+/)) {
+269:       const line = rawLine.trim();
+270:       if (!line) continue;
+271:       const hasUnresolvedToken = /BUSINESS INPUT REQUIRED|\[____\]|\[____________\]|\[________________________________\]|\[[^\]\n]*(?:____|\/)[^\]\n]*\]|\$\[[^\]\n]*\]/i.test(line);
+272:       if (!hasUnresolvedToken || /^\[[ xX]?\]/.test(line)) continue;
+273:       const futureEvent = /signature|printed name|\bdate:\s*\[|initials|inspection|observation|approval:\s*\[name\/date\]|GO \/ NO GO|payoff quote good through|training on \[date\]/i.test(line);
+274:       const missingTransactionInput = /\$\[(?:30,000–70,000|500–750|500–850[^\]]*|750–850[^\]]*)\]|\[(?:12 months \/ 18 months \/ 24 months \/ 30 months|12 \/ 18 \/ 24 \/ 30|12\/18\/24\/30)\]|\[CONTRACTOR LEGAL NAME\]|\[year\/make\/model\]/i.test(line);
+275:       entries.push({
+276:         documentSlug,
+277:         heading: section.heading,
+278:         line: line.slice(0, 500),
+279:         classification: futureEvent ? 'intentional_future_event' : missingTransactionInput ? 'missing_transaction_input' : 'unresolved_legal_or_business_decision',
+280:         reason: futureEvent
+281:           ? 'Future event, signature, approval, observation, or event date remains blank until the event actually occurs.'
+282:           : missingTransactionInput
+283:             ? 'A material structured transaction field remained unpopulated and requires correction or an explicit inapplicability decision.'
+284:             : 'Unresolved legal, business, or transaction-specific decision was not inferred from unrelated fields.'
+285:       });
+
+
+## lib/contracts/generation.ts:24-37
+24: export async function captureTemplateSnapshots(db: PoolClient, organizationId: string, contractInstanceId: string, userId: string) {
+25:   const inserted = await db.query<{ count: string }>(
+26:     `with inserted as (
+27:        insert into contract_template_version_snapshots(organization_id,contract_instance_id,template_id,version_id,document_identifier,slug,title,version,html_sha256,docx_sha256,pdf_sha256,captured_by)
+28:        select t.organization_id,$2,t.id,v.id,t.document_identifier,t.slug,t.title,v.version,v.html_sha256,v.docx_sha256,v.pdf_sha256,$3
+29:          from legal_document_templates t
+30:          join legal_document_versions v on v.id=t.current_version_id and v.organization_id=t.organization_id
+31:         where t.organization_id=$1
+32:        on conflict (organization_id,contract_instance_id,template_id) do nothing
+33:        returning id
+34:      ) select count(*)::text count from inserted`,
+35:     [organizationId, contractInstanceId, userId]
+36:   );
+37:   return Number(inserted.rows[0]?.count ?? 0);
+
+
+## lib/contracts/generation.ts:198-224
+198:   const missingTransactionInputs = generated.flatMap((document) => document.unresolvedFields.filter((entry) => entry.classification === 'missing_transaction_input').map((entry) => `${document.row.slug}: ${entry.line}`));
+199:   if (missingTransactionInputs.length) throw new Error(`material transaction fields remained unpopulated: ${missingTransactionInputs.slice(0, 5).join(' | ')}`);
+200: 
+201:   const crossDocumentConsistencyIssues = validateCrossDocumentConsistency(generated.map((document) => ({ slug: document.row.slug, sections: document.sections })), transactionInput.payload);
+202:   if (crossDocumentConsistencyIssues.length) throw new Error(`cross-document transaction consistency failure: ${crossDocumentConsistencyIssues.join('; ')}`);
+203:   const controlledTermsHash = sha256(canonicalJson(transactionControlSection(transactionInput.payload)));
+204: 
+205:   const manifestDocuments = generated.map((document) => ({
+206:     document_identifier: document.row.document_identifier,
+207:     slug: document.row.slug,
+208:     title: document.row.title,
+209:     template_id: document.row.template_id,
+210:     template_version_id: document.row.version_id,
+211:     template_version: document.row.version,
+212:     template_snapshot_id: document.row.snapshot_id,
+213:     classification: document.classification,
+214:     applicability_reason: document.applicabilityReason,
+215:     source_template_html_sha256: document.row.snapshot_html_sha256,
+216:     source_template_docx_sha256: document.row.snapshot_docx_sha256,
+217:     source_template_pdf_sha256: document.row.snapshot_pdf_sha256,
+218:     generated_html_sha256: document.htmlSha256,
+219:     generated_docx_sha256: document.docxSha256,
+220:     generated_pdf_sha256: document.pdfSha256,
+221:     approval_status: 'pending independent attorney and business approval; synthetic; not for signature; non-executable',
+222:     unresolved_field_count: document.unresolvedFields.length,
+223:     unresolved_execution_blocker_count: document.unresolvedFields.filter((entry) => entry.classification === 'unresolved_legal_or_business_decision').length,
+224:     intentional_future_event_blank_count: document.unresolvedFields.filter((entry) => entry.classification === 'intentional_future_event').length,
+
+
+## lib/legal-workflow/signature-service.ts:24-64
+24: export async function recordAffirmativeElectronicConsent(db: Db, input: {
+25:   organizationId: string;
+26:   contractorId: string;
+27:   signatoryId?: string | null;
+28:   consentDocumentVersion: string;
+29:   typedLegalName: string;
+30:   affirmativeConsent: boolean;
+31:   affirmativeIntent: boolean;
+32:   identityAssertion: boolean;
+33:   ipAddress?: string | null;
+34:   userAgent?: string | null;
+35:   occurredAt?: Date;
+36: }) {
+37:   if (!input.affirmativeConsent || !input.affirmativeIntent || !input.identityAssertion) throw new Error('consent, signing intent and identity assertion must be separate affirmative acts');
+38:   if (!input.typedLegalName.trim() || input.typedLegalName.trim().length < 2) throw new Error('typed legal name is required for intent evidence');
+39:   const evidence = {
+40:     separateAffirmativeActs: {
+41:       electronicConsent: input.affirmativeConsent,
+42:       signingIntent: input.affirmativeIntent,
+43:       identityAssertion: input.identityAssertion
+44:     },
+45:     typedLegalNameSha256: sha256Hex(input.typedLegalName.trim()),
+46:     capture: {
+47:       ipAddressPresent: Boolean(input.ipAddress),
+48:       userAgentHash: input.userAgent ? sha256Hex(input.userAgent) : null
+49:     },
+50:     exclusions: 'login, account creation, unrelated clicks, stored signature images, management actions and AI output are not signatures'
+51:   };
+52:   const result = await db.query<{ id: string }>(
+53:     `insert into electronic_consent_records(organization_id,contractor_id,signatory_id,consent_type,consent_document_version,action,consent_method,intent_confirmed,evidence,occurred_at)
+54:      values($1,$2,$3,'electronic_signatures',$4,'granted','typed_name_plus_separate_checkboxes',true,$5::jsonb,coalesce($6,now()))
+55:      returning id`,
+56:     [input.organizationId,input.contractorId,input.signatoryId ?? null,input.consentDocumentVersion,JSON.stringify(evidence),input.occurredAt ?? null]
+57:   );
+58:   await db.query(
+59:     `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_type,event_payload)
+60:      select $1,wi.id,'electronic_consent_recorded','contractor',$2::jsonb
+61:        from legal_workflow_instances wi where wi.organization_id=$1 and wi.contractor_id=$3 order by wi.created_at desc limit 1`,
+62:     [input.organizationId, JSON.stringify({ consentRecordId: result.rows[0]!.id, consentVersion: input.consentDocumentVersion }), input.contractorId]
+63:   );
+64:   return result.rows[0]!.id;
+
+
+## lib/legal-workflow/signature-service.ts:105-123
+105:   const documents = await db.query<{ id: string; document_identifier: string; title: string; state: string; generated_document_id: string | null; generated_contract_instance_id: string | null; rendered_hash: string | null }>(
+106:     `select rdi.id,me.document_identifier,me.title,rdi.state,rdi.generated_document_id,cgd.contract_instance_id generated_contract_instance_id,cgd.pdf_sha256 rendered_hash
+107:        from legal_required_document_instances rdi
+108:        join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+109:        left join contract_generated_documents cgd on cgd.id=rdi.generated_document_id and cgd.organization_id=rdi.organization_id
+110:       where rdi.organization_id=$1 and rdi.workflow_instance_id=$2 and rdi.id=any($3::uuid[])`,
+111:     [input.organizationId,input.workflowInstanceId,input.documentInstanceIds]
+112:   );
+113:   if (documents.rows.length !== input.documentInstanceIds.length) throw new Error('one or more documents do not belong to this workflow');
+114:   const notReady = documents.rows.filter((row) => !row.generated_document_id || !row.rendered_hash || !['ready_for_signature','approved_for_presentation'].includes(row.state));
+115:   if (notReady.length > 0) throw new Error(`documents are not immutable signature-ready artifacts: ${notReady.map((row) => row.document_identifier).join(', ')}`);
+116:   const inconsistent = documents.rows.filter((row) => row.generated_contract_instance_id !== workflowRow.contract_instance_id);
+117:   if (inconsistent.length > 0) throw new Error(`generated artifacts do not belong to the workflow contract instance: ${inconsistent.map((row) => row.document_identifier).join(', ')}`);
+118: 
+119:   const consent = await db.query<{ action: string; intent_confirmed: boolean }>(
+120:     `select action,intent_confirmed from electronic_consent_records where organization_id=$1 and contractor_id=$2 and consent_type='electronic_signatures' order by occurred_at desc,created_at desc limit 1`,
+121:     [input.organizationId,workflowRow.contractor_id]
+122:   );
+123:   if (consent.rows[0]?.action !== 'granted' || consent.rows[0]?.intent_confirmed !== true) throw new Error('current affirmative electronic signature consent and intent are required before creating a signing envelope');
+
+
+## lib/legal-workflow/signature-service.ts:125-197
+125:   const idempotencyKey = hashJson({
+126:     workflowInstanceId: input.workflowInstanceId,
+127:     requestType: input.requestType,
+128:     signingMode: input.signingMode,
+129:     documentInstanceIds: [...input.documentInstanceIds].sort(),
+130:     recipients: sortCanonically(input.recipients.map((recipient) => ({ email: recipient.email, role: recipient.role, signingOrder: recipient.signingOrder, authenticationLevel: recipient.authenticationLevel }))),
+131:     fields: sortCanonically(input.fields.map((field) => ({ documentKey: field.documentKey, recipientKey: field.recipientKey, fieldType: field.fieldType, pageNumber: field.pageNumber, xPosition: field.xPosition, yPosition: field.yPosition, width: field.width, height: field.height, required: field.required }))),
+132:     provider: input.provider
+133:   });
+134:   await db.query(
+135:     `select id from legal_required_document_instances where organization_id=$1 and id=any($2::uuid[]) order by id for update`,
+136:     [input.organizationId,input.documentInstanceIds]
+137:   );
+138:   const existingRequest = await db.query<{ id: string }>(
+139:     `select id from signature_requests where organization_id=$1 and idempotency_key=$2`,
+140:     [input.organizationId,idempotencyKey]
+141:   );
+142:   if (existingRequest.rows[0]) {
+143:     const existingEnvelope = await db.query<{ id: string; provider: SignatureProviderName; provider_envelope_id: string; status: string; provider_status_payload: unknown }>(
+144:       `select id,provider,provider_envelope_id,status,provider_status_payload from signature_envelopes where organization_id=$1 and signature_request_id=$2 order by created_at desc limit 1`,
+145:       [input.organizationId,existingRequest.rows[0].id]
+146:     );
+147:     const existing = existingEnvelope.rows[0];
+148:     if (existing && activeEnvelopeStatuses.includes(existing.status)) {
+149:       return {
+150:         signatureRequestId: existingRequest.rows[0].id,
+151:         signatureEnvelopeId: existing.id,
+152:         providerEnvelope: { provider: existing.provider, providerEnvelopeId: existing.provider_envelope_id, status: existing.status, raw: existing.provider_status_payload as Record<string, unknown> }
+153:       };
+154:     }
+155:     if (existing) throw new Error('prior signature envelope is terminal; use the amendment/correction workflow rather than creating a replacement');
+156:   }
+157:   const overlappingActiveEnvelope = await db.query<{ id: string }>(
+158:     `select se.id
+159:        from signature_envelopes se
+160:        join signature_envelope_documents sed on sed.signature_envelope_id=se.id and sed.organization_id=se.organization_id
+161:       where se.organization_id=$1 and se.workflow_instance_id=$2 and sed.required_document_instance_id=any($3::uuid[])
+162:         and se.status=any($4::text[])
+163:       limit 1`,
+164:     [input.organizationId,input.workflowInstanceId,input.documentInstanceIds,activeEnvelopeStatuses]
+165:   );
+166:   if (overlappingActiveEnvelope.rows[0]) throw new Error('an active authoritative signature envelope already exists for one or more documents; use amendment/correction before replacement');
+167:   const adapter = createSignatureProviderAdapter(input.provider);
+168:   const providerInput: SignatureEnvelopeInput = {
+169:     idempotencyKey,
+170:     signingMode: input.signingMode,
+171:     signingOrderMode: input.recipients.some((recipient, index) => recipient.signingOrder !== input.recipients[0]?.signingOrder && index > 0) ? 'sequential' : 'parallel',
+172:     subject: `Synthetic legal document package ${input.workflowInstanceId}`,
+173:     documents: documents.rows.map((row) => ({ key: row.id, title: `${row.document_identifier} ${row.title}`, sha256: row.rendered_hash! })),
+174:     recipients: input.recipients,
+175:     fields: input.fields,
+176:     metadata: { nonbindingSynthetic: true, requestType: input.requestType, workflowInstanceId: input.workflowInstanceId }
+177:   };
+178:   const providerEnvelope = await adapter.createEnvelope(providerInput);
+179: 
+180:   const request = await db.query<{ id: string }>(
+181:     `insert into signature_requests(organization_id,workflow_instance_id,request_type,status,nonbinding_synthetic,idempotency_key,blocked_reason,created_by)
+182:      values($1,$2,$3,'draft',true,$4,'created for nonproduction preview only; internal approval and counsel authorization still required before any send',$5)
+183:      on conflict(organization_id,idempotency_key) do update set updated_at=now() returning id`,
+184:     [input.organizationId,input.workflowInstanceId,input.requestType,idempotencyKey,input.createdBy ?? null]
+185:   );
+186:   const envelope = await db.query<{ id: string }>(
+187:     `insert into signature_envelopes(organization_id,signature_request_id,provider,provider_envelope_id,status,signing_order_mode,provider_status_payload)
+188:      values($1,$2,$3,$4,$5,$6,$7::jsonb) returning id`,
+189:     [input.organizationId,request.rows[0]!.id,input.provider,providerEnvelope.providerEnvelopeId,providerEnvelope.status,providerInput.signingOrderMode,JSON.stringify(providerEnvelope.raw)]
+190:   );
+191:   const documentIds = new Map<string,string>();
+192:   for (const row of [...documents.rows].sort((left, right) => left.id.localeCompare(right.id))) {
+193:     const inserted = await db.query<{ id: string }>(
+194:       `insert into signature_envelope_documents(organization_id,signature_envelope_id,required_document_instance_id,generated_document_id,provider_document_id,document_hash)
+195:        values($1,$2,$3,$4,$5,$6) returning id`,
+196:       [input.organizationId,envelope.rows[0]!.id,row.id,row.generated_document_id,`synthetic-doc-${row.id}`,row.rendered_hash]
+197:     );
+
+
+## lib/legal-workflow/signature-service.ts:237-287
+237: export async function recordPackageIntent(db: Db, input: {
+238:   organizationId: string;
+239:   signatureRequestId: string;
+240:   signatoryId: string;
+241:   documentInstanceIds: string[];
+242:   typedLegalName: string;
+243:   affirmativePackageIntent: boolean;
+244:   identityAssertion: boolean;
+245:   intentTextVersion: string;
+246:   authenticationMethod: string;
+247:   actorType: 'contractor' | 'management';
+248:   ipAddress?: string | null;
+249:   userAgent?: string | null;
+250: }) {
+251:   if (!input.affirmativePackageIntent || !input.identityAssertion) throw new Error('package-specific intent and identity assertion must be separate affirmative acts');
+252:   if (!input.typedLegalName.trim() || input.typedLegalName.trim().length < 2) throw new Error('typed legal name is required for package intent');
+253:   if (input.documentInstanceIds.length === 0) throw new Error('package intent requires at least one document');
+254:   const request = await db.query<{ id: string; workflow_instance_id: string; contractor_id: string }>(
+255:     `select sr.id,sr.workflow_instance_id,wi.contractor_id
+256:        from signature_requests sr join legal_workflow_instances wi on wi.id=sr.workflow_instance_id and wi.organization_id=sr.organization_id
+257:       where sr.organization_id=$1 and sr.id=$2`,
+258:     [input.organizationId,input.signatureRequestId]
+259:   );
+260:   const row = request.rows[0];
+261:   if (!row) throw new Error('signature request not found');
+262:   await requireCurrentConsent(db, input.organizationId, row.contractor_id);
+263:   const documents = await db.query<{ count: string }>(
+264:     `select count(*)::text count from legal_required_document_instances where organization_id=$1 and workflow_instance_id=$2 and id=any($3::uuid[])`,
+265:     [input.organizationId,row.workflow_instance_id,input.documentInstanceIds]
+266:   );
+267:   if (Number(documents.rows[0]!.count) !== input.documentInstanceIds.length) throw new Error('package intent documents do not belong to the signature workflow');
+268:   const signatory = await db.query<{ id: string }>(`select id from legal_signatories where organization_id=$1 and id=$2`, [input.organizationId,input.signatoryId]);
+269:   if (!signatory.rows[0]) throw new Error('signatory not found');
+270:   const evidence = {
+271:     syntheticSimulationBoundary: 'package intent evidence for nonbinding synthetic lifecycle validation only',
+272:     typedLegalNameSha256: sha256Hex(input.typedLegalName.trim()),
+273:     separateAffirmativeActs: { packageIntent: input.affirmativePackageIntent, identityAssertion: input.identityAssertion },
+274:     capture: { ipAddressPresent: Boolean(input.ipAddress), userAgentHash: input.userAgent ? sha256Hex(input.userAgent) : null },
+275:     exclusions: 'login, account creation, unrelated clicks, stored signature images, management actions and AI output are not signatures'
+276:   };
+277:   const inserted = await db.query<{ id: string }>(
+278:     `insert into signature_package_intent_records(organization_id,workflow_instance_id,signature_request_id,signatory_id,document_instance_ids,intent_text_version,action,typed_name_sha256,authentication_method,evidence)
+279:      values($1,$2,$3,$4,$5::uuid[],$6,'affirmed',$7,$8,$9::jsonb) returning id`,
+280:     [input.organizationId,row.workflow_instance_id,input.signatureRequestId,input.signatoryId,input.documentInstanceIds,input.intentTextVersion,sha256Hex(input.typedLegalName.trim()),input.authenticationMethod,JSON.stringify(evidence)]
+281:   );
+282:   await db.query(
+283:     `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_type,event_payload)
+284:      values($1,$2,'signature_package_intent_recorded',$3,$4::jsonb)`,
+285:     [input.organizationId,row.workflow_instance_id,input.actorType,JSON.stringify({ packageIntentRecordId: inserted.rows[0]!.id, signatureRequestId: input.signatureRequestId })]
+286:   );
+287:   return inserted.rows[0]!.id;
+
+
+## lib/legal-workflow/signature-service.ts:315-327
+315:   const documents = await db.query<{ required_document_instance_id: string }>(
+316:     `select required_document_instance_id from signature_envelope_documents where organization_id=$1 and signature_envelope_id=$2`,
+317:     [input.organizationId,input.signatureEnvelopeId]
+318:   );
+319:   const documentIds = documents.rows.map((document) => document.required_document_instance_id).sort();
+320:   const intent = await db.query<{ id: string }>(
+321:     `select id from signature_package_intent_records
+322:       where organization_id=$1 and signature_request_id=$2 and signatory_id=$3 and action='affirmed'
+323:         and (select array_agg(x order by x) from unnest(document_instance_ids) x) = $4::uuid[]
+324:       order by occurred_at desc limit 1`,
+325:     [input.organizationId,row.signature_request_id,row.signatory_id,documentIds]
+326:   );
+327:   if (!intent.rows[0]) throw new Error('current package-specific affirmative intent is required before exposing an embedded signing session');
+
+
+## lib/legal-workflow/signature-service.ts:362-407
+362:   const documents = await db.query<{ id: string; required_document_instance_id: string; document_hash: string; document_identifier: string }>(
+363:     `select sed.id, sed.required_document_instance_id, sed.document_hash, me.document_identifier
+364:        from signature_envelope_documents sed
+365:        join legal_required_document_instances rdi on rdi.id=sed.required_document_instance_id and rdi.organization_id=sed.organization_id
+366:        join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+367:       where sed.organization_id=$1 and sed.signature_envelope_id=$2`,
+368:     [input.organizationId,input.signatureEnvelopeId]
+369:   );
+370:   const signerEvidence = await db.query<{ id: string; signatory_id: string; recipient_role: string; email: string }>(
+371:     `select id,signatory_id,recipient_role,email from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and status='signed'`,
+372:     [input.organizationId,input.signatureEnvelopeId]
+373:   );
+374:   const sessions = await db.query<{ id: string; signature_envelope_recipient_id: string }>(
+375:     `select id,signature_envelope_recipient_id from embedded_signing_sessions where organization_id=$1 and signature_envelope_id=$2 and status='completed'`,
+376:     [input.organizationId,input.signatureEnvelopeId]
+377:   );
+378:   const intents = await db.query<{ id: string; signatory_id: string }>(
+379:     `select id,signatory_id from signature_package_intent_records where organization_id=$1 and signature_request_id=(select signature_request_id from signature_envelopes where organization_id=$1 and id=$2) and action='affirmed'`,
+380:     [input.organizationId,input.signatureEnvelopeId]
+381:   );
+382:   const missingRecipientEvidence = signerEvidence.rows.filter((recipient) =>
+383:     !sessions.rows.some((session) => session.signature_envelope_recipient_id === recipient.id)
+384:     || !intents.rows.some((intentRecord) => intentRecord.signatory_id === recipient.signatory_id)
+385:   );
+386:   if (missingRecipientEvidence.length || sessions.rows.length < signerEvidence.rows.length || intents.rows.length < signerEvidence.rows.length) throw new Error('synthetic execution evidence is incomplete');
+387:   new SyntheticSignatureProviderAdapter().markSyntheticEnvelopeCompleted(envelope.rows[0]!.provider_envelope_id);
+388: 
+389:   for (const document of documents.rows) {
+390:     const evidence = {
+391:       syntheticSimulation: true,
+392:       nonbinding: true,
+393:       validationBoundary: 'deterministic internal synthetic lifecycle validation only; not provider execution evidence, attorney approval, production signature validity, or external independent validation',
+394:       originalGeneratedDocumentSha256: document.document_hash,
+395:       providerEnvelopeId: envelope.rows[0]!.provider_envelope_id,
+396:       recipients: signerEvidence.rows,
+397:       completedSessionIds: sessions.rows.map((session) => session.id),
+398:       packageIntentRecordIds: intents.rows.map((intentRecord) => intentRecord.id),
+399:       artifactBytesBoundary: 'no real signed PDF bytes exist in synthetic simulation'
+400:     };
+401:     const executedHash = sha256Hex(JSON.stringify({ type: 'synthetic-executed-document', document: document.document_hash, envelope: envelope.rows[0]!.provider_envelope_id, recipients: signerEvidence.rows.map((recipient) => recipient.id).sort() }));
+402:     const certificateHash = sha256Hex(JSON.stringify({ type: 'synthetic-completion-certificate', document: document.document_hash, evidence }));
+403:     const executed = await db.query<{ id: string }>(
+404:       `insert into executed_legal_documents(organization_id,workflow_instance_id,required_document_instance_id,signature_envelope_document_id,execution_method,executed_pdf_sha256,completion_certificate_sha256,execution_evidence,fully_executed_at,nonbinding_synthetic,independent_validation_status)
+405:        values($1,$2,$3,$4,'synthetic_simulation',$5,$6,$7::jsonb,now(),true,'validated')
+406:        on conflict(organization_id,required_document_instance_id,executed_pdf_sha256) do nothing returning id`,
+407:       [input.organizationId,envelope.rows[0]!.workflow_instance_id,document.required_document_instance_id,document.id,executedHash,certificateHash,JSON.stringify(evidence)]
+
+
+## lib/legal-workflow/signature-service.ts:474-478
+474:   const intent = await db.query<{ typed_name_sha256: string }>(
+475:     `select typed_name_sha256 from signature_package_intent_records where organization_id=$1 and id=$2 and action='affirmed'`,
+476:     [input.organizationId,row.evidence?.packageIntentRecordId ?? '']
+477:   );
+478:   if (!intent.rows[0] || intent.rows[0].typed_name_sha256 !== sha256Hex(input.typedLegalName.trim())) throw new Error('typed legal name does not match the package-specific intent evidence');
+
+
+## db/migrations/0106_legal_workflow_foundation.sql:232-304
+232: create table electronic_consent_records (
+233:   id uuid primary key default gen_random_uuid(),
+234:   organization_id uuid not null references organizations(id),
+235:   contractor_id uuid,
+236:   signatory_id uuid,
+237:   consent_type text not null check (consent_type in ('electronic_transactions','electronic_communications','electronic_signatures','privacy_information_collection','screening_authorization')),
+238:   consent_document_version text not null,
+239:   action text not null check (action in ('granted','withdrawn','expired')),
+240:   consent_method text not null,
+241:   intent_confirmed boolean not null default false,
+242:   evidence jsonb not null default '{}'::jsonb,
+243:   occurred_at timestamptz not null default now(),
+244:   created_at timestamptz not null default now(),
+245:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+246:   foreign key (signatory_id, organization_id) references legal_signatories(id, organization_id),
+247:   unique (id, organization_id)
+248: );
+249: 
+250: create trigger electronic_consent_records_append_only
+251: before update or delete on electronic_consent_records
+252: for each row execute function prevent_update_delete();
+253: 
+254: create table signature_requests (
+255:   id uuid primary key default gen_random_uuid(),
+256:   organization_id uuid not null references organizations(id),
+257:   workflow_instance_id uuid not null,
+258:   request_type text not null default 'synthetic_preview' check (request_type in ('synthetic_preview','sandbox','production')),
+259:   status text not null default 'draft' check (status in ('draft','pending_internal_approval','ready_to_send','sent','in_progress','completed','declined','voided','expired','failed','cancelled')),
+260:   nonbinding_synthetic boolean not null default true,
+261:   idempotency_key text not null,
+262:   blocked_reason text not null default 'production execution is not authorized',
+263:   created_by uuid references users(id),
+264:   created_at timestamptz not null default now(),
+265:   updated_at timestamptz not null default now(),
+266:   foreign key (workflow_instance_id, organization_id) references legal_workflow_instances(id, organization_id),
+267:   unique (organization_id, idempotency_key),
+268:   unique (id, organization_id),
+269:   check (request_type <> 'production'),
+270:   check (nonbinding_synthetic = true)
+271: );
+272: 
+273: create table signature_envelopes (
+274:   id uuid primary key default gen_random_uuid(),
+275:   organization_id uuid not null references organizations(id),
+276:   signature_request_id uuid not null,
+277:   provider text not null default 'unconfigured',
+278:   provider_envelope_id text,
+279:   status text not null default 'draft' check (status in ('draft','created','sent','delivered','partially_signed','completed','declined','voided','expired','failed','cancelled')),
+280:   signing_order_mode text not null default 'parallel' check (signing_order_mode in ('parallel','sequential','conditional')),
+281:   provider_status_payload jsonb not null default '{}'::jsonb,
+282:   completion_certificate_hash text check (completion_certificate_hash is null or completion_certificate_hash ~ '^[0-9a-f]{64}$'),
+283:   created_at timestamptz not null default now(),
+284:   updated_at timestamptz not null default now(),
+285:   foreign key (signature_request_id, organization_id) references signature_requests(id, organization_id),
+286:   unique (organization_id, provider, provider_envelope_id),
+287:   unique (id, organization_id)
+288: );
+289: 
+290: create table signature_envelope_documents (
+291:   id uuid primary key default gen_random_uuid(),
+292:   organization_id uuid not null references organizations(id),
+293:   signature_envelope_id uuid not null,
+294:   required_document_instance_id uuid not null,
+295:   generated_document_id uuid,
+296:   provider_document_id text,
+297:   document_hash text not null check (document_hash ~ '^[0-9a-f]{64}$'),
+298:   created_at timestamptz not null default now(),
+299:   foreign key (signature_envelope_id, organization_id) references signature_envelopes(id, organization_id),
+300:   foreign key (required_document_instance_id, organization_id) references legal_required_document_instances(id, organization_id),
+301:   foreign key (generated_document_id, organization_id) references contract_generated_documents(id, organization_id),
+302:   unique (organization_id, signature_envelope_id, required_document_instance_id),
+303:   unique (id, organization_id)
+304: );
+
+
+## db/migrations/0114_legal_execution_operational_gates.sql:15-45
+15: create or replace function legal_required_document_execution_verified(
+16:   p_organization_id uuid,
+17:   p_required_document_instance_id uuid,
+18:   p_allow_synthetic boolean
+19: )
+20: returns boolean
+21: language sql
+22: stable
+23: set search_path = public, pg_temp
+24: as $$
+25:   select exists (
+26:     select 1
+27:       from legal_required_document_instances rdi
+28:       join executed_legal_documents eld
+29:         on eld.required_document_instance_id = rdi.id
+30:        and eld.organization_id = rdi.organization_id
+31:      where rdi.organization_id = p_organization_id
+32:        and rdi.id = p_required_document_instance_id
+33:        and rdi.state in ('fully_executed','executed_copy_delivered','active')
+34:        and rdi.execution_blocked = false
+35:        and eld.independent_validation_status = 'validated'
+36:        and (p_allow_synthetic or eld.nonbinding_synthetic = false)
+37:        and (eld.execution_method = 'synthetic_simulation' or eld.completion_certificate_sha256 is not null)
+38:        and exists (
+39:          select 1
+40:            from legal_document_delivery_records delivery
+41:           where delivery.organization_id = eld.organization_id
+42:             and delivery.executed_legal_document_id = eld.id
+43:             and delivery.status = 'delivered'
+44:        )
+45:   )
+
+
+## db/migrations/0114_legal_execution_operational_gates.sql:113-304
+113: create or replace function enforce_contract_execution_gate()
+114: returns trigger
+115: language plpgsql
+116: set search_path = public, pg_temp
+117: as $$
+118: begin
+119:   if NEW.status = 'executed' and legal_gate_enforced_for_row(NEW.synthetic) then
+120:     if NEW.synthetic = false then
+121:       if NEW.counsel_approval_reference is null or NEW.executable = false then
+122:         raise exception 'production contract execution blocked without counsel approval and executable package';
+123:       end if;
+124:       if not launch_gate_approved(NEW.organization_id, 'contract_execution') then
+125:         raise exception 'production contract execution blocked by launch gate';
+126:       end if;
+127:     end if;
+128:     if not legal_stage_execution_complete(
+129:       NEW.organization_id,
+130:       NEW.contractor_id,
+131:       NEW.id,
+132:       array['application_initial_disclosures','qualification_screening','program_selection_preliminary_approval','equipment_selection_due_diligence','precontract_disclosures_review','binding_agreement_execution'],
+133:       NEW.synthetic
+134:     ) then
+135:       raise exception 'contract execution blocked until applicable legal documents are verified executed and delivered';
+136:     end if;
+137:   end if;
+138:   return NEW;
+139: end;
+140: $$;
+141: 
+142: create or replace function enforce_contractor_activation_gate()
+143: returns trigger
+144: language plpgsql
+145: set search_path = public, pg_temp
+146: as $$
+147: begin
+148:   if NEW.status = 'active' and legal_gate_enforced_for_row(NEW.synthetic) then
+149:     if NEW.synthetic = false and not launch_gate_approved(NEW.organization_id, 'production_enrollment') then
+150:       raise exception 'production contractor activation blocked by launch gate';
+151:     end if;
+152:     if not legal_stage_execution_complete(
+153:       NEW.organization_id,
+154:       NEW.id,
+155:       null,
+156:       array['application_initial_disclosures','qualification_screening','program_selection_preliminary_approval','equipment_selection_due_diligence','precontract_disclosures_review','binding_agreement_execution','optional_service_elections','insurance_registration_preactivation','equipment_delivery_possession','final_contractor_activation'],
+157:       NEW.synthetic
+158:     ) then
+159:       raise exception 'contractor activation blocked until the legal execution lifecycle is complete';
+160:     end if;
+161:   end if;
+162:   return NEW;
+163: end;
+164: $$;
+165: 
+166: alter table equipment_assignments add column if not exists synthetic boolean not null default true;
+167: 
+168: create or replace function enforce_equipment_assignment_legal_gate()
+169: returns trigger
+170: language plpgsql
+171: set search_path = public, pg_temp
+172: as $$
+173: begin
+174:   if NEW.status = 'active' and NEW.contractor_id is not null and legal_gate_enforced_for_row(NEW.synthetic) then
+175:     if not legal_stage_execution_complete(
+176:       NEW.organization_id,
+177:       NEW.contractor_id,
+178:       null,
+179:       array['application_initial_disclosures','qualification_screening','program_selection_preliminary_approval','equipment_selection_due_diligence','precontract_disclosures_review','binding_agreement_execution','insurance_registration_preactivation','equipment_delivery_possession'],
+180:       NEW.synthetic
+181:     ) then
+182:       raise exception 'equipment activation blocked until binding and delivery/possession legal documents are verified';
+183:     end if;
+184:   end if;
+185:   return NEW;
+186: end;
+187: $$;
+188: 
+189: drop trigger if exists equipment_assignment_legal_execution_gate on equipment_assignments;
+190: create trigger equipment_assignment_legal_execution_gate
+191: before insert or update of status, contractor_id on equipment_assignments
+192: for each row execute function enforce_equipment_assignment_legal_gate();
+193: 
+194: create or replace function enforce_settlement_posting_gate()
+195: returns trigger
+196: language plpgsql
+197: set search_path = public, pg_temp
+198: as $$
+199: begin
+200:   if NEW.status = 'posted' and legal_gate_enforced_for_row(NEW.synthetic) then
+201:     if NEW.synthetic = false and not launch_gate_approved(NEW.organization_id, 'settlement_posting') then
+202:       raise exception 'production settlement posting blocked by launch gate';
+203:     end if;
+204:     if not legal_stage_execution_complete(
+205:       NEW.organization_id,
+206:       NEW.contractor_id,
+207:       NEW.contract_instance_id,
+208:       array['application_initial_disclosures','qualification_screening','precontract_disclosures_review','binding_agreement_execution'],
+209:       NEW.synthetic
+210:     ) then
+211:       raise exception 'settlement posting blocked until binding legal documents and deduction authority are verified';
+212:     end if;
+213:   end if;
+214:   return NEW;
+215: end;
+216: $$;
+217: 
+218: create or replace function enforce_settlement_line_legal_gate()
+219: returns trigger
+220: language plpgsql
+221: set search_path = public, pg_temp
+222: as $$
+223: declare
+224:   statement record;
+225: begin
+226:   if NEW.line_type in ('tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge','ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution')
+227:      and NEW.amount_cents < 0 then
+228:     select ss.contractor_id,ss.contract_instance_id,ss.synthetic
+229:       into statement
+230:       from settlement_statements ss
+231:      where ss.id = NEW.settlement_statement_id
+232:        and ss.organization_id = NEW.organization_id;
+233:     if statement.contractor_id is not null and legal_gate_enforced_for_row(statement.synthetic) then
+234:       if NEW.line_type = 'ancillary_service_charge' then
+235:         if not legal_stage_execution_complete(NEW.organization_id, statement.contractor_id, statement.contract_instance_id, array['binding_agreement_execution','optional_service_elections'], statement.synthetic) then
+236:           raise exception 'ancillary deduction blocked until binding and optional-service legal authorization is verified';
+237:         end if;
+238:       elsif not legal_stage_execution_complete(NEW.organization_id, statement.contractor_id, statement.contract_instance_id, array['application_initial_disclosures','qualification_screening','precontract_disclosures_review','binding_agreement_execution'], statement.synthetic) then
+239:         raise exception 'settlement deduction blocked until executed legal deduction authority is verified';
+240:       end if;
+241:     end if;
+242:   end if;
+243:   return NEW;
+244: end;
+245: $$;
+246: 
+247: drop trigger if exists settlement_line_legal_execution_gate on settlement_lines;
+248: create trigger settlement_line_legal_execution_gate
+249: before insert or update of line_type, amount_cents, settlement_statement_id on settlement_lines
+250: for each row execute function enforce_settlement_line_legal_gate();
+251: 
+252: create or replace function enforce_ancillary_charge_activation() returns trigger
+253: language plpgsql
+254: set search_path = public, pg_temp
+255: as $$
+256: declare
+257:   service_active boolean;
+258: begin
+259:   if (
+260:     (tg_op = 'INSERT' and NEW.status in ('authorized','invoiced','settled','paid'))
+261:     or (tg_op = 'UPDATE' and OLD.status = 'pending_authorization' and NEW.status = 'authorized')
+262:   ) then
+263:     select active into service_active
+264:       from ancillary_service_catalog
+265:       where id = NEW.service_catalog_id and organization_id = NEW.organization_id;
+266:     if service_active is not true then
+267:       raise exception 'ancillary charge authorization requires an active approved service';
+268:     end if;
+269:     if legal_gate_enforced_for_row(NEW.synthetic)
+270:        and not legal_stage_execution_complete(NEW.organization_id, NEW.contractor_id, null, array['binding_agreement_execution','optional_service_elections'], NEW.synthetic) then
+271:       raise exception 'ancillary charge authorization blocked until executed optional-service legal authorization is verified';
+272:     end if;
+273:   end if;
+274:   return NEW;
+275: end;
+276: $$;
+277: 
+278: create or replace function enforce_title_transfer_gate()
+279: returns trigger
+280: language plpgsql
+281: set search_path = public, pg_temp
+282: as $$
+283: declare
+284:   schedule record;
+285: begin
+286:   if legal_gate_enforced_for_row(NEW.synthetic) then
+287:     if NEW.synthetic = false and not launch_gate_approved(NEW.organization_id, 'title_transfer') then
+288:       raise exception 'production title-transfer workflow blocked by launch gate';
+289:     end if;
+290:     select ci.contractor_id,ps.contract_instance_id
+291:       into schedule
+292:       from purchase_schedules ps
+293:       join contract_instances ci
+294:         on ci.id = ps.contract_instance_id
+295:        and ci.organization_id = ps.organization_id
+296:      where ps.id = NEW.purchase_schedule_id
+297:        and ps.organization_id = NEW.organization_id;
+298:     if schedule.contractor_id is null
+299:        or not legal_stage_execution_complete(NEW.organization_id, schedule.contractor_id, schedule.contract_instance_id, array['payoff_ownership_transfer'], NEW.synthetic) then
+300:       raise exception 'title transfer blocked until payoff/ownership legal execution is verified';
+301:     end if;
+302:   end if;
+303:   return NEW;
+304: end;
+
+
+## db/migrations/0115_synthetic_gate_execution_boundary.sql:1-35
+1: -- Synthetic lifecycle simulations may exercise operational mutation paths without resolving
+2: -- real counsel/approval blockers. Production rows remain strictly blocked.
+3: 
+4: create or replace function legal_required_document_execution_verified(
+5:   p_organization_id uuid,
+6:   p_required_document_instance_id uuid,
+7:   p_allow_synthetic boolean
+8: )
+9: returns boolean
+10: language sql
+11: stable
+12: set search_path = public, pg_temp
+13: as $$
+14:   select exists (
+15:     select 1
+16:       from legal_required_document_instances rdi
+17:       join executed_legal_documents eld
+18:         on eld.required_document_instance_id = rdi.id
+19:        and eld.organization_id = rdi.organization_id
+20:      where rdi.organization_id = p_organization_id
+21:        and rdi.id = p_required_document_instance_id
+22:        and rdi.state in ('fully_executed','executed_copy_delivered','active')
+23:        and (p_allow_synthetic or rdi.execution_blocked = false)
+24:        and eld.independent_validation_status = 'validated'
+25:        and (p_allow_synthetic or eld.nonbinding_synthetic = false)
+26:        and (eld.execution_method = 'synthetic_simulation' or eld.completion_certificate_sha256 is not null)
+27:        and exists (
+28:          select 1
+29:            from legal_document_delivery_records delivery
+30:           where delivery.organization_id = eld.organization_id
+31:             and delivery.executed_legal_document_id = eld.id
+32:             and delivery.status = 'delivered'
+33:        )
+34:   )
+35: $$;

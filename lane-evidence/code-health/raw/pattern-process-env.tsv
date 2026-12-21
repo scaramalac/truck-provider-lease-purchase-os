@@ -1,0 +1,12 @@
+file	line	text
+app/(authenticated)/dashboard/page.tsx	165	['Application release', process.env.APP_VERSION ?? '0.1.0-foundation'],
+app/(authenticated)/layout.tsx	95	return <AppShell organizationName={context.organizationName ?? 'Truck Provider LLC'} userName={context.session.fullName} roles={context.roles} environment={process.env.AP
+app/api/webhooks/signature/[provider]/[organizationId]/route.ts	56	const forwarded = process.env.TRUST_X_FORWARDED_FOR === 'true' ? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() : null;
+instrumentation.ts	4	if (process.env.NEXT_RUNTIME !== 'nodejs') return;
+lib/actions/legal-workflow.ts	61	const forwardedFor = process.env.TRUST_X_FORWARDED_FOR === 'true' ? headerList.get('x-forwarded-for')?.split(',')[0]?.trim() || null : null;
+lib/audit.ts	84	input.applicationVersion ?? process.env.APP_VERSION ?? '0.1.0-foundation',
+lib/auth/session.ts	46	secure: process.env.NODE_ENV === 'production',
+lib/legal-workflow/signature-service.ts	576	return [process.env[variableName], process.env[`${variableName}_PREVIOUS`]]
+lib/storage.ts	15	const storageRoot = path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.PRIVATE_STORAGE_ROOT ?? path.join('.storage', 'documents'));
+lib/storage.ts	112	const backend = process.env.PRIVATE_OBJECT_STORAGE_BACKEND ?? 'local_private_development';
+playwright.config.ts	16	reuseExistingServer: !process.env.CI,

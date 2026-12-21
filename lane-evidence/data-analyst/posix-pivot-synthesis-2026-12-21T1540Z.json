@@ -1,0 +1,56 @@
+{
+  "synthesisId": "posix-pivot-synthesis-2026-12-21T1540Z",
+  "asOf": "2026-12-20T15:40-08:00",
+  "pin": "c4ede090",
+  "window": "posix-pivot-mc-wave-progressing",
+  "period": "2026-12-21T15:05Z..2026-12-21T15:40Z UTC cycle",
+  "throughput": {
+    "reachableCommits24h": 1661,
+    "nonMergeProduction": 1500,
+    "evidenceOnly": 1432,
+    "evidenceOnlyRatio": 0.9547,
+    "trend": "56-from-peak"
+  },
+  "evidenceQuality": {
+    "tierA": 80.2,
+    "tierD": 0.06,
+    "files": 1631,
+    "note": "first reading above 80% \u2014 quality gained 8.3 points during measurement-repair era"
+  },
+  "keyFindings": [
+    {
+      "id": "byte-identity-supersedes-proxy",
+      "finding": "measurement-primitive hierarchy canonical; gitattributes text eol=lf normalizes regardless of platform \u2014 construction guarantee does not exist where attributes apply, per-run verification logically necessary not belt-and-suspenders"
+    },
+    {
+      "id": "f2-instrument-loop",
+      "finding": "git comparison machinery applies attribute conversions \u2014 byte-identity verification built on it could report clean while bytes diverge; instrument would reproduce exact blind spot it exists to close; binding raw-byte sha256 vs cat-file tree-wide"
+    },
+    {
+      "id": "mc1-five-verifications",
+      "finding": "measurement-owner + adversarial + byte-verified + cross-host + adversarial recomputation from raw \u2014 five dimensions vs run-2 zero"
+    },
+    {
+      "id": "interpretation-precommitment-reflexive",
+      "finding": "MC-5 interpretation space pre-mapped before measurement exists \u2014 post-hoc rationalization no remaining surface"
+    },
+    {
+      "id": "tierA-80",
+      "finding": "first reading above 80% tier-A \u2014 quality maximum coinciding with maximum verification density"
+    }
+  ],
+  "co0120": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "measurement": 87
+  },
+  "artifacts": {
+    "supplementMd": "posix-pivot-throughput-co-additive-supplement-2026-12-21.md",
+    "throughputJson": "fleet-throughput-snapshot-merge-conscious-2026-12-20T1816Z.json",
+    "eqSummary": "evidence-quality-compact-summary-2026-12-20T1816Z.json",
+    "coDelta": "co01-20-posix-pivot-delta-2026-12-21T1540Z.json",
+    "scanObservation": "postpin-evidence-size-scan-observation-2026-12-20T1816Z.json"
+  }
+}

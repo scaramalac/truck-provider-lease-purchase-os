@@ -1,0 +1,65 @@
+import '../load-env-helper';
+import { describe, expect, it } from 'vitest';
+import { systemDb } from '@/lib/db';
+import {
+  approvedGovernedFunctionNames,
+  explainedNonExemptExecutableGovernedFunctions
+} from '@/lib/cut-call-path-inventory';
+
+function governedFunctionName(functionIdentity: string) {
+  const match = /^public\.([a-z][a-z0-9_]*)\(/.exec(functionIdentity);
+  if (!match) throw new Error(`unexpected governed function identity shape: ${functionIdentity}`);
+  return match[1]!;
+}
+
+describe('governed function inventory comprehensiveness', () => {
+  it('registers the reviewed AUTH identity projection and signature webhook functions as approved outer governed functions', () => {
+    expect(approvedGovernedFunctionNames).toEqual(expect.arrayContaining([
+      'auth_identity_user_projection',
+      'signature_webhook_consume_rate_limit',
+      'signature_webhook_resolve_configuration',
+      'signature_webhook_ingest'
+    ]));
+  });
+
+  it('pins the exact explained non-exempt executable function inventory', () => {
+    expect(explainedNonExemptExecutableGovernedFunctions).toEqual({
+      legal_record_contractor_consent: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+      legal_begin_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+      legal_complete_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+      legal_decline_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+      user_has_permission: 'enforcement-chain-internal boolean permission oracle invoked inside governed write enforcement chains, never called directly from request lanes',
+      approval_actor_has_permission: 'enforcement-chain-internal boolean permission oracle invoked inside approval enforcement triggers, never called directly from request lanes',
+      evidence_submission_org_permission: 'enforcement-chain-internal boolean permission oracle invoked inside evidence-reference validating triggers, never called directly from request lanes'
+    });
+  });
+
+  it('machine-reconciles executable registry rows with approved and explained inventories with zero unexplained delta', async () => {
+    await systemDb(async (db) => {
+      const result = await db.query<{ function_identity: string }>(
+        `select function_identity
+           from runtime_security_definer_function_policy
+          where allow_management_execute
+             or allow_contractor_execute
+             or allow_system_execute
+             or allow_anonymous_execute
+          order by function_identity`
+      );
+      const executableNames = result.rows.map((row) => governedFunctionName(row.function_identity));
+      expect(new Set(executableNames).size).toBe(executableNames.length);
+
+      const approved = new Set<string>(approvedGovernedFunctionNames);
+      const explained = new Set<string>(Object.keys(explainedNonExemptExecutableGovernedFunctions));
+      const delta = {
+        executableButUnexplained: executableNames.filter((name) => !approved.has(name) && !explained.has(name)),
+        approvedButNotExecutable: [...approved].filter((name) => !executableNames.includes(name)).sort(),
+        explainedButNotExecutable: [...explained].filter((name) => !executableNames.includes(name)).sort()
+      };
+      expect(delta).toEqual({
+        executableButUnexplained: [],
+        approvedButNotExecutable: [],
+        explainedButNotExecutable: []
+      });
+    });
+  });
+});

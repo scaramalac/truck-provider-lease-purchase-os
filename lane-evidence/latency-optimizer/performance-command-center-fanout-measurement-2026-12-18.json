@@ -1,0 +1,162 @@
+{
+  "artifact": "performance-command-center-fanout-measurement-2026-12-18",
+  "generatedAt": "2026-12-18T14:05:00Z",
+  "lane": "latency-optimizer",
+  "surface": "app/(authenticated)/performance/page.tsx:83-158",
+  "environment": {
+    "database": "lpos_latency_settlement_scratch",
+    "actor": "lpos_runtime_management (runtime RLS)",
+    "periodEnd": "2026-11-30",
+    "periodType": "rolling_90",
+    "fixtureTableSizes": [
+      {
+        "t": "canonical_events",
+        "count": "10"
+      },
+      {
+        "t": "equipment_incidents",
+        "count": "2"
+      },
+      {
+        "t": "violations",
+        "count": "105"
+      },
+      {
+        "t": "inspections",
+        "count": "350"
+      },
+      {
+        "t": "observations",
+        "count": "16896"
+      }
+    ],
+    "snapshotRowCount": 30
+  },
+  "fanoutDecomposition": {
+    "serialWallMsReps": [
+      919.7246,
+      800.3541,
+      782.5014
+    ],
+    "sumOfMediansMs": 939.3,
+    "queries": {
+      "operational": {
+        "medianExecMs": 579.1,
+        "medianHits": 17292
+      },
+      "metricRates": {
+        "medianExecMs": 144.2,
+        "medianHits": 6520
+      },
+      "snapshots": {
+        "medianExecMs": 46.2,
+        "medianHits": 950
+      },
+      "categoryRows": {
+        "medianExecMs": 43.1,
+        "medianHits": 1657
+      },
+      "movement": {
+        "medianExecMs": 27.2,
+        "medianHits": 1136
+      },
+      "latestPeriod": {
+        "medianExecMs": 25.4,
+        "medianHits": 777
+      },
+      "periods": {
+        "medianExecMs": 24.9,
+        "medianHits": 777
+      },
+      "trend": {
+        "medianExecMs": 24.0,
+        "medianHits": 1136
+      },
+      "violationBreakdown": {
+        "medianExecMs": 16.6,
+        "medianHits": 739
+      },
+      "ratedDrivers": {
+        "medianExecMs": 3.7,
+        "medianHits": 133
+      },
+      "safetyAlerts": {
+        "medianExecMs": 1.4,
+        "medianHits": 66
+      },
+      "safetyFrequency": {
+        "medianExecMs": 1.1,
+        "medianHits": 12
+      },
+      "equipmentAnalysis": {
+        "medianExecMs": 0.7,
+        "medianHits": 6
+      },
+      "coaching": {
+        "medianExecMs": 0.6,
+        "medianHits": 4
+      },
+      "coachingStatuses": {
+        "medianExecMs": 0.6,
+        "medianHits": 4
+      },
+      "ingestion": {
+        "medianExecMs": 0.6,
+        "medianHits": 4
+      },
+      "disputes": {
+        "medianExecMs": 0.1,
+        "medianHits": 2
+      }
+    }
+  },
+  "operationalAnatomy": {
+    "contractorMonthsShare": "481.5ms of 527ms (91%), 15898 of 17420 hits",
+    "scanShape": "index-only scan of 7920 rows via performance_metric_observations_subject_period_idx"
+  },
+  "withinStatementConsolidation": {
+    "exactRowMatch": true,
+    "currentMedianMs": 543.5,
+    "consolidatedMedianMs": 512.0,
+    "hitsUnchanged": [
+      17292,
+      17286
+    ],
+    "verdict": "REJECTED: 1.1x, hits unchanged; shared-window tables trivially small at fixture scale"
+  },
+  "rlsIsolation": {
+    "ownerNoRls": {
+      "medianMs": 22.657,
+      "medianHits": 17
+    },
+    "runtimeDirectPolicy": {
+      "medianMsRange": [
+        411,
+        828
+      ],
+      "medianHits": 15857
+    },
+    "hitsPerRow": "~2 page touches per row (15857/7920) \u2014 direct per-row actor function invocations probe pages"
+  },
+  "scalarProbe": {
+    "rowEquivalenceExact": true,
+    "baselineQualVerified": true,
+    "restoredByteExact": true,
+    "direct": {
+      "medianMs": 411.4,
+      "medianHits": 15857
+    },
+    "scalar": {
+      "medianMs": 18.9,
+      "medianHits": 19
+    },
+    "timeRatio": 21.8,
+    "hitsRatio": 835,
+    "verdict": "21.8x faster, 835x fewer hits; scalar form matches owner-level cost \u2014 essentially 100% of production runtime cost on this read shape is RLS evaluation overhead"
+  },
+  "verdicts": {
+    "scalarPilot": "strongest pilot-value evidence yet, first on management-actor production read path",
+    "crossQueryWindowDedup": "real but second-order (~15% of fan-out ceiling, collapses under scalar form anyway)",
+    "indexGaps": "none; no new indexes supported"
+  }
+}

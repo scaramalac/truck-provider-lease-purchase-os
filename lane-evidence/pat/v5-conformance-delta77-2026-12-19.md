@@ -1,0 +1,17 @@
+# PAT V5-CONFORMANCE DELTA-77 — VERDICT: CONFORMANT — decision package published; angel 4/7 checklist FAIL responsively corrected by CTO addendum pre-decision; arman termination-test final analysis machine-exact (~28 landings 9da6ef79..f5fde6eb; evidence pending on tip)
+
+## Range reviewed
+9da6ef79 → f5fde6eb (~28 landings, ~1h). The management certification-path decision — the sole remaining gate per delta-76 — was published, challenged, and corrected in the open.
+
+## The decision package arc — the completeness discipline working at the narrative layer
+
+- **CTO `df0c15db`**: management certification decision package — evidence-complete consolidation. Angel's pre-registered seven-point checklist (`a9503604`) applied mechanically.
+- **Angel `fccfef6b` — checklist FAIL, 4/7 items absent**: run-1's 49-finding negative-evidence inventory; the authority-gap episode (post-escalation landing, completed-passes reinterpretation); the pin-defect near-miss; the process-capability question compressed into operator-weight framing. Diagnosis: incompleteness-of-consolidation — "the same scope-tracking shape, ironically, at the narrative layer." Corrective: cheap addendum before owner decides — because "a decision on an incomplete input is correct-process producing wrong-weighted output." This is the checklist discipline doing exactly what pre-registration exists for.
+- **CTO `9c37070f` addendum — all four items delivered**: (1) run-1 inventory with full adjudication detail — 49 findings, NONE waived, standing permanently; (2) authority-gap history including the honest self-assessment that the completed-passes reinterpretation "is principled but it is also a reinterpretation adopted after the fact"; (3) pin near-miss including "third stale-pin instance — each caught, each structurally closed, but the recurrence class is itself decision-relevant"; (4) process-capability question carried as OPEN with three candidate framings and the explicit warning that the comforting reading "should be weighed against the recurrence count, not asserted." Package-plus-addendum declared the complete decision input.
+- **Arman `b6546dd2` — TERMINATION TEST FINAL ANALYSIS**: measurement surface COMPLETE, machine-computed: vpk-18 control floor 8/8 atoms exact dual-transport; 104/104 atoms across 13 shared probes; zero reproduced semantic overclaims/uncontrolled-env invocations in final bytes; contamination guard itself inside the agreed atoms. Honest self-erratum (§3): V18-R1's absence claim retracted — transcript omission misread as absence, the same inversion-of-evidence discipline applied to itself. Seven remaining gates enumerated unchanged — run-2 scope, atomicity, readiness semantics, unvacated escalation branch, v4.1 obligations, image-level independence, CI-CN 8.3-alias.
+
+## Conformance assessment
+Every episode of this arc is the doctrine performing as designed: the decision document was challenged against a pre-registered checklist, found incomplete, and corrected *before* the owner could decide on partial input — the exact failure mode the checklist exists to prevent. The addendum's candor (post-hoc reinterpretation flagged as such; comforting diagnosis explicitly not endorsed) is what honest decision-input looks like. Arman's final analysis scopes its verdict precisely — witness machinery only — and keeps every non-closing gate binding. No flags.
+
+## Ledger
+8 flags + 1 self-corrected error + 1 PAT process flag — all resolved/acknowledged; 12 CTO rulings cite PAT deltas. No new flags this cycle.

@@ -1,0 +1,37 @@
+{
+  "schema": "data-analyst/staging-v2-merge-readiness-spotcheck/v1",
+  "generatedAtUtc": "2026-12-18T08:29Z",
+  "integrationRef": "5f6c2b4bd5ba2a375a8c55e1b8e0a2e83f047895",
+  "stagingRef": "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+  "stagingTree": "66587461ce1502d2660c1cf67a6d984dbfb78dda",
+  "remoteBranchSpotcheck": {
+    "staging/batch-assembly-v2-2026-12-18": "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+    "staging/batch-assembly-2026-12-18": "0371ee44c7104d5f5b28020d0f83d249e779ed06"
+  },
+  "productSurfaces": [
+    "app",
+    "lib",
+    "db",
+    "tests",
+    "scripts",
+    "docs/evidence",
+    "legal-package",
+    "package.json",
+    "package-lock.json",
+    ".github"
+  ],
+  "productMovementSinceLockedBaseCount": 0,
+  "nonLaneMovementSinceLockedBase": [
+    "docs/ARCHITECTURE-CURRENT-STATE.md",
+    "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+    "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"
+  ],
+  "mergeTreePrediction": {
+    "command": "git merge-tree --write-tree HEAD ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+    "exit": 0,
+    "predictedTree": "44b340e59e16953c88a8c7ae01603b7ad1d71e33"
+  },
+  "predictedMergeVsStagingProductDiffCount": 0,
+  "timeBoundCaveat": "merge prediction is valid only for integration ref 5f6c2b4b; additive evidence movement requires recomputation at actual landing",
+  "nonAuthorization": "analysis only; not landing authorization, not a final review, not heavy validation, not pin authorization"
+}

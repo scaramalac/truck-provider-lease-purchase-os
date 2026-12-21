@@ -1,0 +1,181 @@
+{
+  "run": "1797403032673",
+  "base": "http://127.0.0.1:3120",
+  "startedAt": "2026-12-16T06:37:12.685Z",
+  "assertions": {
+    "reference-legal-documents": {
+      "url": "http://127.0.0.1:3120/legal-documents",
+      "bodyTextLength": 21634
+    },
+    "reference-legal-workflows": {
+      "url": "http://127.0.0.1:3120/legal-workflows",
+      "bodyTextLength": 7866
+    },
+    "reference-operations": {
+      "url": "http://127.0.0.1:3120/operations",
+      "bodyTextLength": 14316
+    },
+    "weeklyOperationsReview": {
+      "operationsBodyHasNoPersistenceBoundary": true,
+      "hasStandingAgendaText": true,
+      "hasContinuePauseStopButton": false
+    },
+    "portal-dispute-submitted": {
+      "url": "http://127.0.0.1:3120/portal?dispute=submitted",
+      "bodyTextLength": 6774
+    },
+    "disputes-management-register": {
+      "url": "http://127.0.0.1:3120/disputes",
+      "bodyTextLength": 1954
+    },
+    "disputeWorkflow": {
+      "subjectVisibleInManagementRegister": true,
+      "confidentialNarrativeVisibleInManagementRegister": false,
+      "managementIntakeFieldNamesPresent": [],
+      "updateFieldNamesPresent": [
+        "disputeId",
+        "status",
+        "resolutionSummary",
+        "disputeId",
+        "status",
+        "resolutionSummary"
+      ]
+    },
+    "contractors-before-onboarding": {
+      "url": "http://127.0.0.1:3120/contractors",
+      "bodyTextLength": 18788
+    },
+    "contractors-onboarding-checklist-created": {
+      "url": "http://127.0.0.1:3120/contractors",
+      "bodyTextLength": 19633
+    },
+    "contractors-preactivation-single-actor": {
+      "url": "http://127.0.0.1:3120/contractors",
+      "bodyTextLength": 21553,
+      "incompleteControlReads": "0"
+    },
+    "contractors-activated-single-actor": {
+      "url": "http://127.0.0.1:3120/contractors",
+      "bodyTextLength": 21553
+    },
+    "onboardingWorkflow": {
+      "auditContractor": "Product Audit Control 1797403032673 LLC",
+      "activationControlVisibleAfterOneActorCompletedChecklist": true,
+      "contractorAppearsActiveAfterSingleActorPath": true,
+      "checklistCreatedVisible": true
+    },
+    "settlements-create-forms": {
+      "url": "http://127.0.0.1:3120/settlements",
+      "bodyTextLength": 11564
+    },
+    "settlementEscrowInput": {
+      "securityEscrowAmountFieldVisible": true,
+      "securityEscrowBasisFieldVisible": true,
+      "stopWorkWarningVisibleOnForm": false
+    },
+    "settlements-after-draft-create": {
+      "url": "http://127.0.0.1:3120/settlements?draft=created",
+      "bodyTextLength": 11745
+    },
+    "settlement-approved-by-owner": {
+      "url": "http://127.0.0.1:3120/settlements?approved=1",
+      "bodyTextLength": 13300
+    },
+    "settlement-post-separation-error": {
+      "url": "http://127.0.0.1:3120/settlements?approved=1",
+      "bodyTextLength": 970
+    },
+    "settlementPostingErrorUx": {
+      "genericApplicationErrorVisible": false,
+      "separationOfDutiesExplanationVisible": false,
+      "stopWorkGuidanceVisible": false,
+      "finalUrl": "http://127.0.0.1:3120/settlements?approved=1"
+    },
+    "settlement-posted-by-third-person": {
+      "url": "http://127.0.0.1:3120/settlements?posted=1",
+      "bodyTextLength": 12704
+    },
+    "reports-settlement-audit-search": {
+      "url": "http://127.0.0.1:3120/reports?action=settlement&entityType=settlement_statement",
+      "bodyTextLength": 3554
+    },
+    "settlementAuditExport": {
+      "status": 500,
+      "headerLine": "",
+      "includesActorUserId": false,
+      "includesAfterHash": false,
+      "reportsTableMentionsActorUserId": false,
+      "reportsTableMentionsAfterHash": false
+    },
+    "accounting-integrations-access": {
+      "url": "http://127.0.0.1:3120/forbidden",
+      "bodyTextLength": 223
+    },
+    "settlementPreparerIntegrationVisibility": {
+      "finalUrl": "http://127.0.0.1:3120/forbidden",
+      "forbiddenVisible": true,
+      "integrationImportExceptionTextVisible": false
+    }
+  },
+  "steps": {
+    "arrange-access-and-control-input": {
+      "ok": true,
+      "detail": {
+        "contract": {
+          "contract_id": "a04d9c84-7748-438a-a95f-ca3ffed9b8c0",
+          "contractor_id": "fc9c6747-0abe-4243-be7e-b77805569500",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "draft",
+          "active_schedules": "0"
+        },
+        "period": {
+          "start": "2026-12-16",
+          "end": "2026-12-16"
+        }
+      },
+      "at": "2026-12-16T06:37:21.514Z"
+    },
+    "reference-screens": {
+      "ok": true,
+      "detail": "legal/operations captured",
+      "at": "2026-12-16T06:38:55.203Z"
+    },
+    "dispute-workflow": {
+      "ok": true,
+      "detail": {
+        "disputeSubject": "Product audit settlement concern 1797403032673",
+        "disputeMarker": "PRODUCT-AUDIT-DISPUTE-BODY-1797403032673"
+      },
+      "at": "2026-12-16T06:39:24.737Z"
+    },
+    "contractor-onboarding-single-actor": {
+      "ok": true,
+      "detail": {
+        "auditContractor": "Product Audit Control 1797403032673 LLC",
+        "activateVisible": true
+      },
+      "at": "2026-12-16T06:40:42.649Z"
+    },
+    "settlement-draft-and-detail": {
+      "ok": false,
+      "error": "draft creation did not render success banner; url=http://127.0.0.1:3120/settlements?draft=created",
+      "at": "2026-12-16T06:41:08.454Z"
+    },
+    "settlement-post-separation-error": {
+      "ok": true,
+      "detail": "captured generic failure surface",
+      "at": "2026-12-16T06:41:38.636Z"
+    },
+    "reports-evidence-export": {
+      "ok": true,
+      "detail": "status 500",
+      "at": "2026-12-16T06:42:16.658Z"
+    },
+    "accounting-integration-visibility": {
+      "ok": true,
+      "detail": "http://127.0.0.1:3120/forbidden",
+      "at": "2026-12-16T06:42:20.088Z"
+    }
+  },
+  "finishedAt": "2026-12-16T06:43:06.678Z"
+}

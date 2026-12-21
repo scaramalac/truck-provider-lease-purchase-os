@@ -1,0 +1,1 @@
+require('http').createServer((q,s)=>{s.writeHead(200);s.end('ipv6-decoy')}).listen(4338,'::1');setTimeout(()=>process.exit(0),300000)

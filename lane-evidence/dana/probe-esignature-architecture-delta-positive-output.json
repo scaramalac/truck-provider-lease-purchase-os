@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-19T12:28:44.801Z",
+  "probe": "esignature-architecture-delta-positive",
+  "groups": [
+    {
+      "name": "matrixCsvSynchronization",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "providerBoundaryFacts",
+      "pass": true,
+      "controls": 7
+    },
+    {
+      "name": "serviceSurfaceFacts",
+      "pass": true,
+      "controls": 8
+    },
+    {
+      "name": "migrationSchemaFacts",
+      "pass": true,
+      "controls": 3
+    },
+    {
+      "name": "testEvidenceClaims",
+      "pass": true,
+      "controls": 3
+    },
+    {
+      "name": "defectDetection",
+      "pass": true,
+      "controls": 3
+    },
+    {
+      "name": "honestScopeBoundaries",
+      "pass": true,
+      "controls": 3
+    }
+  ],
+  "controlCounts": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0
+  },
+  "failedControls": [],
+  "overallPass": true
+}

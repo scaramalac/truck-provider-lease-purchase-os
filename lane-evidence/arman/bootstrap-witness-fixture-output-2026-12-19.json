@@ -1,0 +1,26 @@
+{
+  "schema": "arman-bootstrap-witness-fixture/v1",
+  "generatedAt": "2026-12-19T05:36:02.685Z",
+  "scope": "Windows fixture mechanism probe only; not live Linux certification evidence",
+  "fixturePin": "dd86b2c8b6fccedf885b546a75574ef85e62eda9",
+  "canonicalFreezeJournalSha256": "cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c",
+  "bootstrapPath": "repo/node_modules/a/b/c/freeze-journal.mjs",
+  "initRc": 0,
+  "witnessRc": 0,
+  "initStdout": "journal initialized for pin dd86b2c8 db probe_db",
+  "witnessStdout": "witnessed: checkoutCleanAtStart = true",
+  "witnessStderr": "",
+  "result": {
+    "checkoutCleanAtStart": true,
+    "dirtyFileCount": 0,
+    "headBindsToPin": true,
+    "ignoredResidueInventoryCount": 1,
+    "nonWhitelistedResidueCount": 0,
+    "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+    ]
+  },
+  "journalSha256": "9d5e83fd34f409aef87034ca3ba83374d71e483f4a8aaa2556be65e8349579db"
+}

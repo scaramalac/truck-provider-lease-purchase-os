@@ -1,0 +1,63 @@
+{
+  "artifact": "performance-metric-results-index-write-amplification-2026-12-18",
+  "summary": {
+    "conclusion": "per-index write amplification of the redundancy-candidate non-unique btree is real but small (~7% of batch insert time, ~8.7us/row) and at the edge of measurement noise; evidence does NOT support dropping performance_metric_results_snapshot_idx given its read benefit to multi-snapshot category analytics",
+    "vacuumControlledMedians": {
+      "all_indexes": 2142.1722999999997,
+      "without_idx": 1995.0127
+    },
+    "deltaMs": 147.2,
+    "deltaPct": 6.9,
+    "perRowPerIndexMicros": 8.71,
+    "methodologicalNote": "dead-tuple state from delete+reinsert cycles dominated variance across sessions (non-vacuumed passes 2,375-3,125ms vs vacuumed 1,939-2,255ms); production is append-mostly so this is measurement-artifact, but it means cross-session comparisons are unreliable",
+    "fkTargetConstraint": "performance_score_disputes references metric_results(id,organization_id) — the composite unique key is REQUIRED as FK target and was never a drop candidate"
+  },
+  "initialUncontrolledRuns": [
+    {
+      "label": "all_indexes_pass1",
+      "ms": 2981.4696999999996,
+      "rows": 16896
+    },
+    {
+      "label": "without_snapshot_idx_pass1",
+      "ms": 3125.2354,
+      "rows": 16896
+    },
+    {
+      "label": "all_indexes_pass2",
+      "ms": 2374.9204,
+      "rows": 16896
+    },
+    {
+      "label": "without_snapshot_idx_pass2",
+      "ms": 2740.8693999999996,
+      "rows": 16896
+    }
+  ],
+  "vacuumControlledRuns": [
+    {
+      "label": "all_indexes_pair1",
+      "ms": 2174.7712
+    },
+    {
+      "label": "without_idx_pair1",
+      "ms": 1995.0127
+    },
+    {
+      "label": "all_indexes_pair2",
+      "ms": 2092.6501
+    },
+    {
+      "label": "without_idx_pair2",
+      "ms": 2254.8517
+    },
+    {
+      "label": "all_indexes_pair3",
+      "ms": 2142.1722999999997
+    },
+    {
+      "label": "without_idx_pair3",
+      "ms": 1938.5137
+    }
+  ]
+}

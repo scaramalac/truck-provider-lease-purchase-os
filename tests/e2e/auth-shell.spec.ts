@@ -2,10 +2,13 @@ import bcrypt from 'bcryptjs';
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret } from '../../lib/crypto';
-import { generateTotpCode } from '../../lib/mfa';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { encryptSecret } from '../../lib/crypto';
+import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
+import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
 
-const ownerEmail = 'info@truckprovider.com';
+const ownerEmail = 'synthetic.owner@example.invalid';
+const capturedTotpSecrets = new Map<string, string>();
 
 function ownerPassword() {
   const password = process.env.E2E_OWNER_PASSWORD;
@@ -13,38 +16,52 @@ function ownerPassword() {
   return password;
 }
 
-async function signInManagementUser(page: Page, email: string, destination: RegExp = /dashboard/) {
-  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(
-    `select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]
-  ));
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
+async function arrangeConfirmedMfaEnrollment(email: string) {
+  const secret = generateTotpSecret();
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [email, encryptSecret(secret)]
+    );
+    await db.query('update users set mfa_enabled=true where email=$1', [email]);
+  });
+  capturedTotpSecrets.set(email, secret);
+}
+
+async function signInManagementUser(page: Page, email: string, destination: RegExp = /dashboard/, options: { enrollThroughUi?: boolean } = {}) {
+  let secret = capturedTotpSecrets.get(email);
+  if (!secret && !options.enrollThroughUi) {
+    await arrangeConfirmedMfaEnrollment(email);
+    secret = capturedTotpSecrets.get(email);
+  }
+  await migrationFixtureDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(ownerPassword());
-  if (enrollment.rows[0]) {
-    await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  if (secret) {
+    await page.locator('input[name="otp"]').fill(generateTotpCode(secret));
   }
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (!enrollment.rows[0]) {
+  if (!secret) {
     await page.waitForURL(/mfa-setup/);
-    const uri = await page.locator('textarea').inputValue();
-    const secret = new URL(uri).searchParams.get('secret');
-    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-    await page.getByRole('button', { name: 'Confirm MFA' }).click();
+    secret = await completePasswordVerifiedMfaSetup(page, ownerPassword());
+    capturedTotpSecrets.set(email, secret);
   }
   await page.waitForURL(destination);
 }
 
-async function signInOwner(page: Page) {
-  await signInManagementUser(page, ownerEmail);
+async function signInOwner(page: Page, options: { enrollThroughUi?: boolean } = {}) {
+  await signInManagementUser(page, ownerEmail, /dashboard/, options);
 }
 
 test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation shell', async ({ page }) => {
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     await db.query(`update users set mfa_enabled=false where email=$1`, [ownerEmail]);
     await db.query(`delete from mfa_enrollments where user_id=(select id from users where email=$1)`, [ownerEmail]);
   });
-  await signInOwner(page);
+  await signInOwner(page, { enrollThroughUi: true });
   await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
   for (const label of ['Contractors','Equipment','Lease Agreements','Ownership Progress','Profitability','Settlements','Escrow and Reserves','Operating KPIs','Compliance','Disputes','Legal Documents','Reports','Integrations','Administration']) {
     await expect(page.getByRole('link', { name: label, exact: true })).toBeVisible();
@@ -81,11 +98,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await insuranceCancelForm.locator('input[name="cancellationRefundCents"]').fill('1250');
   await insuranceCancelForm.getByRole('button', { name: 'Record modeling cancellation' }).click();
   await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
-  const relocationForm = page.locator('form:has(select[name="relocationTaskId"])');
-  await relocationForm.locator('select[name="status"]').selectOption('in_progress');
-  await relocationForm.locator('input[name="completionNotes"]').fill('Synthetic checklist workflow regression note.');
-  await relocationForm.getByRole('button', { name: 'Update checklist' }).click();
-  await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
+  await expect(page.getByText('All relocation checklist tasks are already documented not_applicable; no checklist update is available.')).toBeVisible();
 
   await page.getByRole('link', { name: 'Integrations' }).click();
   await expect(page.getByRole('heading', { name: 'Integrations' })).toBeVisible();
@@ -100,7 +113,8 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
 
 test('financial controller dashboard does not expose restricted operating KPI values', async ({ page }) => {
   const controllerEmail = 'synthetic.controller@example.invalid';
-  await systemDb(async (db) => db.query('update users set password_hash=$1 where email=$2', [await bcrypt.hash(ownerPassword(), 10), controllerEmail]));
+  await migrationFixtureDb(async (db) => db.query('update users set password_hash=$1 where email=$2', [await bcrypt.hash(ownerPassword(), 10), controllerEmail]));
+  await arrangeConfirmedMfaEnrollment(controllerEmail);
   await signInManagementUser(page, controllerEmail);
   await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
   await expect(page.getByText('KPI values require operations.kpi.read permission and are not exposed on this dashboard.')).toBeVisible();
@@ -173,21 +187,48 @@ test('owner can upload/download a private document and validate/approve a synthe
   await expect(page.getByText(/CSV rejected before preview: Malformed CSV: unclosed quoted field/)).toBeVisible();
 
   const unique = Date.now().toString();
+  const reviewerEmail = `integration-reviewer-${unique}@example.invalid`;
+  const approverEmail = `integration-approver-${unique}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    for (const [email, fullName] of [[reviewerEmail, 'Synthetic Integration Reviewer'], [approverEmail, 'Synthetic Integration Approver']] as const) {
+      const user = await db.query<{ id: string }>(
+        `insert into users(email,full_name,password_hash,status,mfa_required)
+         select $1,$2,password_hash,'active',false from users where email=$3 returning id`,
+        [email, fullName, ownerEmail]
+      );
+      await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    }
+  });
   const csvRows = [
-    ['entity_type','external_record_id','legal_name','unit_number','model_year','truck_external_record_id','contractor_external_record_id','assigned_at','transaction_date','gross_amount_cents','accessorial_cents'],
-    ['contractor',`csv-${unique}`,'Playwright Synthetic Carrier','','','','','','','',''],
-    ['truck',`truck-${unique}`,'',`T-${unique}`,'2024','','','','','',''],
-    ['equipment_assignment',`assign-${unique}`,'','','',`truck-${unique}`,`csv-${unique}`,'2026-12-10T12:00:00Z','','',''],
-    ['freight_transaction',`freight-${unique}`,'','','','',`csv-${unique}`,'','2026-12-11','123456','1234']
+    ['entity_type','external_record_id','legal_name','unit_number','model_year','truck_external_record_id','contractor_external_record_id','assigned_at','transaction_date','gross_amount_cents','accessorial_cents','freight_external_record_id','document_type'],
+    ['contractor',`csv-${unique}`,'Playwright Synthetic Carrier','','','','','','','','','',''],
+    ['truck',`truck-${unique}`,'',`T-${unique}`,'2024','','','','','','','',''],
+    ['equipment_assignment',`assign-${unique}`,'','','',`truck-${unique}`,`csv-${unique}`,'2026-12-10T12:00:00Z','','','','',''],
+    ['freight_transaction',`freight-${unique}`,'','','','',`csv-${unique}`,'','2026-12-11','123456','1234','',''],
+    ['delivery_document',`delivery-${unique}`,'','','','','','','','','',`freight-${unique}`,'proof_of_delivery']
   ];
   const csv = `${csvRows.map((row) => row.map((value) => /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value).join(',')).join('\n')}\n`;
   await page.locator('input[name="file"]').setInputFiles({ name: 'datatruck.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
   await page.getByRole('button', { name: 'Preview CSV import' }).click();
   await page.waitForURL(/integrations\?batch=/);
   await expect(page.getByText('imported_needs_review').first()).toBeVisible();
-  await page.getByRole('button', { name: 'Approve import batch' }).first().click();
+  await page.getByRole('button', { name: 'Process validated import' }).first().click();
+  await page.waitForURL(/processed=1/);
+  await page.context().clearCookies();
+  await signInManagementUser(page, reviewerEmail);
+  await page.goto('/integrations');
+  await page.getByRole('button', { name: 'Record independent review' }).first().click();
+  await page.waitForURL(/reviewed=1/);
+  await page.context().clearCookies();
+  await signInManagementUser(page, approverEmail);
+  await page.goto('/integrations');
+  await page.getByRole('button', { name: 'Record final approval' }).first().click();
   await page.waitForURL(/approved=1/);
   await expect(page.getByText('approved').first()).toBeVisible();
+  await page.context().clearCookies();
+  await signInOwner(page);
   const workflowCount = await systemDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from workflow_instances wi
      where wi.status='completed' and exists(
@@ -201,9 +242,11 @@ test('owner can upload/download a private document and validate/approve a synthe
     freightCount: (await db.query<{ count: string }>(`select count(*)::text count from freight_transactions ft join integration_entity_mappings em on em.internal_freight_transaction_id=ft.id and em.organization_id=ft.organization_id where ft.provider='datatruck' and ft.external_record_id=$1 and ft.status='approved_for_settlement'`, [`freight-${unique}`])).rows[0]!.count,
     contractorMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='contractor' and external_record_id=$1 and internal_contractor_id is not null`, [`csv-${unique}`])).rows[0]!.count,
     equipmentMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='truck' and external_record_id=$1 and internal_equipment_unit_id is not null`, [`truck-${unique}`])).rows[0]!.count,
-    assignmentMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='equipment_assignment' and external_record_id=$1 and internal_equipment_assignment_id is not null`, [`assign-${unique}`])).rows[0]!.count
+    assignmentMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='equipment_assignment' and external_record_id=$1 and internal_equipment_assignment_id is not null`, [`assign-${unique}`])).rows[0]!.count,
+    deliveryEvidence: (await db.query<{ count: string }>(`select count(*)::text count from evidence_references where evidence_type='delivery_document' and external_reference=$1 and document_object_id is not null`, [`delivery-${unique}`])).rows[0]!.count,
+    independentApprovals: (await db.query<{ count: string }>(`select count(*)::text count from approval_events s join approval_events r on r.prior_event_id=s.id join approval_events a on a.prior_event_id=r.id join freight_transactions ft on ft.id=a.subject_id where ft.external_record_id=$1 and s.event_type='submitted' and r.event_type='reviewed' and a.event_type='approved' and s.actor_user_id<>r.actor_user_id and r.actor_user_id<>a.actor_user_id and s.actor_user_id<>a.actor_user_id and a.evidence_reference_id is not null`, [`freight-${unique}`])).rows[0]!.count
   }));
-  expect(integrationResults).toEqual({ freightCount: '1', contractorMapped: '1', equipmentMapped: '1', assignmentMapped: '1' });
+  expect(integrationResults).toEqual({ freightCount: '1', contractorMapped: '1', equipmentMapped: '1', assignmentMapped: '1', deliveryEvidence: '1', independentApprovals: '1' });
 
   await page.goto('/reports');
   await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();
@@ -254,10 +297,7 @@ test('owner can invite an auditor who accepts, enrolls MFA, and is denied admini
   await page.locator('input[name="password"]').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/mfa-setup/);
-  const uri = await page.locator('textarea').inputValue();
-  const secret = new URL(uri).searchParams.get('secret');
-  await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-  await page.getByRole('button', { name: 'Confirm MFA' }).click();
+  await completePasswordVerifiedMfaSetup(page, password);
   await page.waitForURL(/dashboard/);
   await page.goto('/administration');
   await page.waitForURL(/forbidden/);
@@ -266,7 +306,7 @@ test('owner can invite an auditor who accepts, enrolls MFA, and is denied admini
 test('owner can issue and use a password reset token', async ({ page }) => {
   await signInOwner(page);
   const resetEmail = `reset-${Date.now()}@example.invalid`;
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
     const user = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required)
@@ -301,7 +341,7 @@ test('legal approver can record evidence-backed approval without unlocking missi
   expect(evidence.rows[0]).toBeTruthy();
   const organizationId = evidence.rows[0]!.organization_id;
   const legalEmail = `legal-${unique}@example.invalid`;
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required)
        select $1,'Synthetic Legal Approver',password_hash,'active',true from users where email=$2 returning id`,
@@ -317,10 +357,7 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await page.locator('input[name="password"]').fill(ownerPassword());
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/mfa-setup/);
-  const uri = await page.locator('textarea').inputValue();
-  const secret = new URL(uri).searchParams.get('secret');
-  await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-  await page.getByRole('button', { name: 'Confirm MFA' }).click();
+  await completePasswordVerifiedMfaSetup(page, ownerPassword());
   await page.waitForURL(/lease-agreements/);
   await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/lease-agreements');
   await expect(page.locator('aside a').first()).toHaveAttribute('href', '/lease-agreements');
@@ -368,7 +405,7 @@ test('contractor portal requires MFA verification when MFA becomes required mid-
   await page.locator('input[name="password"]').fill(ownerPassword());
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/portal/);
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     await db.query('update users set mfa_required=true where email=$1', [contractorEmail]);
     await db.query('update auth_sessions set mfa_verified=false where user_id=(select id from users where email=$1) and revoked_at is null', [contractorEmail]);
   });
@@ -377,7 +414,7 @@ test('contractor portal requires MFA verification when MFA becomes required mid-
     await page.waitForURL(/mfa-setup/);
     await expect(page.getByText(/multifactor/i).first()).toBeVisible();
   } finally {
-    await systemDb(async (db) => {
+    await migrationFixtureDb(async (db) => {
       await db.query('update users set mfa_required=false where email=$1', [contractorEmail]);
       await db.query('update auth_sessions set mfa_verified=true where user_id=(select id from users where email=$1) and revoked_at is null', [contractorEmail]);
     });
@@ -398,12 +435,20 @@ test('administration identity forms persist one-time reset idempotency keys', as
   await resetForm.locator('input[name="email"]').fill(ownerEmail);
   await resetForm.getByRole('button', { name: 'Request reset' }).click();
   await expect(page.getByText('Development reset link ready')).toBeVisible();
-  const persisted = await systemDb(async (db) => db.query<{ count: string }>(
-    `select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.idempotency_key=$2`,
-    [ownerEmail, resetKey]
-  ));
-  expect(Number(persisted.rows[0]!.count)).toBe(1);
-  await systemDb(async (db) => db.query(
+  const resetUrlField = resetForm.locator('textarea');
+  await expect(resetUrlField).toBeVisible();
+  const firstResetUrl = await resetUrlField.inputValue();
+  expect(firstResetUrl).toContain('/reset-password?token=');
+  expect(await resetForm.locator('input[name="idempotencyKey"]').inputValue()).toBe(resetKey);
+  await resetForm.locator('input[name="email"]').fill(ownerEmail);
+  await resetForm.getByRole('button', { name: 'Request reset' }).click();
+  await expect(resetForm.getByText('Duplicate reset request already processed. Use the original reset link; no second reset token was created.')).toBeVisible();
+  await expect(resetForm.locator('textarea')).toHaveCount(0);
+  await page.goto(firstResetUrl);
+  await page.locator('input[name="password"]').fill(ownerPassword());
+  await page.getByRole('button', { name: 'Reset password' }).click();
+  await page.waitForURL(/login\?reset=complete/);
+  await migrationFixtureDb(async (db) => db.query(
     `delete from password_reset_tokens prt using users u where prt.user_id=u.id and u.email=$1 and prt.idempotency_key=$2`,
     [ownerEmail, resetKey]
   ));

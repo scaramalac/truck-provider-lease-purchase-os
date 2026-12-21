@@ -29,12 +29,19 @@ export interface CanonicalEventInput {
   safetyGateLevel?: 'none' | 'serious' | 'major' | 'critical';
 }
 
+/**
+ * @deprecated Test-only reference model. Production recency weighting is
+ * month-grain with four buckets (including days91Plus) in
+ * `calculation-service.ts` `combineRollingObservations`/`recencyWeight` —
+ * do not wire this day-grain 3-bucket variant into production paths.
+ */
 export interface RecencyWeights {
   days0To30: number;
   days31To60: number;
   days61To90: number;
 }
 
+/** @deprecated Test-only reference model; see `RecencyWeights`. */
 export const defaultRecencyWeights: RecencyWeights = {
   days0To30: 1,
   days31To60: 0.75,
@@ -45,6 +52,7 @@ export function isNumericallyScorableEvent(event: CanonicalEventInput): boolean 
   return event.scoringIncluded && ['verified_attributable', 'verified_partially_attributable'].includes(event.attributionStatus);
 }
 
+/** @deprecated Test-only reference model; see `RecencyWeights`. */
 export function recencyWeight(occurredAt: Date, periodEnd: Date, weights: RecencyWeights = defaultRecencyWeights): number {
   const ageDays = Math.max(0, Math.floor((periodEnd.getTime() - occurredAt.getTime()) / 86_400_000));
   if (ageDays <= 30) return weights.days0To30;
@@ -52,6 +60,7 @@ export function recencyWeight(occurredAt: Date, periodEnd: Date, weights: Recenc
   return weights.days61To90;
 }
 
+/** @deprecated Test-only reference model; see `RecencyWeights`. */
 export function weightedEventTotal(
   events: CanonicalEventInput[],
   eventTypes: string[],

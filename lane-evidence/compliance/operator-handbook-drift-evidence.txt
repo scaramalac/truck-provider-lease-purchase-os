@@ -1,0 +1,331 @@
+# Operator handbook / SOP requirements relevant to machine drift
+
+
+## docs/operator-handbook.md:27-52
+27: 1. **Money never moves without three people.** Settlements are prepared by one person, approved by a second, posted by a third. If you cannot staff three distinct people, settlement operations stop — this is automatic, not a judgment call.
+28: 2. **Uncounselled legal questions are stopped operations, not judgment calls.** The counsel matrix (`docs/counsel-decision-matrix-rr026.md`) lists what licensed attorneys must decide. Until they do, the affected operations stay blocked. No operator, manager, or executive can override this.
+29: 3. **Corrections reverse — they never edit.** If a settlement, reserve transaction, or any financial record is wrong, the fix is a reversal-and-correction that preserves the original. Editing or deleting financial history is prohibited absolutely.
+30: 4. **A reconciliation difference stops the work.** Any unexplained difference — settlement totals, reserve balances, integration control totals, fuel linkage — is a stop-work exception. "Figure it out later" is prohibited.
+31: 5. **Contractors can always dispute, and disputes are never punished.** Non-retaliation is a hard rule. A contractor exercising dispute rights is exercising a designed control, not being difficult.
+32: 
+33: ## 3. Weekly operating rhythm (plain language)
+34: 
+35: ### Monday–Tuesday: gather and check freight
+36: 
+37: 1. Navigate to **Settlements** (`/settlements`).
+38: 2. Import or enter the week's freight records. Every record needs: contractor, date, linehaul amount, accessorial amount, mileage, delivery-document date.
+39: 3. Duplicates are rejected by the system — if you see a duplicate rejection, do not force the record in; find out why it exists.
+40: 4. Write down your control totals (total linehaul, total accessorials) before drafting. You will compare them after.
+41: 
+42: ### Midweek: draft and validate
+43: 
+44: 5. Create the settlement draft. Before you do, confirm: correct contractor, correct period, freight approved for settlement, every deduction has a documented reason.
+45: 6. **Integration check:** if freight or fuel data came through an integration, confirm there are no unresolved reconciliation differences. Fuel deductions must link to a signed affirmative election at the exact amount — the system checks this unconditionally; a difference means stop, not proceed.
+46: 7. Compare the draft against your control totals. Compare every deduction line to its documented basis. The system writes a source-to-statement reconciliation record; it must say `matched`.
+47: 
+48: ### Late week: approve and post
+49: 
+50: 8. A **different person** reviews and approves. They check: every line has a basis, no unresolved legal/disclosure state, negative settlements have explicit handling classification.
+51: 9. A **third person** posts. The system fails closed on missing legal entity, closed accounting period, unresolved purchase-payment events, or missing election continuity. These failures are protections — never look for a workaround.
+52: 10. File the evidence package: freight records, control totals, reconciliation record id, draft hash, approval timestamp, posting batch and journal ids. The full list is in the settlement runbook §6.
+
+
+## docs/operator-handbook.md:62-68
+62: The authoritative catalog of every fee, deduction, reserve, and credit type — with exact accounts and contractual citations — is `docs/fee-deduction-taxonomy.md`. Read it before touching any money operation. Operator-critical rules:
+63: 
+64: - **Accessorials pass through whole.** They are never reduced by the contractor percentage split.
+65: - **Equipment payments pass through exactly.** Whole-week installments only; never prorate; if the money isn't there, the system fails closed and you escalate — you do not improvise.
+66: - **Reserves are the contractor's money.** Maintenance and tire reserves are held for the contractor. Negative reserve balances are impossible-by-design — if you ever see one, it is a severity-1 incident.
+67: - **Security escrow: currently not used.** The program's current documents say no security escrow is collected. If the system ever shows a nonzero security-escrow deduction, that is a control exception — stop and escalate; do not process it.
+68: - **Forfeiture lines are information, not money.** In a final settlement you may see a purchase-credit forfeiture line. It never reduces cash, escrow, or reserve refunds. Whether forfeiture can ever be enforced is an open counsel question (CDM-001) — the top legal risk in the program. Operators never act on forfeiture lines beyond verifying they reconcile exactly.
+
+
+## docs/operator-handbook.md:108-120
+108: 
+109: ## 9. What is prohibited — the complete quick list
+110: 
+111: 1. Editing or deleting posted financial records (reverse-and-correct instead).
+112: 2. One person preparing, approving, and posting the same settlement.
+113: 3. Processing any deduction without documented contractual basis.
+114: 4. Preselecting optional services or electing on a contractor's behalf.
+115: 5. Treating any legal document as executable while counsel review is open.
+116: 6. Acting on forfeiture lines as money.
+117: 7. Sharing accounts or passwords — including "just this once" to cover an absence.
+118: 8. Copying contractor personal data, dispute narratives, or financial details into chat/email/tickets.
+119: 9. Creating real-looking data in synthetic environments or moving synthetic data anywhere it could be mistaken for real.
+120: 10. Bypassing a failed validation, reconciliation diff, or gate — the failure is the control working.
+
+
+## docs/settlement-processing-sop.md:27-64
+27: **A3. Enter the week's freight records.**
+28: Screen/action: `createFreightTransactionAction` on `/settlements` — contractor, optional contract instance, external record id, freight date, linehaul cents, accessorial cents, mileage, delivery-document date. All fields required as marked.
+29: Control: duplicate external record ids are rejected by the machine (`duplicate-freight` redirect).
+30: Stop-work: a duplicate rejection occurs. Do not force the record in or alter the external id to bypass the rejection — investigate why the duplicate exists first.
+31: 
+32: **A4. Confirm freight rows reach `approved_for_settlement` before drafting.**
+33: Control: the draft path validates freight status; unapproved freight cannot enter a draft.
+34: Stop-work: freight stuck in a non-approved state with no explanation.
+35: 
+36: **A5. Record source control totals.**
+37: Write down total linehaul and total accessorials before drafting. These are compared against statement totals at step B3 — the comparison is mandatory, not optional.
+38: 
+39: **A6. Integration check — only if freight, fuel, or settlement data arrived through an integration adapter.**
+40: Control: fuel-deduction election linkage is checked unconditionally — every derived fuel transaction must reconcile to exactly one signed affirmative election at the exact contractor/service grain with exact amount equality. Settlement-import control totals reconcile as explicit diffs. Reconciliation is read-only; it never auto-corrects.
+41: Stop-work: ANY unresolved reconciliation diff — missing linkage, amount mismatch, control-total mismatch, malformed rows. This is a stop-work exception under runbook §5, not a warning. Do not draft from diff-producing data until the diff cause is identified and dispositioned.
+42: 
+43: ## Phase B — draft creation and validation (mid week)
+44: 
+45: **B1. Create the settlement draft.**
+46: Screen/action: `createSettlementDraftAction` on `/settlements`.
+47: Controls verified before drafting (runbook §3.2): correct UUIDs; valid period; freight approved; exact whole-week purchase installments available if tractor-payment pass-through is requested; ancillary charges authorized and tied to active elections; every deduction basis field complete.
+48: Machine behavior you will see: contractor compensation derives from linehaul × configured percentage; accessorials pass through at 100% outside the percentage split; tractor payments are exact whole-week amounts with no proration; `payment_due_date` computes as latest delivery-document date + 15 days.
+49: Stop-work: insufficient unconsumed whole-week installments; a funding-channel conflict on the earliest unpaid installment (direct-payment activity requiring reconciliation first).
+50: 
+51: **B2. [COUNSEL] Verify every deduction line has documented contractual or legal basis.**
+52: Screen: draft line review on `/settlements` detail.
+53: Control: the machine trigger enforces negative amounts and documented-basis presence on deduction/reserve/forfeiture lines, but the *defensibility* of the basis text is an operational review, not a machine check. The contractual authority for each line type is cataloged in `docs/fee-deduction-taxonomy.md` (TP-LP citations per line).
+54: [COUNSEL] flag: deduction authority is a counsel-decision area (CDM linkage per line in the taxonomy). If any line's authority is uncertain — including whether a charge type is permitted at all under open counsel questions — stop and escalate; do not treat machine acceptance as legal approval.
+55: Stop-work: any deduction without documented basis; any deduction whose basis you cannot defend line-by-line.
+56: 
+57: **B3. Compare the draft against source control totals.**
+58: Control: the draft path writes a `settlement_source_to_statement` reconciliation record; approval requires every linked reconciliation row in `matched` or `approved_exception` status. Rows in `open` or `exception` hard-block approval — this is adjudicated doctrine and machine-enforced in `approveSettlementAction` (CTO settlement-approval adjudication 2026-12-16).
+59: Stop-work: any reconciliation row in `open` or `exception` that has not been dispositioned. Disposition path: an authorized reviewer moves `exception` → `approved_exception` with a mandatory written reason; the row then carries human attribution (`approved_by`) and is the ONLY legitimate override lane. Never proceed past an undispositioned exception. Also stop on any discrepancy versus your handwritten control totals from step A5 even if the machine record says matched — investigate before proceeding.
+60: 
+61: **B4. Check reserve and escrow lines.**
+62: Control: maintenance/tire reserve contributions post to contractor-owned liability accounts (never carrier revenue — taxonomy §2.2).
+63: Stop-work — security-escrow canon control: the program does not use a security escrow. The settlement calculator and database now fail closed against new security-escrow deduction typing; historical pre-migration rows are retained only as immutable `legacy_security_escrow_contribution` evidence and must never be treated as an operational deduction authority. Any attempted new security-escrow deduction or unexplained legacy row is a control exception requiring corrective-action disposition before proceeding (runbook §3.2).
+64: 
+
+
+## docs/settlement-processing-sop.md:106-132
+106: **E1. Reverse, never edit.**
+107: Screen/action: `reverseSettlementAction` on `/settlements` — reversal reason required, confirm-submit.
+108: Control: reversal creates reversal journal entries in an open accounting period; original ledger history remains immutable; ancillary charges return to `authorized` or are cancelled/quarantined when consent evidence is deficient; freight returns to `approved_for_settlement`; original statement becomes `corrected`; audit event `settlement.reversed_corrected` records lineage and reason.
+109: Prohibition: editing or deleting posted financial records is prohibited absolutely (operator handbook rule 3).
+110: After reversal: create the corrected settlement through the normal draft/approve/post sequence (phases B–D), linking reason/evidence to the original.
+111: 
+112: **E2. Void pre-posting settlements, never abandon them.**
+113: Screen/action: `voidSettlementAction` on `/settlements` — void reason required, confirm-submit, `settlement.correct` authority; available while a settlement is `draft`, `pending_review`, or `approved` and has no posted journal (`journal_entry_id IS NULL`).
+114: Control: protected-floor deferral facts persist at draft time as intent records with full lineage, but they are economically inert until the origin settlement posts — the open-balances view admits only posted-origin deferrals, and recoupment ledger events are written exactly once inside the posting transaction, reconstructed from the persisted recoupment settlement lines with `:posting-activation` source references. Abandoning or superseding a draft without voiding leaves the period occupied (overlapping periods are prohibited) and strands freight and ancillary linkage. Voiding cancels every deferral the draft originated exactly at its outstanding balance (`deferral_cancellation`), releases freight rows back to their pre-settlement selectable state with linkage nulled, unwinds ancillary charge events to their pre-draft state, and marks the statement `void` so the period becomes reusable for reissue. Lines and reconciliation rows stay immutable as evidence — nothing is deleted.
+115: Ordering: overlapping settlement periods for the same contractor are prohibited while any overlapping statement is active. To reissue a corrected period, void the defective draft first, then create the replacement draft for the same period.
+116: Stop-work: void blocked because an originated deferral already has unreversed recoupment events from later posted settlements — correct those settlements first, in reverse chronological order.
+117: 
+118: **E3. Protected-floor deferral disputes freeze collection, never edit history.**
+119: Action: `transitionFloorDeferralDisputeAction` (management correction permission) — target status and documented reason required.
+120: Control: dispute state is append-only lifecycle evidence, never a column edit. Recording `disputed_frozen` evidence freezes the deferral immediately: the database rejects every later recoupment against it while the dispute is pending, and the open-balance view derives the frozen state for management and contractor visibility. When the dispute process concludes, recording `finally_determined` ends the freeze and is terminal — no further transitions are possible. The lawful chain is exactly `not_disputed → disputed_frozen → finally_determined`; every other transition fails closed.
+121: Stop-work: any recoupment attempt against a frozen deferral; any dispute transition without documented evidence.
+122: 
+123: 
+124: ## Phase F — evidence filing (every cycle)
+125: 
+126: **F1. File the cycle evidence package.**
+127: Required contents (runbook §6): freight source records and external ids; source control totals and reconciliation record id; draft calculation audit hash; approval actor/timestamp; posting batch and journal entry ids; settlement line ids and contractual bases; purchase installment allocation intents/payment events; reserve transaction ids; reversal/correction lineage where applicable; dispute or exception references.
+128: 
+129: ## Master stop-work list (any step, any time)
+130: 
+131: Stop the cycle and open a corrective action if any of these occur (runbook §5, verbatim):
+132: 
+
+
+## docs/runbooks/settlement-operations.md:54-90
+54: - contractor compensation derives from linehaul and configured contractor percentage;
+55: - accessorial pass-through is not percentage-reduced;
+56: - manual fuel administration, insurance, IFTA administration, supplemental insurance, authorized deduction, maintenance reserve, tire reserve, adjustment credit, and adjustment debit entries require documented basis where applicable;
+57: - tractor payments are exact whole-week amounts and fail closed without proration if the net would be insufficient;
+58: - direct-payment activity on the earliest unpaid installment creates a funding-channel conflict requiring reconciliation before settlement pass-through;
+59: - `payment_due_date` is computed as latest delivery-document date plus 15 days.
+60: 
+61: Current canon control: the program does not use a security escrow, and the machine/document divergence is closed. The settlement calculator rejects security-escrow contribution inputs and the database trigger rejects new security-escrow deduction typing. Historical pre-migration rows are retained only as immutable `legacy_security_escrow_contribution` evidence. Treat any attempted new security-escrow deduction or unexplained legacy row as a control exception, open a corrective action, and do not proceed until dispositioned.
+62: 
+63: ### 3.2a Integration-boundary reconciliation controls
+64: 
+65: Where settlement-relevant data arrives through integration adapters (currently synthetic/mock contract implementations in `lib/integrations/`), these reconciliation controls apply at the adapter boundary:
+66: 
+67: - **Fuel-deduction election linkage is unconditional.** Every derived fuel transaction must reconcile to exactly one signed affirmative election linkage at the exact contractor/service grain with exact amount equality. There is no opt-in flag and no way to bypass the check. Missing linkage, duplicate linkage projections, unsigned or grain-mismatched linkage, amount mismatch, malformed projection rows, and orphan linkage rows each surface as explicit reconciliation diffs. Reconciliation is read-only: it never applies, mutates, or auto-corrects a deduction line.
+68: - **Settlement-import control totals reconcile as explicit diffs.** TMS/settlement-import reconciliation surfaces count, hash, and projection mismatches as diffs and never mutates provider or import state. Duplicate-detection uses revision-distinguished identity keys with in-file first-wins semantics; malformed rows surface multiple errors rather than silent drops; idempotent re-import replays deterministically without re-execution.
+69: - **Provider neutrality.** Integration adapters are keyed by neutral capability slots (`tms_provider`, `fuel_card`, `electronic_signature`, and similar generic keys). Vendor identity belongs only in procurement records, never in integration code, schema, or settlement evidence. One named-vendor legacy key (`datatruck`) remains during transition; its retirement in favor of `tms_provider` is tracked as EXT-010 in `docs/REQUIREMENTS_TRACEABILITY.md`. Treat any new vendor-named key or vendor identifier in settlement evidence as a control exception.
+70: 
+71: An unresolved reconciliation diff is a stop-work exception under section 5, not a warning to be reviewed later. Do not draft settlements from integration-sourced data whose reconciliation produced diffs until the diff cause is identified and dispositioned.
+72: 
+73: ### 3.3 Validate draft before approval
+74: 
+75: Before approval, compare:
+76: 
+77: - source linehaul/accessorial control totals to statement totals;
+78: - every settlement line to its contractual basis;
+79: - ancillary charge links and cycle numbers;
+80: - reserve contribution accounts and amounts;
+81: - tractor allocation intents to exact purchase-schedule installments;
+82: - negative settlement amount and required `negative_handling` classification.
+83: 
+84: The draft path writes a `settlement_source_to_statement` reconciliation record. Approval requires `matched` or `approved_exception` on every linked row; `open` or undispositioned `exception` hard-blocks approval in `approveSettlementAction` (CTO adjudication 2026-12-16). The `approved_exception` lane exists precisely for human disposition: it requires a mandatory written reason, carries immutable `approved_by`/timestamp/reason metadata, and is exposed through the reconciliation control totals panel on `/settlements`. A disposition without a defensible reason is itself a control exception.
+85: 
+86: ### 3.4 Approve
+87: 
+88: Use `approveSettlementAction` only after independent review.
+89: 
+90: Implemented behavior:
+
+
+## docs/runbooks/settlement-operations.md:145-174
+145: ## 5. Exception handling
+146: 
+147: Stop the cycle and open a corrective action if any of these occur:
+148: 
+149: - reconciliation status `exception`;
+150: - duplicate freight or settlement source reference;
+151: - missing deduction basis;
+152: - funding-channel conflict on a purchase installment;
+153: - insufficient unconsumed whole-week installments;
+154: - legal/disclosure authorization failure;
+155: - negative settlement without explicit handling;
+156: - unauthorized ancillary election or quarantined consent evidence;
+157: - unresolved integration reconciliation diff, including fuel-transaction election-linkage diff or settlement-import control-total mismatch;
+158: - any nonzero security-escrow deduction;
+159: - unexplained ledger/settlement/reserve mismatch.
+160: 
+161: ## 6. Evidence package per cycle
+162: 
+163: Retain or reference:
+164: 
+165: - freight source records and external ids;
+166: - source control totals and reconciliation record id;
+167: - draft calculation audit hash;
+168: - approval actor/timestamp;
+169: - posting batch and journal entry ids;
+170: - settlement line ids and contractual bases;
+171: - purchase installment allocation intents/payment events;
+172: - reserve transaction ids;
+173: - reversal/correction lineage where applicable;
+174: - dispute or exception references.
+
+
+## docs/runbooks/contractor-onboarding-offboarding.md:81-116
+81: Do not mark tasks complete without evidence. In particular, `contract_preparation` is not complete merely because a draft exists; it requires the exact counsel-approved package/version/hash under the legal gates.
+82: 
+83: ## 5. Compliance evidence and task completion
+84: 
+85: Use `upsertComplianceRecordAction` for record types:
+86: 
+87: - `insurance`;
+88: - `registration`;
+89: - `operating_authority`;
+90: - `financial_disclosure`;
+91: - `tax_form`;
+92: - `safety_qualification`.
+93: 
+94: Dates must be valid ISO dates and expiration cannot precede effective date. New records enter `submitted` status. Use `verifyComplianceRecordAction` only after independent inspection; verification sets status `verified`, verifier, and timestamp.
+95: 
+96: Use `completeOnboardingTaskAction` when the task-specific evidence is complete. Completion sets status `completed`, completed_by, completed_at, optional notes, and lifecycle event `onboarding_task_completed`.
+97: 
+98: ## 6. Activation gate
+99: 
+100: Use `activateSyntheticContractorAction` only after every onboarding task is `completed` or `not_applicable`.
+101: 
+102: Implemented behavior:
+103: 
+104: - throws when any onboarding task remains incomplete;
+105: - sets contractor status `active` and `activated_at`;
+106: - works only for synthetic contractors;
+107: - writes lifecycle event `synthetic_operational_activation` and audit event `contractor.synthetic_activation`.
+108: 
+109: Before activation, confirm outside the machine workflow:
+110: 
+111: - RR-026 counsel matrix decisions applicable to the transaction are resolved;
+112: - exact contract package/hash is approved;
+113: - Equipment Group/independence facts are evidenced;
+114: - equipment assignment and purchase/financing elections match signed disclosures;
+115: - reserve/escrow accounting treatment is approved;
+116: - security/infrastructure launch gates are satisfied for any non-synthetic use.
+
+
+## docs/runbooks/contractor-onboarding-offboarding.md:191-205
+191: ## 11. Evidence package per contractor
+192: 
+193: Retain:
+194: 
+195: - application and review decision;
+196: - onboarding task records and completion evidence;
+197: - compliance records and verification evidence;
+198: - exact contract package/version/hash;
+199: - equipment assignment and return/condition evidence;
+200: - purchase schedule, payments, continuation elections, and title events;
+201: - settlement/reconciliation history;
+202: - escrow/reserve final accounting;
+203: - dispute history and resolutions;
+204: - lifecycle events and manual review notes;
+205: - activation/offboarding approvals and corrective actions.
+
+
+## lane-evidence/product-engineer/product-completeness-audit.md:53-82
+53: 
+54: **Documented requirement.** The handbook says reconciliation differences stop work and security escrow is currently unused; any nonzero security-escrow deduction is a control exception requiring stop/escalation (`docs/operator-handbook.md:30`, `:67`). The current SOP says reconciliation status must be `matched`, any nonzero `escrow_contribution` is a stop-work canon exception, and the master stop-work list includes both conditions with corrective-action disposition (`docs/settlement-processing-sop.md:57-64`, `:117-132`; `docs/runbooks/settlement-operations.md:61`, `:71`, `:84`, `:145-159`).
+55: 
+56: **Rendered behavior.**
+57: 
+58: 1. The draft form exposes `Security escrow cents` and `Security escrow basis` as ordinary inputs. No nearby canon-exception, stop-work, or do-not-proceed warning was rendered.
+59:    - Evidence: `evidence/stopwork-settlement-form-before-draft-dom.txt`; paired screenshot `evidence/stopwork-settlement-form-before-draft.png`.
+60:    - Machine summary: `securityEscrowFormSurface.canonExceptionWarningVisibleNearInput=false` in `evidence/audit-stopwork-results.json`.
+61: 2. A synthetic draft was created with a nonzero escrow contribution. The statement renders `Security escrow contribution`, type `escrow_contribution`, amount `$-100.00`, and the probe basis. No stop-work or corrective-action warning appears.
+62:    - Evidence: `evidence/stopwork-statement-detail-security-escrow-dom.txt`; paired screenshot.
+63:    - Machine summary: `securityEscrowDraftDetail.stopWorkWarningVisible=false` in `evidence/audit-final-probes-results.json`.
+64: 3. As a controlled negative-path experiment, the existing `settlement_source_to_statement` reconciliation row for that draft was arranged into `exception`. The detail page then visibly rendered `exception`, but still no stop-work instruction or corrective-action control.
+65:    - Evidence: `evidence/stopwork-statement-detail-arranged-exception-dom.txt`; machine summary `arrangedReconciliationExceptionSurface` in `evidence/audit-final-probes-results.json`.
+66:    - Important: this exception state was intentionally arranged as a test control. The security-escrow line itself was entered naturally through the product form.
+67: 4. An owner then used the normal row-level **Approve** control. The refreshed page renders `Settlement approved.`, the probe row `2026-12-17 – 2026-12-17 approved`, reconciliation `settlement_source_to_statement ... exception`, and the `escrow_contribution` line together. No stop-work/corrective-action text appears.
+68:    - Evidence: `evidence/stopwork-owner-approved-refresh-dom.txt` lines showing `Settlement approved.`, the approved row, the `exception` reconciliation row, and `escrow_contribution`; paired screenshot.
+69:    - Detail evidence: `evidence/stopwork-approved-statement-detail-refresh-dom.txt` shows `approved`, `Security escrow contribution`, and `settlement_source_to_statement ... exception` together.
+70:    - Machine summary: `stopworkApprovalRefresh` and `stopworkApprovedDetailRefresh` in `evidence/audit-stopwork-refresh-results.json`.
+71: 
+72: **Implementation confirmation.** `approveSettlementAction` checks only draft status, preparer/approver separation, and negative-handling classification before updating to `approved` (`lib/actions/settlements.ts:319-336`). It does not query reconciliation status, security-escrow lines, missing legal/disclosure states, forfeiture-line context, or corrective-action disposition. Posting logic is also wired to operationalize `escrow_contribution` as a `security_escrow` account transaction rather than reject it (`lib/actions/settlements.ts:1108-1117`).
+73: 
+74: **Operator impact.** This is the most severe product completeness gap found. The normal UI permits a canon-forbidden money line and a visible reconciliation exception to progress through approval without even a warning. The operator is not told to stop, cannot open a corrective action from the surface, and is given a success banner for the bypass. This directly violates the handbook rule that a reconciliation difference is not a judgment call.
+75: 
+76: **Completeness classification.** Missing enforcement plus missing operator-facing stop-work UX. Not an environmental artifact.
+77: 
+78: ---
+79: 
+80: ### 3.2 Critical — contractor activation is evidenceless single-actor checklist completion
+81: 
+82: **Documented requirement.** The handbook sequence is application review → compliance records → agreement selection → equipment assignment → contract preparation → final two-person review → activation (`docs/operator-handbook.md:72-78`). The detailed runbook says compliance evidence is recorded and verified before activation; tasks must not be marked complete without evidence; contract preparation requires the exact counsel-approved package/version/hash; and activation requires confirmation of counsel decisions, exact package/hash, Equipment Group facts, equipment/financing elections, reserve/escrow treatment, and security gates (`docs/runbooks/contractor-onboarding-offboarding.md:11`, `:81`, `:96-116`). The same runbook requires retention of task completion evidence, compliance verification evidence, exact contract package/version/hash, activation approvals, and corrective actions (`docs/runbooks/contractor-onboarding-offboarding.md:191-205`).
+
+
+## lane-evidence/product-engineer/product-completeness-audit.md:109-146
+109: 
+110: **Documented requirement.** The handbook requires filing freight records, control totals, reconciliation record id, draft hash, approval timestamp, posting batch and journal ids (`docs/operator-handbook.md:50-52`). The current SOP evidence-filing step and runbook expand that to approval actor/timestamp, line ids, contractual bases, purchase allocation/payment events, reserve transaction ids, reversal/correction lineage, dispute/exception references (`docs/settlement-processing-sop.md:114-115`; `docs/runbooks/settlement-operations.md:161-174`).
+111: 
+112: **Rendered behavior.**
+113: 
+114: Management statement detail for the posted audit settlement shows useful human-readable information — truncated statement id, contractor, period, lines/bases, freight external id, totals, and reconciliation type/status — but omits the evidence-package identifiers and lineage:
+115: 
+116: - statement id is truncated in the rendered body (the full UUID exists in the browser URL, but is not presented as part of a copyable evidence block);
+117: - no draft calculation audit hash / after hash;
+118: - no approval actor or approval timestamp;
+119: - no posting actor or posting timestamp;
+120: - no posting batch id;
+121: - no journal entry id;
+122: - no reconciliation record id;
+123: - no reserve transaction id;
+124: - no source-control-total identifier beyond amount display.
+125: 
+126: Evidence:
+127: 
+128: - `evidence/settlement-statement-detail-posted-dom.txt` and paired screenshot.
+129: - Machine summary `settlementStatementEvidenceRefresh` in `evidence/audit-refresh-results.json`: all identifier/actor/hash checks false except truncated id visibility.
+130: - Contractor portal detail has the same omissions: `evidence/portal-settlement-detail-posted-dom.txt`; machine summary `portalSettlementDetailEvidence` in `evidence/audit-final-probes-results.json`.
+131: - Reversed-state detail preserves original lines/status but still does not expose reversal lineage or journal/batch ids: `evidence/settlement-detail-after-reversal-controller-dom.txt`; machine summary `settlementReversalDetail` in `evidence/audit-reversal-controller-results.json`.
+132: 
+133: The reporting surface partially helps but is insufficient. `/reports?action=settlement&entityType=settlement_statement` renders event time, actor type, action, entity, entity id, approval, app/config version, and request id. Although raw event time is present, the report does not expose actor user id, before/after object hash, posting batch id, journal id, reconciliation record id, reserve transaction id, or a joined approval/posting lifecycle evidence view.
+134: 
+135: - Evidence: `evidence/reports-settlement-audit-refresh-dom.txt` and paired screenshot.
+136: 
+137: The visible audit CSV export was worse in the captured runtime: the authenticated request returned HTTP 500 and an empty captured body.
+138: 
+139: - Evidence: `evidence/audit-refresh-results.json` (`settlementAuditExportRefresh.status=500`, empty `headerLine`); `evidence/reports-settlement-audit-export-head.txt` is empty; server excerpt `evidence/server-runtime-errors-excerpt.txt` shows `DATABASE_URL_SYSTEM is required for controlled system-lane database access`.
+140: - Snapshot implementation context: at the capture baseline, the controlled-export guard depended on a system-lane audit count while request-server isolation deliberately failed closed if controlled credentials were present. That is why the 500 was a real operator-facing runtime failure in this evidence environment, not a browser artifact.
+141: - Freshness/static-current context: upstream migration `0237_controlled_export_rate_count_scoped.sql` and the current `countActorControlledExportEvents` implementation (`lib/audit.ts:95-130`) replace that system-lane count with a governed request-runtime `SECURITY DEFINER` count. This may remediate the 500 once migrated/rebuilt, but this lane did not browser-retest it because the evidence server was built before the rebase. Independent of that runtime remediation, the current export query/header still omit actor user id and before/after object hashes even though they include chain hashes (`app/api/audit/export/route.ts:25-40`). The evidence-package omission is therefore current at `026b4dd` even if the 500 is already fixed upstream.
+142: 
+143: **Operator impact.** The operator cannot assemble the required evidence package from the product. Even a careful operator who follows the handbook cannot prove which human approved/posted, which journal/batch posted, which reconciliation row controlled the statement, or which calculation hash was approved without leaving the product and using privileged database access. That is exactly the kind of manual DB intervention ITEM 1 asks this lane to flag.
+144: 
+145: **Completeness classification.** Missing evidence-package surface is confirmed current. Broken export runtime is confirmed for the capture baseline and explicitly marked for post-0237 retest rather than claimed as still broken.
+146: 

@@ -1,0 +1,36 @@
+G14 CRLF-refusal corrective review — currentness and integration-head evidence
+Date: 2026-12-18 UTC
+Lane: compliance — evidence-only
+
+Reviewed integration head at final canon scan: 747fb854228b680ce087c647d67accab2ffdab13
+Local compliance branch head before publication: 4d2b2d0ce05f026e5cd84cbe97921055693f674a plus this additive Compliance evidence only
+Reviewed QA corrective commit: dbc6528526bb412c5aa090f2bcbaeb82ba9644ac
+Reviewed release-tester independent review commit: 531ac4562e548a4b93ff0edfa27ea42d90a66049
+Reviewed CTO adjudication commit: 5ad0be996f9f2875be430abb8cb3f52612c7eb2a
+Patch artifact under review: lane-evidence/qa-engineer/g14-derivation-crlf-refusal-corrective-2026-12-18.patch at canonical LF SHA-256 b3b34791ef56bf1cb31999e3910f4e8529e51c7797484054dd050ed643793d3f
+Patch base commit: 8f7763fb8f90152dbb531dfe0e902b293e44a9fd
+
+Canonical scan additions absorbed before publication:
+
+1. QA published the HV-3 corrective patch, proposal, and machine-validation artifact at dbc6528526bb412c5aa090f2bcbaeb82ba9644ac as batch input only, with no product-side landing and no freeze bypass.
+2. release-tester independently reviewed the exact patch at 531ac4562e548a4b93ff0edfa27ea42d90a66049, returned PASS, endorsed refuse-over-normalize, verified byte-exact canonical non-regression and exact CR-offset attribution, and recorded non-blocking OBS-1/OBS-2.
+3. CTO adjudicated run-1 findings and conditional run-2 authorization at 5ad0be996f9f2875be430abb8cb3f52612c7eb2a. A1/A2/A3 stand permanently as honest negative evidence; run-2 remains conditional on B1 re-review, process prerequisites, machine-derived autocrlf witness, and pre-run machinery hash listing.
+4. product-engineer published matrix v4/addendum at 119a9fc1 after the matrix-v3 Compliance review. That artifact is queued separately for Compliance review. It does not land product bytes and does not alter the HV-3 patch/run-2 analysis.
+5. QA published an HV-2 adversarial-probes stale-metadata corrective batch input at 7bd26cf3. It is a separate corrective input and does not supersede or land the HV-3 patch.
+6. emitter-v5/termination-doctrine lane evidence through 747fb854228b680ce087c647d67accab2ffdab13 concerns the B1 launcher/emitter re-review path. It is directly relevant to CTO A4 condition 1 but does not mention HV-3, does not land the HV-3 patch, and does not expand run-2 authorization.
+7. swarm/metric/ariel/angel/devin-coach/pr-shepherd heartbeat or synthesis evidence in the scanned interval is routine or emitter-related and does not alter this narrow HV-3 canon verdict.
+
+Compliance-specific currentness conclusions:
+
+- The patch remains unlanded at reviewed head 747fb854228b680ce087c647d67accab2ffdab13.
+- lib/rc-g24-g14-applicability.ts and tests/unit/rc-g24-uat-rollup.test.ts are unchanged from patch base 8f7763fb8f90152dbb531dfe0e902b293e44a9fd through the reviewed head.
+- The patch passes git apply --check against the reviewed head.
+- The QA/release-tester/CTO commits reviewed touched zero controlled product/legal implementation surfaces.
+- Controlled-surface diff from the prior Compliance publication head 4d2b2d0ce05f026e5cd84cbe97921055693f674a through reviewed head 747fb854228b680ce087c647d67accab2ffdab13 across app, lib, db, tests, scripts, legal-package, package manifests, and .github is empty.
+- No CTO artifact scanned through the reviewed head authorizes landing this patch, mid-run machinery substitution, product-canon re-landing, migration movement, test mutation, legal redline, generated-document revision, database mutation, production activation, or closure of C-1/C-2/C-2A/H-0.
+- Freeze/write-lock discipline remains in force. Compliance publication is additive lane evidence only, consistent with the CTO lane-evidence additivity clarification.
+
+Controlled-surface posture:
+
+- This Compliance publication touches only lane-evidence/compliance/.
+- It modifies no product code, migration, schema, test implementation, legal source, generated legal document, fixture oracle, database state, or production path.

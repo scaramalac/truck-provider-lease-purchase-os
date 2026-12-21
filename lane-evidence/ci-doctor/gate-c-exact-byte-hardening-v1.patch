@@ -1,0 +1,81 @@
+diff --git a/scripts/generate-gate-c-scan-artifact.ts b/scripts/generate-gate-c-scan-artifact.ts
+index 255a152..842f819 100644
+--- a/scripts/generate-gate-c-scan-artifact.ts
++++ b/scripts/generate-gate-c-scan-artifact.ts
+@@ -57,14 +57,57 @@ function scannerRevisionHash(root: string) {
+   };
+ }
+ 
++function gitBlobSha1(content: Buffer) {
++  return crypto.createHash('sha1').update(`blob ${content.length}\0`).update(content).digest('hex');
++}
++
++function headBlobEntries(root: string) {
++  const output = execFileSync('git', ['-C', root, 'ls-tree', '-r', '-z', 'HEAD', '--', 'app', 'lib', 'scripts', 'tests'], {
++    encoding: 'buffer',
++    maxBuffer: 64 * 1024 * 1024
++  });
++  const entries = new Map<string, string>();
++  for (const record of output.toString('utf8').split('\0')) {
++    if (!record) continue;
++    const tabIndex = record.indexOf('\t');
++    if (tabIndex < 0) continue;
++    const metadata = record.slice(0, tabIndex).split(/\s+/);
++    if (metadata[1] !== 'blob') continue;
++    entries.set(record.slice(tabIndex + 1), metadata[2] ?? '');
++  }
++  return entries;
++}
++
++function exactObjectByteVerification(root: string, files: string[]) {
++  const entries = headBlobEntries(root);
++  const verificationFiles = [...new Set([...entries.keys()].filter((file) => /\.tsx?$/.test(file)).concat(files))].sort();
++  const mismatches = verificationFiles.flatMap((file) => {
++    const expected = entries.get(file);
++    if (!expected) return [`${file}: no HEAD blob entry`];
++    let content: Buffer;
++    try {
++      content = fs.readFileSync(path.join(root, file));
++    } catch {
++      return [`${file}: unreadable scan input`];
++    }
++    const actual = gitBlobSha1(content);
++    return actual === expected ? [] : [`${file}: scan input bytes differ from HEAD blob ${expected}; got blob ${actual}`];
++  });
++  return { verifiedFileCount: verificationFiles.length, mismatches };
++}
++
+ function coreArtifact(rootInput: string, integrationBaselineSha: string, implementationCommitSha: string) {
+   const root = path.resolve(rootInput);
++  const scopeFiles = scanInputFiles(root);
++  const exactObjectBytes = exactObjectByteVerification(root, [...scopeFiles, ...scannerFiles]);
++  if (exactObjectBytes.mismatches.length) {
++    throw new Error(`Gate-C exact object-byte verification failed: ${exactObjectBytes.mismatches.slice(0, 20).join('; ')}`);
++  }
+   validateGateCRegistry();
+   const analyses = analyzeRepository({ root });
+   const evaluation = evaluateGateCRepositoryScan(analyses);
+   const rows = evaluation.rows;
+   const interestingRows = rows.filter((row) => row.targetTables.length > 0 || row.resolution === 'unresolved' || row.wrapperProof !== 'physical');
+-  const scopeFiles = scanInputFiles(root);
+   const scopeManifest = scopeFiles.map((file) => ({
+     path: file,
+     sha256: sha256Text(fs.readFileSync(path.join(root, file), 'utf8'))
+@@ -100,6 +143,8 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
+       input_head_sha: inputHeadSha || null,
+       input_commit_tree_pinned: inputCommitTreePinned,
+       scanner_files_outside_scanned_worktree: !scriptPath.startsWith(root + path.sep),
++      exact_object_bytes_verified: true,
++      exact_object_byte_file_count: exactObjectBytes.verifiedFileCount,
+       ...scannerRevision
+     },
+     scope: {
+@@ -222,7 +267,7 @@ if (parsed.get('scan-core')) {
+   let temporaryWorktree: string | null = null;
+   if (implementationCommit) {
+     temporaryWorktree = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-c-scan-input-'));
+-    execFileSync('git', ['-C', root, 'worktree', 'add', '--detach', temporaryWorktree, implementationCommit], { stdio: ['ignore', 'ignore', 'pipe'] });
++    execFileSync('git', ['-c', 'core.autocrlf=false', '-C', root, 'worktree', 'add', '--detach', temporaryWorktree, implementationCommit], { stdio: ['ignore', 'ignore', 'pipe'] });
+     scanRoot = temporaryWorktree;
+   }
+   const copiedRoot = copyScannerOutside(scanRoot, root);

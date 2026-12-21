@@ -83,7 +83,7 @@ export default async function LegalWorkflowCommandCenterPage() {
     <PageHeader
       eyebrow={<><Pill tone="blue">Phase 11 legal lifecycle</Pill><Pill tone="amber">synthetic / execution blocked</Pill></>}
       title="Legal Command Center"
-      description="Deterministic contractor-specific legal checklists across all 41 inventory documents. Execution remains blocked pending counsel, missing consent/screening documents, transaction facts and production authorization."
+      description={`Deterministic contractor-specific legal checklists across all ${data.documents.length} inventory documents. Execution remains blocked pending counsel, missing consent/screening documents, transaction facts and production authorization.`}
     />
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
@@ -111,7 +111,7 @@ export default async function LegalWorkflowCommandCenterPage() {
         {(['inventory','dependency_matrix','readiness','audit'] as const).map((report) => <div key={report} className="rounded-xl border border-border bg-panel/60 p-4">
           <h3 className="font-bold capitalize">{report.replaceAll('_', ' ')}</h3>
           <p className="mt-1 text-xs leading-5 text-muted">Synthetic evidence export with mandatory nonapproval boundary.</p>
-          <div className="mt-3 flex flex-wrap gap-2">{(['csv','xlsx','pdf'] as const).map((format) => <a key={format} href={`/api/legal-workflows/${report}/${format}`} className="rounded-lg border border-border px-2.5 py-1.5 text-xs font-bold uppercase text-primary hover:bg-primary/10">{format}</a>)}</div>
+          <div className="mt-3 flex flex-wrap gap-2">{(['csv','xlsx','pdf'] as const).map((format) => <Link key={format} href={`/api/legal-workflows/${report}/${format}`} className="rounded-lg border border-border px-2.5 py-1.5 text-xs font-bold uppercase text-primary hover:bg-primary/10">{format}</Link>)}</div>
         </div>)}
       </div>
     </Card>
@@ -137,7 +137,7 @@ export default async function LegalWorkflowCommandCenterPage() {
       />
     </Card>
 
-    <Card title="Contractor-by-document completion matrix" subtitle="REQ required · COND conditional · OPT optional · FUT not yet applicable · INFO awaiting/informational · INT internal-only · N/A permanently not applicable. Horizontal scrolling preserves all 41 documents.">
+    <Card title="Contractor-by-document completion matrix" subtitle={`REQ required · COND conditional · OPT optional · FUT not yet applicable · INFO awaiting/informational · INT internal-only · N/A permanently not applicable. Horizontal scrolling preserves all ${data.documents.length} documents.`}>
       <div className="max-w-full overflow-x-auto rounded-xl border border-border" role="region" aria-label="Contractor by legal document matrix" tabIndex={0}>
         <table className="min-w-[2400px] border-collapse text-xs">
           <thead><tr className="bg-panel"><th className="sticky left-0 z-[1] min-w-56 border-b border-border bg-panel px-3 py-2 text-left font-bold">Contractor</th>{data.documents.map((document) => <th key={document.id} className="border-b border-border px-2 py-2 text-left font-bold" title={`${document.document_identifier} — ${document.title}`}>{document.document_identifier.replace('TP-LP-', '')}</th>)}</tr></thead>

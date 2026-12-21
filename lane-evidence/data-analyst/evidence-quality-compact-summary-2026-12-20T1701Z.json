@@ -1,0 +1,147 @@
+{
+ "schema": "data-analyst/evidence-quality-compact-summary/v3-series",
+ "generatedAtUtc": "2026-12-20T17:01Z",
+ "ref": "e0cc944b4b6adf7f7b7e30155be8955d5974041f",
+ "since": "2026-12-19T17:01:53Z",
+ "method": {
+  "unit": "unique added lane-evidence file in reachable git history during rolling window, exact blob content read at analysis ref when present (series-continuity instrument, batch cat-file fast derivation)",
+  "scoreDimensions": [
+   "exactness(file:line or SHA/hash)",
+   "mechanical reproducibility",
+   "provenance/chronology",
+   "verdict/control result"
+  ],
+  "tiers": {
+   "A": "score >= 3",
+   "B": "score = 2",
+   "C": "score = 1",
+   "D": "score = 0"
+  },
+  "limit": "mechanical density heuristic only; instrument-relative per key-collision disclosure 2026-12-20T2000Z cycle"
+ },
+ "totals": {
+  "files": 1612,
+  "byClass": {
+   "tier-a-high-mechanical-density": 1284,
+   "tier-b-anchored-or-reproducible": 136,
+   "operational-heartbeat": 106,
+   "binary-capture": 73,
+   "tier-c-single-anchor": 12,
+   "tier-d-narrative-only": 1
+  },
+  "bySignal": {
+   "exact-sha-or-hash-token": 913,
+   "command-query-output-vocabulary": 1396,
+   "verdict-or-control-result": 1146,
+   "provenance-or-chronology": 1338
+  }
+ },
+ "byLaneClass": {
+  "pat": {
+   "tier-a-high-mechanical-density": 56,
+   "tier-b-anchored-or-reproducible": 2,
+   "tier-c-single-anchor": 2
+  },
+  "security-reviewer": {
+   "tier-a-high-mechanical-density": 106,
+   "operational-heartbeat": 43,
+   "binary-capture": 71,
+   "tier-c-single-anchor": 4,
+   "tier-b-anchored-or-reproducible": 7
+  },
+  "alva": {
+   "tier-a-high-mechanical-density": 22,
+   "operational-heartbeat": 2
+  },
+  "angel": {
+   "tier-a-high-mechanical-density": 10,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "code-health": {
+   "tier-a-high-mechanical-density": 31,
+   "tier-b-anchored-or-reproducible": 5
+  },
+  "atlas": {
+   "tier-a-high-mechanical-density": 34,
+   "tier-b-anchored-or-reproducible": 5
+  },
+  "dana": {
+   "tier-a-high-mechanical-density": 69,
+   "tier-b-anchored-or-reproducible": 8
+  },
+  "technical-writer": {
+   "tier-a-high-mechanical-density": 30,
+   "tier-b-anchored-or-reproducible": 29
+  },
+  "anomaly-watcher": {
+   "tier-a-high-mechanical-density": 401,
+   "tier-b-anchored-or-reproducible": 30,
+   "tier-d-narrative-only": 1,
+   "tier-c-single-anchor": 2
+  },
+  "cto": {
+   "tier-a-high-mechanical-density": 53,
+   "tier-b-anchored-or-reproducible": 6
+  },
+  "viktor": {
+   "tier-a-high-mechanical-density": 47,
+   "tier-b-anchored-or-reproducible": 9,
+   "tier-c-single-anchor": 3
+  },
+  "arsen": {
+   "operational-heartbeat": 61,
+   "tier-a-high-mechanical-density": 2
+  },
+  "data-analyst": {
+   "tier-a-high-mechanical-density": 318,
+   "tier-b-anchored-or-reproducible": 29
+  },
+  "gino": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "ariel": {
+   "tier-a-high-mechanical-density": 45,
+   "tier-b-anchored-or-reproducible": 4
+  },
+  "release-tester": {
+   "tier-a-high-mechanical-density": 6
+  },
+  "code-reaper": {
+   "tier-c-single-anchor": 1,
+   "tier-a-high-mechanical-density": 1
+  },
+  "arman": {
+   "tier-a-high-mechanical-density": 29
+  },
+  "ci-doctor": {
+   "tier-a-high-mechanical-density": 9
+  },
+  "avatar": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "latency-optimizer": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "qa-engineer": {
+   "tier-a-high-mechanical-density": 4,
+   "binary-capture": 1
+  },
+  "product-engineer": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "devin-coach": {
+   "tier-a-high-mechanical-density": 3
+  },
+  "swarm-bot": {
+   "binary-capture": 1
+  },
+  "noe": {
+   "tier-b-anchored-or-reproducible": 1,
+   "tier-a-high-mechanical-density": 1
+  }
+ },
+ "carriageReturn": {
+  "textFilesWithCrBytes": 19,
+  "binaryOrCompressedWithCrBytes": 72
+ }
+}

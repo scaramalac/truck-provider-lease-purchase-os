@@ -1,0 +1,1817 @@
+diff --git a/scripts/evidence-dependency-scan.ts b/scripts/evidence-dependency-scan.ts
+index 377be249..8e6360b2 100644
+--- a/scripts/evidence-dependency-scan.ts
++++ b/scripts/evidence-dependency-scan.ts
+@@ -1,9 +1,10 @@
++import crypto from 'node:crypto';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import ts from 'typescript';
+ 
+ export type EvidenceDependencyFinding = {
+-  kind: 'evidence-import' | 'evidence-filesystem-read' | 'evidence-fixture-candidate' | 'evidence-process-invocation';
++  kind: 'evidence-import' | 'evidence-filesystem-read' | 'evidence-fixture-candidate' | 'evidence-process-invocation' | 'evidence-noncode-reference' | 'evidence-opaque-input';
+   file: string;
+   line: number;
+   message: string;
+@@ -35,9 +36,84 @@ const PROCESS_METHODS = new Set([
+ export const CERTIFICATION_EVIDENCE_CONSUMERS = new Map<string, string>([
+   ['scripts/evidence-artifact-size-scan.ts', 'certification evidence scanner intentionally consumes lane-evidence artifacts as explicit external evidence inputs'],
+   ['scripts/uat-harness-scan.ts', 'certification evidence scanner intentionally consumes Atlas harness artifacts as explicit external evidence inputs'],
+-  ['scripts/daily-report.mjs', 'fleet reporting tool intentionally reads lane-evidence as its declared input domain']
++  ['scripts/daily-report.mjs', 'fleet reporting tool intentionally reads lane-evidence as its declared input domain; excluded from product-only main certification surface or requires externalization before convergence'],
++  ['scripts/ci-heavy-gate.py', 'validation orchestrator classifies lane-evidence pathnames to skip evidence-only heavy validation but does not consume artifact contents'],
++  ['.github/workflows/evidence-scan.yml', 'evidence-scan workflow trigger/orchestration only; does not consume lane-evidence artifact contents'],
++  ['scripts/assemble-rc-g24-uat-rollup.mjs', 'certification packaging tool intentionally consumes an explicitly supplied freeze-package evidence directory and recomputes/hash-binds artifact members'],
++  ['scripts/scrub-inventory-scan.ts', 'certification inventory scanner intentionally enumerates repository/evidence artifacts as its declared scan input domain'],
++  ['scripts/integrated-validation-collect.ts', 'integrated-validation collector intentionally consumes externally supplied authority/matrix certification inputs; final use still requires independent trust-root/hash binding'],
++  ['scripts/validate-rc-g24-uat-rollup.ts', 'rollup validator intentionally consumes an explicitly supplied certification evidence package and recomputes artifact hashes'],
++  ['scripts/run-runtime-conformance-scratch.ts', 'runtime-conformance validator consumes an externally supplied migration path only when paired with required exact sha256 pinning'],
++  ['scripts/validate-integrated-validation-pack.ts', 'integrated-validation evaluator intentionally consumes explicitly supplied pack/artifact-root certification inputs and recomputes artifact hashes'],
++  ['scripts/validate-gate-c-scan.ts', 'Gate-C validator intentionally consumes an explicitly supplied scan artifact as certification input'],
++  ['scripts/validate-phase12-ci-gate-evidence.ts', 'Phase-12 CI evidence validator intentionally consumes externally supplied CI/evidence metadata as certification input'],
++  ['tests/helpers/v5-golden-fixtures.ts', 'V5 golden-fixture loader intentionally supports externally supplied certification fixture inputs and emits sha256/byteLength evidence; final validation must pin those exact artifact hashes'],
++  ['scripts/evidence-dependency-scan.ts', 'product/evidence dependency scanner intentionally scans caller-selected repository trees as its declared validation input domain'],
++  ['scripts/gate-c-evidence-scan.ts', 'Gate-C scanner intentionally scans caller-selected repository/evidence surfaces as its declared validation input domain'],
++  ['scripts/gate-c-parameter-matrix-scan.ts', 'Gate-C parameter-matrix scanner intentionally scans caller-selected repository/evidence surfaces as its declared validation input domain'],
++  ['tsconfig.json', 'TypeScript configuration excludes lane-evidence from compilation inputs; pathname classification only, not artifact-content consumption']
+ ]);
+ 
++export const CERTIFICATION_EVIDENCE_CONSUMERS_ALLOW_DIRECT_LITERALS = new Set([
++  'scripts/evidence-artifact-size-scan.ts',
++  'scripts/uat-harness-scan.ts',
++  'scripts/daily-report.mjs',
++  'scripts/ci-heavy-gate.py',
++  '.github/workflows/evidence-scan.yml',
++  'tsconfig.json'
++]);
++
++export const CERTIFICATION_OPAQUE_INPUT_ALLOWANCES = new Map<string, { reviewedSha256?: string; patterns: RegExp[] }>([
++  ['scripts/assemble-rc-g24-uat-rollup.mjs', {
++    reviewedSha256: '26e680dd34d1200e74214a1f277c6501c347441120a71922dd328aad925ce5fc',
++    patterns: [/readFileSync\(absolutePath/, /readFileSync\(filePath/, /existsSync\(dir\)/, /readdirSync\(dir\b/, /existsSync\(root\)/, /existsSync\(path\.join\(root, member\)/, /existsSync\(absolute\)/, /existsSync\(path\.resolve\(root/]
++  }],
++  ['scripts/scrub-inventory-scan.ts', {
++    reviewedSha256: '95ebefa1bb95cbb81fde716bb5bf1ef6fda719893ffcf355bdb14623e9b38e54',
++    patterns: [/existsSync\(p\)/, /readFileSync\(p,/, /execFileSync\('git'/]
++  }],
++  ['scripts/integrated-validation-collect.ts', {
++    reviewedSha256: 'c12565d745a29808eb4a9b173b56cf189f5453a9940d2230352fa033380e5401',
++    patterns: [/readFileSync\(inputPath/, /readFileSync\(authorityPath/, /readFileSync\(matrixPath/, /readFileSync\(packPath/, /execFileSync\('git', \['check-ignore', relProbe\]/, /existsSync\(resolvedOutput\)/, /readdirSync\(resolvedOutput\)/]
++  }],
++  ['scripts/validate-rc-g24-uat-rollup.ts', {
++    reviewedSha256: '93e938f4428ba51e5ebc4b0a9ff5b24654dfbe90e0afabd65bc21c3bc5e023ba',
++    patterns: [/existsSync\(resolved\)/, /readFileSync\(resolved\)/, /existsSync\(rollupPath\)/, /readFileSync\(rollupPath/]
++  }],
++  ['scripts/run-runtime-conformance-scratch.ts', {
++    reviewedSha256: '654c5adcc782228438c4438e54e9158f1fdf41f2b5a71cd4bd9daa4222531e1f',
++    patterns: [/readdirSync\(sourceDirectory\)/, /readFileSync\(migrationPath\)/, /existsSync\(resolvedMigrationPath\)/, /readFileSync\(resolvedMigrationPath\)/]
++  }],
++  ['scripts/validate-integrated-validation-pack.ts', {
++    reviewedSha256: '6a5735e3d198266c873dfad3b721786617cdfc212ba28dea397f562d905288ea',
++    patterns: [/readFileSync\(packPath/, /readFileSync\(target\)/]
++  }],
++  ['scripts/validate-gate-c-scan.ts', {
++    reviewedSha256: 'd0decca26809a391050bc281d0e6a30731951acd690eefad03b8be7392b347f9',
++    patterns: [/readFileSync\(inputPath/]
++  }],
++  ['scripts/validate-phase12-ci-gate-evidence.ts', {
++    reviewedSha256: '87e9c1427d985832bac8d1e6ac2b6a30ff8357c4582db8716866d6a003cf1e7a',
++    patterns: [/execFileSync\('git', \['merge-base', '--is-ancestor', rcSha/]
++  }],
++  ['tests/helpers/v5-golden-fixtures.ts', {
++    reviewedSha256: '34691e8c7913addda79b175f8a8aa6982a7c3a6a1034e528306d0a25dfa45724',
++    patterns: [/existsSync\(fixturePath\)/, /readFileSync\(fixturePath/]
++  }],
++  ['scripts/evidence-dependency-scan.ts', {
++    patterns: [/existsSync\(path\.join\(root, normalized\)\)/, /existsSync\(absoluteDirectory\)/, /readdirSync\(absoluteDirectory/, /statSync\(absolutePath\)/, /openSync\(absolutePath/, /existsSync\(path\.join\(root, entry\.name\)\)/, /readFileSync\(path\.join\(root, file\)/]
++  }],
++  ['scripts/gate-c-evidence-scan.ts', {
++    reviewedSha256: '6a096e0701f136248e3fa58c4fb4d21c98ed030c32a776226f806ca056bda671',
++    patterns: [/existsSync\(dir\)/, /readdirSync\(dir\b/, /readFileSync\(path\.join\(root, file\)/]
++  }],
++  ['scripts/gate-c-parameter-matrix-scan.ts', {
++    reviewedSha256: 'ab0ad841f27ad162124fc7e2dab269d92e01520528324b4f708a9c714ddcdbb1',
++    patterns: [/existsSync\(absolute\)/, /readFileSync\(absolute/]
++  }]
++]);
++
++
+ function unwrapExpression(expression: ts.Expression): ts.Expression {
+   let current = expression;
+   while (ts.isAsExpression(current) || ts.isSatisfiesExpression(current) || ts.isParenthesizedExpression(current)) {
+@@ -52,10 +128,25 @@ function expressionName(expression: ts.Expression): string {
+   return '';
+ }
+ 
++function constantStringValue(expression: ts.Expression): string | null {
++  const unwrapped = unwrapExpression(expression);
++  if (ts.isStringLiteral(unwrapped) || ts.isNoSubstitutionTemplateLiteral(unwrapped)) return unwrapped.text;
++  if (ts.isBinaryExpression(unwrapped) && unwrapped.operatorToken.kind === ts.SyntaxKind.PlusToken) {
++    const left = constantStringValue(unwrapped.left);
++    const right = constantStringValue(unwrapped.right);
++    if (left !== null && right !== null) return left + right;
++  }
++  return null;
++}
++
+ function containsLaneEvidenceLiteral(node: ts.Node): boolean {
+   if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && node.text.includes('lane-evidence/')) {
+     return true;
+   }
++  if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
++    const constant = constantStringValue(node);
++    if (constant?.includes('lane-evidence/')) return true;
++  }
+   if (ts.isTemplateExpression(node) && node.head.text.includes('lane-evidence/')) return true;
+   let found = false;
+   ts.forEachChild(node, (child) => {
+@@ -82,6 +173,9 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+   const variableInitializers = new Map<string, ts.Expression[]>();
+   const filesystemAliases = new Set<string>();
+   const processAliases = new Set<string>();
++  const environmentControlledBindings = new Set<string>();
++  const importedNames = new Set<string>();
++  const exportedNames = new Set<string>();
+   const namedFunctions = new Map<string, ts.FunctionLikeDeclaration>();
+ 
+   function report(kind: EvidenceDependencyFinding['kind'], node: ts.Node, message: string): void {
+@@ -137,19 +231,46 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+     }
+   }
+ 
++  function bindingPatternIdentifiers(pattern: ts.Node): ts.Identifier[] {
++    const identifiers: ts.Identifier[] = [];
++    const visitPattern = (node: ts.Node): void => {
++      if (ts.isIdentifier(node)) identifiers.push(node);
++      ts.forEachChild(node, visitPattern);
++    };
++    visitPattern(pattern);
++    return identifiers;
++  }
++
+   function collectBindings(node: ts.Node): void {
+     rememberFunction(node);
+ 
+     if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+       const moduleName = node.moduleSpecifier.text;
+       const clause = node.importClause;
+-      if (clause?.namedBindings && ts.isNamedImports(clause.namedBindings)) {
+-        for (const element of clause.namedBindings.elements) {
+-          addBinding(element.name.text, (element.propertyName ?? element.name).text, moduleName);
++      if (clause?.name) importedNames.add(clause.name.text);
++      if (clause?.namedBindings) {
++        if (ts.isNamedImports(clause.namedBindings)) {
++          for (const element of clause.namedBindings.elements) {
++            importedNames.add(element.name.text);
++            addBinding(element.name.text, (element.propertyName ?? element.name).text, moduleName);
++          }
++        } else if (ts.isNamespaceImport(clause.namedBindings)) {
++          importedNames.add(clause.namedBindings.name.text);
+         }
+       }
+     }
+ 
++    if (ts.isExportDeclaration(node) && node.exportClause && ts.isNamedExports(node.exportClause)) {
++      for (const element of node.exportClause.elements) {
++        exportedNames.add(element.name.text);
++        if (element.propertyName) exportedNames.add(element.propertyName.text);
++      }
++    }
++
++    if (ts.isExportAssignment(node) && ts.isIdentifier(node.expression)) {
++      exportedNames.add(node.expression.text);
++    }
++
+     if (ts.isVariableDeclaration(node)) {
+       if (ts.isIdentifier(node.name) && node.initializer) {
+         addVariableExpression(node.name.text, node.initializer);
+@@ -162,6 +283,9 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+           moduleName = initializer.arguments[0].text;
+         }
+         for (const element of node.name.elements) {
++          if (isProcessInputExpression(initializer) || isProcessObjectExpression(initializer)) {
++            for (const nested of bindingPatternIdentifiers(element.name)) environmentControlledBindings.add(nested.text);
++          }
+           if (!ts.isIdentifier(element.name)) continue;
+           const propertyName = element.propertyName;
+           const imported = propertyName
+@@ -170,6 +294,11 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+           if (moduleName && imported) addBinding(element.name.text, imported, moduleName);
+           if (!moduleName && imported && FILESYSTEM_METHODS.has(imported)) filesystemAliases.add(element.name.text);
+           if (!moduleName && imported) {
++            if (isProcessInputExpression(initializer)) addVariableExpression(element.name.text, initializer);
++            if (isProcessObjectExpression(initializer) && (imported === 'env' || imported === 'argv')) environmentControlledBindings.add(element.name.text);
++            if (isProcessInputExpression(initializer) || isProcessObjectExpression(initializer)) {
++              for (const nested of bindingPatternIdentifiers(element.name)) environmentControlledBindings.add(nested.text);
++            }
+             const resolved = resolveObjectProperty(initializer, imported);
+             if (resolved) addVariableExpression(element.name.text, resolved);
+             else if (containsLaneEvidenceLiteral(initializer)) addVariableExpression(element.name.text, initializer);
+@@ -181,6 +310,7 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+         const initializer = unwrapExpression(node.initializer);
+         node.name.elements.forEach((element, index) => {
+           if (!ts.isBindingElement(element) || !ts.isIdentifier(element.name)) return;
++          if (isProcessInputExpression(initializer)) environmentControlledBindings.add(element.name.text);
+           const arrayLiteral = ts.isArrayLiteralExpression(initializer) ? initializer : null;
+           const item = arrayLiteral?.elements[index];
+           if (item && ts.isExpression(item)) addVariableExpression(element.name.text, item);
+@@ -241,7 +371,42 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+   }
+ 
+   function functionParameterIndex(declaration: ts.FunctionLikeDeclaration, parameterName: string): number {
+-    return declaration.parameters.findIndex((parameter) => ts.isIdentifier(parameter.name) && parameter.name.text === parameterName);
++    return declaration.parameters.findIndex((parameter) => {
++      if (ts.isIdentifier(parameter.name) && parameter.name.text === parameterName) return true;
++      if (ts.isObjectBindingPattern(parameter.name) || ts.isArrayBindingPattern(parameter.name)) {
++        return bindingPatternIdentifiers(parameter.name).some((identifier) => identifier.text === parameterName);
++      }
++      return false;
++    });
++  }
++
++  function resolveFunctionAlias(name: string, seen = new Set<string>()): string {
++    if (namedFunctions.has(name)) return name;
++    if (seen.has(name)) return name;
++    seen.add(name);
++    for (const initializer of variableInitializers.get(name) ?? []) {
++      const unwrapped = unwrapExpression(initializer);
++      if (ts.isIdentifier(unwrapped)) {
++        const resolved = resolveFunctionAlias(unwrapped.text, new Set(seen));
++        if (namedFunctions.has(resolved)) return resolved;
++      }
++    }
++    return name;
++  }
++
++  function isExportedFunctionOwner(owner: { name: string; declaration: ts.FunctionLikeDeclaration }): boolean {
++    const hasExport = (node: ts.Node): boolean => ts.canHaveModifiers(node) && (ts.getModifiers(node) ?? []).some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword);
++    if (hasExport(owner.declaration)) return true;
++    let current: ts.Node | undefined = owner.declaration.parent;
++    while (current) {
++      if (hasExport(current)) return true;
++      if (ts.isSourceFile(current)) break;
++      current = current.parent;
++    }
++    for (const exportedName of exportedNames) {
++      if (resolveFunctionAlias(exportedName) === owner.name) return true;
++    }
++    return false;
+   }
+ 
+   function parameterMayReceiveLaneEvidence(identifier: ts.Identifier, seen: Set<string>): boolean {
+@@ -255,7 +420,7 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+     let found = false;
+     const visitCalls = (node: ts.Node): void => {
+       if (found) return;
+-      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === owner.name) {
++      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && resolveFunctionAlias(node.expression.text) === owner.name) {
+         const argument = node.arguments[index];
+         if (argument && expressionMayResolveToLaneEvidence(argument, new Set(seen))) found = true;
+       }
+@@ -265,9 +430,65 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+     return found;
+   }
+ 
++  function expressionConstantString(expression: ts.Expression, seen = new Set<string>()): string | null {
++    const unwrapped = unwrapExpression(expression);
++    if (ts.isStringLiteral(unwrapped) || ts.isNoSubstitutionTemplateLiteral(unwrapped)) return unwrapped.text;
++    if (ts.isBinaryExpression(unwrapped) && unwrapped.operatorToken.kind === ts.SyntaxKind.PlusToken) {
++      const left = expressionConstantString(unwrapped.left, new Set(seen));
++      const right = expressionConstantString(unwrapped.right, new Set(seen));
++      if (left !== null && right !== null) return left + right;
++      return null;
++    }
++    if (ts.isTemplateExpression(unwrapped)) {
++      let value = unwrapped.head.text;
++      for (const span of unwrapped.templateSpans) {
++        const part = expressionConstantString(span.expression, new Set(seen));
++        if (part === null) return null;
++        value += part + span.literal.text;
++      }
++      return value;
++    }
++    if (ts.isCallExpression(unwrapped) && ts.isPropertyAccessExpression(unwrapped.expression) && unwrapped.expression.name.text === 'join') {
++      const target = unwrapExpression(unwrapped.expression.expression);
++      const separator = unwrapped.arguments[0] ? expressionConstantString(unwrapped.arguments[0], new Set(seen)) : ',';
++      const arrayLiteral = (expression: ts.Expression, arraySeen = new Set<string>()): ts.ArrayLiteralExpression | null => {
++        const candidate = unwrapExpression(expression);
++        if (ts.isArrayLiteralExpression(candidate)) return candidate;
++        if (!ts.isIdentifier(candidate) || arraySeen.has(candidate.text)) return null;
++        arraySeen.add(candidate.text);
++        for (const initializer of variableInitializers.get(candidate.text) ?? []) {
++          const resolved = arrayLiteral(initializer, new Set(arraySeen));
++          if (resolved) return resolved;
++        }
++        return null;
++      };
++      const targetArray = arrayLiteral(target);
++      if (targetArray && separator !== null) {
++        const parts: string[] = [];
++        for (const element of targetArray.elements) {
++          if (!ts.isExpression(element)) return null;
++          const part = expressionConstantString(element, new Set(seen));
++          if (part === null) return null;
++          parts.push(part);
++        }
++        return parts.join(separator);
++      }
++    }
++    if (ts.isIdentifier(unwrapped) && !seen.has(unwrapped.text)) {
++      seen.add(unwrapped.text);
++      for (const initializer of variableInitializers.get(unwrapped.text) ?? []) {
++        const resolved = expressionConstantString(initializer, new Set(seen));
++        if (resolved !== null) return resolved;
++      }
++    }
++    return null;
++  }
++
+   function expressionMayResolveToLaneEvidence(expression: ts.Expression, seen = new Set<string>()): boolean {
+     const unwrapped = unwrapExpression(expression);
+     if (containsLaneEvidenceLiteral(unwrapped)) return true;
++    const constant = expressionConstantString(unwrapped);
++    if (constant?.includes('lane-evidence/')) return true;
+     if (ts.isIdentifier(unwrapped)) {
+       const key = `identifier:${unwrapped.text}`;
+       if (seen.has(key)) return false;
+@@ -327,6 +548,227 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+     return false;
+   }
+ 
++  function nearestClassDeclaration(node: ts.Node): ts.ClassDeclaration | null {
++    let current: ts.Node | undefined = node.parent;
++    while (current) {
++      if (ts.isClassDeclaration(current)) return current;
++      current = current.parent;
++    }
++    return null;
++  }
++
++  function constructorParameterIndexForThisProperty(classDeclaration: ts.ClassDeclaration, propertyName: string): number {
++    for (const member of classDeclaration.members) {
++      if (!ts.isConstructorDeclaration(member) || !member.body) continue;
++      for (const [index, parameter] of member.parameters.entries()) {
++        if (!ts.isIdentifier(parameter.name)) continue;
++        const parameterName = parameter.name.text;
++        const parameterProperty = (ts.getModifiers(parameter) ?? []).some((modifier) => [
++          ts.SyntaxKind.PublicKeyword,
++          ts.SyntaxKind.PrivateKeyword,
++          ts.SyntaxKind.ProtectedKeyword,
++          ts.SyntaxKind.ReadonlyKeyword
++        ].includes(modifier.kind));
++        if (parameterProperty && parameter.name.text === propertyName) return index;
++        let assigned = false;
++        const visitConstructor = (node: ts.Node): void => {
++          if (assigned) return;
++          if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(node.left) && node.left.expression.kind === ts.SyntaxKind.ThisKeyword && node.left.name.text === propertyName && ts.isIdentifier(node.right) && node.right.text === parameterName) {
++            assigned = true;
++            return;
++          }
++          ts.forEachChild(node, visitConstructor);
++        };
++        visitConstructor(member.body);
++        if (assigned) return index;
++      }
++    }
++    return -1;
++  }
++
++  function thisPropertyMayReceiveProcess(expression: ts.PropertyAccessExpression, seen: Set<string>): boolean {
++    if (expression.expression.kind !== ts.SyntaxKind.ThisKeyword) return false;
++    const classDeclaration = nearestClassDeclaration(expression);
++    if (!classDeclaration?.name) return false;
++    const parameterIndex = constructorParameterIndexForThisProperty(classDeclaration, expression.name.text);
++    if (parameterIndex < 0) return false;
++    const key = `this-process:${classDeclaration.name.text}:${parameterIndex}`;
++    if (seen.has(key)) return false;
++    seen.add(key);
++    let found = false;
++    const visitNews = (node: ts.Node): void => {
++      if (found) return;
++      if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === classDeclaration.name!.text) {
++        const argument = node.arguments?.[parameterIndex];
++        if (argument && isProcessObjectExpression(argument, new Set(seen))) {
++          found = true;
++          return;
++        }
++      }
++      ts.forEachChild(node, visitNews);
++    };
++    visitNews(source);
++    return found;
++  }
++
++  function normalizedProcessText(expression: ts.Expression): string {
++    let text = expression.getText(source).replace(/\s+/g, '');
++    text = text.replace(/globalThis\[['"]process['"]\]/g, 'globalThis.process');
++    text = text.replace(/globalThis\.process/g, 'process');
++    return text;
++  }
++
++  function isProcessObjectExpression(expression: ts.Expression, seen = new Set<string>()): boolean {
++    const unwrapped = unwrapExpression(expression);
++    if (normalizedProcessText(unwrapped) === 'process') return true;
++    if (ts.isObjectLiteralExpression(unwrapped)) {
++      return unwrapped.properties.some((property) => {
++        if (ts.isPropertyAssignment(property)) return isProcessObjectExpression(property.initializer, new Set(seen));
++        if (ts.isSpreadAssignment(property)) return isProcessObjectExpression(property.expression, new Set(seen));
++        return false;
++      });
++    }
++    if (ts.isArrayLiteralExpression(unwrapped)) {
++      return unwrapped.elements.some((element) => ts.isExpression(element) && isProcessObjectExpression(element, new Set(seen)));
++    }
++    if (ts.isArrowFunction(unwrapped) || ts.isFunctionExpression(unwrapped)) {
++      if (!ts.isBlock(unwrapped.body)) return isProcessObjectExpression(unwrapped.body, new Set(seen));
++      let returnsProcess = false;
++      const visitReturns = (node: ts.Node): void => {
++        if (returnsProcess) return;
++        if (ts.isReturnStatement(node) && node.expression && isProcessObjectExpression(node.expression, new Set(seen))) {
++          returnsProcess = true;
++          return;
++        }
++        if (ts.isFunctionLike(node) && node !== unwrapped) return;
++        ts.forEachChild(node, visitReturns);
++      };
++      visitReturns(unwrapped.body);
++      return returnsProcess;
++    }
++    if (ts.isPropertyAccessExpression(unwrapped) && thisPropertyMayReceiveProcess(unwrapped, seen)) return true;
++    if (!ts.isIdentifier(unwrapped) || seen.has(unwrapped.text)) return false;
++    seen.add(unwrapped.text);
++    return (variableInitializers.get(unwrapped.text) ?? []).some((initializer) => isProcessObjectExpression(initializer, new Set(seen)));
++  }
++
++  function isProcessInputExpression(expression: ts.Expression): boolean {
++    let text = expression.getText(source).replace(/\s+/g, '');
++    text = text.replace(/globalThis\[['"]process['"]\]/g, 'globalThis.process');
++    text = text.replace(/globalThis\.process/g, 'process');
++    text = text.replace(/process\[['"]env['"]\]/g, 'process.env');
++    text = text.replace(/process\[['"]argv['"]\]/g, 'process.argv');
++    return text === 'process.env' || text.startsWith('process.env.') || text.startsWith('process.env[')
++      || text === 'process.argv' || text.startsWith('process.argv.') || text.startsWith('process.argv[');
++  }
++
++  function parameterMayReceiveEnvironmentControl(identifier: ts.Identifier, seen: Set<string>): boolean {
++    const owner = nearestNamedFunction(identifier);
++    if (!owner) return false;
++    const index = functionParameterIndex(owner.declaration, identifier.text);
++    if (index < 0) return false;
++    const key = `opaque-parameter:${owner.name}:${index}`;
++    if (seen.has(key)) return false;
++    seen.add(key);
++    let found = false;
++    const visitCalls = (node: ts.Node): void => {
++      if (found) return;
++      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && resolveFunctionAlias(node.expression.text) === owner.name) {
++        const argument = node.arguments[index];
++        if (argument && (expressionMayBeEnvironmentControlled(argument, new Set(seen)) || isProcessObjectExpression(argument))) found = true;
++      }
++      ts.forEachChild(node, visitCalls);
++    };
++    visitCalls(source);
++    return found;
++  }
++
++  function expressionMayBeEnvironmentControlled(expression: ts.Expression, seen = new Set<string>()): boolean {
++    const unwrapped = unwrapExpression(expression);
++    if (isProcessInputExpression(unwrapped)) return true;
++    if (normalizedProcessText(unwrapped) === 'process.cwd()' || normalizedProcessText(unwrapped) === 'process.execPath') return false;
++    if (isValidationInputSurface(file) && normalizedProcessText(unwrapped) === 'process') return true;
++    if (ts.isIdentifier(unwrapped)) {
++      if (environmentControlledBindings.has(unwrapped.text)) return true;
++      const key = `opaque-identifier:${unwrapped.text}`;
++      if (seen.has(key)) return false;
++      seen.add(key);
++      const owner = nearestNamedFunction(unwrapped);
++      if (owner && functionParameterIndex(owner.declaration, unwrapped.text) >= 0) {
++        if (parameterMayReceiveEnvironmentControl(unwrapped, seen)) return true;
++        return isExportedFunctionOwner(owner);
++      }
++      for (const initializer of variableInitializers.get(unwrapped.text) ?? []) {
++        if (expressionMayBeEnvironmentControlled(initializer, new Set(seen))) return true;
++      }
++      return false;
++    }
++    if (ts.isPropertyAccessExpression(unwrapped)) {
++      if ((unwrapped.name.text === 'env' || unwrapped.name.text === 'argv') && (isValidationInputSurface(file) || isProcessObjectExpression(unwrapped.expression))) return true;
++      return expressionMayBeEnvironmentControlled(unwrapped.expression, new Set(seen));
++    }
++    if (ts.isElementAccessExpression(unwrapped)) {
++      const argument = unwrapExpression(unwrapped.argumentExpression);
++      const constantKey = expressionConstantString(argument);
++      if ((constantKey === 'env' || constantKey === 'argv') && (isValidationInputSurface(file) || isProcessObjectExpression(unwrapped.expression))) return true;
++      if (isValidationInputSurface(file) && constantKey === null && !ts.isNumericLiteral(argument)) return true;
++      return expressionMayBeEnvironmentControlled(unwrapped.expression, new Set(seen))
++        || expressionMayBeEnvironmentControlled(unwrapped.argumentExpression, new Set(seen));
++    }
++    if (ts.isBinaryExpression(unwrapped)) {
++      return expressionMayBeEnvironmentControlled(unwrapped.left, new Set(seen)) || expressionMayBeEnvironmentControlled(unwrapped.right, new Set(seen));
++    }
++    if (ts.isNewExpression(unwrapped)) {
++      return expressionMayBeEnvironmentControlled(unwrapped.expression, new Set(seen))
++        || (unwrapped.arguments ?? []).some((argument) => expressionMayBeEnvironmentControlled(argument, new Set(seen)));
++    }
++    if (ts.isCallExpression(unwrapped)) {
++      if (ts.isIdentifier(unwrapped.expression)) {
++        const target = namedFunctions.get(resolveFunctionAlias(unwrapped.expression.text));
++        if (target?.body) {
++          let returnsEnvironment = false;
++          const visitReturns = (node: ts.Node): void => {
++            if (returnsEnvironment) return;
++            if (ts.isReturnStatement(node) && node.expression && expressionMayBeEnvironmentControlled(node.expression, new Set(seen))) {
++              returnsEnvironment = true;
++              return;
++            }
++            if (ts.isFunctionLike(node) && node !== target) return;
++            ts.forEachChild(node, visitReturns);
++          };
++          visitReturns(target.body);
++          if (returnsEnvironment) return true;
++        }
++      }
++      return expressionMayBeEnvironmentControlled(unwrapped.expression, new Set(seen))
++        || unwrapped.arguments.some((argument) => expressionMayBeEnvironmentControlled(argument, new Set(seen)));
++    }
++    if (ts.isTemplateExpression(unwrapped)) {
++      return unwrapped.templateSpans.some((span) => expressionMayBeEnvironmentControlled(span.expression, new Set(seen)));
++    }
++    if (ts.isArrayLiteralExpression(unwrapped)) {
++      return unwrapped.elements.some((element) => ts.isExpression(element) && expressionMayBeEnvironmentControlled(element, new Set(seen)));
++    }
++    if (ts.isObjectLiteralExpression(unwrapped)) {
++      return unwrapped.properties.some((property) => {
++        if (ts.isPropertyAssignment(property)) return expressionMayBeEnvironmentControlled(property.initializer, new Set(seen));
++        if (ts.isSpreadAssignment(property)) return expressionMayBeEnvironmentControlled(property.expression, new Set(seen));
++        return false;
++      });
++    }
++    if (ts.isConditionalExpression(unwrapped)) {
++      return expressionMayBeEnvironmentControlled(unwrapped.whenTrue, new Set(seen)) || expressionMayBeEnvironmentControlled(unwrapped.whenFalse, new Set(seen));
++    }
++    return false;
++  }
++
++  function isValidationInputSurface(filePath: string): boolean {
++    const lower = filePath.toLowerCase();
++    if (lower.startsWith('tests/')) return true;
++    if (!lower.startsWith('scripts/')) return false;
++    return /(?:validate|validation|evidence|uat|gate|audit|fixture|certification|release-candidate|integrated|conformance|scan|assemble-rc)/.test(lower);
++  }
++
+   function isFilesystemCallee(expression: ts.Expression): string {
+     const name = expressionName(expression);
+     if (FILESYSTEM_METHODS.has(name) || filesystemAliases.has(name)) return name || expression.getText(source);
+@@ -335,10 +777,21 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+ 
+   function isProcessCallee(expression: ts.Expression): string {
+     const name = expressionName(expression);
++    if (name === 'exec' && (ts.isPropertyAccessExpression(unwrapExpression(expression)) || ts.isElementAccessExpression(unwrapExpression(expression)))) {
++      const root = callRootIdentifier(expression);
++      if (!/^(child_process|childProcess)$/.test(root)) return '';
++    }
+     if (PROCESS_METHODS.has(name) || processAliases.has(name)) return name || expression.getText(source);
+     return '';
+   }
+ 
++  function callRootIdentifier(expression: ts.Expression): string {
++    const unwrapped = unwrapExpression(expression);
++    if (ts.isIdentifier(unwrapped)) return unwrapped.text;
++    if (ts.isPropertyAccessExpression(unwrapped) || ts.isElementAccessExpression(unwrapped)) return callRootIdentifier(unwrapped.expression);
++    return '';
++  }
++
+   function visit(node: ts.Node): void {
+     if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
+       if (node.moduleSpecifier.text.includes('lane-evidence/')) {
+@@ -361,6 +814,10 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+       if (processName && node.arguments.some((argument) => expressionMayResolveToLaneEvidence(argument))) {
+         report('evidence-process-invocation', node, `${processName} invokes a command using a lane-evidence path`);
+       }
++
++      if ((filesystemName || processName || isRequire) && isValidationInputSurface(file) && node.arguments.some((argument) => !ts.isObjectLiteralExpression(unwrapExpression(argument)) && expressionMayBeEnvironmentControlled(argument))) {
++        report('evidence-opaque-input', node, `${filesystemName || processName || 'require'} receives an environment/argv-controlled path in a validation/test surface`);
++      }
+     }
+ 
+     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isArrayLiteralExpression(unwrapExpression(node.initializer))) {
+@@ -376,6 +833,653 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+   return findings;
+ }
+ 
++type PathHelperExport = {
++  file: string;
++  exportName: string;
++  paramIndex: number;
++};
++
++type HelperFileInfo = {
++  direct: PathHelperExport[];
++  reexports: { exportName: string; importedName: string; moduleSpecifier: string }[];
++  starReexports: string[];
++};
++
++function isValidationInputSurfacePath(filePath: string): boolean {
++  const lower = filePath.toLowerCase();
++  if (lower.startsWith('tests/')) return true;
++  if (!lower.startsWith('scripts/')) return false;
++  return /(?:validate|validation|evidence|uat|gate|audit|fixture|certification|release-candidate|integrated|conformance|scan|assemble-rc)/.test(lower);
++}
++
++function expressionLastName(expression: ts.Expression): string {
++  const unwrapped = unwrapExpression(expression);
++  if (ts.isIdentifier(unwrapped)) return unwrapped.text;
++  if (ts.isPropertyAccessExpression(unwrapped)) return unwrapped.name.text;
++  if (ts.isElementAccessExpression(unwrapped) && ts.isStringLiteral(unwrapped.argumentExpression)) return unwrapped.argumentExpression.text;
++  return '';
++}
++
++function nodeContainsIdentifier(node: ts.Node, name: string): boolean {
++  if (ts.isIdentifier(node) && node.text === name) return true;
++  let found = false;
++  ts.forEachChild(node, (child) => {
++    if (!found && nodeContainsIdentifier(child, name)) found = true;
++  });
++  return found;
++}
++
++function pathParametersForFunction(declaration: ts.FunctionLikeDeclaration, filesystemAliases: Set<string>, processAliases: Set<string>, functions: Map<string, ts.FunctionLikeDeclaration>, seen = new Set<ts.FunctionLikeDeclaration>()): number[] {
++  const indexes: number[] = [];
++  declaration.parameters.forEach((parameter, index) => {
++    if (!ts.isIdentifier(parameter.name) || !declaration.body) return;
++    const parameterName = parameter.name.text;
++    let found = false;
++    const visitBody = (node: ts.Node): void => {
++      if (found) return;
++      if (ts.isCallExpression(node)) {
++        const callee = expressionLastName(node.expression);
++        const isRequire = ts.isIdentifier(node.expression) && node.expression.text === 'require';
++        if ((FILESYSTEM_METHODS.has(callee) || filesystemAliases.has(callee) || PROCESS_METHODS.has(callee) || processAliases.has(callee) || isRequire) && node.arguments.some((argument) => nodeContainsIdentifier(argument, parameterName))) {
++          found = true;
++          return;
++        }
++        if (ts.isIdentifier(node.expression)) {
++          const target = functions.get(node.expression.text);
++          if (target && target !== declaration && !seen.has(target)) {
++            const nestedSeen = new Set(seen);
++            nestedSeen.add(target);
++            const targetPathParameters = pathParametersForFunction(target, filesystemAliases, processAliases, functions, nestedSeen);
++            node.arguments.forEach((argument, argumentIndex) => {
++              if (targetPathParameters.includes(argumentIndex) && nodeContainsIdentifier(argument, parameterName)) found = true;
++            });
++          }
++        }
++      }
++      ts.forEachChild(node, visitBody);
++    };
++    visitBody(declaration.body);
++    if (found) indexes.push(index);
++  });
++  return indexes;
++}
++
++function collectHelperFileInfo(file: string, sourceText: string): HelperFileInfo {
++  const source = ts.createSourceFile(file, sourceText, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
++  const functions = new Map<string, ts.FunctionLikeDeclaration>();
++  const aliases = new Map<string, string[]>();
++  const filesystemAliases = new Set<string>();
++  const processAliases = new Set<string>();
++  const exportMap = new Map<string, string>();
++  const reexports: HelperFileInfo['reexports'] = [];
++  const starReexports: string[] = [];
++
++  const hasExportModifier = (node: ts.Node): boolean => ts.canHaveModifiers(node) && (ts.getModifiers(node) ?? []).some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword);
++  const addAlias = (name: string, target: string): void => {
++    const existing = aliases.get(name) ?? [];
++    if (!existing.includes(target)) existing.push(target);
++    aliases.set(name, existing);
++  };
++
++  const visit = (node: ts.Node): void => {
++    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
++      const moduleName = node.moduleSpecifier.text;
++      const clause = node.importClause;
++      if (clause?.namedBindings && ts.isNamedImports(clause.namedBindings)) {
++        for (const element of clause.namedBindings.elements) {
++          const imported = (element.propertyName ?? element.name).text;
++          if ((moduleName === 'node:fs' || moduleName === 'fs') && FILESYSTEM_METHODS.has(imported)) filesystemAliases.add(element.name.text);
++          if ((moduleName === 'node:child_process' || moduleName === 'child_process') && PROCESS_METHODS.has(imported)) processAliases.add(element.name.text);
++        }
++      }
++    }
++
++    if (ts.isFunctionDeclaration(node) && node.name) {
++      functions.set(node.name.text, node);
++      if (hasExportModifier(node)) exportMap.set(node.name.text, node.name.text);
++      if (hasExportModifier(node) && (ts.getModifiers(node) ?? []).some((modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword)) exportMap.set('default', node.name.text);
++    }
++
++    if (ts.isVariableDeclaration(node) && ts.isObjectBindingPattern(node.name) && node.initializer) {
++      const initializer = unwrapExpression(node.initializer);
++      let moduleName = '';
++      if (ts.isCallExpression(initializer) && ts.isIdentifier(initializer.expression) && initializer.expression.text === 'require' && initializer.arguments[0] && ts.isStringLiteral(initializer.arguments[0])) {
++        moduleName = initializer.arguments[0].text;
++      }
++      for (const element of node.name.elements) {
++        if (!ts.isIdentifier(element.name)) continue;
++        const imported = element.propertyName && (ts.isIdentifier(element.propertyName) || ts.isStringLiteral(element.propertyName)) ? element.propertyName.text : element.name.text;
++        if ((moduleName === 'node:fs' || moduleName === 'fs') && FILESYSTEM_METHODS.has(imported)) filesystemAliases.add(element.name.text);
++        if ((moduleName === 'node:child_process' || moduleName === 'child_process') && PROCESS_METHODS.has(imported)) processAliases.add(element.name.text);
++      }
++    }
++
++    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
++      const unwrappedInitializer = unwrapExpression(node.initializer);
++      const access = propertyAccessParts(unwrappedInitializer);
++      if (access) {
++        const property = access.property.split('.').at(-1) ?? '';
++        if (FILESYSTEM_METHODS.has(property)) filesystemAliases.add(node.name.text);
++        if (PROCESS_METHODS.has(property)) processAliases.add(node.name.text);
++      }
++      if (ts.isIdentifier(unwrappedInitializer)) {
++        if (filesystemAliases.has(unwrappedInitializer.text)) filesystemAliases.add(node.name.text);
++        if (processAliases.has(unwrappedInitializer.text)) processAliases.add(node.name.text);
++      }
++      if (ts.isFunctionLike(node.initializer)) {
++        functions.set(node.name.text, node.initializer as ts.FunctionLikeDeclaration);
++        let current: ts.Node | undefined = node.parent;
++        while (current && !ts.isSourceFile(current)) {
++          if (hasExportModifier(current)) exportMap.set(node.name.text, node.name.text);
++          current = current.parent;
++        }
++      } else {
++        const unwrappedInitializer = unwrapExpression(node.initializer);
++        if (ts.isIdentifier(unwrappedInitializer)) addAlias(node.name.text, unwrappedInitializer.text);
++      }
++    }
++
++    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(node.left)) {
++      const unwrappedRight = unwrapExpression(node.right);
++      if (ts.isIdentifier(unwrappedRight)) addAlias(node.left.text, unwrappedRight.text);
++    }
++
++    if (ts.isExportDeclaration(node)) {
++      if (node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
++        if (node.exportClause && ts.isNamedExports(node.exportClause)) {
++          for (const element of node.exportClause.elements) {
++            reexports.push({
++              exportName: element.name.text,
++              importedName: (element.propertyName ?? element.name).text,
++              moduleSpecifier: node.moduleSpecifier.text
++            });
++          }
++        } else if (!node.exportClause) {
++          starReexports.push(node.moduleSpecifier.text);
++        }
++      } else if (node.exportClause && ts.isNamedExports(node.exportClause)) {
++        for (const element of node.exportClause.elements) {
++          exportMap.set(element.name.text, (element.propertyName ?? element.name).text);
++        }
++      }
++    }
++
++    if (ts.isExportAssignment(node) && ts.isIdentifier(node.expression)) {
++      exportMap.set('default', node.expression.text);
++    }
++
++    ts.forEachChild(node, visit);
++  };
++  visit(source);
++
++  const resolveAlias = (name: string, seen = new Set<string>()): string => {
++    if (functions.has(name) || seen.has(name)) return name;
++    seen.add(name);
++    for (const target of aliases.get(name) ?? []) {
++      const resolved = resolveAlias(target, new Set(seen));
++      if (functions.has(resolved)) return resolved;
++    }
++    return name;
++  };
++
++  const direct: PathHelperExport[] = [];
++  for (const [exportName, localName] of exportMap.entries()) {
++    const resolved = resolveAlias(localName);
++    const declaration = functions.get(resolved);
++    if (!declaration) continue;
++    for (const paramIndex of pathParametersForFunction(declaration, filesystemAliases, processAliases, functions, new Set([declaration]))) {
++      direct.push({ file, exportName, paramIndex });
++    }
++  }
++  return { direct, reexports, starReexports };
++}
++
++function resolveModuleFile(root: string, importerFile: string, moduleSpecifier: string, sourceFiles: Set<string>): string | null {
++  if (!moduleSpecifier.startsWith('.')) return null;
++  const base = path.posix.normalize(path.posix.join(path.posix.dirname(importerFile), moduleSpecifier));
++  const candidates = [
++    base,
++    ...['.ts', '.tsx', '.js', '.mjs', '.cjs'].map((extension) => `${base}${extension}`),
++    ...['.ts', '.tsx', '.js', '.mjs', '.cjs'].map((extension) => `${base}/index${extension}`)
++  ];
++  if (base.endsWith('.js')) candidates.unshift(`${base.slice(0, -3)}.ts`, `${base.slice(0, -3)}.tsx`);
++  if (base.endsWith('.mjs')) candidates.unshift(`${base.slice(0, -4)}.mts`, `${base.slice(0, -4)}.ts`);
++  for (const candidate of candidates) {
++    const normalized = path.posix.normalize(candidate).replace(/^\.\//, '');
++    if (sourceFiles.has(normalized) || fs.existsSync(path.join(root, normalized))) return normalized;
++  }
++  return null;
++}
++
++function resolveHelperExport(
++  infos: Map<string, HelperFileInfo>,
++  root: string,
++  sourceFiles: Set<string>,
++  file: string,
++  exportName: string,
++  seen = new Set<string>()
++): PathHelperExport | null {
++  const key = `${file}#${exportName}`;
++  if (seen.has(key)) return null;
++  seen.add(key);
++  const info = infos.get(file);
++  if (!info) return null;
++  const direct = info.direct.find((entry) => entry.exportName === exportName);
++  if (direct) return direct;
++  for (const reexport of info.reexports) {
++    if (reexport.exportName !== exportName) continue;
++    const targetFile = resolveModuleFile(root, file, reexport.moduleSpecifier, sourceFiles);
++    if (!targetFile) continue;
++    const resolved = resolveHelperExport(infos, root, sourceFiles, targetFile, reexport.importedName, new Set(seen));
++    if (resolved) return resolved;
++  }
++  for (const moduleSpecifier of info.starReexports) {
++    const targetFile = resolveModuleFile(root, file, moduleSpecifier, sourceFiles);
++    if (!targetFile) continue;
++    const resolved = resolveHelperExport(infos, root, sourceFiles, targetFile, exportName, new Set(seen));
++    if (resolved) return resolved;
++  }
++  return null;
++}
++
++function isProcessInputText(text: string): boolean {
++  let compact = text.replace(/\s+/g, '');
++  compact = compact.replace(/globalThis\[['"]process['"]\]/g, 'globalThis.process');
++  compact = compact.replace(/globalThis\.process/g, 'process');
++  compact = compact.replace(/process\[['"]env['"]\]/g, 'process.env');
++  compact = compact.replace(/process\[['"]argv['"]\]/g, 'process.argv');
++  return compact === 'process.env' || compact.startsWith('process.env.') || compact.startsWith('process.env[')
++    || compact === 'process.argv' || compact.startsWith('process.argv.') || compact.startsWith('process.argv[');
++}
++
++function scanCrossFileValidationInputs(root: string, files: string[]): EvidenceDependencyFinding[] {
++  const findings: EvidenceDependencyFinding[] = [];
++  const sourceFiles = new Set(files);
++  const infos = new Map<string, HelperFileInfo>();
++  const sourceTexts = new Map<string, string>();
++  for (const file of files) {
++    const text = fs.readFileSync(path.join(root, file), 'utf8');
++    sourceTexts.set(file, text);
++    infos.set(file, collectHelperFileInfo(file, text));
++  }
++
++  for (const file of files) {
++    if (!isValidationInputSurfacePath(file)) continue;
++    const sourceText = sourceTexts.get(file)!;
++    const source = ts.createSourceFile(file, sourceText, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
++    const imports = new Map<string, { moduleFile: string; importedName: string }>();
++    const namespaces = new Map<string, string>();
++    const unresolvedDynamicNamespaces = new Set<string>();
++    const dynamicNamespaces = new Set<string>();
++    const initializers = new Map<string, ts.Expression[]>();
++    const environmentBindings = new Set<string>();
++
++    const addInitializer = (name: string, expression: ts.Expression): void => {
++      const existing = initializers.get(name) ?? [];
++      existing.push(expression);
++      initializers.set(name, existing);
++    };
++
++    const bindingPatternIdentifiers = (pattern: ts.Node): ts.Identifier[] => {
++      const identifiers: ts.Identifier[] = [];
++      const visitPattern = (node: ts.Node): void => {
++        if (ts.isIdentifier(node)) identifiers.push(node);
++        ts.forEachChild(node, visitPattern);
++      };
++      visitPattern(pattern);
++      return identifiers;
++    };
++
++    const resolveDynamicImportModule = (expression: ts.Expression, seen = new Set<string>()): { state: 'none' | 'resolved' | 'unresolved'; moduleFile: string | null } => {
++      let unwrapped = unwrapExpression(expression);
++      if (ts.isAwaitExpression(unwrapped)) unwrapped = unwrapExpression(unwrapped.expression);
++      if (ts.isCallExpression(unwrapped) && unwrapped.expression.kind === ts.SyntaxKind.ImportKeyword) {
++        const specifier = unwrapped.arguments[0];
++        const moduleFile = specifier && ts.isStringLiteral(specifier) ? resolveModuleFile(root, file, specifier.text, sourceFiles) : null;
++        return moduleFile ? { state: 'resolved', moduleFile } : { state: 'unresolved', moduleFile: null };
++      }
++      if (ts.isCallExpression(unwrapped) && ts.isPropertyAccessExpression(unwrapped.expression) && unwrapped.expression.name.text === 'then') {
++        const chained = resolveDynamicImportModule(unwrapped.expression.expression, new Set(seen));
++        if (chained.state !== 'none') return chained;
++      }
++      if (ts.isIdentifier(unwrapped) && !seen.has(unwrapped.text)) {
++        seen.add(unwrapped.text);
++        for (const initializer of initializers.get(unwrapped.text) ?? []) {
++          const resolved = resolveDynamicImportModule(initializer, new Set(seen));
++          if (resolved.state !== 'none') return resolved;
++        }
++      }
++      return { state: 'none', moduleFile: null };
++    };
++
++    const collect = (node: ts.Node): void => {
++      if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
++        const moduleFile = resolveModuleFile(root, file, node.moduleSpecifier.text, sourceFiles);
++        if (moduleFile) {
++          const clause = node.importClause;
++          if (clause?.name) imports.set(clause.name.text, { moduleFile, importedName: 'default' });
++          if (clause?.namedBindings) {
++            if (ts.isNamedImports(clause.namedBindings)) {
++              for (const element of clause.namedBindings.elements) {
++                imports.set(element.name.text, { moduleFile, importedName: (element.propertyName ?? element.name).text });
++              }
++            } else if (ts.isNamespaceImport(clause.namedBindings)) {
++              namespaces.set(clause.namedBindings.name.text, moduleFile);
++            }
++          }
++        }
++      }
++
++      if (ts.isVariableDeclaration(node) && node.initializer) {
++        const initializer = unwrapExpression(node.initializer);
++        if (ts.isIdentifier(node.name)) {
++          addInitializer(node.name.text, initializer);
++          const dynamicImport = resolveDynamicImportModule(initializer);
++          if (dynamicImport.state === 'resolved' && dynamicImport.moduleFile) {
++            namespaces.set(node.name.text, dynamicImport.moduleFile);
++            dynamicNamespaces.add(node.name.text);
++          } else if (dynamicImport.state === 'unresolved') {
++            unresolvedDynamicNamespaces.add(node.name.text);
++          }
++        }
++        if (ts.isObjectBindingPattern(node.name)) {
++          for (const element of node.name.elements) {
++            if (isProcessInputText(initializer.getText(source))) {
++              for (const nested of bindingPatternIdentifiers(element.name)) environmentBindings.add(nested.text);
++            }
++            if (!ts.isIdentifier(element.name)) continue;
++            const imported = element.propertyName && (ts.isIdentifier(element.propertyName) || ts.isStringLiteral(element.propertyName)) ? element.propertyName.text : element.name.text;
++            if (isProcessInputText(initializer.getText(source)) || (initializer.getText(source) === 'process' && (imported === 'env' || imported === 'argv'))) {
++              environmentBindings.add(element.name.text);
++              for (const nested of bindingPatternIdentifiers(element.name)) environmentBindings.add(nested.text);
++            }
++          }
++        }
++        if (ts.isArrayBindingPattern(node.name)) {
++          for (const element of node.name.elements) {
++            if (ts.isBindingElement(element) && ts.isIdentifier(element.name) && isProcessInputText(initializer.getText(source))) {
++              environmentBindings.add(element.name.text);
++            }
++          }
++        }
++      }
++      ts.forEachChild(node, collect);
++    };
++    collect(source);
++
++    const environmentControlled = (expression: ts.Expression, seen = new Set<string>()): boolean => {
++      const unwrapped = unwrapExpression(expression);
++      if (isProcessInputText(unwrapped.getText(source))) return true;
++      if (ts.isIdentifier(unwrapped)) {
++        if (environmentBindings.has(unwrapped.text)) return true;
++        if (seen.has(unwrapped.text)) return false;
++        seen.add(unwrapped.text);
++        return (initializers.get(unwrapped.text) ?? []).some((initializer) => environmentControlled(initializer, new Set(seen)));
++      }
++      if (ts.isPropertyAccessExpression(unwrapped)) return environmentControlled(unwrapped.expression, new Set(seen));
++      if (ts.isElementAccessExpression(unwrapped)) return environmentControlled(unwrapped.expression, new Set(seen)) || environmentControlled(unwrapped.argumentExpression, new Set(seen));
++      if (ts.isBinaryExpression(unwrapped)) return environmentControlled(unwrapped.left, new Set(seen)) || environmentControlled(unwrapped.right, new Set(seen));
++      if (ts.isCallExpression(unwrapped)) return environmentControlled(unwrapped.expression, new Set(seen)) || unwrapped.arguments.some((argument) => environmentControlled(argument, new Set(seen)));
++      if (ts.isTemplateExpression(unwrapped)) return unwrapped.templateSpans.some((span) => environmentControlled(span.expression, new Set(seen)));
++      if (ts.isArrayLiteralExpression(unwrapped)) return unwrapped.elements.some((element) => ts.isExpression(element) && environmentControlled(element, new Set(seen)));
++      if (ts.isObjectLiteralExpression(unwrapped)) {
++        return unwrapped.properties.some((property) => {
++          if (ts.isPropertyAssignment(property)) return environmentControlled(property.initializer, new Set(seen));
++          if (ts.isSpreadAssignment(property)) return environmentControlled(property.expression, new Set(seen));
++          return false;
++        });
++      }
++      if (ts.isConditionalExpression(unwrapped)) return environmentControlled(unwrapped.whenTrue, new Set(seen)) || environmentControlled(unwrapped.whenFalse, new Set(seen));
++      return false;
++    };
++
++    const report = (node: ts.Node, message: string): void => {
++      const position = source.getLineAndCharacterOfPosition(node.getStart(source));
++      findings.push({ kind: 'evidence-opaque-input', file, line: position.line + 1, message });
++    };
++
++    const dynamicImportMemberBinding = (expression: ts.Expression): { moduleFile: string | null; importedName: string; dynamic: boolean } | null => {
++      if (!ts.isPropertyAccessExpression(expression) && !ts.isElementAccessExpression(expression)) return null;
++      let objectExpression = unwrapExpression(expression.expression);
++      if (ts.isAwaitExpression(objectExpression)) objectExpression = unwrapExpression(objectExpression.expression);
++      if (!ts.isCallExpression(objectExpression) || objectExpression.expression.kind !== ts.SyntaxKind.ImportKeyword) return null;
++      const importedName = ts.isPropertyAccessExpression(expression)
++        ? expression.name.text
++        : ts.isStringLiteral(expression.argumentExpression) ? expression.argumentExpression.text : '';
++      if (!importedName) return { moduleFile: null, importedName: '', dynamic: true };
++      const specifier = objectExpression.arguments[0];
++      const moduleFile = specifier && ts.isStringLiteral(specifier) ? resolveModuleFile(root, file, specifier.text, sourceFiles) : null;
++      return { moduleFile, importedName, dynamic: true };
++    };
++
++    const inspectPromiseThen = (node: ts.CallExpression): void => {
++      if (!ts.isPropertyAccessExpression(node.expression) || node.expression.name.text !== 'then') return;
++      const dynamicImport = resolveDynamicImportModule(node.expression.expression);
++      if (dynamicImport.state === 'none') return;
++      const callback = node.arguments[0];
++      if (!callback || !ts.isFunctionLike(callback)) {
++        if (node.arguments.some((argument) => environmentControlled(argument))) report(node, 'unresolved promise-shaped dynamic validation helper import receives an environment/argv-controlled input and fails closed');
++        return;
++      }
++      const parameter = callback.parameters[0];
++      if (!parameter || !callback.body) return;
++      let namespaceParameter = '';
++      const destructuredImports = new Map<string, string>();
++      if (ts.isIdentifier(parameter.name)) {
++        namespaceParameter = parameter.name.text;
++      } else if (ts.isObjectBindingPattern(parameter.name)) {
++        for (const element of parameter.name.elements) {
++          if (!ts.isIdentifier(element.name)) continue;
++          const importedName = element.propertyName && (ts.isIdentifier(element.propertyName) || ts.isStringLiteral(element.propertyName))
++            ? element.propertyName.text
++            : element.name.text;
++          destructuredImports.set(element.name.text, importedName);
++        }
++      } else {
++        return;
++      }
++      const inspectCallback = (callbackNode: ts.Node): void => {
++        let importedName = '';
++        let destructuredCall = false;
++        if (ts.isCallExpression(callbackNode) && (ts.isPropertyAccessExpression(callbackNode.expression) || ts.isElementAccessExpression(callbackNode.expression)) && ts.isIdentifier(callbackNode.expression.expression) && namespaceParameter && callbackNode.expression.expression.text === namespaceParameter) {
++          importedName = ts.isPropertyAccessExpression(callbackNode.expression)
++            ? callbackNode.expression.name.text
++            : ts.isStringLiteral(callbackNode.expression.argumentExpression) ? callbackNode.expression.argumentExpression.text : '';
++        } else if (ts.isCallExpression(callbackNode) && ts.isIdentifier(callbackNode.expression) && destructuredImports.has(callbackNode.expression.text)) {
++          importedName = destructuredImports.get(callbackNode.expression.text)!;
++          destructuredCall = true;
++        }
++        if (ts.isCallExpression(callbackNode) && importedName) {
++          if (!callbackNode.arguments.some((argument) => environmentControlled(argument))) {
++            ts.forEachChild(callbackNode, inspectCallback);
++            return;
++          }
++          if (dynamicImport.state === 'unresolved' || !dynamicImport.moduleFile || !importedName) {
++            report(callbackNode, 'unresolved promise-shaped dynamic validation helper import receives an environment/argv-controlled input and fails closed');
++          } else {
++            const helper = resolveHelperExport(infos, root, sourceFiles, dynamicImport.moduleFile, importedName);
++            if (helper && callbackNode.arguments[helper.paramIndex] && environmentControlled(callbackNode.arguments[helper.paramIndex]!)) {
++              report(callbackNode, `imported validation helper ${importedName} receives an environment/argv-controlled filesystem/process input through cross-file reachability`);
++            } else if (!helper) {
++              report(callbackNode, `unresolved validation helper export ${importedName} receives an environment/argv-controlled input and fails closed`);
++            }
++          }
++          if (destructuredCall) return;
++        }
++        ts.forEachChild(callbackNode, inspectCallback);
++      };
++      inspectCallback(callback.body);
++    };
++
++    const visitCalls = (node: ts.Node): void => {
++      if (ts.isCallExpression(node)) {
++        inspectPromiseThen(node);
++        let binding: { moduleFile: string; importedName: string } | null = null;
++        let dynamicBinding = false;
++        if (ts.isIdentifier(node.expression)) binding = imports.get(node.expression.text) ?? null;
++        if ((ts.isPropertyAccessExpression(node.expression) || ts.isElementAccessExpression(node.expression)) && ts.isIdentifier(node.expression.expression)) {
++          const namespaceName = node.expression.expression.text;
++          const moduleFile = namespaces.get(namespaceName);
++          if (moduleFile) {
++            const importedName = ts.isPropertyAccessExpression(node.expression)
++              ? node.expression.name.text
++              : ts.isStringLiteral(node.expression.argumentExpression) ? node.expression.argumentExpression.text : '';
++            if (importedName) {
++              binding = { moduleFile, importedName };
++              dynamicBinding = dynamicNamespaces.has(namespaceName);
++            }
++          } else if (unresolvedDynamicNamespaces.has(namespaceName) && node.arguments.some((argument) => environmentControlled(argument))) {
++            report(node, 'unresolved dynamic validation helper import receives an environment/argv-controlled input and fails closed');
++          }
++        }
++        const dynamicMember = dynamicImportMemberBinding(node.expression);
++        if (dynamicMember) {
++          if (dynamicMember.moduleFile && dynamicMember.importedName) {
++            binding = { moduleFile: dynamicMember.moduleFile, importedName: dynamicMember.importedName };
++            dynamicBinding = true;
++          }
++          else if (node.arguments.some((argument) => environmentControlled(argument))) {
++            report(node, 'unresolved inline dynamic validation helper import receives an environment/argv-controlled input and fails closed');
++          }
++        }
++        if (binding) {
++          const helper = resolveHelperExport(infos, root, sourceFiles, binding.moduleFile, binding.importedName);
++          if (helper && node.arguments[helper.paramIndex] && environmentControlled(node.arguments[helper.paramIndex]!)) {
++            report(node, `imported validation helper ${binding.importedName} receives an environment/argv-controlled filesystem/process input through cross-file reachability`);
++          } else if (!helper && dynamicBinding && node.arguments.some((argument) => environmentControlled(argument))) {
++            report(node, `unresolved validation helper export ${binding.importedName} receives an environment/argv-controlled input and fails closed`);
++          }
++        }
++      }
++      ts.forEachChild(node, visitCalls);
++    };
++    visitCalls(source);
++  }
++  return findings;
++}
++
++export function scanNonCodeForEvidenceDependencies(file: string, sourceText: string): EvidenceDependencyFinding[] {
++  const findings: EvidenceDependencyFinding[] = [];
++  const variables = new Map<string, string>();
++
++  function stripQuotes(value: string): string {
++    return value.replace(/["'`]/g, '');
++  }
++
++  function substituteVariables(value: string): string {
++    let current = value;
++    for (let round = 0; round < 8; round += 1) {
++      const next = current.replace(/\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$\(([A-Za-z_][A-Za-z0-9_]*)\)|\$([A-Za-z_][A-Za-z0-9_]*)/g, (match, brace?: string, paren?: string, bare?: string) => {
++        const name = brace ?? paren ?? bare ?? '';
++        return variables.has(name) ? variables.get(name)! : match;
++      });
++      if (next === current) return next;
++      current = next;
++    }
++    return current;
++  }
++
++  function hasUnresolvedLaneEvidenceDynamic(value: string): boolean {
++    const substituted = substituteVariables(value);
++    const condensed = stripQuotes(substituted).replace(/\\\s+/g, ' ');
++    return condensed.split(/\s+/).some((token) => {
++      const lower = token.toLowerCase();
++      const laneIndex = lower.indexOf('lane');
++      if (laneIndex < 0 || !token.includes('$') || !(lower.includes('evidence') || lower.includes('vidence'))) return false;
++      const dynamicIndex = token.indexOf('$');
++      return Math.abs(dynamicIndex - laneIndex) <= 60;
++    });
++  }
++
++  function looksLikeEvidenceConstruction(value: string): boolean {
++    const substituted = substituteVariables(value);
++    const condensed = stripQuotes(substituted).replace(/\\\s+/g, ' ');
++    const compact = condensed.replace(/\s+/g, '');
++    return value.includes('lane-evidence')
++      || condensed.includes('lane-evidence')
++      || compact.includes('lane-evidence')
++      || /lane[-_]?[^\s]{0,40}evidence/.test(compact)
++      || hasUnresolvedLaneEvidenceDynamic(value);
++  }
++
++  function rememberAssignments(line: string): void {
++    const match = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?::=|=)\s*(.*)$/.exec(line);
++    if (!match) return;
++    const name = match[1]!;
++    const rawValue = match[2]!.trim();
++    variables.set(name, substituteVariables(rawValue));
++  }
++
++  type LogicalLine = { text: string; line: number };
++  const physical = sourceText.split(/\r?\n/);
++  const logical: LogicalLine[] = [];
++  for (let index = 0; index < physical.length; index += 1) {
++    let text = physical[index]!;
++    const lineNumber = index + 1;
++    while (/\\\s*$/.test(text) && index + 1 < physical.length) {
++      text = text.replace(/\\\s*$/, '') + physical[index + 1]!.trimStart();
++      index += 1;
++    }
++    logical.push({ text, line: lineNumber });
++  }
++
++  const yamlLogical: LogicalLine[] = [];
++  for (let index = 0; index < logical.length; index += 1) {
++    const current = logical[index]!;
++    yamlLogical.push(current);
++    if (!/[>|][+-]?\s*(?:#.*)?$/.test(current.text)) continue;
++    const parentIndent = /^\s*/.exec(current.text)?.[0].length ?? 0;
++    let combined = current.text;
++    let lookahead = index + 1;
++    while (lookahead < logical.length) {
++      const next = logical[lookahead]!;
++      if (next.text.trim() === '') {
++        combined += ' ';
++        lookahead += 1;
++        continue;
++      }
++      const indent = /^\s*/.exec(next.text)?.[0].length ?? 0;
++      if (indent <= parentIndent) break;
++      combined += ` ${next.text.trim()}`;
++      lookahead += 1;
++    }
++    if (lookahead > index + 1) {
++      yamlLogical.push({ text: combined, line: current.line });
++      index = lookahead - 1;
++    }
++  }
++
++  const scanLines = [...logical, ...yamlLogical];
++  for (const logicalLine of scanLines) {
++    const trimmed = logicalLine.text.trimStart();
++    if (trimmed.startsWith('#')) continue;
++    rememberAssignments(logicalLine.text);
++    if (looksLikeEvidenceConstruction(logicalLine.text)) {
++      const duplicate = findings.some((finding) => finding.file === file && finding.line === logicalLine.line && finding.kind === 'evidence-noncode-reference');
++      if (!duplicate) {
++        findings.push({
++          kind: 'evidence-noncode-reference',
++          file,
++          line: logicalLine.line,
++          message: 'executable non-code/config surface contains a lane-evidence reference or dynamic lane/evidence construction'
++        });
++      }
++    }
++  }
++
++  const uncommented = logical.filter((logicalLine) => !logicalLine.text.trimStart().startsWith('#')).map((logicalLine) => substituteVariables(logicalLine.text)).join('\n');
++  const compactFile = stripQuotes(uncommented).replace(/[\s\\]+/g, '');
++  if (findings.length === 0 && compactFile.includes('lane-evidence')) {
++    findings.push({
++      kind: 'evidence-noncode-reference',
++      file,
++      line: 1,
++      message: 'executable non-code/config surface contains a multiline or dynamically constructed lane-evidence reference'
++    });
++  }
++  return findings;
++}
++
+ function listSourceFiles(root: string): string[] {
+   const results: string[] = [];
+   const scanRoots = ['app', 'components', 'db', 'deploy', 'infra', 'lib', 'scripts', 'tests'];
+@@ -402,22 +1506,87 @@ function listSourceFiles(root: string): string[] {
+   return [...new Set(results)].sort();
+ }
+ 
++function listNonCodeFiles(root: string): string[] {
++  const results: string[] = [];
++  const scanRoots = ['app', 'components', 'db', 'deploy', 'infra', 'lib', 'scripts', 'tests', '.github/workflows'];
++  const extensions = new Set(['.sh', '.yml', '.yaml', '.json', '.py']);
++  const canonicalExecutableNames = new Set(['Makefile', 'makefile', 'Dockerfile', 'Containerfile', 'Justfile', 'Rakefile']);
++  function isExecutableCapableNonCode(absolutePath: string, name: string): boolean {
++    if (extensions.has(path.extname(name))) return true;
++    if (canonicalExecutableNames.has(name)) return true;
++    if (path.extname(name) !== '') return false;
++    try {
++      const stat = fs.statSync(absolutePath);
++      if ((stat.mode & 0o111) !== 0) return true;
++      const descriptor = fs.openSync(absolutePath, 'r');
++      try {
++        const buffer = Buffer.alloc(2);
++        const length = fs.readSync(descriptor, buffer, 0, 2, 0);
++        return length === 2 && buffer.toString('utf8') === '#!';
++      } finally {
++        fs.closeSync(descriptor);
++      }
++    } catch {
++      return false;
++    }
++  }
++  function walk(relativeDirectory: string): void {
++    const absoluteDirectory = path.join(root, relativeDirectory);
++    if (!fs.existsSync(absoluteDirectory)) return;
++    for (const entry of fs.readdirSync(absoluteDirectory, { withFileTypes: true })) {
++      const relative = path.posix.join(relativeDirectory, entry.name);
++      if (entry.isDirectory()) {
++        if (['node_modules', '.next', 'build', 'coverage', 'lane-evidence'].includes(entry.name)) continue;
++        walk(relative);
++      } else if (entry.isFile() && isExecutableCapableNonCode(path.join(root, relative), entry.name)) {
++        results.push(relative);
++      }
++    }
++  }
++  for (const scanRoot of scanRoots) walk(scanRoot);
++  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
++    if (entry.isFile() && isExecutableCapableNonCode(path.join(root, entry.name), entry.name)) results.push(entry.name);
++  }
++  return [...new Set(results)].sort();
++}
++
++function filterAllowlistedFindings(file: string, fileFindings: EvidenceDependencyFinding[], sourceText: string): EvidenceDependencyFinding[] {
++  if (!CERTIFICATION_EVIDENCE_CONSUMERS.has(file)) return fileFindings;
++  const lines = sourceText.split(/\r?\n/);
++  const opaqueAllowance = CERTIFICATION_OPAQUE_INPUT_ALLOWANCES.get(file);
++  const sourceSha256 = crypto.createHash('sha256').update(sourceText).digest('hex');
++  const opaqueAllowances = opaqueAllowance && (!opaqueAllowance.reviewedSha256 || opaqueAllowance.reviewedSha256 === sourceSha256) ? opaqueAllowance.patterns : [];
++  return fileFindings.filter((finding) => {
++    if (finding.kind === 'evidence-opaque-input') {
++      const lineText = lines[finding.line - 1] ?? '';
++      return !opaqueAllowances.some((allowance) => allowance.test(lineText));
++    }
++    if (CERTIFICATION_EVIDENCE_CONSUMERS_ALLOW_DIRECT_LITERALS.has(file)) return false;
++    return true;
++  });
++}
++
+ export function scanTreeForEvidenceDependencies(root: string): EvidenceDependencyFinding[] {
+   const findings: EvidenceDependencyFinding[] = [];
+   for (const file of listSourceFiles(root)) {
+-    if (CERTIFICATION_EVIDENCE_CONSUMERS.has(file)) continue;
+-    findings.push(...scanSourceForEvidenceDependencies(file, fs.readFileSync(path.join(root, file), 'utf8')));
++    const sourceText = fs.readFileSync(path.join(root, file), 'utf8');
++    findings.push(...filterAllowlistedFindings(file, scanSourceForEvidenceDependencies(file, sourceText), sourceText));
++  }
++  for (const file of listNonCodeFiles(root)) {
++    const sourceText = fs.readFileSync(path.join(root, file), 'utf8');
++    findings.push(...filterAllowlistedFindings(file, scanNonCodeForEvidenceDependencies(file, sourceText), sourceText));
+   }
++  findings.push(...scanCrossFileValidationInputs(root, listSourceFiles(root)));
+   return findings;
+ }
+ 
+ function main(): void {
+   const findings = scanTreeForEvidenceDependencies(process.cwd());
+   const result = {
+-    schema: 'product-evidence-dependency-scan/v2',
++    schema: 'product-evidence-dependency-scan/v14',
+     findingCount: findings.length,
+     findings,
+-    allowlistedCertificationConsumers: [...CERTIFICATION_EVIDENCE_CONSUMERS.entries()].map(([file, justification]) => ({ file, justification }))
++    allowlistedCertificationConsumers: [...CERTIFICATION_EVIDENCE_CONSUMERS.entries()].map(([file, justification]) => ({ file, justification, opaqueInputAllowanceCount: CERTIFICATION_OPAQUE_INPUT_ALLOWANCES.get(file)?.patterns.length ?? 0, reviewedSha256: CERTIFICATION_OPAQUE_INPUT_ALLOWANCES.get(file)?.reviewedSha256 ?? null }))
+   };
+   console.log(JSON.stringify(result, null, 2));
+   if (findings.length > 0) process.exit(1);
+diff --git a/scripts/validation-witness.mjs b/scripts/validation-witness.mjs
+index 73b449e3..53aab512 100644
+--- a/scripts/validation-witness.mjs
++++ b/scripts/validation-witness.mjs
+@@ -6,15 +6,18 @@
+ //   6. hygiene-automation scope statement (caller-supplied)
+ // Usage:
+ //   node scripts/validation-witness.mjs --host 127.0.0.1 --port 5433 --user lpos \
+-//     --logfile C:\path\to\instance.log --start "2026-12-16 20:24:31" --end "2026-12-16 21:32:02" \
++//     --logfile /path/to/instance.log --start "2026-12-16 20:24:31" --end "2026-12-16 21:32:02" \
+ //     --run-label edge1-scale-remeasure --hygiene-scope "no hygiene automation on this instance; manual cleanup only" \
+ //     --out lane-evidence/metric/witness-edge1-scale.json
+ // Timestamps are interpreted in the logfile's own format (YYYY-MM-DD HH:MM:SS). Verdicts:
+ //   interference-free        — log covers the full window, zero interference signatures
+ //   interference-detected    — one or more signatures matched inside the window (run is inconclusive)
+ //   inconclusive-log-gap     — log does not cover the whole window (cannot attest)
+-import { readFileSync, writeFileSync } from 'node:fs';
++import { existsSync, linkSync, lstatSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+ import { execFileSync } from 'node:child_process';
++import { createHash, randomUUID } from 'node:crypto';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
+ 
+ const args = new Map();
+ for (let i = 2; i < process.argv.length; i += 1) {
+@@ -24,9 +27,78 @@ for (let i = 2; i < process.argv.length; i += 1) {
+ const need = ['host', 'port', 'user', 'logfile', 'start', 'end', 'run-label', 'hygiene-scope', 'out'];
+ for (const k of need) if (!args.get(k)) { console.error(`missing --${k}`); process.exit(2); }
+ 
+-const psql = args.get('psql-bin') || process.env.PSQL_BIN || 'psql';
++const childEnv = { PATH: process.env.PATH || '' };
++for (const key of ['HOME', 'USERPROFILE', 'PGPASSFILE', 'PGPASSWORD', 'PGSSLMODE', 'PGCONNECT_TIMEOUT']) {
++  if (process.env[key]) childEnv[key] = process.env[key];
++}
++if (!childEnv.PATH) {
++  console.error('refusal: PATH is required to resolve psql executable identity');
++  process.exit(2);
++}
++
++function resolveExecutable(name) {
++  const extensions = process.platform === 'win32' ? (process.env.PATHEXT || '.EXE;.BAT;.CMD').split(';') : [''];
++  for (const directory of childEnv.PATH.split(path.delimiter).filter(Boolean)) {
++    for (const extension of extensions) {
++      const candidate = path.resolve(directory, name + extension);
++      if (existsSync(candidate)) return candidate;
++    }
++  }
++  return null;
++}
++
++const psql = resolveExecutable('psql');
++if (!psql) {
++  console.error('refusal: psql executable not resolvable from explicit child PATH');
++  process.exit(2);
++}
++const psqlBytes = readFileSync(psql);
++const executableWitness = {
++  requested: 'psql',
++  resolvedPath: psql,
++  sha256: createHash('sha256').update(psqlBytes).digest('hex'),
++  byteLength: psqlBytes.byteLength,
++  version: execFileSync(psql, ['--version'], { encoding: 'utf8', env: childEnv }).trim()
++};
++const generatorPath = fileURLToPath(import.meta.url);
++const generatorBytes = readFileSync(generatorPath);
++const generatorWitness = {
++  path: 'scripts/validation-witness.mjs',
++  sha256: createHash('sha256').update(generatorBytes).digest('hex'),
++  byteLength: generatorBytes.byteLength
++};
++
++const repoRoot = process.cwd();
++const evidenceRoot = path.resolve(repoRoot, 'lane-evidence', 'metric');
++const outputPath = path.resolve(repoRoot, args.get('out'));
++const markdownOutputPath = outputPath.replace(/\.json$/, '.noncanonical.md');
++if (!outputPath.startsWith(evidenceRoot + path.sep) || !outputPath.endsWith('.json')) {
++  console.error('refusal: --out must be a lane-evidence/metric/*.json path contained in the witness evidence root');
++  process.exit(2);
++}
++const outputParent = path.dirname(outputPath);
++if (!existsSync(outputParent)) {
++  console.error('refusal: output parent must already exist so its realpath can be attested');
++  process.exit(2);
++}
++try {
++  const evidenceRootReal = realpathSync(evidenceRoot);
++  const outputParentReal = realpathSync(outputParent);
++  if (lstatSync(outputParent).isSymbolicLink() || outputParentReal !== outputParent || !(outputParentReal === evidenceRootReal || outputParentReal.startsWith(evidenceRootReal + path.sep))) {
++    console.error('refusal: output parent realpath escapes the witness evidence root or traverses a symlink');
++    process.exit(2);
++  }
++} catch (error) {
++  console.error(`refusal: output parent realpath cannot be resolved: ${error instanceof Error ? error.message : 'unknown'}`);
++  process.exit(2);
++}
++if (existsSync(outputPath) || existsSync(markdownOutputPath)) {
++  console.error('refusal: output path already exists; overwrite/merge of witness evidence is prohibited');
++  process.exit(2);
++}
++
+ function sql(db, q) {
+-  return execFileSync(psql, ['-h', args.get('host'), '-p', args.get('port'), '-U', args.get('user'), '-d', db, '-tAc', q], { encoding: 'utf8', env: process.env }).trim();
++  return execFileSync(psql, ['-h', args.get('host'), '-p', args.get('port'), '-U', args.get('user'), '-d', db, '-tAc', q], { encoding: 'utf8', env: childEnv }).trim();
+ }
+ 
+ // interference signatures per pluto doctrine: administrative termination, cancellation,
+@@ -40,7 +112,8 @@ const SIGNATURES = [
+   { id: 'dropped-db-connect', re: /FATAL:  database \d+ does not exist/, severity: 'environment-disturbance' }
+ ];
+ 
+-const logLines = readFileSync(args.get('logfile'), 'utf8').split(/\r?\n/);
++const logBytes = readFileSync(args.get('logfile'));
++const logLines = logBytes.toString('utf8').split(/\r?\n/);
+ const tsRe = /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\.\d+ (\w+) \[(\d+)\] (\w+):\s*(.*)$/;
+ const start = new Date(args.get('start').replace(' ', 'T'));
+ const end = new Date(args.get('end').replace(' ', 'T'));
+@@ -73,6 +146,31 @@ else verdict = 'interference-free';
+ const witness = {
+   run_label: args.get('run-label'),
+   generated_at: new Date().toISOString(),
++  provenance: {
++    schema: 'validation-witness-provenance/v1',
++    generator: generatorWitness,
++    executable: executableWitness,
++    childEnvironmentKeys: Object.keys(childEnv).sort(),
++    output: {
++      root: evidenceRoot,
++      path: outputPath,
++      containedInRoot: true,
++      overwriteProhibited: true,
++      canonicalJsonWrittenLast: true,
++      markdownIsNoncanonicalDebris: true
++    },
++    inputs: {
++      host: args.get('host'),
++      port: args.get('port'),
++      user: args.get('user'),
++      logfile: args.get('logfile'),
++      logfileSha256: createHash('sha256').update(logBytes).digest('hex'),
++      logfileByteLength: logBytes.byteLength,
++      start: args.get('start'),
++      end: args.get('end'),
++      hygieneScope: args.get('hygiene-scope')
++    }
++  },
+   instance: {
+     host: args.get('host'), port: args.get('port'),
+     version: sql('postgres', 'select version()').split(' ').slice(0, 2).join(' '),
+@@ -91,7 +189,6 @@ const witness = {
+   verdict
+ };
+ 
+-writeFileSync(args.get('out'), JSON.stringify(witness, null, 2) + '\n');
+ const md = [
+   `# validation witness — ${witness.run_label}`,
+   ``,
+@@ -104,6 +201,25 @@ const md = [
+   `hygiene scope: ${witness.hygiene_scope}`,
+   ``
+ ].join('\n');
+-writeFileSync(args.get('out').replace(/\.json$/, '.md'), md);
+-console.log(`witness verdict: ${verdict} — events: ${events.length} — written to ${args.get('out')}`);
++const jsonTemp = `${outputPath}.tmp-${process.pid}-${randomUUID()}`;
++const mdTemp = `${markdownOutputPath}.tmp-${process.pid}-${randomUUID()}`;
++const publishedTargets = [];
++function publishNoReplace(tempPath, targetPath) {
++  linkSync(tempPath, targetPath);
++  publishedTargets.push(targetPath);
++  rmSync(tempPath, { force: true });
++}
++try {
++  writeFileSync(jsonTemp, JSON.stringify(witness, null, 2) + '\n');
++  writeFileSync(mdTemp, md);
++  publishNoReplace(mdTemp, markdownOutputPath);
++  publishNoReplace(jsonTemp, outputPath);
++} catch (error) {
++  for (const file of [jsonTemp, mdTemp, ...publishedTargets]) {
++    try { if (existsSync(file)) rmSync(file); } catch { /* best-effort cleanup */ }
++  }
++  console.error(`refusal: atomic witness emission failed: ${error instanceof Error ? error.message : 'unknown'}`);
++  process.exit(2);
++}
++console.log(`witness verdict: ${verdict} — events: ${events.length} — written to ${outputPath}`);
+ process.exit(verdict === 'interference-detected' ? 1 : 0);
+diff --git a/tests/unit/evidence-dependency-scan.test.ts b/tests/unit/evidence-dependency-scan.test.ts
+index 4e3f388a..eb962070 100644
+--- a/tests/unit/evidence-dependency-scan.test.ts
++++ b/tests/unit/evidence-dependency-scan.test.ts
+@@ -1,5 +1,8 @@
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { scanSourceForEvidenceDependencies } from '../../scripts/evidence-dependency-scan';
++import { CERTIFICATION_EVIDENCE_CONSUMERS, scanNonCodeForEvidenceDependencies, scanSourceForEvidenceDependencies, scanTreeForEvidenceDependencies } from '../../scripts/evidence-dependency-scan';
+ 
+ describe('evidence dependency scanner', () => {
+   it('positive control: product-owned fixture reads and synthetic evidence strings are not dependencies', () => {
+@@ -147,4 +150,274 @@ describe('evidence dependency scanner', () => {
+     const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+     expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(1);
+   });
++
++  it('negative: shell, workflow, and package executable surfaces fail closed on lane-evidence literals', () => {
++    const shell = scanNonCodeForEvidenceDependencies('deploy/scripts/example.sh', '# comment mentioning lane-evidence/ignored\n cat lane-evidence/release-tester/probes.json\n');
++    const workflow = scanNonCodeForEvidenceDependencies('.github/workflows/example.yml', 'steps:\n  - run: cat lane-evidence/release-tester/probes.json\n');
++    const packageJson = scanNonCodeForEvidenceDependencies('package.json', '{"scripts":{"bad":"cat lane-evidence/release-tester/probes.json"}}');
++    expect(shell).toHaveLength(1);
++    expect(workflow).toHaveLength(1);
++    expect(packageJson).toHaveLength(1);
++    expect([...shell, ...workflow, ...packageJson].every((finding) => finding.kind === 'evidence-noncode-reference')).toBe(true);
++  });
++
++  it('negative: opaque environment-selected evidence input fails closed in validation surfaces', () => {
++    const source = `
++      const artifactPath = process.env.EVIDENCE_ARTIFACT_PATH;
++      readFileSync(artifactPath, 'utf8');
++    `;
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', source);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('positive control: opaque runtime and parameter paths are not automatic evidence dependencies', () => {
++    const runtime = scanSourceForEvidenceDependencies('lib/runtime-example.ts', `
++      const artifactPath = process.env.RUNTIME_DATA_PATH;
++      readFileSync(artifactPath, 'utf8');
++    `);
++    const parameter = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      function loadArtifact(artifactPath: string) {
++        return readFileSync(artifactPath, 'utf8');
++      }
++    `);
++    expect(runtime).toEqual([]);
++    expect(parameter).toEqual([]);
++  });
++
++  it('negative: environment input passed through a validation helper parameter fails closed', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      function loadArtifact(artifactPath: string) {
++        return readFileSync(artifactPath, 'utf8');
++      }
++      const selectedPath = process.env.EVIDENCE_ARTIFACT_PATH;
++      loadArtifact(selectedPath);
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('positive control: declared certification consumers have explicit input-boundary justifications', () => {
++    for (const file of [
++      'scripts/integrated-validation-collect.ts',
++      'scripts/validate-integrated-validation-pack.ts',
++      'tests/helpers/v5-golden-fixtures.ts',
++      'scripts/ci-heavy-gate.py',
++      '.github/workflows/evidence-scan.yml'
++    ]) {
++      expect(CERTIFICATION_EVIDENCE_CONSUMERS.get(file)).toMatch(/certification|evidence|validation|fixture|orchestration/i);
++    }
++  });
++
++
++  it('negative: environment input through a same-file function alias fails closed', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      function loadArtifact(artifactPath: string) {
++        return readFileSync(artifactPath, 'utf8');
++      }
++      const run = loadArtifact;
++      run(process.env.EVIDENCE_ARTIFACT_PATH);
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('negative: destructured process.env input fails closed', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      const { EVIDENCE_ARTIFACT_PATH: artifactPath } = process.env;
++      readFileSync(artifactPath, 'utf8');
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++
++  it('negative: destructured process env/argv namespace input fails closed', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      const { env } = process;
++      readFileSync(env.EVIDENCE_ARTIFACT_PATH, 'utf8');
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('negative: exported validation helper parameters fail closed as cross-file inputs', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      export function loadArtifact(artifactPath: string) {
++        return readFileSync(artifactPath, 'utf8');
++      }
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('negative: allowlisted certification consumers are not whole-file bypasses for undeclared literals', () => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evidence-scan-tree-'));
++    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-gate-c-scan.ts'), `
++      import { readFileSync } from 'node:fs';
++      readFileSync('lane-evidence/release-tester/probes.json', 'utf8');
++    `);
++    const findings = scanTreeForEvidenceDependencies(root);
++    expect(findings.some((finding) => finding.file === 'scripts/validate-gate-c-scan.ts' && finding.kind === 'evidence-filesystem-read')).toBe(true);
++  });
++
++  it('negative: extensionless executables, canonical build files, and concatenated shell segments fail closed', () => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evidence-scan-tree-'));
++    fs.mkdirSync(path.join(root, 'deploy'), { recursive: true });
++    const runner = path.join(root, 'deploy', 'runner');
++    fs.writeFileSync(runner, '#!/bin/sh\ncat lane-evidence/release-tester/probes.json\n');
++    fs.chmodSync(runner, 0o755);
++    fs.writeFileSync(path.join(root, 'Makefile'), 'bad:\n\tcat lane-evidence/release-tester/probes.json\n');
++    fs.writeFileSync(path.join(root, 'deploy', 'concat.sh'), '#!/bin/sh\ncat lane-""evidence/release-tester/probes.json\ncat lane-"${empty}"evidence/release-tester/probes.json\n');
++    const findings = scanTreeForEvidenceDependencies(root);
++    expect(findings.filter((finding) => finding.file === 'deploy/runner' && finding.kind === 'evidence-noncode-reference')).toHaveLength(1);
++    expect(findings.filter((finding) => finding.file === 'Makefile' && finding.kind === 'evidence-noncode-reference')).toHaveLength(1);
++    expect(findings.filter((finding) => finding.file === 'deploy/concat.sh' && finding.kind === 'evidence-noncode-reference')).toHaveLength(2);
++  });
++
++
++  it('negative: neutral-file cross-file validation helpers fail closed through reachability', () => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evidence-scan-tree-'));
++    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
++    fs.writeFileSync(path.join(root, 'scripts', 'helper.ts'), `
++      export function load(artifactPath: string) {
++        return readFileSync(artifactPath, 'utf8');
++      }
++    `);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `
++      import { load } from './helper';
++      load(process.env.EVIDENCE_ARTIFACT_PATH);
++    `);
++    const findings = scanTreeForEvidenceDependencies(root);
++    expect(findings.some((finding) => finding.file === 'scripts/validate-main.ts' && finding.kind === 'evidence-opaque-input')).toBe(true);
++  });
++
++  it('negative: export lists, default exports, exported aliases, re-exports, and namespaces remain in scope', () => {
++    for (const source of [
++      `function load(p:string){readFileSync(p,'utf8')} export { load };`,
++      `function load(p:string){readFileSync(p,'utf8')} export default load;`,
++      `function load(p:string){readFileSync(p,'utf8')} const run=load; export { run };`
++    ]) {
++      expect(scanSourceForEvidenceDependencies('scripts/validate-helper.ts', source).map((finding) => finding.kind)).toContain('evidence-opaque-input');
++    }
++
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evidence-scan-tree-'));
++    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
++    fs.writeFileSync(path.join(root, 'scripts', 'helper.ts'), `function load(p:string){readFileSync(p,'utf8')} export { load };`);
++    fs.writeFileSync(path.join(root, 'scripts', 'middle.ts'), `export { load } from './helper';`);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `import * as middle from './middle'; middle.load(process.env.EVIDENCE_ARTIFACT_PATH);`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++  });
++
++  it('negative: bracket, globalThis, spread, and argv-binding environment access forms fail closed', () => {
++    for (const source of [
++      `const p=process['env']['EVIDENCE']; readFileSync(p,'utf8');`,
++      `const p=globalThis.process.env.EVIDENCE; readFileSync(p,'utf8');`,
++      `const env={...process.env}; readFileSync(env.EVIDENCE,'utf8');`,
++      `const [,,p]=process.argv; readFileSync(p,'utf8');`
++    ]) {
++      expect(scanSourceForEvidenceDependencies('scripts/validate-example.ts', source).map((finding) => finding.kind)).toContain('evidence-opaque-input');
++    }
++  });
++
++  it('negative: shell continuation, shell variables, make variables, YAML folding, and split dynamic segments fail closed', () => {
++    for (const source of [
++      'cat lane-\\\nevidence/release-tester/probes.json\n',
++      'E=evidence\ncat lane-$E/release-tester/probes.json\n',
++      'E=evidence\ncat lane-$(E)/release-tester/probes.json\n',
++      'run: >-\n  cat lane-\n  evidence/release-tester/probes.json\n',
++      'A=lane-\nB=evidence\ncat $A$B/release-tester/probes.json\n'
++    ]) {
++      expect(scanNonCodeForEvidenceDependencies('deploy/example.sh', source).length).toBeGreaterThan(0);
++    }
++    expect(scanNonCodeForEvidenceDependencies('deploy/example.sh', 'E=artifact\ncat tests/fixtures/$E.json\n')).toEqual([]);
++  });
++
++  it('negative: undeclared opaque input inside a registered consumer is not suppressed', () => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evidence-scan-tree-'));
++    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-gate-c-scan.ts'), `
++      readFileSync(process.env.UNRELATED_ARTIFACT_PATH || '', 'utf8');
++    `);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++  });
++
++  it('negative: transitive local helper chains propagate cross-file I/O reachability', () => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evidence-scan-tree-'));
++    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
++    fs.writeFileSync(path.join(root, 'scripts', 'helper.ts'), `
++      function inner(x: string) { readFileSync(x, 'utf8'); }
++      export function load(p: string) { return inner(p); }
++    `);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `
++      import { load } from './helper';
++      load(process.env.EVIDENCE_ARTIFACT_PATH);
++    `);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.file === 'scripts/validate-main.ts' && finding.kind === 'evidence-opaque-input')).toBe(true);
++  });
++
++  it('negative: unresolved dynamic lane/evidence-adjacent shell construction fails closed without prohibiting ordinary lane metadata', () => {
++    for (const source of [
++      'cat lane-$EVIDENCE_SEGMENT/probe.json\n',
++      "cat lane-$'\\x65'vidence/probe.json\n"
++    ]) {
++      expect(scanNonCodeForEvidenceDependencies('deploy/example.sh', source).length).toBeGreaterThan(0);
++    }
++    expect(scanNonCodeForEvidenceDependencies('deploy/example.sh', 'echo lane-count=$COUNT\n')).toEqual([]);
++  });
++
++  it('negative: dynamic local imports, process aliases, nested destructuring, and constant-folded split evidence paths fail closed', () => {
++    for (const source of [
++      `const proc=process; const env=proc.env; readFileSync(env.X,'utf8');`,
++      `const { env: { X } } = process; readFileSync(X,'utf8');`,
++      `function consume(p:any){ const env=p.env; readFileSync(env.X,'utf8') } consume(process);`,
++      `function environment(){return process.env}; const env=environment(); readFileSync(env.X,'utf8');`,
++      `readFileSync('lane-' + 'evidence/release-tester/probes.json','utf8');`,
++      `const a='lane-'; const b='evidence/release-tester/probes.json'; readFileSync(a+b,'utf8');`,
++      `readFileSync(['lane','evidence'].join('-') + '/release-tester/probes.json','utf8');`,
++      `const parts=['lane','evidence']; readFileSync(parts.join('-') + '/release-tester/probes.json','utf8');`,
++      `function consume(wrapper:any){ readFileSync(wrapper.p.env.X,'utf8') } consume({p:process});`,
++      `function consume(wrapper:any){ readFileSync(wrapper[0].env.X,'utf8') } consume([process]);`,
++      `function consume(wrapper:any){ readFileSync(wrapper().env.X,'utf8') } consume(()=>process);`,
++      `function consume({p}:any){ readFileSync(p.env.X,'utf8') } consume({p:process});`,
++      `class Consumer { private p:any; constructor(p:any){this.p=p} run(){readFileSync(this.p.env.X,'utf8')} } new Consumer(process).run();`,
++      `class Consumer { constructor(private readonly p:any) {} run(){readFileSync(this.p.env.X,'utf8')} } new Consumer(process).run();`,
++      `class Consumer { p:any; run(){readFileSync(this.p.env.X,'utf8')} } const consumer=new Consumer(); consumer.p=process; consumer.run();`,
++      `const env = new Map(Object.entries(process.env)); readFileSync(env.get('EVIDENCE_ARTIFACT_PATH'),'utf8');`,
++      `class Consumer { p:any; run(){readFileSync((this.p as any)['en'+'v'].X,'utf8')} } const consumer=new Consumer(); consumer.p=process; consumer.run();`,
++      `const env = consumer.p['en' + 'v']; readFileSync(env.EVIDENCE_ARTIFACT_PATH,'utf8');`,
++      `const env = Reflect.get(process, 'env'); readFileSync(env.EVIDENCE_ARTIFACT_PATH,'utf8');`,
++      `const env = Object.getOwnPropertyDescriptor(process, 'env')?.value; readFileSync(env.EVIDENCE_ARTIFACT_PATH,'utf8');`,
++      `class Consumer { p:any; run(){readFileSync((this.p as any)[envKey()].X,'utf8')} } function envKey(){return 'env'} const consumer=new Consumer(); consumer.p=process; consumer.run();`
++    ]) {
++      expect(scanSourceForEvidenceDependencies('scripts/validate-example.ts', source).length).toBeGreaterThan(0);
++    }
++
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evidence-scan-tree-'));
++    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
++    fs.writeFileSync(path.join(root, 'scripts', 'zzv6helper.ts'), `export function loadArtifact(p:string){readFileSync(p,'utf8')}`);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `async function main(){const helper=await import('./zzv6helper'); helper.loadArtifact(process.env.X)}`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `async function main(){(await import('./zzv6helper')).loadArtifact(process.env.X)}`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `declare const name:string; async function main(){const helper=await import(name); helper.loadArtifact(process.env.X)}`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `import('./zzv6helper').then(h=>h.loadArtifact(process.env.X))`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `async function main(){const pending=import('./zzv6helper'); const h=await pending; h.loadArtifact(process.env.X)}`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `import('./zzv6helper').then(({ loadArtifact }) => loadArtifact(process.env.X))`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `import('./zzv6helper').then((helper) => Promise.resolve(helper)).then((helper) => helper.loadArtifact(process.env.X))`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++  });
++
++  it('positive control: child-process options env objects are not misclassified as path inputs', () => {
++    expect(scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      execFileSync('psql', ['--version'], { encoding: 'utf8', env: process.env });
++    `)).toEqual([]);
++  });
++
++  it('positive control: RegExp exec is not confused with child-process exec', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      const match = /^x/.exec(value);
++    `);
++    expect(findings).toEqual([]);
++  });
++
+ });

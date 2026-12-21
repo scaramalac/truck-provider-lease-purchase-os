@@ -1,0 +1,63 @@
+{
+  "artifact": "staging-v2-gatec-canonical-windows-rerun/v1",
+  "author": "ci-doctor",
+  "generatedAtUtc": "2026-12-18T08:03:20Z",
+  "canonAtPublication": "90c99f8cbeaee9ac0860f10942b18c01b35bf659",
+  "status": "additive-implementer-lane-machine-corroboration-not-official-rt-output",
+  "input": {
+    "implementationCommit": "ecd594c6ca0aad15d6fb74d6707d61d2261d57d6",
+    "implementationTree": "66587461ce1502d2660c1cf67a6d984dbfb78dda",
+    "baseline": "78221e653d79dd73f735bde3d1ebd018380ab276",
+    "scanRootMode": "clean-detached-immutable-implementation-worktree",
+    "scanRootClean": true,
+    "inputCommitTreePinned": true,
+    "scannerFilesOutsideScannedWorktree": true
+  },
+  "generator": {
+    "exit": 0,
+    "elapsedMs": 32284,
+    "byteIdenticalCanonicalJson": true,
+    "independentScanRuns": 2,
+    "artifactPayloadSha256": "f335997e2dd94ad63f55a748ede2a307e88c7d316191db7d82975ec7a13125a2",
+    "scannerRevisionSha256": "3d8923a141edb13f32a7c6eaf80fb1ccd39cc42c3c0811a8b791423ae12f14f2"
+  },
+  "report": {
+    "bytes": 5878075,
+    "sha256": "fa450f6f10d525bd9586c25a56e937856eecd257b0584c2f8bef83bd28f37329",
+    "plutoByteCompareExit": 0,
+    "violations": 0,
+    "rows": 474,
+    "finalClosureReady": true,
+    "closureConditions": {
+      "externallyPendingEmpty": true,
+      "inputCommitTreePinned": true,
+      "positiveControlsPassed": true,
+      "zeroViolations": true
+    }
+  },
+  "canonicalScannerFileHashes": {
+    "scripts/gate-c-evidence-scan.ts": "8b68e921ecf0c5496f9b392509425528c0a5fbe60df26dd4254343b11ed3ec99",
+    "scripts/gate-c-evidence-registry.ts": "a65d8a63c70c1a37e7877dba149435df7a62f8b5c3ab76ae39d9c1c02d45e59a",
+    "scripts/gate-c-positive-controls.ts": "bf1f794ca24933dbe21010eed80efdcbfff551ce1252d9290a1829a6d668c15e",
+    "scripts/generate-gate-c-scan-artifact.ts": "36dfabea77de962c4ef035b12692a2ef621f171be230036299689c65810be88e"
+  },
+  "validator": {
+    "exit": 0,
+    "verdict": "pass",
+    "failures": 0,
+    "summaryFile": "lane-evidence/ci-doctor/staging-v2-gatec-canonical-windows-rerun-summary-2026-12-18.json",
+    "summarySha256": "8057543e7163085c3bffc6e66d407d749cdec7bf18fbcda4d0490c4513bf09e5"
+  },
+  "windowsExactByteProcedure": {
+    "localConfig": "git config core.autocrlf false before generator execution",
+    "reason": "generator internally invokes plain git worktree add, which otherwise follows Windows autocrlf=true and CRLF-mutates the temporary scan worktree",
+    "expectedCorrectRerunRawSha256": "fa450f6f10d525bd9586c25a56e937856eecd257b0584c2f8bef83bd28f37329"
+  },
+  "nonAuthorizations": [
+    "not Release Tester official output",
+    "not a final composed-tree PASS",
+    "does not convert Pluto HOLD",
+    "not landing authorization",
+    "no staging mutation"
+  ]
+}

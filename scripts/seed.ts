@@ -1,12 +1,12 @@
 import './load-env';
-import { migrationDatabaseUrl } from './migration-env';
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
-import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from './fixture-db';
 import { getEnv } from '@/lib/env';
 import { importLegalPackage } from '@/lib/legal-package';
 import { seedPerformanceFleet } from './performance-seed';
 import { syncLegalWorkflowChecklist } from '@/lib/legal-workflow/persistence';
+import { allocateDirectPaymentToInstallments } from '@/lib/lifecycle/purchase-payment-allocation';
 
 const roles = [
   ['company_owner', 'Company owner'],
@@ -35,21 +35,22 @@ const permissions = [
   'litigation_hold.manage', 'users.manage', 'users.assign_privileged', 'integrations.manage', 'audit.read_scoped', 'reports.export_scoped',
   'documents.read', 'documents.write', 'documents.download', 'decisions.manage', 'decisions.legal_resolve', 'launch_gate.read', 'launch_gate.approve_business',
   'launch_gate.approve_financial', 'launch_gate.approve_legal', 'launch_gate.approve_technical',
-  'ledger.prepare', 'ledger.approve', 'ledger.post', 'ancillary.read', 'ancillary.manage', 'performance.read', 'performance.analytics.read', 'performance.manage', 'performance.coach', 'performance.dispute.review', 'performance.read_self', 'performance.screening.review',
-  'legal.workflow.read', 'legal.workflow.manage', 'legal.signature.manage', 'legal.evidence.read', 'legal.workflow.read_self'
+  'ledger.prepare', 'ledger.approve', 'ledger.post', 'ancillary.read', 'ancillary.manage', 'ancillary.consent.prepare', 'ancillary.consent.review', 'ancillary.consent.approve', 'ancillary.consent.verify', 'ancillary.consent.reconcile', 'ancillary.consent.correct', 'performance.read', 'performance.analytics.read', 'performance.manage', 'performance.coach', 'performance.dispute.review', 'performance.read_self', 'performance.screening.review',
+  'legal.workflow.read', 'legal.workflow.manage', 'legal.signature.manage', 'legal.evidence.read', 'legal.workflow.read_self',
+  'financial.approval.prepare', 'financial.approval.review', 'financial.approval.approve'
 ] as const;
 
 const rolePermissionMap: Record<string, string[]> = {
   company_owner: [...permissions],
-  executive_management: ['decisions.manage','ancillary.read','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','legal.workflow.read','legal.workflow.manage','legal.signature.manage','legal.evidence.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
-  financial_controller: ['performance.analytics.read','ancillary.read','ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
-  accounting: ['ancillary.read','ancillary.manage','ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','settlement.post','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
-  compliance: ['ancillary.read','ancillary.manage','decisions.manage','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','legal.workflow.read','legal.workflow.manage','legal.signature.manage','legal.evidence.read','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
+  executive_management: ['decisions.manage','ancillary.read','ancillary.consent.approve','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','legal.workflow.read','legal.workflow.manage','legal.signature.manage','legal.evidence.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  financial_controller: ['performance.analytics.read','ancillary.read','ancillary.consent.approve','ancillary.consent.correct','financial.approval.prepare','financial.approval.review','financial.approval.approve','ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
+  accounting: ['ancillary.read','ancillary.manage','financial.approval.prepare','financial.approval.review','ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','settlement.post','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
+  compliance: ['ancillary.read','ancillary.manage','ancillary.consent.prepare','ancillary.consent.review','ancillary.consent.reconcile','ancillary.consent.correct','decisions.manage','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','legal.workflow.read','legal.workflow.manage','legal.signature.manage','legal.evidence.read','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
   legal_counsel: ['decisions.manage','decisions.legal_resolve','contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','legal.workflow.read','legal.evidence.read','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
   dispatcher: ['contractor.read','equipment.read','performance.read'],
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
   equipment_management: ['performance.read','ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
-  independent_auditor: ['performance.read','performance.analytics.read','legal.workflow.read','legal.evidence.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  independent_auditor: ['performance.read','ancillary.read','ancillary.consent.verify','performance.analytics.read','legal.workflow.read','legal.evidence.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
   contractor: ['performance.read_self','legal.workflow.read_self','ancillary.elect_self','contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
   system_administrator: ['users.manage','integrations.manage','launch_gate.read','launch_gate.approve_technical']
 };
@@ -60,14 +61,13 @@ function sha256(value: unknown) {
 
 async function main() {
   if (getEnv().APP_ENV === 'production') throw new Error('Synthetic seed cannot run in production');
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     for (const [code, name] of roles) {
       await db.query('insert into roles(code,name) values($1,$2) on conflict(code) do update set name=excluded.name', [code, name]);
     }
     for (const code of permissions) {
       await db.query('insert into permissions(code,description) values($1,$2) on conflict(code) do nothing', [code, code.replaceAll('.', ' / ')]);
     }
-    await db.query('delete from role_permissions');
     for (const [role, codes] of Object.entries(rolePermissionMap)) {
       for (const permission of codes) {
         await db.query('insert into role_permissions(role_code,permission_code) values($1,$2) on conflict do nothing', [role, permission]);
@@ -104,7 +104,7 @@ async function main() {
     const passwordHash = await bcrypt.hash(ownerPassword, 12);
     const owner = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required)
-       values('info@truckprovider.com','Vlad Ursu',$1,'active',true)
+       values('synthetic.owner@example.invalid','Vlad Ursu',$1,'active',true)
        on conflict(email) do update set password_hash=excluded.password_hash, status='active', mfa_required=true
        returning id`, [passwordHash]
     );
@@ -204,10 +204,10 @@ async function main() {
             activation_status: 'insurer_counsel_and_insurance_licensing_review_required'
           },
           indiana_relocation: {
+            not_used: true, not_used_reason: 'Illinois is permanent under the owner decision; Indiana relocation machinery is retained but inactive',
             illinois_and_indiana_records_must_be_effective_dated: true,
             address_change_alone_does_not_establish_eligibility_or_governing_law: true,
-            editable_insurance_savings_scenarios_percent: ['0','10','15','20','25','30','35','40'],
-            activation_status: 'actual_indiana_addresses_effective_dates_operations_filings_and_counsel_review_required'
+            editable_insurance_savings_scenarios_percent: [], activation_status: 'not_used_illinois_permanent_owner_decision'
           }
         },
         financial_rounding_rules_subject_to_accounting_approval: {
@@ -285,30 +285,20 @@ async function main() {
     ] as const;
     for (const [key,name,category,subtype,description,entityId,provider,inclusionKey,price,cost,government,billing,targetMargin,commissionPercent] of ancillaryServices) {
       const catalog = await db.query<{ id: string }>(
-        `insert into ancillary_service_catalog(organization_id,service_key,name,category,service_subtype,description,responsible_legal_entity_id,third_party_provider,inclusion_key,required_legal_approval,legal_approval_status,active,contractor_display_price_cents,contractor_display_billing_frequency,synthetic)
-         values($1,$2,$3,$4,$5,$6,$7,$8,$9,true,'pending',false,$10,$11,true)
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,service_subtype,description,responsible_legal_entity_id,third_party_provider,inclusion_key,required_legal_approval,legal_approval_status,active,contractor_display_price_cents,contractor_display_billing_frequency,revenue_classification,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,$8,$9,true,'pending',false,$10,$11,'commercial_revenue',true)
          on conflict(organization_id,service_key) do update set name=excluded.name,category=excluded.category,service_subtype=excluded.service_subtype,description=excluded.description,responsible_legal_entity_id=excluded.responsible_legal_entity_id,third_party_provider=excluded.third_party_provider,inclusion_key=excluded.inclusion_key,active=false,legal_approval_status='pending',contractor_display_price_cents=excluded.contractor_display_price_cents,contractor_display_billing_frequency=excluded.contractor_display_billing_frequency,updated_at=now() returning id`,
         [organizationId,key,name,category,subtype,description,entityId,provider,inclusionKey,price,billing]
       );
       const billingMode = billing as string;
       const pricingMode = targetMargin > 0 ? 'target_gross_margin' : commissionPercent > 0 ? 'authorized_percentage_commission' : billingMode === 'weekly' ? (category === 'equipment_rental' ? 'weekly_rental' : 'fixed_selling_price') : billingMode === 'per_transaction' ? 'per_transaction' : billingMode === 'per_mile' ? 'per_mile' : billingMode === 'usage' ? 'usage_based' : ['monthly','quarterly','annual'].includes(billingMode) ? 'subscription' : 'fixed_selling_price';
       const versionPayload = { key, price, cost, government, billing, targetMargin, commissionPercent, pricingMode, modelingOnly: true };
-      const termsSummary = 'Synthetic editable modeling assumption only; no legal approval or contractor charge activation is represented.';
-      const versionHash = sha256(versionPayload);
-      const updatedPriceVersion = await db.query(
-        `update ancillary_service_price_versions
-            set actual_cost_cents=$1,government_fee_cents=$2,premium_reimbursement_cents=0,contractor_price_cents=$3,target_gross_margin_percent=$4,authorized_compensation_percent=$5,pricing_mode=$6,billing_frequency=$7,terms_summary=$8,version_hash=$9
-          where organization_id=$10 and service_catalog_id=$11 and version=1
-          returning id`,
-        [cost,government,price,targetMargin,commissionPercent,pricingMode,billing,termsSummary,versionHash,organizationId,catalog.rows[0]!.id]
+      await db.query(
+        `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,target_gross_margin_percent,authorized_compensation_percent,pricing_mode,billing_frequency,participation_rate_percent,terms_summary,version_hash,approved_by,approved_at)
+         values($1,$2,1,date '2026-01-01','approved_for_modeling',$3,$4,0,$5,$6,$7,$8,$9,0,$10,$11,$12,now())
+         on conflict(organization_id,service_catalog_id,version) do update set actual_cost_cents=excluded.actual_cost_cents,government_fee_cents=excluded.government_fee_cents,premium_reimbursement_cents=excluded.premium_reimbursement_cents,contractor_price_cents=excluded.contractor_price_cents,target_gross_margin_percent=excluded.target_gross_margin_percent,authorized_compensation_percent=excluded.authorized_compensation_percent,pricing_mode=excluded.pricing_mode,billing_frequency=excluded.billing_frequency,terms_summary=excluded.terms_summary,version_hash=excluded.version_hash`,
+        [organizationId,catalog.rows[0]!.id,cost,government,price,targetMargin,commissionPercent,pricingMode,billing,'Synthetic editable modeling assumption only; no legal approval or contractor charge activation is represented.',sha256(versionPayload),ownerId]
       );
-      if (updatedPriceVersion.rowCount === 0) {
-        await db.query(
-          `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,target_gross_margin_percent,authorized_compensation_percent,pricing_mode,billing_frequency,participation_rate_percent,terms_summary,version_hash,approved_by,approved_at)
-           values($1,$2,1,date '2026-01-01','approved_for_modeling',$3,$4,0,$5,$6,$7,$8,$9,0,$10,$11,$12,now())`,
-          [organizationId,catalog.rows[0]!.id,cost,government,price,targetMargin,commissionPercent,pricingMode,billing,termsSummary,versionHash,ownerId]
-        );
-      }
     }
     const rentalItems = [
       ['tarps','RE-TARP-001','Steel tarp set',45000,60000],['chains_binders','RE-CHAIN-001','Chain and binder kit',30000,40000],['straps','RE-STRAP-001','Winch strap set',12000,18000],['dunnage','RE-DUNNAGE-001','Dunnage bundle',20000,25000],['edge_protectors','RE-EDGE-001','Edge protector set',8000,10000],['coil_racks','RE-COIL-001','Coil rack pair',35000,45000],['lumber_racks','RE-LUMBER-001','Lumber rack set',28000,36000],['load_securement','RE-SECURE-001','General load securement kit',50000,65000]
@@ -322,7 +312,7 @@ async function main() {
     }
 
     const legalImport = await importLegalPackage(db, organizationId, ownerId);
-    if (legalImport.templates !== 41) throw new Error(`expected 41 legal document templates, imported ${legalImport.templates}`);
+    if (legalImport.templates !== 49) throw new Error(`expected 49 legal document templates, imported ${legalImport.templates}`);
 
     const managementSelections = [
       ['MD-0001', 'Early payoff penalty', 'Zero prepayment penalty selected by management, subject to applicable counsel approval.', 'resolved'],
@@ -425,6 +415,31 @@ async function main() {
       await db.query(
         `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict do nothing`,
         [organizationId, contractors[0], contractorUserId]
+      );
+    }
+
+    const additionalPortalContractors = [
+      [2, 'Two'],
+      [3, 'Three'],
+      [4, 'Four']
+    ] as const;
+    for (const [index, ordinal] of additionalPortalContractors) {
+      const contractorId = contractors[index - 1];
+      if (!contractorId) throw new Error(`synthetic contractor ${index} seed failed`);
+      const portalUser = await db.query<{ id: string }>(
+        `insert into users(email,full_name,password_hash,status,mfa_required)
+         values($1,$2,$3,'active',false)
+         on conflict(email) do update set password_hash=excluded.password_hash,status='active',mfa_required=false
+         returning id`,
+        [`synthetic.contractor${index}@example.invalid`, `Synthetic Contractor ${ordinal}`, contractorPasswordHash]
+      );
+      const portalUserId = portalUser.rows[0]!.id;
+      await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, portalUserId]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
+        values($1,$2,'contractor','organization',$1) on conflict do nothing`, [organizationId, portalUserId]);
+      await db.query(
+        `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict do nothing`,
+        [organizationId, contractorId, portalUserId]
       );
     }
 
@@ -555,11 +570,25 @@ async function main() {
       }
       const paymentExists = await db.query(`select id from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2 and source_reference='synthetic-seed-week-1'`, [organizationId, scheduleId]);
       if (!paymentExists.rows[0]) {
-        await db.query(
-          `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference)
-           values($1,$2,current_date - interval '7 days',65000,64103,897,0,'synthetic-seed-week-1')`,
+        const firstInstallment = await db.query<{ scheduled_amount_cents: string; principal_cents: string; financing_charge_cents: string; fee_cents: string }>(
+          `select scheduled_amount_cents::text,principal_cents::text,financing_charge_cents::text,fee_cents::text
+             from purchase_schedule_installments
+            where organization_id=$1 and purchase_schedule_id=$2 and installment_number=1`,
           [organizationId, scheduleId]
         );
+        if (!firstInstallment.rows[0]) throw new Error('seed purchase payment requires first installment');
+        const installment = firstInstallment.rows[0];
+        const payment = await db.query<{ id: string }>(
+          `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference)
+           values($1,$2,current_date - interval '7 days',$3,$4,$5,$6,'synthetic-seed-week-1') returning id`,
+          [organizationId, scheduleId, Number(installment.scheduled_amount_cents), Number(installment.principal_cents), Number(installment.financing_charge_cents), Number(installment.fee_cents)]
+        );
+        await allocateDirectPaymentToInstallments(db, {
+          organizationId,
+          purchaseScheduleId: scheduleId,
+          paymentEventId: payment.rows[0]!.id,
+          amountCents: Number(installment.scheduled_amount_cents)
+        });
       }
 
       let iftaEnrollment = await db.query<{ id: string }>(`select id from ifta_service_enrollments where organization_id=$1 and contractor_id=$2 order by created_at limit 1`, [organizationId, contractors[0]]);
@@ -609,7 +638,7 @@ async function main() {
       const entityId = truckProviderEntity.rows[0].id;
       const locations = [
         ['principal', 'IL', '601 N East St', '', 'Gardner', '60424', '2026-01-01', null, 'active_synthetic'],
-        ['operations', 'IN', 'Indiana address pending', '', 'Pending', '00000', '2027-01-01', null, 'pending_verification']
+        ['operations', 'IN', 'Indiana address not used', '', 'Not used', '00000', '2027-01-01', null, 'rejected']
       ];
       for (const [locationType, state, line1, line2, city, postal, effectiveFrom, effectiveTo, status] of locations) {
         const existingLocation = await db.query(`select id from company_location_records where organization_id=$1 and legal_entity_id=$2 and location_type=$3 and state_code=$4 and effective_from=$5`, [organizationId, entityId, locationType, state, effectiveFrom]);
@@ -617,14 +646,14 @@ async function main() {
           await db.query(
             `insert into company_location_records(organization_id,legal_entity_id,location_type,state_code,address_line_1,address_line_2,city,postal_code,effective_from,effective_to,status,notes,synthetic)
              values($1,$2,$3,$4,$5,$6,$7,$8,$9::date,$10::date,$11,$12,true)`,
-            [organizationId, entityId, locationType, state, line1, line2, city, postal, effectiveFrom, effectiveTo, status, state === 'IN' ? 'Placeholder only; actual Indiana address and effective date must be obtained before activation.' : 'Synthetic representation of current management-provided Illinois address.']
+            [organizationId, entityId, locationType, state, line1, line2, city, postal, effectiveFrom, effectiveTo, status, state === 'IN' ? 'NOT USED — Illinois is permanent under the owner decision; this inactive controlled record is rejected and never evidences Indiana operations.' : 'Synthetic representation of current management-provided Illinois address.']
           );
         }
       }
       const jurisdictionRows = [
         ['formation', 'IL', '2026-01-01', null, 'active_synthetic', 'Synthetic representation of current Illinois formation/jurisdiction baseline; verify against formation records.'],
         ['principal_operations', 'IL', '2026-01-01', null, 'active_synthetic', 'Synthetic representation of current Illinois operations baseline.'],
-        ['principal_operations', 'IN', '2027-01-01', null, 'pending_verification', 'Placeholder only; actual Indiana operations and effective date required.'],
+        ['principal_operations', 'IN', '2027-01-01', null, 'rejected', 'NOT USED — Illinois is permanent under the owner decision; Indiana operations are inactive controlled machinery only.'],
         ['irp_base', 'IL', '2026-01-01', null, 'active_synthetic', 'Current base jurisdiction requires verification before any transition.'],
         ['ifta_base', 'IL', '2026-01-01', null, 'active_synthetic', 'Current base jurisdiction requires verification before any transition.']
       ];
@@ -653,7 +682,7 @@ async function main() {
       for (const [category, jurisdiction, title] of relocationTasks) {
         await db.query(
           `insert into business_relocation_tasks(organization_id,legal_entity_id,category,jurisdiction,title,status,required_evidence,blocks_activation,synthetic)
-           values($1,$2,$3,$4,$5,'not_started','licensed counsel, agency filing, insurer confirmation, or actual address/effective-date evidence as applicable',true,true)
+           values($1,$2,$3,$4,$5,'not_applicable','NOT USED — Illinois is permanent under the owner decision; no relocation evidence is required or activation-effective',false,true)
            on conflict(organization_id,category,jurisdiction,title) do nothing`,
           [organizationId, entityId, category, jurisdiction, title]
         );
@@ -670,13 +699,13 @@ async function main() {
       ['production_enrollment', 'Production contractor enrollment', 'All legal, security, accounting, operational, data, and technical launch gates'],
       ['ifta_charge_activation', 'IFTA administration charge activation', 'Truth-in-Leasing/state/counsel review, exact contractor disclosure, reconciliation/refund controls, duplicate-charge review, and written management approval'],
       ['supplemental_insurance_charge_activation', 'Supplemental insurance charge activation', 'Insurer approval, applicable insurance licensing evidence, counsel-approved compensation/disclosure structure, contractor choice preservation, cancellation/proration controls, and written management approval'],
-      ['indiana_relocation_activation', 'Indiana relocation activation', 'Actual Indiana addresses/effective dates, genuine operations evidence, all activation-blocking relocation checklist evidence, agency/insurance/tax/counsel verification, and written management approval']
+      ['indiana_relocation_activation', 'Indiana relocation activation', 'NOT USED — Illinois is permanent under the owner decision; the gate is documented not applicable and cannot activate relocation']
     ];
     for (const [code, name, evidence] of gates) {
       await db.query(
         `insert into launch_gates(organization_id,code,name,status,evidence_requirements)
-         values($1,$2,$3,'blocked_not_started',$4) on conflict(organization_id,code) do nothing`,
-        [organizationId, code, name, evidence]
+         values($1,$2,$3,$5,$4) on conflict(organization_id,code) do nothing`,
+        [organizationId, code, name, evidence, code === 'indiana_relocation_activation' ? 'not_applicable_documented' : 'blocked_not_started']
       );
     }
 
@@ -777,7 +806,7 @@ async function main() {
     );
     await db.query(
       `insert into regulatory_change_register(organization_id,jurisdiction,topic,source_title,source_url,change_summary,impact_assessment,status,owner_user_id,owner_role_code,review_deadline,synthetic)
-       values($1,'Federal/Illinois/Indiana','Lease-purchase deductions, escrow, contractor classification and relocation','Synthetic initial counsel-review placeholder','', 'No regulatory conclusion is represented. This row tracks required counsel review of Truth-in-Leasing, state classification, escrow, tax, insurance and relocation requirements.','Potentially material to contract execution, deductions, escrow and Indiana relocation.','counsel_review',$2,'legal_counsel',date '2027-01-31',true)
+       values($1,'Federal/Illinois','Lease-purchase deductions, escrow, and contractor classification','Synthetic initial counsel-review placeholder','', 'No regulatory conclusion is represented. This row tracks required counsel review of Truth-in-Leasing, Illinois classification, escrow, tax, and insurance requirements. Indiana relocation is not used because Illinois is permanent under the owner decision.','Potentially material to contract execution, deductions, and escrow.','counsel_review',$2,'legal_counsel',date '2027-01-31',true)
        on conflict(organization_id,jurisdiction,topic,source_title) do nothing`, [organizationId, ownerId]
     );
     await db.query(
@@ -851,6 +880,7 @@ async function main() {
         ['2210', 'Supplemental insurance clearing', 'liability', 'credit'],
         ['2230', 'Ancillary service collections clearing', 'liability', 'credit'],
         ['2300', 'Due to ancillary service providers', 'liability', 'credit'],
+        ['2310', 'Equipment financing pass-through payable', 'liability', 'credit'], ['2320', 'Purchase-credit obligation', 'liability', 'credit'],
         ['4100', 'IFTA administration revenue', 'revenue', 'credit'],
         ['4200', 'Ancillary optional-service revenue', 'revenue', 'credit'],
         ['4210', 'Ancillary commission and referral revenue', 'revenue', 'credit'],
@@ -862,7 +892,7 @@ async function main() {
         ['1300', 'Equipment inventory', 'asset', 'debit'],
         ['1310', 'Equipment financing receivable', 'asset', 'debit'],
         ['4300', 'Equipment sale revenue', 'revenue', 'credit'],
-        ['4310', 'Equipment financing income', 'revenue', 'credit'],
+        ['4310', 'Equipment financing income', 'revenue', 'credit'], ['4320', 'Contractually retained purchase-credit income', 'revenue', 'credit'],
         ['5000', 'Contractor compensation expense', 'expense', 'debit'],
         ['5200', 'Equipment cost of sales', 'expense', 'debit'],
         ['6300', 'Equipment expected credit loss expense', 'expense', 'debit'],
@@ -906,15 +936,15 @@ async function main() {
           [organizationId, contractors[0], settlementContract.rows[0]!.id, externalId, freightDate, linehaul, accessorial, loaded, empty]
         );
       }
-      const securityAccount = await db.query<{ id: string }>(
-        `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true)
+      const reserveAccount = await db.query<{ id: string }>(
+        `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',true)
          on conflict(organization_id,contractor_id,account_type) do update set contractor_id=excluded.contractor_id returning id`,
         [organizationId, contractors[0]]
       );
-      const accountId = securityAccount.rows[0]!.id;
+      const accountId = reserveAccount.rows[0]!.id;
       const existingEscrow = await db.query<{ count: string }>(`select count(*)::text count from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, accountId]);
       if (existingEscrow.rows[0]!.count === '0') {
-        await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',1000000,1000000,0,'Canonical synthetic opening escrow principal',true)`, [organizationId, accountId]);
+        await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',1000000,1000000,0,'Canonical synthetic opening reserve principal',true)`, [organizationId, accountId]);
         await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-03-31',2,'interest_accrual',10000,0,10000,'Canonical synthetic accrued interest payable',true)`, [organizationId, accountId]);
         await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-04-05',3,'interest_payment',10000,0,-10000,'Canonical synthetic interest payment leaving zero interest payable',true)`, [organizationId, accountId]);
       }
@@ -934,12 +964,12 @@ async function main() {
       };
       if (legalEntityId) {
         const cash = await accountFor('1000');
-        const escrowPrincipal = await accountFor('2100');
+        const reservePrincipal = await accountFor('2120');
         const interestPayable = await accountFor('2110');
         const interestExpense = await accountFor('6000');
-        await postOpeningEntry('2026-01-01', 'canonical-escrow-opening-principal', 'Canonical synthetic escrow opening principal', [
+        await postOpeningEntry('2026-01-01', 'canonical-reserve-opening-principal', 'Canonical synthetic reserve opening principal', [
           { ledger_account_id: cash, debit_cents: 1000000, credit_cents: 0, memo: 'Synthetic cash funding of contractor escrow principal' },
-          { ledger_account_id: escrowPrincipal, contractor_id: contractors[0], debit_cents: 0, credit_cents: 1000000, memo: 'Contractor-owned escrow principal liability' }
+          { ledger_account_id: reservePrincipal, contractor_id: contractors[0], debit_cents: 0, credit_cents: 1000000, memo: 'Contractor-owned maintenance-reserve principal liability' }
         ]);
         await postOpeningEntry('2026-03-31', 'canonical-escrow-interest-accrual', 'Canonical synthetic escrow interest accrual', [
           { ledger_account_id: interestExpense, debit_cents: 10000, credit_cents: 0, memo: 'Synthetic escrow interest expense' },
@@ -1020,10 +1050,11 @@ async function main() {
     console.log(`synthetic legal workflow foundation complete: ${legalWorkflowCount} contractor checklist workflows`);
 
     const integrationConnections = [
-      ['datatruck', 'csv_import', 'inbound', ['contractor','truck','trailer','equipment_assignment','freight_transaction','settlement_line','delivery_document'], { mode: 'versioned_csv_foundation', writeback: false, liveApiDocumentationAvailable: false, syntheticFixtures: true }],
+      ['datatruck', 'csv_import', 'inbound', ['contractor','truck','trailer','equipment_assignment','freight_transaction','delivery_document'], { mode: 'versioned_csv_foundation', writeback: false, liveApiDocumentationAvailable: false, syntheticFixtures: true }],
       ['accounting_system', 'general_ledger_export', 'outbound', ['journal_entry','account_mapping','reconciliation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['bank_statement', 'statement_import', 'inbound', ['bank_transaction','reconciliation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['fuel_card', 'transaction_import', 'inbound', ['fuel_transaction','fuel_tax_allocation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
+      ['tms_provider', 'dispatch_settlement_import', 'inbound', ['dispatch_order','load_tender','settlement_export'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['eld_provider', 'telemetry_import', 'inbound', ['eld_status','mileage','location_event'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['maintenance_system', 'repair_order_import', 'inbound', ['maintenance_order','parts_labor_cost'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['electronic_signature', 'envelope_api', 'bidirectional', ['contract_envelope','signature_evidence'], { mode: 'adapter_interface_only', sendingDisabled: true, liveConnectionConfigured: false }],
@@ -1048,7 +1079,7 @@ async function main() {
     if (!process.env.SEED_OWNER_PASSWORD) {
       console.log('Generated owner password was not requested through env; set SEED_OWNER_PASSWORD and rerun seed for a known local password.');
     }
-  }, migrationDatabaseUrl());
+  });
 }
 
 main().catch((error) => {

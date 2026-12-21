@@ -1,0 +1,55 @@
+{
+  "artifact": "migration-eol-canonical-hash-hardening-v2-validation/v1",
+  "author": "ci-doctor",
+  "baseCanonAtPreparation": "b69a2e5a",
+  "candidateCanonicalSha256": "2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3",
+  "candidatePatch": "lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch",
+  "compositionChecks": {
+    "hashOnlyThenV2": "pass",
+    "migrationListCiWiringThenV2": "pass",
+    "v2Alone": "pass",
+    "v2ThenMigrationListCiWiring": "pass"
+  },
+  "ctoDoctrine": "lane-evidence/cto/migration-lf-doctrine-ruling-2026-12-17.md",
+  "diffstat": {
+    "deletions": 6,
+    "files": 6,
+    "insertions": 162
+  },
+  "files": [
+    "lib/migration-manifest.ts",
+    "scripts/migrate.ts",
+    "scripts/sync-migration-list.mjs",
+    "tests/unit/migration-list-sync.test.ts",
+    "tests/unit/migration-runner.test.ts",
+    "tests/unit/phase12-traceability.test.ts"
+  ],
+  "generatedAtUtc": "2026-12-17T12:17:20.240911Z",
+  "independenceNote": "ci-doctor is implementer and does not count as an independent reviewer",
+  "relationToQaV1": "preserves 40ccf610 normalize-once implementation and adds semantic multiline control, lone-CR/mixed-ending refusal, and cross-surface parity controls",
+  "requiredDbReplay": [
+    "npx vitest run tests/unit/migration-runner.test.ts -t \"CRLF migration worktree bytes\"",
+    "npx vitest run tests/unit/migration-runner.test.ts -t \"lone-CR and mixed-ending\""
+  ],
+  "status": "batch-candidate-only-not-landed",
+  "validation": {
+    "applyCheck": "pass",
+    "diffCheck": "pass",
+    "focusedEslint": "pass-exit-0",
+    "focusedStaticVitest": {
+      "files": [
+        "tests/unit/migration-list-sync.test.ts",
+        "tests/unit/phase12-traceability.test.ts"
+      ],
+      "passed": 36,
+      "total": 36
+    },
+    "migrationRunnerDb": "not-executed-no-postgres-or-MIGRATION_DATABASE_URL-in-ci-doctor-lane; exact attempt stopped at credential guard before test execution",
+    "typecheck": "pass-exit-0",
+    "validateMigrationList": {
+      "canonicalSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81",
+      "migrationCount": 244,
+      "status": "pass-exit-0"
+    }
+  }
+}

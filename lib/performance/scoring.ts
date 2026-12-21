@@ -165,6 +165,23 @@ export function clamp(value: number, minimum: number, maximum: number): number {
   return Math.min(maximum, Math.max(minimum, value));
 }
 
+export const defaultSafetyCeilings: Record<string, number> = { serious: 79, major: 59, critical: 39 };
+
+/**
+ * Resolves the active score ceiling imposed by a safety gate level.
+ *
+ * Canonical implementation shared by live scoring (calculation-service) and
+ * policy backtesting (policy-backtest) — the two must never diverge, or
+ * backtest results stop being predictive of production scoring. Configured
+ * ceilings are clamped to [0, 100]; unknown levels default to 100 (no
+ * ceiling) and non-finite configuration falls back to the level default.
+ */
+export function safetyCeilingForGateLevel(level: string, ceilings: Record<string, number> | null | undefined): number {
+  const fallback = defaultSafetyCeilings[level] ?? 100;
+  const value = Number(ceilings?.[level] ?? fallback);
+  return Number.isFinite(value) ? clamp(value, 0, 100) : fallback;
+}
+
 export function calculateMetric(definition: PerformanceMetricDefinition, observation: MetricObservation, minimumElapsedDays = 0): MetricCalculation {
   const explicitStatus = observation.confidenceStatus ?? 'complete';
   const base = {
@@ -282,9 +299,9 @@ export function calculateComposite(input: CompositeInput): CompositeResult {
   let ratingStatus: CompositeResult['ratingStatus'] = 'standard';
   if (input.disputed) ratingStatus = 'disputed';
   else if (totalWeight === 0) ratingStatus = 'not_applicable';
+  else if ((input.activeSafetyCeiling ?? 100) < 100) ratingStatus = 'safety_review_required';
   else if (coveragePercent < provisionalCoveragePercent) ratingStatus = 'insufficient_data';
   else if (coveragePercent < standardCoveragePercent) ratingStatus = 'provisional';
-  else if ((input.activeSafetyCeiling ?? 100) < 100) ratingStatus = 'safety_review_required';
   else if (input.categories.some((category) => ['provisional', 'insufficient_exposure', 'missing_source_data', 'under_investigation', 'disputed'].includes(category.confidenceStatus))) ratingStatus = 'provisional';
 
   const classification: CompositeResult['classification'] = input.disputed

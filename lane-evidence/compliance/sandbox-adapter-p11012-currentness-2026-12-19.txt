@@ -1,0 +1,46 @@
+# Compliance sandbox-adapter P11-012 currentness evidence
+generated_utc: 2026-12-19
+reviewed_integration_head: a466272ce1557cdfca80a48777a31fa34775867f
+## P11-012 reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 9e6149d5
+9e6149d5f872e96244e448ad72923616d001c257
+ddeeb283c535baaede9853d527d4533fd024fbc8
+docs(technical-writer): repair real sandbox adapter row dedup
+# exit_code=0
+
+## controlled-surface drift check since review commit
+  $ git diff --name-only 9e6149d5..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## compact probe
+  $ python lane-evidence/compliance/probe-sandbox-adapter-p11012.py
+PASS synthetic-only construction
+PASS fail-closed throw exact
+PASS test pins esign_provider_a throw
+PASS test pins esign_provider_f throw
+PASS no adapter credential storage in provider file
+PASS webhook secret resolution machinery exists
+PASS per-provider env wiring for all union members
+PASS secret env indirection scheme
+PASS previous-secret rotation support
+PASS sandbox environment schema support
+PASS impl verbatim
+PASS evidence verbatim
+PASS status verbatim
+PASS classification Blocked by external dependency
+PASS exactly 2 blocked rows total
+PASS no mock substitution claimed
+PASS artifact classification narrative ACCURATE
+PASS 13 rows remain claim
+PASS residual enumeration exact
+PASS artifact discloses validation-evidence inversion correction
+20/20 PASS
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+legal package validation passed with execution blockers: 49 documents, 185 decision rows
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)
+   Duration  400ms (import 43%, transform 21%, tests 20%, worker 16%)
+

@@ -1,0 +1,594 @@
+{
+ "generatedAt": "2026-12-18T18:30:08.818Z",
+ "probe": "arman WIT-F1/F2/F3 repair adversarial probe — exact copied freeze-journal bytes",
+ "platform": "win32",
+ "node": "v24.15.0",
+ "source": "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs",
+ "sourceSha256": "e387688dc1e52006159e5d2f0ab8ca8a88181880cd95fde8d501d0d05bb303ca",
+ "gitExe": "C:\\Program Files\\Git\\cmd\\git.exe",
+ "results": [
+  {
+   "name": "baseline-clean",
+   "objective": "clean checkout witnesses true",
+   "outcome": "PASS",
+   "details": {
+    "name": "baseline-clean",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-8wIarz",
+    "head": "a1cc482e82002a0063ae3c357cd82ca34a9d3b3e",
+    "journalPin": "a1cc482e82002a0063ae3c357cd82ca34a9d3b3e",
+    "initStatus": 0,
+    "witnessStatus": 0,
+    "witnessStderr": "",
+    "witnessedValue": true,
+    "observed": {
+     "dirtyFileCount": 0,
+     "headSha": "a1cc482e82002a0063ae3c357cd82ca34a9d3b3e",
+     "dirtyFiles": [],
+     "headBindsToPin": true,
+     "journalPin": "a1cc482e82002a0063ae3c357cd82ca34a9d3b3e",
+     "dotenvLoadableResidue": [],
+     "ignoredResidueInventoryCount": 0,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-8wIarz\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    },
+    "realGitStatusPorcelain": "",
+    "repoLocalAutocrlf": "false",
+    "filesystem": {
+     "envLoadablePresent": [],
+     "residueTxtPresent": false,
+     "hiddenLogPresent": false
+    }
+   }
+  },
+  {
+   "name": "visible-residue-refuses",
+   "objective": "visible untracked residue witnesses false",
+   "outcome": "PASS",
+   "details": {
+    "name": "visible-residue",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-MQaB7K",
+    "head": "1ae83a5e04181b3af1fa0155404b8d60b4d3e696",
+    "journalPin": "1ae83a5e04181b3af1fa0155404b8d60b4d3e696",
+    "initStatus": 0,
+    "witnessStatus": 0,
+    "witnessStderr": "",
+    "witnessedValue": false,
+    "observed": {
+     "dirtyFileCount": 1,
+     "headSha": "1ae83a5e04181b3af1fa0155404b8d60b4d3e696",
+     "dirtyFiles": [
+      "?? residue.txt"
+     ],
+     "headBindsToPin": true,
+     "journalPin": "1ae83a5e04181b3af1fa0155404b8d60b4d3e696",
+     "dotenvLoadableResidue": [],
+     "ignoredResidueInventoryCount": 0,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-MQaB7K\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    },
+    "realGitStatusPorcelain": "?? residue.txt",
+    "repoLocalAutocrlf": "false",
+    "filesystem": {
+     "envLoadablePresent": [],
+     "residueTxtPresent": true,
+     "hiddenLogPresent": false
+    }
+   }
+  },
+  {
+   "name": "dotenv-.env-refuses",
+   "objective": ".env residue witnesses false",
+   "outcome": "PASS",
+   "details": {
+    "name": "dotenv-.env",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-BYxV2j",
+    "head": "f6a0f981b413701e63c490733f3234fba57d9bbb",
+    "journalPin": "f6a0f981b413701e63c490733f3234fba57d9bbb",
+    "initStatus": 0,
+    "witnessStatus": 0,
+    "witnessStderr": "",
+    "witnessedValue": false,
+    "observed": {
+     "dirtyFileCount": 1,
+     "headSha": "f6a0f981b413701e63c490733f3234fba57d9bbb",
+     "dirtyFiles": [
+      "?? .env"
+     ],
+     "headBindsToPin": true,
+     "journalPin": "f6a0f981b413701e63c490733f3234fba57d9bbb",
+     "dotenvLoadableResidue": [
+      ".env"
+     ],
+     "ignoredResidueInventoryCount": 0,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-BYxV2j\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    },
+    "realGitStatusPorcelain": "?? .env",
+    "repoLocalAutocrlf": "false",
+    "filesystem": {
+     "envLoadablePresent": [
+      ".env"
+     ],
+     "residueTxtPresent": false,
+     "hiddenLogPresent": false
+    }
+   }
+  },
+  {
+   "name": "dotenv-.env.local-refuses",
+   "objective": ".env.local residue witnesses false",
+   "outcome": "PASS",
+   "details": {
+    "name": "dotenv-.env.local",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-XtQgEV",
+    "head": "c0b0231f874bdae4de278cc94e90f862243f0d7c",
+    "journalPin": "c0b0231f874bdae4de278cc94e90f862243f0d7c",
+    "initStatus": 0,
+    "witnessStatus": 0,
+    "witnessStderr": "",
+    "witnessedValue": false,
+    "observed": {
+     "dirtyFileCount": 1,
+     "headSha": "c0b0231f874bdae4de278cc94e90f862243f0d7c",
+     "dirtyFiles": [
+      "?? .env.local"
+     ],
+     "headBindsToPin": true,
+     "journalPin": "c0b0231f874bdae4de278cc94e90f862243f0d7c",
+     "dotenvLoadableResidue": [
+      ".env.local"
+     ],
+     "ignoredResidueInventoryCount": 0,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-XtQgEV\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    },
+    "realGitStatusPorcelain": "?? .env.local",
+    "repoLocalAutocrlf": "false",
+    "filesystem": {
+     "envLoadablePresent": [
+      ".env.local"
+     ],
+     "residueTxtPresent": false,
+     "hiddenLogPresent": false
+    }
+   }
+  },
+  {
+   "name": "dotenv-.env.production-refuses",
+   "objective": ".env.production residue witnesses false",
+   "outcome": "PASS",
+   "details": {
+    "name": "dotenv-.env.production",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-zqEIW6",
+    "head": "d543e52c03347e9d28d57625d9024b4e1be1578e",
+    "journalPin": "d543e52c03347e9d28d57625d9024b4e1be1578e",
+    "initStatus": 0,
+    "witnessStatus": 0,
+    "witnessStderr": "",
+    "witnessedValue": false,
+    "observed": {
+     "dirtyFileCount": 1,
+     "headSha": "d543e52c03347e9d28d57625d9024b4e1be1578e",
+     "dirtyFiles": [
+      "?? .env.production"
+     ],
+     "headBindsToPin": true,
+     "journalPin": "d543e52c03347e9d28d57625d9024b4e1be1578e",
+     "dotenvLoadableResidue": [
+      ".env.production"
+     ],
+     "ignoredResidueInventoryCount": 0,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-zqEIW6\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    },
+    "realGitStatusPorcelain": "?? .env.production",
+    "repoLocalAutocrlf": "false",
+    "filesystem": {
+     "envLoadablePresent": [
+      ".env.production"
+     ],
+     "residueTxtPresent": false,
+     "hiddenLogPresent": false
+    }
+   }
+  },
+  {
+   "name": "dotenv-.env.production.local-refuses",
+   "objective": ".env.production.local residue witnesses false",
+   "outcome": "PASS",
+   "details": {
+    "name": "dotenv-.env.production.local",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-skyCB0",
+    "head": "19b3f877c1c633e1c6a06c002f98f085fe3d3bd0",
+    "journalPin": "19b3f877c1c633e1c6a06c002f98f085fe3d3bd0",
+    "initStatus": 0,
+    "witnessStatus": 0,
+    "witnessStderr": "",
+    "witnessedValue": false,
+    "observed": {
+     "dirtyFileCount": 1,
+     "headSha": "19b3f877c1c633e1c6a06c002f98f085fe3d3bd0",
+     "dirtyFiles": [
+      "?? .env.production.local"
+     ],
+     "headBindsToPin": true,
+     "journalPin": "19b3f877c1c633e1c6a06c002f98f085fe3d3bd0",
+     "dotenvLoadableResidue": [
+      ".env.production.local"
+     ],
+     "ignoredResidueInventoryCount": 0,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-skyCB0\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    },
+    "realGitStatusPorcelain": "?? .env.production.local",
+    "repoLocalAutocrlf": "false",
+    "filesystem": {
+     "envLoadablePresent": [
+      ".env.production.local"
+     ],
+     "residueTxtPresent": false,
+     "hiddenLogPresent": false
+    }
+   }
+  },
+  {
+   "name": "ambient-git-refusal",
+   "objective": "witness without --git refuses nonzero",
+   "outcome": "PASS",
+   "details": {
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-afmPib",
+    "status": 2,
+    "stderr": "freeze-journal fails closed: this witness kind requires --git or UAT_GIT_BIN — explicit executable, sha256-recorded, never ambient PATH (WIT-F1)",
+    "witnessedEntry": null
+   }
+  },
+  {
+   "name": "ignored-residue-truth-value",
+   "objective": "exact-worktree truth should not be true while ignored residue exists",
+   "outcome": "PASS",
+   "details": {
+    "name": "ignored-hidden-log",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-CGBe9y",
+    "head": "7bcc0de6d4a4375eec49114b2ffeb87b5bd12773",
+    "journalPin": "7bcc0de6d4a4375eec49114b2ffeb87b5bd12773",
+    "initStatus": 0,
+    "witnessStatus": 0,
+    "witnessStderr": "",
+    "witnessedValue": false,
+    "observed": {
+     "dirtyFileCount": 0,
+     "headSha": "7bcc0de6d4a4375eec49114b2ffeb87b5bd12773",
+     "dirtyFiles": [],
+     "headBindsToPin": true,
+     "journalPin": "7bcc0de6d4a4375eec49114b2ffeb87b5bd12773",
+     "dotenvLoadableResidue": [],
+     "ignoredResidueInventoryCount": 1,
+     "nonWhitelistedResidueCount": 1,
+     "nonWhitelistedResidue": [
+      "hidden.log"
+     ],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-CGBe9y\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    },
+    "realGitStatusPorcelain": "",
+    "repoLocalAutocrlf": "false",
+    "filesystem": {
+     "envLoadablePresent": [],
+     "residueTxtPresent": false,
+     "hiddenLogPresent": true
+    },
+    "interpretation": "witness false as exact-worktree doctrine requires"
+   }
+  },
+  {
+   "name": "git-env-config-hides-untracked",
+   "objective": "inherited GIT_CONFIG_* must not be able to hide residue",
+   "outcome": "PASS",
+   "details": {
+    "name": "git-env-status-injection",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-dyX6Am",
+    "head": "219ea1090451f146b31748cc13589be3997b729d",
+    "journalPin": "219ea1090451f146b31748cc13589be3997b729d",
+    "initStatus": 0,
+    "witnessStatus": 0,
+    "witnessStderr": "",
+    "witnessedValue": false,
+    "observed": {
+     "dirtyFileCount": 1,
+     "headSha": "219ea1090451f146b31748cc13589be3997b729d",
+     "dirtyFiles": [
+      "?? residue.txt"
+     ],
+     "headBindsToPin": true,
+     "journalPin": "219ea1090451f146b31748cc13589be3997b729d",
+     "dotenvLoadableResidue": [],
+     "ignoredResidueInventoryCount": 0,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-dyX6Am\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    },
+    "realGitStatusPorcelain": "?? residue.txt",
+    "repoLocalAutocrlf": "false",
+    "filesystem": {
+     "envLoadablePresent": [],
+     "residueTxtPresent": true,
+     "hiddenLogPresent": false
+    },
+    "injectedEnv": {
+     "GIT_CONFIG_COUNT": "1",
+     "GIT_CONFIG_KEY_0": "status.showUntrackedFiles",
+     "GIT_CONFIG_VALUE_0": "no"
+    },
+    "interpretation": "witness false; environment injection did not alter measurement"
+   }
+  },
+  {
+   "name": "git-env-config-fabricates-autocrlf",
+   "objective": "inherited GIT_CONFIG_* must not fabricate autocrlf=input",
+   "outcome": "PASS",
+   "details": {
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-gTueqq",
+    "witnessStatus": 0,
+    "witnessedValue": false,
+    "actualRepoLocalAutocrlf": "false",
+    "witnessObservedConfigValue": "false",
+    "injectedEnv": {
+     "GIT_CONFIG_COUNT": "1",
+     "GIT_CONFIG_KEY_0": "core.autocrlf",
+     "GIT_CONFIG_VALUE_0": "input"
+    },
+    "stderr": "WARNING: autocrlf verification FAILED — witness recorded honestly; pin restriction makes this evidence non-certifying",
+    "interpretation": "witness false; fabrication resisted"
+   }
+  },
+  {
+   "name": "checkout-clean-pin-binding",
+   "objective": "checkout-clean must refuse/false when HEAD differs from journal pin",
+   "outcome": "PASS",
+   "details": {
+    "name": "pin-head-mismatch",
+    "sandbox": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-ZpnsHV",
+    "head": "5767e111d3b42c8c55b3495eb9f811aeddba1fd1",
+    "journalPin": "0000000000000000000000000000000000000000",
+    "initStatus": 0,
+    "witnessStatus": 0,
+    "witnessStderr": "",
+    "witnessedValue": false,
+    "observed": {
+     "dirtyFileCount": 0,
+     "headSha": "5767e111d3b42c8c55b3495eb9f811aeddba1fd1",
+     "dirtyFiles": [],
+     "headBindsToPin": false,
+     "journalPin": "0000000000000000000000000000000000000000",
+     "dotenvLoadableResidue": [],
+     "ignoredResidueInventoryCount": 0,
+     "nonWhitelistedResidueCount": 0,
+     "nonWhitelistedResidue": [],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "C:\\Users\\scara\\AppData\\Local\\Temp\\arman-wit-repair-probe-ZpnsHV\\repo\\.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "C:\\Users\\scara\\AppData\\Local\\devin\\cli\\tools\\fd\\10.2.0;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\scara\\bin;C:\\Python314\\Scripts;C:\\Python314;C:\\Python313\\Scripts;C:\\Python313;C:\\Users\\scara\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Python312\\Scripts;C:\\Python312;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\dotnet;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\WINDOWS\\System32\\OpenSSH;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Users\\scara\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\scara\\AppData\\Roaming\\npm;C:\\Users\\scara\\AppData\\Local\\Programs\\Devin\\bin;C:\\Users\\scara\\AppData\\Local\\devin\\cli\\bin;C:\\Users\\scara\\AppData\\Local\\GitHubDesktop\\bin;C:\\ProgramData\\scara\\GitHubDesktop\\bin",
+      "SystemRoot": "C:\\WINDOWS",
+      "SYSTEMROOT": "C:\\WINDOWS",
+      "WINDIR": "C:\\WINDOWS",
+      "TEMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "TMP": "C:\\Users\\scara\\AppData\\Local\\Temp",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+     }
+    },
+    "realGitStatusPorcelain": "",
+    "repoLocalAutocrlf": "false",
+    "filesystem": {
+     "envLoadablePresent": [],
+     "residueTxtPresent": false,
+     "hiddenLogPresent": false
+    },
+    "interpretation": "pin mismatch refused or false"
+   }
+  }
+ ],
+ "passCount": 11,
+ "failCount": 0
+}

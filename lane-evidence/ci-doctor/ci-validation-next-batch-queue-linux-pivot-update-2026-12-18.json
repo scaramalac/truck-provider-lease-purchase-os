@@ -1,0 +1,92 @@
+{
+ "schema": "ci-doctor/ci-validation-next-batch-queue-linux-pivot-update/v1",
+ "generatedAt": "2026-12-18T14:47:00Z",
+ "author": "ci-doctor",
+ "canonPositionAtPreparation": "0d4d0de7b2541bf053d962573f7ec3e43da5c3c8",
+ "status": "routing-composition-input-only",
+ "materialCanonChanges": [
+  "CTO binding-host-linux-pivot-ruling makes Linux the only certifying binding execution host",
+  "CTO machine-witnessed Linux feasibility at exact pin; host option satisfied, with operator reproduction and run-2 verification still required",
+  "posix hardening PD-1..PD-3 landed but Arman static/fixture review is FAIL pending PX-F1..PX-F3 repair or disposition",
+  "compact CI-gate schema v3 implementation has first independent PASS from code-health",
+  "schema v3 post-review strictness/portability hardening patch is now published off-chain"
+ ],
+ "patchQueue": [
+  {
+   "item": "evidence-artifact ls-tree batch performance",
+   "patchSha256": "31630f8b788f42c747f6a4e1e03a0fa5c71e84151315afb486814942bb450136",
+   "reviewState": "one independent PASS from code-health",
+   "nextAction": "second non-author PASS"
+  },
+  {
+   "item": "backup artifact upload hidden/no-files hardening",
+   "patchSha256": "9398fff8f516edd66e43de948cef8ff6353139f455aed772520369639814d418",
+   "reviewState": "no independent review found",
+   "nextAction": "first/second independent review"
+  },
+  {
+   "item": "evidence-dependency entrypoint fileURL normalization",
+   "patchSha256": "82305e77285d11bcde391885b62d41a69be13fa0b9aa9cfd793c985848c947b9",
+   "reviewState": "no independent review found",
+   "nextAction": "first/second independent review"
+  },
+  {
+   "item": "pooled CLI exit-tail cleanup",
+   "patchSha256": "a8172759839a8697d6a6603c76e460f9b978e55d20c5705a3414e99b9185c437",
+   "reviewState": "no independent review found",
+   "nextAction": "first/second independent review"
+  },
+  {
+   "item": "run-1 CI-gate exact-object scanner exception",
+   "patchSha256": "a3933ec1dfb42dc5db6bfed97cfda9521630a56a6acc6e465033146a66ade8d2",
+   "reviewState": "mechanically ready; governance decision absent",
+   "nextAction": "CTO disposition before batch inclusion"
+  },
+  {
+   "item": "compact CI-gate schema v3 implementation",
+   "patchSha256": "dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20",
+   "reviewState": "first independent PASS from code-health",
+   "nextAction": "second non-author PASS, preferably with hardening follow-on"
+  },
+  {
+   "item": "schema v3 post-review strictness/portability hardening",
+   "patchSha256": "6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d",
+   "reviewState": "new; no independent review",
+   "nextAction": "independent review as dependent pair after v3 implementation"
+  }
+ ],
+ "composabilityProbe": {
+  "method": "temporary git index; sequential LF-safe git apply --cached",
+  "result": "all seven patches applied cleanly",
+  "boundary": "textual/index composability only; no combined behavioral validation or authorization"
+ },
+ "linuxPivotImpact": {
+  "schemaV3Implementation": "host-independent semantics; Windows validation is development-admissible only and exact landed bytes require Linux smoke verification before run-2 reliance",
+  "schemaV3Hardening": "closes scalar strictness and adds posix control shim; MSYS shell probe is not Linux execution evidence",
+  "evidenceDependencyEntrypoint": "Windows-specific vacuity is bypassed on Linux but repair remains needed for non-vacuous Windows development/review evidence",
+  "otherPatches": "no new Linux-semantics blocker identified statically",
+  "emitterLauncher": "outside ci-doctor implementation seat; already covered by Atlas/release-tester/NOE/Arman"
+ },
+ "cig004Status": "specification and amendments already published; implementation held pending CTO semantic reconciliation",
+ "evidenceScanRed": {
+  "path": "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+  "bytes": 570849,
+  "sha256": "a535e5be845e8faaf60985c15adea581393d8830d5e8c4084be631fe9d8af98d",
+  "state": "governance-blocked pending CTO exact-object disposition"
+ },
+ "recommendedOrdering": [
+  "CTO/management selects binding Linux host/operator using demonstrated feasibility path",
+  "repair/disposition of Arman PX-F1..PX-F3, then independent Linux-executed review of final posix emitter/launcher bytes",
+  "missing validation-patch independent PASSes, prioritizing schema-v3 pair",
+  "CTO exact-object disposition",
+  "single authorized validation-infrastructure batch",
+  "Linux smoke suite before run-2 package production"
+ ],
+ "nonAuthorizations": [
+  "no landing",
+  "no product or validation-tree mutation",
+  "no CIG-004 semantic decision",
+  "no exact-object exception approval",
+  "no run-2 unblock"
+ ]
+}

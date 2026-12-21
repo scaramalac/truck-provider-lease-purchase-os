@@ -1,0 +1,238 @@
+$ npm run validate:integration-contracts
+
+> truck-provider-lease-purchase-os@0.1.0 validate:integration-contracts
+> tsx scripts/validate-integration-contracts.ts
+
+{
+  "syntheticOnly": true,
+  "production": false,
+  "providers": [
+    "datatruck",
+    "eld_provider",
+    "gps_provider",
+    "accounting_system",
+    "electronic_signature",
+    "fuel_card",
+    "tms_provider"
+  ],
+  "checks": [
+    {
+      "provider": "datatruck",
+      "operation": "health",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "mock_ready; synthetic fixture loaded with 2 records; no provider connectivity attempted"
+    },
+    {
+      "provider": "datatruck",
+      "operation": "pull",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "2 synthetic records through cursor:2",
+      "controlTotals": {
+        "recordCount": 2,
+        "payloadSha256": "71cb9ad2d1ebcfa77f2b6f62278231a86a88a2fb0d75c01887aa3d0aab3a9d67"
+      }
+    },
+    {
+      "provider": "datatruck",
+      "operation": "reconcile",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "control totals matched",
+      "controlTotals": {
+        "recordCount": 2,
+        "payloadSha256": "71cb9ad2d1ebcfa77f2b6f62278231a86a88a2fb0d75c01887aa3d0aab3a9d67"
+      }
+    },
+    {
+      "provider": "eld_provider",
+      "operation": "health",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "mock_ready; synthetic fixture loaded with 1 records; no provider connectivity attempted"
+    },
+    {
+      "provider": "eld_provider",
+      "operation": "pull",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "1 synthetic records through cursor:1",
+      "controlTotals": {
+        "recordCount": 1,
+        "payloadSha256": "d5df6cfd7c89b179a3ef10447dc166a235e1c3d28ec3090e37440a22dba0d210"
+      }
+    },
+    {
+      "provider": "eld_provider",
+      "operation": "reconcile",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "control totals matched",
+      "controlTotals": {
+        "recordCount": 1,
+        "payloadSha256": "d5df6cfd7c89b179a3ef10447dc166a235e1c3d28ec3090e37440a22dba0d210"
+      }
+    },
+    {
+      "provider": "gps_provider",
+      "operation": "health",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "mock_ready; synthetic fixture loaded with 1 records; no provider connectivity attempted"
+    },
+    {
+      "provider": "gps_provider",
+      "operation": "pull",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "1 synthetic records through cursor:1",
+      "controlTotals": {
+        "recordCount": 1,
+        "payloadSha256": "3d0f53b69da626da955047efe528091a508510f72cde6bd9729b32c6f931e570"
+      }
+    },
+    {
+      "provider": "gps_provider",
+      "operation": "reconcile",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "control totals matched",
+      "controlTotals": {
+        "recordCount": 1,
+        "payloadSha256": "3d0f53b69da626da955047efe528091a508510f72cde6bd9729b32c6f931e570"
+      }
+    },
+    {
+      "provider": "accounting_system",
+      "operation": "health",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "mock_ready; synthetic fixture loaded with 2 records; no provider connectivity attempted"
+    },
+    {
+      "provider": "accounting_system",
+      "operation": "push",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "synthetic acknowledgement synthetic-accounting_system-e9cac068b26ea195a59ae789"
+    },
+    {
+      "provider": "electronic_signature",
+      "operation": "health",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "mock_ready; synthetic fixture loaded with 2 records; no provider connectivity attempted"
+    },
+    {
+      "provider": "electronic_signature",
+      "operation": "pull",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "2 synthetic records through cursor:2",
+      "controlTotals": {
+        "recordCount": 2,
+        "payloadSha256": "a444a1a2e536e32da0ddf0a0dcc040ef16ced268c28558ed0fbf7220402006ad"
+      }
+    },
+    {
+      "provider": "electronic_signature",
+      "operation": "reconcile",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "control totals matched",
+      "controlTotals": {
+        "recordCount": 2,
+        "payloadSha256": "a444a1a2e536e32da0ddf0a0dcc040ef16ced268c28558ed0fbf7220402006ad"
+      }
+    },
+    {
+      "provider": "electronic_signature",
+      "operation": "push",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "synthetic acknowledgement synthetic-electronic_signature-4f91f9df50498edd88ff31d9"
+    },
+    {
+      "provider": "fuel_card",
+      "operation": "health",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "mock_ready; synthetic fixture loaded with 5 records; no provider connectivity attempted"
+    },
+    {
+      "provider": "fuel_card",
+      "operation": "pull",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "5 synthetic records through cursor:5",
+      "controlTotals": {
+        "recordCount": 5,
+        "payloadSha256": "f20e954a7278db6193396ec4f2abfdbf96b5ebdeef8420b369ec364a90616f62"
+      }
+    },
+    {
+      "provider": "fuel_card",
+      "operation": "reconcile",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "positive control exact diff: fuel transaction fuel-phase14-transaction-unlinked-001 missing signed affirmative election linkage",
+      "controlTotals": {
+        "recordCount": 5,
+        "payloadSha256": "f20e954a7278db6193396ec4f2abfdbf96b5ebdeef8420b369ec364a90616f62"
+      }
+    },
+    {
+      "provider": "tms_provider",
+      "operation": "health",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "mock_ready; synthetic fixture loaded with 3 records; no provider connectivity attempted"
+    },
+    {
+      "provider": "tms_provider",
+      "operation": "pull",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "3 synthetic records through cursor:3",
+      "controlTotals": {
+        "recordCount": 3,
+        "payloadSha256": "ee9fc35227512ffa3d6b9637dc04eed7a8a12742534a9b5019a0aa3f2136ba47"
+      }
+    },
+    {
+      "provider": "tms_provider",
+      "operation": "reconcile",
+      "status": "passed",
+      "synthetic": true,
+      "production": false,
+      "detail": "control totals matched",
+      "controlTotals": {
+        "recordCount": 3,
+        "payloadSha256": "ee9fc35227512ffa3d6b9637dc04eed7a8a12742534a9b5019a0aa3f2136ba47"
+      }
+    }
+  ],
+  "passed": true
+}
+integration_contracts_rc=0

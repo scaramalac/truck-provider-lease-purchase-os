@@ -1,0 +1,60 @@
+{
+  "schema": "ci-doctor/status-cig004-spec-binding-monitor/v1",
+  "generatedAt": "2026-12-18T11:05:00Z",
+  "canonTipAtPreparation": "1fe69d9686284570fa73e9d30f0e8dff11a61d2d",
+  "cig004Specification": {
+    "baseCommit": "8987dd5e",
+    "amendmentCommit": "1fe69d96",
+    "artifactSha256": {
+      "baseMd": "c94ab76d3049048418dd0525f381843551a52c9ace08661cfa46250641414b65",
+      "baseJson": "a3804a63666dad53fe81c7b201d18e235a31fc54e73b70dc69bd1499035a455b",
+      "amendmentMd": "b7512875bf5df3f7a4f03d293bfc651ea66209e7f174b32ea3a57d359d436fc8",
+      "amendmentJson": "9d247fea70440bd2cdb8b60c3885b7467c37c0df4c35792877534cf4baaa8767"
+    },
+    "controllingSemantics": "validator-aligned nearest-first-parent-push-boundary diff is sole push-event light-classification authority"
+  },
+  "bindingArtifactCorroboration": [
+    {
+      "link": "2570521d65",
+      "boundary": "a63de6be00e271971af6776d7e36884390a8eb0f",
+      "ownDiffFiles": 6,
+      "match": true
+    },
+    {
+      "link": "b6c812c6de",
+      "boundary": "ed1dd866ebd132f65fb4efd34ca77eb871244402",
+      "ownDiffFiles": 63,
+      "match": true
+    },
+    {
+      "link": "b3293ea1af",
+      "boundary": "eb6ae2ade651f654dfbf37963aa4bdedecccb2c2",
+      "ownDiffFiles": 39,
+      "match": true
+    },
+    {
+      "link": "eb6ae2ade6",
+      "boundary": "eb164519f33d2514bc743be408259c68b75898a2",
+      "ownDiffFiles": 103,
+      "match": true
+    }
+  ],
+  "monitor": {
+    "emitterIndependentReview": "pass-with-observations",
+    "rerunMachineryBatches": "complete-for-independent-review",
+    "notObservedComplete": [
+      "canon rollup assembler machinery",
+      "independent re-review of both repair batches",
+      "CTO re-run authorization",
+      "binding re-run execution",
+      "next-batch routing directive"
+    ]
+  },
+  "pendingCiDoctorProposals": [
+    "backup-artifact-upload-hidden-v1.patch",
+    "ivc-artifact-root-hardening-v1.patch",
+    "staging-v2 Windows evidence-dependency entrypoint vacuity patch",
+    "db-pool-cli-exit-cleanup-v1.patch"
+  ],
+  "freezeBoundary": "status/evidence only; zero product or validation tree mutation"
+}

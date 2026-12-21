@@ -1,0 +1,46 @@
+{
+  "control": "MC-1",
+  "executedAt": "2026-12-20T17:36:10.201Z",
+  "subcontrols": {
+    "1a-positive-visibility": {
+      "pass": true,
+      "firstPresent": true,
+      "secondPresent": true,
+      "note": "both statement results must reach stdout — never last-only"
+    },
+    "1b-error-abort": {
+      "pass": true,
+      "nonzero": true,
+      "stderrHasError": true,
+      "postErrorOutputAbsent": true
+    },
+    "1c-partial-stdout-documented": {
+      "pass": true,
+      "observedPreErrorStdout": true,
+      "note": "statements before the failure may produce stdout; recorded explicitly as expected-partial per spec"
+    },
+    "1d-rollback-integrity": {
+      "pass": true,
+      "absenceCount": "0"
+    }
+  },
+  "rawCaptures": {
+    "1a": {
+      "stdout": "BEGIN\nMC1A-FIRST\nMC1A-SECOND\nROLLBACK\n",
+      "stderr": "",
+      "status": 0
+    },
+    "1b": {
+      "stdout": "MC1B-BEFORE\n",
+      "stderr": "ERROR:  relation \"mc1_nonexistent_table_xyz\" does not exist\nLINE 1: select * from mc1_nonexistent_table_xyz;\n                      ^\n",
+      "status": 3
+    },
+    "1d": {
+      "stdout": "BEGIN\nINSERT 0 1\nROLLBACK\n",
+      "stderr": "",
+      "status": 0,
+      "absenceCount": "0"
+    }
+  },
+  "result": "PASS"
+}

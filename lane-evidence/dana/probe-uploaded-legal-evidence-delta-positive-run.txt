@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-19T07:00:58.658Z",
+  "probe": "uploaded-legal-evidence-delta-positive",
+  "overallPass": true,
+  "groups": [
+    {
+      "name": "traceabilityConsistency",
+      "pass": true,
+      "controls": 5
+    },
+    {
+      "name": "migrationControls",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "actionFlow",
+      "pass": true,
+      "controls": 6
+    },
+    {
+      "name": "uploadHelperSemantics",
+      "pass": true,
+      "controls": 7
+    },
+    {
+      "name": "storageValidationScanAndCleanup",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "storageIntegrityPrecisionBoundary",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "testInventoryTruthfulness",
+      "pass": true,
+      "controls": 4
+    },
+    {
+      "name": "orphanDetectionWithoutRemediation",
+      "pass": true,
+      "controls": 4
+    }
+  ],
+  "controlCounts": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0
+  },
+  "failedControls": [],
+  "inventories": {
+    "orphanReconciliationHits": [],
+    "implementationFilesScanned": 492,
+    "sameUploadFieldCount": 13,
+    "precheckIndex": 2973,
+    "storeIndex": 3363
+  },
+  "rowHash": {
+    "sha256": "f2afa4de2d3aac1fb74e1c60e2901e157e97eb508bf525dcfb82175e7a296705",
+    "bytes": 1775
+  }
+}

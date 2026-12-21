@@ -25,7 +25,7 @@ Required environment variables:
 | `MIGRATION_DATABASE_URL` | migration/database-owner role | deployment job only; not application runtime |
 | `APP_VERSION` | deployed commit or release identifier | set by CI/CD |
 
-Do not commit `.env` or secrets. Use hosting-provider secret storage.
+Do not commit `.env`, `.env.operations`, or secrets. Use hosting-provider secret storage; request-safe application settings and controlled operations credentials must remain separate secret scopes.
 
 ## 3. Provision managed PostgreSQL
 

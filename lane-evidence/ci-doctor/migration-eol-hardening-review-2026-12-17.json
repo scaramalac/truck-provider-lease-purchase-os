@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "ci-doctor-migration-eol-review/v1",
+  "generatedAtUtc": "2026-12-17T10:30:36Z",
+  "verdict": "FAIL-do-not-batch-as-is",
+  "candidate": {
+    "patch": "lane-evidence/qa-engineer/migration-eol-canonical-hash-hardening-2026-12-17.patch",
+    "sha256": "40ccf610f30cc4322910a8d8278d1b393c7be147edfce8e9812fe2120c68a6a8",
+    "sha256Basis": "canonical LF git blob bytes extracted with git show",
+    "declaredBase": "73ab663380aac679969744b2dd5e0502768e1f6c",
+    "replayedAtTip": "81f4f37171cfc9e4b137697d510515ad30f5a02e",
+    "appliesCleanlyAtReplayedTip": true,
+    "landed": false,
+    "applyCheckAlsoPassesAt": "a802ffabce2296aaeb73bc7830d1c6f1f63b359b"
+  },
+  "independentReplay": {
+    "gitDiffCheck": "pass",
+    "typecheckExitCode": 0,
+    "focusedEslintExitCode": 0,
+    "migrationListAndPhase12Vitest": {
+      "exitCode": 0,
+      "testFilesPassed": 2,
+      "testsPassed": 34,
+      "durationMs": 3170
+    },
+    "realMigrationListCheckBeforePatch": {
+      "exitCode": 0,
+      "migrationCount": 244,
+      "manifestSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81"
+    },
+    "realMigrationListCheckWhileApplied": {
+      "exitCode": 0,
+      "migrationCount": 244,
+      "manifestSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81"
+    },
+    "migrationRunnerFocusedDatabaseTest": {
+      "replayed": false,
+      "reason": "lane lacks local PostgreSQL/MIGRATION_DATABASE_URL; test failed before execution on missing environment",
+      "countedAgainstCandidate": false
+    },
+    "postReviewTree": "patch reverse-applied; product and validation files clean"
+  },
+  "blockingFindings": [
+    {
+      "id": "CI-EOL-1",
+      "severity": "blocking",
+      "summary": "execution-normalization negative control is partly vacuous",
+      "detail": "The new CRLF migration-runner fixture uses only integer DDL/DML, so raw CRLF execution and canonical LF execution are observationally identical. A regression that canonicalizes only ledger/manifest hashing while executing raw CRLF bytes would pass the proposed test. Add a multiline string literal and assert the stored value is LF-only with no carriage return."
+    }
+  ],
+  "nonBlockingClarifications": [
+    "runtime-conformance external 0230 migration remains exact-byte pinned; batch/CTO disposition should explicitly classify this as deliberate certification fail-closed behavior or include it in canonical LF semantics"
+  ],
+  "doctrineBoundary": "This review does not ratify LF normalization semantics and does not authorize landing. It evaluates the candidate implementation/evidence under the CTO hard-freeze batch process.",
+  "canonReconciliation": {
+    "pluto9ef2dedd": "PASS-with-amendments; requires semantic multiline literal positive control",
+    "codeHealth1bf4581e": "PASS; treats adjacent coverage issues as non-blocking",
+    "ciDoctorPosition": "sides with Pluto: semantic execution-byte positive control is required before exact patch is batch-final"
+  }
+}

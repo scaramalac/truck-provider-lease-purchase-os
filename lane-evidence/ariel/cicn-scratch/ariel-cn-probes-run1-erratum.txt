@@ -1,0 +1,26 @@
+ariel independent CI-CN probes — 2026-12-18T06:19:20Z
+gen=191733a1e520353766eca5087124437efcc5d4edae82e99b9cca88d22bc5628a
+repo=/c/Users/scara/lane-work/ariel
+---
+PASS CN-A1-posix-outside-accept :: input=[/c/Users/scara/lane-work/ariel-scratch/cicn-out] :: accepted rc=0
+FAIL CN-A1a-db-name-composition :: export UAT_DB_NAME=lease_purchase_os_rc_01234567_aaaa1111bbbb
+FAIL CN-A1b-output-dir-composition :: export UAT_OUTPUT_DIR=/c/Users/scara/lane-work/ariel-scratch/cicn-out/freeze-rc-01234567-aaaa1111bbbb/driver-outputs
+PASS CN-A2-driveletter-outside-accept :: input=[C:/Users/scara/lane-work/ariel-scratch/cicn-out2] :: accepted rc=0
+PASS CN-A2a-driveletter-normalization :: emitted in normalized posix spelling
+PASS CN-A3-relative-outside-accept :: input=[../ariel-scratch/cicn-rel] :: accepted rc=0
+PASS CN-A3a-relative-canonicalized :: emitted canonical-absolute, no dotdot residue
+PASS CN-R1-inside-posix-refuse :: input=[/c/Users/scara/lane-work/ariel/scratch] :: refused rc=2: gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT resolves inside the repository — freeze output must be outside the repo so residue is structurally unreachable
+PASS CN-R2-inside-driveletter-refuse :: input=[C:/Users/scara/lane-work/ariel/scratch] :: refused rc=2: gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT resolves inside the repository — freeze output must be outside the repo so residue is structurally unreachable
+PASS CN-R3-extendedlength-inside-refuse :: input=[//?/C:/Users/scara/lane-work/ariel/scratch] :: refused rc=2: gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT uses extended-length/UNC/exotic spelling ('//?/C:/Users/scara/lane-work/ariel/scratch') — synthetic freeze roots are drive-letter, posix-absolute, or relative paths only; exotic spellings are never legitimate and bypass canonical containment
+PASS CN-R4-extendedlength-outside-refuse :: input=[//?/C:/Users/scara/lane-work/ariel-scratch/x] :: refused rc=2: gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT uses extended-length/UNC/exotic spelling ('//?/C:/Users/scara/lane-work/ariel-scratch/x') — synthetic freeze roots are drive-letter, posix-absolute, or relative paths only; exotic spellings are never legitimate and bypass canonical containment
+PASS CN-R5-unc-refuse :: input=[//server/share/x] :: refused rc=2: gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT uses extended-length/UNC/exotic spelling ('//server/share/x') — synthetic freeze roots are drive-letter, posix-absolute, or relative paths only; exotic spellings are never legitimate and bypass canonical containment
+PASS CN-R6-backslash-extended-refuse :: input=[\\?\C:\Users\scara\lane-work\ariel\scratch] :: refused rc=2: gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT uses extended-length/UNC/exotic spelling ('\\?\C:\Users\scara\lane-work\ariel\scratch') — synthetic freeze roots are drive-letter, posix-absolute, or relative paths only; exotic spellings are never legitimate and bypass canonical containment
+PASS CN-A4-sibling-prefix-accept :: input=[/c/Users/scara/lane-work/ariel-scratch] :: accepted rc=0
+PASS CN-S1-command-substitution-inert :: rc=2, pwned-file absent — metachar input never executes
+PASS CN-S2-backtick-inert :: rc=2, pwned-file absent
+PASS CN-S3-newline-refuse :: rc=2
+PASS CN-S4-semicolon-inert :: rc=0, pwned-file absent
+PASS CN-R7-inside-uppercase-refuse :: input=[C:/USERS/SCARA/LANE-WORK/ARIEL/scratch] :: refused rc=2: gen-freeze-env fails closed: UAT_HOST_OUTPUT_ROOT resolves inside the repository — freeze output must be outside the repo so residue is structurally unreachable
+---
+tally: PASS=17 FAIL=2
+done 2026-12-18T06:25:41Z

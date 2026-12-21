@@ -1,0 +1,72 @@
+{
+  "generatedUtc": "2026-12-18T12:14:54.873Z",
+  "gitHead": "f0d9624c07a67a4b332642817a89212a30ed8f67",
+  "scope": "pure/static adjacent CO20 assurance controls; no autonomous recipe runtime, durable execution state machine, production kill switch, credential revocation runtime, database, browser, or external professional approval certified",
+  "positiveControls": {
+    "externalApprovalEvidenceBoundary": {
+      "uniqueAcceptanceIds": true,
+      "requiredExternalGateIdsPresent": true,
+      "everyItemHasEvidence": true,
+      "approvalNeverSelfCertifiedComplete": true,
+      "activationBoundaryExplicit": true,
+      "professionalAndPilotStagesBlockedWithoutEvidence": true,
+      "hypotheticalCompleteEvidenceReadiesAllStages": true,
+      "missingUatBlocksPilotAuthorization": true,
+      "stopWorkCoversCriticalBypasses": true,
+      "pass": true
+    },
+    "syntheticExternalWriteBoundary": {
+      "allAdaptersMockOnly": true,
+      "noProductionActivation": true,
+      "noProductionWriteback": true,
+      "stagingDisabledWithoutConnectivity": true,
+      "productionDisabledWithoutConnectivity": true,
+      "everyProviderRequiresIdempotency": true,
+      "pass": true
+    },
+    "payloadDigestAndEffectBoundaryPrimitive": {
+      "digestOrderIndependent": true,
+      "digestChangesWithMaterialPayload": true,
+      "requestFingerprintUsesCanonicalDigest": true,
+      "firstEffectExecuted": true,
+      "retryReplayedWithoutDuplicateEffect": true,
+      "sameKeyMutationRejected": true,
+      "developmentStoreBoundaryDeclared": true,
+      "pass": true
+    },
+    "privateDocumentSecurityBoundary": {
+      "ordinaryPdfClean": true,
+      "executablePrefixInfected": true,
+      "elfPrefixInfected": true,
+      "activePdfSuspicious": true,
+      "cleanResultHonestlyNotesProductionScanningUnconfigured": true,
+      "pass": true
+    },
+    "designOnlyAndProductionGateBoundary": {
+      "hybridContractExplicitlyDesignOnly": true,
+      "l4NeverOverridesGatesDocumented": true,
+      "autonomousClassificationProhibitedDocumented": true,
+      "duplicateReplayNonDuplicationDocumented": true,
+      "productionSecurityEvidenceRequired": true,
+      "controlledPilotPlanPresent": true,
+      "externalGateSourcesCorroborated": true,
+      "pass": true
+    }
+  },
+  "observations": {
+    "interpretationBoundary": "These controls verify external-gate framing, mock-only integration boundaries, canonical digest/idempotency primitives, local document scanning heuristics, and explicit design-only documentation. They do not implement or certify the CO20 autonomy contract, canonical recipe registry, event envelope, durable execution state machine, transactional outbox, worker leases, organization/recipe kill switch, credential revocation runtime, or outcome/value ledger.",
+    "exactCo20AcceptanceObjectsNotCertifiedHere": [
+      "L0-L4 recipe classes and autonomy matrix",
+      "versioned recipe registry bound to capability/risk/rollback",
+      "canonical event envelope and deduplication across the full execution lifecycle",
+      "durable detected-through-outcome-measured execution state machine",
+      "transactional outbox, worker leases, and business effect IDs",
+      "organization/recipe kill switch stopping queued work and revoking credentials",
+      "unknown external result recovery and approved compensation plans",
+      "approval digest binding with expiry and policy version reapproval",
+      "opportunity versus earned revenue value ledger and shared benefit IDs",
+      "CPA/counsel/security/infrastructure execution evidence"
+    ]
+  },
+  "pass": true
+}

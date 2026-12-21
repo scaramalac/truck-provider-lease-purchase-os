@@ -1,0 +1,251 @@
+{
+  "schema": "ci-doctor-gate-c-v8-capability-probes/v1",
+  "hostFile": "tests/unit/rob-validation-guards-hardening.test.ts",
+  "matrixEntry": "rob-validation-guards-hardening.createSessionUser",
+  "results": [
+    {
+      "name": "baseline-unmutated",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "direct-eval-positive-control",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-eval' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "dynamic-import-data-url-literal",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'dynamic-import-data-url' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "dynamic-import-literal-node-vm",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'dynamic-import-capability-node:vm' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "dynamic-import-variable-node-vm",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'dynamic-import-nonliteral' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "dynamic-import-unapproved-first-party",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'dynamic-import-unapproved-@/lib/db' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "dynamic-import-approved-first-party-precision",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    },
+    {
+      "name": "static-node-vm-default-import",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-module-node:vm' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "static-node-vm-namespace-import",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-module-node:vm' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "static-node-inspector-subpath-import",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-module-node:inspector/promises' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "static-bare-process-alias-import",
+      "violationCount": 2,
+      "kinds": [
+        "dynamic_code_primitive",
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-module-process' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces",
+        "capability/dynamic-integrity primitive 'property-getBuiltinModule' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "ts-import-equals-node-vm",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-import-equals-require' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "process-getbuiltinmodule-node-vm",
+      "violationCount": 2,
+      "kinds": [
+        "dynamic_code_primitive",
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'property-getBuiltinModule' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces",
+        "capability/dynamic-integrity primitive 'capability-process' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "process-dlopen-capability-reference",
+      "violationCount": 2,
+      "kinds": [
+        "dynamic_code_primitive",
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'property-dlopen' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces",
+        "capability/dynamic-integrity primitive 'capability-process' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "commonjs-require-node-vm",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-require' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "webassembly-capability-reference",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-WebAssembly' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "object-alias-freeze-tamper",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'object-capability-host-reference' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "parenthesized-object-alias-freeze-tamper",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'object-capability-host-reference' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "imported-object-shadow-freeze-tamper",
+      "violationCount": 3,
+      "kinds": [
+        "dynamic_code_primitive",
+        "dynamic_code_primitive",
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-shadow' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces",
+        "capability/dynamic-integrity primitive 'capability-tamper' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces",
+        "capability/dynamic-integrity primitive 'object-capability-host-reference' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "function-object-shadow-freeze-tamper",
+      "violationCount": 3,
+      "kinds": [
+        "dynamic_code_primitive",
+        "dynamic_code_primitive",
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-shadow' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces",
+        "capability/dynamic-integrity primitive 'capability-tamper' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces",
+        "capability/dynamic-integrity primitive 'object-capability-host-reference' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "array-prototype-push-tamper",
+      "violationCount": 2,
+      "kinds": [
+        "dynamic_code_primitive",
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'capability-tamper' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces",
+        "capability/dynamic-integrity primitive 'property-prototype' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "array-prototype-alias-tamper",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'property-prototype' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "simple-identifier-computed-read-control",
+      "violationCount": 1,
+      "kinds": [
+        "dynamic_code_primitive"
+      ],
+      "details": [
+        "capability/dynamic-integrity primitive 'dynamic-computed-access' in pinned arrangement-helper file; dynamic code execution, module-capability acquisition, and builtin tampering bypass the static call-site model and are prohibited in scanned surfaces"
+      ]
+    },
+    {
+      "name": "simple-write-position-exemption-control",
+      "violationCount": 0,
+      "kinds": [],
+      "details": []
+    }
+  ]
+}

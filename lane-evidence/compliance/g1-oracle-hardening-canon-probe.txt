@@ -1,0 +1,137 @@
+G1/oracle hardening compliance canon probe
+confidential values are not emitted; only control labels, counts, approved hashes, and structural facts are reported
+checks_passed: 132
+checks_failed: 0
+
+PASS: patch artifact exists
+PASS: patch sha256 matches QA/Gino recorded digest — 1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef
+PASS: patch line count matches QA report — 564
+PASS: patch targets exactly validation-infrastructure files — scripts/validate-v5-reference-fixtures.ts,tests/helpers/v5-golden-fixtures.ts,tests/unit/v5-golden-fixture-harness.test.ts
+PASS: patch does not touch product/legal/db surfaces
+PASS: oracle manifest env pinning
+PASS: oracle manifest version pinning
+PASS: required oracle manifest mode
+PASS: manifest schema
+PASS: missing/extra document coverage fail-closed
+PASS: approval owner required
+PASS: sha mismatch fail-closed
+PASS: byte length mismatch fail-closed
+PASS: manifest version mismatch fail-closed
+PASS: exact decimal parser
+PASS: two-fractional-digit regex
+PASS: safe integer cent guard
+PASS: tagged exact-cent object
+PASS: exact actual money validation
+PASS: unitless money prohibited
+PASS: V5 runner uses canonical money expectation
+PASS: V5 runner validates exact actual money
+PASS: raw-number negative control
+PASS: digest negative control
+PASS: byte-length negative control
+PASS: coverage negative control
+PASS: host-local V5 oracle available for key-shape-only comparison
+PASS: all current oracle money keys covered by patch list — missing_count=0
+PASS: current oracle non-money keys are not misclassified as money — bad_count=0
+PASS: cumulative recipe dimension remains non-money
+PASS: extra patch money keys are limited to explicit future/legacy USD names — annual_usd,monthly_usd
+PASS: no long confidential oracle lines/descriptions copied into patch — hits=0
+PASS: compliance oracle manifest exists and parses
+PASS: compliance oracle manifest canonical LF sha256/bytes exact
+PASS: manifest schema/approval status exact
+PASS: manifest has exactly two document pins
+PASS: manifest required document IDs exact
+PASS: v5.reference-test-fixtures sha256 matches host oracle
+PASS: v5.reference-test-fixtures byteLength matches host oracle
+PASS: v5.reference-test-fixtures fileName matches host oracle
+PASS: v5.reference-test-fixtures approval metadata present
+PASS: v5.reference-test-fixtures initial pin has explicit empty supersession lineage
+PASS: v4.golden-fixture-spec sha256 matches host oracle
+PASS: v4.golden-fixture-spec byteLength matches host oracle
+PASS: v4.golden-fixture-spec fileName matches host oracle
+PASS: v4.golden-fixture-spec approval metadata present
+PASS: v4.golden-fixture-spec initial pin has explicit empty supersession lineage
+PASS: manifest uses scoped compliance approval owner
+PASS: manifest version is compliance pin v1
+PASS: G1-DOM-00 packet exists
+PASS: G1-DOM-00 packet canon input head predates compliance HDC review
+PASS: G1-DOM-00 packet does not disposition compliance HDC residuals — missing=HDC-R1,HDC-R2,HDC-R3,HDC-R4
+PASS: G1-DOM-00 packet correctly treats product implementation as blocked
+PASS: G1-DOM-00 packet confirms C-1/C-2/C-2A/H-0 hard dependency
+PASS: Gino provenance evidence corroborates both approved oracle digests
+PASS: v0.3 hardening candidate branch content available
+PASS: v0.3 candidate touches only hybrid docs plus lane evidence
+PASS: v0.3 candidate has no product/code/db/test/script surface
+PASS: v0.3 marks HDC hardening
+PASS: party relationship dimension added
+PASS: party evidence type present
+PASS: ownership exact integer basis points
+PASS: ownership null unknown zero evidenced absence
+PASS: family proxy nominee support guarantee facets
+PASS: missing relationship evidence never independent
+PASS: review artifact ref type present
+PASS: artifact exact id version hash
+PASS: artifact reviewer authority class
+PASS: artifact jurisdiction scope
+PASS: artifact supersession lineage
+PASS: classification uses exact artifact ref
+PASS: immutable artifact ref type present
+PASS: artifact hash algorithm sha256
+PASS: artifact canonical serialization
+PASS: artifact kind typed
+PASS: review artifact extends immutable ref
+PASS: tri-state fact value type
+PASS: relationship direction explicit
+PASS: through-party lineage
+PASS: overlap roles machine-visible
+PASS: decision independence facts machine-visible
+PASS: evidence source date document refs
+PASS: required party class omission blocking
+PASS: activation gate type present
+PASS: source observed gate
+PASS: synthetic analysis gate
+PASS: contract generation gate
+PASS: signature gate
+PASS: payroll gate
+PASS: settlement gate
+PASS: external operations gate
+PASS: termination correction gate
+PASS: gate decision audit lineage
+PASS: gate decision tenant identity
+PASS: gate decision jurisdiction scope
+PASS: gate decision valid time
+PASS: gate required evidence codes
+PASS: contract canon readiness type present
+PASS: signed election artifact refs
+PASS: template artifact refs
+PASS: generated artifact refs
+PASS: unresolved signing blockers
+PASS: financing election artifact
+PASS: related party matrix artifact refs
+PASS: related party gate decision
+PASS: domain completeness renamed
+PASS: domain complete not legal readiness
+PASS: null readiness never ready
+PASS: resolver limited to source/synthetic
+PASS: probe related party canonical
+PASS: probe artifact hash canonical
+PASS: probe legal readiness canonical
+PASS: probe activation vocabulary canonical
+PASS: plan includes HDC decision rows
+PASS: plan schema includes party relationship evidence
+PASS: plan schema includes activation gate decisions
+PASS: plan schema includes contract canon readiness
+PASS: plan prohibits single activation boolean
+PASS: plan requires exact artifact schema controls
+PASS: plan resolver never converts completeness to eligibility
+PASS: plan G1-DOM-07 acceptance includes all compliance probes
+PASS: plan requires tri-state evidenced absence controls
+PASS: plan requires gate tenant jurisdiction valid-time controls
+PASS: plan keeps strict compliance remediation dependency
+PASS: v0.3 candidate copies no long confidential oracle lines/descriptions — hits=0
+PASS: integration currentness notes v0.3 remains off-integration
+PASS: currentness command 1 empty for contract-generation controlled scope
+PASS: currentness command 2 empty for controlled legal-package scope
+PASS: currentness command 3 empty for C-1/C-2/C-2A/H-0 implementation-code surface
+PASS: currentness command 4 empty for hybrid docs
+PASS: currentness command 5 empty for V5 fixture harness/helper
+PASS: mechanical currentness scan exit zero

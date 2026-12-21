@@ -64,7 +64,7 @@ describe('shared financial calculation engine regression cases', () => {
     expect(fleet.supplementalCombinedNetAnnual).toBe(14700);
     const relocation = result.standard_rental.indianaRelocationComparison;
     expect(relocation.illinoisLiabilityInsuranceAnnual).toBe(19500);
-    expect(relocation.status).toContain('MODELING ONLY');
+    expect(relocation.status).toContain('NOT USED');
   });
 
 
@@ -111,7 +111,7 @@ describe('shared financial calculation engine regression cases', () => {
     expect(result.profitBridge.some((entry) => entry.label === 'equipment-owner incremental expenses' && entry.amount === -300)).toBe(true);
   });
 
-  it('integrates Indiana relocation recurring economics without treating contractor savings as carrier profit', () => {
+  it('gates Indiana relocation economics as not used while retaining inactive machinery', () => {
     const inputs: Partial<FinancialInputs> = {
       ...legacySupplementalOff,
       indiana_relocation_scenario_enabled: 1,
@@ -124,16 +124,18 @@ describe('shared financial calculation engine regression cases', () => {
       indiana_relocation_one_time_cost: 10000
     };
     const result = calculateProgram('standard_rental', inputs);
-    expect(result.indianaRelocationComparison.carrierRetainedInsuranceSavingsAnnual).toBe(4100);
-    expect(result.indianaRelocationComparison.carrierRecurringProfitImpactAnnual).toBe(3400);
-    expect(result.carrierOperatingProfitAfterIncrementalExpensesAnnual).toBe(69883.85);
-    expect(result.profitBridge.find((entry) => entry.label === 'Indiana recurring carrier impact')?.amount).toBe(3400);
+    expect(result.indianaRelocationComparison.carrierRetainedInsuranceSavingsAnnual).toBe(0);
+    expect(result.indianaRelocationComparison.carrierRecurringProfitImpactAnnual).toBe(0);
+    expect(result.carrierOperatingProfitAfterIncrementalExpensesAnnual).toBe(66483.85);
+    expect(result.profitBridge.find((entry) => entry.label === 'Indiana recurring carrier impact')?.amount).toBe(0);
     const fleet = fleetMix({ contractor_owned: 0, standard_rental: 5, newer_rental: 5, all_inclusive: 5 }, inputs);
-    expect(fleet.indianaSubsequentYearFleetProfitImpact).toBe(51000);
-    expect(fleet.indianaFirstYearFleetProfitImpact).toBe(41000);
-    expect(fleet.indianaRelocationComparison.relocationBreakEvenMonths).toBeCloseTo(35.29, 2);
-    expect(fleet.indianaRelocationComparison.contractorPremiumSavingsAnnual).toBe(1000);
+    expect(fleet.indianaSubsequentYearFleetProfitImpact).toBe(0);
+    expect(fleet.indianaFirstYearFleetProfitImpact).toBe(0);
+    expect(fleet.indianaRelocationComparison.relocationBreakEvenMonths).toBeNull();
+    expect(fleet.indianaRelocationComparison.contractorPremiumSavingsAnnual).toBe(0);
     expect(fleet.indianaRelocationComparison.historicalAgreementTreatment).toContain('Illinois historical agreements');
+    expect(fleet.indianaRelocationComparison.scenarioEnabled).toBe(false);
+    expect(fleet.indianaRelocationComparison.status).toContain('NOT USED');
   });
 
   it('rejects invalid fleet sizes rather than fabricating financial projections', () => {

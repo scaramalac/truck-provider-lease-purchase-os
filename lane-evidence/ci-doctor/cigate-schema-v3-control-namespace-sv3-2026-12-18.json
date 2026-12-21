@@ -1,0 +1,123 @@
+{
+  "schema": "ci-doctor-cigate-schema-v3-sv3-namespace/v1",
+  "date": "2026-12-18",
+  "lane": "ci-doctor",
+  "status": "unlanded-evidence-only-patch-candidate",
+  "cto_disposition": {
+    "commit": "ad9fce2619bd5ed6ea49824a8dc0f7c965a5b3de",
+    "path": "lane-evidence/cto/control-id-collision-disposition-2026-12-18.md",
+    "rule": "schema-v3 control identifiers occupy the SV3 family; witness controls retain the FM family"
+  },
+  "patch": {
+    "path": "lane-evidence/ci-doctor/cigate-schema-v3-control-namespace-sv3-v1.patch",
+    "sha256": "44022647b952615c2893d4b9224aacd7e82ed25872b2110d86f8769126c39fdf",
+    "bytes": 11395,
+    "cr": 0,
+    "nul": 0,
+    "lf": 174,
+    "numstat": "31 insertions, 31 deletions, one file",
+    "generation_preimage_positive_controls_git_blob": "0a56ce4b1f94f91e219e46a93eff57522a57073e",
+    "generation_postimage_positive_controls_git_blob": "3cd6f89ccca9b0d492bef9ececf6dd12cf059809"
+  },
+  "ordered_chain": [
+    "dd24c6bd258cc379b427b5df9bccc3fdab994f22f38d8a362f074eaa31d74e20",
+    "6b20eafa2b70e7b4b52c5632386d9b1366b68d948c32a497d1367feb85c9823d",
+    "47ef492c660197b9725d6528c86bc83d0e93f1a34da16ae88a3506603274eb31",
+    "d44ef376064394782dd38e6bbcf0c8fa087f370029bee674291e7ce339e95366",
+    "44022647b952615c2893d4b9224aacd7e82ed25872b2110d86f8769126c39fdf"
+  ],
+  "superseded_patch": {
+    "path": "lane-evidence/ci-doctor/cigate-schema-v3-control-renumber-highband-v1.patch",
+    "sha256": "3d34e4f9175093e4735cf1e79745aa9ef05c457a50d92c0ad820c193b0e2e47e",
+    "reason": "CTO directed family namespacing rather than another numeric-space renumber"
+  },
+  "namespace_mapping": {
+    "FM-C40": "SV3-C40",
+    "FM-C41": "SV3-C41",
+    "FM-C42": "SV3-C42",
+    "FM-C43": "SV3-C43",
+    "FM-C44": "SV3-C44",
+    "FM-C45": "SV3-C45",
+    "FM-C46": "SV3-C46",
+    "FM-C47": "SV3-C47",
+    "FM-C48": "SV3-C48",
+    "FM-C49": "SV3-C49",
+    "FM-C50": "SV3-C50",
+    "FM-C51": "SV3-C51"
+  },
+  "validation": {
+    "mechanics_canon": "372965bf1c436bde183137743f99208827626384",
+    "ordered_apply_cached_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "postimage_sha256": "f177fa87a4682db7ac82f6934fc458f7b148bcbb691235dface51a1b8031f8ad",
+    "postimage_bytes": 63973,
+    "postimage_cr": 0,
+    "postimage_nul": 0,
+    "control_count": 58,
+    "duplicate_control_ids": [],
+    "schema_namespace_count": 12,
+    "disjointness_oracle": {
+      "exit": 0,
+      "registrations": 58,
+      "unique": 58,
+      "families": {
+        "FM": 46,
+        "SV3": 12
+      }
+    },
+    "node_check_exit": 0,
+    "positive_controls": "58/58 pass",
+    "focused_vitest": "100/100 pass in 2 files",
+    "tsc_noemit_exit": 0,
+    "focused_eslint_exit": 0,
+    "duplicate_oracle_mutation_detects": [
+      "SV3-C40"
+    ],
+    "base_positive_controls_git_blob": "ded28aae050c9a15b7f26f25a8fbb9107b976c4d",
+    "pre_namespace_postquadruple_blob": "50c226f700bc72b62b688ab14a5228faedd23a2c",
+    "pre_namespace_duplicates": [
+      "FM-C40",
+      "FM-C41",
+      "FM-C42",
+      "FM-C43",
+      "FM-C44",
+      "FM-C45",
+      "FM-C46"
+    ],
+    "postimage_positive_controls_git_blob": "1d283183b987c9586e2b08f6f700f9c93136613c",
+    "post_merge_surface_check": {
+      "canon": "175865f7d3c5a33b170f72b386806077e593aa6a",
+      "target_surface_drift_since_validation_canon": "zero",
+      "positive_controls_drift_since_a6c8ffe8": "zero",
+      "interpretation": "validation remains exact for current composition surface; final batch-landing canon still requires fresh re-measurement"
+    }
+  },
+  "artifacts": {
+    "report_md": "lane-evidence/ci-doctor/cigate-schema-v3-control-namespace-sv3-2026-12-18.md",
+    "validation_transcript": "lane-evidence/ci-doctor/cigate-schema-v3-control-namespace-sv3-validation-2026-12-18.txt",
+    "controls_output": "lane-evidence/ci-doctor/cigate-schema-v3-sv3-controls-output-2026-12-18.txt",
+    "vitest_output": "lane-evidence/ci-doctor/cigate-schema-v3-sv3-vitest-output-2026-12-18.txt",
+    "disjointness_output": "lane-evidence/ci-doctor/cigate-schema-v3-sv3-disjointness-output-2026-12-18.txt",
+    "duplicate_oracle_output": "lane-evidence/ci-doctor/cigate-schema-v3-sv3-duplicate-oracle-output-2026-12-18.json"
+  },
+  "artifact_sha256": {
+    "validation_transcript": "6007e694bca72908a23f28ab7e8a633e573c7111e9cfb893ca07d8b8cfd6d004",
+    "controls_output": "16856638096dc4a64870d9ae5f51adb91e9b54791c5088013a39912f627c7d85",
+    "vitest_output": "67410a9da5da100bb5711890c4083fad2778d58819fd6a5a5bd97a572ffd70b6",
+    "disjointness_output": "49b06f2a973fcae4aa77664a8afd7b1aca210499e62cbe496c35ff9a266c1c3e",
+    "duplicate_oracle_output": "01b25178c2dafe0551274b9890b5a50913c45b6eafc75020ed0f9407e8488a8f"
+  },
+  "boundaries": [
+    "no implementation bytes landed",
+    "fresh independent non-author review required",
+    "Windows development-host validation only",
+    "not Linux certification evidence",
+    "not batch authorization or run-2 unblock",
+    "final composition must be remeasured at actual batch-landing canon"
+  ]
+}

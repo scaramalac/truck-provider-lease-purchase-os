@@ -178,7 +178,7 @@ export async function createDraftContractAction(formData: FormData) {
   if (!contractorId || !programCode) redirect('/lease-agreements?error=missing');
   const context = await requireManagementContext('contracts.draft');
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const contractor = await db.query(`select id from contractors where organization_id=$1 and id=$2 and synthetic=true`, [context.organizationId, contractorId]);
+    const contractor = await db.query(`select id from contractors where organization_id=$1 and id=$2 and synthetic=true and status not in ('terminated','suspended','completed','post_title_retention') for update`, [context.organizationId, contractorId]);
     const config = await db.query<{ id: string; version: string }>(`select id,version from business_config_versions where organization_id=$1 and status='approved_for_modeling' order by created_at desc limit 1`, [context.organizationId]);
     const program = await db.query<{ id: string }>(
       `select po.id from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id where po.organization_id=$1 and bcv.id=$2 and po.code=$3`,
@@ -193,7 +193,7 @@ export async function createDraftContractAction(formData: FormData) {
     );
     const contractInstanceId = inserted.rows[0]!.id;
     const snapshotCount = await captureTemplateSnapshots(db, context.organizationId, contractInstanceId, context.session.userId);
-    if (snapshotCount !== 41) throw new Error(`expected 41 legal template snapshots, captured ${snapshotCount}`);
+    if (snapshotCount !== 49) throw new Error(`expected 49 legal template snapshots, captured ${snapshotCount}`);
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.draft_created', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: inputHash, afterReference: { programCode, synthetic: true, templateSnapshotsCaptured: snapshotCount } }, db);
     return { id: contractInstanceId };
   });
@@ -212,7 +212,7 @@ export async function saveContractTransactionInputAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_input_saved', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: saved.hash, afterReference: { transactionInputId: saved.id, synthetic: true } }, db);
     return saved;
   }).catch((error) => {
-    failure = 'invalid-transaction-input';
+    failure = error instanceof Error ? error.message.slice(0, 500) : 'invalid transaction input';
     return null;
   });
   if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(failure || 'invalid transaction input')}`);
@@ -229,7 +229,7 @@ export async function assembleContractPackageAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_package_generated', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: generated.zipHash, afterReference: { assemblyId: generated.assemblyId, documentObjectId: generated.documentObjectId, documentCount: generated.documentCount, transactionInputHash: generated.transactionInputHash, duplicate: generated.duplicate, synthetic: true } }, db);
     return generated;
   }).catch((error) => {
-    failure = 'generation-failed';
+    failure = error instanceof Error ? error.message.slice(0, 500) : 'unable to generate transaction package';
     return null;
   });
   if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(failure || 'unable to generate transaction package')}`);

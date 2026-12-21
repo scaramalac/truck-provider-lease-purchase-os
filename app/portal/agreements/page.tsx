@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft, FileText, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
 import { beginSyntheticSigningAction, grantElectronicConsentAction } from '@/lib/actions/legal-workflow';
+import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, DataTable, inputClass, MetricCard, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 
@@ -17,7 +18,12 @@ function stageSort(stageCode: string) {
   return order.indexOf(stageCode) === -1 ? 99 : order.indexOf(stageCode);
 }
 
-export default async function ContractorAgreementsPage() {
+export default async function ContractorAgreementsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const params = await searchParams;
+  const signingErrorMessage = signingOperatorMessage(params.signing_error);
+  const intentInvalid = params.signing_error === 'signature-intent-required';
+  const inputInvalid = params.signing_error === 'signing-input-invalid';
+  const errorAssociation = signingErrorMessage ? 'signing-error-feedback' : undefined;
   const context = await requireContractorContext('legal.workflow.read_self');
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     const workflows = await db.query<{ id: string; status: string; current_stage: string; blocking_reason: string; transaction_facts: Record<string, unknown>; updated_at: string }>(
@@ -39,7 +45,7 @@ export default async function ContractorAgreementsPage() {
     );
     const counts = await db.query<{ required: string; completed: string; optional: string; notApplicable: string; notYetApplicable: string; awaiting: string }>(
       `select count(*) filter(where rdi.requirement_status='required' and me.required_status <> 'internal_only')::text required,
-        count(*) filter(where rdi.state in ('fully_executed','executed_copy_delivered') and me.required_status <> 'internal_only')::text completed,
+        count(*) filter(where rdi.requirement_status='required' and rdi.state in ('fully_executed','executed_copy_delivered') and me.required_status <> 'internal_only')::text completed,
         count(*) filter(where rdi.requirement_status='optional' and me.required_status <> 'internal_only')::text optional,
         count(*) filter(where rdi.requirement_status='not_applicable' and me.required_status <> 'internal_only')::text "notApplicable",
         count(*) filter(where rdi.requirement_status='not_yet_applicable' and me.required_status <> 'internal_only')::text "notYetApplicable",
@@ -82,8 +88,11 @@ export default async function ContractorAgreementsPage() {
         <div className="min-w-0"><Pill tone="blue">Secure contractor legal profile</Pill><h1 className="mt-3 text-3xl font-bold">Agreements and signing readiness</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-muted">This page shows the agreements applicable to your synthetic transaction, why each applies, and what is blocked. Internal legal research and management-only documents are excluded.</p></div>
         <Link href="/portal" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Portal home</Link>
       </div>
+      {params.error === 'contractor-not-active' ? <div className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">Your contractor record is no longer active, so agreements and signing are read-only: document status remains visible but consent and signature actions cannot be submitted.</div> : null}
 
       {!data.workflow ? <Card title="No legal workflow"><Pill tone="amber">insufficient data</Pill><p className="mt-3 text-sm text-muted">No deterministic legal workflow exists for this contractor yet. Missing workflow data is not treated as approval or completion.</p></Card> : <>
+        {signingErrorMessage ? <p id="signing-error-feedback" role="alert" aria-live="assertive" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}
+
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <MetricCard label="Completion progress" value={`${completionPercent}%`} detail={`${completed} of ${required} required documents completed`} tone="blue" icon={<ShieldCheck className="h-5 w-5" />} />
           <MetricCard label="Workflow status" value={data.workflow.status} detail={data.workflow.current_stage.replaceAll('_', ' ')} tone="amber" icon={<FileText className="h-5 w-5" />} />
@@ -94,10 +103,10 @@ export default async function ContractorAgreementsPage() {
 
         {data.consent?.action !== 'granted' ? <Card title="Electronic signature consent" subtitle="Consent, intent and identity are separate affirmative acts. This synthetic demonstration never treats login, account creation, an unrelated click, a stored image, management action or AI output as a signature.">
           <form action={grantElectronicConsentAction} className="grid gap-4">
-            <label className="grid gap-2 text-sm font-semibold">Type your legal name<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" /></label>
+            <label className="grid gap-2 text-sm font-semibold">Type your legal name<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" aria-invalid={inputInvalid || undefined} aria-describedby={inputInvalid ? errorAssociation : undefined} /></label>
             <label className="flex items-start gap-3 text-sm leading-6"><input name="electronicConsent" type="checkbox" required className="mt-1 h-4 w-4" />I affirmatively consent to receive and sign synthetic demonstration documents electronically.</label>
             <label className="flex items-start gap-3 text-sm leading-6"><input name="signatureIntent" type="checkbox" required className="mt-1 h-4 w-4" />I intend this consent to apply to future package-specific signing actions only after I review each package.</label>
-            <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" />I affirm that I am the authorized signer named above for this synthetic contractor profile.</label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" aria-invalid={intentInvalid || undefined} aria-describedby={intentInvalid ? errorAssociation : undefined} />I affirm that I am the authorized signer named above for this synthetic contractor profile.</label>
             <div><button type="submit" className={buttonClass}>Record consent</button></div>
           </form>
         </Card> : null}
@@ -108,9 +117,9 @@ export default async function ContractorAgreementsPage() {
               <div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-bold">{signaturePackage.documents} document package</div><div className="mt-1 text-xs text-muted">created {signaturePackage.created_at.slice(0, 10)} · {signaturePackage.signers_completed}/{signaturePackage.signer_count} signers complete</div></div><div className="flex gap-2"><Pill tone={tone(signaturePackage.envelope_status)}>{signaturePackage.envelope_status}</Pill><Pill tone={tone(signaturePackage.recipient_status)}>you: {signaturePackage.recipient_status}</Pill></div></div>
               {['created','invited','viewed'].includes(signaturePackage.recipient_status) && ['created','invited','viewed','partially_signed'].includes(signaturePackage.envelope_status) ? <form action={beginSyntheticSigningAction} className="mt-4 grid gap-3">
                 <input type="hidden" name="signatureEnvelopeRecipientId" value={signaturePackage.recipient_id} />
-                <label className="grid gap-2 text-sm font-semibold">Type your legal name for this exact package<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" /></label>
-                <label className="flex items-start gap-3 text-sm leading-6"><input name="packageIntent" type="checkbox" required className="mt-1 h-4 w-4" />I have reviewed the package list and affirmatively intend to sign this exact synthetic package.</label>
-                <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" />I affirm my identity and authority for this package-specific signing session.</label>
+                <label className="grid gap-2 text-sm font-semibold">Type your legal name for this exact package<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" aria-invalid={inputInvalid || undefined} aria-describedby={inputInvalid ? errorAssociation : undefined} /></label>
+                <label className="flex items-start gap-3 text-sm leading-6"><input name="packageIntent" type="checkbox" required className="mt-1 h-4 w-4" aria-invalid={intentInvalid || undefined} aria-describedby={intentInvalid ? errorAssociation : undefined} />I have reviewed the package list and affirmatively intend to sign this exact synthetic package.</label>
+                <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" aria-invalid={intentInvalid || undefined} aria-describedby={intentInvalid ? errorAssociation : undefined} />I affirm my identity and authority for this package-specific signing session.</label>
                 <div><button type="submit" className={buttonClass}>Review and sign synthetic package</button></div>
               </form> : <p className="mt-3 text-sm text-muted">{signaturePackage.recipient_status === 'signed' ? 'Your synthetic signing act is complete. Carrier countersignature and delivery evidence remain separately visible in the audit trail.' : 'This package is in a terminal lifecycle state and cannot be signed. A corrected package must be prepared separately.'}</p>}
             </div>)}

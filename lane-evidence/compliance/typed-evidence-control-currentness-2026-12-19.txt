@@ -1,0 +1,32 @@
+# Compliance typed-evidence-control canon-review currentness evidence
+generated_utc: 2026-12-19
+reviewed_integration_head: 0f52e94dc6f6a01a9705e7a28b0ef8e3ead5b373
+## reviewed commit identity
+  $ git show -s --format=%H%n%P%n%s 2ae3fc25c420356d6ab29ab42680e478edb498b1
+2ae3fc25c420356d6ab29ab42680e478edb498b1
+daa3842c087cdeee348b8a7de2a7b730dfd9b6b6
+docs(technical-writer): correct shared typed evidence primitive semantics
+# exit_code=0
+
+## controlled-surface drift check since review commit
+  $ git diff --name-only 2ae3fc25c420356d6ab29ab42680e478edb498b1..HEAD -- app lib db tests scripts legal-package docs/evidence
+# no output
+# exit_code=0
+
+## datatruck call-site persistence at head
+  $ python -c "print(open('lib/integrations/datatruck-import.ts',encoding='utf-8').read().count('recordEvidenceReference'))"
+2
+# exit_code=0
+
+## compact canon probe
+  $ python lane-evidence/compliance/probe-typed-evidence-control-review.py
+23/23 PASS
+# exit_code=0
+
+## static documentation validation at reviewed-head working tree
+   Start at  23:28:11
+   Duration  1.87s (import 65%, tests 23%, transform 9%, worker 3%)
+
+legal package validation passed with execution blockers: 49 documents, 185 decision rows
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 84; Missing: 5; Partially implemented: 54)

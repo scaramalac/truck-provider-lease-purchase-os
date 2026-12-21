@@ -1,0 +1,117 @@
+{
+  "schema": "ci-doctor-gate-c-v71-rereview-and-v8-corrective/v1",
+  "date": "2026-12-19T05:31Z",
+  "canonCommit": "0d5b11e151a86b0851575953cf972edfed2619df",
+  "verdict": "FAIL_V71_PAIR_DO_NOT_LAND_WITHOUT_V8",
+  "reviewedChain": {
+    "v7": {
+      "artifact": "lane-evidence/code-health/gate-c-parameter-matrix-scan-v7-hardening-v1.patch",
+      "sha256": "2e6e7907f326ec2caac06e9dfc77f219ffc5fcdb2dda3e3f541f8372b0df5b9f",
+      "bytes": 43849
+    },
+    "v71": {
+      "artifact": "lane-evidence/code-health/gate-c-parameter-matrix-scan-v71-corrective-v1.patch",
+      "sha256": "a4db8410c8b03a723f3628f60c27aafabb06b5db768060e1eb0325327ee6e888",
+      "bytes": 12250
+    },
+    "postimage": {
+      "scannerBlob": "7c5a9eec7afd37fbe2767a42950e4f14d4d070cc",
+      "testBlob": "3ee8d44b8939c20352b865e411f447f8669f3019",
+      "adminFixtureBlob": "c1898b33cad70b4b7fc4479669a7b053de7850db"
+    }
+  },
+  "confirmedV71Closures": [
+    "baseline-unmutated zero violations",
+    "direct-eval",
+    "static-node-vm",
+    "process-getbuiltinmodule",
+    "array-prototype-push",
+    "bare-object-alias"
+  ],
+  "findings": [
+    {
+      "id": "V71-F1",
+      "name": "static module specifier exact-set bypass",
+      "zeroViolationProbes": [
+        "static-node-inspector-subpath-import",
+        "static-bare-process-alias-import"
+      ]
+    },
+    {
+      "id": "V71-F2",
+      "name": "dynamic first-party import class allowance broader than exact adjudicated edges",
+      "zeroViolationProbes": [
+        "dynamic-import-unapproved-first-party-literal"
+      ]
+    },
+    {
+      "id": "V71-F3",
+      "name": "parenthesized Object alias freeze tamper bypass",
+      "zeroViolationProbes": [
+        "parenthesized-object-alias-freeze-tamper"
+      ]
+    },
+    {
+      "id": "V71-F4",
+      "name": "TypeScript import-equals require channel unscanned",
+      "zeroViolationProbes": [
+        "ts-import-equals-node-vm"
+      ]
+    }
+  ],
+  "correctivePatch": {
+    "file": "lane-evidence/ci-doctor/gate-c-parameter-matrix-scan-v8-corrective-v1.patch",
+    "sha256": "92c9fd9704ae0f928cecdd31350a06eff4e07b4b964d0f1c4bdd9f04a9933dcb",
+    "bytes": 41383,
+    "crCount": 0,
+    "nulCount": 0,
+    "additions": 309,
+    "deletions": 137,
+    "dependency": "canon + v7 + v7.1",
+    "postimage": {
+      "scannerBlob": "5fff4b5157473391eb1cc7d0b187ad6ea7e2bef9",
+      "scannerSha256": "9c962df0fa903fab3ab52145e6695a710f94e40421ca13f7e769897c27baab31",
+      "testBlob": "1989a85db463e1304a9cda71180d202d62b5e9de",
+      "testSha256": "55c070b0c0fccaaf27989e06e80e23c332c1dfb2898fd8ec46bc2ad4389a55e0",
+      "adminFixtureBlob": "c1898b33cad70b4b7fc4479669a7b053de7850db"
+    }
+  },
+  "validation": {
+    "application": {
+      "v7": "exit 0",
+      "v71": "exit 0",
+      "v8": "exit 0",
+      "temporaryIndex": "exit 0 for all three",
+      "v8ReverseCheck": "exit 0"
+    },
+    "vitest": {
+      "exit": 0,
+      "testsPassed": 84,
+      "testsFailed": 0,
+      "liveTreeViolations": 0
+    },
+    "tscNoEmit": {
+      "exit": 0,
+      "outputBytes": 0
+    },
+    "eslintChangedFiles": {
+      "exit": 0,
+      "outputBytes": 0
+    },
+    "probeHarness": {
+      "exit": 0,
+      "resultCount": 24,
+      "baselineViolationCount": 0,
+      "approvedDynamicImportPrecisionViolationCount": 0,
+      "writePositionExemptionViolationCount": 0,
+      "adversarialZeroViolationCount": 0
+    }
+  },
+  "artifacts": {
+    "v71ProbeResults": "lane-evidence/ci-doctor/gate-c-v71-independent-rereview-probe-results-2026-12-19.json",
+    "v8ProbeHarness": "lane-evidence/ci-doctor/gate-c-v8-capability-probes-2026-12-19.ts",
+    "v8ProbeResults": "lane-evidence/ci-doctor/gate-c-v8-capability-probe-results-2026-12-19.json",
+    "validationTranscript": "lane-evidence/ci-doctor/gate-c-v8-corrective-validation-2026-12-19.txt"
+  },
+  "boundary": "evidence-only; no landing, certification, batch, run-2, or exact-corpus-auditor substitution authorization"
+}

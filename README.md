@@ -16,22 +16,29 @@ Documented deviations from the preferred managed production stack are in `docs/E
 ## Local setup
 
 1. Install PostgreSQL 14+ and create a local development database/user. Alternatively use `npm run db:up`; the compose file maps container PostgreSQL to host port `54329`, so adjust `DATABASE_URL` accordingly.
-2. Copy `.env.example` to `.env` and fill local values. Never commit `.env`.
+2. Copy `.env.example` to `.env` and fill request-safe local values. Copy `.env.operations.example` to `.env.operations` and fill controlled local migration/system credentials; operational scripts and test harnesses load `.env.operations`, while the Next request server must never see those variables. `DATABASE_URL` runtime credentials are never a migration fallback. Never commit either private env file.
 3. Install dependencies: `npm ci`.
-4. Apply migrations: `npm run db:migrate`.
-5. Seed synthetic data with a private local owner password:
+4. Provision the separated local synthetic actor database roles before migration `0223`; use a controlled local PostgreSQL administrator/provisioning URL and do not commit the values:
+
+   ```bash
+   PROVISIONING_DATABASE_URL='postgresql://<local-admin-user>:<local-admin-password>@localhost:5432/postgres' python3 deploy/scripts/provision-runtime-roles.py
+   ```
+
+5. Apply migrations: `npm run db:migrate`.
+6. Seed synthetic data with a private local owner password:
 
    ```bash
    SEED_OWNER_PASSWORD='<local-only-password>' npm run db:seed
    ```
 
-6. Start the application: `npm run dev`.
-7. Sign in as `info@truckprovider.com`, enroll TOTP MFA, and use synthetic data only.
+7. Start the application: `npm run dev`.
+8. Sign in as `info@truckprovider.com`, enroll TOTP MFA, and use synthetic data only.
 
 To reset local data:
 
 ```bash
 ALLOW_DESTRUCTIVE_RESET=1 npm run db:reset
+# roles persist outside the database; rerun provision-runtime-roles.py if this is a new cluster
 npm run db:migrate
 SEED_OWNER_PASSWORD='<local-only-password>' npm run db:seed
 ```
@@ -40,7 +47,7 @@ SEED_OWNER_PASSWORD='<local-only-password>' npm run db:seed
 
 ## Validation
 
-Current implementation scale: migrations `0001`–`0087`; final local validation passed 156/156 unit tests and 21/21 browser tests. Corrective evidence is in `docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md` and the final delivery message. Production startup fails closed if synthetic seed users or preview-only authentication exceptions are present.
+Run current exact-head validation before relying on a branch; historical corrective evidence is in `docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md`. Production startup fails closed if synthetic seed users or preview-only authentication exceptions are present.
 
 ```bash
 npm run lint

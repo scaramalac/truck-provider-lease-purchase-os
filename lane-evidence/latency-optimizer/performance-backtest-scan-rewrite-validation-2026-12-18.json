@@ -1,0 +1,158 @@
+{
+  "generatedAt": "2026-12-18T10:45:17.558Z",
+  "organizationId": "80b51c08-1993-4d7c-87ff-dd8698b8eea4",
+  "database": "lpos_latency_settlement_scratch",
+  "scanShape": "policy-backtest.ts:149-156 exact SQL (contractors join, subject filter, upper-only vs lower-bound)",
+  "lookbackMonths": 3,
+  "cases": [
+    {
+      "subjectType": "contractor",
+      "targetEnd": "2026-11-30",
+      "lowerBound": "2026-09-01",
+      "upperRowCount": 7920,
+      "lowerRowCount": 1980,
+      "appFilteredUpperRowCount": 1980,
+      "inputPrunedExactly": true,
+      "combineOutputRows": 660,
+      "combineOutputMatch": false,
+      "hashUpper": "080a53431789109b0fa81820a32dcfb0b056f4440cb7b92ba9ebeffaac30c37a",
+      "hashLower": "79b4e1970f9cded329fe61712d3ead24117431ecdb7fe2e54b9d377af18ddb29"
+    },
+    {
+      "subjectType": "contractor",
+      "targetEnd": "2026-06-30",
+      "lowerBound": "2026-04-01",
+      "upperRowCount": 4620,
+      "lowerRowCount": 1980,
+      "appFilteredUpperRowCount": 1980,
+      "inputPrunedExactly": true,
+      "combineOutputRows": 660,
+      "combineOutputMatch": false,
+      "hashUpper": "eb6d19db07654bcf5e6795e5869296d267ccf75fcd1cf2a9d058fc45c412d269",
+      "hashLower": "9e33f2655bec94f66697330f75b74cd1f302b4b623d7dd3e28fc84adbf3653c5"
+    },
+    {
+      "subjectType": "contractor",
+      "targetEnd": "2025-12-31",
+      "lowerBound": "2025-10-01",
+      "upperRowCount": 660,
+      "lowerRowCount": 660,
+      "appFilteredUpperRowCount": 660,
+      "inputPrunedExactly": true,
+      "combineOutputRows": 660,
+      "combineOutputMatch": true,
+      "hashUpper": "b05df604d9794f6ccafbf0df7fc3e6759cdc9235cced2b9021daa79752f60008",
+      "hashLower": "b05df604d9794f6ccafbf0df7fc3e6759cdc9235cced2b9021daa79752f60008"
+    },
+    {
+      "subjectType": "contractor",
+      "targetEnd": "2026-12-15",
+      "lowerBound": "2026-10-01",
+      "upperRowCount": 7920,
+      "lowerRowCount": 1320,
+      "appFilteredUpperRowCount": 1320,
+      "inputPrunedExactly": true,
+      "combineOutputRows": 660,
+      "combineOutputMatch": false,
+      "hashUpper": "c968d8fe0459fd1fe9719c79bb198675772971a40b7692bf6a4f55537a701852",
+      "hashLower": "70e49676ddb2135a45b452d4959da23be43071541987ce1f694010c44f38809c"
+    },
+    {
+      "subjectType": "driver",
+      "targetEnd": "2026-11-30",
+      "lowerBound": "2026-09-01",
+      "upperRowCount": 8976,
+      "lowerRowCount": 2244,
+      "appFilteredUpperRowCount": 2244,
+      "inputPrunedExactly": true,
+      "combineOutputRows": 748,
+      "combineOutputMatch": false,
+      "hashUpper": "3b9e8619ece8dc3dcf897a6eb95349d0f50cb215dcb58f27bf8b401dec839682",
+      "hashLower": "bc2a712705d436e76d6da2f45f578ef96c0d9a86db37815b70962a3c7bcb4b51"
+    },
+    {
+      "subjectType": "driver",
+      "targetEnd": "2026-06-30",
+      "lowerBound": "2026-04-01",
+      "upperRowCount": 5236,
+      "lowerRowCount": 2244,
+      "appFilteredUpperRowCount": 2244,
+      "inputPrunedExactly": true,
+      "combineOutputRows": 748,
+      "combineOutputMatch": false,
+      "hashUpper": "3d2ea669e02f56567d3fa0ba5163ce8563b13d0e611e5bec142a667dc3fb918f",
+      "hashLower": "40e29830bbbe9734211ed8ff7bf4ee487506d614d1415d2f00e34892e55cf2c2"
+    },
+    {
+      "subjectType": "driver",
+      "targetEnd": "2025-12-31",
+      "lowerBound": "2025-10-01",
+      "upperRowCount": 748,
+      "lowerRowCount": 748,
+      "appFilteredUpperRowCount": 748,
+      "inputPrunedExactly": true,
+      "combineOutputRows": 748,
+      "combineOutputMatch": true,
+      "hashUpper": "b5914078217e2fce0bc3d1af7216b4b4ce99c1775c3fe0b1e59843ebfeaf8875",
+      "hashLower": "b5914078217e2fce0bc3d1af7216b4b4ce99c1775c3fe0b1e59843ebfeaf8875"
+    },
+    {
+      "subjectType": "driver",
+      "targetEnd": "2026-12-15",
+      "lowerBound": "2026-10-01",
+      "upperRowCount": 8976,
+      "lowerRowCount": 1496,
+      "appFilteredUpperRowCount": 1496,
+      "inputPrunedExactly": true,
+      "combineOutputRows": 748,
+      "combineOutputMatch": false,
+      "hashUpper": "0cb567eb037e71decdff34168d64f134c83e2dbfa941143b3f1eb7cbffc48341",
+      "hashLower": "5570dafa4067d24c71f7c8f93708389b86d1a194b641922acd5984a2fa806e91"
+    }
+  ],
+  "cost": [
+    {
+      "targetEnd": "2026-11-30",
+      "lowerBound": "2026-09-01",
+      "upperSamples": [
+        {
+          "execMs": 127.412,
+          "rootHits": 8883
+        },
+        {
+          "execMs": 110.665,
+          "rootHits": 8883
+        },
+        {
+          "execMs": 86.767,
+          "rootHits": 8883
+        }
+      ],
+      "lowerSamples": [
+        {
+          "execMs": 36.855,
+          "rootHits": 2317
+        },
+        {
+          "execMs": 27.155,
+          "rootHits": 2317
+        },
+        {
+          "execMs": 26.189,
+          "rootHits": 2317
+        }
+      ],
+      "upperMedianExecMs": 110.665,
+      "lowerMedianExecMs": 27.155,
+      "upperMedianHits": 8883,
+      "lowerMedianHits": 2317
+    }
+  ],
+  "allCasesExact": false,
+  "diagnosticFollowup": {
+    "fpNumeratorDiffRows": 13,
+    "fpMaxAbsDiff": 0.000001,
+    "totalOrderingControl": "with o.period_end appended to ORDER BY, 0 of 660 rows mismatch - byte-exact upper vs lower",
+    "costNote": "cost measured under runtime RLS as lpos_runtime_system, contractor subject, target 2026-11-30"
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "generatedUtc": "2026-12-18T07:03:03.145Z",
+  "gitHead": "29767330fe834956428afd5abb8e68cc691c22fc",
+  "limitation": "case-insensitive exact/co-occurrence triage scan; hits are implementation-presence evidence only, zero hits are evidence gaps rather than proof no differently named capability exists",
+  "scannedFileCount": 686,
+  "exactFixtureScan": [
+    {
+      "needle": "3.53535",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "2.71318",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "23.2558",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "1277.10",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "127710",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "822.90",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "82290",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "594 loaded",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "180 empty",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "1.65 per total mile",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "earned $500k",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "invoiced $485k",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "collected against those invoices $460k",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "$15k unbilled",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "$25k outstanding",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "reserve opening $1,000",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "$1,050 liability",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "$50 unexplained variance",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "1,000 synthetic rows twice",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "1,000 unique eligible records",
+      "hitFiles": 0,
+      "hits": []
+    }
+  ],
+  "semanticScan": [
+    {
+      "needle": "allmilerpm",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "all_mile_rpm",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "all-mile rpm",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "loadedrpm",
+      "hitFiles": 6,
+      "hits": [
+        {
+          "file": "app/(authenticated)/performance/analytics/page.tsx",
+          "lines": [
+            96,
+            183
+          ],
+          "occurrences": 3
+        },
+        {
+          "file": "lib/performance/financial-correlation.ts",
+          "lines": [
+            19,
+            128
+          ],
+          "occurrences": 2
+        },
+        {
+          "file": "lib/performance/reports.ts",
+          "lines": [
+            11,
+            18,
+            56
+          ],
+          "occurrences": 3
+        },
+        {
+          "file": "scripts/performance-seed.ts",
+          "lines": [
+            357,
+            358
+          ],
+          "occurrences": 2
+        },
+        {
+          "file": "tests/unit/performance-analytics.test.ts",
+          "lines": [
+            19
+          ],
+          "occurrences": 1
+        },
+        {
+          "file": "tests/unit/performance-pipeline.test.ts",
+          "lines": [
+            364
+          ],
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "needle": "loaded_rpm",
+      "hitFiles": 4,
+      "hits": [
+        {
+          "file": "lib/performance/financial-correlation.ts",
+          "lines": [
+            62,
+            89,
+            128
+          ],
+          "occurrences": 4
+        },
+        {
+          "file": "lib/performance/reports.ts",
+          "lines": [
+            9
+          ],
+          "occurrences": 1
+        },
+        {
+          "file": "lib/performance/scoring.ts",
+          "lines": [
+            137
+          ],
+          "occurrences": 1
+        },
+        {
+          "file": "scripts/performance-seed.ts",
+          "lines": [
+            1119
+          ],
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "needle": "deadhead percent",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "deadhead_percent",
+      "hitFiles": 5,
+      "hits": [
+        {
+          "file": "db/migrations/0088_kpi_reporting_mode_methodology.sql",
+          "lines": [
+            6
+          ],
+          "occurrences": 1
+        },
+        {
+          "file": "lib/kpi.ts",
+          "lines": [
+            194
+          ],
+          "occurrences": 1
+        },
+        {
+          "file": "scripts/seed.ts",
+          "lines": [
+            830
+          ],
+          "occurrences": 1
+        },
+        {
+          "file": "tests/unit/kpi-governance.test.ts",
+          "lines": [
+            13
+          ],
+          "occurrences": 1
+        },
+        {
+          "file": "tests/unit/kpi-operating-calculations.test.ts",
+          "lines": [
+            93
+          ],
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "needle": "variablecostcents",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "variable_cost_cents",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "contributionbeforefixedcosts",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "contribution_before_fixed_costs",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "unknown driver cost",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "driver cost incomplete",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "zero denominator returns unavailable",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "booked_completed_earned",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "recognized_revenue",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "invoiced_amount",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "collected_amount",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "restricted_balance",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "bank_event",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "bank_transaction",
+      "hitFiles": 1,
+      "hits": [
+        {
+          "file": "scripts/seed.ts",
+          "lines": [
+            1055
+          ],
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "needle": "bank transaction",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "duplicate bank",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "restricted cash",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "reserve liability",
+      "hitFiles": 4,
+      "hits": [
+        {
+          "file": "db/migrations/0045_reserve_liability_accounts.sql",
+          "lines": [
+            10,
+            11
+          ],
+          "occurrences": 2
+        },
+        {
+          "file": "lib/actions/settlements.ts",
+          "lines": [
+            1403,
+            1404
+          ],
+          "occurrences": 2
+        },
+        {
+          "file": "scripts/seed.ts",
+          "lines": [
+            889,
+            890
+          ],
+          "occurrences": 2
+        },
+        {
+          "file": "scripts/simulate-lifecycle.ts",
+          "lines": [
+            929,
+            930,
+            1441
+          ],
+          "occurrences": 3
+        }
+      ]
+    },
+    {
+      "needle": "unbilled",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "unexplained variance",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "inconsistent odometer",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "credential revocation",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "unmapped driver",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "stale flag",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "source cursor",
+      "hitFiles": 0,
+      "hits": []
+    },
+    {
+      "needle": "late correction",
+      "hitFiles": 0,
+      "hits": []
+    }
+  ],
+  "cooccurrence": {
+    "revenueStageVocabularyFiles": [],
+    "integrationAuthorityVocabularyFiles": [],
+    "financialTruthContractVocabularyFiles": [
+      "db/migrations/0053_ancillary_revenue_optional_services.sql",
+      "lib/actions/settlements.ts",
+      "scripts/simulate-lifecycle.ts",
+      "tests/unit/legal-parity.test.ts"
+    ]
+  },
+  "expectedAdjacentSurfaces": {
+    "lib/actions/settlements.ts": {
+      "exists": true,
+      "sha256": "1f286e36c501f1e98f62453e40f909c9f8cfba59301d6132d9909a07cb2cd990",
+      "bytes": 119358,
+      "hits": {
+        "insert into reconciliation_records": [
+          368,
+          1528,
+          1534
+        ],
+        "status in ('open','exception')": [
+          440
+        ],
+        "approveReconciliationExceptionAction": [
+          453
+        ],
+        "triageReconciliationOpenAction": [
+          473
+        ],
+        "reconciliation-disposition-reason-required": [
+          458
+        ],
+        "settlement_journal_control": [
+          1535
+        ],
+        "purchase_settlement_payment_linkage": [
+          1529
+        ]
+      },
+      "missingNeedles": []
+    },
+    "lib/actions/escrow.ts": {
+      "exists": true,
+      "sha256": "75fdf17568fdb079a24400b4715dce335ab939590696e80147d852da8617e95f",
+      "bytes": 52154,
+      "hits": {
+        "_principal_control": [
+          345
+        ],
+        "_interest_control": [
+          346
+        ],
+        "source === ledger ? 'matched' : 'exception'": [
+          352
+        ],
+        "insert into reconciliation_records": [
+          350
+        ]
+      },
+      "missingNeedles": []
+    },
+    "db/migrations/0243_reconciliation_exception_disposition.sql": {
+      "exists": true,
+      "sha256": "d4296604230056ce90fa505fa3b11264211f98310192d5496849e2d1c5b7ead9",
+      "bytes": 4873,
+      "hits": {
+        "approved reconciliation exception dispositions require reason, actor, and timestamp": [
+          90
+        ],
+        "immutable except exception-to-approved-exception disposition": [
+          79
+        ],
+        "reconciliation records are append-only control evidence": [
+          53
+        ],
+        "must match authenticated user context": [
+          97
+        ]
+      },
+      "missingNeedles": []
+    },
+    "tests/unit/settlement-reconciliation-approval.test.ts": {
+      "exists": true,
+      "sha256": "7d3f9ac6bd434710a6e46118f90a85ef17ce4ee4c25c4b3d71c5ff3dd3c16838",
+      "bytes": 12664,
+      "hits": {
+        "hard-blocks approval while a linked reconciliation row is": [
+          93
+        ],
+        "stores mandatory attributed exception disposition, audits it, and then permits settlement approval": [
+          107
+        ],
+        "rejects a reason-less exception disposition without mutation or audit evidence": [
+          137
+        ],
+        "database controls reject missing reasons and forged actor identity and make accepted dispositions immutable": [
+          161
+        ]
+      },
+      "missingNeedles": []
+    },
+    "lib/performance/financial-correlation.ts": {
+      "exists": true,
+      "sha256": "01bf8f04d79f58540d4d8696f8a54dc60463fefe7c275fcefc8b14a45e546871",
+      "bytes": 8851,
+      "hits": {
+        "loaded_rpm": [
+          62,
+          89,
+          128
+        ],
+        "sum(plo.freight_rate_cents)": [
+          62
+        ],
+        "nullif(sum(plo.loaded_miles),0)": [
+          62
+        ]
+      },
+      "missingNeedles": []
+    },
+    "lib/kpi.ts": {
+      "exists": true,
+      "sha256": "4fa7b0e0a7c2d3c8dceb33ee7aa56a8304fcb6febb2bb1b1e27324e5a8367427",
+      "bytes": 32240,
+      "hits": {
+        "average_deadhead_percent": [
+          194
+        ],
+        "empty_miles": [
+          189,
+          191,
+          193
+        ],
+        "loaded_miles+empty_miles": [
+          189,
+          191
+        ],
+        "insufficient validated mileage data": [
+          194
+        ]
+      },
+      "missingNeedles": []
+    }
+  },
+  "summary": {
+    "exactFixtureHitCounts": {
+      "82290": 0,
+      "127710": 0,
+      "3.53535": 0,
+      "2.71318": 0,
+      "23.2558": 0,
+      "1277.10": 0,
+      "822.90": 0,
+      "594 loaded": 0,
+      "180 empty": 0,
+      "1.65 per total mile": 0,
+      "earned $500k": 0,
+      "invoiced $485k": 0,
+      "collected against those invoices $460k": 0,
+      "$15k unbilled": 0,
+      "$25k outstanding": 0,
+      "reserve opening $1,000": 0,
+      "$1,050 liability": 0,
+      "$50 unexplained variance": 0,
+      "1,000 synthetic rows twice": 0,
+      "1,000 unique eligible records": 0
+    },
+    "exactFixtureTotalHits": 0,
+    "semanticHitCounts": {
+      "allmilerpm": 0,
+      "all_mile_rpm": 0,
+      "all-mile rpm": 0,
+      "loadedrpm": 6,
+      "loaded_rpm": 4,
+      "deadhead percent": 0,
+      "deadhead_percent": 5,
+      "variablecostcents": 0,
+      "variable_cost_cents": 0,
+      "contributionbeforefixedcosts": 0,
+      "contribution_before_fixed_costs": 0,
+      "unknown driver cost": 0,
+      "driver cost incomplete": 0,
+      "zero denominator returns unavailable": 0,
+      "booked_completed_earned": 0,
+      "recognized_revenue": 0,
+      "invoiced_amount": 0,
+      "collected_amount": 0,
+      "restricted_balance": 0,
+      "bank_event": 0,
+      "bank_transaction": 1,
+      "bank transaction": 0,
+      "duplicate bank": 0,
+      "restricted cash": 0,
+      "reserve liability": 4,
+      "unbilled": 0,
+      "unexplained variance": 0,
+      "inconsistent odometer": 0,
+      "credential revocation": 0,
+      "unmapped driver": 0,
+      "stale flag": 0,
+      "source cursor": 0,
+      "late correction": 0
+    },
+    "semanticTotalHits": 20,
+    "revenueStageCooccurrenceFileCount": 0,
+    "integrationAuthorityCooccurrenceFileCount": 0,
+    "financialTruthContractCooccurrenceFileCount": 4,
+    "missingExpectedSurfaceNeedleCount": 0,
+    "missingExpectedSurfaceNeedles": []
+  }
+}

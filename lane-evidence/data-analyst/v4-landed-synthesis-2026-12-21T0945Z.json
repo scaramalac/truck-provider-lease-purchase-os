@@ -1,0 +1,58 @@
+{
+  "synthesisId": "v4-landed-synthesis-2026-12-21T0945Z",
+  "asOf": "2026-12-20T09:45-08:00",
+  "pin": "864abde0",
+  "window": "v4-landed-review-chain-armed",
+  "period": "2026-12-21T09:05Z..2026-12-21T09:45Z UTC cycle",
+  "throughput": {
+    "reachableCommits24h": 1627,
+    "nonMergeProduction": 1475,
+    "evidenceOnly": 1409,
+    "evidenceOnlyRatio": 0.9553,
+    "trend": "rising"
+  },
+  "evidenceQuality": {
+    "tierA": 79.0,
+    "tierD": 0.12,
+    "files": 1694,
+    "crTextFiles": 6,
+    "crDrift": "1-3-4-6 accelerating slightly",
+    "seriesHigh": "eighteenth consecutive"
+  },
+  "keyFindings": [
+    {
+      "id": "v4-landed",
+      "finding": "validator-v4 per-class g14 cross-reference verification landed via pre-committed fallback \u2014 fail-closed injection semantics key-presence never satisfies; 56/56 tests incl mutation-discrimination pinning partial-coverage/duplication/extraneous/missing-expectation; keyword-era keys zero residue; pin-critical path review-bound"
+    },
+    {
+      "id": "self-erratum-cascade",
+      "finding": "three independent self-disclosures within minutes \u2014 code-health authored-bytes, atlas property-class blindness, ariel self-accounting; erratum evolution complete: external-caught/self-caught/self-disclosed-unprompted"
+    },
+    {
+      "id": "verification-floor-upgrade",
+      "finding": "typecheck joins verification floor program-wide; Gate-C triple sweep CLEAN zero hidden escape; escape lesson applied to heavy validation sequencing within minutes"
+    },
+    {
+      "id": "dimensional-self-accounting",
+      "finding": "verification reports carry own dimensional coverage as declared machine-checkable field \u2014 angel teeth byte-verified + repair exact + self-accounting honest"
+    },
+    {
+      "id": "cr-drift",
+      "finding": "CR-text files 1-3-4-6 monotonic accelerating \u2014 small-count series surfaced early per report purpose"
+    }
+  ],
+  "co0120": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "measurement": 77,
+    "note": "nearest-term movement window in seventy-six measurements"
+  },
+  "artifacts": {
+    "supplementMd": "v4-landed-throughput-co-additive-supplement-2026-12-21.md",
+    "throughputJson": "fleet-throughput-snapshot-merge-conscious-2026-12-20T1413Z.json",
+    "eqSummary": "evidence-quality-compact-summary-2026-12-20T1413Z.json",
+    "coDelta": "co01-20-v4-landed-delta-2026-12-21T0945Z.json"
+  }
+}

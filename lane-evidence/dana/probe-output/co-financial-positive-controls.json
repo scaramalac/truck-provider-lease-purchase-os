@@ -1,0 +1,253 @@
+{
+  "generatedUtc": "2026-12-17T17:41:04.677Z",
+  "gitHead": "72b052ea403831147996df1dce8efda8474860ab",
+  "positiveControls": {
+    "co02Phase02GoldenSplit": {
+      "percent77": 770000,
+      "percent70": 700000,
+      "pass": true
+    },
+    "co02AccessorialPassThroughSeparateFromBase": {
+      "settlement77": {
+        "derivedLinehaulCompensationCents": 770000,
+        "contractorCompensationCents": 790000,
+        "accessorialPassThroughCents": 20000
+      },
+      "settlement70": {
+        "derivedLinehaulCompensationCents": 700000,
+        "contractorCompensationCents": 720000,
+        "accessorialPassThroughCents": 20000
+      },
+      "pass": true
+    },
+    "documentedBasisNegativeControl": {
+      "threw": true,
+      "message": "fuel administration charge requires documented contractual or legal basis",
+      "pass": true
+    },
+    "lowLevelCallerSuppliedPercentProbe": {
+      "arbitraryPercentUsed": 77.7,
+      "note": "This is a boundary probe, not a product defect by itself: lib/settlements.ts is a pure calculator; production draft creation binds percent from contract program_options. It demonstrates that policy authority must be enforced by callers/schema rather than the calculator."
+    },
+    "ownershipProgressAcceptanceSubset": {
+      "remainingPrincipalAfter48kRepaidCents": 3200000,
+      "independentlyDerivedWeeksAt800PerWeek": 40,
+      "paymentSplitPrincipalReductionCents": 80000,
+      "financingPaidCents": 20000,
+      "ownershipControlTextPresent": true,
+      "pass": true
+    },
+    "co07AcquisitionCostBasisPositive": {
+      "auctionPurchasePrice": 56000,
+      "auctionBuyerFees": 1000,
+      "transportation": 2000,
+      "reconditioningRepairs": 5000,
+      "totalLandedAcquisitionCostPerTruck": 64000,
+      "fairMarketValue": 80000,
+      "independentlyDerivedPotentialSpreadBeforeSellingCosts": 16000,
+      "nonRealizationControlTextPresent": true,
+      "pass": true
+    },
+    "co07IndependentNpvReferenceOnly": {
+      "cashFlows": [
+        -100000,
+        30000,
+        30000,
+        30000,
+        30000,
+        40000
+      ],
+      "independentlyComputedNpvAt10Percent": 19932.81631,
+      "independentlyComputedEvenYear4PaybackYears": 3.33333,
+      "note": "Independent reference calculation only. No exported generic NPV/IRR acceptance surface taking these annual flows was located; equipment-group portfolio NPV/IRR is a specialized monthly projection."
+    }
+  },
+  "surfaceScan": [
+    {
+      "id": "business-config-policy-schema",
+      "path": "db/migrations/0001_foundation.sql",
+      "sha256": "a9125a3bbaa091dfcc4d717ca283ffc9bacb42cdf2279efa133d70bf44d486e1",
+      "needles": {
+        "create table business_config_versions": {
+          "found": true,
+          "line": 203
+        },
+        "effective_from date not null": {
+          "found": true,
+          "line": 207
+        },
+        "management_approved_by": {
+          "found": true,
+          "line": 212
+        },
+        "legal_approval_reference": {
+          "found": true,
+          "line": 214
+        },
+        "overlapping approved/active business configuration period": {
+          "found": true,
+          "line": 259
+        },
+        "business configuration terms are immutable": {
+          "found": true,
+          "line": 281
+        },
+        "create table program_options": {
+          "found": true,
+          "line": 224
+        },
+        "code in ('A_OWNER','B_STANDARD','C_NEWER','D_INCLUSIVE')": {
+          "found": true,
+          "line": 228
+        }
+      }
+    },
+    {
+      "id": "settlement-production-program-binding",
+      "path": "lib/actions/settlements.ts",
+      "sha256": "1f286e36c501f1e98f62453e40f909c9f8cfba59301d6132d9909a07cb2cd990",
+      "needles": {
+        "join program_options": {
+          "found": true,
+          "line": 100
+        },
+        "contractorPercent: Number(program.contractor_percent)": {
+          "found": true,
+          "line": 210
+        },
+        "insert into reconciliation_records": {
+          "found": true,
+          "line": 368
+        },
+        "status='approved_for_settlement'": {
+          "found": true,
+          "line": 109
+        }
+      }
+    },
+    {
+      "id": "settlement-pure-calculator",
+      "path": "lib/settlements.ts",
+      "sha256": "a2a598a938718921d475dd0f5088b4c82aa5461b4993e51010e52e5698ddd2b5",
+      "needles": {
+        "export function calculateSettlement": {
+          "found": true,
+          "line": 127
+        },
+        "export function percentOfCents": {
+          "found": true,
+          "line": 93
+        },
+        "requires documented contractual or legal basis": {
+          "found": true,
+          "line": 147
+        },
+        "security escrow is prohibited": {
+          "found": true,
+          "line": 130
+        }
+      }
+    },
+    {
+      "id": "ownership-progress-summary",
+      "path": "lib/lifecycle.ts",
+      "sha256": "aac42a107de4d26ca2f8038c397b1c93372e31446440f85fea6c502629864a15",
+      "needles": {
+        "export function purchaseScheduleSummary": {
+          "found": true,
+          "line": 42
+        },
+        "remainingPrincipal": {
+          "found": true,
+          "line": 52
+        },
+        "not vested ownership equity": {
+          "found": true,
+          "line": 72
+        }
+      }
+    },
+    {
+      "id": "equipment-group-return-model",
+      "path": "lib/finance/equipment-group.ts",
+      "sha256": "f6d7e54bd17c5f54d81b1ae7e50c1377bbd7782c254b3e379ffb9bbb99273936",
+      "needles": {
+        "export function projectEquipmentGroupPortfolio": {
+          "found": true,
+          "line": 344
+        },
+        "netPresentValue": {
+          "found": true,
+          "line": 711
+        },
+        "internalRateOfReturnPercent": {
+          "found": true,
+          "line": 712
+        },
+        "IRR is null when no mathematically supported sign-changing solution exists": {
+          "found": true,
+          "line": 717
+        }
+      }
+    },
+    {
+      "id": "escrow-reconciliation-surface",
+      "path": "lib/actions/escrow.ts",
+      "sha256": "75fdf17568fdb079a24400b4715dce335ab939590696e80147d852da8617e95f",
+      "needles": {
+        "insert into reconciliation_records": {
+          "found": true,
+          "line": 350
+        },
+        "escrow_account_principal_control": {
+          "found": false,
+          "line": null
+        },
+        "maintenance_reserve' ? '2120'": {
+          "found": true,
+          "line": 64
+        }
+      }
+    },
+    {
+      "id": "load-profitability-performance-surface",
+      "path": "lib/performance/financial-correlation.ts",
+      "sha256": "01bf8f04d79f58540d4d8696f8a54dc60463fefe7c275fcefc8b14a45e546871",
+      "needles": {
+        "loadedRpm": {
+          "found": true,
+          "line": 19
+        },
+        "grossLinehaulCents": {
+          "found": true,
+          "line": 20
+        },
+        "netSettlementCents": {
+          "found": true,
+          "line": 21
+        }
+      }
+    },
+    {
+      "id": "kpi-deadhead-surface",
+      "path": "lib/kpi.ts",
+      "sha256": "4fa7b0e0a7c2d3c8dceb33ee7aa56a8304fcb6febb2bb1b1e27324e5a8367427",
+      "needles": {
+        "average_deadhead_percent": {
+          "found": true,
+          "line": 194
+        },
+        "insufficient validated mileage data": {
+          "found": true,
+          "line": 194
+        }
+      }
+    }
+  ],
+  "absenceProbesWithinScannedFinancialSurfaces": {
+    "restrictedCashNeedleFiles": 0,
+    "bankTransactionNeedleFiles": 0,
+    "genericNpvAcceptanceInputNeedleFiles": 0,
+    "midweekRateChangeNeedleFiles": 0
+  }
+}

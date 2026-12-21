@@ -1,0 +1,138 @@
+{
+ "schema": "ci-doctor/emitter-v4-independent-live-probes/v1",
+ "generatedAt": "2026-12-18T12:29:00.065Z",
+ "reviewer": "ci-doctor",
+ "emitterUnderTest": {
+  "source": "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+  "sha256": "905a3158f9a43946743092783b689871a4b32c65dc9d16da63d0bcb26fd3cb9f",
+  "byteLength": 23281,
+  "temporaryCopyRemoved": true
+ },
+ "liveTruth": {
+  "bindingRepo": "C:\\Users\\scara\\lane-work\\rc-binding-repo",
+  "pin": "4d5fb191232258b5ee9a7cea54bb2a2f4ef45810",
+  "socket": "127.0.0.1:3110",
+  "socketOwnerPid": 20764,
+  "socketOwnerParentPid": 25872,
+  "socketOwnerCommandLine": "\"node\"   \"C:\\Users\\scara\\lane-work\\rc-binding-repo\\node_modules\\.bin\\\\..\\next\\dist\\bin\\next\" start -p 3110 -H 127.0.0.1",
+  "socketOwnerCreatedAtObserved": "2026-12-18T09:33:48.445Z",
+  "buildId": "AVgWOHr9cZ06ITWMSkgzt"
+ },
+ "results": [
+  {
+   "probe": "baseline-exact-owner",
+   "inputSha256": "6f6f7d998a34888484c70c60c883bb86e8bd4235ef339869fd6d5fabe70d3abb",
+   "exitCode": 0,
+   "elapsedMs": 4785,
+   "stdoutTail": "environment attestation emitted: C:\\Users\\scara\\AppData\\Local\\Temp\\ci-doctor-v4-live-cvmINr\\baseline-exact-owner-emitted.json — readiness 200, negative-probes true, server pid 20764 socket-owner 20764 started 2026-12-18T09:33:48.545Z\n",
+   "stderrTail": "",
+   "artifactWritten": true,
+   "emittedSha256": "fc1de61e6ac145821ec09c3129d8a94cc90fa1db5b27621e4b071c5e019b97c1",
+   "emittedSummary": {
+    "readinessStatus": 200,
+    "negativeStartupProbesPassed": true,
+    "controlledCredentialsPresent": {
+     "DATABASE_URL_SYSTEM": false,
+     "MIGRATION_DATABASE_URL": false
+    },
+    "pid": 20764,
+    "socketOwnerPid": 20764,
+    "exactPidEquality": true,
+    "socketOwnerCreationTime": {
+     "processCreatedAt": "2026-12-18T09:33:48.445Z",
+     "consistentWithLauncherSpawn": true
+    }
+   }
+  },
+  {
+   "probe": "ancestor-pid",
+   "inputSha256": "b2a67c7854353edfbaea9ea3acdb6d5ff29b7fdd6ba5af59114f4ecd70367964",
+   "exitCode": 2,
+   "elapsedMs": 2604,
+   "stdoutTail": "",
+   "stderrTail": "emit-environment-attestation fails closed: listener socket on 127.0.0.1:3110 is owned by pid 20764, not the launcher-recorded pid 25872 — exact-identity binding refused: readiness would come from a different process than the one whose environment is attested (SL-G1/V3-F1)\n",
+   "artifactWritten": false,
+   "emittedSha256": null
+  },
+  {
+   "probe": "missing-git-provenance",
+   "inputSha256": "f0b5f80fafdff65a54be14f639a8b4fde8f34b42cffb687d7f704a5aea5edce2",
+   "exitCode": 2,
+   "elapsedMs": 277,
+   "stdoutTail": "",
+   "stderrTail": "emit-environment-attestation fails closed: launcher artifact carries no toolProvenance — the pin-establishment chain is unauditable, refused unconditionally (V3-F2)\n",
+   "artifactWritten": false,
+   "emittedSha256": null
+  },
+  {
+   "probe": "postspawn-ordering",
+   "inputSha256": "71baeb579a3db588e9c9ed847e667ca0a4a6b903faa07d09200226a4d2365228",
+   "exitCode": 2,
+   "elapsedMs": 273,
+   "stdoutTail": "",
+   "stderrTail": "emit-environment-attestation fails closed: probe execution completion postdates server spawn — the probes must establish fail-closed startup BEFORE the binding server launches; both timestamps are produced by the same launcher on the same host clock, no tolerance exists (V3-F3)\n",
+   "artifactWritten": false,
+   "emittedSha256": null
+  },
+  {
+   "probe": "creation-before-claimed-spawn",
+   "inputSha256": "70c872b2c2ca749486d2d9f5c2f70a2aa69c2fdfe9b60e02f0ed9601b85c2ebf",
+   "exitCode": 2,
+   "elapsedMs": 5315,
+   "stdoutTail": "",
+   "stderrTail": "emit-environment-attestation fails closed: socket-owner creation time predates launcher-recorded spawn 2026-12-18T10:03:48.445Z — pid-reuse substitution class refused: the process owning the socket is not the process the launcher spawned\n",
+   "artifactWritten": false,
+   "emittedSha256": null
+  },
+  {
+   "probe": "creation-after-claimed-spawn",
+   "inputSha256": "05450f5093253aae0158b74f7f436732e23e1d7a446889764a91f10fd97d3119",
+   "exitCode": 0,
+   "elapsedMs": 5887,
+   "stdoutTail": "environment attestation emitted: C:\\Users\\scara\\AppData\\Local\\Temp\\ci-doctor-v4-live-cvmINr\\creation-after-claimed-spawn-emitted.json — readiness 200, negative-probes true, server pid 20764 socket-owner 20764 started 2026-12-18T09:03:48.445Z\n",
+   "stderrTail": "",
+   "artifactWritten": true,
+   "emittedSha256": "2851d16b72f8e3b42819cf95614973e8b9eca4899632dc369aff1b90e3be33ae",
+   "emittedSummary": {
+    "readinessStatus": 200,
+    "negativeStartupProbesPassed": true,
+    "controlledCredentialsPresent": {
+     "DATABASE_URL_SYSTEM": false,
+     "MIGRATION_DATABASE_URL": false
+    },
+    "pid": 20764,
+    "socketOwnerPid": 20764,
+    "exactPidEquality": true,
+    "socketOwnerCreationTime": {
+     "processCreatedAt": "2026-12-18T09:33:48.445Z",
+     "consistentWithLauncherSpawn": true
+    }
+   }
+  },
+  {
+   "probe": "unmeasured-different-git-provenance",
+   "inputSha256": "4f7951d9c0366b05356dbcf9899cac6df41ec526015e2aa30418c688dcbd2124",
+   "exitCode": 0,
+   "elapsedMs": 5544,
+   "stdoutTail": "environment attestation emitted: C:\\Users\\scara\\AppData\\Local\\Temp\\ci-doctor-v4-live-cvmINr\\unmeasured-different-git-provenance-emitted.json — readiness 200, negative-probes true, server pid 20764 socket-owner 20764 started 2026-12-18T09:33:48.545Z\n",
+   "stderrTail": "",
+   "artifactWritten": true,
+   "emittedSha256": "b8acf3db8d187ccde6aa5aafb2aed670693f9ac549221b173b998317d76563cc",
+   "emittedSummary": {
+    "readinessStatus": 200,
+    "negativeStartupProbesPassed": true,
+    "controlledCredentialsPresent": {
+     "DATABASE_URL_SYSTEM": false,
+     "MIGRATION_DATABASE_URL": false
+    },
+    "pid": 20764,
+    "socketOwnerPid": 20764,
+    "exactPidEquality": true,
+    "socketOwnerCreationTime": {
+     "processCreatedAt": "2026-12-18T09:33:48.445Z",
+     "consistentWithLauncherSpawn": true
+    }
+   }
+  }
+ ]
+}
