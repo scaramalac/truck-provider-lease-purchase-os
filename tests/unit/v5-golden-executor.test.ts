@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   detectCentDivergences,
+  runMutatedInputProbe,
   executeV5GoldenCases,
   isExactUnitsCents,
   provenanceClassForResolution,
@@ -64,6 +65,40 @@ describe('v5 golden executor machinery', () => {
       expect(execution?.status).toBe('executed');
       const divergences = detectCentDivergences(execution!.expected, execution!.actual);
       expect(divergences).toHaveLength(0);
+    }
+  });
+
+
+  it('mutated-input probe witnesses transmission on output-relevant paths', async () => {
+    const adapter = syntheticSelfTestAdapter();
+    const { loadV5ReferenceFixtures } = await import('../helpers/v5-golden-fixtures');
+    const fixtures = loadV5ReferenceFixtures();
+    const f09 = fixtures.fixture.cases.find((c) => c.id === 'V5-F09')!;
+    const probe = await runMutatedInputProbe(adapter['V5-F09']!, f09, 'cpmCents', 1);
+    expect(probe.probe).toBe('mutated-input');
+    expect(probe.outputChanged).toBe(true);
+    expect(probe.transmissionEvidence).toBe('transmitted');
+  });
+
+  it('mutated-input probe honestly reports inconclusive when output ignores inputs', async () => {
+    const { loadV5ReferenceFixtures } = await import('../helpers/v5-golden-fixtures');
+    const fixtures = loadV5ReferenceFixtures();
+    const f09 = fixtures.fixture.cases.find((c) => c.id === 'V5-F09')!;
+    const inputIgnoringHandler = () => ({ grossWagesCents: 66000 });
+    const probe = await runMutatedInputProbe(inputIgnoringHandler, f09, 'cpmCents', 1);
+    expect(probe.outputChanged).toBe(false);
+    expect(probe.transmissionEvidence).toBe('inconclusive-or-broken');
+    expect(probe.detail).toContain('never silently assumed');
+  });
+
+  it('F09 numeric inputs are all output-relevant — fixture-design witness', async () => {
+    const adapter = syntheticSelfTestAdapter();
+    const { loadV5ReferenceFixtures } = await import('../helpers/v5-golden-fixtures');
+    const fixtures = loadV5ReferenceFixtures();
+    const f09 = fixtures.fixture.cases.find((c) => c.id === 'V5-F09')!;
+    for (const path of ['cpmCents', 'loadedMiles', 'deadheadMiles']) {
+      const probe = await runMutatedInputProbe(adapter['V5-F09']!, f09, path, 1);
+      expect(probe.outputChanged).toBe(true);
     }
   });
 

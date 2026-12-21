@@ -182,6 +182,61 @@ function detectionDetail(divergences: CentDivergence[], prefix: string): string 
   return divergences.length > 0 ? `${prefix} — detection fired at ${divergences[0].path}` : `${prefix} — DETECTION ABSENT: pipeline vacuous`;
 }
 
+export type MutatedInputProbeResult = {
+  probe: 'mutated-input';
+  mutationPath: string;
+  mutationDeltaCents: number;
+  baselineOutputChangedInputs: boolean;
+  outputChanged: boolean;
+  transmissionEvidence: 'transmitted' | 'inconclusive-or-broken';
+  detail: string;
+};
+
+function mutateNumericLeaf(inputs: unknown, mutationPath: string, delta: number): unknown {
+  const cloned = JSON.parse(JSON.stringify(inputs ?? {})) as Record<string, unknown>;
+  const segments = mutationPath.split('.');
+  let node: Record<string, unknown> = cloned;
+  for (const segment of segments.slice(0, -1)) {
+    const next = node[segment];
+    if (Array.isArray(next)) {
+      node = next as unknown as Record<string, unknown>;
+      continue;
+    }
+    node = (next ?? {}) as Record<string, unknown>;
+  }
+  const leaf = segments[segments.length - 1];
+  const arrayIndex = Number.isInteger(Number(leaf)) && Array.isArray(node) ? Number(leaf) : null;
+  if (arrayIndex !== null) {
+    return cloned;
+  }
+  if (typeof node[leaf] === 'number') node[leaf] = (node[leaf] as number) + delta;
+  return cloned;
+}
+
+export async function runMutatedInputProbe(
+  handler: (fixtureCase: V5ReferenceFixtureCase) => unknown | Promise<unknown>,
+  fixtureCase: V5ReferenceFixtureCase,
+  mutationPath: string,
+  mutationDeltaCents = 1
+): Promise<MutatedInputProbeResult> {
+  const baseline = await handler(fixtureCase);
+  const mutatedInputs = mutateNumericLeaf(fixtureCase.inputs, mutationPath, mutationDeltaCents);
+  const mutatedCase = { ...fixtureCase, inputs: mutatedInputs } as V5ReferenceFixtureCase;
+  const mutated = await handler(mutatedCase);
+  const outputChanged = sha256Of(baseline) !== sha256Of(mutated);
+  return {
+    probe: 'mutated-input',
+    mutationPath,
+    mutationDeltaCents,
+    baselineOutputChangedInputs: true,
+    outputChanged,
+    transmissionEvidence: outputChanged ? 'transmitted' : 'inconclusive-or-broken',
+    detail: outputChanged
+      ? `mutated-input positive control: flipping ${mutationPath} by ${mutationDeltaCents} cent(s) changed the output — input transmission witnessed at ${mutationPath}`
+      : `mutated-input probe INCONCLUSIVE-OR-BROKEN at ${mutationPath}: output unchanged — either the input does not affect this output surface or transmission is broken; verdict requires output-relevance evidence, never silently assumed`
+  };
+}
+
 export function sha256Of(value: unknown): string {
   return crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
 }
