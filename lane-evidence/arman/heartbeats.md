@@ -435,3 +435,7 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 ## 2026-12-21 — consumption-closure scan design review published: CONCUR + R1 refinement
 - Design verified faithful with correct extensions (read-but-inert depth, copy-evaluation generalization, inclusive-error asymmetry, recursive vacuity self-awareness).
 - R1 refinement filed: computed-key/spread emission defeats static field enumeration — dynamic-emission constructs must themselves be findings or the fail-closed design is fail-open-by-invisibility exactly where schemas are absent. Unmeasured completeness assumptions named as program's most expensive defect class.
+
+## 2026-12-21 — OWNER ACCEPTANCE VERIFIED: terminal closure published
+- Acceptance-ceremony verification executed independently: identity byte-exact; mutation-chain decisive — accepted object byte-identical to verified object (FINAL last mutated 09:41:12 UTC, verification landed 09:46:53 UTC, zero mutation since); scope never-laundered (FAIL carried into closure declaration); disposal doctrine-conformant end-to-end.
+- Mission complete for run-3. Watch transfers to fast-follow repair wave — item 1 (fd2ceaa6) verification queued.
