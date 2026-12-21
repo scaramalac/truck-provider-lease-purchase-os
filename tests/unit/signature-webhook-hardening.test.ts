@@ -49,12 +49,13 @@ describe('signature webhook intake hardening', () => {
 
   it('caps service-level webhook bodies and enforces fixed-window intake rate limits', async () => {
     const organizationId = await firstOrganization();
-    const oversized = JSON.stringify({ eventId: `evt-oversized-${Date.now()}`, padding: 'x'.repeat(SIGNATURE_WEBHOOK_MAX_BODY_BYTES) });
+    const eventId = `evt-oversized-${Date.now()}-${suffix()}`;
+    const oversized = JSON.stringify({ eventId, padding: 'x'.repeat(SIGNATURE_WEBHOOK_MAX_BODY_BYTES) });
     const result = await systemDb(async (db) => ingestSignatureWebhook(db, { organizationId, provider: 'synthetic', headers: {}, rawBody: oversized, secret: 'irrelevant' }));
     expect(result.accepted).toBe(false);
     const stored = await systemDb(async (db) => db.query<{ dead_letter_reason: string; raw_body: Record<string, unknown> }>(
-      `select dead_letter_reason,raw_body from signature_webhook_intake where organization_id=$1 order by created_at desc limit 1`,
-      [organizationId]
+      `select dead_letter_reason,raw_body from signature_webhook_intake where organization_id=$1 and raw_body_sha256=$2`,
+      [organizationId, sha256Hex(oversized)]
     ));
     expect(stored.rows[0]!.dead_letter_reason).toBe('webhook body exceeds maximum size');
     expect(stored.rows[0]!.raw_body.redacted).toBe(true);
