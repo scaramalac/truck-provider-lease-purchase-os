@@ -304,6 +304,36 @@ export function assertExactIntegerCents(actual: unknown, expected: unknown, labe
   if (actualCents !== expectedCents) throw new Error(`${label}: expected ${expectedCents} cents, received ${actualCents}`);
 }
 
+export type RepresentationViolation = { path: string; value: unknown; reason: string };
+
+export function scanMoneyRepresentationViolations(actual: unknown, path = ''): RepresentationViolation[] {
+  const violations: RepresentationViolation[] = [];
+  if (typeof actual === 'number') {
+    const leafIsMoney = /cents/i.test(path) || path.endsWith('.cents');
+    if (leafIsMoney && !Number.isSafeInteger(actual)) {
+      violations.push({ path: path || '$', value: actual, reason: 'money-position value must be a safe integer cent amount — float or non-integer representation fails closed regardless of deep-equality' });
+    }
+    return violations;
+  }
+  if (typeof actual === 'object' && actual !== null) {
+    if ((actual as { unit?: unknown }).unit === 'usd_cents') {
+      const cents = (actual as { cents?: unknown }).cents;
+      if (typeof cents !== 'number' || !Number.isSafeInteger(cents)) {
+        violations.push({ path: path ? `${path}.cents` : 'cents', value: cents, reason: 'exact-units usd_cents value must be a safe integer' });
+      }
+      return violations;
+    }
+    if (Array.isArray(actual)) {
+      actual.forEach((item, index) => violations.push(...scanMoneyRepresentationViolations(item, `${path}[${index}]`)));
+      return violations;
+    }
+    for (const [key, value] of Object.entries(actual as Record<string, unknown>)) {
+      violations.push(...scanMoneyRepresentationViolations(value, path ? `${path}.${key}` : key));
+    }
+  }
+  return violations;
+}
+
 export async function runGoldenFixtureCases<TCase extends GoldenFixtureCase>(
   fixture: GoldenFixtureFile<TCase>,
   handlers: Partial<Record<TCase['id'], GoldenFixtureHandler<TCase>>>
@@ -318,11 +348,14 @@ export async function runGoldenFixtureCases<TCase extends GoldenFixtureCase>(
     }
     try {
       const actual = await handler(fixtureCase);
+      const representationViolations = scanMoneyRepresentationViolations(actual);
+      const status = representationViolations.length > 0 ? 'failed' : isDeepStrictEqual(actual, expected) ? 'passed' : 'failed';
       results.push({
         caseId: fixtureCase.id,
-        status: isDeepStrictEqual(actual, expected) ? 'passed' : 'failed',
+        status,
         expected,
-        actual
+        actual,
+        ...(representationViolations.length > 0 ? { error: `money-representation violation: ${representationViolations[0].path} — ${representationViolations[0].reason}` } : {})
       });
     } catch (error) {
       results.push({
