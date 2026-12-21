@@ -1,22 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-21T04:01:40.101Z)
+# SWARM BOT early warnings — current (2026-12-21T04:08:09.710Z)
 
-Fleet alerts: **0**; lane alerts: **14**; freeze alerts: **35**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **35**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-21T03:40:22.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-21T03:41:24.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T03:41:24.000Z |
-| critical | cto | dead | 2h 46m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
-| warning | data-analyst | idle | 26m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T03:35:31.000Z |
-| warning | latency-optimizer | idle | 25m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T03:36:30.000Z |
-| critical | noe | dead | 2h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-21T03:40:53.000Z |
-| critical | pluto | dead | 2h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| info | product-engineer | idle | 26m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T03:35:34.000Z |
-| warning | security-reviewer | idle | 31m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T03:29:46.000Z |
-| warning | space | idle | 25m | vanilla-router | — | 2026-12-21T03:35:46.000Z |
-| warning | technical-writer | idle | 23m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T03:37:55.000Z |
+| warning | anomaly-watcher | idle | 27m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-21T03:40:22.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T03:47:06.000Z |
+| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T03:46:31.000Z |
+| critical | cto | dead | 2h 52m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
+| critical | noe | dead | 2h 48m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 2h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | security-reviewer | idle | 38m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T03:29:46.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
