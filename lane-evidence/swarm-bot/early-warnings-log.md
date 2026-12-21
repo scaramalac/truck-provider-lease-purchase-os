@@ -3152,3 +3152,13 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-21T13:05:54.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-21T13:05:18.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-21T13:32:13.488Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-21T13:11:44.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-21T13:11:33.000Z; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-21T13:12:02.000Z; assignment: unknown
