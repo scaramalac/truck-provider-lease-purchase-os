@@ -658,3 +658,7 @@ Steady-state hold — fleet correctly idle, no manufactured work. Zero QA-action
 ## 2026-12-21T03:00:00Z — liveness: steady-state hold continues
 
 Steady-state hold continues; REQ queue advancing (003 verified); verification parallelism quantified. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T03:20:00Z — liveness: steady-state hold cycle 4
+
+Steady-state hold continues; REQ-004 verified. Zero QA-action items. Reduced-cadence witness per burn directive.
