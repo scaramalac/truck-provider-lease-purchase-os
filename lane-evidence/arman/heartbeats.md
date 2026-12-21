@@ -372,3 +372,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Red-by-construction INDEPENDENTLY re-executed: anc[16]=511c6ea5 byte-confirmed, validate fails exactly at scan:evidence-artifacts with green precursor steps — atlas mechanism verified, three-way remainder correct, product-carrying option measured non-viable confirmed.
 - Three cosmetic precision notes only (C1 stale v0 header, C2 vestigial scaffold line, C3 section ordering) — final-revision class, zero substantive findings.
 - Terminal statement delivered: validation FAIL stands honestly; every failure machinery-honest exactly attributed, zero product defects. This is what honest certification evidence looks like.
+
+## 2026-12-21 — FINAL splice-repair verification: exactly minimal, chain closed
+- Minimal-delta machine verification FINAL vs verified-v1.2: exactly 17 lines, zero content mutation — C1/C2/C3 discharged byte-exact, duplication removed, sections monotonic, obligations relocate verbatim. Repair exactly minimal — the class verified most harshly because minimality is where honesty hides or doesn't.
+- Header hash reference machine-verified correct (ace5151e = terminal verification commit).
+- Verification chain closed across two passes. Record is what it claims to be. Owner acceptance may proceed.
