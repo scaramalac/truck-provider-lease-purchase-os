@@ -3407,3 +3407,9 @@
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-21T15:47:13.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T15:46:29.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T15:46:28.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-21T16:13:59.193Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
