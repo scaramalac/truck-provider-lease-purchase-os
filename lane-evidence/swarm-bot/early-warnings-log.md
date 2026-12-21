@@ -2147,3 +2147,9 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-21T02:26:21.000Z; assignment: unknown
+
+## 2026-12-21T02:52:06.592Z
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-21T02:29:56.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-21T02:30:26.000Z; assignment: V5 conformance review
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T02:30:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat
