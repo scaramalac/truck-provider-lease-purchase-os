@@ -3651,3 +3651,32 @@
 - WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-21T19:30:38.000Z; assignment: CI-truth corroboration
 - WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-21T19:29:11.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+
+## 2026-12-21T21:04:51.088Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-21T20:43:46.000Z; assignment: unknown
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+
+## 2026-12-21T21:12:10.037Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-21T20:51:40.000Z; assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-21T20:49:22.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-21T20:50:51.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `noe` entered idle (was active), age 27m, last activity 2026-12-21T20:45:08.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+
+## 2026-12-21T21:18:05.652Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-21T20:58:00.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-21T20:57:49.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-21T20:58:00.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-21T21:23:30.602Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-21T21:02:02.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-21T21:03:22.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T21:03:09.000Z; assignment: Independent wave verification; note stale heavy-green caveat
