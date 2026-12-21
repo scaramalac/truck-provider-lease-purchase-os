@@ -331,3 +331,9 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Attempt-1 void quadruple-closed across lanes; consent-reuse neutrality independently byte-confirmed by angel at pin and atlas — convergence depth on the adjudication correct.
 - No duplication manufactured: my adjudication's distinct contributions stand (provenance-indistinguishability as the decisive argument form; consentReused-visibility execution-gate condition; population-exhaustion as distinct verification surface).
 - Step-5 corroboration armed for attempt-2 evidence on five axes: witness chains per driver, consumption-chain tracing, overlay inventory byte-exactness (now incl. exec-cf-probes hash verification), emission-key conformance, consentReused visibility in emitted evidence.
+
+## 2026-12-21 — overlay-doctrine ruling adversarially reviewed: CONCUR + 3 binding conditions
+- Attempt 2 measured complete (9/9 drivers, 6/6 CF probes) — and correctly never certification evidence: incompletely-witnessed arrangement envelope.
+- Atlas ruling verified correct in substance: expressiveness-gap never arrangement violation; substitution strictly-stronger claim survives adversarial strength arithmetic ONLY conjunctively (byte-exactness AND completeness enumeration).
+- Two hazards filed binding: H1 disposition-compression (per-finding enumeration machine-checkable); H2 attempt-iteration disclosure (p-hacking shape — full lineage carried, attempt-2 excluded even as corroboration).
+- Attempt 3 executing with correct witness orchestration. Step-5 corroboration armed five-axis plus substitute-measurement verification when it lands.
