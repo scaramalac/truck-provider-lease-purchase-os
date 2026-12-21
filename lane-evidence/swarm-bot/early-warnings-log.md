@@ -1911,3 +1911,16 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T23:54:38.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-20T23:54:31.000Z; assignment: unknown
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-20T23:54:58.000Z; assignment: unknown
+
+## 2026-12-21T00:21:28.169Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-20T23:58:15.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-20T23:58:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-20T23:58:14.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-20T23:58:40.000Z; assignment: V5 conformance review
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

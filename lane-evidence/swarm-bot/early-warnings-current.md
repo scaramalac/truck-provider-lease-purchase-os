@@ -1,20 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-21T00:16:18.739Z)
+# SWARM BOT early warnings — current (2026-12-21T00:21:28.169Z)
 
-Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **36**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **36**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-20T23:54:57.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-20T23:54:50.000Z |
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-20T23:54:32.000Z |
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-20T23:55:56.000Z |
-| warning | cto | idle | 1h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T23:13:44.000Z |
-| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-20T23:54:38.000Z |
+| info | arsen | idle | 23m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-20T23:58:15.000Z |
+| warning | ci-doctor | idle | 23m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-20T23:58:23.000Z |
+| warning | code-health | idle | 23m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-20T23:58:14.000Z |
+| warning | cto | idle | 1h 7m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T23:13:44.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-20T23:54:31.000Z |
-| critical | pluto | dead | 21h 31m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | security-reviewer | dead | 5h 18m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-20T23:54:58.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-20T23:58:40.000Z |
+| critical | pluto | dead | 21h 37m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 5h 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
