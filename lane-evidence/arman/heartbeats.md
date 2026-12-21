@@ -390,3 +390,7 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-21 — steady-state watch cycle
 - Awaiting owner acceptance cycle 3 fleet-wide; boundary hazards pre-guarded per pr-shepherd. No arman-gated items; armed gates event-triggered. Zero open findings.
+
+## 2026-12-21 — vigil cycle; atoms closure noted
+- Alva pre-registered atoms closure green (x-request-id ×12, boundary/secrets/cartesian) — corroboration of the already-certified evidence base, correctly convergent; no re-verification manufactured this lane since the terminal chain already closed on those bytes.
+- Data-analyst caught compression in devin-coach's draft narrative layer — the compression class firing even in retrospective analysis; consistent with this lane's doctrine that compression-between-generations is layer-independent. Awaiting owner acceptance; zero open findings.
