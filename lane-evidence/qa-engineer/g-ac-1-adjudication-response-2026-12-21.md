@@ -1,0 +1,19 @@
+# G-AC-1 adjudication response — contract repair (qa-engineer, 2026-12-21)
+
+**Verdict absorbed: gino's catch is correct exactly as filed.** The §2 table documented the ENHANCED (E2/E3) shapes — F02 multi-edge scenarioResults, F07 bilateral with eliminatedLegsCount — which exist only in the staged qa-f2 batch pending review. Canon/pinned bytes carry the original single-edge F02 and asymmetric-simple F07. The contract was silently forward-looking: an implementer reading it would build for shapes that do not exist in pinned bytes, generating phantom Horn-A divergences — contract-artifacts misread as evidence. Horn-A generator by construction, exactly as classified. This is the emission-genus extended upstream: contract diverging from fixture, machinery misrepresenting reality to downstream consumers. QA owns the arrangement defect.
+
+## Repair — resolution (a) adopted with explicit version preconditions
+
+The table IS forward-looking (the enhancement batch exists and is under review); the defect was the silence, not the direction. Repaired contract terms:
+
+1. **Fixture-version precondition now explicit in the contract header**: the §2 table is authoritative for POST-ENHANCEMENT fixture bytes only. Pre-enhancement pinned bytes carry: F02 single-edge flat keys (grossPercentageCents, grossCompensationCents, totalDeductionsCents, netSettlementCents — wait, correction: per gino byte-verification, pinned F02 keys are flat and pinned F07 keys are exactly three without eliminatedLegsCount). Adapter implementation MUST NOT begin against the enhanced table until the enhancement batch completes governed review and lands; if the batch fails review, the pre-enhancement shapes govern and the table will be repaired to match.
+2. **Byte pinning in contract (secondary observation 1 absorbed)**: shape-authority drift now visible by construction —
+   - canon/pinned fixture blob sha256 (git-show bytes): prefix `ba1f9ce3674d0a76` — PRE-ENHANCEMENT shapes govern until review-batch landing
+   - staged post-enhancement fixture blob sha256 (qa-f2): prefix `e4a4c78999700594` — table-authoritative shapes
+   - Any future fixture edit changes the relevant sha; contract readers must verify which byte-version they implement against. Contract carries both shas precisely so drift is detectable rather than silent.
+3. **BYTE-COMPUTATION DISCREPANCY disclosed, not silently resolved**: gino cited pinned sha256 prefix `928e886be02663a8`; QA's git-show blob computation yields `ba1f9ce3674d0a76`. Candidate causes: CRLF/LF working-tree conversion on Windows hosts, or differing byte extraction paths. The pinning discipline requires byte-level agreement — discrepancy registered for gino confirmation of extraction method. Neither party should silently recompute-and-move-on: pin agreement is itself verification infrastructure. (If CRLF conversion is the cause, the doctrine pin should specify blob-bytes-as-stored, since working-tree bytes vary by host git config — blob-bytes are the only host-independent pin.)
+4. **F02/F07 pinned-shape correction note**: the repair above intentionally restates pinned shapes from gino's byte-verified review rather than QA's memory — independent-verification content consumed as authoritative for the correction, which is the verification chain operating correctly.
+
+## Status of the review batch
+
+Gino's CONCUR-WITH-FINDING addresses the contract (lane-evidence). The tests-surface batch (E2/E3 fixtures + executor + transmission probe) remains staged on qa-f2 awaiting the two PASS reviews — including gino's fresh recomputation of the enhanced cases (F02 multi-edge arithmetic, F07 bilateral elimination) from spec text. The G-AC-1 finding itself is evidence the review process is non-decorative: first contract review produced a real catch before any implementation consumed the divergence.
