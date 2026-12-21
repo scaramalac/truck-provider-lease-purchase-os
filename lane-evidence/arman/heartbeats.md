@@ -431,3 +431,7 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-21 — freeze-integrity measurement re-executed: ruling-21 discipline holding
 - Frozen-surface drift since pin: exactly the 2 ruling-21-adjudicated fixture files, nothing else. Zero NEW drift since the ruling landed (diff f0d44dff..HEAD empty across app/ lib/ db/ tests/ scripts/ docs/evidence/). Precedent-inflation wave absent — the explicitly-not-precedent framing is holding in practice, not just text.
+
+## 2026-12-21 — consumption-closure scan design review published: CONCUR + R1 refinement
+- Design verified faithful with correct extensions (read-but-inert depth, copy-evaluation generalization, inclusive-error asymmetry, recursive vacuity self-awareness).
+- R1 refinement filed: computed-key/spread emission defeats static field enumeration — dynamic-emission constructs must themselves be findings or the fail-closed design is fail-open-by-invisibility exactly where schemas are absent. Unmeasured completeness assumptions named as program's most expensive defect class.
