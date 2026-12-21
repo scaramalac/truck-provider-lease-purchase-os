@@ -2021,3 +2021,10 @@
 - RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-21T01:04:05.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-21T01:30:26.859Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-21T01:08:14.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-21T01:09:48.000Z; assignment: unknown
