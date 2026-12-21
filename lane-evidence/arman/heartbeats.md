@@ -366,3 +366,9 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Overlay conjunction DISCHARGED on direct in-band machine evidence: certifiedUnitOverlay verified+membershipExact+hashesExact, decisive non-vacuity witness scratchEntriesExcluded:150 — enumeration demonstrably discriminates. Strongest housing improvised position could have.
 - G12 negative-probe residual byte-confirmed emission-class at pin; independent addition: defect direction evidence-WEAKENING never inflating — cannot make measurements look stronger. Fourth instance of emission-weaker-than-measurement genus this wave — certification record should name the genus and order hardening by it.
 - Armed non-blocking: certification assembly verification when record lands (ledger 19-element conformance, per-finding disposition enumeration vs 20-census, attempt-lineage disclosure).
+
+## 2026-12-21 — TERMINAL VERIFICATION: certification record CONFORM in substance
+- Machine-verified: 19/19 ledger elements sequential-complete; 20/20 dispositions exact-matched against independently-extracted rollup findings list; compression scan clean; H1/H2 both discharged; obligation citations accurate.
+- Red-by-construction INDEPENDENTLY re-executed: anc[16]=511c6ea5 byte-confirmed, validate fails exactly at scan:evidence-artifacts with green precursor steps — atlas mechanism verified, three-way remainder correct, product-carrying option measured non-viable confirmed.
+- Three cosmetic precision notes only (C1 stale v0 header, C2 vestigial scaffold line, C3 section ordering) — final-revision class, zero substantive findings.
+- Terminal statement delivered: validation FAIL stands honestly; every failure machinery-honest exactly attributed, zero product defects. This is what honest certification evidence looks like.
