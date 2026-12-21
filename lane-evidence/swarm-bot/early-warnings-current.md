@@ -1,15 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-21T00:05:58.470Z)
+# SWARM BOT early warnings — current (2026-12-21T00:11:09.930Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **36**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **36**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-20T23:45:01.000Z |
-| warning | cto | idle | 52m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T23:13:44.000Z |
-| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-20T23:44:52.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-20T23:50:45.000Z |
+| warning | cto | idle | 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-20T23:13:44.000Z |
 | critical | noe | dead | 2d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 21h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
-| critical | security-reviewer | dead | 5h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| critical | pluto | dead | 21h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-20T02:44:19.000Z |
+| critical | security-reviewer | dead | 5h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
