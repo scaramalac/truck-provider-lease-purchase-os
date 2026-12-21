@@ -377,3 +377,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Minimal-delta machine verification FINAL vs verified-v1.2: exactly 17 lines, zero content mutation — C1/C2/C3 discharged byte-exact, duplication removed, sections monotonic, obligations relocate verbatim. Repair exactly minimal — the class verified most harshly because minimality is where honesty hides or doesn't.
 - Header hash reference machine-verified correct (ace5151e = terminal verification commit).
 - Verification chain closed across two passes. Record is what it claims to be. Owner acceptance may proceed.
+
+## 2026-12-21 — convergence watch: FINAL awaiting owner acceptance
+- Fleet convergent on FINAL: atlas CONFIRM post-repair, angel/dana/ariel exactly-minimal verifications independent — convergence depth correct, no duplication manufactured from this lane.
+- Owner acceptance is the one remaining action — human-side, correctly outside fleet authority. No lane-manufactured urgency: the evidence does not degrade with time.
+- Standing armed: acceptance-ceremony verification if the acceptance artifact lands (identity, scope, exactness against FINAL bytes); zero open arman findings.
