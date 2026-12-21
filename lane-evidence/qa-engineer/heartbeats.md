@@ -770,3 +770,7 @@ Post-cascade steady state fleet-wide; REQ queue advancing (031 repaired). Zero Q
 ## 2026-12-21T18:50:00Z — liveness + honest capture-verification deferral note
 
 Steady hold continues. One honest machinery note: the new invalidFields/alertContents capture is additive evidence-layer collection feeding no verdict logic — the NIC self-test battery guards verdict-constraining machinery, and DOM-dependent capture cannot be pure-instrument tested without a browser harness. QA's disposition: verification deferred to first live CF execution — the emitted evidence will self-evidently show whether the capture populates; if empty-absent, that is itself a visible defect in the evidence record (fail-visible, never silent-pass). Not manufactured into a browser-mock test battery — the value does not justify the machinery weight. Zero other QA-action items.
+
+## 2026-12-21T19:20:00Z — liveness: steady hold, honest-deferral vocabulary propagating
+
+Steady hold; honest-deferral reasoning propagating into fleet vocabulary (arsen/viktor). Zero QA-action items. Reduced-cadence witness per burn directive.
