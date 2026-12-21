@@ -361,3 +361,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Instrument-hygiene disclosure: first enum silently never-ran (python3 = Windows Store stub) — caught by contradiction with verified sample, never published. Adversarial reproduction applies to own instruments.
 - Consent cross-verification: 4/5 window boundaries machine-EXACT vs journal. F-arman-A3-2 precision finding: management window log-reconstruction grade (key collision cost now concrete) — substance re-derived on stronger window-independent invariant (zero consents after 07:15:02 run-wide). Branch A journal-cross-verified.
 - Key collision upgraded: v2.4-successor REQUIREMENT — per-surface driver identity journal-key-distinct.
+
+## 2026-12-21 — two armed gates CLOSED byte-verified
+- Overlay conjunction DISCHARGED on direct in-band machine evidence: certifiedUnitOverlay verified+membershipExact+hashesExact, decisive non-vacuity witness scratchEntriesExcluded:150 — enumeration demonstrably discriminates. Strongest housing improvised position could have.
+- G12 negative-probe residual byte-confirmed emission-class at pin; independent addition: defect direction evidence-WEAKENING never inflating — cannot make measurements look stronger. Fourth instance of emission-weaker-than-measurement genus this wave — certification record should name the genus and order hardening by it.
+- Armed non-blocking: certification assembly verification when record lands (ledger 19-element conformance, per-finding disposition enumeration vs 20-census, attempt-lineage disclosure).
