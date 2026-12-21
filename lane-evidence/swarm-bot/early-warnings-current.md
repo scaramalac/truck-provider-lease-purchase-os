@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-21T03:31:18.780Z)
+# SWARM BOT early warnings — current (2026-12-21T03:39:08.242Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **37**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **37**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 2h 15m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
-| warning | devin-coach | idle | 30m | uttermost-sail | — | 2026-12-21T03:00:41.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T03:10:41.000Z |
-| critical | noe | dead | 2h 11m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pluto | idle | 1h 56m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| info | product-engineer | idle | 28m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T03:02:31.000Z |
-| warning | rob | idle | 28m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T03:02:32.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T03:09:32.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-21T03:17:20.000Z |
+| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T03:17:10.000Z |
+| critical | cto | dead | 2h 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-21T03:18:44.000Z |
+| critical | noe | dead | 2h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-21T03:16:51.000Z |
+| critical | pluto | dead | 2h 3m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

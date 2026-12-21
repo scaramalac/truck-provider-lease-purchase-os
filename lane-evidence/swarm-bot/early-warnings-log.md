@@ -2180,3 +2180,15 @@
 - INFO: `product-engineer` entered idle (was active), age 28m, last activity 2026-12-21T03:02:31.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `rob` entered idle (was active), age 28m, last activity 2026-12-21T03:02:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+
+## 2026-12-21T03:39:08.242Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-21T03:17:20.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-21T03:17:10.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-21T03:18:44.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-21T03:16:51.000Z; assignment: unknown
+- CRITICAL: `pluto` entered dead (was idle), age 2h 3m, last activity 2026-12-21T01:35:11.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
