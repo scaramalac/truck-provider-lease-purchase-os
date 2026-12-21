@@ -2902,3 +2902,16 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-21T10:29:46.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-21T10:29:22.000Z; assignment: unknown
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-21T10:29:26.000Z; assignment: unknown
+
+## 2026-12-21T10:55:05.998Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-21T10:35:04.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-21T10:35:04.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-21T10:35:04.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-21T10:35:04.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-21T10:34:01.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T10:35:04.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T10:35:04.000Z; assignment: Independent wave verification; note stale heavy-green caveat
