@@ -1,21 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-21T09:20:53.816Z)
+# SWARM BOT early warnings — current (2026-12-21T09:47:01.128Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **40**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **40**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-21T08:59:48.000Z |
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T08:59:48.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-21T08:59:48.000Z |
-| critical | noe | dead | 8h 1m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 7h 45m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T09:00:21.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-21T08:58:52.000Z |
-| critical | security-reviewer | dead | 4h 38m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T09:00:08.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T09:26:40.000Z |
+| critical | noe | dead | 8h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-21T09:26:34.000Z |
+| critical | pluto | dead | 8h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 5h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 06bcfd0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 3906767 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-018 RBAC separation row
 - **critical** f0d44df landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(qa): V5 synthetic golden scaffold — 12 cases all 8 domains, validator green 12/12, arithmetic machine-verified, freeze-era disclosure
 - **critical** 9d1cab9 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-017 authentication row
@@ -55,4 +52,3 @@ Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **40**.
 - **critical** 56b751f landed on a frozen product surface after HARD FREEZE with no exemption channel: Add accessible field-associated structure to ceremony validation feedback
 - **critical** fe27a45 landed on a frozen product surface after HARD FREEZE with no exemption channel: Repair esign ceremony input-validation controlled feedback (run-2 G08/G10 defect cluster)
 - **critical** 00dfce8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-016 load offers row
-- **critical** 66a3909 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-012 telematics normalization row

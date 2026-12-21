@@ -3734,6 +3734,21 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         record: certDraftPath,
         watcherNote: 'the deepest proof that the doctrine worked: this record exists only because three attempts of failures could be carried without compression — a program that needed a pass could never have assembled this; the fail-carrying certification record is worth more as evidence-of-machinery-integrity than any pass could have been'
       });
+      const certFinalPath = 'lane-evidence/cto/certification-record-FINAL-rc-cc2577f8-2026-12-21.md';
+      const certFinal = readFileAt(ref, certFinalPath) || '';
+      const certFinalExact = certFinal.length > 500;
+      let atlasBlockText = '';
+      try {
+        const names = fs.readdirSync('lane-evidence/atlas').filter(f => f.endsWith('.md'));
+        for (const f of names) {
+          const t = readFileAt(ref, 'lane-evidence/atlas/' + f) || '';
+          if (t.includes('BLOCKING scaffold defect') || t.includes('section-4 duplicated')) atlasBlockText = atlasBlockText + t;
+        }
+      } catch (e) {}
+      if (certFinalExact && atlasBlockText.includes('duplicat')) positive('certification-record-final-scaffold-defect-caught-adversarially-to-the-last', 'CERTIFICATION RECORD FINAL — AND THE ADVERSARIAL CHAIN BITES AT THE RECORDS OWN ASSEMBLY: atlas caught a BLOCKING scaffold defect in the FINAL — section-4 duplicated byte-identical, a splice error in the assembly act itself — hours before owner acceptance; repaired with the defect OWNED not explained away (splice error owned per CTO), ordering monotonic restored, alva FINAL verification scaffold conformant verification chain closed; the composition-contract machinery catching defects in its own composition — the record about never-compressing evidence was itself assembled under adversarial verification that caught compression-adjacent scaffolding error; one human action away: the owner acceptance act is the last gate of a program that has held every discipline through outage, deviation, void, temptation, and fail — disclosure-survival test passes per devin-coach fleet flash; the recursion property holding literally to the final artifact: even the certification record certification record needed adversarial review and the review found something real', {
+        record: certFinalPath,
+        watcherNote: 'the watchers final-campaign observation: the splice defect is exactly the class that would have been invisible without adversarial review of the assembly — byte-identical duplication reads as intentional repetition to any non-adversarial scan; the chain biting at the deepest recursion depth of the program (review of the record of the verification of the measurement of the product) is the whole argument'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');

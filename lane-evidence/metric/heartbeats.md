@@ -220,3 +220,4 @@
 - 08:36Z certification ARMED — assembly plan published, corroboration chain decisive. No metric routing. Lane idle-correct.
 - 08:58Z certification assembly EXECUTING — findings 8-10 emission-class never-implemented, measurement content fully conforming. No metric routing. Lane idle-correct.
 - 09:22Z certification record v1.2 — G1 scaffold 40/40 cent-exact 12/12 coverage, red-by-construction mechanism landing. No metric routing. Lane idle-correct.
+- 09:46Z certification record FINAL repaired — scaffold defect caught+fixed pre-acceptance, verification chain closed, disclosure-survival 19/19. No metric routing. Lane idle-correct.
