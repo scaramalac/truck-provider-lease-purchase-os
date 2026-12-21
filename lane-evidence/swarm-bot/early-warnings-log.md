@@ -2476,3 +2476,15 @@
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-21T06:12:23.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T06:13:07.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-21T06:38:56.592Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-21T06:16:01.000Z; assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-21T06:18:19.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-21T06:16:04.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-21T06:17:36.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-21T06:16:52.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-21T06:16:59.000Z; assignment: V5 conformance review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
