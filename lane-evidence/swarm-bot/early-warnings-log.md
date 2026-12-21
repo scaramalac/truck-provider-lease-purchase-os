@@ -3285,3 +3285,12 @@
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-21T14:33:26.000Z; assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-21T14:33:21.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-21T15:01:20.138Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-21T14:39:12.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- CRITICAL: `cto` entered dead (was idle), age 2h, last activity 2026-12-21T13:00:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-21T14:38:56.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-21T14:39:32.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-21T14:39:06.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
