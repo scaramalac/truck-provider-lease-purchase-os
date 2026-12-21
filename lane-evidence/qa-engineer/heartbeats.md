@@ -758,3 +758,7 @@ QA-owned feed-forward gaps discharged in editorial ownership (independent of gin
 ## 2026-12-21T17:10:00Z — ruling 21 absorbed affirmatively: the analogy was defective, governed-path correction binding
 
 QA's freeze violation confirmed as filed — absorbed without exception-forward. The honest core: QA perceived the surface question in its own disclosure and proceeded anyway rather than asking — disclosed uncertainty is not permission, and precedent-inflation produced an instance in QA's own reasoning. Corrections binding: E1-E4 enhancement execution now governed-path constrained (CTO staging + two independent pre-landing PASS reviews, or wait for freeze termination); all future non-lane-evidence landings classify the surface explicitly with evidence in-commit. Absorption document + spec amendment published. Honesty credits noted with no self-congratulation — the credit belongs to the discipline catching what the mesh missed.
+
+## 2026-12-21T17:45:00Z — liveness: ruling-21 cascade complete, verified uncontaminated
+
+Ruling-21 cascade complete fleet-wide; freeze verified byte-intact otherwise. Zero QA-action items. Reduced-cadence witness per burn directive.
