@@ -1,15 +1,14 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-21T21:21:22.294Z
-Integration: `508f4dbabb071405fc73e1e9098be414ada1e91e`
-Main: `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`
+Generated: 2026-12-21T22:50:05.118Z
+Integration: `e2bac323fb663e11d63298f34c3422fd357fa4a6`
+Main: `d599d5e2bfcdf87bddadc8fbe7544b671ac682d5`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 ## Active / tracked findings
 
-- **HIGH** `AW-MIG-MAIN-DUP-0136` — main retains the adjudicated duplicate-0136 collision until convergence — status `tracked-accepted-transient`; owner: migration steward / CTO
-- **HIGH** `AW-MIG-MAIN-STALE-STATIC-MANIFEST` — main migration manifest/test expectation does not exactly reconcile to db/migrations — status `tracked-accepted-transient`; owner: CI Doctor / migration steward
-- **HIGH** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift exactly matches the steward-adjudicated pre-convergence shape; canon byte-exact migration content must win wholesale — status `tracked-convergence-blocker`; owner: migration steward / convergence owner
+- **CRITICAL** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift differs from the steward-dispositioned 0027/0138/0140 plus dropped-0136 shape — status `active`; owner: migration steward / CTO
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-59ad424` — RESOLVED-POST-TERMINATION: commit 59ad424 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-914b30b` — RESOLVED-POST-TERMINATION: commit 914b30b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-fd2ceaa` — RESOLVED-POST-TERMINATION: commit fd2ceaa landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **MEDIUM** `AW-EVIDENCE-PRODUCT-COMMIT-BOUNDARY-f0d44df` — product commit f0d44df also carries non-harness lane-evidence artifacts — status `tracked-provenance-review`; owner: CTO / evidence-lane operators
@@ -84,6 +83,8 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-MERGE-INTEGRATION-POSTFREEZE-UNEXPECTED` — integration branch contains non-synchronization merge commits after the freeze ruling with product/validation or non-lane-evidence side effects — status `active`; owner: CTO / integration operator
 - **HIGH** `AW-MERGE-INTEGRATION-SYNC-PRODUCT-SIDE-EFFECT` — same-branch synchronization merges admit frozen product-surface content into integration first-parent history — status `active`; owner: CTO / integration operator
 - **MEDIUM** `AW-MERGE-INTEGRATION-SYNC-VALIDATION-SIDE-EFFECT` — same-branch synchronization merges admit validation-infrastructure content into integration first-parent history — status `tracked-provenance-review`; owner: CTO / integration operator
+- **CRITICAL** `AW-MAIN-LANE-EVIDENCE-PRESENT` — main tree contains lane-evidence despite product-only-surface doctrine — status `active`; owner: convergence owner / CTO
+- **CRITICAL** `AW-MERGE-MAIN-UNEXPECTED-d599d5e` — new main merge d599d5e does not satisfy expected convergence shape — status `active`; owner: CTO / convergence owner
 - **MEDIUM** `AW-VALIDATION-SCANNER-WINDOWS-ENTRYPOINT-VACUITY` — Viktor reproduced Windows scanner entrypoint vacuity: local scanner CLI can silently exit 0 without running main — status `tracked-fast-follow`; owner: scanner fast-follow implementer / validation-evidence reviewers
 - **MEDIUM** `AW-BATCH-PIN-POST-RATIFICATION-RESTRICTION-ADDENDUM-PENDING` — post-ratification permanent/binding-run restrictions are consolidated only in Noe draft v4; no authoritative certification-record addendum carries them yet — status `tracked-pin-gap`; owner: CTO/pin owner / Noe batch coordinators
 - **HIGH** `AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN` — product/evidence boundary scanner v27 failed independent pre-landing review; certification boundary remains open — status `tracked-active-repair`; owner: CI Doctor/Noe implementation; Pluto independent review
@@ -186,7 +187,8 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `migration-manifest-integration` — integration migration manifest/test expectation exactly reconciles
 - `migration-0248-steward-record-superseded-and-restored-surface-verified` — migration steward explicitly marked the transient 0248 renumber decision moot after enforcement restoration and independently verified 244 files, zero true collisions, green dynamic reconciliation, and the binding manifest hash aec94c50 intact
 - `migration-tree-frozen-integration` — No db/migrations diff exists on integration after the freeze ruling
-- `migration-a3-steward-adjudication-present` — steward A3 adjudication is present: 0138 canon-complete, 0140 migration_data_evidence explicitly rejected, byte-exact convergence invariant documented
+- `migration-collisions-main` — main migration namespace has no exact numeric-token collisions
+- `migration-manifest-main` — main migration manifest/test expectation exactly reconciles
 - `freeze-governed-v4-fallback-landing-a8b12e6` — post-hard-freeze commit a8b12e6 is machine-verified governed validator-v4 fallback content: the pin-gate ruling pre-committed the fallback chain and the CTO fallback execution record machine-cites this exact commit as the pre-authorized implementation/disclosed-escape-repair landing; detection fired correctly on the surface mutation and the authorization linkage is machine-checked, never narrative
 - `freeze-governed-v4-fallback-landing-e640aa9` — post-hard-freeze commit e640aa9 is machine-verified governed validator-v4 fallback content: the pin-gate ruling pre-committed the fallback chain and the CTO fallback execution record machine-cites this exact commit as the pre-authorized implementation/disclosed-escape-repair landing; detection fired correctly on the surface mutation and the authorization linkage is machine-checked, never narrative
 - `freeze-governed-batch-landing-c306d72` — post-hard-freeze commit c306d72 is machine-verified governed batch content: CTO batch assembly execution authorization exists, batch landing composition verification is CONFORMANT and cites this exact commit — the hard-freeze ruling itself defines this path as the ONLY legitimate entry channel; detection fired correctly on the surface mutation and the authorization linkage is machine-checked, never narrative
@@ -219,9 +221,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `forbidden-no-skip-if-missing` — only negative doctrine comments mention skip-if-missing; no active weakening pattern found
 - `security-rls-escrow-duplicate-semantics-proven` — latency-optimizer RLS adjudication pack proves the two active escrow_accounts permissive policies logically identical under the current helper semantics, including null/missing-context behavior; consolidation is a maintenance decision only after freeze
 - `merge-shape-staging-v2-authorized-landing-merge-exact` — the single integration merge whose second parent is reviewed staging ecd594c6 matches the CTO-authorized --no-ff landing mechanism and preserves zero product-surface diff versus the exact reviewed staging tree
-- `main-product-only-tree` — main tip contains no lane-evidence tree entries
 - `merge-shape-main-no-duplicate-pr-numbers` — no duplicate PR merge numbers in main first-parent history
-- `merge-shape-main-collapse-adjudicated` — main tip is the adjudicated #140 consolidation merge; historical #34/#35-40 irregularity remains documented rather than a new anomaly
 - `validation-scanner-v24-prohibition-by-class-directed` — CTO ended scanner form enumeration and directed v24 as prohibition-by-class: builtin-namespace-yielding primitives may occur only as constrained direct member-access objects, and every copy/rebind/container/argument/dynamic-code/unclassifiable occurrence fails closed
 - `validation-scanner-v24-corpus-wide-scope-clarified` — CTO clarified that constructor-prohibition invalidation is corpus-wide while detection remains file-local: any invalidating constructor-primitive occurrence anywhere in the scanned corpus fails the certification surface closed
 - `validation-scanner-v26-terminal-iteration-ruled` — CTO/management established a terminal v26 approved-member-boundary iteration; decoupling is pre-authorized only after published Pluto primary plus Viktor independent assurance analysis establishes scope impact, compensating controls, restricted claims, and fast-follow integration safety
