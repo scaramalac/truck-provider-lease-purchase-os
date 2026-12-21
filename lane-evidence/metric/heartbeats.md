@@ -209,3 +209,4 @@
 - 04:44Z v2.4 SUBMITTED for arman adversarial review — ten lessons absorbed, attack surface enumerated. No metric routing. Lane idle-correct.
 - 05:06Z RUN-3 PROCEDURE v2.4 RATIFIED — arman NO-DEFECT elevated scrutiny, execution IMMINENT. No metric routing. Lane idle-correct.
 - 05:28Z CF-probe repaired verified — execution final approach. No metric routing. Lane idle-correct.
+- 05:52Z instruments verified-satisfiable — CF-N4 repaired, timing audit closed, final approach. No metric routing. Lane idle-correct.
