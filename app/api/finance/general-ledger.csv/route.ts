@@ -26,8 +26,8 @@ export async function GET(request: Request) {
   const header = 'entry_date,entry_status,legal_entity,account_code,account_name,contractor,debit_cents,credit_cents,entry_memo,line_memo,source_type,source_reference\n';
   const body = rows.rows.map((row) => [row.entry_date,row.entry_status,row.legal_name,row.account_code,row.account_name,row.contractor_name,row.debit_cents,row.credit_cents,row.entry_memo,row.line_memo,row.source_type,row.source_reference].map(csvEscape).join(',')).join('\n');
   const content = header + body + (body ? '\n' : '');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'general_ledger', format: 'csv', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount: rows.rows.length, byteLength: Buffer.byteLength(content, 'utf8'), artifactHash: fingerprintExportContent(content) });
+  const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    return recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'general_ledger', format: 'csv', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount: rows.rows.length, byteLength: Buffer.byteLength(content, 'utf8'), artifactHash: fingerprintExportContent(content) });
   });
-  return new NextResponse(content, { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="synthetic-general-ledger.csv"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff' } });
+  return new NextResponse(content, { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="synthetic-general-ledger.csv"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff', 'x-request-id': requestId } });
 }

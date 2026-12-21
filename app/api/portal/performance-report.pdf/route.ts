@@ -47,8 +47,8 @@ export async function GET(request: Request) {
     doc.font(pdfRegularFont).fontSize(9).text('Planned home time, legally required rest, protected complaints, good-faith disputes, DataQs and lawful unsafe-load refusals are not penalties. Missing company/system data reduces confidence rather than becoming a violation or clean performance. Equipment allegations require verified attribution and preventability review.');
     doc.end();
   });
-  await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'contractor', contractorId: context.contractorId, artifact: 'contractor_performance_report', format: 'pdf', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose'), 'contractor_self_service'), grain: 'contractor', rowCount, byteLength: pdf.length, artifactHash: fingerprintExportContent(pdf) });
+  const requestId = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
+    return recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'contractor', contractorId: context.contractorId, artifact: 'contractor_performance_report', format: 'pdf', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose'), 'contractor_self_service'), grain: 'contractor', rowCount, byteLength: pdf.length, artifactHash: fingerprintExportContent(pdf) });
   });
-  return new Response(new Uint8Array(pdf), { headers: { 'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="my-synthetic-performance-scorecard.pdf"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff' } });
+  return new Response(new Uint8Array(pdf), { headers: { 'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="my-synthetic-performance-scorecard.pdf"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff', 'x-request-id': requestId } });
 }
