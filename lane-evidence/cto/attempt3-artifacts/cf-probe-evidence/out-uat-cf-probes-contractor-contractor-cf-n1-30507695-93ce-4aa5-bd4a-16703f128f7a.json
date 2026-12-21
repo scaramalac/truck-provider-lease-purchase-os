@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "cf-probe-evidence/1",
+  "runId": "30507695-93ce-4aa5-bd4a-16703f128f7a",
+  "driver": "uat-cf-probes-contractor",
+  "mode": "contractor",
+  "commitSha": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+  "environment": {
+    "commit": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+    "treeState": "dirty",
+    "branch": "HEAD",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_cc2577f8_3050769593ce",
+    "buildId": "_zsHIb2nmQcjXUDWqFCAT",
+    "playwrightVersion": "1.65.2",
+    "measuredAt": "2026-12-21T07:13:34.906Z"
+  },
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-21T07:13:34.872Z",
+    "commit": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+    "treeState": "dirty",
+    "buildId": "_zsHIb2nmQcjXUDWqFCAT",
+    "certifiedUnitOverlay": {
+      "journalPath": "/home/ubuntu/hv-run6/bind/scratch/freeze-journal.json",
+      "present": true,
+      "verified": true,
+      "membershipExact": true,
+      "hashesExact": true,
+      "declaredCount": 2,
+      "measuredNonScratchCount": 2,
+      "scratchEntriesExcluded": 150,
+      "membershipMissing": [],
+      "membershipExtra": [],
+      "hashMismatches": [],
+      "reason": ""
+    },
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 244,
+      "appliedCount": 244,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0248_posting_batches_source_unique_constraint_rename.sql",
+      "manifestSha256": "94a76d3bb07e5254903446277e848bf36c425c3d3ddcced47907cabbaa778173"
+    },
+    "attestation": {
+      "path": ".deployment-attestation/request-server-environment.json",
+      "sha256": "f936086d76285bee2513b542013734d750bf76f2841e4b50ab580a9cd325c0b1"
+    },
+    "attestationProofPath": "proc-environ-readback",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
+  },
+  "artifactInventory": [
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-n1-post-submit.png",
+      "sha256": "9a2a5b4cd486d670efacd3398fb7e3f33a0d2cd219e3a3868a4507627d53a46e",
+      "byteLength": 519705,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-contractor"
+    }
+  ],
+  "started": "2026-12-21T07:13:34.871Z",
+  "finished": "2026-12-21T07:14:33.203Z",
+  "probeId": "CF-N1",
+  "arrangement": {
+    "envelopeId": "64e07c66-211d-496f-bbec-b5166d5eea53",
+    "workflowInstanceId": "2cd85d56-0e12-4e6c-ad33-c7e6f677607e",
+    "ceremonyUrl": "http://127.0.0.1:3110/portal/agreements/sign/a2061760-9078-4c4b-9e5d-01ab0cd5bc82"
+  },
+  "submit": {
+    "posts": [
+      {
+        "url": "http://127.0.0.1:3110/portal/agreements/sign/a2061760-9078-4c4b-9e5d-01ab0cd5bc82",
+        "status": 200
+      }
+    ],
+    "documentResponses": [],
+    "submitStatus": 200,
+    "any5xx": false
+  },
+  "domBefore": {
+    "formCount": 2,
+    "ceremonyInputPresent": true,
+    "alertRegionCount": 0,
+    "alertRegionVisibleCount": 0,
+    "alertRegionContentLength": 0,
+    "ariaLiveCount": 0,
+    "inputCount": 6,
+    "offendingField": {
+      "present": true,
+      "ariaInvalid": null,
+      "ariaDescribedbyResolves": false,
+      "adjacentFeedbackVisible": false
+    }
+  },
+  "domAfter": {
+    "formCount": 2,
+    "ceremonyInputPresent": true,
+    "alertRegionCount": 1,
+    "alertRegionVisibleCount": 1,
+    "alertRegionContentLength": 228,
+    "ariaLiveCount": 1,
+    "inputCount": 6,
+    "offendingField": {
+      "present": true,
+      "ariaInvalid": "true",
+      "ariaDescribedbyResolves": true,
+      "adjacentFeedbackVisible": false
+    }
+  },
+  "feedbackStructure": {
+    "roleAlertCreatedOrMutated": true,
+    "offendingFieldAriaInvalid": true,
+    "describedbyResolves": true,
+    "adjacentFeedbackVisible": false,
+    "adjacentFeedbackDelta": false,
+    "associationVectorPass": true
+  },
+  "mutationWitness": {
+    "before": {
+      "recipientStatuses": [
+        "carrier|created",
+        "contractor|invited"
+      ],
+      "envelopeStatus": "sent",
+      "signEventCount": 3,
+      "signatureEventCount": 0,
+      "declineEventCount": 0
+    },
+    "after": {
+      "recipientStatuses": [
+        "carrier|created",
+        "contractor|invited"
+      ],
+      "envelopeStatus": "sent",
+      "signEventCount": 3,
+      "signatureEventCount": 0,
+      "declineEventCount": 0
+    },
+    "zeroMutation": true
+  },
+  "urlAfter": "http://127.0.0.1:3110/portal/agreements/sign/a2061760-9078-4c4b-9e5d-01ab0cd5bc82?signing_error=signature-intent-required",
+  "sVector": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true,
+    "s5": true
+  },
+  "pass": true,
+  "screenshots": [
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-n1-post-submit.png",
+      "sha256": "9a2a5b4cd486d670efacd3398fb7e3f33a0d2cd219e3a3868a4507627d53a46e",
+      "byteLength": 519705,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-contractor"
+    }
+  ],
+  "measuredAt": "2026-12-21T07:14:33.203Z"
+}

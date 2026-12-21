@@ -1,0 +1,305 @@
+{
+  "schemaVersion": "cf-probe-evidence/1",
+  "runId": "30507695-93ce-4aa5-bd4a-16703f128f7a",
+  "driver": "uat-cf-probes-management",
+  "mode": "management",
+  "commitSha": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+  "environment": {
+    "commit": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+    "treeState": "dirty",
+    "branch": "HEAD",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_cc2577f8_3050769593ce",
+    "buildId": "_zsHIb2nmQcjXUDWqFCAT",
+    "playwrightVersion": "1.65.2",
+    "measuredAt": "2026-12-21T07:16:53.837Z"
+  },
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-21T07:16:53.794Z",
+    "commit": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+    "treeState": "dirty",
+    "buildId": "_zsHIb2nmQcjXUDWqFCAT",
+    "certifiedUnitOverlay": {
+      "journalPath": "/home/ubuntu/hv-run6/bind/scratch/freeze-journal.json",
+      "present": true,
+      "verified": true,
+      "membershipExact": true,
+      "hashesExact": true,
+      "declaredCount": 2,
+      "measuredNonScratchCount": 2,
+      "scratchEntriesExcluded": 150,
+      "membershipMissing": [],
+      "membershipExtra": [],
+      "hashMismatches": [],
+      "reason": ""
+    },
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 244,
+      "appliedCount": 244,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0248_posting_batches_source_unique_constraint_rename.sql",
+      "manifestSha256": "94a76d3bb07e5254903446277e848bf36c425c3d3ddcced47907cabbaa778173"
+    },
+    "attestation": {
+      "path": ".deployment-attestation/request-server-environment.json",
+      "sha256": "f936086d76285bee2513b542013734d750bf76f2841e4b50ab580a9cd325c0b1"
+    },
+    "attestationProofPath": "proc-environ-readback",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
+  },
+  "artifactInventory": [
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-n4-post-submit.png",
+      "sha256": "c05e746a4cad053716c240232f913ac4ba1ec51dc8188cb40c858cdeb7fe851a",
+      "byteLength": 2123203,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-management"
+    },
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-n3-post-submit.png",
+      "sha256": "946ea48c571a5683d041ac0ed148cbe4239d09eb1986cf42cec3804a1c07c7ea",
+      "byteLength": 515599,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-management"
+    },
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-p3-post-submit.png",
+      "sha256": "0603e9661617c4a78dbece5361b00beda0ba882d931f679bc3034e4e0d7e3551",
+      "byteLength": 2085548,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-management"
+    }
+  ],
+  "started": "2026-12-21T07:16:53.793Z",
+  "finished": "2026-12-21T07:18:05.563Z",
+  "probeId": "CF-P3",
+  "arrangement": {
+    "envelopeId": "18b1466c-7a06-42ef-96cc-f9c9b886ee57",
+    "workflowInstanceId": "c6c9a08f-b55c-45ca-a6e7-ad1e09d8bde6",
+    "ceremonyUrl": "http://127.0.0.1:3110/legal-workflows/sign/e63335e8-0643-4394-845a-bb9b3d0c5ef7",
+    "actor": "management"
+  },
+  "submit": {
+    "posts": [
+      {
+        "url": "http://127.0.0.1:3110/legal-workflows/sign/e63335e8-0643-4394-845a-bb9b3d0c5ef7?signing_error=signature-intent-required",
+        "status": 200
+      }
+    ],
+    "documentResponses": [
+      {
+        "url": "http://127.0.0.1:3110/legal-workflows/sign/e63335e8-0643-4394-845a-bb9b3d0c5ef7?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/legal-workflows?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/dashboard?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/profitability?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/operating-kpis?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/performance?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/equipment?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/operations?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/lease-agreements?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/disputes?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/settlements?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/reports?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/contractors?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/escrow-reserves?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/equipment-financing?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/ownership-progress?_rsc=MMt9DKiYV4TVAJEu",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/legal-workflows/sign/e63335e8-0643-4394-845a-bb9b3d0c5ef7?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/legal-workflows?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/dashboard?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/profitability?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/operating-kpis?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/performance?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/reports?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/contractors?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/operations?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/equipment?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/ownership-progress?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/lease-agreements?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/disputes?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/settlements?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/escrow-reserves?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3110/equipment-financing?_rsc=nZNKf9VRiMK1hRl6",
+        "status": 200
+      }
+    ],
+    "submitStatus": 200,
+    "any5xx": false
+  },
+  "domBefore": {
+    "formCount": 3,
+    "ceremonyInputPresent": false,
+    "alertRegionCount": 0,
+    "alertRegionVisibleCount": 0,
+    "alertRegionContentLength": 0,
+    "ariaLiveCount": 0,
+    "inputCount": 51,
+    "offendingField": {
+      "present": false
+    }
+  },
+  "domAfter": {
+    "formCount": 3,
+    "ceremonyInputPresent": false,
+    "alertRegionCount": 0,
+    "alertRegionVisibleCount": 0,
+    "alertRegionContentLength": 0,
+    "ariaLiveCount": 0,
+    "inputCount": 51,
+    "offendingField": {
+      "present": false
+    }
+  },
+  "feedbackStructure": {},
+  "mutationWitness": {
+    "before": {
+      "recipientStatuses": [
+        "carrier|invited",
+        "contractor|signed"
+      ],
+      "envelopeStatus": "partially_signed",
+      "signEventCount": 4,
+      "signatureEventCount": 1,
+      "declineEventCount": 0,
+      "embeddedSessionCount": 2,
+      "packageIntentCount": 2
+    },
+    "after": {
+      "recipientStatuses": [
+        "carrier|signed",
+        "contractor|signed"
+      ],
+      "envelopeStatus": "completed",
+      "signEventCount": 5,
+      "signatureEventCount": 2,
+      "declineEventCount": 0,
+      "embeddedSessionCount": 2,
+      "packageIntentCount": 2
+    },
+    "zeroMutation": false
+  },
+  "urlAfter": "http://127.0.0.1:3110/legal-workflows/c6c9a08f-b55c-45ca-a6e7-ad1e09d8bde6",
+  "sVector": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true,
+    "s5": true
+  },
+  "pass": true,
+  "screenshots": [
+    {
+      "artifactPath": "30507695-93ce-4aa5-bd4a-16703f128f7a/cf-p3-post-submit.png",
+      "sha256": "0603e9661617c4a78dbece5361b00beda0ba882d931f679bc3034e4e0d7e3551",
+      "byteLength": 2085548,
+      "kind": "screenshot",
+      "driver": "uat-cf-probes-management"
+    }
+  ],
+  "measuredAt": "2026-12-21T07:18:05.563Z",
+  "positiveControl": {
+    "signedTransition": true,
+    "carrierRow": "carrier|signed"
+  }
+}
