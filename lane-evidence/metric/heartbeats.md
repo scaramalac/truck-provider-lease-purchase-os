@@ -234,3 +234,4 @@
 - 12:32Z vigil — daily-report input index packaged by chapter (pre-staging for report machinery). No metric routing. Lane idle-correct.
 - 12:55Z vigil — freeze byte-verified intact, REQ-027 verified. No metric routing. Lane idle-correct.
 - 12:56Z vigil quiet cycle — freeze intact. No metric routing. Lane idle-correct.
+- 13:18Z ruling-21 — freeze enforcement fired live, zero certification impact machine-verified. No metric routing. Lane idle-correct.
