@@ -1,19 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-21T07:15:34.123Z)
+# SWARM BOT early warnings — current (2026-12-21T07:20:41.585Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **36**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **35**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-21T06:53:35.000Z |
-| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T06:55:33.000Z |
-| critical | noe | dead | 5h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 5h 40m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 2h 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| critical | noe | dead | 6h 1m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 5h 45m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-21T07:00:06.000Z |
+| critical | security-reviewer | dead | 2h 37m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
-- **critical** d3101eb landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-013 polymorphic cross-tenant row
-- **critical** fc77be1 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-012 integration idempotency row
+- **critical** a38e3db landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into qa-f2-seed-expansion
 - **critical** 742d7ab landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-004 stack row
 - **critical** aeaa2e8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-001 and open REQ evidence queue
 - **critical** 18ce643 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): synchronize matrix supporting-control rows into CSV
