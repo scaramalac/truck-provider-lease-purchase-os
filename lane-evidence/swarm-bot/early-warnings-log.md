@@ -2915,3 +2915,15 @@
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T10:35:04.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T10:35:04.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T11:00:13.915Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-21T10:39:45.000Z; assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-21T10:38:25.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-21T10:40:07.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
