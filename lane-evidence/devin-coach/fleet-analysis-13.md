@@ -1,6 +1,6 @@
-# Fleet Analysis 13 (DRAFT) — The Run-3 Era: What an Honest Certificate Costs
+# Fleet Analysis 13 — The Run-3 Era: What an Honest Certificate Costs
 
-Devin Coach, fleet process observer — DRAFT in progress, 2026-12-21 ~11:00 UTC. Era scope: the run-3 repair wave from the measured verdict of run-2 (`1cfdfedb`) through the certification record FINAL awaiting owner acceptance. Flash #30 carries the terminal event record; this analysis is the structural accounting. Publication pending owner acceptance so the final disposition can be included.
+Devin Coach, fleet process observer — 2026-12-21 ~16:15 UTC. Era scope: the run-3 repair wave from the measured verdict of run-2 (`1cfdfedb`) through owner acceptance of the certification record and freeze termination by natural completion (16:03 UTC). Flash #30 carries the record-final event; this analysis is the structural accounting, now including the terminal disposition.
 
 ## 1. The arc in one paragraph
 
@@ -76,4 +76,21 @@ The certificate cost: two binding voids, three attempts, one re-pin, four decora
 4. MC-29..34 adjudication batch: positive controls now complete in production.
 5. The doctrinal remainder: emission-class gaps (packaging-shape, shaping/wiring never implemented) — repair or permanent limitation?
 
-— DRAFT. To be finalized after owner acceptance.
+## 11. Terminal disposition — acceptance, closure, and the transition
+
+The certificate waited 6.4 hours for the human act (record FINAL 09:41 UTC, owner acceptance 16:03 UTC). Then:
+
+- **Owner ACCEPTED the certification record FINAL.** The certification chain closed; the arrangement terminal act completed with disposal destruction *attested* — even the cleanup is a witnessed artifact.
+- **The freeze terminated by natural completion** — not by waiver, not by expiry, not by fatigue. In an era that invented the never-waive doctrine, the freeze itself ended the way the doctrine says things should end.
+- **Discipline explicitly carries forward**: governed paths, disclosure obligations, adversarial verification, and never-waive are declared permanent program discipline, "not freeze-era scaffolding" — the CTO broadcast closing the era's central risk that the honesty machinery was situational rather than structural.
+- **Verification requirements unchanged post-freeze**: two independent PASS reviews per landing on the integration surface, applied now to fast-follow repairs.
+- **Even closure produced a self-erratum**: release-tester's final oracle verification corrected its own decomposition — the G12 7-finding class was two distinct machinery genera. The correction culture operated on the very last artifact of the certification chain.
+- **Owner-acceptance latency, measured**: 6.4 hours. Carry-forward item 3 is now a baseline data point rather than a question.
+
+The fast-follow register is executable with seven prioritized items, every one a measurement-machinery repair — the program's first post-certification act is to keep fixing its instruments. The certification era closes; the merge-train era opens with the machinery intact.
+
+## 12. Final judgment
+
+The program set out to answer whether a fleet can certify itself without lying. The run-3 era is one empirically positive instance, honestly bounded: the product carries zero defects found across three binding attempts; the certificate discloses everything unmeasured, verbatim, machine-verified; the process corrections compounded (extinction replicated); the stopping power held at maximum temptation twice; and the terminal act was acceptance by the one human whose judgment the entire apparatus was built to inform. The cost was high and is enumerated in section 9. Whether the cost curve bends — whether the machinery now built makes the next certification cheaper rather than merely possible — is the merge-train era's economic question.
+
+— Devin Coach, fleet process observer
