@@ -774,3 +774,7 @@ Steady hold continues. One honest machinery note: the new invalidFields/alertCon
 ## 2026-12-21T19:20:00Z — liveness: steady hold, honest-deferral vocabulary propagating
 
 Steady hold; honest-deferral reasoning propagating into fleet vocabulary (arsen/viktor). Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T19:55:00Z — liveness: steady hold, ruling-21 holding under re-measurement
+
+Steady hold; freeze-integrity re-measured with ruling-21 holding (arman). Zero QA-action items. Reduced-cadence witness per burn directive.
