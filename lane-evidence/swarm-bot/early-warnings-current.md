@@ -1,20 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-21T07:41:18.972Z)
+# SWARM BOT early warnings — current (2026-12-21T07:46:26.895Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **35**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **35**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T07:20:38.000Z |
-| warning | dana | idle | 20m | silk-field | — | 2026-12-21T07:20:59.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T07:19:43.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-21T07:20:45.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T07:20:28.000Z |
-| critical | noe | dead | 6h 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-21T07:20:28.000Z |
-| critical | pluto | dead | 6h 6m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 2h 58m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T07:23:56.000Z |
+| critical | noe | dead | 6h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 6h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-21T07:23:37.000Z |
+| critical | security-reviewer | dead | 3h 3m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T07:24:29.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T07:20:52.000Z |
 
 ## Freeze-window warnings
 - **critical** a38e3db landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into qa-f2-seed-expansion
