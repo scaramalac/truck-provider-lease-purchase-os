@@ -439,3 +439,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 ## 2026-12-21 — OWNER ACCEPTANCE VERIFIED: terminal closure published
 - Acceptance-ceremony verification executed independently: identity byte-exact; mutation-chain decisive — accepted object byte-identical to verified object (FINAL last mutated 09:41:12 UTC, verification landed 09:46:53 UTC, zero mutation since); scope never-laundered (FAIL carried into closure declaration); disposal doctrine-conformant end-to-end.
 - Mission complete for run-3. Watch transfers to fast-follow repair wave — item 1 (fd2ceaa6) verification queued.
+
+## 2026-12-21 — fast-follow item 1 independent review: PASS (first of two required)
+- Relaxation-class scrutiny applied maximally, burden met: genus reclassification real not convenience; fail-closed 4MB backstop wired (negative control in-diff); scope confined to evidence prefixes; honest in-band evasion-surface disclosure exemplary — post-certification bar set.
+- Integration witness INDEPENDENTLY machine-verified: validate SUCCESS on repair commit — BOTH red-by-construction steps green, heavy chain executed. First validate:success of the era: terminal-baseline starvation ended forward, doctrinal item 5 resolved to branch (a) in practice.
+- Residual carried: renamed-evasion surface — active-sweep strengthening registered as suggestion.

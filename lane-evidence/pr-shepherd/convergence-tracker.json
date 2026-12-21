@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T16:15:21Z",
+  "generatedAt": "2026-12-21T16:40:42Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "eb9d1605c23317acd06f179135e733306a958d2b",
+    "originIntegration": "dbeba51da80a24f2030a0bad82bf34b638917c60",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -196,7 +196,7 @@
     }
   },
   "orphanCloseGate": {
-    "status": "PREPARED_NOT_AUTHORIZED",
+    "status": "DISCHARGED-TERMINAL-WITNESS",
     "prs": [
       42,
       44,
@@ -214,21 +214,44 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-21T16:15:21Z",
-      "allNineObservedOpen": true,
+      "generatedAt": "2026-12-21T16:40:42Z",
+      "allNineObservedOpen": false,
       "states": {
-        "132": "OPEN",
-        "105": "OPEN",
-        "136": "OPEN",
-        "72": "OPEN",
-        "114": "OPEN",
-        "55": "OPEN",
-        "42": "OPEN",
-        "44": "OPEN",
-        "77": "OPEN"
+        "42": "CLOSED",
+        "44": "CLOSED",
+        "55": "CLOSED",
+        "72": "CLOSED",
+        "77": "CLOSED",
+        "105": "CLOSED",
+        "114": "CLOSED",
+        "132": "CLOSED",
+        "136": "CLOSED"
       },
-      "ctoCloseAuthorizationFound": false,
-      "note": "TERMINAL-CHAIN TRANSITION: OWNER ACCEPTANCE received verbatim 2026-12-21 08:00 PT — certification chain CLOSED, freeze TERMINATED by natural completion. Fleet broadcast: fast-follow register executable, G0 merge train preparation IN PROGRESS, orphan-PR close decision presentation to owner BEING PREPARED. Close-gate precondition chain now actively discharging: certification done, freeze done, integration-to-main convergence (G0 train) in preparation, owner decision pending presentation. All nine adjudicated CLOSE-AS-SUPERSEDED since 12-17. Gate remains PREPARED_NOT_AUTHORIZED until owner decision + convergence. PAT delta 215 conformant."
+      "ctoCloseAuthorizationFound": true,
+      "terminalEvent": {
+        "event": "ORPHAN-CLOSE EXECUTED 2026-12-21T16:20:58Z-16:21:14Z",
+        "executor": "devin-ai-integration[bot] (operator per owner decision)",
+        "authority": "owner decision 2026-12-21, cited verbatim in each close comment",
+        "closeWindowSeconds": 16,
+        "allMergedFalse": true,
+        "closeCommentFirst": true,
+        "uniformComment": "Closed unmerged per owner decision 2026-12-21: pre-consolidation lane superseded by the certified integration branch (cc2577f8, owner-accepted). Anything still valuable will be re-proposed as a focused post-merge PR against the consolidated baseline.",
+        "closeTimes": {
+          "42": "16:20:58Z",
+          "44": "16:21:00Z",
+          "55": "16:21:02Z",
+          "72": "16:21:04Z",
+          "77": "16:21:06Z",
+          "105": "16:21:08Z",
+          "114": "16:21:10Z",
+          "132": "16:21:12Z",
+          "136": "16:21:14Z"
+        },
+        "branchesRetained": "spot-verified: devin/phase12-release-audit (#42 head) EXISTS post-close — no branch deletion",
+        "executedByThisLane": false,
+        "witnessNote": "This lane witnessed but did not execute the closes. Execution conformance verified: comment-first-then-close ordering confirmed per-PR (comment timestamps precede close events by 1-2 seconds), merged:false for all nine (close-as-unmerged), branches retained. The owner decision discharged the gate the packet was prepared for."
+      },
+      "note": "TERMINAL EVENT: all nine orphan PRs closed as unmerged in a 16-second batch window per owner decision 2026-12-21, 21 minutes after owner acceptance of the certification record. Mission terminal state reached. Gate discharged."
     }
   },
   "humanApprovalMergeCheck": {
