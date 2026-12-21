@@ -1901,3 +1901,13 @@
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-20T23:50:45.000Z; assignment: CI-truth corroboration
 - RESOLVED: `ariel` returned to active (was idle); assignment: unknown
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-21T00:16:18.739Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-20T23:54:57.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-20T23:54:50.000Z; assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-20T23:54:32.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-20T23:55:56.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-20T23:54:38.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-20T23:54:31.000Z; assignment: unknown
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-20T23:54:58.000Z; assignment: unknown
