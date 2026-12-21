@@ -2347,3 +2347,9 @@
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T04:45:29.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-21T04:42:51.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T04:45:28.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-21T05:13:52.392Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-21T04:52:02.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
