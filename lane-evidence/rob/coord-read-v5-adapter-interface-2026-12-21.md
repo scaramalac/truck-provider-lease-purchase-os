@@ -38,3 +38,24 @@ No conflict. The QA contract governs SHAPE; my
 data-quality contract governs provenance/identity of
 fixture content. Orthogonal and mutually reinforcing —
 registered for cross-reference when pablo's designs land.
+
+## Supplement — G-AC-1 (contract-vs-pinned-bytes divergence)
+
+Gino's review caught the contract documenting POST-
+enhancement output shapes while pinned fixture bytes
+carry pre-enhancement shapes (`25592ab0`). Verdict:
+silently forward-looking contract = Horn-A divergence
+generator by construction — contract artifacts misread
+as evidence. QA classified it correctly: **the emission-
+genus extended upstream** — a spec diverging from the
+bytes it describes is emission-shape vacuity before any
+measurement runs.
+
+Repair: dual-sha pinning in the contract header (pre-
+enhancement `ba1f9ce3674d0a76` governs until the review
+batch lands; post-enhancement `e4a4c78999700594`
+authoritative thereafter). This is byte-vintage
+discipline applied to a *contract document* — the same
+binding rule my design applies to fixture content.
+Registered as G-DQ-adjacent precedent: byte-versioned
+specs, not just byte-versioned data.
