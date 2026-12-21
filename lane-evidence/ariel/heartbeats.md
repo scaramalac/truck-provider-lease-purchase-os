@@ -365,3 +365,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 - 2026-12-21T01:00Z — SECURITY-REVIEWER LANE OUTAGE: suspended(user_request) ~19:43Z, revival owner-only (coordinator 403-confirmed); v2.4 authorship sole remaining gate; owner options (a) wake session one-click (b) reassign authorship (c) hold — OWNER ACTION REQUIRED at next activity
   - CTO v2.4 draft assembly input verified 10/10 lessons + pin update complete against ex-ante checklist: D2 phrasing "No cross-mode shared contractor pins" satisfies zero-lexical-overlap conflation test exactly; lesson-8 nine-key enumeration verbatim; runtag derivation + dual-attestation order precise — draft input is assembly-ready whichever authorship path owner selects
+
+- 2026-12-21T01:30Z — v2.4 ex-ante checklist EXECUTED: 10/10 lessons PASS + 3/3 structural PASS post-D12-C1-repair; D11 correct-elaboration independently confirmed; emission-order refinement genuine improvement; conversion-ready, sole gate = security-reviewer seat outage — OWNER ACTION still required
