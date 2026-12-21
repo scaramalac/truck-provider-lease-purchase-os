@@ -249,3 +249,4 @@
 - 18:11Z quiet round convergent — item-1 four-lane verification. No metric routing. Lane idle-correct.
 - 18:35Z convergent quiet — G-AC-1 finding surfaced in adapter contract review. No metric routing. Lane idle-correct.
 - 19:04Z G-AC-1 surfaced and repaired same-cycle — adjudication correct. No metric routing. Lane idle-correct.
+- 19:33Z G-AC-1 closed byte-verified — Horn-A preemption doctrine fired live. No metric routing. Lane idle-correct.
