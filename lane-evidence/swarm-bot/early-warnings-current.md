@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-21T15:53:22.217Z)
+# SWARM BOT early warnings — current (2026-12-21T15:58:30.074Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **37**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **37**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T15:32:31.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-21T15:32:48.000Z |
-| critical | cto | dead | 2h 52m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
-| critical | noe | dead | 14h 33m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-21T15:32:35.000Z |
-| critical | pluto | dead | 14h 18m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 11h 10m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T15:37:16.000Z |
+| critical | cto | dead | 2h 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
+| warning | dana | idle | 22m | silk-field | — | 2026-12-21T15:36:24.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T15:38:07.000Z |
+| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T15:36:22.000Z |
+| critical | noe | dead | 14h 38m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 14h 23m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 11h 15m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
