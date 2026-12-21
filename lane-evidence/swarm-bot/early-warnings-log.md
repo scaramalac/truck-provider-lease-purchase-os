@@ -2570,3 +2570,8 @@
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T07:00:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-21T07:25:55.403Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-21T07:05:36.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-21T07:04:37.000Z; assignment: unknown
