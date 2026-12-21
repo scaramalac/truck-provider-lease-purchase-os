@@ -3001,3 +3001,10 @@
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T11:52:23.451Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-21T11:30:49.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-21T11:31:53.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-21T11:30:46.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
