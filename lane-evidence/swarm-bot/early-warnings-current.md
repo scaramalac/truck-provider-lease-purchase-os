@@ -1,16 +1,23 @@
-# SWARM BOT early warnings — current (2026-12-21T21:46:24.607Z)
+# SWARM BOT early warnings — current (2026-12-21T22:47:31.737Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **29**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **29**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T21:25:58.000Z |
-| warning | noe | idle | 48m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 20h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 17h 3m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | angel | idle | 27m | mildly-darkness | CI-truth corroboration | 2026-12-21T22:20:16.000Z |
+| warning | arman | idle | 26m | lovely-fruitadens | — | 2026-12-21T22:20:33.000Z |
+| warning | avatar | idle | 32m | young-peace | Merge-train regression watch | 2026-12-21T22:15:17.000Z |
+| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:24:39.000Z |
+| warning | noe | idle | 1h 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pluto | idle | 59m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | rob | idle | 33m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T22:13:51.000Z |
+| critical | security-reviewer | dead | 18h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 53m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T21:53:45.000Z |
 
 ## Freeze-window warnings
+- **critical** 371af0e landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into HEAD
+- **critical** 59ad424 landed on a frozen product surface after HARD FREEZE with no exemption channel: v5 golden-fixture batch landing — governed two-PASS review complete (arman machinery + gino oracle recomputation 46/46 cent-exact)
 - **critical** a7dc81c landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** fd2ceaa landed on a frozen product surface after HARD FREEZE with no exemption channel: Repair evidence-artifact size scan: instrument-source classification (fast-follow item 1)
 - **critical** 3d030dd landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-035 decision register row
@@ -38,5 +45,3 @@ Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **29**.
 - **critical** 939efce landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-048 final row and complete P10 queue
 - **critical** 1de0345 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-047 activation gates row
 - **critical** e02dabd landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-046 data dictionary row
-- **critical** 919f31c landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-043 regression examples row
-- **critical** 1dc0273 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-042 synthetic fleet row

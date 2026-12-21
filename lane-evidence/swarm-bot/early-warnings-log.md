@@ -3709,3 +3709,13 @@
 ## 2026-12-21T21:46:24.607Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-21T21:25:58.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+
+## 2026-12-21T22:47:31.737Z
+- WARNING: `angel` entered idle (was active), age 27m, last activity 2026-12-21T22:20:16.000Z; assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 26m, last activity 2026-12-21T22:20:33.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 32m, last activity 2026-12-21T22:15:17.000Z; assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-21T22:24:39.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pluto` entered idle (was dead), age 59m, last activity 2026-12-21T21:48:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `rob` entered idle (was active), age 33m, last activity 2026-12-21T22:13:51.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 53m, last activity 2026-12-21T21:53:45.000Z; assignment: Independent wave verification; note stale heavy-green caveat
