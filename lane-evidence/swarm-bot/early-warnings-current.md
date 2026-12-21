@@ -1,15 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-21T09:52:15.383Z)
+# SWARM BOT early warnings — current (2026-12-21T09:57:49.755Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **41**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **41**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-21T09:29:51.000Z |
-| critical | noe | dead | 8h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 8h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T09:29:39.000Z |
-| critical | security-reviewer | dead | 5h 9m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T09:29:57.000Z |
+| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T09:35:51.000Z |
+| critical | noe | dead | 8h 38m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 8h 22m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 5h 14m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-21T09:37:34.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
