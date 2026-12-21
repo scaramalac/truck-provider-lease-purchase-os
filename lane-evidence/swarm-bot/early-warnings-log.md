@@ -2857,3 +2857,11 @@
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-21T09:55:51.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-21T10:23:33.179Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-21T10:02:51.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-21T10:02:28.000Z; assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-21T10:01:48.000Z; assignment: unknown
