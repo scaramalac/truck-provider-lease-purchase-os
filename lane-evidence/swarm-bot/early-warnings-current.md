@@ -1,13 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-21T14:40:00.379Z)
+# SWARM BOT early warnings — current (2026-12-21T14:45:08.729Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **38**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **38**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
-| critical | noe | dead | 13h 20m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 13h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 9h 57m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T14:21:54.000Z |
+| warning | cto | idle | 1h 44m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
+| critical | noe | dead | 13h 25m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pablo | idle | 23m | repeated-petalite | — | 2026-12-21T14:21:58.000Z |
+| critical | pluto | dead | 13h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 10h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
