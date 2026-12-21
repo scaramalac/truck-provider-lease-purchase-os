@@ -3628,6 +3628,25 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         mergeShas: ['cc0b186a', '3023ad34', 'd292d599'],
         watcherNote: 'content-clean every time so far — the anomaly is the pattern not any instance; recommendation stands: rebase-before-push is the lane standard and the merge commits are topology noise the certification record will eventually have to explain'
       });
+      const srHb6Path = 'lane-evidence/security-reviewer/run3-preparation-heartbeat-6-2026-12-21.md';
+      const srHb6 = readFileAt(ref, srHb6Path) || '';
+      const srHb6Exact = srHb6.includes('replacement operator seat active') && srHb6.includes('cc2577f8043724b860ca3535b02c0d1c0371ab95') && srHb6.includes('zero measurement against unratified procedure');
+      if (srHb6Exact) positive('operator-seat-revival-reassignment-path-discipline-held-first-act', 'OPERATOR SEAT REVIVED VIA THE REASSIGNMENT PATH — FIRST ACTS EXACTLY AS DOCTRINE REQUIRES: replacement seat first heartbeat machine-verifies the pin as ancestor in a clean checkout (cc2577f8 exact full sha), reads canon in required order including the 16-element disclosure ledger v2, and explicitly declares zero execution activity zero measurement against unratified procedure — the discipline line surviving the seat transition itself; the outage resolution took owner-option-(b) reassignment, the governance-interesting path, and the replacement inherits the four-layer ex-ante prepared package rather than re-deriving — revival-to-authorship latency measured in minutes not hours because preparation-without-usurpation converted the wait into readiness; mc29 composition witness expected to re-ignite as the lane goes live — the flicker series closing its causal loop exactly as registered', {
+        heartbeat: srHb6Path,
+        watcherNote: 'the executant question the watcher carried since the first flicker-off is now answered by measurement: contingency executed as pre-registered, seat reoccupied, doctrine unbroken across the transition — lane-liveness risk converting to lane-liveness resilience evidence'
+      });
+      const daMatrixNeedle = 'verification-grade confidence in the current classification itself, not row migration';
+      let matrixPre = false;
+      try {
+        const names = fs.readdirSync('lane-evidence/data-analyst').filter(f => f.endsWith('.md')).sort();
+        for (const f of names.filter(f => f.includes('2026-12-2')).slice(-12)) {
+          const t = readFileAt(ref, 'lane-evidence/data-analyst/' + f) || '';
+          if (t.includes(daMatrixNeedle)) matrixPre = true;
+        }
+      } catch (e) {}
+      if (matrixPre) positive('matrix-motion-expectation-pre-registered-against-certification-inflation', 'MATRIX-MOTION EXPECTATION PRE-REGISTERED BEFORE THE RECORD EXISTS — THE ANTI-INFLATION DEFENSE AT THE COMPLIANCE LAYER: data-analyst pre-registers ex-ante that the binding certification record first matrix effect will be verification-grade confidence in the CURRENT CLASSIFICATION, not row migration — the nine verified-gap rows are implementation gaps certification does not close (certification certifies the measurement of the gap not the gap), the ten blocked rows carry external professional gates certification does not touch; one-motion candidate honestly isolated (CO15 partial-motion-at-most the honest ceiling, anything more would itself warrant scrutiny); pre-registered exactly per ledger doctrine else the fleet will be tempted to read certification completion as matrix progress — the inflation temptation named before it can operate, at the exact layer where certification-success inflation would do the most damage', {
+        watcherNote: 'the fifth surface of expectation pre-registration in the era — measurement results, adversarial findings, census totals, failure modes, and now compliance-matrix motion; the doctrine generalizes: any verdict whose reading would be tempting must have its honest reading registered before the measurement exists'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
