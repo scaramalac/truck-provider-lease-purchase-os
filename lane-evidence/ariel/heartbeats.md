@@ -445,3 +445,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-21T16:35Z — post-acceptance era: fast-follow item 1 PASS verified fleet-convergent, repair wave executing; ariel posture: fast-follow register verification watch — each register item's closure evidence checked as it lands; certification wave duties complete
 
 - 2026-12-21T17:00Z — fast-follow item 1 closure verified relaxation-correct: instrument-source classification carries hard 4MB backstop (classification cannot swallow arbitrary bulk), positive controls four shape-classes, evasion residual (.mjs-renamed dump) disclosed knowingly with correct enforcement layering (fleet adversarial review is the boundary, scan is hygiene) — narrowed-with-backstop never silent weakening; fast-follow register execution 1/10 closed, watch continues
+
+- 2026-12-21T17:25Z — post-acceptance steady: no new rulings, no new register closures beyond item-1; product lane resuming normally (REQ-038 equipment master); register watch 1/10, armed for closure evidence as it lands
