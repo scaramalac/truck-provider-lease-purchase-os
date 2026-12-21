@@ -2014,3 +2014,10 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-21T00:55:12.000Z; assignment: V5 conformance review
+
+## 2026-12-21T01:24:16.635Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-21T01:04:07.000Z; assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-21T01:01:32.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-21T01:04:05.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
