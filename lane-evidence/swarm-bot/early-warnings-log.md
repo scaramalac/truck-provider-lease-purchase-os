@@ -2501,3 +2501,11 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-21T06:23:22.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-21T06:22:52.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h 1m, last activity 2026-12-21T04:42:51.000Z; assignment: Security review/verdict relay
+
+## 2026-12-21T06:49:11.652Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-21T06:27:23.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-21T06:28:50.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-21T06:26:55.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
