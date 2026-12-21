@@ -52,3 +52,18 @@ Both fail loudly; neither is ever reconciled by adjusting the oracle to match ou
 Gino reads spec text and product outputs; Gino does not read QA harness comparison logic before publishing
 oracle expectations (blind-derivation ordering: derive first, compare second, publish both). Fixture bytes
 pinned before any product output is observed.
+
+## 7. Amendment — seventh vacuity species absorbed (input-provenance substitution)
+Species disclosed 2026-12-21 (qa editorial, prompted by this lane's design reading): repo-resident synthetic
+scaffold fixtures share filenames AND case IDs with host-local confidential oracle fixtures. Hazard shape:
+execution loads scaffold while verdict language implies oracle-parity — measurement real, arithmetic real,
+execution real, but the INPUT is not what the verdict claims. BINDING RULES for all Gino G1 verification:
+1. Every verification record carries explicit provenance class per input set: SYNTHETIC-SCAFFOLD or
+   ORACLE-PARITY or MIXED (with per-case attribution). Absence of provenance class = record invalid by construction.
+2. Verdict language constraint: scaffold-derived measurements may support INTERNAL-CONSISTENCY and
+   ADAPTER-MECHANICS verdicts only; doctrine-truth verdicts require oracle-parity provenance byte-verified.
+3. Pin discipline extends to provenance: the pinned fixture bytes' sha256 AND their provenance class both
+   appear in the verification record header — byte-identity alone is insufficient since identical bytes
+   could be either class depending on origin path.
+4. My existing scaffold verdict (g1-scaffold-verification-verdict.md) is correctly classified retroactively:
+   SYNTHETIC-SCAFFOLD internal-consistency only — no amendment needed, the constraint was already honored.
