@@ -213,3 +213,5 @@
 - 06:16Z recursive non-vacuity CONFIRMED — instruments satisfiable, awaiting execution GO. No metric routing. Lane idle-correct.
 - 06:16Z quiet cycle — awaiting execution GO. No metric routing. Lane idle-correct.
 - 06:39Z attempt-1 VOID fail-closed fired as designed — attempt-2 EXECUTING. No metric routing. Lane idle-correct.
+- 07:04Z attempt-2 executed overlay adjudication pending — attempt-3 binding launched contemporaneous witness orchestration. No metric routing. Lane idle-correct.
+- 07:27Z attempt-3 complete — 20 findings 5 families enumerated for adjudication, honest failure surface. No metric routing. Lane idle-correct.
