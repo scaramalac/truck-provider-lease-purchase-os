@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-21T15:11:36.459Z)
+# SWARM BOT early warnings — current (2026-12-21T15:16:44.685Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **38**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **37**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T14:49:03.000Z |
-| critical | cto | dead | 2h 10m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
-| warning | dana | idle | 22m | silk-field | — | 2026-12-21T14:49:28.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T14:48:53.000Z |
-| critical | noe | dead | 13h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 13h 36m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 10h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-21T14:55:59.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-21T14:56:00.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-21T14:56:16.000Z |
+| critical | cto | dead | 2h 16m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
+| critical | noe | dead | 13h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 13h 41m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T14:56:37.000Z |
+| critical | security-reviewer | dead | 10h 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -51,4 +52,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **38**.
 - **critical** 0ba1cf0 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-027 adjudication deduplication row
 - **critical** 4e07225 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-026 confidence coverage row
 - **critical** df1b16b landed on a frozen product surface after HARD FREEZE with no exemption channel: test: constrain purchase-payment fixture to EG-provisioned orgs (third floor repair)
-- **critical** 994b1e4 landed on a frozen product surface after HARD FREEZE with no exemption channel: test: reanchor audit-inventory ratchet lines post-batch (second escape)
