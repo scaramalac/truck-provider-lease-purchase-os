@@ -2361,3 +2361,11 @@
 - INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-21T05:02:51.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-21T05:02:51.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T05:03:35.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-21T05:29:25.486Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-21T05:09:25.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-21T05:09:02.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-21T05:07:34.000Z; assignment: unknown
