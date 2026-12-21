@@ -1,15 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-21T19:11:08.723Z)
+# SWARM BOT early warnings — current (2026-12-21T19:17:35.151Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **33**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **33**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-21T18:50:31.000Z |
-| critical | cto | dead | 3h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T16:08:53.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-21T18:50:54.000Z |
-| critical | noe | dead | 17h 51m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 17h 35m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 14h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-21T18:54:49.000Z |
+| critical | cto | dead | 3h 8m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T16:08:53.000Z |
+| warning | latency-optimizer | idle | 23m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T18:53:39.000Z |
+| critical | noe | dead | 17h 58m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 17h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T18:56:07.000Z |
+| critical | security-reviewer | dead | 14h 34m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
