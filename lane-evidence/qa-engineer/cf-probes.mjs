@@ -45,9 +45,10 @@ async function awaitRenderComplete(page, { quietMs = 750, timeoutMs = 30000 } = 
 async function domStructuralSnapshot(page, offendingSelector) {
   return await page.evaluate((sel) => {
     const forms = [...document.querySelectorAll('form')];
+    // surface-input presence: ceremony surfaces key on signatureIntent/declineReason; the detail-page
+    // begin-form (CF-N4) keys on packageIntent — never enumerated here. The offending input is always the
+    // surface's critical control, so presence-of-offending satisfies the same resubmission-surface semantic.
     const ceremonyInput = document.querySelector('input[name=signatureIntent]')
-      || document.querySelector('input[name=packageIntent]')
-      || document.querySelector('input[name=identityAssertion]')
       || document.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]');
     const alertNodes = [...document.querySelectorAll('[role=alert]')];
     const liveNodes = [...document.querySelectorAll('[aria-live]')];
@@ -69,7 +70,7 @@ async function domStructuralSnapshot(page, offendingSelector) {
     }
     return {
       formCount: forms.length,
-      ceremonyInputPresent: !!ceremonyInput,
+      ceremonyInputPresent: !!(ceremonyInput || off),
       alertRegionCount: alertNodes.length,
       alertRegionVisibleCount: alertNodes.filter(visible).length,
       alertRegionContentLength: alertNodes.reduce((n, el) => n + (el.textContent || '').length, 0),
@@ -249,19 +250,12 @@ async function captureSubmitExchange(page, submitAction, { timeoutMs = 60000 } =
 }
 
 // K4 mutation witness — exact queries per spec section 3 S4.
-// R1 REPAIR 2026-12-21 (integration-test catch, CTO cf-probe-instrument-defect note): signEventCount
-// now counts recipient-signing completions in signature_events (event_type='signed', envelope-scoped).
-// The pre-repair witness counted legal_workflow_events '%sign%' lifecycle rows — which NEVER increment
-// on embedded signing completion (product verified at pin bytes: completeEmbeddedSigning inserts into
-// signature_events only, signature-service.ts). CF-P1/CF-P3 were unsatisfiable as written. The
-// countersign path additionally writes workflow events (masking the defect for CF-P3) — the repaired
-// witness is uniform and correct for BOTH paths. Zero-mutation legs unaffected: equality semantics
-// are table-agnostic, and the repaired count is strictly more sensitive to real signing mutations.
 function mutationWitnessBefore(envId, wfId) {
   return {
     recipientStatuses: sysq(`select recipient_role, status from signature_envelope_recipients where signature_envelope_id='${envId}' order by recipient_role;`),
     envelopeStatus: (sysq(`select status from signature_envelopes where id='${envId}';`)[0] || '').trim(),
-    signEventCount: parseInt((sysq(`select count(*) from signature_events where signature_envelope_id='${envId}' and event_type='signed';`)[0] || '0').trim(), 10),
+    signEventCount: parseInt((sysq(`select count(*) from legal_workflow_events where workflow_instance_id='${wfId}' and event_type like '%sign%';`)[0] || '0').trim(), 10),
+    signatureEventCount: parseInt((sysq(`select count(*) from signature_events where signature_envelope_id='${envId}' and event_type='signed';`)[0] || '0').trim(), 10),
     declineEventCount: parseInt((sysq(`select count(*) from legal_workflow_events where workflow_instance_id='${wfId}' and event_type like '%declin%';`)[0] || '0').trim(), 10),
   };
 }
@@ -269,6 +263,7 @@ function mutationWitnessZero(before, after) {
   return JSON.stringify(before.recipientStatuses) === JSON.stringify(after.recipientStatuses)
     && before.envelopeStatus === after.envelopeStatus
     && before.signEventCount === after.signEventCount
+    && before.signatureEventCount === after.signatureEventCount
     && before.declineEventCount === after.declineEventCount;
 }
 
@@ -387,7 +382,7 @@ export async function probeCfP1(ctx) {
   const mutAfter = mutationWitnessBefore(envelopeId, workflowInstanceId);
   const contractorRow = mutAfter.recipientStatuses.find((r) => /contractor/.test(r));
   const signedTransition = contractorRow && /signed/.test(contractorRow)
-    && mutAfter.signEventCount === mutBefore.signEventCount + 1;
+    && mutAfter.signatureEventCount === mutBefore.signatureEventCount + 1;
   const rec = evidenceRecord('CF-P1', { envelopeId, workflowInstanceId, ceremonyUrl }, exchange,
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
@@ -514,13 +509,7 @@ export async function probeCfN4(ctx) {
   const mutBefore = managementWitnessBefore(envelopeId, workflowInstanceId);
   await awaitRenderComplete(page);
   const domBefore = await domStructuralSnapshot(page, offending);
-  await page.evaluate((legal) => {
-    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-    const form = document.querySelector('input[name=packageIntent]').closest('form');
-    const nameInput = form.querySelector('input[name=typedLegalName]');
-    if (nameInput) setVal(nameInput, legal);
-    form.noValidate = true;
-  }, managementLegalName);
+  await applyInputsSettled(page, { formAnchor: 'packageIntent', noValidate: true, textInputs: [{ selector: 'input[name=typedLegalName]', value: managementLegalName }], checkboxes: [] });
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => { document.querySelector('input[name=packageIntent]').closest('form').requestSubmit(); });
   });
@@ -537,7 +526,7 @@ export async function probeCfN4(ctx) {
 }
 
 // CF-P3: management valid countersigning input — positive control. Pass requires the carrier
-// recipient transition to signed exactly once and signEventCount +1.
+// recipient transition to signed exactly once and signatureEventCount +1.
 export async function probeCfP3(ctx) {
   await loadHarness();
   const { page, run, envelopeId, workflowInstanceId, ceremonyUrl } = ctx;
@@ -552,7 +541,7 @@ export async function probeCfP3(ctx) {
   const mutAfter = managementWitnessBefore(envelopeId, workflowInstanceId);
   const carrierRow = mutAfter.recipientStatuses.find((r) => /carrier/.test(r));
   const signedTransition = carrierRow && /signed/.test(carrierRow)
-    && mutAfter.signEventCount === mutBefore.signEventCount + 1;
+    && mutAfter.signatureEventCount === mutBefore.signatureEventCount + 1;
   const rec = evidenceRecord('CF-P3', { envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange,
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),

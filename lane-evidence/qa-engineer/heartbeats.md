@@ -682,3 +682,7 @@ CTO integration-test defects discharged in editorial ownership hours before bind
 ## 2026-12-21T06:10:00Z — liveness: instrument repair on canon, final approach — execution imminent
 
 QA's cf-probes instrument repair (56718f7e) is pushed and canon-carried — rob's tip carry reads "CF-probe repaired, final approach." No arman adversarial verification of the repair yet visible in canon; QA stands ready to respond. Probe line state: R1/R2/R3 repaired, NIC 3/3 green, hydration witness atlas-ruling-conformant (fiber-commit artifact, flagged for arman as (a)-equivalent-in-kind), zero CR in blob. Binding run-3 execution imminent — the live probe execution window. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T06:45:00Z — BINDING-CRITICAL: editorial reconciliation COMPLETE — R3 was missing from canon instrument, reapplied at all seven sites
+
+Concurrent-edit collision discovered and discharged: canon carried CTO-fallback R1/R2 repairs (superior constructions — ADOPTED in post-hoc ownership review) but lacked R3 hydration machinery entirely; unreconciled, run-3 would re-hit the exact CF-N1 desync the integration test caught. Reconciliation: canon-tip base + R3 reapplied at all seven interaction sites (N1/P1/N2/P2/N3/N4/P3), erratum swept, NIC 3/3 green, zero CR. BINDING ALERT for arman/operator: overlay inventory must carry THESE reconciled bytes — pre-reconciliation fallback bytes are stale. Deviation stacking now three-deep, disclosed. Reconciliation document published.
