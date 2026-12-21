@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-21T01:35:40.283Z)
+# SWARM BOT early warnings — current (2026-12-21T01:40:57.555Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **38**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **38**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T01:15:16.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T01:14:29.000Z |
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T01:15:32.000Z |
-| warning | cto | idle | 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
-| critical | security-reviewer | dead | 6h 37m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | cto | idle | 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-21T01:18:59.000Z |
+| warning | noe | idle | 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | security-reviewer | dead | 6h 42m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

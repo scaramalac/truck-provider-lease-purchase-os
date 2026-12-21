@@ -2037,3 +2037,10 @@
 - RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T01:40:57.555Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-21T01:18:59.000Z; assignment: unknown
+- WARNING: `noe` entered idle (was active), age 21m, last activity 2026-12-21T01:19:34.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
