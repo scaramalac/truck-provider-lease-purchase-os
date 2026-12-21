@@ -46,7 +46,6 @@ const tag = Math.random().toString(16).slice(2, 10);
 const ZERO_UUID = '00000000-0000-0000-0000-000000000000';
 let organizationId = '';
 let sessionToken = '';
-let controlId = '';
 
 async function createSessionUser(db: PoolClient, permissions: string[]) {
   const roleCode = `stage_val2_${tag}`.slice(0, 60);
@@ -79,8 +78,6 @@ describe('validation guards — tier 1+2 sweep across files', () => {
         'contractor.onboarding.manage', 'launch_gate.approve_legal', 'documents.write',
         'performance.coach', 'performance.read_self', 'escrow.reconcile', 'escrow.post_draft', 'escrow.approve_disbursement'
       ]);
-      const control = await db.query<{ id: string }>(`select id from governance_controls where organization_id=$1 limit 1`, [organizationId]);
-      controlId = control.rows[0]?.id ?? '';
     });
     sessionState.token = sessionToken;
     expect(sessionToken).toBeTruthy();

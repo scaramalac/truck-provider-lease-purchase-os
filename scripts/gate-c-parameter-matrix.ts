@@ -233,8 +233,8 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     bodySha256: '771af898076b13b5e234c32e3d6f9696b9c81e467b965a2e8eee925c6a69f74c',
     approvedCallSites: [
       { line: 74, enclosingFunction: null },
-      { line: 122, enclosingFunction: null },
-      { line: 161, enclosingFunction: null }
+      { line: 114, enclosingFunction: null },
+      { line: 149, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['company_owner'],
@@ -284,7 +284,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createSessionUser',
     bodySha256: '39a7f7c4f648487678ca70c4108566f3438566a9d612509f142f6e8901ce0b2f',
     approvedCallSites: [
-      { line: 77, enclosingFunction: null }
+      { line: 76, enclosingFunction: null }
     ],
     securityParameters: {
       permissionLiterals: [
