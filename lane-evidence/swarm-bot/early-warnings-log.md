@@ -3322,3 +3322,13 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-21T14:56:37.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-21T15:21:53.282Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-21T14:59:28.000Z; assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-21T15:00:21.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T14:59:38.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-21T14:59:54.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

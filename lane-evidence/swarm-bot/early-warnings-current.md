@@ -1,20 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-21T15:16:44.685Z)
+# SWARM BOT early warnings — current (2026-12-21T15:21:53.282Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **37**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **38**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-21T14:55:59.000Z |
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-21T14:56:00.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-21T14:56:16.000Z |
-| critical | cto | dead | 2h 16m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
-| critical | noe | dead | 13h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 13h 41m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T14:56:37.000Z |
-| critical | security-reviewer | dead | 10h 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-21T14:59:28.000Z |
+| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T15:00:21.000Z |
+| critical | cto | dead | 2h 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
+| critical | noe | dead | 14h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 13h 46m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T14:59:38.000Z |
+| critical | security-reviewer | dead | 10h 39m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T14:59:54.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 4cc1338 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-034 legal package row
 - **critical** e88d81a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-033 TOTP org accessibility row
 - **critical** 8d0988b landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion
 - **critical** 82e3a3f landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-030 real PostgreSQL validation row
