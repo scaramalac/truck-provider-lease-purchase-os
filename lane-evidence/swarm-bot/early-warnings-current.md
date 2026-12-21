@@ -1,12 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-21T07:31:03.032Z)
+# SWARM BOT early warnings — current (2026-12-21T07:36:11.092Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **35**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **35**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 6h 11m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 5h 55m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 2h 48m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-21T07:15:53.000Z |
+| critical | noe | dead | 6h 16m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 6h 1m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T07:16:10.000Z |
+| critical | security-reviewer | dead | 2h 53m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

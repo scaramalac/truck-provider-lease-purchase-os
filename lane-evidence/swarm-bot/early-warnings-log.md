@@ -2579,3 +2579,7 @@
 ## 2026-12-21T07:31:03.032Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T07:36:11.092Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-21T07:15:53.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-21T07:16:10.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
