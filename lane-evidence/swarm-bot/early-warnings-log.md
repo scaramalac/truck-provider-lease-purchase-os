@@ -3520,3 +3520,14 @@
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-21T17:59:38.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T17:59:08.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T17:58:25.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T18:27:53.337Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-21T18:07:09.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-21T18:07:36.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-21T18:07:14.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-21T18:07:35.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
