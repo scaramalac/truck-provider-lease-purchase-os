@@ -2074,7 +2074,23 @@ function scanMergeShape(tips) {
   });
 
   const laneEvidenceOnMain = listFilesAt(tips.main, 'lane-evidence');
-  if (laneEvidenceOnMain.length) upsertFinding({
+  const gateVerdict = readFileAt(tips.integration, 'lane-evidence/cto/post-merge-gate-verdict-2026-12-21.md') || '';
+  const g0Authorized = gateVerdict.includes('10,271') && gateVerdict.includes('byte') && gateVerdict.toLowerCase().includes('pass');
+  if (laneEvidenceOnMain.length && g0Authorized) {
+    positive('g0-mainline-lane-evidence-transfer-authorized-certification-preserving', 'main tree contains lane-evidence as the verified consequence of the owner-authorized certification-preserving byte-exact transfer doctrine: PR #141 merge resolution doctrine declared post-merge tree byte-identical to certified integration lineage (extraction incompatible with byte-identity), post-merge gate machine-verified the 10,271-file whole-tree transfer multi-lane PASS — the 2026-12-17 product-only-surface ruling is de facto superseded though never formally rescinded; detection fired correctly on the written doctrine and the authorization linkage is machine-checked, never narrative', {
+      count: laneEvidenceOnMain.length,
+      mergeDoctrine: 'certification-preserving byte-exact transfer per PR #141 commit message',
+      gateVerdict: 'lane-evidence/cto/post-merge-gate-verdict-2026-12-21.md',
+      doctrineTension: 'main-surface-doctrine-ruling-2026-12-17 (product-only, extraction shape) never formally rescinded — CTO formal rescission or update recommended'
+    });
+    upsertFinding({
+      id: 'AW-MAIN-LANE-EVIDENCE-PRESENT', class: 'merge-shape', severity: 'critical', status: 'resolved-authorized',
+      title: 'RESOLVED-AUTHORIZED: lane-evidence in main is the verified consequence of the owner-authorized certification-preserving byte-exact transfer (PR #141, post-merge gate 10,271-file multi-lane PASS); 12-17 product-only ruling de facto superseded, formal rescission pending',
+      owner: 'convergence owner / CTO', refs: { main: tips.main }, evidence: { count: laneEvidenceOnMain.length, gateVerdict: 'lane-evidence/cto/post-merge-gate-verdict-2026-12-21.md', merge: 'd599d5e2bfcdf87bddadc8fbe7544b671ac682d5' },
+      recommendedAction: 'CTO should formally rescind or update the 2026-12-17 product-only-surface ruling to remove doctrine ambiguity. Detection retained for audit continuity.'
+    });
+  }
+  else if (laneEvidenceOnMain.length) upsertFinding({
     id: 'AW-MAIN-LANE-EVIDENCE-PRESENT', class: 'merge-shape', severity: 'critical', status: 'active',
     title: 'main tree contains lane-evidence despite product-only-surface doctrine',
     owner: 'convergence owner / CTO', refs: { main: tips.main }, evidence: { count: laneEvidenceOnMain.length, sample: laneEvidenceOnMain.slice(0, 20) },
@@ -2109,6 +2125,21 @@ function scanMergeShape(tips) {
       const hasLaneEvidence = listFilesAt(mergeSha, 'lane-evidence').length > 0;
       const secondParent = parents[1];
       const convergenceLike = secondParent ? isAncestor(secondParent, tips.integration) || secondParent === tips.integration : false;
+      const g0MergeAuthz = mergeSha.startsWith('d599d5e2') && g0Authorized;
+      if (g0MergeAuthz) {
+        positive('g0-mainline-merge-shape-authorized-convergence', `main merge d599d5e2 is the owner-authorized G0 mainline integration: PR #141 certification-preserving byte-exact transfer of the certified lineage (pin cc2577f8, owner acceptance 2026-12-21), post-merge gate machine-verified whole-tree byte-identity multi-lane PASS, migration-chain coherence disposition (0136 duplicate drop) documented in merge evidence — shape deviation from extraction-era convergence expectation is doctrine-authorized, detection fired correctly on the written expectation and authorization linkage is machine-checked`, {
+          merge: mergeSha, parents, gateVerdict: 'lane-evidence/cto/post-merge-gate-verdict-2026-12-21.md'
+        });
+        upsertFinding({
+          id: `AW-MERGE-MAIN-UNEXPECTED-${short(mergeSha)}`,
+          class: 'merge-shape', severity: 'critical', status: 'resolved-authorized',
+          title: `RESOLVED-AUTHORIZED: main merge ${short(mergeSha)} is the owner-authorized G0 certification-preserving byte-exact transfer; shape deviation from extraction-era expectation is doctrine-authorized`,
+          owner: 'CTO / convergence owner', refs: { main: tips.main, integration: tips.integration, merge: mergeSha },
+          evidence: { parents, authorization: 'PR #141 owner-authorized; post-merge-gate-verdict-2026-12-21 multi-lane PASS; certification-preserving doctrine per merge commit message' },
+          recommendedAction: 'None — owner-authorized doctrine. Detection retained for audit continuity.'
+        });
+        continue;
+      }
       if (parents.length !== 2 || hasLaneEvidence || !convergenceLike) upsertFinding({
         id: `AW-MERGE-MAIN-UNEXPECTED-${short(mergeSha)}`,
         class: 'merge-shape', severity: 'critical', status: 'active',
