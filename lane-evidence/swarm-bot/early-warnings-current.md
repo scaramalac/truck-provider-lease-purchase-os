@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-21T07:51:34.573Z)
+# SWARM BOT early warnings — current (2026-12-21T07:56:42.613Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **36**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **36**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 6h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 6h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T07:30:54.000Z |
-| critical | security-reviewer | dead | 3h 8m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T07:30:58.000Z |
+| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-21T07:36:19.000Z |
+| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T07:35:09.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-21T07:34:09.000Z |
+| critical | noe | dead | 6h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 6h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-21T07:35:04.000Z |
+| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T07:34:01.000Z |
+| critical | security-reviewer | dead | 3h 13m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
