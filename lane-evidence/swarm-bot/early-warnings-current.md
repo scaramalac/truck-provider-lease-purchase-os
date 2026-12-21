@@ -1,19 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-21T06:54:20.381Z)
+# SWARM BOT early warnings — current (2026-12-21T06:59:28.360Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **35**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **35**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T06:34:08.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-21T06:33:13.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-21T06:33:50.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T06:34:06.000Z |
-| critical | noe | dead | 5h 34m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-21T06:34:01.000Z |
-| critical | pluto | dead | 5h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 2h 11m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T06:36:30.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T06:36:44.000Z |
+| critical | noe | dead | 5h 39m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 5h 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | release-tester | idle | 23m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-21T06:36:14.000Z |
+| critical | security-reviewer | dead | 2h 16m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | space | idle | 24m | vanilla-router | — | 2026-12-21T06:34:59.000Z |
+| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T06:37:08.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T06:33:33.000Z |
 
 ## Freeze-window warnings
 - **critical** fc77be1 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-012 integration idempotency row
