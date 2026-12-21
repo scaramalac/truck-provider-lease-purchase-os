@@ -2468,3 +2468,11 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-21T06:07:15.000Z; assignment: unknown
+
+## 2026-12-21T06:33:32.782Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-21T06:12:40.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-21T06:12:50.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-21T06:12:23.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T06:13:07.000Z; assignment: Traceability union repair plus architecture current-state documentation
