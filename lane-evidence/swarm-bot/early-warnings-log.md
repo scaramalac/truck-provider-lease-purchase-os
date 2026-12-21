@@ -3546,3 +3546,13 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T18:45:49.588Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-21T18:24:31.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-21T18:25:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 23m, last activity 2026-12-21T18:22:33.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 24m, last activity 2026-12-21T18:21:31.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-21T18:24:43.000Z; assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-21T18:25:17.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T18:25:17.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T18:25:06.000Z; assignment: Independent wave verification; note stale heavy-green caveat
