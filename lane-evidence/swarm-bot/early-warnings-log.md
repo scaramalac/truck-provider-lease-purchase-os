@@ -3184,3 +3184,11 @@
 - WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-21T13:24:55.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T13:25:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T13:25:14.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-21T13:52:49.158Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-21T13:31:27.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
