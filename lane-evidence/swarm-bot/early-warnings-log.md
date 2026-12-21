@@ -2729,3 +2729,10 @@
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-21T08:39:07.000Z; assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T09:05:06.783Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-21T08:42:02.000Z; assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T08:42:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T08:42:40.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
