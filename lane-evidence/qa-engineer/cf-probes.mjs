@@ -289,6 +289,13 @@ function composeSVector({ exchange, before, after, mutZero, urlAfter, ceremonyRo
   return { s1, s2, s3, s4, s5, feedbackStructure: { ...fb, associationVectorPass: s3 } };
 }
 
+// Schema-completeness repair (2026-12-21, attempt-3 evidence-opacity defect): arrangement auditability
+// fields must machine-propagate into emitted evidence — disclosure completeness is a schema property, not an
+// intention property. Extend this helper as the orchestrator adds audit fields; absent fields emit null, never silent.
+function auditFields(ctx) {
+  return { consentReused: ctx && ctx.consentReused !== undefined ? ctx.consentReused : null };
+}
+
 function evidenceRecord(probeId, arrangement, exchange, before, after, mutBefore, mutAfter, urlAfter, sv, pass, shots) {
   return {
     schemaVersion: 'cf-probe-evidence/1',
@@ -336,7 +343,7 @@ export async function probeCfN1(ctx) {
   const mutZero = mutationWitnessZero(mutBefore, mutAfter);
   const sv = composeSVector({ exchange, before: domBefore, after: domAfter, mutZero, urlAfter, ceremonyRoutePattern: routePattern });
   const pass = sv.s1 && sv.s2 && sv.s3 && sv.s4 && sv.s5;
-  return evidenceRecord('CF-N1', { envelopeId, workflowInstanceId, ceremonyUrl }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
+  return evidenceRecord('CF-N1', { ...auditFields(ctx), envelopeId, workflowInstanceId, ceremonyUrl }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
 }
 
 // CF-N2: short decline reason (G10 regression). Same S-vector on the decline surface;
@@ -365,7 +372,7 @@ export async function probeCfN2(ctx) {
   const mutZero = mutationWitnessZero(mutBefore, mutAfter);
   const sv = composeSVector({ exchange, before: domBefore, after: domAfter, mutZero, urlAfter, ceremonyRoutePattern: routePattern });
   const pass = sv.s1 && sv.s2 && sv.s3 && sv.s4 && sv.s5;
-  return evidenceRecord('CF-N2', { envelopeId, workflowInstanceId, ceremonyUrl }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
+  return evidenceRecord('CF-N2', { ...auditFields(ctx), envelopeId, workflowInstanceId, ceremonyUrl }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
 }
 
 // CF-P1: valid signing input — positive control. Pass requires transition to signed exactly once.
@@ -383,7 +390,7 @@ export async function probeCfP1(ctx) {
   const contractorRow = mutAfter.recipientStatuses.find((r) => /contractor/.test(r));
   const signedTransition = contractorRow && /signed/.test(contractorRow)
     && mutAfter.signatureEventCount === mutBefore.signatureEventCount + 1;
-  const rec = evidenceRecord('CF-P1', { envelopeId, workflowInstanceId, ceremonyUrl }, exchange,
+  const rec = evidenceRecord('CF-P1', { ...auditFields(ctx), envelopeId, workflowInstanceId, ceremonyUrl }, exchange,
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
     mutBefore, mutAfter, page.url(),
@@ -410,7 +417,7 @@ export async function probeCfP2(ctx) {
   shots.push(await shot(page, run, 'cf-p2-post-submit'));
   const mutAfter = mutationWitnessBefore(envelopeId, workflowInstanceId);
   const declinedTransition = mutAfter.envelopeStatus === 'declined' && mutBefore.envelopeStatus !== 'declined';
-  const rec = evidenceRecord('CF-P2', { envelopeId, workflowInstanceId, ceremonyUrl }, exchange,
+  const rec = evidenceRecord('CF-P2', { ...auditFields(ctx), envelopeId, workflowInstanceId, ceremonyUrl }, exchange,
     await domStructuralSnapshot(page, null),
     await domStructuralSnapshot(page, null),
     mutBefore, mutAfter, page.url(),
@@ -492,7 +499,7 @@ export async function probeCfN3(ctx) {
   const mutZero = managementWitnessZero(mutBefore, mutAfter);
   const sv = composeSVector({ exchange, before: domBefore, after: domAfter, mutZero, urlAfter, ceremonyRoutePattern: MANAGEMENT_SIGN_ROUTE });
   const pass = sv.s1 && sv.s2 && sv.s3 && sv.s4 && sv.s5;
-  const rec = evidenceRecord('CF-N3', { envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
+  const rec = evidenceRecord('CF-N3', { ...auditFields(ctx), envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
   rec.mutationWitness.zeroMutation = mutZero;
   return rec;
 }
@@ -520,7 +527,7 @@ export async function probeCfN4(ctx) {
   const mutZero = managementWitnessZero(mutBefore, mutAfter);
   const sv = composeSVector({ exchange, before: domBefore, after: domAfter, mutZero, urlAfter, ceremonyRoutePattern: MANAGEMENT_DETAIL_ROUTE });
   const pass = sv.s1 && sv.s2 && sv.s3 && sv.s4 && sv.s5;
-  const rec = evidenceRecord('CF-N4', { envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
+  const rec = evidenceRecord('CF-N4', { ...auditFields(ctx), envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange, domBefore, domAfter, mutBefore, mutAfter, urlAfter, sv, pass, shots);
   rec.mutationWitness.zeroMutation = mutZero;
   return rec;
 }
@@ -542,7 +549,7 @@ export async function probeCfP3(ctx) {
   const carrierRow = mutAfter.recipientStatuses.find((r) => /carrier/.test(r));
   const signedTransition = carrierRow && /signed/.test(carrierRow)
     && mutAfter.signatureEventCount === mutBefore.signatureEventCount + 1;
-  const rec = evidenceRecord('CF-P3', { envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange,
+  const rec = evidenceRecord('CF-P3', { ...auditFields(ctx), envelopeId, workflowInstanceId, ceremonyUrl, actor: 'management' }, exchange,
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
     await domStructuralSnapshot(page, 'input[name=signatureIntent]'),
     mutBefore, mutAfter, page.url(),
