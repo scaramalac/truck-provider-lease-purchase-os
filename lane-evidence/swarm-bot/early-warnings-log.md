@@ -3457,3 +3457,17 @@
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-21T16:23:59.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-21T16:23:49.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T16:50:49.363Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-21T16:27:35.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-21T16:30:26.000Z; assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-21T16:30:19.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 23m, last activity 2026-12-21T16:26:57.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-21T16:27:23.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-21T16:26:58.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T16:30:12.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-21T16:27:47.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-21T16:27:17.000Z; assignment: Independent wave verification; note stale heavy-green caveat
