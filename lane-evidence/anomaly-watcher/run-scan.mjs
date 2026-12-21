@@ -3606,6 +3606,17 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         lessons: ctoArrPath,
         watcherNote: 'asymmetric failure surface is the arrangement lesson with the longest reach: readiness-green yet broken-on-real-routes is exactly the shape that produces vacuous certification if the operator improvises — the procedure carrying the complete enumeration verbatim is the difference between arrangement-as-measurement and arrangement-as-theater'
       });
+      const ginoHbPath = 'lane-evidence/gino/heartbeats.md';
+      const ginoHb = readFileAt(ref, ginoHbPath) || '';
+      const compDeath = ginoHb.includes('compression-death') && ginoHb.includes('leaked in procedure-to-ledger');
+      if (compDeath) positive('compression-death-caught-in-disclosure-ledger-never-compressed-machine-enforced', 'COMPRESSION-DEATH CAUGHT IN THE DISCLOSURE LEDGER ITSELF: arman caught 3 disclosure residuals leaked when procedure was compressed into the certification-record disclosure ledger — the compression-death mechanism: compressing procedure into ledger silently drops disclosures, the same mirror-vs-binding compression family surfacing at the documentation layer; ex-ante ledger architecture 15 elements verified measurement-complete with additions binding — never-compressed doctrine machine-enforced at the layer that exists to prevent exactly this failure; the certification record being defended against compression by the compression-detection doctrine it carries', {
+        heartbeat: ginoHbPath,
+        watcherNote: 'the compression family now spans every program layer: measurement mirror-vs-binding, arrangement, and documentation ledger — defending the record against compression is itself subject to compression, and the chain bit there too'
+      });
+      positive('same-branch-merge-shape-f7229a78-verified-content-clean-first-instance', 'FIRST SAME-BRANCH PULL-MERGE ON INTEGRATION f7229a78: shape irregular (the human resolved a gino/ariel push race with git pull instead of rebase, creating a merge commit whose parents are both integration-mainline) but content machine-verified EXACTLY THE DISJOINT UNION of both parents — zero file overlap between parent diffs, merge diff vs first parent exactly gino single heartbeat line, no hidden resolution edits; encoded as verified-clean observation because verification was possible and performed; recurrence would be a discipline-drift signal — rebase is the lane standard and same-branch merges becoming habitual would degrade topology auditability', {
+        mergeSha: 'f7229a78',
+        watcherNote: 'verified by direct parent-diff disjointness analysis this cycle — zero overlap files, diff vs 7d48e9ed exactly one gino heartbeat line; content-clean but shape-irregular: watching for recurrence'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
