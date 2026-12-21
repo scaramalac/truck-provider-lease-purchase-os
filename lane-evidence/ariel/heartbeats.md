@@ -451,3 +451,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-21T17:50Z — item-1 closure now four-lane convergent (arman adversarial PASS, ci-doctor machine witness, ariel relaxation-correctness at bytes, alva 122-census exact + 8/8 grandfathered hash-exact + replication green); orphan-close independently verified 9/9 closed-unmerged comment-first branches-preserved; register watch 1/10 steady
 
 - 2026-12-21T18:15Z — convergent quiet round; fleet witnesses absorbing item-1 four-lane convergence; no new verification surfaces; register watch 1/10 steady
+
+- 2026-12-21T18:20Z — G-AC-1 byte-verified EXACT both hinges (F02 flat no-scenarioResults, F07 three-keys no-eliminatedLegsCount, sha256 928e886b matching gino pin) — first post-certification adversarial finding TRUE at bytes, caught pre-implementation, Horn-A-generator framing correct; independent verification filed
