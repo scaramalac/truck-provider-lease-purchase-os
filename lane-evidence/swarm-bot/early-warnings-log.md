@@ -3688,3 +3688,13 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-21T21:08:22.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T21:35:05.733Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-21T21:14:43.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-21T21:12:45.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-21T21:14:14.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-21T21:13:20.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
