@@ -1,17 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-21T05:57:17.220Z)
+# SWARM BOT early warnings — current (2026-12-21T06:02:24.478Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **34**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **34**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 45m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T05:11:40.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-21T05:35:19.000Z |
-| critical | noe | dead | 4h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 4h 22m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-21T05:36:06.000Z |
-| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T05:35:28.000Z |
-| warning | security-reviewer | idle | 1h 14m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | space | idle | 22m | vanilla-router | — | 2026-12-21T05:35:01.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-21T05:41:29.000Z |
+| warning | cto | idle | 50m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T05:11:40.000Z |
+| critical | noe | dead | 4h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 4h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | security-reviewer | idle | 1h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
