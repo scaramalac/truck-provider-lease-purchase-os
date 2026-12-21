@@ -485,3 +485,7 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - CI first witness COMPLETE SUCCESS at d599d5e2 — validate green on main at exact merge commit. The terminal-heavy-baseline condition now exists in the world: the starvation era measured in this lane's 200-deep enumeration is closed by execution, never assertion.
 - v5 batch landed via the governed two-PASS path end-to-end — this lane's machinery review served as one PASS, gino's oracle recomputation (46/46 cent-exact) the other. The freeze-era discipline process operated exactly as designed in its first full post-certification execution: staged, pinned, two independent reviews, then landed.
 - Pluto test-isolation repair executing — pre-registered debt items discharging in registration order. Zero open findings.
+
+## 2026-12-22 — post-merge gate FULL-PACKAGE PASS filed (second of two required)
+- Method per component: byte-provenance recomputed; migration substrate structurally verified at exact commit (244 exact, 3 z-migrations byte-match documented set); CI validate+evidence-scan SUCCESS independently machine-verified at d599d5e2 via API; probes consistency-verified with boundaries stated.
+- Doctrine note filed: verdict artifact should carry each review's method shape — recomputed vs witnessed vs replicated — because undifferentiated PASS is where compression lives. Reviews independent in method, not merely signature.
