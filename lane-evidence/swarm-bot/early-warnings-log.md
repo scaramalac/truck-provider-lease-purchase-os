@@ -3799,3 +3799,14 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - CRITICAL: `pluto` entered dead (was idle), age 2h 1m, last activity 2026-12-21T21:48:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - INFO: `qa-engineer` entered idle (was active), age 25m, last activity 2026-12-21T23:24:29.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-21T23:55:39.202Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
