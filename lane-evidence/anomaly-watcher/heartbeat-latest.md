@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-21T12:15:37.591Z
-Integration: `0c28969b9a35ba2831ed738399b6e2628275c070`
+Generated: 2026-12-21T12:38:56.238Z
+Integration: `91474bf0b5c853fd9e8824322cc89809dfbd94bf`
 Main: `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
