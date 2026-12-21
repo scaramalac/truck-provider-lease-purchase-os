@@ -360,3 +360,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-20T23:45Z — certification-record disclosure ledger pre-registered ex-ante: 12 elements across product-residual/arrangement/calibration/machinery-provenance classes; compression-phrasing fails verification exactly as absence does; binding-run record verification now checklist-execution against ex-ante expectations
 
 - 2026-12-21T00:10Z — disclosure ledger v2 published: 16 elements — arman S1-S3 absorbed binding after byte-verification (syntheticOnly constant-at-164 confirmed, OB-P1 procedure-text exact), atlas P1 negative-scan sensitivity absorbed; honest accounting: two of three leaks were my own findings compressing — class killed its author first, adversarial read caught within the hour
+
+- 2026-12-21T00:35Z — v2.4 absorption verification checklist pre-registered ex-ante: 10 lessons with exact phrasing requirements + 3 structural checks (binding-language, no-regression vs v2.3 byte-diff, ratification-authority); illustrative-only phrasing fails as absence per lesson-8 enumeration standard
