@@ -2874,3 +2874,12 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-21T10:06:17.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-21T10:05:34.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T10:34:03.567Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-21T10:12:27.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-21T10:13:25.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-21T10:13:32.000Z; assignment: V5 conformance review
