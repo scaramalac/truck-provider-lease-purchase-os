@@ -3709,3 +3709,37 @@
 ## 2026-12-21T21:46:24.607Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-21T21:25:58.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+
+## 2026-12-21T22:47:31.737Z
+- WARNING: `angel` entered idle (was active), age 27m, last activity 2026-12-21T22:20:16.000Z; assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 26m, last activity 2026-12-21T22:20:33.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 32m, last activity 2026-12-21T22:15:17.000Z; assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-21T22:24:39.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pluto` entered idle (was dead), age 59m, last activity 2026-12-21T21:48:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `rob` entered idle (was active), age 33m, last activity 2026-12-21T22:13:51.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 53m, last activity 2026-12-21T21:53:45.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T22:56:09.044Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 24m, last activity 2026-12-21T22:31:13.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pablo` entered idle (was active), age 25m, last activity 2026-12-21T22:30:22.000Z; assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T23:02:33.022Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- CRITICAL: `noe` entered dead (was idle), age 2h 4m, last activity 2026-12-21T20:58:00.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T23:10:09.125Z
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-21T22:46:20.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-21T22:47:21.000Z; assignment: unknown
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-21T22:48:15.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 24m, last activity 2026-12-21T22:45:36.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-21T22:48:39.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 25m, last activity 2026-12-21T22:44:55.000Z; assignment: V5 conformance review
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-21T22:46:41.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
