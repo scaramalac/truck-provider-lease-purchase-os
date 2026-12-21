@@ -1,17 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-21T11:57:36.384Z)
+# SWARM BOT early warnings — current (2026-12-21T12:02:44.259Z)
 
 Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **44**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T11:37:00.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-21T11:37:20.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T11:37:11.000Z |
-| critical | cto | dead | 2h 16m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T09:41:12.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T11:36:23.000Z |
-| critical | noe | dead | 10h 38m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 10h 22m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 7h 14m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T11:40:35.000Z |
+| critical | cto | dead | 2h 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T09:41:12.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-21T11:41:18.000Z |
+| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T11:40:36.000Z |
+| critical | noe | dead | 10h 43m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-21T11:40:10.000Z |
+| critical | pluto | dead | 10h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 7h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
