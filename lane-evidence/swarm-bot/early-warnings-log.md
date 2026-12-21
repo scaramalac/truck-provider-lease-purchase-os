@@ -2062,3 +2062,13 @@
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T01:29:15.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T01:29:36.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T01:30:56.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-21T01:58:26.624Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-21T01:38:21.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-21T01:37:26.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pluto` entered idle (was active), age 23m, last activity 2026-12-21T01:35:11.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
