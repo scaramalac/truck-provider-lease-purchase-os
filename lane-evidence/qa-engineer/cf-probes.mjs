@@ -68,12 +68,21 @@ async function domStructuralSnapshot(page, offendingSelector) {
         adjacentFeedbackVisible = cands.some((n) => visible(n) && (n.textContent || '').length > 0);
       }
     }
+    // FEED-FORWARD CAPTURE (2026-12-21, attempt-3 adjudication gap closure): per-field aria-invalid
+    // states beyond the offending input + alert text content. Post-hoc single-vs-multi-dimension
+    // discrimination becomes machine-decidable from captured evidence even without payload bytes.
+    // Additive-only capture — verdict logic reads none of these keys.
+    const invalidFields = [...document.querySelectorAll('input[aria-invalid], textarea[aria-invalid], select[aria-invalid]')]
+      .map((el) => ({ name: el.getAttribute('name') || el.id || null, ariaInvalid: el.getAttribute('aria-invalid') }));
+    const alertContents = alertNodes.map((el) => (el.textContent || '').trim().slice(0, 500));
     return {
       formCount: forms.length,
       ceremonyInputPresent: !!(ceremonyInput || off),
       alertRegionCount: alertNodes.length,
       alertRegionVisibleCount: alertNodes.filter(visible).length,
       alertRegionContentLength: alertNodes.reduce((n, el) => n + (el.textContent || '').length, 0),
+      alertContents,
+      invalidFields,
       ariaLiveCount: liveNodes.length,
       inputCount: document.querySelectorAll('input,textarea,select').length,
       offendingField: off ? {
