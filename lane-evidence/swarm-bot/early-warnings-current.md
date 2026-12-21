@@ -1,17 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-21T09:47:01.128Z)
+# SWARM BOT early warnings — current (2026-12-21T09:52:15.383Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **40**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **41**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T09:26:40.000Z |
-| critical | noe | dead | 8h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-21T09:26:34.000Z |
-| critical | pluto | dead | 8h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 5h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-21T09:29:51.000Z |
+| critical | noe | dead | 8h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 8h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T09:29:39.000Z |
+| critical | security-reviewer | dead | 5h 9m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T09:29:57.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** 965240d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-020 executed document protection row
 - **critical** 06bcfd0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 3906767 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-018 RBAC separation row
 - **critical** f0d44df landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(qa): V5 synthetic golden scaffold — 12 cases all 8 domains, validator green 12/12, arithmetic machine-verified, freeze-era disclosure

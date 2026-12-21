@@ -2793,3 +2793,10 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-21T09:26:34.000Z; assignment: V5 conformance review
+
+## 2026-12-21T09:52:15.383Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-21T09:29:51.000Z; assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T09:29:39.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T09:29:57.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
