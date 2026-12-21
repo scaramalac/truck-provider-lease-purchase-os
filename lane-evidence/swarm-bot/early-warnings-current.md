@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-21T16:03:38.765Z)
+# SWARM BOT early warnings — current (2026-12-21T16:08:50.263Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **36**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **36**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-21T15:42:48.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-21T15:43:12.000Z |
-| critical | noe | dead | 14h 44m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 14h 28m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 11h 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-21T15:46:23.000Z |
+| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T15:47:13.000Z |
+| critical | noe | dead | 14h 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 14h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T15:46:29.000Z |
+| critical | security-reviewer | dead | 11h 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T15:46:28.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
