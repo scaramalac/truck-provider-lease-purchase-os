@@ -3657,3 +3657,10 @@
 - RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
 - WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-21T20:43:46.000Z; assignment: unknown
 - RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+
+## 2026-12-21T21:12:10.037Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-21T20:51:40.000Z; assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-21T20:49:22.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-21T20:50:51.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `noe` entered idle (was active), age 27m, last activity 2026-12-21T20:45:08.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
