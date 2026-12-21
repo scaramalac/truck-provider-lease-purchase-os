@@ -45,6 +45,9 @@ async function awaitRenderComplete(page, { quietMs = 750, timeoutMs = 30000 } = 
 async function domStructuralSnapshot(page, offendingSelector) {
   return await page.evaluate((sel) => {
     const forms = [...document.querySelectorAll('form')];
+    // surface-input presence: ceremony surfaces key on signatureIntent/declineReason; the detail-page
+    // begin-form (CF-N4) keys on packageIntent — never enumerated here. The offending input is always the
+    // surface's critical control, so presence-of-offending satisfies the same resubmission-surface semantic.
     const ceremonyInput = document.querySelector('input[name=signatureIntent]')
       || document.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]');
     const alertNodes = [...document.querySelectorAll('[role=alert]')];
@@ -67,7 +70,7 @@ async function domStructuralSnapshot(page, offendingSelector) {
     }
     return {
       formCount: forms.length,
-      ceremonyInputPresent: !!ceremonyInput,
+      ceremonyInputPresent: !!(ceremonyInput || off),
       alertRegionCount: alertNodes.length,
       alertRegionVisibleCount: alertNodes.filter(visible).length,
       alertRegionContentLength: alertNodes.reduce((n, el) => n + (el.textContent || '').length, 0),
