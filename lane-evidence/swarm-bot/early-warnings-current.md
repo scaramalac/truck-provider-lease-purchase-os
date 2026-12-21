@@ -1,20 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-21T11:10:32.942Z)
+# SWARM BOT early warnings — current (2026-12-21T11:15:41.063Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **43**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **42**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T10:49:33.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-21T10:49:44.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T10:49:48.000Z |
-| warning | cto | idle | 1h 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T09:41:12.000Z |
-| critical | noe | dead | 9h 50m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 9h 35m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 6h 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T10:53:17.000Z |
+| warning | cto | idle | 1h 34m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T09:41:12.000Z |
+| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T10:53:47.000Z |
+| critical | noe | dead | 9h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-21T10:53:47.000Z |
+| critical | pluto | dead | 9h 40m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 6h 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-21T10:54:40.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
-- **critical** ba0b38e landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion
+- **critical** 5148378 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 179b96d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion
 - **critical** 965240d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-020 executed document protection row
 - **critical** 06bcfd0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
@@ -56,4 +57,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **43**.
 - **critical** d29b95e landed on a frozen product surface after HARD FREEZE with no exemption channel: Extend ceremony validation repair to management countersigning paths (TAR-1)
 - **critical** 56b751f landed on a frozen product surface after HARD FREEZE with no exemption channel: Add accessible field-associated structure to ceremony validation feedback
 - **critical** fe27a45 landed on a frozen product surface after HARD FREEZE with no exemption channel: Repair esign ceremony input-validation controlled feedback (run-2 G08/G10 defect cluster)
-- **critical** 00dfce8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-016 load offers row
