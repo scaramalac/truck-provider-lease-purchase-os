@@ -2958,3 +2958,8 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T11:26:19.190Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-21T11:03:22.000Z; assignment: CI-truth corroboration
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T11:03:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T11:03:48.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
