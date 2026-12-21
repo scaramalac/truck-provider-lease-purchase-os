@@ -337,16 +337,28 @@ describe('transaction-specific contract generation', () => {
   it('protects immutable legal version artifacts and append-only approval evidence', async () => {
     const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const fixture = await systemDb(async (db) => {
-      const version = await db.query<{ id: string; template_id: string; organization_id: string }>(
-        `select id,template_id,organization_id from legal_document_versions where immutable=true order by created_at limit 1`
+      const tag = suffix();
+      const organization = await db.query<{ id: string }>(
+        `insert into organizations(legal_name) values($1) returning id`,
+        [`Synthetic immutable legal version organization ${tag}`]
       );
-      expect(version.rows[0]).toBeTruthy();
+      const organizationId = organization.rows[0]!.id;
+      const template = await db.query<{ id: string }>(
+        `insert into legal_document_templates(organization_id,document_identifier,slug,title,category,status,source_hash,document_classification)
+         values($1,$2,$3,'Synthetic immutable artifact fixture','operative_agreement','active',repeat('c',64),'operative_agreement') returning id`,
+        [organizationId, `SYN-IMMUTABLE-${tag}`, `synthetic-immutable-${tag}`]
+      );
+      const version = await db.query<{ id: string }>(
+        `insert into legal_document_versions(organization_id,template_id,version,status,counsel_review_status,html_content,html_sha256,docx_bytes,docx_sha256,pdf_bytes,pdf_sha256,source_sections,source_hash,immutable)
+         values($1,$2,'immutable-fixture-v1','active','approved','<html>synthetic immutable fixture</html>',repeat('d',64),decode('504b','hex'),repeat('e',64),decode('25504446','hex'),repeat('1',64),'[]'::jsonb,repeat('f',64),true) returning id`,
+        [organizationId, template.rows[0]!.id]
+      );
       const approval = await db.query<{ id: string }>(
         `insert into legal_document_approvals(organization_id,template_id,version_id,approval_type,status,approver_user_id,decision_text,decided_at)
          values($1,$2,$3,'technical','approved',$4,'synthetic append-only approval test',now()) returning id`,
-        [version.rows[0]!.organization_id,version.rows[0]!.template_id,version.rows[0]!.id,user.rows[0]!.id]
+        [organizationId,template.rows[0]!.id,version.rows[0]!.id,user.rows[0]!.id]
       );
-      return { versionId: version.rows[0]!.id, organizationId: version.rows[0]!.organization_id, approvalId: approval.rows[0]!.id };
+      return { versionId: version.rows[0]!.id, organizationId, approvalId: approval.rows[0]!.id };
     });
     for (const statement of [
       `update legal_document_versions set immutable=false where organization_id='${fixture.organizationId}' and id='${fixture.versionId}'`,
