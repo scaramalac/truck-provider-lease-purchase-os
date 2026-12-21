@@ -3680,3 +3680,11 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T21:03:09.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T21:29:27.705Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-21T21:07:34.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-21T21:07:02.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-21T21:08:22.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
