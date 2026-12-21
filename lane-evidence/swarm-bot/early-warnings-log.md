@@ -3390,3 +3390,12 @@
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-21T15:38:07.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-21T15:36:22.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T16:03:38.765Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-21T15:42:48.000Z; assignment: CI-truth corroboration
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-21T15:43:12.000Z; assignment: unknown
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
