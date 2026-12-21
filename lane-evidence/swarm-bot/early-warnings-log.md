@@ -2356,3 +2356,8 @@
 
 ## 2026-12-21T05:19:01.524Z
 - RESOLVED: `arman` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T05:24:16.836Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-21T05:02:51.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-21T05:02:51.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T05:03:35.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
