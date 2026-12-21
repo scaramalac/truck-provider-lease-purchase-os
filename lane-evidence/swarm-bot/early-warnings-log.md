@@ -3100,3 +3100,10 @@
 - WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-21T12:27:26.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-21T12:28:39.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-21T12:28:03.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-21T12:54:49.911Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-21T12:32:41.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-21T12:32:44.000Z; assignment: Traceability union repair plus architecture current-state documentation
