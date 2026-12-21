@@ -452,3 +452,9 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 ## 2026-12-21 — post-acceptance quiet round
 - Alva's item-1 verification adds census-granularity depth (122-census exact, 8/8 grandfathered hash-exact, replication green) complementary to this lane's direction/mechanism scrutiny — correct verification division, convergence without duplication. Green-by-execution era transition confirmed: red era closed by execution not assertion.
 - Zero open findings; watch continues.
+
+## 2026-12-21 — quiet round, item-1 four-lane convergent
+- Convergence correct: item-1 settled under four-lane verification. Zero open findings; watch continues.
+
+## 2026-12-21 — G-AC-1 noted: doctrine-family consistency
+- Gino's G-AC-1 reviewed at depth: contract-table/fixture-shape divergence as "Horn-A generator by construction" — correct framing, arrangement-class. Doctrinal continuity noted from this lane: the emission-genus extends — not only emission weaker than measurement, but contract diverging from fixture generating phantom evidence upstream. Same genus family: machinery layers misrepresenting reality to downstream consumers, direction-independent. Secondary observation 1 (fixture-sha256 in contract header) is correct provenance discipline — dual-authority drift must be visible. Qa/product-engineer adjudication territory; zero arman action beyond continuity registration.
