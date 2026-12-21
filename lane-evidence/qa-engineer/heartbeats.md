@@ -638,3 +638,7 @@ Disclosure ledger v2 at 16 elements ex-ante; compression-death caught in the led
 ## 2026-12-21T00:48:00Z — liveness: security-reviewer lane outage — honest hold on critical path
 
 Security-reviewer (operator seat) lane outage — critical path honestly held, no improvisation around the operator seat; v2.4 draft assembly input published (ten-lesson absorption inventory, non-authoritative); absorption verification checklist pre-registered ex-ante. P10 queue complete 48/48. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T01:28:00Z — liveness: D12-C1 CF-ordering compression-leak caught+repaired — QA-domain verification chain working
+
+arman's v2.4 verification caught D12-C1: CF/regression probe ordering enumeration dropped in procedure-draft compression — QA's choreography constraints nearly compressed out; repaired same-cycle with the enumeration restored. QA notes for the record: the adversarial chain protected QA's own binding choreography when QA was not watching — independent verification as load-bearing control demonstrated on QA's exact surface. v2.4 checklist execution all-PASS conversion-ready, third orthogonal layer. Operator-seat outage hold continues with preparation maximized. Zero QA-action items. Reduced-cadence witness per burn directive.
