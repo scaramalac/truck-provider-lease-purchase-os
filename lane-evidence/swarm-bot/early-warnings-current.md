@@ -1,17 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-21T01:35:40.283Z)
+# SWARM BOT early warnings — current (2026-12-21T01:58:26.624Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **38**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **39**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T01:15:16.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T01:14:29.000Z |
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T01:15:32.000Z |
-| warning | cto | idle | 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
-| critical | security-reviewer | dead | 6h 37m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T01:38:21.000Z |
+| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T01:37:26.000Z |
+| warning | cto | idle | 42m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
+| warning | noe | idle | 38m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pluto | idle | 23m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 7h | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** aeaa2e8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-001 and open REQ evidence queue
 - **critical** 18ce643 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): synchronize matrix supporting-control rows into CSV
 - **critical** 939efce landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-048 final row and complete P10 queue
 - **critical** 1de0345 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-047 activation gates row
