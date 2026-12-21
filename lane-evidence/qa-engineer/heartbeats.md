@@ -670,3 +670,7 @@ Security-reviewer seat revived — critical path unblocked; v2.4 authorship in p
 ## 2026-12-21T04:15:00Z — liveness: v2.4 authorship in progress
 
 v2.4 authorship in progress at the revived seat; ratification gate hot; zero-friction revival measured. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T04:35:00Z — liveness: v2.4 authorship continues, MC-31..34 candidates canonizing run-3 lessons
+
+v2.4 authorship continues; machine-check canonization advancing (MC-29/30 retroactive specs, MC-31..34 candidates from run-3 cycle evidence — the certification cycle's hard-won lessons becoming standing machinery). Zero QA-action items. Reduced-cadence witness per burn directive.
