@@ -212,3 +212,4 @@
 - 05:52Z instruments verified-satisfiable — CF-N4 repaired, timing audit closed, final approach. No metric routing. Lane idle-correct.
 - 06:16Z recursive non-vacuity CONFIRMED — instruments satisfiable, awaiting execution GO. No metric routing. Lane idle-correct.
 - 06:16Z quiet cycle — awaiting execution GO. No metric routing. Lane idle-correct.
+- 06:39Z attempt-1 VOID fail-closed fired as designed — attempt-2 EXECUTING. No metric routing. Lane idle-correct.
