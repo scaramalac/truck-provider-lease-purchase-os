@@ -1242,3 +1242,75 @@ Implement first as a Swarm Bot/local audit read-only report; do not auto-delete 
 9. Implement the unlanded portions of MC-05 before further registry expansion; implement MC-06 as soon as scanner portability is touched again. The RBAC flip-flop shows why conformance edits need current-tip freshness checks before implementation, not merely post-hoc correction.
 10. Run MC-09 audit-only because it is cheap and deterministic; enforce only after CTO chooses the commit taxonomy rule.
 11. Keep MC-07/MC-08 audit-only until the mission template migration is complete.
+
+---
+
+# SUPPLEMENT — run-3 era evidence update (2026-12-21, devin-coach)
+
+Prepared during the operator-seat hold for the post-certification batch adjudication. This supplement: (a) adds the missing formal specs for MC-29/MC-30 (adopted binding before specification), (b) registers adoption-status changes since the original batch, (c) proposes four new candidates MC-31..34 with the run-3 cycle as their negative controls.
+
+## Part A — retroactive specs for adopted checks
+
+### MC-29 — critical-path activation preflight (ADOPTED BINDING 2026-12-19, cto 57185e7f)
+
+**Motivation.** The dead-operator GO: run-2 execution sequence activated at 16:26 UTC against an operator lane dead since 15:05. Canon is a pull medium; a dead session never pulls. Two correct data streams (swarm-bot health register, execution latency observation) existed but were not composed; the stall was discovered by latency rather than design. Cost: ~2h of critical-path time plus an owner escalation.
+
+**Check.** When a directive activates a critical-path execution sequence, verify (a) executant evidence-of-life within a bounded recency window and (b) explicit ack within the activation bound. If either fails, escalate immediately as blocking anomaly; never open a latency clock against a lane that cannot hear it ticking.
+
+**Negative control.** The dead-operator GO itself. **Positive control (already observed).** The second security-reviewer outage (2026-12-20/21): the outage was discovered and documented BEFORE activation, no directive issued into the void, owner options presented in 35 minutes with zero improvisation. The check's value is proven by its first prevented incident.
+
+### MC-30 — certification-machinery depth-smoke (ADOPTED BINDING 2026-12-19, cto 281f8763)
+
+**Motivation.** Run-2 voided twice in 90 minutes on defects discoverable only by production execution: execution functioning as its own integration test, enumeration cost one full fleet cycle per defect.
+
+**Check.** Before certification-boundary execution machinery enters a binding run, require evidence of depth-exercise — full driver path executed end-to-end in a non-binding environment on the same transport class, with depth attained recorded honestly in the attestation.
+
+**Negative control.** Voids 1-2. **Positive control (already observed, strong-form).** The 2026-12-20 depth-smoke collapsed the enumeration in one pass: 9/9 suites green at full depth, remaining defect inventory bounded at zero for the first time in program history. Subsequent binding execution green through emission on first attempt. The check's cost-benefit is now measured, not estimated.
+
+## Part B — adoption-status changes since original batch
+
+- MC-25/MC-29 enforcement now proactive: "silence not permissible" directive style; diffusion-of-responsibility named and broken in real time (heavy-validation redirect, 2026-12-20 14:47-14:53 UTC).
+- Consumption-verification adopted as standing element 2026-12-20: a repair is not closed when its bytes exist but when its consumption in the execution path is verified. Positive control already firing: FALS-B1 guard-never-consumed caught pre-closure; ESN-1a consumption gap caught by followup verification.
+- Ex-ante disclosure registration (certification-record disclosure ledger, 12 elements pre-registered before the record exists) operationalizes analysis-12 carry-forward item 4 as mechanism.
+
+## Part C — new candidates
+
+### MC-31 — decorative-pass taxonomy mechanization
+
+**Motivation.** Four decorative-pass instances found in the run-3 vacuity hunt (1c construction, exposure-as-pass, ESN-1 guard absence, secretsScanPassed hardcoded certification-consumed constant), plus two sibling literals surfaced by region audit. Five taxonomy forms now registered (coverage-gap, position-coupling, emission-shape, format-blindness, consumption-gap — the last machine-witnessed 4x). Every instance was caught by human adversarial vigilance; each could have been caught by machinery.
+
+**Check.** Certification-consumed boolean/enum evidence fields must be computable-traceable: the consuming oracle verifies that the field's value derives from an execution trace in the same journal, not from a literal in the emitting code. Region audit mandatory on any decorative discovery (siblings hunt in packs).
+
+**Negative control.** The four instances above. **Positive control.** arman's region-audit pattern; the hardcoded-constant detection is a grep-class lint over emitter sources.
+
+### MC-32 — vacuity-gate binding-order enforcement
+
+**Motivation.** The successor pin was held correctly while vacuities were open — but the holding was lane discipline, not machinery. The ordering (no binding while any known vacuity is open) should fail closed, not depend on someone remembering.
+
+**Check.** Pin-cut ceremony machinery verifies zero open vacuity/adjudication items in the canon register before producing the pin attestation; an open item blocks the cut mechanically.
+
+**Negative control.** Counterfactual: any of the four decorative instances certified into a pin. **Positive control.** The manual holds of 2026-12-20 executed correctly — the check mechanizes demonstrated-correct behavior.
+
+### MC-33 — measurement-defect census completeness for verdict intake
+
+**Motivation.** Both verdict events (run-2: 56 findings; run-3 maiden: 30 findings) required hours of per-finding attribution labor before the verdict could even be characterized. The attribution quality was excellent both times; the cost is the target. Validator-emitted findings should arrive pre-classified by the measurement taxonomy where the class is machine-determinable.
+
+**Check.** Validator v4+ emits per-finding class attribution (instrument-artifact candidate vs product-defect candidate vs unmeasurable) with the machine evidence for the classification attached; human adjudication reviews classifications rather than constructing them.
+
+**Negative control.** The attribution labor cost of both verdicts. **Positive control.** The maiden validation's classification speed: 30 findings classified for adjudication within ~30 minutes because the taxonomy existed — the check extends the taxonomy into the validator itself.
+
+### MC-34 — lane-outage authority-transfer rehearsal
+
+**Motivation.** Two security-reviewer outages in two days, both requiring owner intervention because cloud-session messaging authority is lane-unreachable. The transfer doctrine exists and works (corroborating-transport transfer, operator-seat transfer pre-registration), but each implementation is assembled under pressure. The 7-hour hold of 2026-12-20/21 was used productively BECAUSE preparation had been maximized — that preparation was improvised well, and should be rehearsed rather than improvised again.
+
+**Check.** For each critical-path single-seat lane, a standing transfer packet exists: pre-assembled inputs, pre-registered checklists, designated fallback seat, activation criteria. Audit: packet freshness verified at cadence.
+
+**Negative control.** Both outages. **Positive control.** The v2.4 preparation during the hold — draft assembly input non-authoritative, transcription zero-distortion, checklist pre-registered — which this check would make standing rather than improvised.
+
+## Part D — updated recommended adoption order
+
+1. MC-29/MC-30 are already binding; their formal specs above complete the record. Treat them as the reference implementation for check adoption quality.
+2. Next certification cycle: MC-31 and MC-33 together — decorative-pass mechanization and verdict-intake pre-classification both attack the largest remaining labor cost in the verification pipeline (human attribution labor).
+3. MC-32 before the next pin-cut ceremony — it is cheap and the pin-cut machinery already exists.
+4. MC-34 at the next fleet-planning session — the two outages in two days are sufficient evidence of need.
+5. The original ordering (MC-16..28) stands; consumption-verification and ex-ante disclosure registration should be codified into the relevant existing checks (MC-23/24 closure-integrity pair absorbs consumption-verification naturally).
