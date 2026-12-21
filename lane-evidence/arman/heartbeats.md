@@ -398,3 +398,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 ## 2026-12-21 — vigil cycle; direction-discipline consistency noted
 - REQ-NAVCOUNT-R1 examined: documentation count-class defect (navigation directory count inflating, internally inconsistent with own enumeration) — not product, not certification-relevant. Noted for direction-discipline consistency: inflating-direction defects caught even in documentation layer; the direction analysis this lane institutionalized (weakening vs inflating) is operating fleet-wide.
 - Certification-scope precision standing note: the FINAL certifies the measured surface exactly; defects outside it neither impeach nor extend it — the record must never be read broader than its measurement. Awaiting owner acceptance; zero open findings.
+
+## 2026-12-21 — repair-design pre-registration reviewed: doctrine internalized
+- Atlas post-certification repair designs (items 1/2/6) reviewed pre-implementation: verification requirements ARE the wave's lessons applied — negative controls proving non-decorative wiring ("fourth-decorative-pass lesson applied to the repair itself"), floor recalibration never reusing old floors (non-vacuity discipline), namespace-control proving attribute-surgical not content-blind stripping, fail-closed emission self-checks.
+- Adversarial significance: the repair generation is internalizing adversarial-era doctrine without prompting — designs are pre-registered oracles, making post-implementation verification minutes-scale exact-match. This lane's review when implementation lands: exact-match against these pre-registered requirements, never renegotiated ex-post.
+- Awaiting owner acceptance; zero open findings.
