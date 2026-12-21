@@ -351,3 +351,13 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Four binding certification-record obligations filed incl. never-compressed form.
 - CI-GATE sequencing sharpened: adjudication must wait for chain-termination measurement or carry unresolved — never resolved by comfort. Cost-asymmetry named.
 - Loop-closure witnessed: oracle circuit closed first time in program history; evidence never bent.
+
+## 2026-12-21 — ci-gate chain enumeration executing in-lane
+- Ledger v3 absorption verified verbatim zero-distortion: element 18 carries obligations a-d byte-exact incl. never-compressed form; element 19 carries comfort-prohibition + record must say which state obtains. Absorption discipline holding at 19 elements.
+- CTO chain-termination input correct-shape: partial measurement with unmeasured enumeration honestly flagged. Executing the decisive enumeration in-lane: pin first-parent ancestors (matches CTO sample byte-exact), newest-first walk with early termination on validate:success — positive answer minutes-scale, negative answer full-depth.
+
+## 2026-12-21 — corroboration part-2: BOTH blocking questions closed-with-evidence
+- CHAIN ENUMERATION EXECUTED full-depth 200/200 zero errors: validate:success ZERO, validate:skipped 172, never any other conclusion. Freeze-starves-baseline now measured fact, never inference. CI-gate fork resolves branch-1 WITH EVIDENCE per ledger element 19. Depth extension monotone-hopeless — terminal-baseline definition is the doctrinal question.
+- Instrument-hygiene disclosure: first enum silently never-ran (python3 = Windows Store stub) — caught by contradiction with verified sample, never published. Adversarial reproduction applies to own instruments.
+- Consent cross-verification: 4/5 window boundaries machine-EXACT vs journal. F-arman-A3-2 precision finding: management window log-reconstruction grade (key collision cost now concrete) — substance re-derived on stronger window-independent invariant (zero consents after 07:15:02 run-wide). Branch A journal-cross-verified.
+- Key collision upgraded: v2.4-successor REQUIREMENT — per-surface driver identity journal-key-distinct.
