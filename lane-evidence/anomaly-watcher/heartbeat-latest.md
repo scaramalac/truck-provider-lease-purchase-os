@@ -1,8 +1,8 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-21T22:50:05.118Z
-Integration: `e2bac323fb663e11d63298f34c3422fd357fa4a6`
-Main: `d599d5e2bfcdf87bddadc8fbe7544b671ac682d5`
+Generated: 2026-12-21T23:36:01.883Z
+Integration: `9ef1ee07e43765f1eecf06831b73f4e905c64e1e`
+Main: `76ba699533c7ece41f20dca2ee7fdf97d693f7e5`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 ## Active / tracked findings
@@ -83,8 +83,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-MERGE-INTEGRATION-POSTFREEZE-UNEXPECTED` — integration branch contains non-synchronization merge commits after the freeze ruling with product/validation or non-lane-evidence side effects — status `active`; owner: CTO / integration operator
 - **HIGH** `AW-MERGE-INTEGRATION-SYNC-PRODUCT-SIDE-EFFECT` — same-branch synchronization merges admit frozen product-surface content into integration first-parent history — status `active`; owner: CTO / integration operator
 - **MEDIUM** `AW-MERGE-INTEGRATION-SYNC-VALIDATION-SIDE-EFFECT` — same-branch synchronization merges admit validation-infrastructure content into integration first-parent history — status `tracked-provenance-review`; owner: CTO / integration operator
-- **CRITICAL** `AW-MAIN-LANE-EVIDENCE-PRESENT` — main tree contains lane-evidence despite product-only-surface doctrine — status `active`; owner: convergence owner / CTO
-- **CRITICAL** `AW-MERGE-MAIN-UNEXPECTED-d599d5e` — new main merge d599d5e does not satisfy expected convergence shape — status `active`; owner: CTO / convergence owner
+- **CRITICAL** `AW-MAIN-LANE-EVIDENCE-PRESENT` — RESOLVED-AUTHORIZED: lane-evidence in main is the verified consequence of the owner-authorized certification-preserving byte-exact transfer (PR #141, post-merge gate 10,271-file multi-lane PASS); 12-17 product-only ruling de facto superseded, formal rescission pending — status `resolved-authorized`; owner: convergence owner / CTO
 - **MEDIUM** `AW-VALIDATION-SCANNER-WINDOWS-ENTRYPOINT-VACUITY` — Viktor reproduced Windows scanner entrypoint vacuity: local scanner CLI can silently exit 0 without running main — status `tracked-fast-follow`; owner: scanner fast-follow implementer / validation-evidence reviewers
 - **MEDIUM** `AW-BATCH-PIN-POST-RATIFICATION-RESTRICTION-ADDENDUM-PENDING` — post-ratification permanent/binding-run restrictions are consolidated only in Noe draft v4; no authoritative certification-record addendum carries them yet — status `tracked-pin-gap`; owner: CTO/pin owner / Noe batch coordinators
 - **HIGH** `AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN` — product/evidence boundary scanner v27 failed independent pre-landing review; certification boundary remains open — status `tracked-active-repair`; owner: CI Doctor/Noe implementation; Pluto independent review
@@ -221,6 +220,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `forbidden-no-skip-if-missing` — only negative doctrine comments mention skip-if-missing; no active weakening pattern found
 - `security-rls-escrow-duplicate-semantics-proven` — latency-optimizer RLS adjudication pack proves the two active escrow_accounts permissive policies logically identical under the current helper semantics, including null/missing-context behavior; consolidation is a maintenance decision only after freeze
 - `merge-shape-staging-v2-authorized-landing-merge-exact` — the single integration merge whose second parent is reviewed staging ecd594c6 matches the CTO-authorized --no-ff landing mechanism and preserves zero product-surface diff versus the exact reviewed staging tree
+- `g0-mainline-lane-evidence-transfer-authorized-certification-preserving` — main tree contains lane-evidence as the verified consequence of the owner-authorized certification-preserving byte-exact transfer doctrine: PR #141 merge resolution doctrine declared post-merge tree byte-identical to certified integration lineage (extraction incompatible with byte-identity), post-merge gate machine-verified the 10,271-file whole-tree transfer multi-lane PASS — the 2026-12-17 product-only-surface ruling is de facto superseded though never formally rescinded; detection fired correctly on the written doctrine and the authorization linkage is machine-checked, never narrative
 - `merge-shape-main-no-duplicate-pr-numbers` — no duplicate PR merge numbers in main first-parent history
 - `validation-scanner-v24-prohibition-by-class-directed` — CTO ended scanner form enumeration and directed v24 as prohibition-by-class: builtin-namespace-yielding primitives may occur only as constrained direct member-access objects, and every copy/rebind/container/argument/dynamic-code/unclassifiable occurrence fails closed
 - `validation-scanner-v24-corpus-wide-scope-clarified` — CTO clarified that constructor-prohibition invalidation is corpus-wide while detection remains file-local: any invalidating constructor-primitive occurrence anywhere in the scanned corpus fails the certification surface closed
@@ -513,6 +513,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `synthetic-email-estate-validator-v3-dual-complementary-pass` — validator v3 supersedes the failed v1 context-window design: Noe exact-bytes PASS plus Security complementary non-static axes PASS reproduce static scan, focused tests, scratch DB estate, negative canary sensitivity, and reverse cleanliness
 - `rc-synthetic-email-universal-sweep-staged` — Noe published synthetic-email sweep v2 superseding the FAILed v1 closure claim: ordinary settlement synthetic actors rotate to @example.invalid and the two remaining auth-control-plane @example.com probes are explicitly classified; independent exact-bytes semantic review is still required
 - `rc-synthetic-email-purity-source-clean` — canon seed source no longer contains the adjudicated real-domain owner email
+- `shared-worktree-product-dirt-observed` — shared local clone has uncommitted product/validation-surface modifications; scanner scans committed refs only and does not treat local dirt as canon
 
 ## Scan limits
 
