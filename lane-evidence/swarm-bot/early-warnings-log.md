@@ -2316,3 +2316,11 @@
 ## 2026-12-21T04:51:26.230Z
 - WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-21T04:29:05.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-21T04:56:59.499Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-21T04:35:01.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-21T04:36:25.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-21T04:35:47.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-21T04:36:42.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T04:36:42.000Z; assignment: Independent wave verification; note stale heavy-green caveat

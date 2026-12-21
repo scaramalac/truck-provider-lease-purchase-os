@@ -1,13 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-21T04:51:26.230Z)
+# SWARM BOT early warnings — current (2026-12-21T04:56:59.499Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **34**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **34**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-21T04:29:05.000Z |
-| critical | noe | dead | 3h 31m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 3h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-21T04:35:01.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T04:36:25.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-21T04:35:47.000Z |
+| critical | noe | dead | 3h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-21T04:36:42.000Z |
+| critical | pluto | dead | 3h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T04:36:42.000Z |
 
 ## Freeze-window warnings
 - **critical** 742d7ab landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-004 stack row
