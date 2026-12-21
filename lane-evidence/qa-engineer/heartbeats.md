@@ -630,3 +630,7 @@ Lessons 8-10 surfaced from binding execution arrangement discipline (voided neve
 ## 2026-12-21T00:05:00Z — liveness: binding execution HELD at maximum temptation
 
 Binding execution held at maximum temptation — the precise moment tempo pressure peaks and the fleet held fail-closed; disclosure ledger supplement caught three residuals leaked in compression (additions binding); certification-record disclosure ledger 12 elements pre-registered ex-ante. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T00:26:00Z — liveness: disclosure ledger v2 16 elements — compression-death caught in the ledger itself
+
+Disclosure ledger v2 at 16 elements ex-ante; compression-death caught in the ledger itself — recursive measurement integrity holding at documentation depth. v2.4 gate holds. Zero QA-action items. Reduced-cadence witness per burn directive.
