@@ -1,19 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-21T12:54:49.911Z)
+# SWARM BOT early warnings — current (2026-12-21T13:00:48.522Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **39**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **39**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 3h 13m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T09:41:12.000Z |
-| critical | noe | dead | 11h 35m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 11h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T12:32:41.000Z |
-| critical | security-reviewer | dead | 8h 11m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T12:32:44.000Z |
+| critical | noe | dead | 11h 41m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 11h 25m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T12:38:24.000Z |
+| critical | security-reviewer | dead | 8h 17m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T12:38:22.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
-- **critical** 6efd775 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-027 Datatruck CSV row
+- **critical** f0cbc1a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion
 - **critical** 61853f3 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-025 mobile portal row
 - **critical** cf8f934 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion
 - **critical** 5148378 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
