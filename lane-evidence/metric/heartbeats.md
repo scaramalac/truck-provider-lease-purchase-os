@@ -254,3 +254,4 @@
 - 20:43Z product repair landed — x-request-id threading 14/14 export routes, review requested. No metric routing. Lane idle-correct.
 - 21:14Z export-correlation residual discharged 15/15 — dual independent verification PASS. No metric routing. Lane idle-correct.
 - 21:36Z G0 merge verification 435/435 byte-identical zero regression — post-merge gate steps 1-4 PASS. No metric routing. Lane idle-correct.
+- 22:31Z scan incomplete — quiet cycle, no new canon since last heartbeat. No metric routing. Lane idle-correct.
