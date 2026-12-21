@@ -157,9 +157,29 @@ function prepareTipReuse(tips) {
     reusableTipSources.set(tip, { prior, changedFiles: new Set(lines(diff.stdout)) });
   }
 }
+let scanHeadShaCache = null;
+function scanHeadSha() {
+  if (scanHeadShaCache === null) {
+    const r = git(['rev-parse', 'HEAD'], { allowFailure: true });
+    scanHeadShaCache = r.ok ? r.stdout.trim() : '';
+  }
+  return scanHeadShaCache;
+}
 function readFileAt(ref, file) {
   const key = `${ref}:${file}`;
   if (readFileAtCache.has(key)) return readFileAtCache.get(key);
+  if (ref === scanHeadSha() && !file.includes('..')) {
+    try {
+      const fp = path.join(process.cwd(), file);
+      if (fs.existsSync(fp) && fs.statSync(fp).isFile()) {
+        const v = fs.readFileSync(fp, 'utf8');
+        readFileAtCache.set(key, v);
+        return v;
+      }
+      readFileAtCache.set(key, null);
+      return null;
+    } catch (e) { /* fall through to git path */ }
+  }
   const persistentKey = `show:${key}`;
   const cacheable = immutableShaRef(ref);
   if (cacheable) {
