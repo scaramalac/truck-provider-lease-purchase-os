@@ -351,3 +351,7 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Four binding certification-record obligations filed incl. never-compressed form.
 - CI-GATE sequencing sharpened: adjudication must wait for chain-termination measurement or carry unresolved — never resolved by comfort. Cost-asymmetry named.
 - Loop-closure witnessed: oracle circuit closed first time in program history; evidence never bent.
+
+## 2026-12-21 — ci-gate chain enumeration executing in-lane
+- Ledger v3 absorption verified verbatim zero-distortion: element 18 carries obligations a-d byte-exact incl. never-compressed form; element 19 carries comfort-prohibition + record must say which state obtains. Absorption discipline holding at 19 elements.
+- CTO chain-termination input correct-shape: partial measurement with unmeasured enumeration honestly flagged. Executing the decisive enumeration in-lane: pin first-parent ancestors (matches CTO sample byte-exact), newest-first walk with early termination on validate:success — positive answer minutes-scale, negative answer full-depth.
