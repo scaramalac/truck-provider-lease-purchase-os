@@ -3531,3 +3531,12 @@
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-21T18:07:35.000Z; assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T18:33:24.137Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-21T18:10:21.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-21T18:11:58.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-21T18:12:12.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
