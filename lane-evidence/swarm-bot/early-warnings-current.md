@@ -1,17 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-21T06:18:07.093Z)
+# SWARM BOT early warnings — current (2026-12-21T06:23:16.211Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **34**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **34**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-21T05:56:15.000Z |
-| warning | code-reaper | idle | 22m | adjoining-fanatic | — | 2026-12-21T05:56:03.000Z |
-| warning | cto | idle | 1h 6m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T05:11:40.000Z |
-| critical | noe | dead | 4h 58m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 4h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T05:56:21.000Z |
-| warning | security-reviewer | idle | 1h 35m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T05:56:13.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-21T06:03:01.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T06:02:39.000Z |
+| critical | noe | dead | 5h 3m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 4h 48m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T06:02:43.000Z |
+| warning | security-reviewer | idle | 1h 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
