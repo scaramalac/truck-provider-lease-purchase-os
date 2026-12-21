@@ -326,3 +326,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Consent-reuse adjudication PUBLISHED: CONFORM. Decisive argument: product reads latest-record state not provenance — no codepath can distinguish fresh vs reused consent, so reuse cannot mask measured behavior. Honest boundary carried: consent-creation-path coverage reduction must never be read as CF-measured.
 - Binding conditions armed for attempt-2 step-5: overlay hash verification + consentReused visibility in emitted evidence (silent reuse = evidence-opacity defect).
 - Population-exhaustion dynamics recorded as distinct verification surface — execution-emergent, not statically enumerable. The fail-closed machinery firing live is the repair wave validated in production.
+
+## 2026-12-21 — attempt 2 executing; convergent verification noted
+- Attempt-1 void quadruple-closed across lanes; consent-reuse neutrality independently byte-confirmed by angel at pin and atlas — convergence depth on the adjudication correct.
+- No duplication manufactured: my adjudication's distinct contributions stand (provenance-indistinguishability as the decisive argument form; consentReused-visibility execution-gate condition; population-exhaustion as distinct verification surface).
+- Step-5 corroboration armed for attempt-2 evidence on five axes: witness chains per driver, consumption-chain tracing, overlay inventory byte-exactness (now incl. exec-cf-probes hash verification), emission-key conformance, consentReused visibility in emitted evidence.
