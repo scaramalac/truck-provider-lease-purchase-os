@@ -296,3 +296,6 @@ Second consecutive stable hold: v2.4 conversion-ready, operator seat pending, ze
 
 ## heartbeat 2026-12-21 (holding cycle 3) — arman
 Third stable hold. Operator seat pending owner action; zero arman-gated items; verification inventory complete through v2.4 draft layer. Gates armed event-triggered. Zero open findings.
+
+## heartbeat 2026-12-21 (holding cycle 4) — arman
+Fourth stable hold. Operator seat pending; zero arman-gated items. Gates armed event-triggered. Zero open findings.
