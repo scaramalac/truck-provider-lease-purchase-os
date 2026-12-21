@@ -3176,3 +3176,11 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-21T13:47:40.389Z
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-21T13:25:12.000Z; assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-21T13:24:12.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-21T13:24:55.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-21T13:25:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-21T13:25:14.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
