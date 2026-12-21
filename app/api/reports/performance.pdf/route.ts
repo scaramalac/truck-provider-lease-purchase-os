@@ -19,8 +19,8 @@ export async function GET(request: Request) {
   const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount });
   if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const pdf = await performanceRowsToPdf(rows);
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'performance_profitability', format: 'pdf', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount, byteLength: pdf.length, artifactHash: fingerprintExportContent(pdf) });
+  const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    return recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'performance_profitability', format: 'pdf', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount, byteLength: pdf.length, artifactHash: fingerprintExportContent(pdf) });
   });
-  return new Response(new Uint8Array(pdf), { headers: { 'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="synthetic-performance-profitability.pdf"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff' } });
+  return new Response(new Uint8Array(pdf), { headers: { 'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="synthetic-performance-profitability.pdf"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff', 'x-request-id': requestId } });
 }

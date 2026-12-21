@@ -50,8 +50,8 @@ export async function GET(request: Request) {
   const guard = await enforceControlledExportGuard({ organizationId: context.organizationId!, actorUserId: session.userId, actorType: 'management', grain: 'organization', rowCount: rows.length });
   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const body = rows.map((row) => row.map(csvEscape).join(',')).join('\n') + '\n';
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId!, actorUserId: session.userId, artifact: 'ancillary_revenue_control_report', format: 'csv', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount: rows.length, byteLength: Buffer.byteLength(body, 'utf8'), artifactHash: fingerprintExportContent(body) });
+  const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    return recordExportEvidence(db, { organizationId: context.organizationId!, actorUserId: session.userId, artifact: 'ancillary_revenue_control_report', format: 'csv', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount: rows.length, byteLength: Buffer.byteLength(body, 'utf8'), artifactHash: fingerprintExportContent(body) });
   });
-  return new NextResponse(body, { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="ancillary-revenue-control-report.csv"', 'cache-control': 'private,no-store' } });
+  return new NextResponse(body, { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="ancillary-revenue-control-report.csv"', 'cache-control': 'private,no-store', 'x-request-id': requestId } });
 }

@@ -18,6 +18,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ temp
   const redlineRoot = path.resolve(process.cwd(), 'legal-package', 'redlines');
   const filePath = path.resolve(redlineRoot, `${slug}.${format}-redline.diff`);
   if (!filePath.startsWith(`${redlineRoot}${path.sep}`)) return new Response('Not found', { status: 404 });
+  let requestId = '';
   try {
     const content = await fs.readFile(filePath, 'utf8');
     // Controlled-export governance: redline diffs are record-grain exports of
@@ -25,14 +26,15 @@ export async function GET(request: Request, { params }: { params: Promise<{ temp
     const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1 });
     if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-      await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'legal_redline', format: 'diff', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'record', rowCount: 1, byteLength: Buffer.byteLength(content), artifactHash: fingerprintExportContent(content) });
+      requestId = await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'legal_redline', format: 'diff', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'record', rowCount: 1, byteLength: Buffer.byteLength(content), artifactHash: fingerprintExportContent(content) });
     });
     return new Response(content, {
       headers: {
         'content-type': 'text/plain; charset=utf-8',
         'content-disposition': `attachment; filename="${safeFilename(slug)}-${format}-redline.diff"`,
         'cache-control': 'private,no-store',
-        'x-content-type-options': 'nosniff'
+        'x-content-type-options': 'nosniff',
+        'x-request-id': requestId
       }
     });
   } catch {

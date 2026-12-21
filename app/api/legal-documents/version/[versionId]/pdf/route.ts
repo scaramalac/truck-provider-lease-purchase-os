@@ -14,8 +14,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ vers
   // leaving them ungoverned would bypass the boundary member-by-member.
   const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1 });
   if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'legal_version', format: 'pdf', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'record', rowCount: 1, byteLength: document.pdf_bytes!.length, artifactHash: fingerprintExportContent(document.pdf_bytes!) });
+  const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    return recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'legal_version', format: 'pdf', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'record', rowCount: 1, byteLength: document.pdf_bytes!.length, artifactHash: fingerprintExportContent(document.pdf_bytes!) });
   });
   const filename = `${safeFilename(document.slug)}.pdf`;
   return new Response(new Uint8Array(document.pdf_bytes), {
@@ -23,7 +23,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ vers
       'content-type': 'application/pdf',
       'content-disposition': `attachment; filename="${filename}"`,
       'cache-control': 'private,no-store',
-      'x-content-type-options': 'nosniff'
+      'x-content-type-options': 'nosniff',
+      'x-request-id': requestId
     }
   });
 }
