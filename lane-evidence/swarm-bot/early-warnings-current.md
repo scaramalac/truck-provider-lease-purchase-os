@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-21T01:46:24.243Z)
+# SWARM BOT early warnings — current (2026-12-21T01:51:52.215Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **38**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **38**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-21T01:26:14.000Z |
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-21T01:25:22.000Z |
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T01:25:57.000Z |
-| warning | cto | idle | 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
-| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-21T01:25:12.000Z |
-| warning | noe | idle | 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | security-reviewer | dead | 6h 48m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | cto | idle | 36m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-21T01:28:57.000Z |
+| warning | noe | idle | 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T01:29:47.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T01:29:15.000Z |
+| critical | security-reviewer | dead | 6h 53m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T01:29:36.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T01:30:56.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
