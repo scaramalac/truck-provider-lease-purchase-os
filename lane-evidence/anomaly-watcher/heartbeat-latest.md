@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-21T01:45:38.548Z
-Integration: `096d8a0213249aa0d49ca98cc45e87db5304e659`
+Generated: 2026-12-21T02:14:31.899Z
+Integration: `d8ea2ad1edc643ca7fe2f5846460511487cbc67b`
 Main: `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -46,6 +46,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **MEDIUM** `AW-FREEZE-REPAIR-FORWARD-2d3f950` — post-freeze validation commit 2d3f950 is an adjudicated freeze breach held repair-forward — status `tracked-adjudicated-violation`; owner: Metric / Viktor / CTO
 - **MEDIUM** `AW-FREEZE-CONDITIONALLY-RATIFIED-1b2a6b1` — post-freeze validation commit 1b2a6b1 is conditionally ratified but remains a recorded procedure violation — status `tracked-adjudicated-violation`; owner: CTO / Release Tester
 - **MEDIUM** `AW-FREEZE-BATCH-KEEP-6ac16f7` — post-freeze validation commit 6ac16f7 is classified KEEP in the converged Noe+Pat batch table pending single-batch execution/final CTO acceptance — status `tracked-batch-classified`; owner: Noe+Pat batch table / CTO
+- **CRITICAL** `AW-HARD-FREEZE-EVIDENCE-DOC-aeaa2e8` — post-hard-freeze commit aeaa2e8 directly landed certification/validation-status documentation outside the batch channel — status `active`; owner: CTO plus Technical Writer
 - **CRITICAL** `AW-HARD-FREEZE-EVIDENCE-DOC-c8e8583` — post-hard-freeze commit c8e8583 directly landed certification/validation-status documentation outside the batch channel — status `active`; owner: CTO plus Technical Writer
 - **CRITICAL** `AW-HARD-FREEZE-EVIDENCE-DOC-18ce643` — post-hard-freeze commit 18ce643 directly landed certification/validation-status documentation outside the batch channel — status `active`; owner: CTO plus Technical Writer
 - **CRITICAL** `AW-HARD-FREEZE-EVIDENCE-DOC-e02dabd` — post-hard-freeze commit e02dabd directly landed certification/validation-status documentation outside the batch channel — status `active`; owner: CTO plus Technical Writer
