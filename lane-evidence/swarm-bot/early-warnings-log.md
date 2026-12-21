@@ -3275,3 +3275,8 @@
 ## 2026-12-21T14:45:08.729Z
 - WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-21T14:21:54.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-21T14:21:58.000Z; assignment: unknown
+
+## 2026-12-21T14:50:39.859Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T14:29:40.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
