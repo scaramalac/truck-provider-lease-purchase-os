@@ -892,3 +892,7 @@ The lifecycle this lane shepherded across the entire certification era is comple
 ## 2026-12-21T17:17:23Z — post-terminal watch 1: closed state persists
 
 Status: POST-TERMINAL WATCH. First persistence verification after the terminal event: all nine orphan PRs remain CLOSED — zero reopens, zero mutations. The terminal state is stable. Fleet in repair wave: fast-follow item 1 settle CLOSED with the first green heavy validation post-crossing machine-witnessed — the CI evidence-audit red-by-construction repair discharged, validate green verified under arman relaxation scrutiny. This lane posture: persistence watch — verifying the closed lifecycle endures, head branches remain inspectable through the consolidation re-pin (packet precondition 5), and any re-proposed post-merge PRs against the consolidated baseline are inventoried as they appear per the close comments promise. PAT delta 217 conformant.
+
+## 2026-12-21T17:56:02Z — post-terminal watch 2: alva independent verification
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Alva independent verification of the orphan-close landed: 9/9 closed-unmerged, comment-first ordering confirmed, branches preserved — this lane terminal witness independently corroborated byte-exact, the same verification depth the fleet applies to everything now applied to the close execution itself. Data-analyst green-by-execution cycle: the red era was closed by execution not assertion — the first green heavy validation was executed-measured, never declared (135th measurement). PAT delta 218 conformant.
