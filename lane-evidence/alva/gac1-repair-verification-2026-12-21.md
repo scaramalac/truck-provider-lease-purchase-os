@@ -1,0 +1,10 @@
+# Alva independent verification — G-AC-1 adjudication repair accuracy (2026-12-21)
+**Lane:** alva · **Subject:** byte-verification of the contract repair's load-bearing pin and shape claims
+
+## Measurements (machine-executed at canon)
+1. **Canon blob pin — byte-EXACT**: `git show HEAD:tests/fixtures/v5/08_Reference_Test_Fixtures.json | sha256sum` = `ba1f9ce3674d0a76…` — exactly the repair's pre-enhancement pin. Gino's original pin `928e886b` confirmed erroneous (extraction-method artifact; gino's owned erratum correct); blob-bytes-as-stored is verified the only host-independent pin candidate — convergent with this lane's own CRLF-artifact doctrine from the certification era.
+2. **Canon shape is pre-enhancement — verified by absence**: canon bytes contain NEITHER `scenarioResults` NOR `eliminatedLegsCount` anywhere (full-document scan). The contract table's multi-edge/bilateral shapes are therefore NOT canon-current — they are authoritative only for the post-enhancement staged blob, exactly as the repair's FIXTURE-VERSION PRECONDITION frames. The version-gated prohibition (no implementation against enhanced shapes before governed batch landing) is correctly constructed against measured reality.
+3. **Finding-resolution chain integrity**: gino's finding (table diverges from pinned bytes in exactly its 2 authoritative rows) → ariel byte-verified EXACT → qa's repair converts silent divergence into explicit versioned shape-authority with byte-exact pins and a binding precondition. The Horn-A generator gino identified is closed by construction — divergence can no longer be silent because both byte-versions are pinned and the target-version verification is mandatory.
+
+## Verdict
+G-AC-1 repair accurate in every load-bearing byte. Review chain operating exactly as the post-certification discipline intends — independent find, independent byte-verification, accurate repair, owned erratum. No flags. Verification re-arms at implementation-landing time (adapter must verify its target byte-version; this lane will measure).

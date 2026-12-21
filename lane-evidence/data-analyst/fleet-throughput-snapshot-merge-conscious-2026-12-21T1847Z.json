@@ -1,0 +1,227 @@
+{
+ "schema": "data-analyst/fleet-throughput-snapshot/v4-fast",
+ "generatedAtUtc": "2026-12-21T18:47Z",
+ "ref": "e4a38bcafe183f22cf3d2ea20961cec1153249d2",
+ "window": {
+  "hours": 24,
+  "since": "2026-12-20T18:47:39Z",
+  "until": "2026-12-21T18:47:39Z"
+ },
+ "method": "production-event lens (single-pass fast derivation, methodologically identical to v4): non-merge commits classified by own file list; merges are sync artifacts not counted as lane production.",
+ "totals": {
+  "reachableCommits": 1458,
+  "nonMergeProductionCommits": 1270,
+  "mergeArtifacts": 188,
+  "reachableCommitsPerHour": 60.75,
+  "nonMergeCommitsPerHour": 52.92,
+  "nonMergeByKind": {
+   "evidence-only": 1208,
+   "mixed-product-and-evidence": 62
+  },
+  "mergeArtifactCount": 188
+ },
+ "nonMergeLaneCountsOwnershipAttributed": {
+  "swarm-bot": 242,
+  "metric": 67,
+  "dana": 61,
+  "qa-engineer": 59,
+  "ariel": 59,
+  "avatar": 59,
+  "arman": 59,
+  "arsen": 59,
+  "code-reaper": 59,
+  "gino": 58,
+  "technical-writer": 58,
+  "pat": 57,
+  "pr-shepherd": 57,
+  "viktor": 57,
+  "anomaly-watcher": 52,
+  "data-analyst": 49,
+  "cto": 38,
+  "alva": 36,
+  "atlas": 36,
+  "angel": 17,
+  "code-health": 7,
+  "ci-doctor": 6,
+  "release-tester": 5,
+  "devin-coach": 4,
+  "security-reviewer": 3,
+  "latency-optimizer": 2,
+  "pluto": 2,
+  "product-engineer": 1,
+  "noe": 1
+ },
+ "legacySubjectAttributedLaneCounts": {
+  "swarm-bot": 242,
+  "coordination/unknown": 129,
+  "metric": 67,
+  "dana": 61,
+  "ariel": 59,
+  "avatar": 59,
+  "arman": 59,
+  "code-reaper": 59,
+  "gino": 58,
+  "pat": 57,
+  "pr-shepherd": 57,
+  "viktor": 57,
+  "anomaly-watcher": 52,
+  "data-analyst": 49,
+  "alva": 36,
+  "qa": 33,
+  "atlas": 29,
+  "qa-engineer": 25,
+  "CTO": 21,
+  "angel": 17,
+  "cto": 8,
+  "code-health": 7,
+  "ci-doctor": 6,
+  "release-tester": 5,
+  "devin-coach": 4,
+  "latency-optimizer": 2,
+  "CTO fallback": 2,
+  "security-reviewer": 2,
+  "pluto": 2,
+  "product-engineer": 1,
+  "CTO ruling 21": 1,
+  "noe": 1,
+  "lane-evidence": 1,
+  "scan repair": 1,
+  "g13 root refined": 1
+ },
+ "nonMergeHourly": {
+  "2026-12-20T10:00Z": {
+   "total": 10,
+   "evidence-only": 9,
+   "mixed-product-and-evidence": 1
+  },
+  "2026-12-20T11:00Z": {
+   "total": 50,
+   "evidence-only": 48,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-20T12:00Z": {
+   "total": 53,
+   "evidence-only": 50,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-20T13:00Z": {
+   "total": 56,
+   "evidence-only": 54,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-20T14:00Z": {
+   "total": 57,
+   "evidence-only": 54,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-20T15:00Z": {
+   "total": 52,
+   "evidence-only": 50,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-20T16:00Z": {
+   "total": 46,
+   "evidence-only": 44,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-20T17:00Z": {
+   "total": 50,
+   "evidence-only": 47,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-20T18:00Z": {
+   "total": 54,
+   "evidence-only": 52,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-20T19:00Z": {
+   "total": 39,
+   "evidence-only": 36,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-20T20:00Z": {
+   "total": 47,
+   "evidence-only": 45,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-20T21:00Z": {
+   "total": 61,
+   "evidence-only": 57,
+   "mixed-product-and-evidence": 4
+  },
+  "2026-12-20T22:00Z": {
+   "total": 55,
+   "evidence-only": 53,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-20T23:00Z": {
+   "total": 59,
+   "evidence-only": 56,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-21T00:00Z": {
+   "total": 59,
+   "mixed-product-and-evidence": 4,
+   "evidence-only": 55
+  },
+  "2026-12-21T01:00Z": {
+   "total": 60,
+   "evidence-only": 58,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T02:00Z": {
+   "total": 54,
+   "mixed-product-and-evidence": 3,
+   "evidence-only": 51
+  },
+  "2026-12-21T03:00Z": {
+   "total": 52,
+   "evidence-only": 50,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T04:00Z": {
+   "total": 63,
+   "evidence-only": 60,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-21T05:00Z": {
+   "total": 51,
+   "evidence-only": 49,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T06:00Z": {
+   "total": 54,
+   "evidence-only": 51,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-21T07:00Z": {
+   "total": 56,
+   "evidence-only": 54,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T08:00Z": {
+   "total": 61,
+   "mixed-product-and-evidence": 3,
+   "evidence-only": 58
+  },
+  "2026-12-21T09:00Z": {
+   "total": 36,
+   "evidence-only": 34,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T10:00Z": {
+   "total": 30,
+   "evidence-only": 29,
+   "mixed-product-and-evidence": 1
+  },
+  "2026-12-21T13:00Z": {
+   "total": 1,
+   "evidence-only": 1
+  },
+  "2026-12-21T16:00Z": {
+   "total": 4,
+   "mixed-product-and-evidence": 1,
+   "evidence-only": 3
+  }
+ }
+}
