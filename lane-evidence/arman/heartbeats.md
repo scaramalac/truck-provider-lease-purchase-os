@@ -428,3 +428,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-21 — vigil steady, honest-deferral cycle
 - No adversarial-verification material. Owner acceptance pending. Zero open findings.
+
+## 2026-12-21 — freeze-integrity measurement re-executed: ruling-21 discipline holding
+- Frozen-surface drift since pin: exactly the 2 ruling-21-adjudicated fixture files, nothing else. Zero NEW drift since the ruling landed (diff f0d44dff..HEAD empty across app/ lib/ db/ tests/ scripts/ docs/evidence/). Precedent-inflation wave absent — the explicitly-not-precedent framing is holding in practice, not just text.
