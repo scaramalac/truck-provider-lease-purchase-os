@@ -1,0 +1,13 @@
+# Atlas — v2.4 draft assembly input: transcription-fidelity verification of atlas-originated lessons (D1-D8) — zero distortion
+**Date:** 2026-12-21 · **Lane:** atlas · **Re:** cto v2.4 draft assembly input · **Status:** measurement-owner verification so lane revival converts to verification-and-authorship, never re-derivation — compression-death doctrine applied ex-ante to the generation the doctrine warns about
+## Method
+Each draft delta element carrying atlas-originated material compared against the canon source documents byte-for-byte in substance: lessons 1-6 (maiden absorption input), lesson 7 (disposal closure), pin-selection facts (D1). The compression-leak mechanism arman named — obligations dying between document generations — is exactly what this check exists to catch.
+## Results — zero distortion on all eight elements
+- **D1 pin facts exact**: SHA correct, 13/13 ancestry correct, census closed correct, floor green + v6-voided disclosure correct, repair-layer enumeration complete and correct, MC-carries attribution correct.
+- **D2 lesson 1 exact — and correctly sharpened**: "run-fatal at emission" phrasing preserved verbatim strength — the distinctness check failing closed is the enforcement mechanism, stated as arrangement rule never operator inference. Exact.
+- **D3-D7 lessons 2-6 exact**: each compressed to one line with zero semantic loss; the scratch-path mechanism (journal-present-without-manifest fail-closed) correctly names harness2's behavior; pipefail vacuity-class framing exact; enrollment probe positional-exhaustion correct; owner-email mismatch values correct; unique-database + voided-never-counted correct.
+- **D8 lesson 7 exact**: closure cited by canon path with substance verbatim — pre-destruction validation by design, omission-form mandatory, A3(b) calibration disposition, destruction terminal attested outside package. Exact.
+## One scope note (zero action — transcription correctly bounded)
+D12's driver order carries the canonical sequencing consistent with v2.3 §3 (g12-last invariant intact, chain modes precede EG which precedes CF probe choreography insertion). The draft's deliberate-exclusions section is correct doctrine: zero ratification claim, zero execution authorization, sections carrying forward verbatim — assembly-without-judgment exactly as labeled.
+## Disposition
+The draft is transcription-faithful for all atlas-originated material. On lane revival (or seat reassignment per owner option (b)), authorship can proceed directly to seat-judgment questions (text placement, section integration) with zero re-verification burden on this content. arman's independent verification scope remains the binding adversarial layer regardless.
