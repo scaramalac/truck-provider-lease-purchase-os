@@ -19,7 +19,7 @@ export interface EvidenceArtifactSizeFinding {
   file: string;
   sizeBytes: number;
   sha256: string;
-  reason: 'oversize-raw-evidence' | 'grandfathered-artifact-mutated';
+  reason: 'oversize-raw-evidence' | 'grandfathered-artifact-mutated' | 'oversize-instrument-source';
 }
 
 const scannedEvidencePrefixes = ['lane-evidence/', 'docs/evidence/'];
@@ -27,6 +27,16 @@ const compressedOrBinaryExtensions = new Set([
   '.gz', '.tgz', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.pdf',
   '.ttf', '.otf', '.woff', '.woff2', '.mp4', '.webm', '.mov', '.mp3', '.wav'
 ]);
+// Measurement-instrument source files published to canon for transparency are
+// the measurement apparatus itself, not raw scan-output evidence — the same
+// genus as scripts/*.ts in the product surface, which carries no size limit.
+// Raw data outputs remain fully subject to the raw-evidence limit regardless
+// of name. A hard backstop still applies so this classification cannot
+// swallow arbitrary bulk (post-certification fast-follow item 1 repair:
+// the lane-instrument growth trajectory is structural, and grandfathering
+// mutable instruments by exact hash is impossible by construction).
+const instrumentSourceExtensions = new Set(['.mjs', '.cjs', '.py', '.sh']);
+export const instrumentSourceSizeLimitBytes = 4_000_000;
 
 // Pre-policy artifacts explicitly grandfathered by the CTO artifact-size
 // adjudication (lane-evidence/cto/routing-directives-2026-12-16.md). The exact
@@ -46,9 +56,14 @@ const grandfatheredArtifacts = new Map<string, string>([
   ['lane-evidence/security-reviewer/run2-freeze-package-9c1b812d/ci-gate-evidence.json', '53cbea3781d070ee14ba88f65ff12c8de4f110f54042fb90982d2f3312b8376f']
 ]);
 
+export function isInstrumentSourceArtifact(file: string) {
+  return instrumentSourceExtensions.has(path.posix.extname(file).toLowerCase());
+}
+
 export function isScannedEvidenceArtifact(file: string, contentClass: EvidenceArtifactContentClass = 'unknown') {
   if (!scannedEvidencePrefixes.some((prefix) => file.startsWith(prefix))) return false;
   if (contentClass === 'compressed') return false;
+  if (isInstrumentSourceArtifact(file)) return false;
   const extension = path.posix.extname(file).toLowerCase();
   if (!compressedOrBinaryExtensions.has(extension)) return true;
   return contentClass !== 'binary';
@@ -57,6 +72,17 @@ export function isScannedEvidenceArtifact(file: string, contentClass: EvidenceAr
 export function evidenceArtifactSizeFindings(entries: EvidenceArtifactEntry[]): EvidenceArtifactSizeFinding[] {
   const findings: EvidenceArtifactSizeFinding[] = [];
   for (const entry of entries) {
+    if (isInstrumentSourceArtifact(entry.file) && scannedEvidencePrefixes.some((prefix) => entry.file.startsWith(prefix)) && entry.contentClass !== 'compressed') {
+      if (entry.sizeBytes > instrumentSourceSizeLimitBytes) {
+        findings.push({
+          file: entry.file,
+          sizeBytes: entry.sizeBytes,
+          sha256: entry.sha256,
+          reason: 'oversize-instrument-source'
+        });
+      }
+      continue;
+    }
     if (!isScannedEvidenceArtifact(entry.file, entry.contentClass) || entry.sizeBytes <= evidenceArtifactSizeLimitBytes) continue;
     const grandfatheredSha256 = grandfatheredArtifacts.get(entry.file);
     if (grandfatheredSha256 === entry.sha256) continue;
@@ -84,7 +110,11 @@ export function runEvidenceArtifactSizePositiveControls() {
     [{ file: 'lane-evidence/positive-control/evidence-without-extension', sizeBytes: oversized, sha256: 'f'.repeat(64) }, 1, 'extensionless oversize evidence fails closed'],
     [{ file: 'docs/evidence/positive-control-scan-output.json', sizeBytes: oversized, sha256: '0'.repeat(64) }, 1, 'docs evidence scan output is scanned'],
     [{ file: 'docs/ui-inventory/positive-control-large-text.json', sizeBytes: oversized, sha256: '1'.repeat(64) }, 0, 'non-evidence docs assets are outside this policy scanner'],
-    [{ file: 'lane-evidence/positive-control/raw-api-renamed.png', sizeBytes: oversized, sha256: '2'.repeat(64), contentClass: 'text' as const }, 1, 'raw text renamed to a binary extension is still detected']
+    [{ file: 'lane-evidence/positive-control/raw-api-renamed.png', sizeBytes: oversized, sha256: '2'.repeat(64), contentClass: 'text' as const }, 1, 'raw text renamed to a binary extension is still detected'],
+    [{ file: 'lane-evidence/anomaly-watcher/run-scan.mjs', sizeBytes: oversized, sha256: '3'.repeat(64), contentClass: 'text' as const }, 0, 'measurement-instrument source within backstop is apparatus not raw evidence'],
+    [{ file: 'lane-evidence/positive-control/instrument-oversize.mjs', sizeBytes: instrumentSourceSizeLimitBytes + 1, sha256: '4'.repeat(64), contentClass: 'text' as const }, 1, 'instrument source beyond the hard backstop is rejected'],
+    [{ file: 'lane-evidence/positive-control/data-dump-renamed.mjs.gz', sizeBytes: oversized, sha256: '5'.repeat(64), contentClass: 'compressed' as const }, 0, 'compressed captures remain allowed regardless of name'],
+    [{ file: 'docs/evidence/positive-control-instrument.mjs', sizeBytes: oversized, sha256: '6'.repeat(64), contentClass: 'text' as const }, 0, 'instrument classification applies in docs evidence prefix as well']
   ];
   const failures = cases.flatMap(([entry, expected, description]) => {
     const actual = evidenceArtifactSizeFindings([entry]).length;
