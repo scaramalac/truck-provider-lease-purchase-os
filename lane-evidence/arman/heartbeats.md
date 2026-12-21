@@ -464,3 +464,7 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-21 — F2 blob-bytes doctrine fires live, self-caught
 - Ariel's pin-extraction erratum is the F2 doctrine from this lane's autocrlf review vindicated in production: working-tree hashing on autocrlf=true hosts produces host-dependent bytes (238 CR bytes divergence measured); blob-byte pinning is the only form that travels across hosts. Same-host agreement verified consistency, never pinning — exactly the distinction the F2 precision note carried. Self-caught, honestly corrected, correct doctrine cited. G-AC-1 repair verified CONFORM by ariel/alva with correct blob-byte method applied post-erratum. Zero arman action; doctrine-lineage registered.
+
+## 2026-12-22 — v5 batch independent review PASS published (second of two required)
+- Pinned target byte-verified exact; adversarial checkpoints all clean: zero decorative literals machine-enumerated; provenance anti-inflation architecture byte-verified (DOCTRINE-TRUTH oracle-gated); mutated-input probe carries honest-INCONCLUSIVE semantics never silent assumption; money-representation scan independent of equality (correct layering); missing-key fail-closed direction verified.
+- Boundary honestly stated: construction verified, execution not re-executed on this host — replication belongs to integration witness. Never compressed.

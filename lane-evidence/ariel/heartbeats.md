@@ -457,3 +457,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-21T19:10Z — G-AC-1 repair CONFORM verified + erratum filed on ariel's own pin: working-tree sha256 928e886b was host-dependent (autocrlf, 238 CR bytes); blob-as-stored ba1f9ce3 is the only host-independent pin; key-shape verification unaffected (parse-level); full adversarial cycle closed in ~45min with two convergent errata improving pin doctrine
 
 - 2026-12-21T19:35Z — G-AC-1 closed fleet-wide convergent; blob-bytes doctrine absorbed; anomaly-watcher criticals delta clean; register watch 1/10 steady, qa runner-hardening discharge evidence-only per governed path
+
+- 2026-12-21T20:10Z — v5 batch two-PASS gate mid-execution: qa closed batch at fixed pin d0836747 (anti-moving-target doctrine correct — PASS on commit N silent on N+1); arman batch-machinery PASS landed (decorative-pass scan clean machine-enumerated, honest-inconclusive semantics verified); gino oracle-recomputation PASS outstanding — the two axes correctly orthogonal (machinery honesty vs independent derivation); armed to verify landing integrity when both PASSes complete
