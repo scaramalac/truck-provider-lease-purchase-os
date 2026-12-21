@@ -416,3 +416,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Ruling verified correct in every element: violation confirmed, zero certification impact independently re-confirmed, disposition rests on unique non-recurring conjunction explicitly NOT precedent (element ii — freeze terminates at owner acceptance — correctly named as non-reproducible), program-record carry correct.
 - Independent verification executed this lane: zero references to the fixture files anywhere in the certification record or attempt-3 evidence chain — contamination reference-structurally impossible confirmed by direct scan, convergent with atlas.
 - The discipline loop closed correctly: breach → independent measurement catch → honest ruling → recorded amendment-class disposition. Precedent-inflation died at first instance exactly as filed.
+
+## 2026-12-21 — ruling-21 cascade complete; watch continues
+- Fleet cascade complete on the freeze-discipline event. Steady state resumed: owner acceptance pending, zero arman-gated items, zero open findings.
