@@ -3789,3 +3789,13 @@
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-21T23:22:26.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-21T23:22:34.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T23:22:21.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T23:49:29.967Z
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-21T23:26:20.000Z; assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 25m, last activity 2026-12-21T23:24:02.000Z; assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-21T23:28:07.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- CRITICAL: `pluto` entered dead (was idle), age 2h 1m, last activity 2026-12-21T21:48:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- INFO: `qa-engineer` entered idle (was active), age 25m, last activity 2026-12-21T23:24:29.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
