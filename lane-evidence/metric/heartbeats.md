@@ -224,3 +224,4 @@
 - 10:09Z certification record FINAL CONFIRM conform-clean — ready for owner acceptance. No metric routing. Lane idle-correct.
 - 10:10Z awaiting owner acceptance — FINAL verified all lanes, quiet cycle. No metric routing. Lane idle-correct.
 - 10:33Z awaiting owner acceptance — era-arc capstone 124 readings six phases. No metric routing. Lane idle-correct.
+- 10:33Z awaiting owner acceptance steady state — G1 independent-verification design v1. No metric routing. Lane idle-correct.
