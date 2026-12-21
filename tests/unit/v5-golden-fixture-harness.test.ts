@@ -258,3 +258,37 @@ describe('v5 golden fixture harness', () => {
     expect(results[0]).toMatchObject({ caseId: 'CONTROL-A', status: 'passed' });
   });
 });
+
+describe('runner-level money-representation enforcement (GFI-R2/O2 hardening)', () => {
+  it('scanMoneyRepresentationViolations flags float money positions', async () => {
+    const { scanMoneyRepresentationViolations } = await import('../helpers/v5-golden-fixtures');
+    expect(scanMoneyRepresentationViolations({ netSettlementCents: 263750.5 })).toHaveLength(1);
+    expect(scanMoneyRepresentationViolations({ netSettlementCents: 263750 })).toHaveLength(0);
+    expect(scanMoneyRepresentationViolations({ grossWagesCents: 66000.0 - 0.0 })).toHaveLength(0);
+    expect(scanMoneyRepresentationViolations({ unit: 'usd_cents', cents: 100.5 })).toHaveLength(1);
+    expect(scanMoneyRepresentationViolations({ paidMiles: 1100.5 })).toHaveLength(0);
+    expect(scanMoneyRepresentationViolations({ scenarioResults: [{ netSettlementCents: 0.5 }] })).toHaveLength(1);
+  });
+
+  it('runner fails closed on float money output even when numerically close to expectation', async () => {
+    const { loadV5ReferenceFixtures, runV5GoldenFixtureCases } = await import('../helpers/v5-golden-fixtures');
+    const loaded = loadV5ReferenceFixtures();
+    const handlers = {
+      'V5-F09': () => ({ paidMiles: 1100, unpaidDeadheadMiles: 140, grossWagesCents: 66000.000001 })
+    };
+    const results = await runV5GoldenFixtureCases(loaded.fixture, handlers as never);
+    const f09 = results.find((r) => r.caseId === 'V5-F09');
+    expect(f09?.status).toBe('failed');
+    expect(f09?.error).toContain('money-representation violation');
+  });
+
+  it('runner passes integer-money correct output unchanged', async () => {
+    const { loadV5ReferenceFixtures, runV5GoldenFixtureCases } = await import('../helpers/v5-golden-fixtures');
+    const loaded = loadV5ReferenceFixtures();
+    const f09case = loaded.fixture.cases.find((c) => c.id === 'V5-F09')!;
+    const handlers = { 'V5-F09': () => ({ paidMiles: 1100, unpaidDeadheadMiles: 140, grossWagesCents: 66000 }) };
+    const results = await runV5GoldenFixtureCases(loaded.fixture, handlers as never);
+    const f09 = results.find((r) => r.caseId === 'V5-F09');
+    expect(f09?.status).toBe('passed');
+  });
+});

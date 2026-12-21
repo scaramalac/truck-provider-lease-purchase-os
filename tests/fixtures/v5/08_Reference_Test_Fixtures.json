@@ -1,10 +1,10 @@
 {
-  "status": "synthetic reference fixture scaffolding — invented synthetic values only, never oracle-derived, never confidential; doctrine-domain-shaped executable target for future adapters",
+  "status": "synthetic reference fixture scaffolding \u2014 invented synthetic values only, never oracle-derived, never confidential; doctrine-domain-shaped executable target for future adapters",
   "cases": [
     {
       "id": "V5-F01",
       "domain": "lp-regression",
-      "description": "LP regression baseline — lease-purchase owner-operator percentage settlement: 72% of synthetic linehaul, fuel surcharge passthrough non-percentage-bearing, truck-payment and escrow deductions reconciled exactly",
+      "description": "LP regression baseline \u2014 lease-purchase owner-operator percentage settlement: 72% of synthetic linehaul, fuel surcharge passthrough non-percentage-bearing, truck-payment and escrow deductions reconciled exactly",
       "inputs": {
         "compensationModel": "lease_purchase_owner_operator_percentage",
         "linehaulCents": 425000,
@@ -12,8 +12,14 @@
         "accessorialCents": 0,
         "percentageBasisPoints": 7200,
         "deductions": [
-          { "kind": "truck_payment", "amountCents": 68500 },
-          { "kind": "escrow_contribution", "amountCents": 15000 }
+          {
+            "kind": "truck_payment",
+            "amountCents": 68500
+          },
+          {
+            "kind": "escrow_contribution",
+            "amountCents": 15000
+          }
         ],
         "loadedMiles": 1180,
         "deadheadMiles": 90
@@ -28,32 +34,100 @@
     {
       "id": "V5-F02",
       "domain": "lp-regression",
-      "description": "LP regression deduction reconciliation — synthetic low-gross settlement where deductions are itemized exactly and net floors at zero, never negative",
+      "description": "LP regression deduction floor \u2014 synthetic multi-edge verification: exact-boundary (gross exactly equals deductions \u2014 sharpest edge: implementations erroring on exact-zero-net fail here while passing exceeding cases), exceeding (floor presence), zero-gross (degenerate). Net floors at zero, never negative",
       "inputs": {
         "compensationModel": "lease_purchase_owner_operator_percentage",
-        "linehaulCents": 180000,
-        "fuelSurchargeCents": 0,
-        "accessorialCents": 0,
-        "percentageBasisPoints": 7000,
-        "deductions": [
-          { "kind": "truck_payment", "amountCents": 68500 },
-          { "kind": "escrow_contribution", "amountCents": 15000 },
-          { "kind": "insurance", "amountCents": 45000 }
-        ],
-        "loadedMiles": 640,
-        "deadheadMiles": 30
+        "scenarios": [
+          {
+            "edge": "exact_boundary",
+            "linehaulCents": 180000,
+            "fuelSurchargeCents": 0,
+            "accessorialCents": 0,
+            "percentageBasisPoints": 7000,
+            "deductions": [
+              {
+                "kind": "truck_payment",
+                "amountCents": 68500
+              },
+              {
+                "kind": "escrow_contribution",
+                "amountCents": 15000
+              },
+              {
+                "kind": "insurance",
+                "amountCents": 42500
+              }
+            ],
+            "loadedMiles": 640,
+            "deadheadMiles": 30
+          },
+          {
+            "edge": "exceeding",
+            "linehaulCents": 180000,
+            "fuelSurchargeCents": 0,
+            "accessorialCents": 0,
+            "percentageBasisPoints": 7000,
+            "deductions": [
+              {
+                "kind": "truck_payment",
+                "amountCents": 68500
+              },
+              {
+                "kind": "escrow_contribution",
+                "amountCents": 15000
+              },
+              {
+                "kind": "insurance",
+                "amountCents": 45000
+              }
+            ],
+            "loadedMiles": 640,
+            "deadheadMiles": 30
+          },
+          {
+            "edge": "zero_gross",
+            "linehaulCents": 0,
+            "fuelSurchargeCents": 0,
+            "accessorialCents": 0,
+            "percentageBasisPoints": 7000,
+            "deductions": [
+              {
+                "kind": "truck_payment",
+                "amountCents": 68500
+              }
+            ],
+            "loadedMiles": 0,
+            "deadheadMiles": 0
+          }
+        ]
       },
       "expected": {
-        "grossPercentageCents": 126000,
-        "grossCompensationCents": 126000,
-        "totalDeductionsCents": 128500,
-        "netSettlementCents": 0
+        "scenarioResults": [
+          {
+            "edge": "exact_boundary",
+            "grossPercentageCents": 126000,
+            "totalDeductionsCents": 126000,
+            "netSettlementCents": 0
+          },
+          {
+            "edge": "exceeding",
+            "grossPercentageCents": 126000,
+            "totalDeductionsCents": 128500,
+            "netSettlementCents": 0
+          },
+          {
+            "edge": "zero_gross",
+            "grossPercentageCents": 0,
+            "totalDeductionsCents": 68500,
+            "netSettlementCents": 0
+          }
+        ]
       }
     },
     {
       "id": "V5-F03",
       "domain": "managed-oo-math",
-      "description": "Managed owner-operator hybrid — synthetic base CPM on all dispatched miles (loaded+deadhead) plus percentage of linehaul, exact integer-cent composition",
+      "description": "Managed owner-operator hybrid \u2014 synthetic base CPM on all dispatched miles (loaded+deadhead) plus percentage of linehaul, exact integer-cent composition",
       "inputs": {
         "compensationModel": "managed_owner_operator_hybrid",
         "linehaulCents": 390000,
@@ -72,7 +146,7 @@
     {
       "id": "V5-F04",
       "domain": "w2-percentage",
-      "description": "W-2 percentage driver — synthetic 28% of linehaul gross wages, employer-borne cost structure (zero owner-operator deductions)",
+      "description": "W-2 percentage driver \u2014 synthetic 28% of linehaul gross wages, employer-borne cost structure (zero owner-operator deductions)",
       "inputs": {
         "compensationModel": "w2_percentage",
         "linehaulCents": 312500,
@@ -89,7 +163,7 @@
     {
       "id": "V5-F05",
       "domain": "w2-cpm",
-      "description": "W-2 CPM driver — synthetic 58 cents per loaded mile, deadhead excluded from mileage pay per synthetic policy",
+      "description": "W-2 CPM driver \u2014 synthetic 58 cents per loaded mile, deadhead excluded from mileage pay per synthetic policy",
       "inputs": {
         "compensationModel": "w2_cpm",
         "cpmCents": 58,
@@ -106,7 +180,7 @@
     {
       "id": "V5-F06",
       "domain": "observed-1099",
-      "description": "Observed-1099 contractor — synthetic 75% percentage settlement with zero withholding/benefits deductions; classification observed-not-adjudicated",
+      "description": "Observed-1099 contractor \u2014 synthetic 75% percentage settlement with zero withholding/benefits deductions; classification observed-not-adjudicated",
       "inputs": {
         "compensationModel": "independent_contractor_1099_observed",
         "linehaulCents": 268000,
@@ -123,30 +197,57 @@
     {
       "id": "V5-F07",
       "domain": "entity-consolidation-elimination",
-      "description": "Entity consolidation elimination — synthetic two-entity rollup: intercompany carrier revenue eliminated exactly once, never double-counted in consolidated totals",
+      "description": "Entity consolidation elimination \u2014 synthetic bilateral-booking rollup: BOTH entities book intercompany amounts toward each other; elimination must eliminate BOTH legs exactly once, never double-counted, never single-direction",
       "inputs": {
         "entities": [
-          { "entityId": "synthetic-parent-carrier", "externalRevenueCents": 940000, "intercompanyRevenueCents": 150000 },
-          { "entityId": "synthetic-sub-carrier", "externalRevenueCents": 210000, "intercompanyRevenueCents": 0 }
+          {
+            "entityId": "synthetic-parent-carrier",
+            "externalRevenueCents": 940000,
+            "intercompanyRevenueCents": 150000
+          },
+          {
+            "entityId": "synthetic-sub-carrier",
+            "externalRevenueCents": 210000,
+            "intercompanyRevenueCents": 60000
+          }
         ],
-        "intercompanyCounterpartyPair": ["synthetic-parent-carrier", "synthetic-sub-carrier"]
+        "intercompanyCounterpartyPairs": [
+          [
+            "synthetic-parent-carrier",
+            "synthetic-sub-carrier"
+          ],
+          [
+            "synthetic-sub-carrier",
+            "synthetic-parent-carrier"
+          ]
+        ]
       },
       "expected": {
         "consolidatedExternalRevenueCents": 1150000,
-        "eliminatedIntercompanyCents": 150000,
+        "eliminatedIntercompanyCents": 210000,
+        "eliminatedLegsCount": 2,
         "consolidatedReportedRevenueCents": 1150000
       }
     },
     {
       "id": "V5-F08",
       "domain": "revenue-truth",
-      "description": "Revenue truth — synthetic invoice decomposition: percentage compensation base is linehaul only; accessorial revenue (detention, layover) classified non-percentage-bearing",
+      "description": "Revenue truth \u2014 synthetic invoice decomposition: percentage compensation base is linehaul only; accessorial revenue (detention, layover) classified non-percentage-bearing",
       "inputs": {
         "invoiceTotalCents": 500000,
         "components": [
-          { "kind": "linehaul", "amountCents": 431000 },
-          { "kind": "detention", "amountCents": 45000 },
-          { "kind": "layover", "amountCents": 24000 }
+          {
+            "kind": "linehaul",
+            "amountCents": 431000
+          },
+          {
+            "kind": "detention",
+            "amountCents": 45000
+          },
+          {
+            "kind": "layover",
+            "amountCents": 24000
+          }
         ],
         "percentageBasisPoints": 7000
       },
@@ -159,7 +260,7 @@
     {
       "id": "V5-F09",
       "domain": "deadhead",
-      "description": "Deadhead exclusion — synthetic loaded-only CPM policy: deadhead miles tracked for duty/analysis but excluded from paid miles exactly",
+      "description": "Deadhead exclusion \u2014 synthetic loaded-only CPM policy: deadhead miles tracked for duty/analysis but excluded from paid miles exactly",
       "inputs": {
         "compensationModel": "w2_cpm",
         "cpmCents": 60,
@@ -176,7 +277,7 @@
     {
       "id": "V5-F10",
       "domain": "deadhead",
-      "description": "Deadhead distinct-rate — synthetic split CPM policy: loaded miles at 62cpm, deadhead miles at reduced 30cpm, components summed exactly",
+      "description": "Deadhead distinct-rate \u2014 synthetic split CPM policy: loaded miles at 62cpm, deadhead miles at reduced 30cpm, components summed exactly",
       "inputs": {
         "compensationModel": "w2_cpm_split_deadhead",
         "loadedCpmCents": 62,
@@ -193,16 +294,28 @@
     {
       "id": "V5-F11",
       "domain": "effective-dated-splits",
-      "description": "Effective-dated rate split — synthetic mid-period CPM change: miles allocated to rate segments by effective date, never blended; segments summed exactly",
+      "description": "Effective-dated rate split \u2014 synthetic mid-period CPM change: miles allocated to rate segments by effective date, never blended; segments summed exactly",
       "inputs": {
         "compensationModel": "w2_cpm",
         "rateSchedule": [
-          { "effectiveFrom": "2026-01-01", "cpmCents": 55 },
-          { "effectiveFrom": "2026-02-15", "cpmCents": 60 }
+          {
+            "effectiveFrom": "2026-01-01",
+            "cpmCents": 55
+          },
+          {
+            "effectiveFrom": "2026-02-15",
+            "cpmCents": 60
+          }
         ],
         "mileageSegments": [
-          { "segmentDate": "2026-02-10", "loadedMiles": 400 },
-          { "segmentDate": "2026-02-20", "loadedMiles": 600 }
+          {
+            "segmentDate": "2026-02-10",
+            "loadedMiles": 400
+          },
+          {
+            "segmentDate": "2026-02-20",
+            "loadedMiles": 600
+          }
         ]
       },
       "expected": {
@@ -215,16 +328,31 @@
     {
       "id": "V5-F12",
       "domain": "effective-dated-splits",
-      "description": "Effective-dated model transition — synthetic mid-period compensation-model change (percentage to CPM): each segment computed under its own governing model exactly, no cross-model blending",
+      "description": "Effective-dated model transition \u2014 synthetic mid-period compensation-model change (percentage to CPM): each segment computed under its own governing model exactly, no cross-model blending",
       "inputs": {
         "compensationModel": "w2_transitional",
         "modelSchedule": [
-          { "effectiveFrom": "2026-01-01", "model": "w2_percentage", "percentageBasisPoints": 7000 },
-          { "effectiveFrom": "2026-02-01", "model": "w2_cpm", "cpmCents": 58 }
+          {
+            "effectiveFrom": "2026-01-01",
+            "model": "w2_percentage",
+            "percentageBasisPoints": 7000
+          },
+          {
+            "effectiveFrom": "2026-02-01",
+            "model": "w2_cpm",
+            "cpmCents": 58
+          }
         ],
         "segments": [
-          { "segmentDate": "2026-01-20", "linehaulCents": 150000, "loadedMiles": 430 },
-          { "segmentDate": "2026-02-10", "loadedMiles": 500 }
+          {
+            "segmentDate": "2026-01-20",
+            "linehaulCents": 150000,
+            "loadedMiles": 430
+          },
+          {
+            "segmentDate": "2026-02-10",
+            "loadedMiles": 500
+          }
         ]
       },
       "expected": {
