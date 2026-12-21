@@ -3540,3 +3540,9 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-21T18:11:58.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-21T18:12:12.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T18:39:47.849Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-21T18:19:19.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
