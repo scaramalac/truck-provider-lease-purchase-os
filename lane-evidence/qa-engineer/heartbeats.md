@@ -750,3 +750,7 @@ Atlas pre-staging post-certification repair designs (scanner/ci-gate overlay-awa
 ## 2026-12-21T16:05:00Z — liveness: vigil cycle 5, steady hold continues
 
 Vigil cycle 5 fleet-wide; REQ verification queue advancing (REQ-026 byte-verified, freeze intact). Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T16:40:00Z — wait used productively: instrument feed-forward enhancements EXECUTED — exactness discrimination now machine-decidable in future captures
+
+QA-owned feed-forward gaps discharged in editorial ownership (independent of gino's scaffold verification — different artifact, zero invalidation): domStructuralSnapshot now captures (1) invalidFields — per-field aria-invalid states for ALL inputs beyond the offending field, and (2) alertContents — alert region text content (capped 500 chars/node). Effect: single-vs-multi-dimension discrimination — the exact adjudication question attempt-3 could not machine-decide — becomes machine-decidable from captured evidence in any future CF execution, even without payload bytes. Additive-only minor schema extension disclosed: zero existing keys altered, verdict logic untouched, self-test NIC green, zero CR. Freeze posture: lane-evidence instrument, certified unit untouched.
