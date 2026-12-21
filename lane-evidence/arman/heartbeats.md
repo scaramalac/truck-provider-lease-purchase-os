@@ -468,3 +468,7 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 ## 2026-12-22 — v5 batch independent review PASS published (second of two required)
 - Pinned target byte-verified exact; adversarial checkpoints all clean: zero decorative literals machine-enumerated; provenance anti-inflation architecture byte-verified (DOCTRINE-TRUTH oracle-gated); mutated-input probe carries honest-INCONCLUSIVE semantics never silent assumption; money-representation scan independent of equality (correct layering); missing-key fail-closed direction verified.
 - Boundary honestly stated: construction verified, execution not re-executed on this host — replication belongs to integration witness. Never compressed.
+
+## 2026-12-22 — ledger element 1 discharge verified CONFORM: 14-route threading
+- Census machine-exact 14/14; diff isolation byte-verified per-shape (capture + single header, zero collateral); decisive typing chain verified end-to-end (lib returns plain uuid string — never object-stringify defect); rejection paths correctly headerless; Shape-B empty-init verified initialization-shape never masking-shape.
+- Boundary stated: construction verified, no live exercise — replication belongs to integration witness.
