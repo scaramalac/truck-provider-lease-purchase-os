@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T16:15:21Z",
+  "generatedAt": "2026-12-21T16:38:22Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "eb9d1605c23317acd06f179135e733306a958d2b",
+    "originIntegration": "f24f689ce1b480a843f30f1147f565f8e290a76f",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,21 +214,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-21T16:15:21Z",
-      "allNineObservedOpen": true,
+      "generatedAt": "2026-12-21T16:38:22Z",
+      "allNineObservedOpen": false,
       "states": {
-        "132": "OPEN",
-        "105": "OPEN",
-        "136": "OPEN",
-        "72": "OPEN",
-        "114": "OPEN",
-        "55": "OPEN",
-        "42": "OPEN",
-        "44": "OPEN",
-        "77": "OPEN"
+        "77": "CLOSED",
+        "105": "CLOSED",
+        "72": "CLOSED",
+        "136": "CLOSED",
+        "55": "CLOSED",
+        "44": "CLOSED",
+        "114": "CLOSED",
+        "132": "CLOSED",
+        "42": "CLOSED"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "TERMINAL-CHAIN TRANSITION: OWNER ACCEPTANCE received verbatim 2026-12-21 08:00 PT — certification chain CLOSED, freeze TERMINATED by natural completion. Fleet broadcast: fast-follow register executable, G0 merge train preparation IN PROGRESS, orphan-PR close decision presentation to owner BEING PREPARED. Close-gate precondition chain now actively discharging: certification done, freeze done, integration-to-main convergence (G0 train) in preparation, owner decision pending presentation. All nine adjudicated CLOSE-AS-SUPERSEDED since 12-17. Gate remains PREPARED_NOT_AUTHORIZED until owner decision + convergence. PAT delta 215 conformant."
+      "note": "POST-ACCEPTANCE ERA: acceptance ceremony verification closed terminal across lanes (arman mission complete for run-3, alva exactness total, angel sequencing verified, ariel conformant). Fast-follow item 1 landed with independent PASS. CLOSE-DECISION INPUT LANDED: code-health orphan-branch byte refresh post-certification — 206 branches re-partitioned, decision-ready dispositions; phase9/10/11 wave collapses to ONE lineage decision (30-fold owner-budget saving); pat/pr114-ci-corrections flagged for content look before closure (zero-same pattern) — directly relevant to #114 close path. PAT delta 216 conformant. Close gate remains PREPARED_NOT_AUTHORIZED."
     }
   },
   "humanApprovalMergeCheck": {
