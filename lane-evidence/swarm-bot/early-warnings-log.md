@@ -3304,3 +3304,12 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-21T14:46:02.000Z; assignment: unknown
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-21T15:11:36.459Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-21T14:49:03.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-21T14:49:28.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-21T14:48:53.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
