@@ -1,0 +1,35 @@
+{
+  "schema": "data-analyst/postpin-evidence-size-scan-observation/v2",
+  "generatedAtUtc": "2026-12-21T0654Z",
+  "canonPin": "107c2e3ff43f46bd0bc7695fd11b21b9e14a753f",
+  "scanner": {
+    "path": "scripts/evidence-artifact-size-scan.ts",
+    "sha256AtPin": "25dc4e7c6146d1c54019bb74f943ebc6c90eac3017740deeeaf91a48ec044095",
+    "policyLimitBytes": 500000,
+    "grandfatheredEntriesParsed": 8
+  },
+  "method": "exact-tree reproduction v2: grandfatheredArtifacts map PARSED FROM SCANNER BYTES AT PIN (per scan-reproduction-erratum-2026-12-19T1430Z); lane-evidence/ and docs/evidence/ prefixes; compressed/binary content-class exclusion; exact path+sha256 grandfathering",
+  "scannedFiles": 8347,
+  "findings": [
+    {
+      "file": "lane-evidence/anomaly-watcher/run-scan.mjs",
+      "sizeBytes": 548279,
+      "sha256": "66aab8c759c3611e99955a3049ae5bbacf6c675587439fe465fbf3bb9bdda90d",
+      "gitBlobSha1": "16d0f314d5ce7d9a86c8f67347451d8619f465e5",
+      "reason": "oversize-raw-evidence",
+      "contentClass": "text",
+      "grandfathered": false
+    }
+  ],
+  "grandfatheredArtifactsVerifiedExact": [
+    "docs/evidence/gate-c-final-zero-count-scan.json",
+    "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+    "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json",
+    "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md",
+    "lane-evidence/release-tester/api-evidence/runs-branch-page1.json",
+    "lane-evidence/release-tester/api-evidence/runs-branch-page2.json",
+    "lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json",
+    "lane-evidence/security-reviewer/run2-freeze-package-9c1b812d/ci-gate-evidence.json"
+  ],
+  "interpretation": "v2 instrument: pin-exact exception semantics. Zero findings = scanner green reproduced independently."
+}
