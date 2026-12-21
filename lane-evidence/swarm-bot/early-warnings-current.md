@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-21T02:26:07.420Z)
+# SWARM BOT early warnings — current (2026-12-21T02:46:52.953Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **39**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **38**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T02:04:38.000Z |
-| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T02:03:29.000Z |
-| warning | cto | idle | 1h 10m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
-| warning | dana | idle | 20m | silk-field | — | 2026-12-21T02:06:03.000Z |
-| warning | noe | idle | 1h 6m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pluto | idle | 50m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 7h 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | cto | idle | 1h 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T01:15:37.000Z |
+| warning | noe | idle | 1h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pluto | idle | 1h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 7h 48m | cloud/evidence-only | Security review/verdict relay | 2026-12-20T18:58:10.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-21T02:26:21.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -52,4 +50,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **39**.
 - **critical** 20da263 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** 3eec60a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** 2ca8fc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): disclose certification-adjudicated signing validation defect
-- **critical** e818f76 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
