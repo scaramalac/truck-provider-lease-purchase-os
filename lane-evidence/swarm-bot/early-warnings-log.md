@@ -3570,3 +3570,17 @@
 - WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-21T18:28:27.000Z; assignment: V5 conformance review
 - WARNING: `pr-shepherd` entered idle (was active), age 24m, last activity 2026-12-21T18:27:53.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 26m, last activity 2026-12-21T18:26:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-21T19:01:03.451Z
+- WARNING: `ci-doctor` entered idle (was active), age 25m, last activity 2026-12-21T18:35:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 26m, last activity 2026-12-21T18:34:48.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-21T18:38:23.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 25m, last activity 2026-12-21T18:35:53.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 27m, last activity 2026-12-21T18:33:37.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-21T18:38:38.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
