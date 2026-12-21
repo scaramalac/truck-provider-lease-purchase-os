@@ -2717,3 +2717,15 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-21T08:32:37.000Z; assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-21T08:32:16.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T08:32:47.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T08:59:49.755Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-21T08:39:28.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-21T08:39:07.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat

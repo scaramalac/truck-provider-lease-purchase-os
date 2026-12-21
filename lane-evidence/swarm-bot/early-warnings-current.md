@@ -1,21 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-21T08:54:27.281Z)
+# SWARM BOT early warnings — current (2026-12-21T08:59:49.755Z)
 
-Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **38**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **38**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-21T08:33:47.000Z |
-| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T08:32:10.000Z |
-| warning | dana | idle | 22m | silk-field | — | 2026-12-21T08:32:08.000Z |
-| warning | gino | idle | 22m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-21T08:32:26.000Z |
-| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T08:32:48.000Z |
-| critical | noe | dead | 7h 34m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-21T08:32:37.000Z |
-| critical | pluto | dead | 7h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T08:32:16.000Z |
-| critical | security-reviewer | dead | 4h 11m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T08:39:28.000Z |
+| critical | noe | dead | 7h 40m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-21T08:39:07.000Z |
+| critical | pluto | dead | 7h 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 4h 16m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T08:32:47.000Z |
 
 ## Freeze-window warnings
 - **critical** 9d1cab9 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-017 authentication row
