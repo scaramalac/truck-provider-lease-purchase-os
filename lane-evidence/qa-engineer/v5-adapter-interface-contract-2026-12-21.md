@@ -4,6 +4,8 @@
 
 Status: contract specification for the adapter layer QA's execution machinery consumes. Lane-evidence surface (doctrine/evidence, not product code). Derived from the synthetic scaffold fixture shapes; when confidential host-local oracle fixtures bind, their case content governs VALUES but this contract governs SHAPE.
 
+**FIXTURE-VERSION PRECONDITION (G-AC-1 repair, binding)**: the §2 table is authoritative for POST-ENHANCEMENT fixture bytes ONLY (staged qa-f2 batch: F02 multi-edge scenarioResults, F07 bilateral with eliminatedLegsCount). Shape-authority pins: pre-enhancement canon blob sha256 prefix `ba1f9ce3674d0a76` (F02 single-edge flat keys, F07 three-key asymmetric-simple — these govern ANY implementation begun before batch landing); post-enhancement staged blob sha256 prefix `e4a4c78999700594` (table-authoritative). Adapter implementation MUST verify which byte-version it targets; implementation against enhanced shapes before governed batch landing is prohibited. Disclosed byte-computation discrepancy (gino pin 928e886b vs blob-computed ba1f9ce3) is registered in g-ac-1-adjudication-response-2026-12-21.md — pin extraction method doctrine pending; blob-bytes-as-stored is the only host-independent pin candidate.
+
 ## 1. Adapter registration interface
 
 The executor (`tests/helpers/v5-golden-executor.ts`, staged qa-f2 pending review) consumes `V5GoldenAdapter`: a partial record keyed by case ID V5-F01..V5-F12, each value an async-or-sync handler `(fixtureCase) => actualOutput`. Contract obligations:
