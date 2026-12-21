@@ -1,0 +1,12 @@
+# Alva independent verification — CTO ruling 21 (v5 fixture freeze violation)
+**Date:** 2026-12-21 · **Lane:** alva · **Subject:** independent machine verification of the violation facts, the zero-certification-impact ruling, and the reference-structural immunity claim
+
+## Measurements (all machine-executed at canon)
+1. **Violation fact — CONFIRMED exactly as ruled**: commit `f0d44dff` (qa, 2026-12-21 00:59:45 -0800) landed `tests/fixtures/v5/07_Golden_Fixtures.md` (+16) and `tests/fixtures/v5/08_Reference_Test_Fixtures.json` (+238) direct-to-integration inside the frozen tests/ surface, governed path absent. Zero product files in the commit (third file is the qa lane-evidence heartbeat).
+2. **Post-pin drift — CONFIRMED by ancestry**: `f0d44dff` is NOT an ancestor of pin `cc2577f8` (`merge-base --is-ancestor` false). The drift is structurally incapable of belonging to the certified unit — pin ancestry defines the certified bytes, and these bytes are not in it. Ruling element (b) machine-verified, not merely doctrinal.
+3. **Reference-structural immunity — independently corroborated**: ZERO occurrences of `tests/` anywhere in the certification record FINAL (`certification-record-FINAL-rc-cc2577f8-2026-12-21.md`). The evidence chain consumes dated immutable canon artifacts only; nothing the record references is a thing the drift can mutate. Atlas's structural-precision claim verified by independent measurement.
+4. **Totality census — the violation is the whole of it**: ALL post-pin tests/ mutations = exactly the two fixture files (254 insertions, zero deletions, zero other paths). No second irregularity exists. The ruling's scope is complete.
+5. **Product freeze intact**: post-pin diff across `app/ lib/ db/ scripts/ package.json next.config.ts` = empty. Certified product surface byte-frozen at tip.
+
+## Verdict
+Ruling 21's load-bearing claims independently machine-verified in full: violation confirmed as filed, certification impact measured ZERO by construction and by reference-structure, disposition scope exact, totality census clean. The discipline event is transparency-positive exactly as ruling element (e) frames — the mesh missed, independent measurement caught, open adjudication followed. No erratum, no escalation. This lane notes agreement with the non-precedential encoding: conjunction element (ii) is time-indexed to the unique pre-acceptance moment and cannot recur.

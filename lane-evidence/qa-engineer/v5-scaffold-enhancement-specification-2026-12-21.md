@@ -36,3 +36,9 @@ Pre-committed position: prefer (c), fall back to documenting the gap explicitly 
 2. Validator re-run green + arithmetic machine-recheck
 3. gino re-verification requested explicitly (verification invalidation disclosed, never silent)
 4. Revision digest recorded in lane evidence with supersession lineage
+
+## AMENDMENT 2026-12-21 (ruling 21 absorption — binding)
+The execution protocol is governed-path constrained: tests/ is frozen until owner acceptance. If the freeze is
+active at execution time, the enhancement revision routes through the CTO staging batch with two independent
+pre-landing PASS reviews, or waits for freeze termination — NEVER direct-to-integration. QA's original landing
+violated this discipline under a defective harness-precedent analogy; absorbed without exception-forward.
