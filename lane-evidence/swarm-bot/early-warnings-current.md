@@ -1,15 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-21T12:34:10.622Z)
+# SWARM BOT early warnings — current (2026-12-21T12:39:20.605Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **40**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **39**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T12:12:38.000Z |
-| critical | cto | dead | 2h 52m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T09:41:12.000Z |
-| critical | noe | dead | 11h 14m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-21T12:11:43.000Z |
-| critical | pluto | dead | 10h 58m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 7h 51m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-21T12:19:18.000Z |
+| critical | cto | dead | 2h 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T09:41:12.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-21T12:17:48.000Z |
+| critical | noe | dead | 11h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 11h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-21T12:18:22.000Z |
+| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T12:17:58.000Z |
+| critical | security-reviewer | dead | 7h 56m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-21T12:17:53.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -52,4 +55,3 @@ Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **40**.
 - **critical** e640aa9 landed on a frozen product surface after HARD FREEZE with no exemption channel: Implement validator-v4 per-class g14 cross-reference verification
 - **critical** 64f2c6b landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-021 no-credit-underwriting row
 - **critical** 23a3725 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-020 obligation analytics row
-- **critical** 9eb72af landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into ci-doctor/work
