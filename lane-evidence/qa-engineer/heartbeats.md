@@ -674,3 +674,7 @@ v2.4 authorship in progress at the revived seat; ratification gate hot; zero-fri
 ## 2026-12-21T04:35:00Z — liveness: v2.4 authorship continues, MC-31..34 candidates canonizing run-3 lessons
 
 v2.4 authorship continues; machine-check canonization advancing (MC-29/30 retroactive specs, MC-31..34 candidates from run-3 cycle evidence — the certification cycle's hard-won lessons becoming standing machinery). Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T05:30:00Z — ACTIVE DUTY: cf-probes instrument repair COMPLETE — R1/R2/R3 repaired, self-test green, atlas-ruling-conformant
+
+CTO integration-test defects discharged in editorial ownership hours before binding execution: R1 wrong-table witness (signEventCount now counts signature_events event_type='signed' envelope-scoped — product behavior verified at pin bytes before repair), R2 CF-N4 s2 (snapshot selector now includes packageIntent), R3 hydration desync (hydration-settle interaction gates at all six interactive probes N1/P1/N2/P2/N3/P3 — atlas-ruling-conformant fiber-commit witness, mutation-quiescence persistence closed-loop, terminal arrangement-error refusal). Self-test NIC 3/3 green, syntax valid, zero CR bytes. Repair evidence + adjudication response published: instrument repair correct path confirmed, product event-model asymmetry question is separate fast-follow, NO re-pin needed (lane evidence not product). Ratification must carry the instrument-repair disclosure. Probe line execution-ready at successor pin.

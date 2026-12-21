@@ -46,6 +46,8 @@ async function domStructuralSnapshot(page, offendingSelector) {
   return await page.evaluate((sel) => {
     const forms = [...document.querySelectorAll('form')];
     const ceremonyInput = document.querySelector('input[name=signatureIntent]')
+      || document.querySelector('input[name=packageIntent]')
+      || document.querySelector('input[name=identityAssertion]')
       || document.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]');
     const alertNodes = [...document.querySelectorAll('[role=alert]')];
     const liveNodes = [...document.querySelectorAll('[aria-live]')];
@@ -83,6 +85,141 @@ async function domStructuralSnapshot(page, offendingSelector) {
   }, offendingSelector || null);
 }
 
+// Hydration-settle interaction gate (R3 REPAIR 2026-12-21, integration-test catch): inputs applied
+// before React hydration completes do NOT reach React-controlled state — checkbox clicks toggle DOM
+// but never register, controlled text values revert at hydration completion, and the submission then
+// carries input that never transmitted. This degrades negative-measurement exactness (a doubly-invalid
+// submission is not the exact regression input class) and can false-negative positive controls.
+// The gate: apply inputs, then witness state persistence through a mutation-quiescence window —
+// hydration reverts are OBSERVABLE post-hoc (React re-renders controlled inputs back to its own
+// state), so re-application is bounded-retried. Terminal mismatch is an arrangement error: the probe
+// refuses to measure with input that never transmitted. No fixed-timeout semantics — quiescence is
+// mutation-observed, exactly as awaitRenderComplete.
+// Hydration witness (atlas-ruling-conformant, 2026-12-21): render-completion gating is structurally
+// insufficient — hydration is not a DOM-visible event. Sanctioned witness preference order: (a) roundtrip
+// liveness, (b) client-effect-set artifact. Implemented here: direct witness of React hydration-commit
+// artifacts — the __reactFiber$/__reactProps$ expando keys React attaches to host elements when the fiber
+// commits for them, which IS the state-and-handler wiring itself. This measures the actual capability
+// ((a)'s intent — direct evidence handlers attached) rather than a cooperative proxy; no application
+// cooperation required, stronger than (b). Terminal timeout is an arrangement error — fail-closed.
+async function awaitHydrationWitness(page, { timeoutMs = 15000, pollMs = 100 } = {}) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const hydrated = await page.evaluate(() => {
+      const hasReactKeys = (el) => Object.keys(el).some((k) => k.startsWith('__reactFiber$') || k.startsWith('__reactProps$') || k.startsWith('__reactContainer$'));
+      const candidates = document.querySelectorAll('form input, form textarea, form button, form');
+      for (const el of candidates) { if (hasReactKeys(el)) return true; }
+      const root = document.getElementById('__next') || document.body;
+      return root ? hasReactKeys(root) : false;
+    });
+    if (hydrated) return { witnessed: true, elapsedMs: timeoutMs - Math.max(0, deadline - Date.now()) };
+    await new Promise((r) => setTimeout(r, pollMs));
+  }
+  throw new Error('ARRANGEMENT ERROR: hydration witness timeout — no React fiber/props attachment observed within ' + timeoutMs + 'ms; refusing to measure with input whose transmission cannot be guaranteed');
+}
+
+async function applyInputsSettled(page, spec, { maxAttempts = 3, quietMs = 500 } = {}) {
+  await awaitHydrationWitness(page);
+  // spec: { formAnchor (input name locating the form), noValidate (bool|null),
+  //         textInputs: [{selector, value}], checkboxes: [names] }
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const applied = await page.evaluate((s) => {
+      const anchor = document.querySelector('input[name=' + s.formAnchor + ']');
+      const form = (anchor && anchor.closest('form')) || document.querySelector('form');
+      if (!form) return { formPresent: false };
+      const setVal = (el, v) => {
+        const proto = el.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+        const setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
+        setter.call(el, v);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      for (const t of s.textInputs) {
+        const el = form.querySelector(t.selector) || document.querySelector(t.selector);
+        if (el) setVal(el, t.value);
+      }
+      for (const n of s.checkboxes) {
+        const box = form.querySelector('input[name=' + n + ']');
+        if (box && !box.checked) box.click();
+      }
+      if (s.noValidate !== null) form.noValidate = s.noValidate;
+      return { formPresent: true };
+    }, spec);
+    if (!applied.formPresent) throw new Error('ARRANGEMENT ERROR: ceremony form (anchor input[name=' + spec.formAnchor + ']) absent — ceremony surface not arranged');
+    await page.evaluate((q) => new Promise((resolve) => {
+      let quiet = 0; let done = false;
+      const obs = new MutationObserver(() => { quiet = 0; });
+      obs.observe(document.body || document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+      const tick = () => { quiet += 50; if (quiet >= q && !done) { done = true; obs.disconnect(); resolve(true); } else if (!done) setTimeout(tick, 50); };
+      setTimeout(tick, 50);
+      setTimeout(() => { if (!done) { done = true; obs.disconnect(); resolve(false); } }, 10000);
+    }), quietMs);
+    const state = await page.evaluate((s) => {
+      const anchor2 = document.querySelector('input[name=' + s.formAnchor + ']');
+      const form = (anchor2 && anchor2.closest('form')) || document.querySelector('form');
+      const out = { textsOk: true, boxesOk: true };
+      for (const t of s.textInputs) {
+        const el = (form && form.querySelector(t.selector)) || document.querySelector(t.selector);
+        if (!el || el.value !== t.value) out.textsOk = false;
+      }
+      for (const n of s.checkboxes) {
+        const box = form && form.querySelector('input[name=' + n + ']');
+        if (!box || !box.checked) out.boxesOk = false;
+      }
+      return out;
+    }, spec);
+    if (state.textsOk && state.boxesOk) return { attempts: attempt, settled: true };
+  }
+  throw new Error('ARRANGEMENT ERROR: input states did not persist through hydration-settle after ' + maxAttempts + ' attempts — input transmission cannot be guaranteed; refusing to measure');
+}
+
+// Decline-reason variant of the hydration-settle gate: same R3 semantics for the decline form.
+// Also re-applies constraint stripping (required/minlength removal, noValidate) since React re-renders
+// can restore JSX-declared attributes at hydration completion — the full input arrangement must persist.
+async function applyDeclineReasonSettled(page, value, stripConstraints, { maxAttempts = 3, quietMs = 500 } = {}) {
+  await awaitHydrationWitness(page);
+  const findSel = 'textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]';
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const applied = await page.evaluate((args) => {
+      const forms = [...document.querySelectorAll('form')];
+      const f = forms.find((x) => x.querySelector(args.sel));
+      if (!f) return { formPresent: false };
+      const fld = f.querySelector('textarea, input[type=text], input:not([type])');
+      if (!fld) return { formPresent: true, fieldPresent: false };
+      const proto = fld.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+      const s = Object.getOwnPropertyDescriptor(proto, 'value').set;
+      s.call(fld, args.value);
+      fld.dispatchEvent(new Event('input', { bubbles: true }));
+      if (args.strip) {
+        fld.removeAttribute('required');
+        fld.removeAttribute('minlength');
+        f.noValidate = true;
+      }
+      return { formPresent: true, fieldPresent: true };
+    }, { sel: findSel, value, strip: stripConstraints });
+    if (!applied.formPresent) throw new Error('ARRANGEMENT ERROR: decline form absent — ceremony surface not arranged');
+    if (!applied.fieldPresent) throw new Error('ARRANGEMENT ERROR: decline reason field absent — ceremony surface not arranged');
+    await page.evaluate((q) => new Promise((resolve) => {
+      let quiet = 0; let done = false;
+      const obs = new MutationObserver(() => { quiet = 0; });
+      obs.observe(document.body || document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+      const tick = () => { quiet += 50; if (quiet >= q && !done) { done = true; obs.disconnect(); resolve(true); } else if (!done) setTimeout(tick, 50); };
+      setTimeout(tick, 50);
+      setTimeout(() => { if (!done) { done = true; obs.disconnect(); resolve(false); } }, 10000);
+    }), quietMs);
+    const state = await page.evaluate((args) => {
+      const forms = [...document.querySelectorAll('form')];
+      const f = forms.find((x) => x.querySelector(args.sel));
+      if (!f) return { ok: false };
+      const fld = f.querySelector('textarea, input[type=text], input:not([type])');
+      if (!fld || fld.value !== args.value) return { ok: false };
+      if (args.strip && (fld.hasAttribute('required') || fld.hasAttribute('minlength'))) return { ok: false };
+      return { ok: true };
+    }, { sel: findSel, value, strip: stripConstraints });
+    if (state.ok) return { attempts: attempt, settled: true };
+  }
+  throw new Error('ARRANGEMENT ERROR: decline reason input state did not persist through hydration-settle after ' + maxAttempts + ' attempts — refusing to measure');
+}
+
 // K1 network capture around one submission action. Returns the exact submit exchange record.
 async function captureSubmitExchange(page, submitAction, { timeoutMs = 60000 } = {}) {
   const responses = [];
@@ -112,11 +249,19 @@ async function captureSubmitExchange(page, submitAction, { timeoutMs = 60000 } =
 }
 
 // K4 mutation witness — exact queries per spec section 3 S4.
+// R1 REPAIR 2026-12-21 (integration-test catch, CTO cf-probe-instrument-defect note): signEventCount
+// now counts recipient-signing completions in signature_events (event_type='signed', envelope-scoped).
+// The pre-repair witness counted legal_workflow_events '%sign%' lifecycle rows — which NEVER increment
+// on embedded signing completion (product verified at pin bytes: completeEmbeddedSigning inserts into
+// signature_events only, signature-service.ts). CF-P1/CF-P3 were unsatisfiable as written. The
+// countersign path additionally writes workflow events (masking the defect for CF-P3) — the repaired
+// witness is uniform and correct for BOTH paths. Zero-mutation legs unaffected: equality semantics
+// are table-agnostic, and the repaired count is strictly more sensitive to real signing mutations.
 function mutationWitnessBefore(envId, wfId) {
   return {
     recipientStatuses: sysq(`select recipient_role, status from signature_envelope_recipients where signature_envelope_id='${envId}' order by recipient_role;`),
     envelopeStatus: (sysq(`select status from signature_envelopes where id='${envId}';`)[0] || '').trim(),
-    signEventCount: parseInt((sysq(`select count(*) from legal_workflow_events where workflow_instance_id='${wfId}' and event_type like '%sign%';`)[0] || '0').trim(), 10),
+    signEventCount: parseInt((sysq(`select count(*) from signature_events where signature_envelope_id='${envId}' and event_type='signed';`)[0] || '0').trim(), 10),
     declineEventCount: parseInt((sysq(`select count(*) from legal_workflow_events where workflow_instance_id='${wfId}' and event_type like '%declin%';`)[0] || '0').trim(), 10),
   };
 }
@@ -185,15 +330,7 @@ export async function probeCfN1(ctx) {
   const mutBefore = mutationWitnessBefore(envelopeId, workflowInstanceId);
   await awaitRenderComplete(page);
   const domBefore = await domStructuralSnapshot(page, offending);
-  await page.evaluate((legal) => {
-    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-    const form = document.querySelector('input[name=signatureIntent]').closest('form');
-    const nameInput = form.querySelector('input[name=typedLegalName]');
-    if (nameInput) setVal(nameInput, legal);
-    const intentBox = form.querySelector('input[name=signatureIntent]');
-    if (intentBox && !intentBox.checked) intentBox.click();
-    form.noValidate = true; // server-controlled validation is the surface under test
-  }, contractorLegalName);
+  await applyInputsSettled(page, { formAnchor: 'signatureIntent', noValidate: true, textInputs: [{ selector: 'input[name=typedLegalName]', value: contractorLegalName }], checkboxes: ['signatureIntent'] });
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
   });
@@ -218,18 +355,7 @@ export async function probeCfN2(ctx) {
   const mutBefore = mutationWitnessBefore(envelopeId, workflowInstanceId);
   await awaitRenderComplete(page);
   const domBefore = await domStructuralSnapshot(page, offending);
-  await page.evaluate(() => {
-    const forms = [...document.querySelectorAll('form')];
-    const f = forms.find((x) => x.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]'));
-    const fld = f.querySelector('textarea, input[type=text], input:not([type])');
-    const proto = fld.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
-    const s = Object.getOwnPropertyDescriptor(proto, 'value').set;
-    s.call(fld, 'bad'); // exact run-2 regression input, 3 chars, below documented minimum
-    fld.dispatchEvent(new Event('input', { bubbles: true }));
-    fld.removeAttribute('required');
-    fld.removeAttribute('minlength');
-    f.noValidate = true;
-  });
+  await applyDeclineReasonSettled(page, 'bad', true); // exact run-2 regression input, 3 chars, below documented minimum
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => {
       const forms = [...document.querySelectorAll('form')];
@@ -253,16 +379,7 @@ export async function probeCfP1(ctx) {
   const { page, run, envelopeId, workflowInstanceId, contractorLegalName, ceremonyUrl } = ctx;
   const shots = [];
   const mutBefore = mutationWitnessBefore(envelopeId, workflowInstanceId);
-  await page.evaluate((legal) => {
-    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-    const form = document.querySelector('input[name=signatureIntent]').closest('form');
-    const nameInput = form.querySelector('input[name=typedLegalName]');
-    if (nameInput) setVal(nameInput, legal);
-    for (const name of ['signatureIntent', 'identityAssertion']) {
-      const box = form.querySelector(`input[name=${name}]`);
-      if (box && !box.checked) box.click();
-    }
-  }, contractorLegalName);
+  await applyInputsSettled(page, { formAnchor: 'signatureIntent', noValidate: null, textInputs: [{ selector: 'input[name=typedLegalName]', value: contractorLegalName }], checkboxes: ['signatureIntent', 'identityAssertion'] });
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
   });
@@ -287,17 +404,7 @@ export async function probeCfP2(ctx) {
   const { page, run, envelopeId, workflowInstanceId, ceremonyUrl } = ctx;
   const shots = [];
   const mutBefore = mutationWitnessBefore(envelopeId, workflowInstanceId);
-  await page.evaluate(() => {
-    const forms = [...document.querySelectorAll('form')];
-    const f = forms.find((x) => x.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]'));
-    if (!f) return;
-    const fld = f.querySelector('textarea, input[type=text], input:not([type])');
-    const proto = fld.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
-    const s = Object.getOwnPropertyDescriptor(proto, 'value').set;
-    s.call(fld, 'Synthetic UAT decline: document terms do not match the disclosed synthetic transaction.');
-    fld.dispatchEvent(new Event('input', { bubbles: true }));
-    f.noValidate = false;
-  });
+  await applyDeclineReasonSettled(page, 'Synthetic UAT decline: document terms do not match the disclosed synthetic transaction.', false);
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => {
       const forms = [...document.querySelectorAll('form')];
@@ -379,15 +486,7 @@ export async function probeCfN3(ctx) {
   const mutBefore = managementWitnessBefore(envelopeId, workflowInstanceId);
   await awaitRenderComplete(page);
   const domBefore = await domStructuralSnapshot(page, offending);
-  await page.evaluate((legal) => {
-    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-    const form = document.querySelector('input[name=signatureIntent]').closest('form');
-    const nameInput = form.querySelector('input[name=typedLegalName]');
-    if (nameInput) setVal(nameInput, legal);
-    const intentBox = form.querySelector('input[name=signatureIntent]');
-    if (intentBox && !intentBox.checked) intentBox.click();
-    form.noValidate = true;
-  }, managementLegalName);
+  await applyInputsSettled(page, { formAnchor: 'signatureIntent', noValidate: true, textInputs: [{ selector: 'input[name=typedLegalName]', value: managementLegalName }], checkboxes: ['signatureIntent'] });
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
   });
@@ -445,16 +544,7 @@ export async function probeCfP3(ctx) {
   const managementLegalName = requireManagementLegalName(ctx, 'CF-P3');
   const shots = [];
   const mutBefore = managementWitnessBefore(envelopeId, workflowInstanceId);
-  await page.evaluate((legal) => {
-    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-    const form = document.querySelector('input[name=signatureIntent]').closest('form');
-    const nameInput = form.querySelector('input[name=typedLegalName]');
-    if (nameInput) setVal(nameInput, legal);
-    for (const name of ['signatureIntent', 'identityAssertion']) {
-      const box = form.querySelector(`input[name=${name}]`);
-      if (box && !box.checked) box.click();
-    }
-  }, managementLegalName);
+  await applyInputsSettled(page, { formAnchor: 'signatureIntent', noValidate: null, textInputs: [{ selector: 'input[name=typedLegalName]', value: managementLegalName }], checkboxes: ['signatureIntent', 'identityAssertion'] });
   const exchange = await captureSubmitExchange(page, async () => {
     await page.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
   });
