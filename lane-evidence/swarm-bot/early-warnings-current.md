@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-21T14:08:38.969Z)
+# SWARM BOT early warnings — current (2026-12-21T14:29:38.309Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **37**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **37**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 7m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
-| critical | noe | dead | 12h 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-21T13:46:21.000Z |
-| critical | pluto | dead | 12h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T13:46:05.000Z |
-| critical | security-reviewer | dead | 9h 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-21T14:08:44.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-21T14:09:02.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-21T14:08:53.000Z |
+| warning | cto | idle | 1h 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
+| critical | noe | dead | 13h 10m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 12h 54m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T14:09:24.000Z |
+| critical | security-reviewer | dead | 9h 46m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

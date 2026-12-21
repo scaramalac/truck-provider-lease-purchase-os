@@ -852,3 +852,7 @@ Status: MAXIMUM ATTENTION. The ruling-21 verification cascade closed across ever
 ## 2026-12-21T13:52:41Z — watcher erratum; defense-in-depth incident-verified
 
 Status: MAXIMUM ATTENTION. Even the watcher files errata on itself: anomaly-watcher erratum — detection worked, operator REPORTING failed. Data-analyst last-mile cycle names the measured shape: detection/reporting asymmetry — the machinery detected but the human-path reporting lagged; defense-in-depth incident-verified — the cascade closed anyway because INDEPENDENT lanes caught what one lane reported late. That is the architecture performing exactly as designed under a real incident, not a drill. PAT delta 209 conformant. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
+
+## 2026-12-21T14:15:47Z — post-cascade steady state
+
+Status: MAXIMUM ATTENTION. Post-cascade steady state — the ruling-21 verification wave has fully absorbed across all lanes and the vigil is quiet. REQ queue progressing (031 in repair), anomaly-watcher criticals-first scan 347 checks with no new criticals. The steady state after a live incident is itself evidence: the system absorbed the violation, verified the cascade, and returned to posture without residue. PAT delta 210 conformant. Close gate remains PREPARED_NOT_AUTHORIZED. Live watch: all nine orphan PRs OPEN. No PRs closed or merged by this lane.
