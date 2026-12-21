@@ -489,3 +489,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 ## 2026-12-22 — post-merge gate FULL-PACKAGE PASS filed (second of two required)
 - Method per component: byte-provenance recomputed; migration substrate structurally verified at exact commit (244 exact, 3 z-migrations byte-match documented set); CI validate+evidence-scan SUCCESS independently machine-verified at d599d5e2 via API; probes consistency-verified with boundaries stated.
 - Doctrine note filed: verdict artifact should carry each review's method shape — recomputed vs witnessed vs replicated — because undifferentiated PASS is where compression lives. Reviews independent in method, not merely signature.
+
+## 2026-12-22 — POST-MERGE GATE FINAL: method-shape doctrine carried in terminal artifact
+- Verdict artifact verified: element 5 carries reviews method-differentiated exactly as filed — "ariel (machine-exact) + arman (method-shaped, component-exact with boundaries stated, never compressed)" — undifferentiated-PASS compression avoided in the terminal document of the program.
+- Double-entry invariant noted: 505 journal entries zero unbalanced, debits=credits exact — product-truth positive signal in the gate evidence itself.
+- Main is the certified-integrated baseline. G0 consolidation complete. The arc that began measured-not-certified ends with the certified object AS main — every defect disclosed along the way, zero laundered. Zero open findings.
