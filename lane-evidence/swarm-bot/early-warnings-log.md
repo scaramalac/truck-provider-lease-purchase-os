@@ -3646,3 +3646,8 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-21T19:26:32.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T19:52:31.994Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-21T19:30:38.000Z; assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-21T19:29:11.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
