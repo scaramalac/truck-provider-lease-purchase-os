@@ -3719,3 +3719,13 @@
 - WARNING: `pluto` entered idle (was dead), age 59m, last activity 2026-12-21T21:48:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `rob` entered idle (was active), age 33m, last activity 2026-12-21T22:13:51.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 53m, last activity 2026-12-21T21:53:45.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T22:56:09.044Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 24m, last activity 2026-12-21T22:31:13.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pablo` entered idle (was active), age 25m, last activity 2026-12-21T22:30:22.000Z; assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
