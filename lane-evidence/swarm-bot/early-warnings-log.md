@@ -3556,3 +3556,17 @@
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-21T18:25:17.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T18:25:17.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T18:25:06.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T18:52:49.805Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-21T18:32:20.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-21T18:32:16.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-21T18:32:11.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-21T18:28:27.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 24m, last activity 2026-12-21T18:27:53.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 26m, last activity 2026-12-21T18:26:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
