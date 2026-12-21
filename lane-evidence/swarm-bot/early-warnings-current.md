@@ -1,23 +1,25 @@
-# SWARM BOT early warnings — current (2026-12-21T18:45:49.588Z)
+# SWARM BOT early warnings — current (2026-12-21T18:52:49.805Z)
 
-Fleet alerts: **0**; lane alerts: **14**; freeze alerts: **33**.
+Fleet alerts: **1**; lane alerts: **14**; freeze alerts: **33**.
+
+- **WARNING** elevated fleet idleness: 10/30 local sessions idle >20m; watch for rate-limit/process degradation
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 26m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-21T18:19:19.000Z |
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T18:24:31.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T18:25:29.000Z |
-| warning | code-reaper | idle | 23m | adjoining-fanatic | — | 2026-12-21T18:22:33.000Z |
-| critical | cto | dead | 2h 36m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T16:08:53.000Z |
-| warning | data-analyst | idle | 24m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T18:21:31.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-21T18:24:43.000Z |
-| critical | noe | dead | 17h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 17h 10m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 14h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T18:25:17.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T18:25:17.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-21T18:32:20.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T18:32:16.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-21T18:32:11.000Z |
+| critical | cto | dead | 2h 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T16:08:53.000Z |
+| critical | noe | dead | 17h 33m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pat | idle | 24m | foremost-balance | V5 conformance review | 2026-12-21T18:28:27.000Z |
+| critical | pluto | dead | 17h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | pr-shepherd | idle | 24m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-21T18:27:53.000Z |
+| warning | rob | idle | 26m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T18:26:16.000Z |
+| critical | security-reviewer | dead | 14h 9m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | software-factory | idle | 27m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-21T18:25:17.000Z |
+| warning | technical-writer | idle | 27m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T18:25:17.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T18:25:06.000Z |
+| warning | viktor | idle | 27m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T18:25:06.000Z |
 
 ## Freeze-window warnings
 - **critical** fd2ceaa landed on a frozen product surface after HARD FREEZE with no exemption channel: Repair evidence-artifact size scan: instrument-source classification (fast-follow item 1)
