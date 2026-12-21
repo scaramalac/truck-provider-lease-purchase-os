@@ -3431,3 +3431,14 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T16:04:11.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T16:04:05.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T16:29:45.681Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-21T16:08:53.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-21T16:07:46.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 24m, last activity 2026-12-21T16:05:20.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
