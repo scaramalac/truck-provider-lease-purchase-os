@@ -3761,3 +3761,13 @@
 - WARNING: `rob` entered idle (was active), age 26m, last activity 2026-12-21T22:52:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T22:57:24.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T23:28:00.703Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat

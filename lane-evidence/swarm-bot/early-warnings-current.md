@@ -1,22 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-21T23:19:18.493Z)
+# SWARM BOT early warnings — current (2026-12-21T23:28:00.703Z)
 
-Fleet alerts: **0**; lane alerts: **13**; freeze alerts: **29**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **29**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 27m | mildly-darkness | CI-truth corroboration | 2026-12-21T22:52:13.000Z |
-| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-21T22:57:24.000Z |
-| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T22:58:01.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-21T22:57:24.000Z |
-| warning | cto | idle | 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| critical | noe | dead | 2h 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-21T22:57:54.000Z |
-| warning | pluto | idle | 1h 31m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T22:57:24.000Z |
-| warning | rob | idle | 26m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-21T22:52:27.000Z |
-| critical | security-reviewer | dead | 18h 36m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | cto | idle | 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| critical | noe | dead | 2h 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pluto | idle | 1h 40m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| critical | security-reviewer | dead | 18h 45m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T22:57:24.000Z |
 
 ## Freeze-window warnings
 - **critical** 371af0e landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into HEAD
