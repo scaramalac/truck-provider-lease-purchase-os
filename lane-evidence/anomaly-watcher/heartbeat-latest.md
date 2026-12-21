@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-21T16:21:31.972Z
-Integration: `cce3cf594360dc784f58ae0a06a88c87aee43c2d`
+Generated: 2026-12-21T16:47:48.279Z
+Integration: `ea6c9f698a9f34e6d60388b513471f4a4551848a`
 Main: `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -10,7 +10,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-MIG-MAIN-DUP-0136` — main retains the adjudicated duplicate-0136 collision until convergence — status `tracked-accepted-transient`; owner: migration steward / CTO
 - **HIGH** `AW-MIG-MAIN-STALE-STATIC-MANIFEST` — main migration manifest/test expectation does not exactly reconcile to db/migrations — status `tracked-accepted-transient`; owner: CI Doctor / migration steward
 - **HIGH** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift exactly matches the steward-adjudicated pre-convergence shape; canon byte-exact migration content must win wholesale — status `tracked-convergence-blocker`; owner: migration steward / convergence owner
-- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-fd2ceaa` — post-hard-freeze commit fd2ceaa touches absolutely frozen product/validation surfaces — status `active`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-fd2ceaa` — RESOLVED-POST-TERMINATION: commit fd2ceaa landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **MEDIUM** `AW-EVIDENCE-PRODUCT-COMMIT-BOUNDARY-f0d44df` — product commit f0d44df also carries non-harness lane-evidence artifacts — status `tracked-provenance-review`; owner: CTO / evidence-lane operators
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f0d44df` — post-hard-freeze commit f0d44df touches absolutely frozen product/validation surfaces — status `active`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-511c6ea` — post-hard-freeze commit 511c6ea touches absolutely frozen product/validation surfaces — status `active`; owner: CTO plus commit author lane

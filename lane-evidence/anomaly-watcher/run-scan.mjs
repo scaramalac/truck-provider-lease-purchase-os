@@ -1019,7 +1019,19 @@ function scanFreezeWindow(ref) {
       });
       continue;
     }
+    const freezeTerminationTime = Date.parse('2026-12-21T16:00:00Z');
     if (Date.parse(commit.committedAt) > hardFreezeEnforcementTime && hardFreezeSurfaceFiles.length) {
+      if (Date.parse(commit.committedAt) > freezeTerminationTime) {
+        upsertFinding({
+          id: `AW-HARD-FREEZE-VIOLATION-${short(commit.sha)}`,
+          class: 'freeze-window', severity: 'critical', status: 'resolved-post-termination',
+          title: `RESOLVED-POST-TERMINATION: commit ${short(commit.sha)} landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification`,
+          owner: 'CTO plus commit author lane', refs: { integration: ref, commit: commit.sha },
+          evidence: { freezeTermination: '2026-12-21T16:00:00Z owner acceptance per ruling-21 pre-declared termination', acceptanceRecord: 'lane-evidence/cto/owner-acceptance-record-2026-12-21.md' },
+          recommendedAction: 'None — freeze terminated at owner acceptance; post-certification surface mutations are legal. Detection retained for audit continuity.'
+        });
+        continue;
+      }
       const ctoBatchAuthz = readFileAt(ref, 'lane-evidence/cto/batch-assembly-execution-authorization-2026-12-20.md') || '';
       const ctoBatchVerify = readFileAt(ref, 'lane-evidence/cto/batch-landing-composition-verification-2026-12-20.md') || '';
       const governedBatchVerified = ctoBatchAuthz.length > 1000 && ctoBatchVerify.includes('CONFORMANT') && ctoBatchVerify.includes(commit.sha.slice(0, 8));
