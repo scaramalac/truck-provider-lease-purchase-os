@@ -375,3 +375,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-21T02:45Z — steady-state hold, no manufactured work per arman posture: all verification surfaces discharged (pin T5 v2, ledger v2 16-element, v2.4 checklist PASS, 14-route census, cascade-timing); sole gate remains security-reviewer revival — OWNER ACTION REQUIRED; ariel armed on three triggers: v2.4 ratification → binding execution support, certification record → 16-element checklist execution, ci exception implementation → repair-before-cascade sequencing check
 
 - 2026-12-21T03:00Z — steady-state hold continues unchanged; no revival signal; armed triggers stand; zero new canon requiring verification this cycle
+
+- 2026-12-21T03:20Z — steady-state hold cycle 3; no revival; REQ-004 advancing in fleet edges; armed triggers stand
+
+- 2026-12-21T03:55Z — SEAT REVIVED: replacement security-reviewer operator lane active 03:24Z, pin ancestor-verified, canon read in required order including 16-element ledger v2; v2.4 authorship IN PROGRESS — ratification gate hot; ariel verification armed: final-text diff vs verified draft + ratification-authority check fires on landing
