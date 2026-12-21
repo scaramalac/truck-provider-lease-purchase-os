@@ -1,0 +1,874 @@
+{
+ "schema": "freeze-execution-journal/2",
+ "pin": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+ "dbName": "lease_purchase_os_rc_cc2577f8_3050769593ce",
+ "runUuid": "30507695-93ce-4aa5-bd4a-16703f128f7a",
+ "createdAt": "2026-12-21T07:02:06.168Z",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "entries": [
+  {
+   "seq": 1,
+   "key": "declaredOverlayManifest",
+   "value": [
+    {
+     "path": "lane-evidence/atlas/uat-execution/harness/cf-probes.mjs",
+     "sha256": "00a56ce3ca17828ad91a9b42e3704bfb23a8ed74e531e5c40c491db38a5c6f9a"
+    },
+    {
+     "path": "lane-evidence/atlas/uat-execution/harness/exec-cf-probes.mjs",
+     "sha256": "2e23d8ffdb192c7ad9b4bf7af7ef52db235ff595d9a6900d38c4514bfbc04c7b"
+    }
+   ],
+   "recordedAt": "2026-12-21T07:02:06.225Z",
+   "prevEntryHash": "f18723f2f6c27dac2d9fa0b78dc45bfef2f815e6e71c6a665413a14102eca31b",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "f873d94df154ae7efa4d4710df9cda5e2bf9ea6eb7e20947e943049cff7f5bb4"
+  },
+  {
+   "seq": 2,
+   "key": "startedAt",
+   "value": "2026-12-21T07:02:06.273Z",
+   "recordedAt": "2026-12-21T07:02:06.274Z",
+   "prevEntryHash": "f873d94df154ae7efa4d4710df9cda5e2bf9ea6eb7e20947e943049cff7f5bb4",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "38d14125e4bcf79dc2da2cb5df99a8d2776dff46713a35832a048202d05f6e3f"
+  },
+  {
+   "seq": 3,
+   "key": "dbAbsentAtInit",
+   "value": true,
+   "recordedAt": "2026-12-21T07:02:06.353Z",
+   "prevEntryHash": "38d14125e4bcf79dc2da2cb5df99a8d2776dff46713a35832a048202d05f6e3f",
+   "witness": {
+    "type": "machine",
+    "kind": "db-absent",
+    "command": "pg_database existence query for lease_purchase_os_rc_cc2577f8_3050769593ce",
+    "observed": {
+     "databaseExists": false,
+     "witnessExpectation": "db-absent"
+    }
+   },
+   "entryHash": "4952d1dcb665478189bcdeb74c4de6a907329e55b418930896b3e22357b54133"
+  },
+  {
+   "seq": 4,
+   "key": "harnessContract",
+   "value": {
+    "fileCount": 57,
+    "files": {
+     "lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs": {
+      "sha256": "95f379c45db3c5a1c212b15e9e64a739eec80f1363ce47772d0ac61ec0bc7431",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/cf-probes.mjs": {
+      "sha256": "00a56ce3ca17828ad91a9b42e3704bfb23a8ed74e531e5c40c491db38a5c6f9a",
+      "provenance": "absent-at-pin-canon-supplement"
+     },
+     "lane-evidence/atlas/uat-execution/harness/eg-structured-capture.mjs": {
+      "sha256": "5c731a4af40a4491ed41def46198f596c8ab574869c8ae73a2380848ccdcd627",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs": {
+      "sha256": "bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/emit-evidence.mjs": {
+      "sha256": "c24ad496e9231e69ce3ec09d95cc0f1beb070f61b79b429e510dc1a148855e26",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs": {
+      "sha256": "6d76638aed5a81092480cf39e30917da8f283d0dc87887419265d344a5148fdd",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/emit-script-evidence.mjs": {
+      "sha256": "753f2005a756c31281802b2603f309f1d9cba20048dad8ea27e1d3fd96c7df89",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch1.mjs": {
+      "sha256": "6e59e9acee7e92c985f444e3693e60bf4ed2912955db8afc85f65e5a9a16f3c4",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch2.mjs": {
+      "sha256": "8b40460efaf9768ec3ca04c8a58ae0205f18e9878ac9f820d200f53864efdc17",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch2b.mjs": {
+      "sha256": "03b12654bd66b8fe08ec9e4b7ea90dcde678f8e746478fb3fc14f01809ad6788",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch2c.mjs": {
+      "sha256": "f36cbbd2a8f85b78a75d8a84f10e3606f71b051183e00dc14b679b652e152692",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch3.mjs": {
+      "sha256": "43867662454b8f89b2f5c6ae411964622764f2ef0bd4d1fc2c53182154da459e",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch3b.mjs": {
+      "sha256": "a09276a6c7ed5e4c24b9764935ff103e4fbda79c2414643e0f989fa28c10cad1",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch3c.mjs": {
+      "sha256": "ed90c8531bb5a753fdc5db600049fcadcd5b728df4bb0c9ca2a0c5f239ba76d9",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch3d.mjs": {
+      "sha256": "3bb02a3a13a2e1911aac12241b9656d627cd97321f88317a2570d7377c11c2d1",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch4.mjs": {
+      "sha256": "62d12f46c8b0a35d77d5dd2bcdc512e523cc359e1d098744c4104a8990add97d",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5.mjs": {
+      "sha256": "faae978eae2d25a01b97e281396ea27ff030d348df18bb249174c6cedfb24f92",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5b.mjs": {
+      "sha256": "8b14b88a37cba2723f05b8b17238c7e29f749c1d2af4c8fbe666dae1ee0301ab",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5c.mjs": {
+      "sha256": "97d24405c1df82ceb29157f89681f9731346a266f49f8df0aeee1161a767afa2",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5d.mjs": {
+      "sha256": "76eb65f9eaa858a206917a3838ab9c7c6593210682d43be5dac57b8296105714",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-batch5e.mjs": {
+      "sha256": "3505cf665aa44d1462c9bef0b9124f587644ac3193799fb4c20094631e2ea6fb",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-cf-probes.mjs": {
+      "sha256": "2e23d8ffdb192c7ad9b4bf7af7ef52db235ff595d9a6900d38c4514bfbc04c7b",
+      "provenance": "absent-at-pin-canon-supplement"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-chain-complete.mjs": {
+      "sha256": "0d2a16ed22deac6bf5ef4892f7ec91406686d7e1b1ca3a4642ede8a44c3db07e",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-chain-decline.mjs": {
+      "sha256": "8e21d13e8817fd26a4d00b8de1b34aeab4ad523f5810bea15bb92b53fc11cf84",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-chain-fresh.mjs": {
+      "sha256": "003563a40b4d3556794b97a083d700e0dd9fd9460f624b095715222d6de97af5",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-chain-suspend-then-consent.mjs": {
+      "sha256": "6f79d647a3c98d6876a4b04b365d2d09dbd55b8ca88614a972df823ae9ad65e5",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-eg-all-v2.mjs": {
+      "sha256": "0331e69d3eb9dd5259fd9a0d6b6f1f5964b628878f2a49b5bf8ff49eb6417c68",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-eg-all.mjs": {
+      "sha256": "d509f6003c82cb98ea84454928876d808fb1d7dc0eb00d64493119c1224298d6",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-eg-contractor-probes.mjs": {
+      "sha256": "a747c8d208a41eb34a543a4c7885963ea3cc95809ddc68ab49f7217a70f4149d",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g00-g03.mjs": {
+      "sha256": "5a5e013c4d6cbdadfb9ca248c89ce7294c8a449db2d87ffef311c56345e64280",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g04.mjs": {
+      "sha256": "eb845bce872410a89dbaf81352f362b594a9caf52f4681526dece2b1aea85b81",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g04b.mjs": {
+      "sha256": "956e2628debfb348d2082d8c56d6284090081078e94640d526eb75932ed33e97",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g05.mjs": {
+      "sha256": "b362104ad5b77c99f5b7023bd0c5a9ab160911c18a50b102c3b0dc8b9fe47bbe",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g11-resume.mjs": {
+      "sha256": "35e7f9d17938a014b26dfd0f6015f0d076a4d7509d6df84f52e6219b3fa1056a",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g11.mjs": {
+      "sha256": "3aca0c98dbb8cf113d635beb3436c3ebfafd064648223a8eb5202a282a60ce20",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g12-rerun.mjs": {
+      "sha256": "4dfda27a32c0f3679b44eeff9a657762a9042e831da333ac4ac03e35897b9230",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g12-v2.mjs": {
+      "sha256": "0c0432826a26128162b25151e326361174aff3636aab97013d1ecee1b174ba52",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g12.mjs": {
+      "sha256": "b1fa263dbc3755599b18eedf07635f39071af19fad25adaa7f664d0c1e59a8a1",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g13.mjs": {
+      "sha256": "29d0bf012d3741f430f646b7eeaa7db47c968d6003a12b0113ade2a9ce4db529",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/exec-g14-v2.mjs": {
+      "sha256": "d357f129d02d34b639fb2144cb308ba0eeb93f7e0b5ac923bfcc75a1851b0587",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs": {
+      "sha256": "cfcd6b374f772a3cf3f8a3b170c52e06433cf9278f5ae1dc6896cfef21d38e1c",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/freeze-server-launcher.mjs": {
+      "sha256": "496d2f01b20f5c5d494a8ea3dbe83f335a6b3cc55848dfab5e1beeb00502e161",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/gen-eg-inputs.mjs": {
+      "sha256": "b746b056a66fdeaf51e1ec2d6b904b9e44f1da862694cf5e9d13b25e6041566a",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/gen-freeze-env.sh": {
+      "sha256": "191733a1e520353766eca5087124437efcc5d4edae82e99b9cca88d22bc5628a",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/gen-synthetic-evidence-pdf.mjs": {
+      "sha256": "383e47ff7f075dd6878958cbefe1fca4176294603d220f8e2166b0da16062db7",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/harness.mjs": {
+      "sha256": "962a895014ecee285cd3852c0f018a9c57baf97784d68104767e30f6c2e789a2",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/harness2.mjs": {
+      "sha256": "6428778e3e2d02fd74d900e51e5793e9c08b36978133ac40d7f60247100336e5",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-containment.mjs": {
+      "sha256": "812c7a2ec5890e5def337aca4736319ce480033e52555096c9df3bf109f9895d",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-emission.mjs": {
+      "sha256": "608618a4b83fdae92361e33cba74ac215334754c8df41de6e55fdd215b1964df",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-env-attestation.mjs": {
+      "sha256": "c4da123de97a20f2128f05def5a1a0f1047891e489592ad86c38247988683962",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-env-gen.sh": {
+      "sha256": "1875d1d4f635f0ab20bbd992650369b9134e7f92a56f6748fb1dcf0a9c79006e",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs": {
+      "sha256": "ca3364a610cd586d6978e3d738cc408ed80744cedb0318a0e2c7f4dea8785c4c",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-rc-dbname.mjs": {
+      "sha256": "cac64851f93f5091f1b4bf5478ce4461572411184a7f85bcd87ad9a0a046cfde",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/positive-controls-server-launcher.mjs": {
+      "sha256": "11f3d378e70127a7e8d117cecaaee73d0c6c45daeb05093c83016e912b240772",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs": {
+      "sha256": "b52e71ab472dcd6bdade7d28a50261682e89efedc93f5c42751067b087a70d26",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/run-end-to-end-fixture-proof.mjs": {
+      "sha256": "160e9c98f58ff2e240a98a1b78841a1ab2efb3ed207acf80cf10ded07f67cabe",
+      "provenance": "pin-tree-exact"
+     },
+     "lane-evidence/atlas/uat-execution/harness/scan-package-boundary.mjs": {
+      "sha256": "2b16ebae8e531d17e0eab089ef72ce7931be11f04057fb6d65c7f26a5bb18d1b",
+      "provenance": "pin-tree-exact"
+     }
+    },
+    "divergentFromPin": [
+     "lane-evidence/atlas/uat-execution/harness/cf-probes.mjs",
+     "lane-evidence/atlas/uat-execution/harness/exec-cf-probes.mjs"
+    ],
+    "gitExecutable": {
+     "path": "/usr/bin/git",
+     "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+    },
+    "repoIdentity": {
+     "gitDirResolved": "/home/ubuntu/hv-run6/bind/.git"
+    }
+   },
+   "recordedAt": "2026-12-21T07:02:06.597Z",
+   "prevEntryHash": "4952d1dcb665478189bcdeb74c4de6a907329e55b418930896b3e22357b54133",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-contract",
+    "command": "sha256 of every harness file + git show <pin>:<path> provenance classification",
+    "observed": {
+     "fileCount": 57,
+     "divergentCount": 2
+    }
+   },
+   "entryHash": "4c1181a7dd086911073cc8f60c316bc951f28610f99c1c27d9adbafde1a4214b"
+  },
+  {
+   "seq": 5,
+   "key": "autocrlfInputVerified",
+   "value": false,
+   "recordedAt": "2026-12-21T07:02:06.907Z",
+   "prevEntryHash": "4c1181a7dd086911073cc8f60c316bc951f28610f99c1c27d9adbafde1a4214b",
+   "witness": {
+    "type": "machine",
+    "kind": "autocrlf-input",
+    "command": "git config core.autocrlf + tracked-file CR-byte scan",
+    "observed": {
+     "configValue": "unset",
+     "configScope": "local-explicit",
+     "platform": "linux",
+     "trackedFileCount": 9240,
+     "scannedTextFiles": 3279,
+     "binarySkipped": 218,
+     "crContaminatedFiles": [
+      "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv",
+      "docs/rc-g24-rollup-validation.md",
+      "lane-evidence/alva/heartbeats.md",
+      "lane-evidence/arsen/rc-g24-rollup-validator-implementation-2026-12-16.md",
+      "lane-evidence/ci-doctor/ci-validation-next-batch-queue-gatec-v8-addendum-2026-12-19.md",
+      "lane-evidence/ci-doctor/cigate-evidence-compact-schema-v3-specification-2026-12-18.json",
+      "lane-evidence/ci-doctor/evidence-artifact-size-scan-landed-merge-validation-2026-12-18.json",
+      "lane-evidence/ci-doctor/evidence-artifact-size-scan-landed-merge-validation-2026-12-18.md",
+      "lane-evidence/ci-doctor/staging-v2-gatec-canonical-windows-rerun-2026-12-18.json",
+      "lane-evidence/ci-doctor/staging-v2-gatec-canonical-windows-rerun-2026-12-18.md",
+      "lane-evidence/ci-doctor/staging-v2-rt-cure-pack-machine-review-2026-12-18.json",
+      "lane-evidence/ci-doctor/staging-v2-rt-cure-pack-machine-review-2026-12-18.md",
+      "lane-evidence/code-health/cr-hazard-fifth-surface-validation-env-2026-12-20.md",
+      "lane-evidence/code-health/escape-anatomy-coverage-gap-unification-2026-12-20.md",
+      "lane-evidence/code-health/escape-anatomy-third-instance-confirmation-2026-12-20.md",
+      "lane-evidence/code-health/fixture-isolation-debt-enumeration-2026-12-20.md",
+      "lane-evidence/code-health/gate-c-triple-typecheck-sweep-2026-12-20.md",
+      "lane-evidence/code-health/migration-eol-v2-review-2026-12-17.md",
+      "lane-evidence/code-health/pin-reanchor-verification-2026-12-20.md",
+      "lane-evidence/code-health/qa-migration-eol-hardening-review-2026-12-17.md"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "/home/ubuntu/hv-run6/bind/.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/ubuntu/.cargo/bin:/home/ubuntu/.pyenv/shims:/home/ubuntu/.pyenv/bin:/home/ubuntu/.nvm/versions/node/v24.22.3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "/usr/bin/git",
+      "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+     }
+    }
+   },
+   "entryHash": "8727863c7b2b9e44e1ac875f6fa03af2ca77cfbae792ce6a788625ad80f67fcf"
+  },
+  {
+   "seq": 6,
+   "key": "migrationStartedAt",
+   "value": "2026-12-21T07:02:07.035Z",
+   "recordedAt": "2026-12-21T07:02:07.036Z",
+   "prevEntryHash": "8727863c7b2b9e44e1ac875f6fa03af2ca77cfbae792ce6a788625ad80f67fcf",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "64d132b803804f87fa3aac2d471fb759802c7349e278c4408e695e423792e0ed"
+  },
+  {
+   "seq": 7,
+   "key": "migrationCommandFamily",
+   "value": "npx tsx scripts/migrate.ts",
+   "recordedAt": "2026-12-21T07:02:07.092Z",
+   "prevEntryHash": "64d132b803804f87fa3aac2d471fb759802c7349e278c4408e695e423792e0ed",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "7e5e1e3916e8074d56c517c1834527a49e5738cec653180e4882004c6753684b"
+  },
+  {
+   "seq": 8,
+   "key": "migrationFinishedAt",
+   "value": "2026-12-21T07:02:13.178Z",
+   "recordedAt": "2026-12-21T07:02:13.178Z",
+   "prevEntryHash": "7e5e1e3916e8074d56c517c1834527a49e5738cec653180e4882004c6753684b",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "28af71b7c8b978e52ac69485170aa6805e11bd2145776d460d4925647d54ce11"
+  },
+  {
+   "seq": 9,
+   "key": "seedCommandFamily",
+   "value": "npx tsx scripts/seed.ts",
+   "recordedAt": "2026-12-21T07:02:13.227Z",
+   "prevEntryHash": "28af71b7c8b978e52ac69485170aa6805e11bd2145776d460d4925647d54ce11",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "1d8f2fe181ce4005e62ab24ec0498ef4711541b1ea6f2a91560f04437675837d"
+  },
+  {
+   "seq": 10,
+   "key": "seedFinishedAt",
+   "value": "2026-12-21T07:05:21.629Z",
+   "recordedAt": "2026-12-21T07:05:21.630Z",
+   "prevEntryHash": "1d8f2fe181ce4005e62ab24ec0498ef4711541b1ea6f2a91560f04437675837d",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "timestamp fact — corroborated by artifact timestamps downstream, not self-certifying"
+   },
+   "entryHash": "dd5f52bfc9c7078ab35bb42bf8916bb930f655ed69f112a128ad2699320234c7"
+  },
+  {
+   "seq": 11,
+   "key": "dbPresentAfterProvisioning",
+   "value": true,
+   "recordedAt": "2026-12-21T07:05:22.186Z",
+   "prevEntryHash": "dd5f52bfc9c7078ab35bb42bf8916bb930f655ed69f112a128ad2699320234c7",
+   "witness": {
+    "type": "machine",
+    "kind": "db-present",
+    "command": "pg_database existence query for lease_purchase_os_rc_cc2577f8_3050769593ce",
+    "observed": {
+     "databaseExists": true,
+     "witnessExpectation": "db-present"
+    }
+   },
+   "entryHash": "cfdc3702d668db966ba2bffd3b0a8eece9cdc09a4e3088a39e3fa9522c28f1b9"
+  },
+  {
+   "seq": 12,
+   "key": "checkoutCleanAtStart",
+   "value": false,
+   "recordedAt": "2026-12-21T07:05:22.386Z",
+   "prevEntryHash": "cfdc3702d668db966ba2bffd3b0a8eece9cdc09a4e3088a39e3fa9522c28f1b9",
+   "witness": {
+    "type": "machine",
+    "kind": "checkout-clean",
+    "command": "git status --porcelain --untracked-files=all (explicit measurement env) + exact dotenv-loadable absence enumeration + pin-bound HEAD + whitelist-bounded residue",
+    "observed": {
+     "dirtyFileCount": 152,
+     "headSha": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+     "dirtyFiles": [
+      "?? lane-evidence/atlas/uat-execution/harness/cf-probes.mjs",
+      "?? lane-evidence/atlas/uat-execution/harness/exec-cf-probes.mjs",
+      "?? scratch/ci-gate-evidence.json",
+      "?? scratch/contractor-pw",
+      "?? scratch/controller-pw",
+      "?? scratch/environment-attestation.json",
+      "?? scratch/freeze-journal.json",
+      "?? scratch/freeze-package/harness-scan-evidence.json",
+      "?? scratch/freeze-package/runs/boundary-scan/se-boundary-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/negative-matrix-aggregation/se-negativematrix-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/uat-chain-fresh/se-uat-g04-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/uat-chain-fresh/se-uat-g05-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/uat-chain-fresh/se-uat-g06-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/uat-chain-fresh/se-uat-g07-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/uat-chain-fresh/se-uat-g08-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/uat-chain-fresh/se-uat-g09-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/uat-chain-fresh/se-uat-g10-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/uat-chain-fresh/se-uat-g13-6ee2c03c-8508-4acf-b061-bcd9a3222128.json",
+      "?? scratch/freeze-package/runs/uat-eg-all/artifacts/eg-probe_administration.png",
+      "?? scratch/freeze-package/runs/uat-eg-all/artifacts/eg-probe_ancillary-revenue.png"
+     ],
+     "headBindsToPin": true,
+     "journalPin": "cc2577f8043724b860ca3535b02c0d1c0371ab95",
+     "dotenvLoadableResidue": [],
+     "ignoredResidueInventoryCount": 19199,
+     "nonWhitelistedResidueCount": 2,
+     "nonWhitelistedResidue": [
+      ".deployment-attestation/request-server-environment.json",
+      ".release-evidence/phase12-ci-gate-evidence.json"
+     ],
+     "residueWhitelist": [
+      "node_modules/",
+      ".next/",
+      "scratch/"
+     ],
+     "repoIdentity": {
+      "gitDirResolved": "/home/ubuntu/hv-run6/bind/.git"
+     },
+     "measurementEnvironment": {
+      "PATH": "/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/opt/.devin/package/custom_binaries:/home/ubuntu/.local/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/ubuntu/.cargo/bin:/home/ubuntu/.pyenv/shims:/home/ubuntu/.pyenv/bin:/home/ubuntu/.nvm/versions/node/v24.22.3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "LC_ALL": "C"
+     },
+     "gitExecutable": {
+      "path": "/usr/bin/git",
+      "sha256": "d2682f3a026c10db333f3f05a87f2b79c1ba5750f7c6d512879409fff622a1a5"
+     }
+    }
+   },
+   "entryHash": "a0d15bb09e7152e3ae4122a35c900151f6987b9ea5cb4b652aa4092a274c3b08"
+  },
+  {
+   "seq": 13,
+   "key": "serverAppEnv",
+   "value": "test",
+   "recordedAt": "2026-12-21T07:05:34.106Z",
+   "prevEntryHash": "a0d15bb09e7152e3ae4122a35c900151f6987b9ea5cb4b652aa4092a274c3b08",
+   "witness": {
+    "type": "machine",
+    "kind": "server-app-env",
+    "command": "launcher-attestation constructor measurement, pin-bound",
+    "observed": {
+     "APP_ENV": "test",
+     "source": "launcher spawnEnvironmentEvidence.nonSecretOperationalParameters — constructed by the server parent, never the operator shell",
+     "launcherArtifactSha256": "cecc97384b52a6d414156ae69af9cc14db5f2932c896088cb1eba23ddbe2ce86",
+     "launcherCommitSha": "cc2577f8043724b860ca3535b02c0d1c0371ab95"
+    }
+   },
+   "entryHash": "9ce1bb5da6dbf1a05f8544aab135720f7bc2d98d5d4a9bd89f844747bd39215e"
+  },
+  {
+   "seq": 14,
+   "key": "emitter.emit_environment_attestation.used",
+   "value": true,
+   "recordedAt": "2026-12-21T07:05:35.835Z",
+   "prevEntryHash": "9ce1bb5da6dbf1a05f8544aab135720f7bc2d98d5d4a9bd89f844747bd39215e",
+   "witness": {
+    "type": "machine",
+    "kind": "emitter-used",
+    "command": "emitter file machine witness at use time",
+    "observed": {
+     "emitter": "lane-evidence/atlas/uat-execution/harness/emit-environment-attestation.mjs",
+     "emitterSha256": "bbbf401b7d26102b6b38353aac9224996064ea3e7e599a7591572ce38b4b4a75"
+    }
+   },
+   "entryHash": "f88a54e07543458c6aa6d643ddf7375106e60bf7223625b6391fbcf5ffc9ee8d"
+  },
+  {
+   "seq": 15,
+   "key": "driver.exec_chain_complete.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:08:26.980Z",
+   "prevEntryHash": "f88a54e07543458c6aa6d643ddf7375106e60bf7223625b6391fbcf5ffc9ee8d",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-chain-complete.mjs",
+     "driverSha256": "0d2a16ed22deac6bf5ef4892f7ec91406686d7e1b1ca3a4642ede8a44c3db07e",
+     "role": "enrollment-lifecycle-drivers",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "778fc55937c7b1caa14633087ade7d252991e90b193ee7af9d45992358963970"
+  },
+  {
+   "seq": 16,
+   "key": "driver.exec_chain_decline.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:10:28.546Z",
+   "prevEntryHash": "778fc55937c7b1caa14633087ade7d252991e90b193ee7af9d45992358963970",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-chain-decline.mjs",
+     "driverSha256": "8e21d13e8817fd26a4d00b8de1b34aeab4ad523f5810bea15bb92b53fc11cf84",
+     "role": "enrollment-lifecycle-drivers",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "0ff3387a973ca8c2dbecfc57d58b3354ca7301d3d4f2b23fd509d1781d4bc607"
+  },
+  {
+   "seq": 17,
+   "key": "driver.exec_chain_suspend_then_consent.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:12:38.181Z",
+   "prevEntryHash": "0ff3387a973ca8c2dbecfc57d58b3354ca7301d3d4f2b23fd509d1781d4bc607",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-chain-suspend-then-consent.mjs",
+     "driverSha256": "6f79d647a3c98d6876a4b04b365d2d09dbd55b8ca88614a972df823ae9ad65e5",
+     "role": "enrollment-lifecycle-drivers",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "d1f00035e6aec620159478e54ddc1a231cd7867436dc95d17fa93c5680686efc"
+  },
+  {
+   "seq": 18,
+   "key": "driver.exec_g00_g03.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:12:57.337Z",
+   "prevEntryHash": "d1f00035e6aec620159478e54ddc1a231cd7867436dc95d17fa93c5680686efc",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-g00-g03.mjs",
+     "driverSha256": "5a5e013c4d6cbdadfb9ca248c89ce7294c8a449db2d87ffef311c56345e64280",
+     "role": "database-uat-driver",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "536a2795aa6064596ce97f769f5ccde32721846dd23f5fd6fe19b4586eaf1436"
+  },
+  {
+   "seq": 19,
+   "key": "driver.exec_g11.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:13:34.397Z",
+   "prevEntryHash": "536a2795aa6064596ce97f769f5ccde32721846dd23f5fd6fe19b4586eaf1436",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-g11.mjs",
+     "driverSha256": "3aca0c98dbb8cf113d635beb3436c3ebfafd064648223a8eb5202a282a60ce20",
+     "role": "database-uat-driver",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "d8e237400cc65c42c63f51a881297bf3989a806a944e55aa2ab7305770f9edee"
+  },
+  {
+   "seq": 20,
+   "key": "driver.exec_cf_probes.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:15:31.933Z",
+   "prevEntryHash": "d8e237400cc65c42c63f51a881297bf3989a806a944e55aa2ab7305770f9edee",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-cf-probes.mjs",
+     "driverSha256": "2e23d8ffdb192c7ad9b4bf7af7ef52db235ff595d9a6900d38c4514bfbc04c7b",
+     "role": "contractor-ceremony-cf-probes",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "ab9c63e6f7424b16db1106e4d8a96a6a1178979cd5fdef31b079a760345866ea"
+  },
+  {
+   "seq": 21,
+   "key": "driver.exec_g14_v2.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:15:34.108Z",
+   "prevEntryHash": "ab9c63e6f7424b16db1106e4d8a96a6a1178979cd5fdef31b079a760345866ea",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-g14-v2.mjs",
+     "driverSha256": "d357f129d02d34b639fb2144cb308ba0eeb93f7e0b5ac923bfcc75a1851b0587",
+     "role": "legal-mutation-gate-probes",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "a6d741cbbdf990006b58387d4bab4ba30a84bd1bb4a2181faf4b5ab2931eddab"
+  },
+  {
+   "seq": 22,
+   "key": "driver.exec_eg_all_v2.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:16:53.338Z",
+   "prevEntryHash": "a6d741cbbdf990006b58387d4bab4ba30a84bd1bb4a2181faf4b5ab2931eddab",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-eg-all-v2.mjs",
+     "driverSha256": "0331e69d3eb9dd5259fd9a0d6b6f1f5964b628878f2a49b5bf8ff49eb6417c68",
+     "role": "execution-gate-lifecycle-driver",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "f46e48aaa34e3c17ea2c588e55cfd8e1e94404d0d7488cfa73b4989b5cec0d53"
+  },
+  {
+   "seq": 23,
+   "key": "driver.exec_eg_contractor_probes.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:18:16.208Z",
+   "prevEntryHash": "f46e48aaa34e3c17ea2c588e55cfd8e1e94404d0d7488cfa73b4989b5cec0d53",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-eg-contractor-probes.mjs",
+     "driverSha256": "a747c8d208a41eb34a543a4c7885963ea3cc95809ddc68ab49f7217a70f4149d",
+     "role": "contractor-boundary-probes",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "f243054197d5d30aec603125d19812b5fd87334ba79e7de5cefe1e024cfb08bc"
+  },
+  {
+   "seq": 24,
+   "key": "driver.exec_g12_v2.completed",
+   "value": true,
+   "recordedAt": "2026-12-21T07:18:22.600Z",
+   "prevEntryHash": "f243054197d5d30aec603125d19812b5fd87334ba79e7de5cefe1e024cfb08bc",
+   "witness": {
+    "type": "machine",
+    "kind": "driver-complete",
+    "command": "driver file + completion machine witness",
+    "observed": {
+     "driver": "lane-evidence/atlas/uat-execution/harness/exec-g12-v2.mjs",
+     "driverSha256": "0c0432826a26128162b25151e326361174aff3636aab97013d1ecee1b174ba52",
+     "role": "controlled-export-driver",
+     "exitCode": 0
+    }
+   },
+   "entryHash": "619dc4fe8d63a6125d89173644b76cc47f5aa36297bee5752c56522cc6466179"
+  },
+  {
+   "seq": 25,
+   "key": "emitter.emit_freeze_script_evidence.used",
+   "value": true,
+   "recordedAt": "2026-12-21T07:18:23.395Z",
+   "prevEntryHash": "619dc4fe8d63a6125d89173644b76cc47f5aa36297bee5752c56522cc6466179",
+   "witness": {
+    "type": "machine",
+    "kind": "emitter-used",
+    "command": "emitter file machine witness at use time",
+    "observed": {
+     "emitter": "lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs",
+     "emitterSha256": "6d76638aed5a81092480cf39e30917da8f283d0dc87887419265d344a5148fdd"
+    }
+   },
+   "entryHash": "63c2d4f225becb41d3b6d86e3d440bef849da26b390892344d169c941cfa5fbf"
+  },
+  {
+   "seq": 26,
+   "key": "emitter.emit_script_evidence.used",
+   "value": true,
+   "recordedAt": "2026-12-21T07:18:23.457Z",
+   "prevEntryHash": "63c2d4f225becb41d3b6d86e3d440bef849da26b390892344d169c941cfa5fbf",
+   "witness": {
+    "type": "machine",
+    "kind": "emitter-used",
+    "command": "emitter file machine witness at use time",
+    "observed": {
+     "emitter": "lane-evidence/atlas/uat-execution/harness/emit-script-evidence.mjs",
+     "emitterSha256": "753f2005a756c31281802b2603f309f1d9cba20048dad8ea27e1d3fd96c7df89"
+    }
+   },
+   "entryHash": "7ee71e33f71ce293e2499b057423f80a17931ae4cd178ece46370d9bce40a77a"
+  },
+  {
+   "seq": 27,
+   "key": "scans.result",
+   "value": "fail",
+   "recordedAt": "2026-12-21T07:18:23.854Z",
+   "prevEntryHash": "7ee71e33f71ce293e2499b057423f80a17931ae4cd178ece46370d9bce40a77a",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-scan",
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts",
+    "observed": {
+     "exitCode": 1,
+     "v1ImportCount": 0,
+     "forbiddenLiteralCount": 0,
+     "artifactSha256": "3483021b7548a514a025c2cd919f5fe9b3455d710f245f5ec020148ec72b8f86"
+    }
+   },
+   "entryHash": "03563e31760caba63c4a9bc9309aa053bb3d08c23ff34615c0255c80d470edee"
+  },
+  {
+   "seq": 28,
+   "key": "scans.v1ImportCount",
+   "value": 0,
+   "recordedAt": "2026-12-21T07:18:23.856Z",
+   "prevEntryHash": "03563e31760caba63c4a9bc9309aa053bb3d08c23ff34615c0255c80d470edee",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-scan",
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts",
+    "observed": {
+     "exitCode": 1,
+     "v1ImportCount": 0,
+     "forbiddenLiteralCount": 0,
+     "artifactSha256": "3483021b7548a514a025c2cd919f5fe9b3455d710f245f5ec020148ec72b8f86"
+    }
+   },
+   "entryHash": "3f2b6def48a021007fbb9aeb608da4cebf7d9cc4e24729947bcf638d19723bc9"
+  },
+  {
+   "seq": 29,
+   "key": "scans.forbiddenLiteralCount",
+   "value": 0,
+   "recordedAt": "2026-12-21T07:18:23.857Z",
+   "prevEntryHash": "3f2b6def48a021007fbb9aeb608da4cebf7d9cc4e24729947bcf638d19723bc9",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-scan",
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts",
+    "observed": {
+     "exitCode": 1,
+     "v1ImportCount": 0,
+     "forbiddenLiteralCount": 0,
+     "artifactSha256": "3483021b7548a514a025c2cd919f5fe9b3455d710f245f5ec020148ec72b8f86"
+    }
+   },
+   "entryHash": "a91a7f23a78d9ed601f1a7d8ae59ae6d306d9fcc48b851f95e8a35c7b48af2af"
+  },
+  {
+   "seq": 30,
+   "key": "scans.harnessScanRef",
+   "value": {
+    "path": "harness-scan-evidence.json",
+    "sha256": "3483021b7548a514a025c2cd919f5fe9b3455d710f245f5ec020148ec72b8f86",
+    "byteLength": 859,
+    "contentType": "application/json"
+   },
+   "recordedAt": "2026-12-21T07:18:23.858Z",
+   "prevEntryHash": "a91a7f23a78d9ed601f1a7d8ae59ae6d306d9fcc48b851f95e8a35c7b48af2af",
+   "witness": {
+    "type": "machine",
+    "kind": "harness-scan",
+    "command": "node node_modules/tsx/dist/cli.mjs scripts/uat-harness-scan.ts",
+    "observed": {
+     "exitCode": 1,
+     "v1ImportCount": 0,
+     "forbiddenLiteralCount": 0,
+     "artifactSha256": "3483021b7548a514a025c2cd919f5fe9b3455d710f245f5ec020148ec72b8f86"
+    }
+   },
+   "entryHash": "f8a3a45324d001a95e0de7be65b3bb4159e4708d03109054358e6e679fb4af00"
+  },
+  {
+   "seq": 31,
+   "key": "disposal.quarantinedForReview",
+   "value": true,
+   "recordedAt": "2026-12-21T07:18:23.944Z",
+   "prevEntryHash": "f8a3a45324d001a95e0de7be65b3bb4159e4708d03109054358e6e679fb4af00",
+   "witness": {
+    "type": "operator-annotation",
+    "note": "operator-entered — admissible only for non-certification facts"
+   },
+   "entryHash": "3ff6163a1750f9f2aa235419aa21cd58fde6169770d1aed62bc553f13854334d"
+  }
+ ]
+}

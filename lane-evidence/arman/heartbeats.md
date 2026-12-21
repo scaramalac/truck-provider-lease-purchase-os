@@ -337,3 +337,10 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Atlas ruling verified correct in substance: expressiveness-gap never arrangement violation; substitution strictly-stronger claim survives adversarial strength arithmetic ONLY conjunctively (byte-exactness AND completeness enumeration).
 - Two hazards filed binding: H1 disposition-compression (per-finding enumeration machine-checkable); H2 attempt-iteration disclosure (p-hacking shape — full lineage carried, attempt-2 excluded even as corroboration).
 - Attempt 3 executing with correct witness orchestration. Step-5 corroboration armed five-axis plus substitute-measurement verification when it lands.
+
+## 2026-12-21 — step-5 corroboration part-1 published: fork finding certification-blocking
+- F-arman-A3-1 FILED: consentReused invisible in ALL attempt-3 emitted evidence. Fork: silent reuse (pre-registered opacity defect fired) vs unexercised repair (unexplained population-sufficiency anomaly). Journal must answer machine-exactly. Certification-blocking.
+- Axis-3 overlay substitute: conjunction NOT discharged — hash-binding done (alva), completeness enumeration pending full package. Gate correctly open, never compressed.
+- Axis-1 witness gaps corroborated operator-honest: journal key collision + hydration reset-witness absence — both must carry as inference-grade/substitute-cited in certification record.
+- Family-4 note: third calibration-inversion-class finding this program — validator-design doctrine entry proposed (never stricter than procedure-mandated form).
+- Armed: G12 artifact classification the moment rollup publishes.

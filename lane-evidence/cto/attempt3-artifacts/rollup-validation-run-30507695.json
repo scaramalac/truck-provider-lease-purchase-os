@@ -1,0 +1,214 @@
+{
+  "schema": "rc-g24-uat-rollup-validation/v1",
+  "artifactType": "rc-g24-uat-rollup-validation",
+  "validatedAt": "2026-12-21T07:21:37.642Z",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "verdict": "fail",
+  "conditionalReasons": [],
+  "checks": [
+    {
+      "family": "R24-SCHEMA",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-FREEZE",
+      "status": "fail",
+      "findingCount": 1
+    },
+    {
+      "family": "R24-DB",
+      "status": "fail",
+      "findingCount": 1
+    },
+    {
+      "family": "R24-HARNESS",
+      "status": "fail",
+      "findingCount": 2
+    },
+    {
+      "family": "R24-SERVER",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-SUBJECTS",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-INVENTORY",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-RECORDS",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-ASSERTIONS",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-NEGATIVES",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-G12",
+      "status": "fail",
+      "findingCount": 7
+    },
+    {
+      "family": "R24-BOUNDARY",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-CI-GATE",
+      "status": "fail",
+      "findingCount": 9
+    },
+    {
+      "family": "R24-WAIVERS",
+      "status": "pass",
+      "findingCount": 0
+    },
+    {
+      "family": "R24-MANIFEST",
+      "status": "pass",
+      "findingCount": 0
+    }
+  ],
+  "findings": [
+    {
+      "family": "R24-FREEZE",
+      "detail": "checkout was not clean at start",
+      "waivable": false
+    },
+    {
+      "family": "R24-DB",
+      "detail": "disposal.destroyedAt malformed",
+      "waivable": false
+    },
+    {
+      "family": "R24-HARNESS",
+      "detail": "harness checkout was not clean at start",
+      "waivable": false
+    },
+    {
+      "family": "R24-HARNESS",
+      "detail": "harness scan result is not pass",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[1]: public-artifact findings nonzero",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[4]: public-artifact findings nonzero",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[7]: public-artifact findings nonzero",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "g12.combinations[10]: public-artifact findings nonzero",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "negative probe purpose token missing or nonconforming",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "negative probe arrangement: artifact reference is not an object",
+      "waivable": false
+    },
+    {
+      "family": "R24-G12",
+      "detail": "negative probe evidence: artifact reference is not an object",
+      "waivable": false
+    },
+    {
+      "family": "R24-CI-GATE",
+      "detail": "ci-gate artifact verdict is not pass",
+      "waivable": false
+    },
+    {
+      "family": "R24-CI-GATE",
+      "detail": "ci-gate qualifying run ids empty",
+      "waivable": false
+    },
+    {
+      "family": "R24-CI-GATE",
+      "detail": "ci-gate mechanism '' is not a lawful forcing mechanism",
+      "waivable": false
+    },
+    {
+      "family": "R24-CI-GATE",
+      "detail": "ci-gate chain evidence incomplete",
+      "waivable": false
+    },
+    {
+      "family": "R24-CI-GATE",
+      "detail": "ci-gate chain termination is not terminal (heavy baseline or repository root required)",
+      "waivable": false
+    },
+    {
+      "family": "R24-CI-GATE",
+      "detail": "embedded ci-gate evidence re-evaluates to FAIL — a copied pass verdict whose evidence fails is invalid (first failing check: CIG-000)",
+      "waivable": false
+    },
+    {
+      "family": "R24-CI-GATE",
+      "detail": "linkage summary verdict is not pass",
+      "waivable": false
+    },
+    {
+      "family": "R24-CI-GATE",
+      "detail": "linkage does not assert a recalculated pass verdict",
+      "waivable": false
+    },
+    {
+      "family": "R24-CI-GATE",
+      "detail": "linkage does not assert complete chain evidence",
+      "waivable": false
+    }
+  ],
+  "artifactsRecomputed": 244,
+  "validatorSelfProvenance": {
+    "validator": {
+      "path": "scripts/validate-rc-g24-uat-rollup.ts",
+      "sha256": "a54b12f75d1b3761668f83998c8b94f4385a70f36944ac34d32cf73b4428c445"
+    },
+    "evaluator": {
+      "path": "lib/rc-g24-uat-rollup.ts",
+      "sha256": "8015728a3b912447a3b8876a29528e462f93fcd6069cf374ffedf45851e94d93"
+    },
+    "ciGateEvaluator": {
+      "path": "lib/phase12-ci-gate-evidence.ts",
+      "sha256": "2928f0bd4457739157e425e858465044deb0ec13c81bec3b1e48f3033511356e"
+    }
+  },
+  "g14ApplicabilityProvenance": {
+    "egMetaPath": "tests/fixtures/certification/eg-meta.json",
+    "egMetaSha256": "cef6bc660d57fcc42270cd22c966b98464dccd1cfdf1bb51e368c2680778ce5d",
+    "canonPath": "tests/fixtures/certification/g14-effect-class-canon.json",
+    "canonSha256": "2b31db84aee20b555b0fba0f98c6f8126fcb99bc35f3875e57e559fa9b8b64d8",
+    "applicabilityPath": "scratch/g14-applicability-derived.json",
+    "applicabilitySha256": "13f556cddac0bcd65483c8df9b579212903fb246313615b795b31ad03b7204f5",
+    "applicableScriptCount": 20,
+    "rederivationByteExactVerified": true
+  },
+  "rollupSha256": "aabbb842c53b3ca8423543242467b2e37bfe6f27c4af92a9b7791b43984366e5"
+}
