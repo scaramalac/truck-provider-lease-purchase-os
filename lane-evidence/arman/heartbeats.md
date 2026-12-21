@@ -494,3 +494,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Verdict artifact verified: element 5 carries reviews method-differentiated exactly as filed — "ariel (machine-exact) + arman (method-shaped, component-exact with boundaries stated, never compressed)" — undifferentiated-PASS compression avoided in the terminal document of the program.
 - Double-entry invariant noted: 505 journal entries zero unbalanced, debits=credits exact — product-truth positive signal in the gate evidence itself.
 - Main is the certified-integrated baseline. G0 consolidation complete. The arc that began measured-not-certified ends with the certified object AS main — every defect disclosed along the way, zero laundered. Zero open findings.
+
+## 2026-12-22 — completion-wave vigil: no new non-lane-evidence landings since v5 batch
+- Latest frozen-surface mutation remains 59ad4243 (v5 batch, governed two-PASS path, already reviewed this lane). Zero post-gate landings in src/tests requiring adversarial review. Completion-wave posture is lane-heartbeat, not new claims. Zero open findings; watch continues.
