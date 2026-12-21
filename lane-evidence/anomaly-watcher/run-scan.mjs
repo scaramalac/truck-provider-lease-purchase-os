@@ -3639,7 +3639,7 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       let matrixPre = false;
       try {
         const names = fs.readdirSync('lane-evidence/data-analyst').filter(f => f.endsWith('.md')).sort();
-        for (const f of names.filter(f => f.includes('2026-12-2')).slice(-12)) {
+        for (const f of names.filter(f => f.includes('2026-12-2'))) {
           const t = readFileAt(ref, 'lane-evidence/data-analyst/' + f) || '';
           if (t.includes(daMatrixNeedle)) matrixPre = true;
         }
@@ -3675,8 +3675,8 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       });
       let daMaskedText = '';
       try {
-        const names = fs.readdirSync('lane-evidence/data-analyst').filter(f => f.includes('2026-12-2') && f.endsWith('.md'));
-        for (const f of names.slice(-12)) {
+        const names = fs.readdirSync('lane-evidence/data-analyst').filter(f => f.includes('2026-12-2') && f.endsWith('.md')).sort();
+        for (const f of names) {
           const t = readFileAt(ref, 'lane-evidence/data-analyst/' + f) || '';
           if (t.includes('pass-through-the-wrong-path') || t.includes('masked partial vacuity')) daMaskedText = t;
         }
