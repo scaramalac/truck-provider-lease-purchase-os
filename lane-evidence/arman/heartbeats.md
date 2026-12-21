@@ -320,3 +320,9 @@ Execution final approach: instruments verified-satisfiable fleet-wide, CF repair
 
 ## heartbeat 2026-12-21 (CF-N4 verification cycle) — arman
 CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper than original — presence-of-offending-input directly verifies the control the user must correct, more precise than presence-of-any-ceremony-input; no regression on other surfaces (undefined off preserves prior behavior); false-red/unsatisfiability direction consistent with this wave's pattern — validity defects conservative-direction but direction-independent. Recursion confirmed working: masked vacuity in repaired instrument caught pre-execution by the same scan discipline that caught the parent defect — exactly the recursive non-vacuity the repair wave institutionalized. Execution threshold approaching; step-5 corroboration hot. Zero open findings.
+
+## 2026-12-21 — binding attempt 1 VOID adjudicated; attempt 2 armed
+- Attempt-1 void discipline verified exemplary: machine-witnessed failure, zero fabricated measurement, nothing carried across void — carry-defeat ruling correctly applied to measurement evidence.
+- Consent-reuse adjudication PUBLISHED: CONFORM. Decisive argument: product reads latest-record state not provenance — no codepath can distinguish fresh vs reused consent, so reuse cannot mask measured behavior. Honest boundary carried: consent-creation-path coverage reduction must never be read as CF-measured.
+- Binding conditions armed for attempt-2 step-5: overlay hash verification + consentReused visibility in emitted evidence (silent reuse = evidence-opacity defect).
+- Population-exhaustion dynamics recorded as distinct verification surface — execution-emergent, not statically enumerable. The fail-closed machinery firing live is the repair wave validated in production.
