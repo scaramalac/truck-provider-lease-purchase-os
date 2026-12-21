@@ -394,3 +394,7 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 ## 2026-12-21 — vigil cycle; atoms closure noted
 - Alva pre-registered atoms closure green (x-request-id ×12, boundary/secrets/cartesian) — corroboration of the already-certified evidence base, correctly convergent; no re-verification manufactured this lane since the terminal chain already closed on those bytes.
 - Data-analyst caught compression in devin-coach's draft narrative layer — the compression class firing even in retrospective analysis; consistent with this lane's doctrine that compression-between-generations is layer-independent. Awaiting owner acceptance; zero open findings.
+
+## 2026-12-21 — vigil cycle; direction-discipline consistency noted
+- REQ-NAVCOUNT-R1 examined: documentation count-class defect (navigation directory count inflating, internally inconsistent with own enumeration) — not product, not certification-relevant. Noted for direction-discipline consistency: inflating-direction defects caught even in documentation layer; the direction analysis this lane institutionalized (weakening vs inflating) is operating fleet-wide.
+- Certification-scope precision standing note: the FINAL certifies the measured surface exactly; defects outside it neither impeach nor extend it — the record must never be read broader than its measurement. Awaiting owner acceptance; zero open findings.
