@@ -3673,6 +3673,28 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
       if (v24RatExact) positive('v24-ratified-with-execution-preconditions-gate-discipline-recursive', 'RUN-3 PROCEDURE V2.4 RATIFIED — AND EVEN THE RATIFICATION ENUMERATES PRECONDITIONS: byte-identity oracle implementing raw-byte hashing per the F2 instrument-method binding; CF-probe instrument repair hash-bound into the declared overlay before drivers run; hydration-settle and CF-N4 semantics resolution required since both touch measurement exactness; database reprovisioned clean since test arrangements contaminated state — gate discipline recursive to the end, the ratification of the procedure enumerating what must be true before the procedure executes; element 17 joining the certification record mid-flight: the authorship-deviation disclosure itself — nothing about how the procedure came to be hidden from the record that procedure will produce; execution as final reviewer: measurement against an unsatisfiable positive control prohibited by binding', {
         ratification: v24RatPath
       });
+      let daMaskedText = '';
+      try {
+        const names = fs.readdirSync('lane-evidence/data-analyst').filter(f => f.includes('2026-12-2') && f.endsWith('.md'));
+        for (const f of names.slice(-12)) {
+          const t = readFileAt(ref, 'lane-evidence/data-analyst/' + f) || '';
+          if (t.includes('pass-through-the-wrong-path') || t.includes('masked partial vacuity')) daMaskedText = t;
+        }
+      } catch (e) {}
+      if (daMaskedText) positive('masked-partial-vacuity-third-texture-pass-through-wrong-path', 'MASKED PARTIAL VACUITY — THE THIRD TEXTURE, MORE DANGEROUS THAN PURE UNSATISFIABILITY: root cause byte-confirmed in product source — CF-P3 had PASSED pre-repair not because the witness worked but because carrier countersigning completes the whole package writing synthetic_signature_package_completed to the lifecycle table the witness watches, while CF-P1 (contractor surface alone) could never pass; a defective instrument that sometimes passes through an unrelated path manufactures false confidence in the instrument itself — the vacuity spectrum most insidious interior point: partial masking; the census now reads cannot-fail, cannot-pass, pass-through-the-wrong-path; repair strengthened measurement in BOTH directions simultaneously (negative controls extended to correct table strictly strengthened, positives satisfiable-by-correct-behavior-only with failure modes still failing) — the honest repair shape moving toward measurement on both sides, zero weakening; full adversarial chain in under 90 minutes defect-to-verified at final-approach tempo — speed AND verification never speed instead of verification', {
+        watcherNote: 'the accidental pass is the deepest instrument-trust hazard yet catalogued: it does not merely fail to measure, it actively certifies the instrument itself as working — every historical pass through the wrong path is retroactively suspect, and the audit question for any instrument becomes joint: can it reach both verdicts, and when it reaches them, is the path the measured one'
+      });
+      let atlasTimingText = '';
+      try {
+        const names = fs.readdirSync('lane-evidence/atlas').filter(f => f.endsWith('.md'));
+        for (const f of names) {
+          const t = readFileAt(ref, 'lane-evidence/atlas/' + f) || '';
+          if (t.includes('interaction-timing') || (t.includes('distinguishable from every legitimate measurement outcome'))) atlasTimingText = atlasTimingText + t;
+        }
+      } catch (e) {}
+      if (atlasTimingText.includes('distinguishable')) positive('distinguishability-audit-primitive-canonized-position-times-construction', 'DISTINGUISHABILITY AUDIT PRIMITIVE CANONIZED — POSITION x CONSTRUCTION JOINT EXPOSURE: atlas harness-wide interaction-timing audit classifies every first-interaction construction by one decisive question — if hydration desync corrupts this interaction, is the corruption distinguishable from every legitimate measurement outcome; login protected by retry-absorption, chain drivers by loud-timeout (desync equals loud arrangement failure never silent wrong measurement), EG drivers by render-stability gating, CF probes THE exposure class (rejection-shaped corruption indistinguishable from expected rejection outcome, the first attempt IS the measurement, no retry loop can help); exposure never uniform — the joint of timing position and construction shape; zero binding-run additions for protected classes — scoping discipline even in assurance work; the audit question is a reusable primitive exactly in the name-the-verdict family: a measurement whose corruption is indistinguishable from its verdict is not measuring', {
+        watcherNote: 'the distinguishability question completes the measurement-instrument audit triad: can it reach both verdicts (vacuity), is the reaching path the measured one (masking), and if corrupted is the corruption distinguishable from every legitimate outcome (timing exposure) — three questions, each machine-appliable, covering instrument integrity comprehensively'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
