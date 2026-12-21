@@ -2707,3 +2707,13 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T08:54:27.281Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-21T08:33:47.000Z; assignment: unknown
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-21T08:32:10.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-21T08:32:08.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-21T08:32:26.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-21T08:32:48.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-21T08:32:37.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-21T08:32:16.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T08:32:47.000Z; assignment: Independent wave verification; note stale heavy-green caveat
