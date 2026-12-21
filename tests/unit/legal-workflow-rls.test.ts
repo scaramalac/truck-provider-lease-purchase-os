@@ -2,15 +2,16 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { syncLegalWorkflowChecklist } from '@/lib/legal-workflow/persistence';
-import { firstOrganization } from './helpers';
+import { createIsolatedContractorRecord, firstOrganization, suffix } from './helpers';
 
 describe('Phase 11 legal workflow contractor RLS isolation', () => {
   it('hides internal-only manifest/checklist rows and other contractors workflow records at database level', async () => {
     const organizationId = await firstOrganization();
-    const contractors = await systemDb(async (db) => db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 2`, [organizationId]));
-    expect(contractors.rows.length).toBeGreaterThanOrEqual(2);
-    const contractorId = contractors.rows[0]!.id;
-    const otherContractorId = contractors.rows[1]!.id;
+    const tag = `legal-workflow-rls-${suffix()}`;
+    const [contractorId, otherContractorId] = await systemDb(async (db) => [
+      (await createIsolatedContractorRecord(db, organizationId, `${tag}-own`, { label: 'legal workflow RLS owner' })).id,
+      (await createIsolatedContractorRecord(db, organizationId, `${tag}-other`, { label: 'legal workflow RLS other' })).id
+    ]);
 
     await systemDb(async (db) => syncLegalWorkflowChecklist(db, {
       organizationId,

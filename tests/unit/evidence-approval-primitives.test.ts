@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { systemDb, withDbContext } from '../../lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { recordApprovalEvent, recordEvidenceReference, type EvidenceReferenceInput } from '../../lib/evidence/approval-primitives';
+import { createIsolatedContractorRecord, createIsolatedUser, suffix } from './helpers';
 
 function hash64(value: string) {
   return value.padEnd(64, '0').slice(0, 64).replace(/[^0-9a-f]/g, 'a');
@@ -12,22 +13,22 @@ function hash64(value: string) {
 async function fixture() {
   return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-    const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organization.rows[0]!.id]);
-    const users = await db.query<{ id: string }>(
-      `select u.id from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1
-        where om.membership_status='active' order by u.created_at limit 4`,
-      [organization.rows[0]!.id]
-    );
-    const contractorUser = await db.query<{ contractor_id: string; user_id: string }>(
-      `select contractor_id,user_id from contractor_users where organization_id=$1 and portal_status='active' order by created_at limit 1`,
-      [organization.rows[0]!.id]
-    );
-    if (!contractor.rows[0] || users.rows.length < 3) throw new Error('seeded organization, contractor, and three active members are required');
+    const organizationId = organization.rows[0]!.id;
+    const tag = `evidence-primitives-${suffix()}`;
+    const contractor = await createIsolatedContractorRecord(db, organizationId, `${tag}-contractor`, { label: 'evidence owner' });
+    const contractorUserId = await createIsolatedUser(db, `${tag}-portal`, 'evidence contractor portal');
+    await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, contractor.id, contractorUserId]);
+    const userIds: string[] = [];
+    for (let index = 0; index < 3; index += 1) {
+      const userId = await createIsolatedUser(db, `${tag}-member-${index}`, 'evidence member');
+      await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, userId]);
+      userIds.push(userId);
+    }
     return {
-      organizationId: organization.rows[0]!.id,
-      contractorId: contractorUser.rows[0]?.contractor_id ?? contractor.rows[0]!.id,
-      contractorUserId: contractorUser.rows[0]?.user_id ?? null,
-      userIds: users.rows.map((row) => row.id)
+      organizationId,
+      contractorId: contractor.id,
+      contractorUserId,
+      userIds
     };
   });
 }
@@ -119,10 +120,8 @@ describe('typed evidence and approval primitives', () => {
     ));
     await expect(systemDb(async (db) => recordEvidenceReference(db, { ...input, documentObjectId: pendingScan.rows[0]!.id, evidenceHash: pendingHash, idempotencyKey: randomUUID() }))).rejects.toThrow('cannot satisfy typed evidence');
 
-    const otherContractor = await systemDb(async (db) => db.query<{ id: string }>(`select id from contractors where organization_id=$1 and id<>$2 order by created_at limit 1`, [ids.organizationId,ids.contractorId]));
-    if (otherContractor.rows[0]) {
-      await expect(systemDb(async (db) => recordEvidenceReference(db, { ...input, contractorId: otherContractor.rows[0]!.id, idempotencyKey: randomUUID() }))).rejects.toThrow('contractor lineage mismatch');
-    }
+    const otherContractorId = await systemDb(async (db) => (await createIsolatedContractorRecord(db, ids.organizationId, `evidence-other-${suffix()}`, { label: 'other evidence owner' })).id);
+    await expect(systemDb(async (db) => recordEvidenceReference(db, { ...input, contractorId: otherContractorId, idempotencyKey: randomUUID() }))).rejects.toThrow('contractor lineage mismatch');
 
     const created = await systemDb(async (db) => recordEvidenceReference(db, input));
     expect(created.status).toBe('created');

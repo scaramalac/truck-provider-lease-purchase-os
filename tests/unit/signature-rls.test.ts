@@ -8,7 +8,7 @@ import {
   recordAffirmativeElectronicConsent,
   recordPackageIntent
 } from '@/lib/legal-workflow/signature-service';
-import { firstOrganization } from './helpers';
+import { createIsolatedContractorRecord, firstOrganization, suffix } from './helpers';
 import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 async function createCompletedSignatureEvidence(organizationId: string) {
@@ -78,11 +78,7 @@ describe('Phase 11 signature lifecycle RLS isolation', () => {
   it('allows only the owning contractor to read package recipients, documents, intent, sessions, and delivery evidence', async () => {
     const organizationId = await firstOrganization();
     const evidence = await createCompletedSignatureEvidence(organizationId);
-    const otherContractor = await systemDb(async (db) => db.query<{ id: string }>(
-      `select id from contractors where organization_id=$1 and id<>$2 order by created_at limit 1`,
-      [organizationId, evidence.contractorId]
-    ));
-    expect(otherContractor.rows[0]).toBeTruthy();
+    const otherContractorId = await systemDb(async (db) => (await createIsolatedContractorRecord(db, organizationId, `signature-rls-negative-${suffix()}`, { label: 'signature RLS negative control' })).id);
 
     const own = await withDbContext({ actorType: 'contractor', organizationId, contractorId: evidence.contractorId }, async (db) => {
       const result = await db.query<{ recipients: string; documents: string; intents: string; sessions: string; deliveries: string }>(
@@ -99,7 +95,7 @@ describe('Phase 11 signature lifecycle RLS isolation', () => {
     expect(own).toMatchObject({ recipients: '1', documents: '1', intents: '1', sessions: '1' });
     expect(Number(own.deliveries)).toBeGreaterThan(0);
 
-    for (const contractorId of [otherContractor.rows[0]!.id, null]) {
+    for (const contractorId of [otherContractorId, null]) {
       const hidden = await withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => {
         const result = await db.query<{ recipients: string; documents: string; intents: string; sessions: string; deliveries: string }>(
           `select

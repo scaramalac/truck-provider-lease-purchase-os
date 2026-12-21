@@ -1,9 +1,15 @@
 import '../load-env-helper';
-import { afterAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { firstOrganization } from './helpers';
+import {
+  createIsolatedContractorRecord,
+  createIsolatedDocumentObject,
+  createIsolatedEscrowAccount,
+  createIsolatedTaxComplianceFiling,
+  firstOrganization
+} from './helpers';
 import {
   assignRentalEquipmentAction,
   createAncillaryPriceVersionAction,
@@ -66,22 +72,21 @@ async function createSessionUser(db: PoolClient, permissions: string[]) {
      values($1,$2,true,now()+interval '2 hours',$3)`,
     [userId, hashToken(token), organizationId]
   );
-  return token;
+  return { token, userId };
 }
 
 describe('validation guards — tier 1+2 worst-5 actions', () => {
-  it('fixture setup', async () => {
+  beforeAll(async () => {
     organizationId = await firstOrganization();
     await migrationFixtureDb(async (db) => {
-      sessionToken = await createSessionUser(db, ['ancillary.manage', 'escrow.verify_interest', 'escrow.post_draft']);
+      const session = await createSessionUser(db, ['ancillary.manage', 'escrow.verify_interest', 'escrow.post_draft']);
+      sessionToken = session.token;
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 order by created_at limit 1`, [organizationId]);
       legalEntityId = entity.rows[0]!.id;
-      const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organizationId]);
-      contractorId = contractor.rows[0]!.id;
-      const filing = await db.query<{ id: string }>(`select id from tax_compliance_filings where organization_id=$1 order by created_at limit 1`, [organizationId]);
-      filingId = filing.rows[0]!.id;
-      const doc = await db.query<{ id: string }>(`select id from document_objects where organization_id=$1 order by created_at limit 1`, [organizationId]);
-      documentObjectId = doc.rows[0]!.id;
+      const contractor = await createIsolatedContractorRecord(db, organizationId, `validation-guards-${tag}`, { label: 'validation guards' });
+      contractorId = contractor.id;
+      filingId = await createIsolatedTaxComplianceFiling(db, organizationId, contractorId, legalEntityId);
+      documentObjectId = await createIsolatedDocumentObject(db, organizationId, contractorId, `validation-guards-${tag}`, session.userId);
       const service = await db.query<{ id: string }>(
         `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,revenue_classification,contractor_cancellation_summary,synthetic) values($1,$2,$3,'tax_registration','x',$4,'commercial_revenue','cancel summary',true) returning id`,
         [organizationId, `svc-${tag}`, `Svc ${tag}`, legalEntityId]
@@ -92,11 +97,9 @@ describe('validation guards — tier 1+2 worst-5 actions', () => {
         [organizationId, `TAG-${tag}`, legalEntityId]
       );
       rentalItemId = item.rows[0]!.id;
-      const account = await db.query<{ id: string }>(`select id from escrow_accounts where organization_id=$1 limit 1`, [organizationId]);
-      escrowAccountId = account.rows[0]!.id;
+      escrowAccountId = await createIsolatedEscrowAccount(db, organizationId, contractorId);
     });
     sessionState.token = sessionToken;
-    expect(filingId && documentObjectId && serviceCatalogId && rentalItemId && escrowAccountId).toBeTruthy();
   });
 
   afterAll(async () => {

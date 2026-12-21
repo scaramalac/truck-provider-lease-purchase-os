@@ -4,6 +4,7 @@ import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransac
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { systemDb } from '@/lib/db';
 import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent } from '@/lib/legal-workflow/signature-service';
+import { createIsolatedContractorRecord, createIsolatedEquipmentUnit, suffix } from './helpers';
 
 export function signatureFixturePayload(input: {
   contractorLegalName: string;
@@ -113,25 +114,29 @@ export async function createGeneratedSignatureFixture(db: PoolClient, organizati
 
 async function createGeneratedSignatureFixtureWithClient(db: PoolClient, organizationId: string, options: { contractorEmail?: string } = {}) {
   const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
-  const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by case when email=$2 then 0 else 1 end,created_at limit 1`, [organizationId, options.contractorEmail ?? null]);
+  const fixtureTag = suffix();
+  const contractor = await createIsolatedContractorRecord(db, organizationId, `signature-fixture-${fixtureTag}`, {
+    label: 'signature fixture',
+    email: options.contractorEmail
+  });
   const program = await db.query<{ id: string; code: 'B_STANDARD'; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(
     `select po.id,po.code,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,bcv.id config_version_id,bcv.version config_version,bcv.config_hash
        from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id
       where po.organization_id=$1 and po.code='B_STANDARD' limit 1`,
     [organizationId]
   );
-  const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [organizationId]);
-  const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [organizationId]);
+  const tractor = await createIsolatedEquipmentUnit(db, organizationId, `signature-tractor-${fixtureTag}`, 'tractor');
+  const trailer = await createIsolatedEquipmentUnit(db, organizationId, `signature-trailer-${fixtureTag}`, 'trailer');
   const contract = await db.query<{ id: string }>(
     `insert into contract_instances(organization_id,contractor_id,program_option_id,config_version_id,contract_package_version,transaction_type,status,input_hash,executable,synthetic)
      values($1,$2,$3,$4,'signature-service-fixture','counsel_unresolved','draft',repeat('c',64),false,true) returning id`,
-    [organizationId, contractor.rows[0]!.id, program.rows[0]!.id, program.rows[0]!.config_version_id]
+    [organizationId, contractor.id, program.rows[0]!.id, program.rows[0]!.config_version_id]
   );
   const contractInstanceId = contract.rows[0]!.id;
   await captureTemplateSnapshots(db, organizationId, contractInstanceId, user.rows[0]!.id);
   const payload = signatureFixturePayload({
-    contractorLegalName: contractor.rows[0]!.legal_name,
-    contractorEmail: contractor.rows[0]!.email ?? 'contractor@example.invalid',
+    contractorLegalName: contractor.legal_name,
+    contractorEmail: contractor.email ?? 'contractor@example.invalid',
     programCode: 'B_STANDARD',
     contractorPercent: Number(program.rows[0]!.contractor_percent),
     carrierPercent: Number(program.rows[0]!.gross_pool_percent),
@@ -139,10 +144,10 @@ async function createGeneratedSignatureFixtureWithClient(db: PoolClient, organiz
     configVersionId: program.rows[0]!.config_version_id,
     configVersion: program.rows[0]!.config_version,
     configHash: program.rows[0]!.config_hash,
-    tractor: tractor.rows[0]!,
-    trailer: trailer.rows[0]!
+    tractor,
+    trailer
   });
-  await saveTransactionInput(db, { organizationId, contractInstanceId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
+  await saveTransactionInput(db, { organizationId, contractInstanceId, contractorId: contractor.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.id, trailerEquipmentUnitId: trailer.id, payload, userId: user.rows[0]!.id });
   await generatePopulatedContractPackage(db, { organizationId, contractInstanceId, userId: user.rows[0]!.id });
   const fixture = await db.query<{ workflow_instance_id: string; contractor_id: string; required_document_instance_id: string; generated_document_id: string }>(
     `select wi.id workflow_instance_id,wi.contractor_id,rdi.id required_document_instance_id,cgd.id generated_document_id

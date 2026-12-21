@@ -5,6 +5,7 @@ import JSZip from 'jszip';
 import { systemDb, withDbContext } from '@/lib/db';
 import { parseManagementDecisionWorkbook } from '@/lib/legal-package';
 import { compareAllRenditions } from '@/lib/legal-parity';
+import { createIsolatedContractorRecord, firstOrganization, suffix } from './helpers';
 
 const inventoryDocumentCount = (JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as unknown[]).length;
 
@@ -52,9 +53,9 @@ describe('legal document package lifecycle foundation', () => {
   }, 180_000);
 
   it('denies contractor actors direct access to management legal template rows through RLS', async () => {
-    const contractor = await systemDb(async (db) => db.query<{ organization_id: string; id: string }>(`select organization_id,id from contractors order by created_at limit 1`));
-    const row = contractor.rows[0]!;
-    const count = await withDbContext({ actorType: 'contractor', organizationId: row.organization_id, contractorId: row.id }, async (db) => db.query<{ count: string }>(`select count(*)::text count from legal_document_templates`));
+    const organizationId = await firstOrganization();
+    const row = await systemDb(async (db) => createIsolatedContractorRecord(db, organizationId, `legal-package-rls-${suffix()}`, { label: 'legal package RLS probe' }));
+    const count = await withDbContext({ actorType: 'contractor', organizationId: organizationId, contractorId: row.id }, async (db) => db.query<{ count: string }>(`select count(*)::text count from legal_document_templates`));
     expect(count.rows[0]!.count).toBe('0');
   });
 });

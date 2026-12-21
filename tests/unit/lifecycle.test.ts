@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { allocateLevelPayment, newerModelEligibility, purchaseScheduleSummary } from '@/lib/lifecycle';
 import { systemDb, withDbContext } from '@/lib/db';
-import { suffix } from './helpers';
+import { createIsolatedEquipmentUnit, createMinimalContractFixture, suffix } from './helpers';
 
 const schedule = {
   agreedEquipmentValueCents: 5_000_000,
@@ -85,8 +85,18 @@ describe('lifecycle schema controls', () => {
   });
 
   it('blocks non-synthetic title-transfer events without launch-gate approval', async () => {
-    const schedule = await systemDb(async (db) => (await db.query<{ id: string; organization_id: string }>(`select id,organization_id from purchase_schedules limit 1`)).rows[0]);
-    if (!schedule) return;
+    const schedule = await systemDb(async (db) => {
+      const org = await db.query<{ id: string }>(`select id from organizations limit 1`);
+      const organizationId = org.rows[0]!.id;
+      const tag = `title-gate-${suffix()}`;
+      const contractFixture = await createMinimalContractFixture(db, organizationId, tag, { label: 'title gate fixture', includeTransactionInput: false });
+      const equipment = await createIsolatedEquipmentUnit(db, organizationId, tag, 'tractor');
+      const inserted = await db.query<{ id: string }>(
+        `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,weekly_payment_cents,term_weeks,status) values($1,$2,$3,100000,25000,4,'active') returning id`,
+        [organizationId, contractFixture.contractInstanceId, equipment.id]
+      );
+      return { id: inserted.rows[0]!.id, organization_id: organizationId };
+    });
     await expect(systemDb(async (db) => db.query(`insert into title_transfer_events(organization_id,purchase_schedule_id,event_type,status,synthetic) values($1,$2,'documentation_started','open',false)`, [schedule.organization_id, schedule.id]))).rejects.toThrow(/title-transfer workflow blocked/);
     await systemDb(async (db) => db.query(`insert into title_transfer_events(organization_id,purchase_schedule_id,event_type,status,synthetic) values($1,$2,'documentation_started','open',true)`, [schedule.organization_id, schedule.id]));
   });
