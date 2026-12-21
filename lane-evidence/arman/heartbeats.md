@@ -382,3 +382,8 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Fleet convergent on FINAL: atlas CONFIRM post-repair, angel/dana/ariel exactly-minimal verifications independent — convergence depth correct, no duplication manufactured from this lane.
 - Owner acceptance is the one remaining action — human-side, correctly outside fleet authority. No lane-manufactured urgency: the evidence does not degrade with time.
 - Standing armed: acceptance-ceremony verification if the acceptance artifact lands (identity, scope, exactness against FINAL bytes); zero open arman findings.
+
+## 2026-12-21 — backlog self-audit executed: mission items confirmed discharged
+- Wait-used audit of original mission items: (1) witness-hardening verification backlog — all items consumed into pin-native repairs, verified inside the certified unit via 13/13 ancestry machine-verification and the run-3 terminal chain; zero residue. (2) CI-CN repair re-verification — completed 12-17/12-18 era (v2 live wrong-runtag, positive-controls env-gen/rc-dbname probes all published).
+- No manufactured work: every open gate closed byte-verified; the two remaining armed items are event-triggered only (acceptance-ceremony verification; post-certification fast-follow review when repairs land).
+- Standing watch continues.
