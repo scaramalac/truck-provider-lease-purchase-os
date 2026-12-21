@@ -1,16 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-21T08:01:50.202Z)
+# SWARM BOT early warnings — current (2026-12-21T08:06:59.801Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **36**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **36**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-21T07:40:31.000Z |
-| warning | cto | idle | 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T07:40:39.000Z |
-| critical | noe | dead | 6h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 6h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T07:40:04.000Z |
-| critical | security-reviewer | dead | 3h 18m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T07:45:09.000Z |
+| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T07:40:39.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T07:46:51.000Z |
+| warning | gino | idle | 22m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-21T07:44:31.000Z |
+| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T07:45:11.000Z |
+| critical | noe | dead | 6h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-21T07:45:04.000Z |
+| critical | pluto | dead | 6h 31m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 3h 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T07:44:56.000Z |
 
 ## Freeze-window warnings
 - **critical** e4308d2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent

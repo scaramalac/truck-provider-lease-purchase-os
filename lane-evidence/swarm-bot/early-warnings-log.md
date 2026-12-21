@@ -2632,3 +2632,13 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-21T07:40:04.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-21T08:06:59.801Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-21T07:45:09.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-21T07:46:51.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-21T07:44:31.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-21T07:45:11.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-21T07:45:04.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-21T07:44:56.000Z; assignment: Independent wave verification; note stale heavy-green caveat
