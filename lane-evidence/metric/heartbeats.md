@@ -204,3 +204,4 @@
 - 02:29Z stable hold no manufactured work — REQ-002 verified, security-reviewer outage continues. No metric routing. Lane idle-correct.
 - 02:53Z steady-state hold — REQ-003 verified. No metric routing. Lane idle-correct.
 - 03:26Z steady hold cycle 4 — REQ-004 verified. No metric routing. Lane idle-correct.
+- 03:57Z security-reviewer seat REVIVED — v2.4 authorship, ratification gate hot. No metric routing. Lane idle-correct.
