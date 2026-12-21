@@ -2103,3 +2103,9 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-21T02:00:35.000Z; assignment: unknown
+
+## 2026-12-21T02:26:07.420Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-21T02:04:38.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-21T02:03:29.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-21T02:06:03.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
