@@ -2583,3 +2583,14 @@
 ## 2026-12-21T07:36:11.092Z
 - WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-21T07:15:53.000Z; assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-21T07:16:10.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-21T07:41:18.972Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-21T07:20:38.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-21T07:20:59.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-21T07:19:43.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-21T07:20:45.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-21T07:20:28.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-21T07:20:28.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T07:20:52.000Z; assignment: Independent wave verification; note stale heavy-green caveat
