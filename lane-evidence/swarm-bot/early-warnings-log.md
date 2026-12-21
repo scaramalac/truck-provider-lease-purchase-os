@@ -2161,3 +2161,12 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-21T02:34:36.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-21T03:03:47.032Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-21T02:43:06.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-21T02:43:07.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-21T02:43:25.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-21T02:41:34.000Z; assignment: Traceability union repair plus architecture current-state documentation
