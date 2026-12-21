@@ -3506,3 +3506,9 @@
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-21T17:46:20.000Z; assignment: CI-truth corroboration
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T18:13:47.426Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-21T17:53:29.000Z; assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- CRITICAL: `cto` entered dead (was idle), age 2h 4m, last activity 2026-12-21T16:08:53.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
