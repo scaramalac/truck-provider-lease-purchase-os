@@ -2369,3 +2369,14 @@
 - WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-21T05:09:02.000Z; assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-21T05:07:34.000Z; assignment: unknown
+
+## 2026-12-21T05:34:37.145Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-21T05:11:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-21T05:13:02.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-21T05:12:14.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-21T05:12:49.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-21T05:12:15.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-21T05:14:06.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

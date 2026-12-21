@@ -1,15 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-21T05:29:25.486Z)
+# SWARM BOT early warnings — current (2026-12-21T05:34:37.145Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **34**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **34**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-21T05:09:25.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-21T05:09:02.000Z |
-| critical | noe | dead | 4h 9m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 3h 54m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | security-reviewer | idle | 46m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-21T05:07:34.000Z |
+| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T05:11:40.000Z |
+| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T05:13:02.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-21T05:12:14.000Z |
+| critical | noe | dead | 4h 15m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 3h 59m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-21T05:12:49.000Z |
+| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T05:12:15.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-21T05:14:06.000Z |
+| warning | security-reviewer | idle | 51m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
