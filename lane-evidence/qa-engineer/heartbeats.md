@@ -666,3 +666,7 @@ Steady-state hold continues; REQ-004 verified. Zero QA-action items. Reduced-cad
 ## 2026-12-21T03:55:00Z — liveness: OPERATOR SEAT REVIVED — v2.4 authorship, ratification gate hot
 
 Security-reviewer seat revived — critical path unblocked; v2.4 authorship in progress, ratification gate hot. The binding run-3 — with QA's CF probe suite mandatory in sequence — re-enters the near-term cascade. QA probe readiness reconfirmed: cf-probes.mjs triple-verified at pin bytes, choreography embedded in v2.4 (D12-C1 repair conform), arrangement-multiplicity and managementLegalName hash-binding documented. Zero QA-action items. Reduced-cadence witness per burn directive.
+
+## 2026-12-21T04:15:00Z — liveness: v2.4 authorship in progress
+
+v2.4 authorship in progress at the revived seat; ratification gate hot; zero-friction revival measured. Zero QA-action items. Reduced-cadence witness per burn directive.

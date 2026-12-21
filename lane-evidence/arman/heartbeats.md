@@ -302,3 +302,9 @@ Fourth stable hold. Operator seat pending; zero arman-gated items. Gates armed e
 
 ## heartbeat 2026-12-21 (seat-revival cycle) — arman
 Operator seat REVIVED per viktor cycle-180 — v2.4 authorship in motion, document not yet landed. Ratification-review gate now hot minutes-scale: ariel checklist + arman adversarial scope (compression between generations, interaction effects, ten-lesson enumeration, skeleton regression) both pre-registered. Zero open findings.
+
+## heartbeat 2026-12-21 (authorship-in-progress cycle) — arman
+v2.4 authorship in progress, not yet landed. Ratification gate hot minutes-scale. Zero open findings.
+
+## heartbeat 2026-12-21 (institutionalization cycle) — arman
+v2.4 authorship continuing. devin-coach MC-31..34 supplement verified accurate representation of this wave's classes: decorative taxonomy five forms correct (consumption-gap machine-witnessed 4x), region-audit siblings-hunt-in-packs doctrine institutionalized, MC-32 correctly names the gap this cycle exposed (vacuity-free holding was lane discipline not machinery — fail-closed pin-cut gating is the right closure), MC-33 targets the attribution-labor cost both verdict events paid. Endorsement note: computable-traceable consumption verification (MC-31) is the machine form of this lane's consumption-chain tracing standard — adoption convergent. Zero open findings; ratification gate hot.
