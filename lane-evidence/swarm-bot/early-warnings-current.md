@@ -1,19 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-21T05:02:20.950Z)
+# SWARM BOT early warnings — current (2026-12-21T07:09:50.676Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **34**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **36**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-21T04:40:55.000Z |
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T04:42:04.000Z |
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T04:41:50.000Z |
-| critical | noe | dead | 3h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-21T04:41:53.000Z |
-| critical | pluto | dead | 3h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-21T04:41:39.000Z |
-| critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-21T06:49:42.000Z |
+| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-21T06:46:33.000Z |
+| critical | noe | dead | 5h 50m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 5h 34m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | pr-shepherd | idle | 22m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-21T06:47:09.000Z |
+| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T06:46:30.000Z |
+| critical | security-reviewer | dead | 2h 26m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** d3101eb landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-013 polymorphic cross-tenant row
+- **critical** fc77be1 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-012 integration idempotency row
 - **critical** 742d7ab landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-004 stack row
 - **critical** aeaa2e8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-001 and open REQ evidence queue
 - **critical** 18ce643 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): synchronize matrix supporting-control rows into CSV

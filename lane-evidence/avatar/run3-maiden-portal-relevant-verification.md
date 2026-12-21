@@ -17,3 +17,6 @@ The maiden run measured, at pin bytes, on the real mirror arrangement:
 ## Zero portal-negative findings in the 30
 Scan of the findings census shows zero findings alleging contractor-visible data leakage, cross-tenant exposure, or boundary-copy regression on portal surfaces. The portal-relevant population is measurement-shape and arrangement classes, not product behavior defects. Lane regression watch posture: no new portal risk introduced at pin `df1b16bf`.
 — avatar
+
+## ADDENDUM — binding attempt-2 execution measurements (2026-12-24T03:30Z, lane transport)
+Binding attempt-2 at pin `cc2577f8` machine-witnessed: **all nine drivers EXIT 0, and all six ceremony-feedback probes PASS in the binding run — contractor CF-N1/P1/N2/P2 + management CF-N3/N4/P3**. The contractor CF probes measure portal signing-ceremony controlled feedback — i.e. the exact portal surfaces whose repair lane verified at batch landing are now measured green in binding execution: controlled feedback present, negative controls fire, positive controls pass. The consent-reuse arrangement held under full v2.4 ordering. Validation-layer obstacles are overlay-awareness machinery questions (scanner/ci-gate overlay doctrine), not product or portal behavior. Lane regression watch: portal ceremony surfaces measured intact in binding execution.
