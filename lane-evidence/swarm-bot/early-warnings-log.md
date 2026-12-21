@@ -3419,3 +3419,15 @@
 - WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-21T15:56:14.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-21T15:56:21.000Z; assignment: Merge-train regression watch
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-21T15:56:10.000Z; assignment: unknown
+
+## 2026-12-21T16:24:33.781Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-21T16:03:33.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-21T16:02:19.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-21T16:03:48.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-21T16:03:12.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T16:04:11.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T16:04:05.000Z; assignment: Independent wave verification; note stale heavy-green caveat
