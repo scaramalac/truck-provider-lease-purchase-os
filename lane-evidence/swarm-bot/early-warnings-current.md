@@ -1,15 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-21T09:31:14.263Z)
+# SWARM BOT early warnings — current (2026-12-21T09:36:22.700Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **41**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **41**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-21T09:09:45.000Z |
-| critical | noe | dead | 8h 11m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 7h 56m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-21T09:10:19.000Z |
-| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-21T09:09:45.000Z |
-| critical | security-reviewer | dead | 4h 48m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-21T09:15:17.000Z |
+| critical | noe | dead | 8h 16m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 8h 1m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 4h 53m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
