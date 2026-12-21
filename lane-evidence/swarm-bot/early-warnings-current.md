@@ -1,22 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-21T08:06:59.801Z)
+# SWARM BOT early warnings — current (2026-12-21T08:12:41.557Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **36**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **37**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T07:45:09.000Z |
-| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T07:40:39.000Z |
-| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-21T07:46:51.000Z |
-| warning | gino | idle | 22m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-21T07:44:31.000Z |
-| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T07:45:11.000Z |
-| critical | noe | dead | 6h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-21T07:45:04.000Z |
-| critical | pluto | dead | 6h 31m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 3h 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T07:51:53.000Z |
+| warning | cto | idle | 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T07:40:39.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-21T07:51:01.000Z |
+| critical | noe | dead | 6h 53m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-21T07:51:32.000Z |
+| critical | pluto | dead | 6h 37m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 3h 29m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T07:44:56.000Z |
 
 ## Freeze-window warnings
+- **critical** f2040c2 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-016 canonical escrow regression row
 - **critical** e4308d2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** a38e3db landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into qa-f2-seed-expansion
 - **critical** 742d7ab landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-004 stack row
