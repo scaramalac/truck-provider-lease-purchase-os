@@ -241,3 +241,4 @@
 - 14:52Z vigil steady — honest-deferral doctrine, REQ-032 verified. No metric routing. Lane idle-correct.
 - 15:16Z steady hold — freeze reverified byte-intact, REQ-033 verified. No metric routing. Lane idle-correct.
 - 15:39Z steady hold — consumption-closure scan design implementation-ready, REQ-034 verified. No metric routing. Lane idle-correct.
+- 16:03Z CAPSTONE — owner acceptance received verbatim, certification chain CLOSED 2026-12-21 08:00 PT. No metric routing. Lane idle-correct.
