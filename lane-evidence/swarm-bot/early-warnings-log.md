@@ -3131,3 +3131,12 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T12:56:10.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-21T13:21:35.471Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-21T13:00:31.000Z; assignment: CI-truth corroboration
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-21T12:59:13.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-21T13:00:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-21T12:58:16.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-21T12:58:50.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-21T12:56:56.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
