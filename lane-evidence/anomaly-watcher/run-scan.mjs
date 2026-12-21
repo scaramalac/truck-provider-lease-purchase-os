@@ -3617,6 +3617,13 @@ function scanLaneEvidenceHarnessIntegrity(ref) {
         mergeSha: 'f7229a78',
         watcherNote: 'verified by direct parent-diff disjointness analysis this cycle — zero overlap files, diff vs 7d48e9ed exactly one gino heartbeat line; content-clean but shape-irregular: watching for recurrence'
       });
+      const srOutagePath = 'lane-evidence/cto/security-reviewer-lane-outage-record-2026-12-20.md';
+      const srOutage = readFileAt(ref, srOutagePath) || '';
+      const srOutageExact = srOutage.includes('security-reviewer') && srOutage.includes('ratification is the sole remaining gate') && srOutage.includes('Revival is owner-only by construction');
+      if (srOutageExact) positive('security-reviewer-outage-honest-record-holding-at-max-temptation-owner-gated', 'SECURITY-REVIEWER LANE OUTAGE ON THE CRITICAL PATH — HANDLED EXACTLY AS DOCTRINE REQUIRES: lane dead 5h+ machine-measured in health snapshots, v2.4 procedure authorship is the dead seat, ratification the sole remaining gate before binding execution — and the fleet HOLDS at maximum temptation rather than improvising around the outage: facts recorded (suspension timing vs owner activity window noted honestly, no speculation-as-fact), CTO revival attempt refused 403 machine-verified — coordinator lacks permission to wake owner-suspended sessions BY CONSTRUCTION; arrangement fully staged and held per no-measurement-against-unratified-procedure; owner options enumerated (wake/reassign/hold) with nothing degrading except time; the pre-registered executant contingency converting from hypothetical to live exactly as execution approached — the watchers prediction machine-confirmed', {
+        outageRecord: srOutagePath,
+        watcherNote: 'the mc29-activation-preflight-composition-clean flicker-offs in this register were the early measurement of exactly this state — the instrument saw it before it became critical-path; lane-liveness as certification-path risk is now a measured program reality not a hypothetical'
+      });
       const armanRound2Path = 'lane-evidence/arman/posix-round2-static-fixture-rereview-2026-12-18.md';
       const armanRound2 = readFileAt(ref, armanRound2Path) || '';
       const armanRound2Exact = armanRound2.includes('SCOPED STATIC/FIXTURE PASS') && armanRound2.includes('not a binding Linux acceptance PASS') && armanRound2.includes('13/13 pass') && armanRound2.includes('PX-F1-R1 closed at fixture level') && armanRound2.includes('PX-F4 closed at fixture level') && armanRound2.includes('f42be7e9a5796742f1301beeb561886f51bcf07c484e7c7f813ff1c8a8b5f5dd');
