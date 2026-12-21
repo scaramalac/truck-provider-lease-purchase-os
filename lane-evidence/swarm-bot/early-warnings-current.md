@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-21T13:37:21.457Z)
+# SWARM BOT early warnings — current (2026-12-21T13:42:29.707Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **39**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **38**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T13:14:51.000Z |
-| warning | cto | idle | 36m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-21T13:15:29.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-21T13:14:44.000Z |
-| critical | noe | dead | 12h 17m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 12h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 8h 54m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-21T13:22:23.000Z |
+| warning | cto | idle | 41m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
+| critical | noe | dead | 12h 22m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 12h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 8h 59m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -52,4 +50,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **39**.
 - **critical** ed434c6 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-024 conduct evidence row
 - **critical** a8b12e6 landed on a frozen product surface after HARD FREEZE with no exemption channel: Repair scanner strict-typecheck escape in UH-006 delegation block
 - **critical** e640aa9 landed on a frozen product surface after HARD FREEZE with no exemption channel: Implement validator-v4 per-class g14 cross-reference verification
-- **critical** 64f2c6b landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-021 no-credit-underwriting row
