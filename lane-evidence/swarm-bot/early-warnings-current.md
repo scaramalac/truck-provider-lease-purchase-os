@@ -1,15 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-21T18:13:47.426Z)
+# SWARM BOT early warnings — current (2026-12-21T18:19:53.515Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **33**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **33**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-21T17:53:29.000Z |
-| critical | cto | dead | 2h 4m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T16:08:53.000Z |
-| critical | noe | dead | 16h 54m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| critical | pluto | dead | 16h 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 13h 30m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T17:57:24.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-21T17:59:53.000Z |
+| critical | cto | dead | 2h 11m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T16:08:53.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-21T17:59:38.000Z |
+| critical | noe | dead | 17h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 16h 44m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| critical | security-reviewer | dead | 13h 37m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T17:59:08.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T17:58:25.000Z |
 
 ## Freeze-window warnings
 - **critical** fd2ceaa landed on a frozen product surface after HARD FREEZE with no exemption channel: Repair evidence-artifact size scan: instrument-source classification (fast-follow item 1)

@@ -3512,3 +3512,11 @@
 - WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-21T17:53:29.000Z; assignment: unknown
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - CRITICAL: `cto` entered dead (was idle), age 2h 4m, last activity 2026-12-21T16:08:53.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-21T18:19:53.515Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-21T17:57:24.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-21T17:59:53.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-21T17:59:38.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T17:59:08.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T17:58:25.000Z; assignment: Independent wave verification; note stale heavy-green caveat
