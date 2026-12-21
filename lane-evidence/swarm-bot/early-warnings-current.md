@@ -1,16 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-21T15:32:09.747Z)
+# SWARM BOT early warnings — current (2026-12-21T15:37:34.845Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **38**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **37**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-21T15:09:26.000Z |
-| critical | cto | dead | 2h 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
-| critical | noe | dead | 14h 12m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-21T15:09:22.000Z |
-| critical | pluto | dead | 13h 56m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| critical | security-reviewer | dead | 10h 49m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-21T15:16:44.000Z |
+| critical | cto | dead | 2h 36m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T13:00:40.000Z |
+| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-21T15:16:31.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-21T15:16:16.000Z |
+| critical | noe | dead | 14h 18m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 14h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-21T15:16:39.000Z |
+| critical | security-reviewer | dead | 10h 54m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-21T15:17:05.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-21T15:16:21.000Z |
 
 ## Freeze-window warnings
 - **critical** 4cc1338 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-034 legal package row
@@ -50,4 +54,3 @@ Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **38**.
 - **critical** 437a40a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-028 explainable scoring row
 - **critical** 0ba1cf0 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-027 adjudication deduplication row
 - **critical** 4e07225 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): dedup P10-026 confidence coverage row
-- **critical** df1b16b landed on a frozen product surface after HARD FREEZE with no exemption channel: test: constrain purchase-payment fixture to EG-provisioned orgs (third floor repair)

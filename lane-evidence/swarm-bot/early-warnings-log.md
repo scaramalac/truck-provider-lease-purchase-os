@@ -3342,3 +3342,13 @@
 ## 2026-12-21T15:32:09.747Z
 - WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-21T15:09:26.000Z; assignment: Merge-train regression watch
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-21T15:09:22.000Z; assignment: unknown
+
+## 2026-12-21T15:37:34.845Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-21T15:16:44.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-21T15:16:31.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-21T15:16:16.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-21T15:16:39.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T15:17:05.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-21T15:16:21.000Z; assignment: Independent wave verification; note stale heavy-green caveat
