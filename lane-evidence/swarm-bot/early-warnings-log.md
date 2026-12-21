@@ -3734,3 +3734,12 @@
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - CRITICAL: `noe` entered dead (was idle), age 2h 4m, last activity 2026-12-21T20:58:00.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-21T23:10:09.125Z
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-21T22:46:20.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-21T22:47:21.000Z; assignment: unknown
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-21T22:48:15.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 24m, last activity 2026-12-21T22:45:36.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-21T22:48:39.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 25m, last activity 2026-12-21T22:44:55.000Z; assignment: V5 conformance review
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-21T22:46:41.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
