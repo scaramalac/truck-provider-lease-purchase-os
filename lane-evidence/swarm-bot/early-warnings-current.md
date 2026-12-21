@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-21T05:51:17.508Z)
+# SWARM BOT early warnings — current (2026-12-21T06:12:59.404Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **34**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **34**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-21T05:28:40.000Z |
-| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-21T05:29:46.000Z |
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-21T05:29:31.000Z |
-| warning | cto | idle | 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T05:11:40.000Z |
-| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-21T05:28:58.000Z |
-| critical | noe | dead | 4h 31m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
-| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-21T05:28:48.000Z |
-| critical | pluto | dead | 4h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
-| warning | security-reviewer | idle | 1h 8m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-21T05:52:09.000Z |
+| warning | cto | idle | 1h 1m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T05:11:40.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-21T05:52:35.000Z |
+| critical | noe | dead | 4h 53m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T01:19:34.000Z |
+| critical | pluto | dead | 4h 37m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T01:35:11.000Z |
+| warning | security-reviewer | idle | 1h 30m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 3d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
