@@ -1,0 +1,166 @@
+{
+ "schema": "data-analyst/evidence-quality-compact-summary/v3-series",
+ "generatedAtUtc": "2026-12-21T20:44Z",
+ "ref": "ba19d6b532f65bd35d8d322a68a54edc02067872",
+ "since": "2026-12-20T20:44:54Z",
+ "method": {
+  "unit": "unique added lane-evidence file in reachable git history during rolling window, exact blob content read at analysis ref when present (series-continuity instrument, batch cat-file fast derivation)",
+  "scoreDimensions": [
+   "exactness(file:line or SHA/hash)",
+   "mechanical reproducibility",
+   "provenance/chronology",
+   "verdict/control result"
+  ],
+  "tiers": {
+   "A": "score >= 3",
+   "B": "score = 2",
+   "C": "score = 1",
+   "D": "score = 0"
+  },
+  "limit": "mechanical density heuristic only; instrument-relative per key-collision disclosure 2026-12-20T2000Z cycle"
+ },
+ "totals": {
+  "files": 1225,
+  "byClass": {
+   "tier-a-high-mechanical-density": 1009,
+   "tier-b-anchored-or-reproducible": 123,
+   "operational-heartbeat": 61,
+   "tier-c-single-anchor": 30,
+   "missing-at-pin": 2
+  },
+  "byLane": {
+   "alva": 26,
+   "angel": 13,
+   "anomaly-watcher": 411,
+   "ariel": 16,
+   "arman": 21,
+   "arsen": 60,
+   "atlas": 25,
+   "ci-doctor": 5,
+   "code-health": 6,
+   "code-reaper": 1,
+   "cto": 45,
+   "dana": 56,
+   "data-analyst": 341,
+   "devin-coach": 2,
+   "gino": 4,
+   "noe": 2,
+   "pat": 55,
+   "pluto": 1,
+   "product-engineer": 1,
+   "qa-engineer": 15,
+   "release-tester": 4,
+   "security-reviewer": 1,
+   "technical-writer": 56,
+   "viktor": 58
+  },
+  "bySignal": {
+   "command-query-output-vocabulary": 1078,
+   "verdict-or-control-result": 952,
+   "provenance-or-chronology": 1044,
+   "exact-sha-or-hash-token": 661
+  }
+ },
+ "byLaneClass": {
+  "alva": {
+   "tier-a-high-mechanical-density": 24,
+   "operational-heartbeat": 2
+  },
+  "angel": {
+   "tier-a-high-mechanical-density": 12,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "anomaly-watcher": {
+   "tier-a-high-mechanical-density": 364,
+   "tier-b-anchored-or-reproducible": 46,
+   "tier-c-single-anchor": 1
+  },
+  "ariel": {
+   "tier-a-high-mechanical-density": 16
+  },
+  "arman": {
+   "tier-a-high-mechanical-density": 19,
+   "tier-b-anchored-or-reproducible": 2
+  },
+  "arsen": {
+   "operational-heartbeat": 58,
+   "tier-a-high-mechanical-density": 2
+  },
+  "atlas": {
+   "tier-a-high-mechanical-density": 24,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "ci-doctor": {
+   "tier-a-high-mechanical-density": 5
+  },
+  "code-health": {
+   "tier-a-high-mechanical-density": 5,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "code-reaper": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "cto": {
+   "tier-a-high-mechanical-density": 38,
+   "missing-at-pin": 1,
+   "tier-b-anchored-or-reproducible": 6
+  },
+  "dana": {
+   "tier-a-high-mechanical-density": 56
+  },
+  "data-analyst": {
+   "tier-a-high-mechanical-density": 330,
+   "tier-b-anchored-or-reproducible": 11
+  },
+  "devin-coach": {
+   "missing-at-pin": 1,
+   "tier-a-high-mechanical-density": 1
+  },
+  "gino": {
+   "tier-a-high-mechanical-density": 4
+  },
+  "noe": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "pat": {
+   "tier-a-high-mechanical-density": 17,
+   "tier-b-anchored-or-reproducible": 19,
+   "tier-c-single-anchor": 19
+  },
+  "pluto": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "product-engineer": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "qa-engineer": {
+   "tier-a-high-mechanical-density": 14,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "release-tester": {
+   "tier-a-high-mechanical-density": 4
+  },
+  "security-reviewer": {
+   "operational-heartbeat": 1
+  },
+  "technical-writer": {
+   "tier-a-high-mechanical-density": 51,
+   "tier-b-anchored-or-reproducible": 5
+  },
+  "viktor": {
+   "tier-b-anchored-or-reproducible": 30,
+   "tier-c-single-anchor": 10,
+   "tier-a-high-mechanical-density": 18
+  }
+ },
+ "qualityFlags": {
+  "filesWithMovingReferenceTerms": 263,
+  "filesWithActualCarriageReturnBytes": 56,
+  "textFilesWithActualCarriageReturnBytes": 56
+ },
+ "oversizeArtifacts": [],
+ "carriageReturn": {
+  "textFilesWithCrBytes": 56,
+  "binaryOrCompressedWithCrBytes": 0
+ }
+}
