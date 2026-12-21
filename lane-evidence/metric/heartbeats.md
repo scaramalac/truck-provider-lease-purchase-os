@@ -219,3 +219,4 @@
 - 08:14Z prediction-loop closed capstone — fast-follow discharge green all seven probes, disclosure obligations armed. No metric routing. Lane idle-correct.
 - 08:36Z certification ARMED — assembly plan published, corroboration chain decisive. No metric routing. Lane idle-correct.
 - 08:58Z certification assembly EXECUTING — findings 8-10 emission-class never-implemented, measurement content fully conforming. No metric routing. Lane idle-correct.
+- 09:22Z certification record v1.2 — G1 scaffold 40/40 cent-exact 12/12 coverage, red-by-construction mechanism landing. No metric routing. Lane idle-correct.
