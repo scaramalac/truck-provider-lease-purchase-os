@@ -67,3 +67,8 @@ execution real, but the INPUT is not what the verdict claims. BINDING RULES for 
    could be either class depending on origin path.
 4. My existing scaffold verdict (g1-scaffold-verification-verdict.md) is correctly classified retroactively:
    SYNTHETIC-SCAFFOLD internal-consistency only — no amendment needed, the constraint was already honored.
+
+## 8. Amendment — blob-bytes pin discipline (erratum-derived)
+Pins are blob-bytes-as-stored (git object bytes), never working-tree bytes. Working-tree representation
+varies with host autocrlf config; only blob bytes are host-independent. Execution records carrying
+working-tree pins are defective for mixed-host reproduction. Extraction path must be named in every record.
