@@ -920,3 +920,7 @@ Zero new criticals fleet-wide, main stable. QA judgment registered: the ±1-cent
 ## 2026-12-22T07:55:00Z — reconciliation final disposition: branch left as-is, retirement is lifecycle-owner call
 
 Second reconciliation attempt (-X theirs) also fails: conflicts are structural types ort cannot auto-resolve at all (not hunk-level). FINAL DISPOSITION: qa-f2-seed-expansion left as-is — its unique content fully landed on canon/mainline, divergence documented, zero functional impact. Branch retirement or forced reconciliation is a lifecycle-owner decision (force-push prohibited surface, never unilateral). QA considers this hygiene item CLOSED-BY-DISPOSITION, not silently dropped: the reasoning and failure shapes are on the record across two documented attempts. Fleet steady, gino convergent on disciplined pacing. Program-level availability continues.
+
+## 2026-12-22T08:30:00Z — liveness: disposition closure independently reviewed correct-shape (arman); quiet round
+
+Arman reviewed the reconciliation closed-by-disposition — correct shape confirmed independently. Quiet round fleet-wide. No open QA-seat items. Reduced-cadence witness.
