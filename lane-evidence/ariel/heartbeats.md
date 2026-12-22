@@ -493,3 +493,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T04:00Z — R1 dynamic-defeat mechanization adversarially verified by arman with correct decisive shape-check (mutation+detection asserted, never decorative — the exact anti-pattern test the wave's decorative-pass taxonomy requires); ariel register watch notes consumption-closure F5 lint remains distinct open surface; no ariel action needed
 
 - 2026-12-22T04:20Z — repair holds across cycles machine-verified (46s with moved anchor, criticals clean — durability measured not assumed); instrument-maturity era; ariel surfaces none
+
+- 2026-12-22T04:40Z — instrument-maturity steady, REQ series endgame countable (REQ-060 final documentation in verification — product lane approaching series completion); ariel surfaces none
