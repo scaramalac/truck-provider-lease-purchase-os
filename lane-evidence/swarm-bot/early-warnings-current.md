@@ -1,12 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-22T13:18:45.671Z)
+# SWARM BOT early warnings — current (2026-12-22T13:29:02.722Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **18**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **17**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T12:39:41.000Z |
-| critical | noe | dead | 16h 20m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 15h 30m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T13:08:41.000Z |
+| warning | cto | idle | 49m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T12:39:41.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-22T13:08:32.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-22T13:08:28.000Z |
+| critical | noe | dead | 16h 31m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 15h 41m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
@@ -28,4 +31,3 @@ Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **18**.
 - **critical** e88d81a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-033 TOTP org accessibility row
 - **critical** 8d0988b landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion
 - **critical** 82e3a3f landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-030 real PostgreSQL validation row
-- **critical** c94a374 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-029 environment separation row
