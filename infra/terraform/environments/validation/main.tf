@@ -77,3 +77,9 @@ module "budgets" {
   name_prefix = "validate"
   alert_email = "validation@example.invalid"
 }
+
+module "bootstrap" {
+  source      = "../../modules/aws-bootstrap"
+  name_prefix = "validate"
+  github_repo = "scaramalac/truck-provider-lease-purchase-os"
+}
