@@ -916,3 +916,7 @@ C-2 fast-follow verified finance-clean byte-exact fleet-wide (14-route threading
 ## 2026-12-22T07:15:00Z — liveness: completion wave steady, enhancement timing deliberately deferred
 
 Zero new criticals fleet-wide, main stable. QA judgment registered: the ±1-cent discriminating probe pair (gino limit-3 candidate) is deliberately NOT executed now — it would open a fresh two-PASS review cycle consuming verifier attention during the consolidation wave for marginal value; correct sequencing is post-consolidation or bundled with the next doctrine-unblocked enhancement cycle. Deferral by explicit reasoning, not drift. Program-level availability posture unchanged.
+
+## 2026-12-22T07:55:00Z — reconciliation final disposition: branch left as-is, retirement is lifecycle-owner call
+
+Second reconciliation attempt (-X theirs) also fails: conflicts are structural types ort cannot auto-resolve at all (not hunk-level). FINAL DISPOSITION: qa-f2-seed-expansion left as-is — its unique content fully landed on canon/mainline, divergence documented, zero functional impact. Branch retirement or forced reconciliation is a lifecycle-owner decision (force-push prohibited surface, never unilateral). QA considers this hygiene item CLOSED-BY-DISPOSITION, not silently dropped: the reasoning and failure shapes are on the record across two documented attempts. Fleet steady, gino convergent on disciplined pacing. Program-level availability continues.
