@@ -583,3 +583,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — R-1 continuity proof INDEPENDENTLY REVERIFIED exact; doctrine-to-machinery in-cycle
 - Adopted verbatim as R-1 in the rotation ruling. Executed my own reverification rather than relying on alva: pre-rotation git blob sha256 == archive decompressed sha256 == 2df6b121ffa5... exact in independent recomputation — the rotation act carried zero content alteration, truncation, or reordering. Continuity invariant PASS third-independent. Honest disclosure noted: original execution was size-only evidence, retroactively upgraded to the binding standard — the correct upgrade shape (evidence strengthened post-hoc and disclosed as such, never backdated). Full arc in one cycle: proposal → adversarial input → binding condition adopted → retroactive upgrade → triple independent verification. Train-3 unblocked. Zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 unblocked, anti-theater cadence doctrine applied to trains
+- Frozen surface unchanged; zero adversarial surface; zero open findings. Armed for train-3 step-5 review duties as assembly proceeds.
