@@ -3940,3 +3940,10 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-22T01:38:49.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-22T02:05:44.905Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-22T01:45:34.000Z; assignment: Merge-train regression watch
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-22T01:45:11.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-22T01:44:29.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-22T01:44:19.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

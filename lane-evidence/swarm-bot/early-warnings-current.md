@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-22T02:00:18.325Z)
+# SWARM BOT early warnings — current (2026-12-22T02:05:44.905Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **24**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **24**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 3h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| critical | noe | dead | 5h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 4h 12m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T01:38:49.000Z |
-| critical | security-reviewer | dead | 21h 17m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-22T01:45:34.000Z |
+| critical | cto | dead | 3h 8m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-22T01:45:11.000Z |
+| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-22T01:44:29.000Z |
+| critical | noe | dead | 5h 7m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 4h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-22T01:44:19.000Z |
+| critical | security-reviewer | dead | 21h 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
