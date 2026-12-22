@@ -183,3 +183,14 @@
 - WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-22T12:13:25.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-22T12:13:34.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-22T12:12:39.000Z; assignment: unknown
+
+## 2026-12-22T12:40:39.286Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-22T12:20:26.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-22T12:20:28.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-22T12:20:01.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-22T12:17:10.000Z; assignment: Traceability union repair plus architecture current-state documentation
