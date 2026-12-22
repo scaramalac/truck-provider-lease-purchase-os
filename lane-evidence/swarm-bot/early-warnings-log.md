@@ -4196,3 +4196,8 @@
 - WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-22T04:33:25.000Z; assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T05:00:38.652Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-22T04:40:01.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
