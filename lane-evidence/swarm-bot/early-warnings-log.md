@@ -56,3 +56,13 @@
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-22T11:01:43.000Z; assignment: Merge-train regression watch
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-22T11:01:57.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-22T11:02:07.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T11:27:40.187Z
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-22T11:05:02.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-22T11:05:10.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T11:05:50.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-22T11:05:07.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-22T11:05:33.000Z; assignment: Traceability union repair plus architecture current-state documentation
