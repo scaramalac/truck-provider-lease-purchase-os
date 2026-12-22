@@ -134,3 +134,8 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T12:08:54.441Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-22T11:45:50.000Z; assignment: CI-truth corroboration
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-22T11:48:32.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-22T11:47:56.000Z; assignment: unknown

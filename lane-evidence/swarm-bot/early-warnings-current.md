@@ -1,12 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-22T12:03:46.796Z)
+# SWARM BOT early warnings — current (2026-12-22T12:08:54.441Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **19**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 15h 5m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 14h 15m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-22T11:45:50.000Z |
+| critical | noe | dead | 15h 10m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 14h 20m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-22T11:48:32.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-22T11:47:56.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
