@@ -1,17 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-22T19:05:49.079Z)
+# SWARM BOT early warnings — current (2026-12-22T19:20:40.388Z)
 
 Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 23m | round-scabiosa | — | 2026-12-22T18:41:54.000Z |
-| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T18:44:44.000Z |
-| warning | compliance | idle | 27m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-22T18:37:50.000Z |
-| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T18:43:34.000Z |
-| warning | noe | idle | 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| warning | pluto | idle | 36m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T18:29:00.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T18:44:48.000Z |
-| warning | security-reviewer | idle | 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T18:25:32.000Z |
+| warning | atlas | idle | 26m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T18:53:49.000Z |
+| warning | cto | idle | 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T18:43:34.000Z |
+| warning | dana | idle | 22m | silk-field | — | 2026-12-22T18:58:23.000Z |
+| warning | noe | idle | 1h 10m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| warning | pablo | idle | 25m | repeated-petalite | — | 2026-12-22T18:55:38.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-22T18:57:56.000Z |
+| warning | pluto | idle | 51m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T18:29:00.000Z |
+| warning | security-reviewer | idle | 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T18:25:32.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
