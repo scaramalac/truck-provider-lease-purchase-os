@@ -529,3 +529,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T11:00Z — train-3 steady emergence; drift-watch c221 zero repairs (sweep cadence sustained post-zero — correct continuous-obligation execution); ariel surfaces none
 
 - 2026-12-22T11:20Z — first scanner-finding lifecycle complete in-cycle (detection→response→closure findings 2→1 — the scanner rotation proving itself by closing findings not just detecting them); ariel surfaces none
+
+- 2026-12-22T11:45Z — two-stage gating correct: train-3 blocked on rotation patch (scan-health gating program-motion — the block is the machinery working, not a failure; motion resumes when scan health clears); ariel surfaces none
