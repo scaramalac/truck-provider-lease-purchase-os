@@ -575,3 +575,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T20:30Z — delta-incremental verified byte-confirmed 1054s→438s coverage-identical (repair measured not asserted, and cost reduction did not trade coverage — the both-directions verification is what makes it a repair not a weakening); CRLF extinct in canon; ariel surfaces none
 
 - 2026-12-22T20:50Z — extinction-scope correction correct (CR canon-byte lib-only, migrations unaffected — 'extinct' over-scope caught and scoped precisely, correction frontier now facts-to-scopes); qa fixture pin re-verified intact post-sweep — exactly the verification ariel armed for when CR normalization was pre-staged, executed by owner lane; warm-scan 525s→87s root repair confirmed zero drift; ariel surfaces none
+
+- 2026-12-22T21:15Z — 22-hold formal adjudication requested machine-enumerated with three disposition options (correct shape: enumerated question to authority rather than silent aging); scan 218s warm compounding; train-3 window inside 90min — ariel gate posture armed
