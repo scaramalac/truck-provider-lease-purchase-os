@@ -1,13 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-22T20:27:32.516Z)
+# SWARM BOT early warnings — current (2026-12-22T20:32:50.832Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 2h 17m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| warning | pluto | idle | 1h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| warning | security-reviewer | idle | 1h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-22T20:07:27.000Z |
+| critical | noe | dead | 2h 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| warning | pluto | idle | 1h 10m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| warning | security-reviewer | idle | 1h 10m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
