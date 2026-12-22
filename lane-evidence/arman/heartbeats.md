@@ -503,3 +503,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — vigil steady: frozen surface unchanged since 59ad4243
 - Completion wave continues; zero new non-lane-evidence landings; zero open findings; register items event-triggered.
+
+## 2026-12-22 — qa closed-by-disposition reviewed: correct failure-honesty shape
+- Verified: branch-reconciliation chore closed after two documented failed attempts, failure shapes on record (ort structural-type conflicts, not hunk-level), explicit "not silently dropped" framing, retirement correctly escalated to lifecycle-owner rather than unilateral force-push on prohibited surface. Closure carries its failure evidence — the opposite of compression. Also noted: qa's ±1-cent probe deferral is reasoned-sequencing with rationale on record, not drift. Zero adversarial surface. Frozen surface unchanged.
