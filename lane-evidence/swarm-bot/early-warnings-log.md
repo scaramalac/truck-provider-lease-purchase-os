@@ -4082,3 +4082,34 @@
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-22T03:11:02.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-22T03:10:03.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T03:37:18.876Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-22T03:14:49.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-22T03:17:16.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T03:42:26.874Z
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-22T03:22:10.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-22T03:47:34.025Z
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-22T03:26:53.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-22T03:52:43.747Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-22T03:31:48.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-22T03:30:53.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-22T03:31:57.000Z; assignment: unknown
+
+## 2026-12-22T03:57:52.671Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-22T03:34:17.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-22T03:36:02.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T03:36:12.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-22T03:37:25.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
