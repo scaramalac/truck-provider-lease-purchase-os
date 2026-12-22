@@ -2,7 +2,7 @@ resource "aws_vpc" "this" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
   enable_dns_hostnames = true
-  tags = merge(var.labels, { Name = "${var.name_prefix}-vpc" })
+  tags                 = merge(var.labels, { Name = "${var.name_prefix}-vpc" })
 }
 
 resource "aws_internet_gateway" "this" {
@@ -16,7 +16,7 @@ resource "aws_subnet" "public" {
   vpc_id            = aws_vpc.this.id
   availability_zone = var.azs[count.index]
   cidr_block        = cidrsubnet(var.vpc_cidr, 8, count.index + 1)
-  tags = merge(var.labels, { Name = "${var.name_prefix}-public-${var.azs[count.index]}", tier = "public" })
+  tags              = merge(var.labels, { Name = "${var.name_prefix}-public-${var.azs[count.index]}", tier = "public" })
 }
 
 resource "aws_subnet" "app" {
@@ -24,7 +24,7 @@ resource "aws_subnet" "app" {
   vpc_id            = aws_vpc.this.id
   availability_zone = var.azs[count.index]
   cidr_block        = cidrsubnet(var.vpc_cidr, 8, count.index + 11)
-  tags = merge(var.labels, { Name = "${var.name_prefix}-app-${var.azs[count.index]}", tier = "private-app" })
+  tags              = merge(var.labels, { Name = "${var.name_prefix}-app-${var.azs[count.index]}", tier = "private-app" })
 }
 
 resource "aws_subnet" "data" {
@@ -32,7 +32,7 @@ resource "aws_subnet" "data" {
   vpc_id            = aws_vpc.this.id
   availability_zone = var.azs[count.index]
   cidr_block        = cidrsubnet(var.vpc_cidr, 8, count.index + 21)
-  tags = merge(var.labels, { Name = "${var.name_prefix}-data-${var.azs[count.index]}", tier = "data" })
+  tags              = merge(var.labels, { Name = "${var.name_prefix}-data-${var.azs[count.index]}", tier = "data" })
 }
 
 # --- public routing ---
@@ -99,21 +99,21 @@ resource "aws_security_group" "alb" {
   name        = "${var.name_prefix}-alb-sg"
   vpc_id      = aws_vpc.this.id
   description = "inbound 443 from internet, outbound to app only"
-  tags = merge(var.labels, { Name = "${var.name_prefix}-alb-sg" })
+  tags        = merge(var.labels, { Name = "${var.name_prefix}-alb-sg" })
 }
 
 resource "aws_security_group" "app" {
   name        = "${var.name_prefix}-app-sg"
   vpc_id      = aws_vpc.this.id
   description = "inbound app port from ALB, outbound db+https egress"
-  tags = merge(var.labels, { Name = "${var.name_prefix}-app-sg" })
+  tags        = merge(var.labels, { Name = "${var.name_prefix}-app-sg" })
 }
 
 resource "aws_security_group" "db" {
   name        = "${var.name_prefix}-db-sg"
   vpc_id      = aws_vpc.this.id
   description = "inbound 5432 from app only, no egress"
-  tags = merge(var.labels, { Name = "${var.name_prefix}-db-sg" })
+  tags        = merge(var.labels, { Name = "${var.name_prefix}-db-sg" })
 }
 
 resource "aws_security_group_rule" "alb_ingress_https" {

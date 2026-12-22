@@ -24,10 +24,10 @@ resource "aws_db_instance" "this" {
   engine_version = "16"
   instance_class = var.instance_class
 
-  allocated_storage     = var.allocated_storage_gb
-  storage_type          = "gp3"
-  storage_encrypted     = true
-  kms_key_id            = var.kms_key_arn
+  allocated_storage = var.allocated_storage_gb
+  storage_type      = "gp3"
+  storage_encrypted = true
+  kms_key_id        = var.kms_key_arn
 
   db_name  = "lease_purchase_os"
   username = var.master_username
@@ -39,11 +39,11 @@ resource "aws_db_instance" "this" {
   publicly_accessible    = false
   multi_az               = var.multi_az
 
-  backup_retention_period   = var.backup_retention_days
-  backup_window             = "06:00-06:30"
-  maintenance_window        = "sun:07:00-sun:07:30"
-  copy_tags_to_snapshot     = true
-  delete_automated_backups  = false
+  backup_retention_period  = var.backup_retention_days
+  backup_window            = "06:00-06:30"
+  maintenance_window       = "sun:07:00-sun:07:30"
+  copy_tags_to_snapshot    = true
+  delete_automated_backups = false
 
   deletion_protection       = var.deletion_protection
   skip_final_snapshot       = false

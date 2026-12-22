@@ -54,10 +54,10 @@ module "compute" {
 }
 
 module "storage" {
-  source                 = "../../modules/aws-storage"
-  name_prefix            = "validate"
-  environment            = "validation"
-  documents_kms_key_arn  = module.security.documents_key_arn
+  source                = "../../modules/aws-storage"
+  name_prefix           = "validate"
+  environment           = "validation"
+  documents_kms_key_arn = module.security.documents_key_arn
 }
 
 module "monitoring" {
