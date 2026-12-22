@@ -1,0 +1,216 @@
+resource "aws_ecr_repository" "app" {
+  name                 = "${var.name_prefix}-app"
+  image_tag_mutability = "IMMUTABLE"
+  image_scanning_configuration { scan_on_push = true }
+  encryption_configuration { encryption_type = "KMS" }
+  tags = merge(var.labels, { Name = "${var.name_prefix}-app-ecr" })
+}
+
+resource "aws_ecr_lifecycle_policy" "app" {
+  repository = aws_ecr_repository.app.name
+  policy = jsonencode({
+    rules = [{
+      rulePriority = 1
+      description  = "retain last 20 images"
+      selection = {
+        tagStatus   = "any"
+        countType   = "imageCountMoreThan"
+        countNumber = 20
+      }
+      action = { type = "expire" }
+    }]
+  })
+}
+
+resource "aws_cloudwatch_log_group" "app" {
+  name              = "/ecs/${var.name_prefix}-app"
+  retention_in_days = var.log_retention_days
+  tags              = merge(var.labels, { Name = "${var.name_prefix}-app-logs" })
+}
+
+resource "aws_ecs_cluster" "this" {
+  name = "${var.name_prefix}-cluster"
+  setting {
+    name  = "containerInsights"
+    value = "enabled"
+  }
+  tags = merge(var.labels, { Name = "${var.name_prefix}-cluster" })
+}
+
+# --- IAM: execution role (pull image, write logs, read secrets) vs task role (app runtime) ---
+data "aws_iam_policy_document" "ecs_tasks_assume" {
+  statement {
+    actions = ["sts:AssumeRole"]
+    principals {
+      type        = "Service"
+      identifiers = ["ecs-tasks.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "execution" {
+  name               = "${var.name_prefix}-ecs-execution"
+  assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
+  tags               = var.labels
+}
+
+resource "aws_iam_role_policy_attachment" "execution_managed" {
+  role       = aws_iam_role.execution.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+}
+
+resource "aws_iam_role_policy" "execution_secrets" {
+  name = "${var.name_prefix}-execution-secrets"
+  role = aws_iam_role.execution.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["secretsmanager:GetSecretValue"]
+      Resource = var.secrets_arns
+    }]
+  })
+}
+
+resource "aws_iam_role" "task" {
+  name               = "${var.name_prefix}-ecs-task"
+  assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
+  tags               = var.labels
+}
+
+# task role: runtime access — s3 documents bucket + secrets the app itself reads at runtime.
+# Object-level permissions wired in the storage module; this role carries identity only.
+resource "aws_iam_role_policy" "task_runtime" {
+  name = "${var.name_prefix}-task-runtime"
+  role = aws_iam_role.task.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["secretsmanager:GetSecretValue"]
+      Resource = [var.db_secret_arn]
+    }]
+  })
+}
+
+resource "aws_lb" "this" {
+  name               = "${var.name_prefix}-alb"
+  internal           = false
+  load_balancer_type = "application"
+  security_groups    = [var.alb_sg_id]
+  subnets            = var.public_subnet_ids
+  drop_invalid_header_fields = true
+  tags = merge(var.labels, { Name = "${var.name_prefix}-alb" })
+}
+
+resource "aws_lb_target_group" "app" {
+  name        = "${var.name_prefix}-app-tg"
+  port        = var.app_port
+  protocol    = "HTTP"
+  vpc_id      = var.vpc_id
+  target_type = "ip"
+  health_check {
+    path                = "/api/health"
+    healthy_threshold   = 2
+    unhealthy_threshold = 3
+    interval            = 30
+    timeout             = 5
+  }
+  deregistration_delay = 30
+  tags = merge(var.labels, { Name = "${var.name_prefix}-app-tg" })
+}
+
+resource "aws_lb_listener" "https" {
+  count             = var.certificate_arn != "" ? 1 : 0
+  load_balancer_arn = aws_lb.this.arn
+  port              = 443
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  certificate_arn   = var.certificate_arn
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.app.arn
+  }
+}
+
+# bootstrap listener — removed once cert validated; returns 503 honestly rather than serving insecure traffic
+resource "aws_lb_listener" "bootstrap_fixed_response" {
+  count             = var.certificate_arn == "" ? 1 : 0
+  load_balancer_arn = aws_lb.this.arn
+  port              = 443
+  protocol          = "TCP"
+  default_action {
+    type = "fixed-response"
+    fixed_response {
+      content_type = "text/plain"
+      status_code  = "503"
+      message_body = "certificate validation pending"
+    }
+  }
+}
+
+resource "aws_ecs_task_definition" "app" {
+  family                   = "${var.name_prefix}-app"
+  requires_compatibilities = ["FARGATE"]
+  network_mode             = "awsvpc"
+  cpu                      = var.task_cpu
+  memory                   = var.task_memory
+  execution_role_arn       = aws_iam_role.execution.arn
+  task_role_arn            = aws_iam_role.task.arn
+
+  container_definitions = jsonencode([{
+    name      = "app"
+    image     = "${aws_ecr_repository.app.repository_url}:${var.image_tag}"
+    essential = true
+    portMappings = [{
+      containerPort = var.app_port
+      protocol      = "tcp"
+    }]
+    environment = [
+      { name = "NODE_ENV", value = "production" },
+      { name = "PORT", value = tostring(var.app_port) },
+      { name = "ENVIRONMENT", value = var.environment }
+    ]
+    secrets = [] # exact secret-to-env bindings wired per environment after secrets exist
+    logConfiguration = {
+      logDriver = "awslogs"
+      options = {
+        awslogs-group         = aws_cloudwatch_log_group.app.name
+        awslogs-region        = var.aws_region
+        awslogs-stream-prefix = "app"
+      }
+    }
+    # readonly root filesystem — app writes nowhere local by design (stateless)
+    readonlyRootFilesystem = true
+  }])
+
+  tags = merge(var.labels, { Name = "${var.name_prefix}-app-taskdef" })
+}
+
+resource "aws_ecs_service" "app" {
+  name            = "${var.name_prefix}-app"
+  cluster         = aws_ecs_cluster.this.id
+  task_definition = aws_ecs_task_definition.app.arn
+  desired_count   = var.desired_count
+  launch_type     = "FARGATE"
+
+  network_configuration {
+    subnets          = var.app_subnet_ids
+    security_groups  = [var.app_sg_id]
+    assign_public_ip = false
+  }
+
+  load_balancer {
+    target_group_arn = aws_lb_target_group.app.arn
+    container_name   = "app"
+    container_port   = var.app_port
+  }
+
+  deployment_circuit_breaker {
+    enable   = true
+    rollback = true
+  }
+
+  depends_on = [aws_lb_target_group.app]
+  tags       = merge(var.labels, { Name = "${var.name_prefix}-app-service" })
+}
