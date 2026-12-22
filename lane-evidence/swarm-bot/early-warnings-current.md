@@ -1,18 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-22T18:40:14.337Z)
+# SWARM BOT early warnings — current (2026-12-22T18:50:38.439Z)
 
 Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 23m | young-peace | Merge-train regression watch | 2026-12-22T18:16:41.000Z |
-| warning | ci-doctor | idle | 23m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T18:16:17.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-22T18:18:28.000Z |
-| critical | cto | dead | 4h 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T14:00:27.000Z |
-| warning | noe | idle | 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T18:18:06.000Z |
-| warning | release-tester | idle | 25m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T18:15:02.000Z |
-| warning | space | idle | 24m | vanilla-router | — | 2026-12-22T18:16:09.000Z |
+| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T18:26:50.000Z |
+| warning | dana | idle | 23m | silk-field | — | 2026-12-22T18:27:21.000Z |
+| warning | noe | idle | 40m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-22T18:28:21.000Z |
+| warning | pat | idle | 25m | foremost-balance | V5 conformance review | 2026-12-22T18:25:18.000Z |
+| warning | pluto | idle | 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T18:29:00.000Z |
+| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T18:25:32.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T18:29:18.000Z |
 
 ## Freeze-window warnings
 - **critical** 35c9af9 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
