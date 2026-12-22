@@ -896,3 +896,16 @@
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h 4m, last activity 2026-12-22T19:22:46.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T21:05:47.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T21:32:14.669Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-22T21:12:06.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 24m, last activity 2026-12-22T21:07:36.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 24m, last activity 2026-12-22T21:07:49.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `release-tester` entered idle (was active), age 24m, last activity 2026-12-22T21:07:22.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T21:09:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat
