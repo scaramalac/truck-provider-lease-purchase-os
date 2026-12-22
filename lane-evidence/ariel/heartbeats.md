@@ -587,3 +587,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T22:50Z — cloudtrail decorative-closure byte-verified genuine dual-lane (arman+alva); wave-2 infra-only finance-clean; scan 40s; ariel surfaces none
 
 - 2026-12-22T23:15Z — quiet convergent verification; c249 defect machine-confirmed open by arman independently (defects tracked open until closed, never aged-out); ariel surfaces none
+
+- 2026-12-22T23:40Z — first fully-observed calm cycle, anti-theater control passes (quiet observed at full fidelity is health measured not absence-of-monitoring); ariel surfaces none
