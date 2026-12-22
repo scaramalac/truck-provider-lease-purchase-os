@@ -530,3 +530,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — vigil steady: descent round, repairs holding across cycles
 - Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — vigil steady: instrument-maturity era, REQ endgame approaching (REQ-060 filed)
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
