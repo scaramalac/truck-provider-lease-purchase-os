@@ -3871,3 +3871,10 @@
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-22T00:18:11.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-22T00:17:19.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T00:44:49.795Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-22T00:23:25.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T00:23:16.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
