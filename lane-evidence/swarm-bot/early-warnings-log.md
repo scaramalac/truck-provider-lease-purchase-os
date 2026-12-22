@@ -440,3 +440,10 @@
 - INFO: `qa-engineer` entered idle (was active), age 23m, last activity 2026-12-22T14:58:23.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-22T15:01:01.000Z; assignment: unknown
+
+## 2026-12-22T15:26:46.708Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T15:05:31.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-22T15:04:56.000Z; assignment: Traceability union repair plus architecture current-state documentation
