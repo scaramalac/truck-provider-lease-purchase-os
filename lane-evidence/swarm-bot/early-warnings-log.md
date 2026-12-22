@@ -37,3 +37,12 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-22T10:46:18.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-22T11:11:48.937Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-22T10:49:28.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-22T10:51:11.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T10:49:08.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
