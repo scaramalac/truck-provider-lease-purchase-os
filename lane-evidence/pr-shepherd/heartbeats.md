@@ -1080,3 +1080,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Extract
 ## 2026-12-22T15:32:11Z — post-terminal watch 48: SCANNER ZERO live
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCANNER ZERO captured live: scanner findings count hit zero mid-drain — the instrument observing its own surface go quiet in real time. Step-2 converged with H1-H4 oracle PASS; monolith 59% drained. Train-3 calibration corrected per CTO cadence rule. Canon-persistence cycle (175th measurement). Drift-watch c233 zero repairs. PAT delta 265 conformant.
+
+## 2026-12-22T15:56:08Z — post-terminal watch 49: gate catches deps
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Extraction step 3 VERIFIED byte-identical: the verification gate caught 2 missed dependencies, which were threaded and fixed before completion — the gate preventing defects, not merely detecting them. H4 discharged by completing the abandoned 0-byte artifact. Monolith 62% drained. Zero-absorption cycle: scanner-clean era opens (176th measurement). Drift-watch c234 zero repairs. PAT delta 266 conformant.
