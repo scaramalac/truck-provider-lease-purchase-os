@@ -1,8 +1,8 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-22T06:27:00.759Z
-Integration: `7c8b2875c350ceebfad34b962f6baec3c6197492`
-Main: `76ba699533c7ece41f20dca2ee7fdf97d693f7e5`
+Generated: 2026-12-22T06:53:14.083Z
+Integration: `0da7bb93357e475ff74dd718476bb65a0a197531`
+Main: `9649248bfe8c1e0a604f9c15579d6e3de5ac9590`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 ## Active / tracked findings
@@ -88,6 +88,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-MERGE-INTEGRATION-SYNC-PRODUCT-SIDE-EFFECT` — same-branch synchronization merges admit frozen product-surface content into integration first-parent history — status `active`; owner: CTO / integration operator
 - **MEDIUM** `AW-MERGE-INTEGRATION-SYNC-VALIDATION-SIDE-EFFECT` — same-branch synchronization merges admit validation-infrastructure content into integration first-parent history — status `tracked-provenance-review`; owner: CTO / integration operator
 - **CRITICAL** `AW-MAIN-LANE-EVIDENCE-PRESENT` — RESOLVED-AUTHORIZED: lane-evidence in main is the verified consequence of the owner-authorized certification-preserving byte-exact transfer (PR #141, post-merge gate 10,271-file multi-lane PASS); 12-17 product-only ruling de facto superseded, formal rescission pending — status `resolved-authorized`; owner: convergence owner / CTO
+- **CRITICAL** `AW-MERGE-MAIN-UNEXPECTED-9649248` — new main merge 9649248 does not satisfy expected convergence shape — status `active`; owner: CTO / convergence owner
 - **MEDIUM** `AW-VALIDATION-SCANNER-WINDOWS-ENTRYPOINT-VACUITY` — Viktor reproduced Windows scanner entrypoint vacuity: local scanner CLI can silently exit 0 without running main — status `tracked-fast-follow`; owner: scanner fast-follow implementer / validation-evidence reviewers
 - **MEDIUM** `AW-BATCH-PIN-POST-RATIFICATION-RESTRICTION-ADDENDUM-PENDING` — post-ratification permanent/binding-run restrictions are consolidated only in Noe draft v4; no authoritative certification-record addendum carries them yet — status `tracked-pin-gap`; owner: CTO/pin owner / Noe batch coordinators
 - **HIGH** `AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN` — product/evidence boundary scanner v27 failed independent pre-landing review; certification boundary remains open — status `tracked-active-repair`; owner: CI Doctor/Noe implementation; Pluto independent review
