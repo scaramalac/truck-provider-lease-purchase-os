@@ -940,3 +940,7 @@ Train-2 CI caught 10 noUncheckedIndexedAccess strictness errors in QA-authored v
 ## 2026-12-22T12:30:00Z — interval witness: pin chain closed in main, orthogonality propagated
 
 Extended-interval witness. Since typecheck-ownership publication: (1) fixture blob pin e4a4c789 byte-verified IN MAIN fleet-side — pin chain closed end-to-end (declared-at-staging → recomputed-at-pin → landed-at-bytes → mainline-verified, zero drift any step); (2) verification-orthogonality absorbed as fleet doctrine vocabulary — the typecheck lesson propagating; (3) train-2 gate steps 1-4 PASS, phase-13 paper planning under adjudication discipline. Zero QA-surface anomalies, zero open items. Triggers armed.
+
+## 2026-12-22T13:15:00Z — dual closure absorbed: REQ queue 71/71 complete + train-2 gate FINAL
+
+State-change witness: REQ queue COMPLETE 71/71 (full requirements-traceability discharge incl finance-positive rows — rollback forward-only, reconciliation cent-exact, lifecycle idempotency) and train-2 post-merge gate VERDICT PASS FINAL step-5 dual-review satisfied — second merge wave fully closed. The train-2 wave carrying QA's v5 batch machinery is now gate-closed end-to-end: batch landed → pin-verified in main → wave merge gate FINAL. QA surface fully closed in every dimension currently measured. No open items, triggers armed.
