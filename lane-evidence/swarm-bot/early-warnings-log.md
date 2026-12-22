@@ -935,3 +935,8 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-22T21:50:08.872Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-22T21:30:04.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-22T21:30:05.000Z; assignment: unknown
