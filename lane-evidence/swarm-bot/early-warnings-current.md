@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-22T04:03:16.324Z)
+# SWARM BOT early warnings — current (2026-12-22T04:08:23.951Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **26**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **26**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 5h 5m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| critical | noe | dead | 7h 5m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-22T03:41:38.000Z |
-| critical | pluto | dead | 6h 15m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T03:41:28.000Z |
-| critical | security-reviewer | dead | 23h 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-22T03:47:38.000Z |
+| critical | cto | dead | 5h 10m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| critical | noe | dead | 7h 10m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 6h 20m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| critical | security-reviewer | dead | 23h 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-22T03:46:47.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T03:42:40.000Z |
 
 ## Freeze-window warnings
 - **critical** 3d64003 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-059 production readiness row
