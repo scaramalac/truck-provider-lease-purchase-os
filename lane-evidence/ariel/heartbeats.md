@@ -531,3 +531,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T11:20Z — first scanner-finding lifecycle complete in-cycle (detection→response→closure findings 2→1 — the scanner rotation proving itself by closing findings not just detecting them); ariel surfaces none
 
 - 2026-12-22T11:45Z — two-stage gating correct: train-3 blocked on rotation patch (scan-health gating program-motion — the block is the machinery working, not a failure; motion resumes when scan health clears); ariel surfaces none
+
+- 2026-12-22T12:10Z — rotation institutionalized as standing control with retroactive continuity proof PASS invariant (intervention-to-control conversion correct arc: ad-hoc repair → binding condition → continuity proof → independent verification alva 3/3 hashes EXACT); ariel surfaces none
