@@ -64,16 +64,29 @@ resource "aws_iam_role_policy" "deploy" {
         Resource = length(var.ecr_repository_arns) > 0 ? var.ecr_repository_arns : ["arn:aws:ecr:*:*:repository/${var.name_prefix}-*"]
       },
       {
-        Sid    = "ecs-deploy"
+        Sid    = "ecs-service-update"
         Effect = "Allow"
         Action = [
           "ecs:UpdateService", "ecs:DescribeServices",
-          "ecs:RegisterTaskDefinition", "ecs:DescribeTaskDefinition",
           "ecs:ListTasks", "ecs:DescribeTasks"
         ]
+        # arman R2: these actions DO support resource-level scoping — narrowed per review
+        Resource = [
+          "arn:aws:ecs:*:*:service/${var.name_prefix}-cluster/*",
+          "arn:aws:ecs:*:*:cluster/${var.name_prefix}-cluster",
+          "arn:aws:ecs:*:*:task/${var.name_prefix}-cluster/*",
+          "arn:aws:ecs:*:*:container-instance/${var.name_prefix}-cluster/*"
+        ]
+      },
+      {
+        Sid    = "ecs-taskdef-register"
+        Effect = "Allow"
+        Action = [
+          "ecs:RegisterTaskDefinition", "ecs:DescribeTaskDefinition"
+        ]
         Resource = "*"
-        # ecs does not support resource-level scoping for all these actions;
-        # constraint is by iam path naming + cloudtrail audit instead
+        # RegisterTaskDefinition genuinely lacks resource-level scoping;
+        # compensating control is cloudtrail audit of the deploy role's use
       },
       {
         Sid      = "pass-execution-roles"

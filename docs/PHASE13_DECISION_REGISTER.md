@@ -38,6 +38,8 @@ ENGINEERING (delegated to implementation per owner authorization).
 | DR-6 | ACM cert validation DNS rows | owner checklist step 6 — exact rows provided after cert request exists | HTTPS listener activation |
 | DR-7 | Alert recipient email | which mailbox receives budget/health/anomaly alerts | monitoring activation |
 | DR-8 | Automatic production deploys yes/no | pilot default: manual workflow_dispatch only | post-pilot cadence |
+| DR-9 | Per-environment deploy roles vs single wildcard role | arman R1: pilot accepts wildcard constrained by GitHub environment protection; scaling-stage refinement to exact-match per-environment roles — registered, never a silent permanent shape | post-pilot scaling |
+
 
 ## ENGINEERING — delegated, in progress or complete
 

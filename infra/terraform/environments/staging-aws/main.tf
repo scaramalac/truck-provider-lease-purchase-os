@@ -99,6 +99,16 @@ module "budgets" {
   alert_email = var.alert_email
 }
 
+
+module "cloudtrail" {
+  source                = "../../modules/aws-cloudtrail"
+  name_prefix           = local.name_prefix
+  environment           = local.environment
+  kms_key_arns_to_watch = values(module.security.kms_key_arns)
+  documents_bucket_arn  = module.storage.documents_bucket_arn
+  alerts_topic_arn      = module.monitoring.alerts_topic_arn
+}
+
 output "alb_dns_name" { value = module.compute.alb_dns_name }
 output "ecr_repository_url" { value = module.compute.ecr_repository_url }
 output "db_endpoint" {
