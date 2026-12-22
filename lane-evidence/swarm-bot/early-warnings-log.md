@@ -4550,3 +4550,14 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-22T08:01:26.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-22T08:04:01.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T08:30:22.391Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-22T08:09:00.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-22T08:07:33.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-22T08:07:36.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
