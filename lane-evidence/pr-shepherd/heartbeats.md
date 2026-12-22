@@ -1124,3 +1124,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO RAT
 ## 2026-12-22T20:34:51Z — post-terminal watch 59: delta-incremental verified
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Delta-incremental VERIFIED: scan cost 1054s-to-438s byte-confirmed by alva with coverage identical — faster AND identical, not faster-at-cost-of-coverage. CRLF artifact class extinct in working tree, canon-byte target live (212+ CR verified). Cost treadmill broken (186th measurement). Drift-watch c244 zero repairs. PAT delta 276 conformant.
+
+## 2026-12-22T21:00:28Z — post-terminal watch 60: warm-scan compounding
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Warm-scan gains measured: git cost 525s-to-87s, log 270s-to-13s — the delta-incremental win compounding with warm accumulators, zero drift. Train-3 trigger window approaching. Extinction-scope cycle: data-analyst files erratum-lite on own amplification — the observatory correcting itself in miniature; correction frontier moved from facts to scopes (187th measurement). Drift-watch c245 zero repairs. PAT delta 277 conformant.
