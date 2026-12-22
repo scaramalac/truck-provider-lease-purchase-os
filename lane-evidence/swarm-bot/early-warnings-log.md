@@ -333,3 +333,12 @@
 
 ## 2026-12-22T14:17:14.629Z
 - WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-22T13:56:31.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+
+## 2026-12-22T14:22:28.487Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-22T14:00:41.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-22T14:00:27.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-22T13:59:23.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-22T14:01:25.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T13:59:47.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T14:00:27.000Z; assignment: Independent wave verification; note stale heavy-green caveat
