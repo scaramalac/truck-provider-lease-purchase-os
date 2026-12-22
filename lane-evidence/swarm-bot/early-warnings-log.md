@@ -595,3 +595,13 @@
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-22T16:52:07.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-22T16:51:43.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T16:51:57.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T17:18:35.539Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-22T16:54:37.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-22T16:55:13.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-22T16:58:00.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-22T16:58:01.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-22T16:54:57.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
