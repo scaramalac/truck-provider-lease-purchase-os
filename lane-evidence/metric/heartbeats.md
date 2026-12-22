@@ -270,3 +270,4 @@
 - 04:00Z descent steady — watcher repair holds 46s, REQ-059 verified. No metric routing. Lane idle-correct.
 - 04:23Z instrument-maturity era — G1 corroborated round 2, REQ-060 verified. No metric routing. Lane idle-correct.
 - 04:47Z instrument-maturity steady — REQ endgame countable, watcher 37s. No metric routing. Lane idle-correct.
+- 05:09Z REQ-E2ECOUNT-R1 defect opened+corroborated — criticals clean 16h. No metric routing. Lane idle-correct.
