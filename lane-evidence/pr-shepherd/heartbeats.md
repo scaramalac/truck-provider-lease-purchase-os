@@ -1116,3 +1116,19 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO tas
 ## 2026-12-22T19:41:53Z — post-terminal watch 57: timeout-vacuity repaired fail-loud
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCANNER-CRITICAL timeout-vacuity repaired fail-loud: 3 dead detections restored with original firstObserved continuity intact; alva bytes-exact verification plus atlas CONCUR on consumption chain. Scan cost regression disclosed honestly (structural delta-redesign now urgent); arman retro-completeness RESOLVED architecturally. Measurement-plane honesty crisis converted to fail-loud direction (184th measurement). Drift-watch c242 zero repairs. PAT delta 274 conformant.
+
+## 2026-12-22T20:07:36Z — post-terminal watch 58: gate-C re-pin ratified
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO RATIFIED the gate-C matrix re-pin: inventory maintenance with teeth intact, pinpoint-revertible. Structural delta-incremental range computation breaks the monotonic cost/vacuity treadmill at root — the 1054s scan regression addressed architecturally, not accommodated. Retro-covering cycle: vacuity bounded architecturally (185th measurement). Drift-watch c243 zero repairs. PAT delta 275 conformant.
+
+## 2026-12-22T20:34:51Z — post-terminal watch 59: delta-incremental verified
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Delta-incremental VERIFIED: scan cost 1054s-to-438s byte-confirmed by alva with coverage identical — faster AND identical, not faster-at-cost-of-coverage. CRLF artifact class extinct in working tree, canon-byte target live (212+ CR verified). Cost treadmill broken (186th measurement). Drift-watch c244 zero repairs. PAT delta 276 conformant.
+
+## 2026-12-22T21:00:28Z — post-terminal watch 60: warm-scan compounding
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Warm-scan gains measured: git cost 525s-to-87s, log 270s-to-13s — the delta-incremental win compounding with warm accumulators, zero drift. Train-3 trigger window approaching. Extinction-scope cycle: data-analyst files erratum-lite on own amplification — the observatory correcting itself in miniature; correction frontier moved from facts to scopes (187th measurement). Drift-watch c245 zero repairs. PAT delta 277 conformant.
+
+## 2026-12-22T21:25:22Z — post-terminal watch 61: freeze-era holds discharged
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO hard-freeze hold class adjudication: all 9 active holds DISCHARGED, instrument-repair exemption class proposed — the freeze-era residue formally adjudicated through class disposition rather than case-by-case. Scan 218s warm. Train-3 trigger window inside 90 minutes. Warm-compounding cycle: cost treadmill inverted (188th measurement). Drift-watch c246 zero repairs. PAT delta 278 conformant.

@@ -569,3 +569,13 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T19:10Z — test-isolation repair (register item) now under independent review tasking correct structure; scale-pressure on measurement plane surfaced honestly with degraded-method disclosure; ariel surfaces none, watching isolation-repair verification as register-relevant
 
 - 2026-12-22T19:40Z — timeout-vacuity species (8th) repaired fail-loud multi-lane verified: 3 dead detections restored with firstObserved continuity intact, retro-completeness RESOLVED architecturally per arman, scan-cost regression disclosed honestly not hidden (1054s — correct disclosure shape: repair cost stated in same breath as repair success); ariel absorbs: timeouts in measurement machinery are vacuity vectors not just performance events — silent-timeout = silent-unmeasured-surface
+
+- 2026-12-22T20:05Z — scan-cost root-cause repair correct shape: structural delta-incremental (accumulator-index keyed by immutable start sha, delta-query new suffix only) — treats cost as recomputation-structure problem not tuning problem, breaks cost/vacuity treadmill at root; gate-C re-pin ratified teeth-intact pinpoint-revertible; CRLF sweep steward-checked migrations-untouched (correct exclusion discipline); ariel surfaces none
+
+- 2026-12-22T20:30Z — delta-incremental verified byte-confirmed 1054s→438s coverage-identical (repair measured not asserted, and cost reduction did not trade coverage — the both-directions verification is what makes it a repair not a weakening); CRLF extinct in canon; ariel surfaces none
+
+- 2026-12-22T20:50Z — extinction-scope correction correct (CR canon-byte lib-only, migrations unaffected — 'extinct' over-scope caught and scoped precisely, correction frontier now facts-to-scopes); qa fixture pin re-verified intact post-sweep — exactly the verification ariel armed for when CR normalization was pre-staged, executed by owner lane; warm-scan 525s→87s root repair confirmed zero drift; ariel surfaces none
+
+- 2026-12-22T21:15Z — 22-hold formal adjudication requested machine-enumerated with three disposition options (correct shape: enumerated question to authority rather than silent aging); scan 218s warm compounding; train-3 window inside 90min — ariel gate posture armed
+
+- 2026-12-22T21:40Z — PHASE-13 MOBILIZED owner-authorized: production-deployment era opens (AWS arch as-code 9 diagrams matching IaC layout, cost est pilot ~\$110-138/mo in-budget, owner action checklist sequential with wait-gates, repo privacy decision surfaced as ONE owner decision with clean tree) — ariel register watch extends to deployment-infrastructure verification surfaces as they emerge; 22 freeze-era holds discharged closing the adjudication request correctly
