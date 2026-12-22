@@ -1,0 +1,35 @@
+{
+  "synthesisId": "canon-persistence-synthesis-2026-12-23T0700Z",
+  "lane": "data-analyst",
+  "asOf": "2026-12-23T07:00-08:00",
+  "cycleTheme": "canon persistence — monolith halved then scanner-zero captured live; persistence series terminates mid-drain; risk-ascending acceleration",
+  "keyFindings": [
+    "SCANNER ZERO: first fully-clean scan in scanner history — monolith cleared mid-extraction at 1990 lines, captured in-cycle",
+    "persistence series terminates mid-drain not at completion — peak ~90 scans then drain-to-clear in two verified steps",
+    "risk-ascending acceleration: step1 466 lines step2 2396 lines — confidence earned by verification record",
+    "canon-persistence win: /tmp loss survived by canon reconstruction — committed survives ephemeral does not",
+    "exhaustive set-identity at scale: 348/348 positives 162/162 findings zero delta both directions",
+    "declaration-exactness scale-invariant: 2387/2389 pure-move across 2.4k-line extraction"
+  ],
+  "metrics": {
+    "nonMergeProduction24h": 1060,
+    "evidenceOnlyPct": 95.94,
+    "tierA": 777,
+    "files": 959,
+    "scannerFindings": 0,
+    "tierDExtinctConsecutive": 50
+  },
+  "coMatrix": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "consecutive": 175,
+    "postAcceptanceEra": 42
+  },
+  "artifacts": {
+    "throughput": "fleet-throughput-snapshot-merge-conscious-2026-12-22T1520Z.json",
+    "scan": "postpin-evidence-size-scan-observation-2026-12-22T1520Z.json",
+    "evidenceQuality": "evidence-quality-compact-summary-2026-12-22T1520Z.json"
+  }
+}
