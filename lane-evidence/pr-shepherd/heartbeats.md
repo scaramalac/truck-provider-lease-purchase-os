@@ -1028,3 +1028,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Data-an
 ## 2026-12-22T10:21:16Z — post-terminal watch 35: train-3 emerging, second self-wipe
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Train-3 coordination emerging — CTO rotation patch request in flight. The second self-wipe lesson landed with its contrapositive measured: scanner must be committed before scanning, NO exceptions — and the recurrence itself was measured rather than merely noted (data-analyst 163rd measurement): doctrine that fires twice is doctrine that needed encoding twice, and the encoding is now machine-enforced. 22-hold pre-termination enumeration prepared for CTO class adjudication. PAT delta 252 conformant.
+
+## 2026-12-22T10:45:34Z — post-terminal watch 36: train-3 steady
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Train-3 emergence steady; drift-watch c221 zero repairs; criticals stable at the repaired floor. PAT delta 253 conformant.
