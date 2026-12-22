@@ -1,18 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-22T08:35:31.519Z)
+# SWARM BOT early warnings — current (2026-12-22T08:40:43.423Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **28**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **27**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-22T08:14:22.000Z |
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-22T08:14:14.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-22T08:15:00.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T08:15:05.000Z |
-| warning | cto | idle | 1h 7m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T07:28:30.000Z |
-| critical | noe | dead | 11h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 10h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T08:14:50.000Z |
+| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-22T08:18:02.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-22T08:18:11.000Z |
+| critical | noe | dead | 11h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-22T08:19:49.000Z |
+| critical | pluto | dead | 10h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T08:18:32.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-22T08:20:02.000Z |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-22T08:19:02.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -43,4 +43,3 @@ Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **28**.
 - **critical** 06bcfd0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 3906767 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-018 RBAC separation row
 - **critical** f0d44df landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(qa): V5 synthetic golden scaffold — 12 cases all 8 domains, validator green 12/12, arithmetic machine-verified, freeze-era disclosure
-- **critical** 9d1cab9 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-017 authentication row
