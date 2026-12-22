@@ -19,8 +19,8 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | 1.2 | Immutable exact-commit image tags in ECR | Locally validated | ecr image_tag_mutability=IMMUTABLE |
 | 1.3 | Image scan-on-push | Locally validated | ecr scanning config |
 | 1.4 | Circuit-breaker deployment with auto-rollback | Locally validated | ecs deployment_circuit_breaker |
-| 1.5 | Dockerfile production build | Implemented | docker build verification in progress — honest: NOT yet validated |
-| 1.6 | Health endpoint for ALB target health | Implemented | /api/health referenced; endpoint exists in app (pre-existing) |
+| 1.5 | Dockerfile production build | Locally validated | docker build PASS end-to-end; container boots production mode (mirror-substituted base due to docker hub rate limit — same image content) |
+| 1.6 | Health endpoint for ALB target health | Implemented | /api/health created — content-free anonymous-lane probe; endpoint did NOT exist before container smoke (integration finding caught by verification) |
 | 1.7 | Graceful shutdown / connection draining | Implemented | deregistration_delay 30s; in-app drain behavior needs verification |
 | 1.8 | Non-root container, readonly root fs | Locally validated | taskdef readonlyRootFilesystem, Dockerfile USER app |
 
@@ -36,7 +36,7 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | 2.6 | Deletion protection + final snapshot | Locally validated | deletion_protection, skip_final_snapshot=false |
 | 2.7 | No public accessibility, data-tier subnets only | Locally validated | publicly_accessible=false, no-egress data subnets |
 | 2.8 | DDL-only statement logging (no financial values in logs) | Locally validated | log_statement=ddl |
-| 2.9 | Migration chain execution against RDS-compatible pg16 | Not started | atlas WS3 — local pg16 verification pending |
+| 2.9 | Migration chain execution against RDS-compatible pg16 | Locally validated | all 248 migrations apply clean on scratch pg16 + app boots production mode against the result; RDS-specific parameter validation still pending provider validation |
 | 2.10 | Five role separation (app_runtime/migration_owner/backup/reporting/breakglass) | Designed | architecture doc; role provisioning SQL not yet written |
 
 ## 3. Networking
@@ -108,7 +108,7 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 
 | Req | Requirement | Status | Evidence |
 |---|---|---|---|
-| 9.1 | App runs in container locally | Not started | docker build verification in progress |
+| 9.1 | App runs in container locally | Locally validated | production-mode boot PASS: zod env enforcement verified, production isolation guard correctly refuses unmigrated databases, boots clean against migrated pg16 |
 | 9.2 | App connects to RDS via secrets-injected env | Not started | secret-to-env bindings marked "wired per environment after secrets exist" |
 | 9.3 | Document storage abstraction → S3 | Not started | gino WS5 |
 | 9.4 | No Truck-Provider-specific hardcoding in infra | Locally validated | modules parameterized by name_prefix |
