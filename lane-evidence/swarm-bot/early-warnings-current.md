@@ -1,18 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-22T01:53:49.847Z)
+# SWARM BOT early warnings — current (2026-12-22T02:00:18.325Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **25**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **24**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 24m | mildly-darkness | CI-truth corroboration | 2026-12-22T01:29:34.000Z |
-| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-22T01:31:11.000Z |
-| warning | arman | idle | 23m | lovely-fruitadens | — | 2026-12-22T01:30:03.000Z |
-| warning | ci-doctor | idle | 23m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T01:30:49.000Z |
-| critical | cto | dead | 2h 56m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| critical | noe | dead | 4h 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 4h 5m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| critical | security-reviewer | dead | 21h 10m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
-| warning | space | idle | 23m | vanilla-router | — | 2026-12-22T01:30:32.000Z |
+| critical | cto | dead | 3h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| critical | noe | dead | 5h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 4h 12m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T01:38:49.000Z |
+| critical | security-reviewer | dead | 21h 17m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -40,4 +36,3 @@ Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **25**.
 - **critical** e4308d2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** a38e3db landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into qa-f2-seed-expansion
 - **critical** 742d7ab landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-004 stack row
-- **critical** aeaa2e8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-001 and open REQ evidence queue
