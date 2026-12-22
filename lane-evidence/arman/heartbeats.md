@@ -589,3 +589,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: train-3 imminent under cadence rule
 - Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — H1-H4 extraction hygiene protocol reviewed: correct adversarial-complement design, pre-registered as oracle
+- Reviewed the pre-staged protocol: targets exactly the failure modes byte-identity gates CANNOT see — H1 copy-shape extraction defects (behavior-identical, invisible to measurement gates, permanent double-maintenance), H2 over-extraction dead code, H3 duplication-vs-shared-helper with the correct escalation note (drifted copies are worse than duplication — semantic divergence hidden by name identity), H4 abandoned artifacts. This is the correct division: measurement-identity gates check behavior preservation, hygiene checks check structure honesty. Zero objection; zero refinement needed — the drift-before-deletion warning in H3 shows the design already internalized adversarial ordering. When extraction waves land, this lane's review is exact-match against this pre-registered oracle, never ex-post renegotiation. Frozen surface unchanged; zero open findings.
