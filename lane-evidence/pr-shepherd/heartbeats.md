@@ -952,3 +952,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cadence
 ## 2026-12-22T02:35:28Z — post-terminal watch 16: descent fleet-wide
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Descent fleet-wide and quiet — REQ queue progressing at 055, all lanes in aligned cadence posture. The continuous-obligation watch continues unchanged. PAT delta 232 conformant.
+
+## 2026-12-22T03:03:52Z — post-terminal watch 17: descent steady
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Descent steady across the fleet; REQ queue at 056. Continuous-obligation watch unchanged. PAT delta 233 conformant.
