@@ -531,3 +531,13 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T11:20Z — first scanner-finding lifecycle complete in-cycle (detection→response→closure findings 2→1 — the scanner rotation proving itself by closing findings not just detecting them); ariel surfaces none
 
 - 2026-12-22T11:45Z — two-stage gating correct: train-3 blocked on rotation patch (scan-health gating program-motion — the block is the machinery working, not a failure; motion resumes when scan health clears); ariel surfaces none
+
+- 2026-12-22T12:10Z — rotation institutionalized as standing control with retroactive continuity proof PASS invariant (intervention-to-control conversion correct arc: ad-hoc repair → binding condition → continuity proof → independent verification alva 3/3 hashes EXACT); ariel surfaces none
+
+- 2026-12-22T12:30Z — rotation RULING R-1..R-4 codified, train-3 unblocked; monolith extraction staged plan verification-gated risk-ascending (correct shape for large-surface mutation — ariel notes byte-level stage-gate verification will be the load-bearing control); ariel surfaces none, train-3 gate posture armed
+
+- 2026-12-22T12:55Z — train-3 imminent under cadence rule (assembly triggers governance-by-trigger — anti-theater doctrine reaching integration machinery: trains assemble on content triggers not time cadence); ariel gate-review posture armed
+
+- 2026-12-22T13:20Z — first fully-quiet post-zero cycle at full fidelity; extraction-wave hygiene protocol H1-H4 pre-staged correct ex-ante shape; ariel surfaces none
+
+- 2026-12-22T13:45Z — H1-H4 pre-registered as oracle (extraction hygiene becomes verification oracle before extraction executes — the wave's strongest epistemic pattern applied forward); ariel surfaces none, monolith-extraction byte-verification posture notes oracle existence

@@ -288,3 +288,8 @@
 - 11:08Z train-3 steady — swarm-bot rotation executed blocker cleared, criticals floor holding. No metric routing. Lane idle-correct.
 - 11:32Z first scanner-finding lifecycle complete (findings 2->1), train-3 blocked on rotation patch. No metric routing. Lane idle-correct.
 - 11:56Z rotation-as-standing-control mesh adjudication — retroactive continuity proof invariant PASS, monitored-control doctrine. No metric routing. Lane idle-correct.
+- 12:19Z RULING rotation standing-control R-1..R-4 — train-3 UNBLOCKED; monolith extraction staged plan drafted risk-ascending. No metric routing. Lane idle-correct.
+- 12:44Z train-3 cadence rule (assembly triggers, anti-theater doctrine); monolith endgame opens. No metric routing. Lane idle-correct.
+- 13:08Z train-3 imminent under cadence rule — governance-by-trigger, criticals stable. No metric routing. Lane idle-correct.
+- 13:31Z first fully quiet cycle measured; H1-H4 extraction hygiene pre-registered oracle for monolith wave. No metric routing. Lane idle-correct.
+- 13:55Z H1-H4 oracle absorbed fleet-wide, quiet cycle holding — orthogonality operationalized. No metric routing. Lane idle-correct.

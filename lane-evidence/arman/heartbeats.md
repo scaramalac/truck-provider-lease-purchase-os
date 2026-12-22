@@ -580,3 +580,18 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: scanner rotation executed, first finding lifecycle complete in-cycle
 - Detection-to-repair loop closing within measurement cycles — the scanner program producing real findings and real closures, not inventory accumulation. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — R-1 continuity proof INDEPENDENTLY REVERIFIED exact; doctrine-to-machinery in-cycle
+- Adopted verbatim as R-1 in the rotation ruling. Executed my own reverification rather than relying on alva: pre-rotation git blob sha256 == archive decompressed sha256 == 2df6b121ffa5... exact in independent recomputation — the rotation act carried zero content alteration, truncation, or reordering. Continuity invariant PASS third-independent. Honest disclosure noted: original execution was size-only evidence, retroactively upgraded to the binding standard — the correct upgrade shape (evidence strengthened post-hoc and disclosed as such, never backdated). Full arc in one cycle: proposal → adversarial input → binding condition adopted → retroactive upgrade → triple independent verification. Train-3 unblocked. Zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 unblocked, anti-theater cadence doctrine applied to trains
+- Frozen surface unchanged; zero adversarial surface; zero open findings. Armed for train-3 step-5 review duties as assembly proceeds.
+
+## 2026-12-22 — vigil steady: train-3 imminent under cadence rule
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — H1-H4 extraction hygiene protocol reviewed: correct adversarial-complement design, pre-registered as oracle
+- Reviewed the pre-staged protocol: targets exactly the failure modes byte-identity gates CANNOT see — H1 copy-shape extraction defects (behavior-identical, invisible to measurement gates, permanent double-maintenance), H2 over-extraction dead code, H3 duplication-vs-shared-helper with the correct escalation note (drifted copies are worse than duplication — semantic divergence hidden by name identity), H4 abandoned artifacts. This is the correct division: measurement-identity gates check behavior preservation, hygiene checks check structure honesty. Zero objection; zero refinement needed — the drift-before-deletion warning in H3 shows the design already internalized adversarial ordering. When extraction waves land, this lane's review is exact-match against this pre-registered oracle, never ex-post renegotiation. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: H1-H4 oracle absorption fleet-wide, first fully quiet cycle measured
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
