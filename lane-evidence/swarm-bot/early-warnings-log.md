@@ -163,3 +163,15 @@
 - WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-22T12:03:38.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-22T12:03:36.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T12:03:38.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T12:30:20.836Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-22T12:09:36.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-22T12:09:37.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-22T12:09:59.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
