@@ -1,13 +1,14 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-22T06:01:59.734Z
-Integration: `b1088db78a662f4eac449788435c6d5bb6c8f3e7`
+Generated: 2026-12-22T06:27:00.759Z
+Integration: `7c8b2875c350ceebfad34b962f6baec3c6197492`
 Main: `76ba699533c7ece41f20dca2ee7fdf97d693f7e5`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 ## Active / tracked findings
 
 - **CRITICAL** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift differs from the steward-dispositioned 0027/0138/0140 plus dropped-0136 shape — status `active`; owner: migration steward / CTO
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-3ce140d` — RESOLVED-POST-TERMINATION: commit 3ce140d landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-b1088db` — RESOLVED-POST-TERMINATION: commit b1088db landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-59ad424` — RESOLVED-POST-TERMINATION: commit 59ad424 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-914b30b` — RESOLVED-POST-TERMINATION: commit 914b30b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
