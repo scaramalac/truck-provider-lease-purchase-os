@@ -83,3 +83,12 @@ module "bootstrap" {
   name_prefix = "validate"
   github_repo = "scaramalac/truck-provider-lease-purchase-os"
 }
+
+module "cloudtrail" {
+  source                = "../../modules/aws-cloudtrail"
+  name_prefix           = "validate"
+  environment           = "validation"
+  kms_key_arns_to_watch = values(module.security.kms_key_arns)
+  documents_bucket_arn  = module.storage.documents_bucket_arn
+  alerts_topic_arn      = module.monitoring.alerts_topic_arn
+}
