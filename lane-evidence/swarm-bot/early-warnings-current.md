@@ -1,17 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-22T02:16:16.300Z)
+# SWARM BOT early warnings — current (2026-12-22T02:21:30.453Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **25**.
+Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **25**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-22T01:55:20.000Z |
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-22T01:56:10.000Z |
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-22T01:55:56.000Z |
-| critical | cto | dead | 3h 18m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| critical | noe | dead | 5h 18m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 4h 28m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| critical | security-reviewer | dead | 21h 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T01:58:54.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-22T02:00:43.000Z |
+| critical | cto | dead | 3h 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-22T02:00:13.000Z |
+| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-22T01:58:58.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-22T02:00:29.000Z |
+| critical | noe | dead | 5h 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 4h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T02:00:10.000Z |
+| critical | security-reviewer | dead | 21h 38m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T02:01:11.000Z |
 
 ## Freeze-window warnings
 - **critical** 8008dc8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-055 integration security hardening row
