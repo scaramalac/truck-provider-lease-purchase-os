@@ -4014,3 +4014,11 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T02:48:35.111Z
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-22T02:27:22.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-22T02:27:31.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-22T02:27:48.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-22T02:28:20.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-22T02:27:41.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
