@@ -4179,3 +4179,13 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-22T04:24:34.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - CRITICAL: `security-reviewer` entered no-signal (was dead), age 4d, last activity never observed; assignment: Security review/verdict relay
+
+## 2026-12-22T04:50:19.888Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 24m, last activity 2026-12-22T04:25:29.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-22T04:30:03.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-22T04:29:58.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
