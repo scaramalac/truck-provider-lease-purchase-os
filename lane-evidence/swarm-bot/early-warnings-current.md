@@ -1,20 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-22T22:01:24.694Z)
+# SWARM BOT early warnings — current (2026-12-22T22:07:00.735Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **18**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-22T21:39:47.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-22T21:40:15.000Z |
-| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T21:40:00.000Z |
-| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-22T21:39:33.000Z |
-| critical | noe | dead | 3h 51m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-22T21:40:47.000Z |
-| critical | pluto | dead | 2h 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| critical | security-reviewer | dead | 2h 38m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-22T21:46:27.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-22T21:45:52.000Z |
+| critical | noe | dead | 3h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| critical | pluto | dead | 2h 44m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| critical | security-reviewer | dead | 2h 44m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-22T21:45:43.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
+- **critical** c3dd81a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(phase13): 8.1 independently validated — infra-validate CI green in real actions environment
 - **critical** dea0187 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(phase13): health probe uses plain DATABASE_URL pool — actor-lane machinery is deployment-role-dependent, probe must verify connectivity only
 - **critical** f14d027 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(phase13): inventory status upgrades from container smoke verification — 1.5/1.6/2.9/9.1 locally validated with honest caveats
 - **critical** e534a37 landed on a frozen product surface after HARD FREEZE with no exemption channel: feat(phase13): /api/health probe — unauthenticated content-free liveness for ALB health checks, anonymous db lane, no-store
