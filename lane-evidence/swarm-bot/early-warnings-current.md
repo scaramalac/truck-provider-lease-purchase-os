@@ -1,17 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-22T20:59:56.758Z)
+# SWARM BOT early warnings — current (2026-12-22T21:05:56.590Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-22T20:38:36.000Z |
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T20:39:04.000Z |
-| warning | cto | idle | 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T20:26:48.000Z |
-| critical | noe | dead | 2h 50m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| warning | pluto | idle | 1h 37m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T20:37:00.000Z |
-| warning | security-reviewer | idle | 1h 37m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
-| warning | technical-writer | idle | 23m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-22T20:36:36.000Z |
+| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-22T20:44:11.000Z |
+| warning | cto | idle | 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T20:26:48.000Z |
+| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-22T20:43:50.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-22T20:43:50.000Z |
+| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-22T20:43:48.000Z |
+| critical | noe | dead | 2h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| warning | pluto | idle | 1h 43m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T20:43:34.000Z |
+| warning | security-reviewer | idle | 1h 43m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
