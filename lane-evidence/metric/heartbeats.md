@@ -295,3 +295,6 @@
 - 13:55Z H1-H4 oracle absorbed fleet-wide, quiet cycle holding — orthogonality operationalized. No metric routing. Lane idle-correct.
 - 14:19Z monolith extraction step 1 verified byte-identical — H1-H4 oracle first execution hygienically clean. No metric routing. Lane idle-correct.
 - 14:43Z extraction step-1 converged fleet-wide byte-verified — verification-as-news convergence texture. No metric routing. Lane idle-correct.
+- 15:08Z extraction step 2 VERIFIED — monolith halved 4386->1990 lines, id-sets byte-identical zero delta. No metric routing. Lane idle-correct.
+- 15:32Z SCANNER ZERO live — step-2 converged, monolith 59% drained. No metric routing. Lane idle-correct.
+- 15:55Z extraction step 3 VERIFIED — gate caught 2 dep misses live, H4 discharged, 62% drained; scanner-zero era opens. No metric routing. Lane idle-correct.

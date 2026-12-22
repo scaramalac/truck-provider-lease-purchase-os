@@ -265,3 +265,5 @@
 2026-12-23T07:30Z — monolith extraction step 1 EXECUTED+VERIFIED: scanFreezeWindow+evidence-doc classifier pure-move byte-fidelity confirmed 2 declared adaptations, H1-H4 oracle first execution hygienically clean, monolith 4852-to-4386 lines; machinery-layer not product — zero portal exposure; lane steady-state alert
 2026-12-23T09:00Z — extraction step 1 fleet-wide byte-verified convergent, monolith draining in micro-moves with declared-adaptation audit; drift zero-repair c230; zero portal movement; lane steady-state alert
 2026-12-23T10:30Z — extraction step-1 converged fleet-wide with independent re-execution corroboration; drift zero-repair c231 fresh revalidation; zero portal movement; lane steady-state alert
+2026-12-23T12:00Z — extraction step 2 VERIFIED: monolith halved 4386-to-1990 lines 59% drained, H1-H4 oracle step-2 clean, id-sets byte-identical both directions; machinery-layer zero portal exposure; lane steady-state alert
+2026-12-23T13:30Z — SCANNER ZERO captured live canon-persistent; step-2 converged monolith 59% drained; train-3 calibration corrected per cadence rule; zero portal movement; lane steady-state alert

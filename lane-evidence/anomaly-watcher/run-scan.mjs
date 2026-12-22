@@ -6,6 +6,7 @@ import path from 'node:path';
 import { scanValidationState } from './scan-validation-state.mjs';
 import { scanFreezeWindow } from './scan-freeze-window-state.mjs';
 import { scanLaneEvidenceHarnessIntegrity } from './scan-harness-integrity-state.mjs';
+import { scanMergeShape } from './scan-merge-shape-state.mjs';
 import { scanFinancialInvariants } from './scan-financial-invariants.mjs';
 import { scanBindingRcState } from './scan-binding-rc-state.mjs';
 import { scanBatchCandidateState } from './scan-batch-candidate-state.mjs';
@@ -1501,185 +1502,6 @@ function scanBranchIntegrity(tips) {
   return branchTips;
 }
 
-function scanMergeShape(tips) {
-  const integrationMerges = git(['log', '--merges', '--first-parent', '--format=%H\t%cI\t%s', `${freezeCommit}..${tips.integration}`], { allowFailure: true });
-  const integrationMergeRows = integrationMerges.ok ? parseNullSeparatedLog(integrationMerges.stdout) : [];
-  const unexpectedIntegrationMerges = [];
-  const syncMerges = [];
-  const syncValidationEffects = [];
-  const syncProductEffects = [];
-  const batchLandingAuthorizationText = readFileAt(tips.integration, 'lane-evidence/cto/staging-v2-landing-authorization-2026-12-18.md') || '';
-  const authorizedStagingV2Landing = batchLandingAuthorizationText.includes('LANDING AUTHORIZATION')
-    && batchLandingAuthorizationText.includes('ecd594c6ca0aad15d6fb74d6707d61d2261d57d6')
-    && batchLandingAuthorizationText.includes('git merge --no-ff staging/batch-assembly-v2-2026-12-18')
-    && batchLandingAuthorizationText.includes('Alva `276ed67d` + Pluto `5762fa47`');
-  const authorizedBatchLandingMerges = [];
-  const authorizedLandingSurfaces = ['app', 'lib', 'db', 'tests', 'scripts', 'docs/evidence', 'legal-package', 'package.json', 'package-lock.json', '.github'];
-  for (const merge of integrationMergeRows) {
-    const parents = commitParents(merge.sha);
-    const sideEffectFiles = parents.length === 2
-      ? diffFileListBetween(parents[0], merge.sha)
-      : [];
-    const validationInfraEffectFiles = sideEffectFiles.filter((file) => (
-      file.startsWith('lib/integrated-validation') || file.startsWith('scripts/integrated-validation') || file.startsWith('scripts/validate-integrated-validation')
-      || file.startsWith('tests/unit/integrated-validation') || file.startsWith('lane-evidence/atlas/uat-execution/harness/')
-    ));
-    const hardProductEffectFiles = sideEffectFiles.filter((file) => (
-      file.startsWith('app/') || file.startsWith('db/') || file.startsWith('legal-package/')
-      || (file.startsWith('lib/') && !file.startsWith('lib/integrated-validation'))
-      || (file.startsWith('tests/') && !file.startsWith('tests/unit/integrated-validation'))
-    ));
-    const row = { ...merge, parents, sideEffectFiles, validationInfraEffectFiles, hardProductEffectFiles };
-    const isReviewedStagingV2Merge = parents.length === 2 && parents[1] === 'ecd594c6ca0aad15d6fb74d6707d61d2261d57d6';
-    if (isReviewedStagingV2Merge && authorizedStagingV2Landing) {
-      authorizedBatchLandingMerges.push({
-        ...row,
-        productSurfaceDiffVsReviewedStaging: diffFileListBetween('ecd594c6ca0aad15d6fb74d6707d61d2261d57d6', merge.sha, authorizedLandingSurfaces)
-      });
-      continue;
-    }
-    const explicitSync = /^merge remote integration\b/i.test(merge.subject || '');
-    const implicitSameBranchSync = /^Merge branch 'devin\/phase11-ancillary-election-consent' of /i.test(merge.subject || '')
-      || /^Merge remote-tracking branch 'origin\/devin\/phase11-ancillary-election-consent' into /i.test(merge.subject || '');
-    if (parents.length === 2 && (explicitSync || implicitSameBranchSync)) {
-      syncMerges.push(row);
-      if (validationInfraEffectFiles.length) syncValidationEffects.push(row);
-      if (hardProductEffectFiles.length) syncProductEffects.push(row);
-    }
-    else unexpectedIntegrationMerges.push(row);
-  }
-  const unexpectedNonLaneEvidenceMerges = unexpectedIntegrationMerges.filter((merge) => merge.validationInfraEffectFiles.length || merge.hardProductEffectFiles.length || merge.sideEffectFiles.some((file) => !file.startsWith('lane-evidence/')));
-  const unexpectedLaneEvidenceOnlyMerges = unexpectedIntegrationMerges.filter((merge) => !unexpectedNonLaneEvidenceMerges.includes(merge));
-  if (authorizedBatchLandingMerges.length) {
-    const exactAuthorizedBatchLandingMerges = authorizedBatchLandingMerges.filter((merge) => merge.productSurfaceDiffVsReviewedStaging.length === 0);
-    if (authorizedBatchLandingMerges.length === 1 && exactAuthorizedBatchLandingMerges.length === 1) positive('merge-shape-staging-v2-authorized-landing-merge-exact', 'the single integration merge whose second parent is reviewed staging ecd594c6 matches the CTO-authorized --no-ff landing mechanism and preserves zero product-surface diff versus the exact reviewed staging tree', {
-      merge: { sha: authorizedBatchLandingMerges[0].sha, subject: authorizedBatchLandingMerges[0].subject, parents: authorizedBatchLandingMerges[0].parents },
-      authorization: 'lane-evidence/cto/staging-v2-landing-authorization-2026-12-18.md',
-      boundary: 'landing mechanics only; exact-SHA heavy validation on the landed merge commit/tree, pin restrictions, and certification gates remain open'
-    });
-    else upsertFinding({
-      id: 'AW-MERGE-STAGING-V2-AUTHORIZED-LANDING-SHAPE-DRIFT',
-      class: 'merge-shape', severity: 'critical', status: 'active',
-      title: 'integration contains a staging-v2 landing merge whose count or product-surface byte preservation fails the exact CTO authorization',
-      owner: 'Release Tester / CTO / integration operator', refs: { integration: tips.integration },
-      evidence: { authorization: 'lane-evidence/cto/staging-v2-landing-authorization-2026-12-18.md', authorizedBatchLandingMerges, exactAuthorizedBatchLandingMerges },
-      recommendedAction: 'Treat landed bytes as certification-invalid pending CTO adjudication. Do not pin or certify; determine whether the merge must be corrected under governed procedure.'
-    });
-  }
-  if (unexpectedNonLaneEvidenceMerges.length) upsertFinding({
-    id: 'AW-MERGE-INTEGRATION-POSTFREEZE-UNEXPECTED',
-    class: 'merge-shape', severity: 'high', status: 'active',
-    title: 'integration branch contains non-synchronization merge commits after the freeze ruling with product/validation or non-lane-evidence side effects',
-    owner: 'CTO / integration operator', refs: { integration: tips.integration }, evidence: { merges: unexpectedNonLaneEvidenceMerges, laneEvidenceOnlyMerges: unexpectedLaneEvidenceOnlyMerges, syncMerges },
-    recommendedAction: 'Classify whether this is authorized convergence machinery or an unexpected bypass before using the tip as certification input.'
-  });
-  else if (unexpectedLaneEvidenceOnlyMerges.length) positive('merge-shape-integration-postfreeze-lane-evidence-only-nonlinear', 'post-freeze integration contains non-synchronization lane-publication merges, but scanner verifies their first-parent side effects are confined to lane-evidence with no product/validation-surface effect; mutation/additivity is separately scanned byte-exactly', {
-    laneEvidenceOnlyMerges: unexpectedLaneEvidenceOnlyMerges.map((merge) => ({ sha: merge.sha, subject: merge.subject, fileCount: merge.sideEffectFiles.length })),
-    boundary: 'does not certify the merge publication pattern as preferred; it only removes product/certification contamination from the merge-shape escalation'
-  });
-  else positive('merge-shape-integration-postfreeze', 'post-freeze integration first-parent merges are same-branch synchronization merges; side effects are classified and all non-merge surface commits are separately scanned', {
-    syncMergeCount: syncMerges.length,
-    syncValidationEffectCount: syncValidationEffects.length,
-    syncProductEffectCount: syncProductEffects.length
-  });
-  if (syncProductEffects.length) upsertFinding({
-    id: 'AW-MERGE-INTEGRATION-SYNC-PRODUCT-SIDE-EFFECT',
-    class: 'merge-shape', severity: 'high', status: 'active',
-    title: 'same-branch synchronization merges admit frozen product-surface content into integration first-parent history',
-    owner: 'CTO / integration operator', refs: { integration: tips.integration },
-    evidence: { merges: syncProductEffects },
-    recommendedAction: 'Treat as merge-shape escalation independent of per-commit freeze scanning: bind exact authorship/review provenance before certification.'
-  });
-  if (syncValidationEffects.length) upsertFinding({
-    id: 'AW-MERGE-INTEGRATION-SYNC-VALIDATION-SIDE-EFFECT',
-    class: 'merge-shape', severity: 'medium', status: 'tracked-provenance-review',
-    title: 'same-branch synchronization merges admit validation-infrastructure content into integration first-parent history',
-    owner: 'CTO / integration operator', refs: { integration: tips.integration },
-    evidence: {
-      merges: syncValidationEffects.map((row) => ({ sha: row.sha, subject: row.subject, validationInfraEffectFiles: row.validationInfraEffectFiles, parents: row.parents })),
-      canonContext: 'Viktor wave-4 characterizes integration merge commits as lane sync merges; this finding tracks provenance risk rather than asserting a train-order bypass'
-    },
-    recommendedAction: 'Do not use first-parent merge shape alone as certification provenance. Continue exact non-merge commit scanning and require pre-landing PASS evidence for each underlying validation-infrastructure commit.'
-  });
-
-  const laneEvidenceOnMain = listFilesAt(tips.main, 'lane-evidence');
-  const gateVerdict = readFileAt(tips.integration, 'lane-evidence/cto/post-merge-gate-verdict-2026-12-21.md') || '';
-  const g0Authorized = gateVerdict.includes('10,271') && gateVerdict.includes('byte') && gateVerdict.toLowerCase().includes('pass');
-  if (laneEvidenceOnMain.length && g0Authorized) {
-    positive('g0-mainline-lane-evidence-transfer-authorized-certification-preserving', 'main tree contains lane-evidence as the verified consequence of the owner-authorized certification-preserving byte-exact transfer doctrine: PR #141 merge resolution doctrine declared post-merge tree byte-identical to certified integration lineage (extraction incompatible with byte-identity), post-merge gate machine-verified the 10,271-file whole-tree transfer multi-lane PASS — the 2026-12-17 product-only-surface ruling is de facto superseded though never formally rescinded; detection fired correctly on the written doctrine and the authorization linkage is machine-checked, never narrative', {
-      count: laneEvidenceOnMain.length,
-      mergeDoctrine: 'certification-preserving byte-exact transfer per PR #141 commit message',
-      gateVerdict: 'lane-evidence/cto/post-merge-gate-verdict-2026-12-21.md',
-      doctrineTension: 'main-surface-doctrine-ruling-2026-12-17 (product-only, extraction shape) never formally rescinded — CTO formal rescission or update recommended'
-    });
-    upsertFinding({
-      id: 'AW-MAIN-LANE-EVIDENCE-PRESENT', class: 'merge-shape', severity: 'critical', status: 'resolved-authorized',
-      title: 'RESOLVED-AUTHORIZED: lane-evidence in main is the verified consequence of the owner-authorized certification-preserving byte-exact transfer (PR #141, post-merge gate 10,271-file multi-lane PASS); 12-17 product-only ruling de facto superseded, formal rescission pending',
-      owner: 'convergence owner / CTO', refs: { main: tips.main }, evidence: { count: laneEvidenceOnMain.length, gateVerdict: 'lane-evidence/cto/post-merge-gate-verdict-2026-12-21.md', merge: 'd599d5e2bfcdf87bddadc8fbe7544b671ac682d5' },
-      recommendedAction: 'CTO should formally rescind or update the 2026-12-17 product-only-surface ruling to remove doctrine ambiguity. Detection retained for audit continuity.'
-    });
-  }
-  else if (laneEvidenceOnMain.length) upsertFinding({
-    id: 'AW-MAIN-LANE-EVIDENCE-PRESENT', class: 'merge-shape', severity: 'critical', status: 'active',
-    title: 'main tree contains lane-evidence despite product-only-surface doctrine',
-    owner: 'convergence owner / CTO', refs: { main: tips.main }, evidence: { count: laneEvidenceOnMain.length, sample: laneEvidenceOnMain.slice(0, 20) },
-    recommendedAction: 'Block main as release surface until extraction/exclusion is corrected and machine-verified.'
-  });
-  else positive('main-product-only-tree', 'main tip contains no lane-evidence tree entries');
-
-  const mergeList = git(['log', '--merges', '--first-parent', '--format=%H\t%cI\t%s', tips.main], { allowFailure: true });
-  const mergeRows = mergeList.ok ? parseNullSeparatedLog(mergeList.stdout) : [];
-  const prCounts = new Map();
-  for (const row of mergeRows) {
-    const match = row.subject.match(/Merge pull request #(\d+)\b/);
-    if (match) prCounts.set(match[1], (prCounts.get(match[1]) || 0) + 1);
-  }
-  const duplicatePrMerges = Array.from(prCounts.entries()).filter(([, count]) => count > 1).map(([pr, count]) => ({ pr, count }));
-  if (duplicatePrMerges.length) upsertFinding({
-    id: 'AW-MERGE-MAIN-DUPLICATE-PR-MERGE', class: 'merge-shape', severity: 'high', status: 'active',
-    title: 'main first-parent history contains duplicate PR merge numbers',
-    owner: 'CTO / merge-train monitor', refs: { main: tips.main }, evidence: { duplicatePrMerges },
-    recommendedAction: 'Reconstruct train ancestry and verify no repeated patch application or provenance ambiguity.'
-  });
-  else positive('merge-shape-main-no-duplicate-pr-numbers', 'no duplicate PR merge numbers in main first-parent history');
-
-  const latestMerge = mergeRows[0];
-  if (latestMerge?.sha.startsWith('f1ee1337')) positive('merge-shape-main-collapse-adjudicated', 'main tip is the adjudicated #140 consolidation merge; historical #34/#35-40 irregularity remains documented rather than a new anomaly', { latestMerge });
-
-  const priorMain = previousRegister?.branchTips?.main?.sha;
-  if (priorMain && priorMain !== tips.main && isAncestor(priorMain, tips.main)) {
-    const newMergesResult = git(['log', '--merges', '--first-parent', '--format=%H', `${priorMain}..${tips.main}`], { allowFailure: true });
-    for (const mergeSha of newMergesResult.ok ? lines(newMergesResult.stdout) : []) {
-      const parents = commitParents(mergeSha);
-      const hasLaneEvidence = listFilesAt(mergeSha, 'lane-evidence').length > 0;
-      const secondParent = parents[1];
-      const convergenceLike = secondParent ? isAncestor(secondParent, tips.integration) || secondParent === tips.integration : false;
-      const g0MergeAuthz = mergeSha.startsWith('d599d5e2') && g0Authorized;
-      if (g0MergeAuthz) {
-        positive('g0-mainline-merge-shape-authorized-convergence', `main merge d599d5e2 is the owner-authorized G0 mainline integration: PR #141 certification-preserving byte-exact transfer of the certified lineage (pin cc2577f8, owner acceptance 2026-12-21), post-merge gate machine-verified whole-tree byte-identity multi-lane PASS, migration-chain coherence disposition (0136 duplicate drop) documented in merge evidence — shape deviation from extraction-era convergence expectation is doctrine-authorized, detection fired correctly on the written expectation and authorization linkage is machine-checked`, {
-          merge: mergeSha, parents, gateVerdict: 'lane-evidence/cto/post-merge-gate-verdict-2026-12-21.md'
-        });
-        upsertFinding({
-          id: `AW-MERGE-MAIN-UNEXPECTED-${short(mergeSha)}`,
-          class: 'merge-shape', severity: 'critical', status: 'resolved-authorized',
-          title: `RESOLVED-AUTHORIZED: main merge ${short(mergeSha)} is the owner-authorized G0 certification-preserving byte-exact transfer; shape deviation from extraction-era expectation is doctrine-authorized`,
-          owner: 'CTO / convergence owner', refs: { main: tips.main, integration: tips.integration, merge: mergeSha },
-          evidence: { parents, authorization: 'PR #141 owner-authorized; post-merge-gate-verdict-2026-12-21 multi-lane PASS; certification-preserving doctrine per merge commit message' },
-          recommendedAction: 'None — owner-authorized doctrine. Detection retained for audit continuity.'
-        });
-        continue;
-      }
-      if (parents.length !== 2 || hasLaneEvidence || !convergenceLike) upsertFinding({
-        id: `AW-MERGE-MAIN-UNEXPECTED-${short(mergeSha)}`,
-        class: 'merge-shape', severity: 'critical', status: 'active',
-        title: `new main merge ${short(mergeSha)} does not satisfy expected convergence shape`,
-        owner: 'CTO / convergence owner', refs: { main: tips.main, integration: tips.integration, merge: mergeSha },
-        evidence: { parents, hasLaneEvidence, convergenceLike, expectation: 'two parents; no lane-evidence in main tree; second parent is integration-line convergence input' },
-        recommendedAction: 'Halt use of main as release surface pending CTO merge-shape adjudication and extraction-manifest verification.'
-      });
-    }
-  }
-}
 
 
 
@@ -1817,7 +1639,21 @@ const financial = scanFinancialInvariants(tips.integration, {
 });
 scanForbiddenPatterns(tips.integration);
 scanSecurityAdjudicationState(tips.integration);
-scanMergeShape(tips);
+scanMergeShape(tips, {
+  commitParents,
+  diffFileListBetween,
+  previousRegister,
+  freezeCommit,
+  git,
+  isAncestor,
+  lines,
+  listFilesAt,
+  parseNullSeparatedLog,
+  positive,
+  readFileAt,
+  short,
+  upsertFinding
+});
 console.error('[phase] merge-shape', ((Date.now()-started)/1000).toFixed(1)+'s');
 scanValidationState(tips.integration, {
   readFileAt,

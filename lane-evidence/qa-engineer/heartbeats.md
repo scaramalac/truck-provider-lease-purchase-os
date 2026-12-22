@@ -952,3 +952,7 @@ Extended-interval witness. Train-3 merge wave in steady preparation; gino regres
 ## 2026-12-22T17:40:00Z — interval witness: train-3 imminent holding, extraction oracle pre-registered
 
 Extended-interval witness. H1-H4 extraction-hygiene protocol pre-registered as oracle with falsifiable predictions before monolith execution begins — anti-post-hoc discipline at exactly the regression-risk surface. Train-3 imminent holding. Zero QA-surface anomalies; QA pin e4a4c789 remains inside the armed regression baseline. No open items, triggers armed.
+
+## 2026-12-22T19:50:00Z — interval witness: SCANNER ZERO era, extraction hygienic, product extraction pending
+
+Extended-interval witness. SCANNER ZERO live — watcher monolith draining byte-identical both directions, H1-H4 oracle falsifiable-and-passing throughout. Product monolith extraction remains the pending elevated-watch event; QA pin e4a4c789 inside the armed baseline. Zero QA-surface anomalies, zero open items. Triggers armed.

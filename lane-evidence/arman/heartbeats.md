@@ -604,3 +604,9 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: extraction converged fleet-wide, zero adversarial surface
 - Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-2 H1-H4 clean, monolith 59% drained, lane-tooling only
+- Product surface untouched throughout; frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: SCANNER ZERO live — findings fully drained
+- The scanner program reaching zero findings live (not asymptotically) is the measurement-instrument maturity milestone: detection machinery producing real findings, repairs closing them, inventory hitting zero rather than accumulating. Frozen surface unchanged; zero open findings.
