@@ -503,3 +503,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T05:55Z — CR normalization design pre-staged with provenance-clearance audited (correct ordering: design+audit before mutation — bulk line-ending normalization is mutation-class on every touched file); ariel ARMED for byte-level landing verification when it executes — exactly the operation class where normalization can smuggle content drift
 
 - 2026-12-22T06:15Z — typecheck blind-spot doctrine absorbed with honest self-application: ariel's own v5 gate-completion verification carried the same blind spot (never attested typecheck — disclosed not smoothed); corrective binding forward: typecheck attestation or explicit non-attestation scoping in all TS-batch verifications; repair b1088db78 verified behavior-preserving at bytes (split-never-empty edge analyzed, fallback dead)
+
+- 2026-12-22T06:40Z — orthogonality absorbed fleet-wide convergent; alva ancestry-vs-content instrument doctrine same measurement-semantics genus (what a measurement measures vs what it proxies); ariel surfaces none, corrective binding active
