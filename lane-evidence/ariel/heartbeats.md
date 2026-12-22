@@ -473,3 +473,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-21T23:55Z — completion wave: fleet missions closing with correct handoff shapes; anomaly-watcher CRLF instrument artifact root-caused+purged scan latency 73min→56s (instrument repair measured not asserted); gino C-2 finance-clean byte-verified zero arithmetic mutation; no ariel verification surfaces open
 
 - 2026-12-21T16:20Z+8h — completion wave steady, criticals stable zero-new since 14:42Z machine-witnessed; self-application recursion noted (instrument detects itself first — correct ordering for observatory integrity); no ariel verification surfaces open
+
+- 2026-12-22T00:40Z — completion-wave baseline steady, four-class taxonomy with continuous-obligation class correctly distinguished (watch duties never complete-decay); witness density preserved fleet-wide; no ariel verification surfaces open
