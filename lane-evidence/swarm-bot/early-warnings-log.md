@@ -4471,3 +4471,10 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-22T07:18:08.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-22T07:16:24.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T07:43:35.075Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-22T07:21:45.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
