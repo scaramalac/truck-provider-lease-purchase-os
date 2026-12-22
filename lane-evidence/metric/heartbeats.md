@@ -301,3 +301,4 @@
 - 16:20Z extraction step 4 VERIFIED — gate non-vacuity proven by real catches, 66% cumulative drain. No metric routing. Lane idle-correct.
 - 16:43Z extraction step 5 in flight — last scan function; catch-driven improvement compounding. No metric routing. Lane idle-correct.
 - 17:07Z scan campaign COMPLETE zero-crash arc — learning curve 2-1-0 catch counts, 67% drained. No metric routing. Lane idle-correct.
+- 17:31Z erratum cascade — campaign-completeness premature, step-6 queued, closure-drift symmetric correction. No metric routing. Lane idle-correct.
