@@ -528,3 +528,14 @@
 ## 2026-12-22T16:19:36.546Z
 - WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-22T15:56:00.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-22T15:59:29.000Z; assignment: unknown
+
+## 2026-12-22T16:25:19.608Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-22T16:03:52.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-22T16:03:59.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-22T16:03:27.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-22T16:03:55.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-22T16:04:07.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-22T16:03:44.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T16:03:51.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
