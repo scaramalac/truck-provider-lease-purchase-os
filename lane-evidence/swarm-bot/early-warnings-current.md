@@ -1,19 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-22T08:40:43.423Z)
+# SWARM BOT early warnings — current (2026-12-22T08:45:51.307Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **27**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **27**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-22T08:18:02.000Z |
-| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-22T08:18:11.000Z |
-| critical | noe | dead | 11h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-22T08:19:49.000Z |
-| critical | pluto | dead | 10h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T08:18:32.000Z |
+| critical | noe | dead | 11h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-22T08:25:13.000Z |
+| critical | pluto | dead | 10h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T08:25:44.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-22T08:20:02.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-22T08:19:02.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T08:25:29.000Z |
 
 ## Freeze-window warnings
 - **critical** c498fc8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-067 financing legal architecture row
