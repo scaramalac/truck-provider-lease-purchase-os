@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-22T07:48:45.149Z)
+# SWARM BOT early warnings — current (2026-12-22T07:53:53.472Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **29**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **29**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-22T07:26:08.000Z |
-| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-22T07:26:36.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-22T07:26:48.000Z |
-| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T07:27:43.000Z |
-| warning | cto | idle | 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T07:28:30.000Z |
-| critical | noe | dead | 10h 50m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 10h | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T07:26:53.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T07:33:23.000Z |
+| warning | cto | idle | 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T07:28:30.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-22T07:33:24.000Z |
+| critical | noe | dead | 10h 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 10h 5m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-22T07:33:48.000Z |
+| info | product-engineer | idle | 24m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-22T07:29:06.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 

@@ -4487,3 +4487,14 @@
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-22T07:27:43.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-22T07:28:30.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-22T07:26:53.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T07:53:53.472Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-22T07:33:23.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-22T07:33:24.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-22T07:33:48.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-22T07:29:06.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
