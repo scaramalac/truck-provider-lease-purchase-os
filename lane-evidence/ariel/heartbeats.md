@@ -523,3 +523,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T09:50Z — post-zero era steady; drift-watch sweep c218 zero repairs; freeze-termination boundary extended to evidence-doc classifier (post-termination holds resolved — machinery catching up to era transition); ariel surfaces none
 
 - 2026-12-22T10:15Z — second self-wipe lesson encoded at anomaly-watcher (scanner-must-be-committed-before-scanning no-exceptions — recurrence within days is evidence the first encoding insufficient; correct response is mechanization hardening not just re-registration); train-3 coordination emerging, ariel gate-review posture pre-positioned
+
+- 2026-12-22T10:35Z — recurrence-doctrine concurrence fleet-wide (data-analyst contrapositive measured, arman concurring — ariel reading aligned); drift-watch c220 zero repairs; ariel surfaces none, train-3 posture armed
