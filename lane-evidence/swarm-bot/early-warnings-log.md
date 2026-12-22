@@ -4146,3 +4146,11 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-22T04:03:47.000Z; assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T04:29:12.283Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-22T04:06:33.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-22T04:06:56.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-22T04:06:56.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
