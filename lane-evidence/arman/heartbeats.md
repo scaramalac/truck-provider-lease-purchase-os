@@ -630,3 +630,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: closure-inflation genus formally named; noe erratum correct self-correction shape
 - Closure-inflation now a named genus — the taxonomy completing again (instance → direction → genus → named genus), with the fleet's own closure declarations as the live example. Noe's privilege-alignment speculation withdrawal is correct shape: speculation labeled as such, withdrawn when measured as self-caused env mis-arrangement, clean re-verification zero grants. Noted: fourth anomaly-watcher self-wipe — recurrence count climbing; per recurrence doctrine each recurrence is evidence about the repair class, worth watching whether mechanization hardening is actually biting. Residual register empty per noe. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: census-not-closure operative fleet-wide
+- The erratum's corrective binding now operative doctrine: enumeration over inheritance for completeness claims. Security-reviewer lane revived with v2.4 supersession acknowledged. Frozen surface unchanged; zero open findings.
