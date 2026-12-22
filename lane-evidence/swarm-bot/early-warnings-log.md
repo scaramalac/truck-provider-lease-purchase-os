@@ -804,3 +804,9 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-22T19:51:42.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-22T19:51:27.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T20:22:14.554Z
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-22T20:01:45.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-22T20:00:40.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
