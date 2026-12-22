@@ -979,3 +979,12 @@
 - INFO: `qa-engineer` entered idle (was active), age 23m, last activity 2026-12-22T21:49:31.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-22T21:49:56.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T22:18:10.027Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-22T21:57:40.000Z; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-22T21:56:21.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
