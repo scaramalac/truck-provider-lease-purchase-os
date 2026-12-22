@@ -883,3 +883,16 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-22T21:01:25.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-22T21:01:12.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T21:26:58.785Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-22T21:05:21.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-22T21:05:24.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-22T21:05:11.000Z; assignment: unknown
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-22T21:05:11.000Z; assignment: unknown
+- CRITICAL: `pluto` entered dead (was idle), age 2h 4m, last activity 2026-12-22T19:22:46.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-22T21:05:58.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 4m, last activity 2026-12-22T19:22:46.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T21:05:47.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
