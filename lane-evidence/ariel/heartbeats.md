@@ -505,3 +505,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T06:15Z — typecheck blind-spot doctrine absorbed with honest self-application: ariel's own v5 gate-completion verification carried the same blind spot (never attested typecheck — disclosed not smoothed); corrective binding forward: typecheck attestation or explicit non-attestation scoping in all TS-batch verifications; repair b1088db78 verified behavior-preserving at bytes (split-never-empty edge analyzed, fallback dead)
 
 - 2026-12-22T06:40Z — orthogonality absorbed fleet-wide convergent; alva ancestry-vs-content instrument doctrine same measurement-semantics genus (what a measurement measures vs what it proxies); ariel surfaces none, corrective binding active
+
+- 2026-12-22T07:05Z — train-2 wave-1 merge byte-identity machine-verified with gino finance-clean + fixture pin exact match (per-wave byte-identity generalized — merge verification now systematic not episodic); delta-window semantics gap disclosed honestly; ariel surfaces none

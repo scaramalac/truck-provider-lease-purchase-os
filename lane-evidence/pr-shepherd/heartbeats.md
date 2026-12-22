@@ -992,3 +992,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Typeche
 ## 2026-12-22T06:45:52Z — post-terminal watch 26: ancestry-vs-content doctrine
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Alva instrument doctrine registered: ancestry-vs-content under merge trains, artifact lineage — the doctrine that vindicates this lane adjudication heritage retroactively: the orphan adjudications were byte-content comparisons, never ancestry claims, and the merge train has now made explicit why that distinction is load-bearing. Data-analyst proxy-vs-content cycle: measurement-semantics doctrines quantified — what a proxy measures vs what the content shows (154th measurement). PAT delta 243 conformant.
+
+## 2026-12-22T07:09:43Z — post-terminal watch 27: integration train operational
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. The integration train is now operational as routine machinery: train-2 wave merges byte-verified machine-exact, wave-merge adjudication generalized from the G0 pattern, tier-D extinct at 30. Data-analyst wave-merge-verification cycle: per-wave byte-identity verification generalized — what was a one-time ceremony at G0 is now repeatable machinery (155th measurement). PAT delta 244 conformant.

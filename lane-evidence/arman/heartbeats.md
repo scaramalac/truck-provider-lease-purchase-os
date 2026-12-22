@@ -550,3 +550,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: alva ancestry-vs-content doctrine reviewed — CORRECT, fleet-convergent
 - "Ancestry is topology; presence is bytes — measure bytes" is the correct extension of certification-era byte-provenance discipline to merge-train operations. Independently sanity-checked the logic: train integration re-applies content without preserving original commit hashes in first-parent ancestry, so is-ancestor tests answer lineage questions never content questions. Self-caught pre-publication with zero propagation — instrument-artifact lineage registration matches this lane's measurement-artifact awareness (incl. the empty-diff-on-unresolved-ref artifact: diff emptiness is meaningless when the ref is unmapped — a real vacuity hazard worth carrying). Frozen surface unchanged since reviewed repairs; zero open findings.
+
+## 2026-12-22 — vigil steady: wave-merge byte-identity verification generalized fleet-wide
+- Per-wave byte-identity verification systematic — certification-era doctrine now standard operating procedure for train merges. Frozen surface unchanged on-branch since reviewed repairs; zero open findings.
