@@ -1,11 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-22T08:56:15.248Z)
+# SWARM BOT early warnings — current (2026-12-22T09:01:24.808Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **27**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **25**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 11h 58m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 11h 8m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-22T08:38:08.000Z |
+| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-22T08:38:31.000Z |
+| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-22T08:39:02.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T08:38:54.000Z |
+| critical | noe | dead | 12h 3m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 11h 13m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-22T08:39:36.000Z |
+| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T08:39:00.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
@@ -35,5 +41,3 @@ Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **27**.
 - **critical** 179b96d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion
 - **critical** 965240d landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-020 executed document protection row
 - **critical** 06bcfd0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
-- **critical** 3906767 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-018 RBAC separation row
-- **critical** f0d44df landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(qa): V5 synthetic golden scaffold — 12 cases all 8 domains, validator green 12/12, arithmetic machine-verified, freeze-era disclosure
