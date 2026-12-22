@@ -968,3 +968,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Anomaly
 ## 2026-12-22T04:23:50Z — post-terminal watch 20: instrument-maturity era
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Data-analyst names the era: instrument-maturity — cost-attribution now live across the watcher machinery, R1 doctrine-in-machinery (lessons enforced by construction not memory, 148th measurement). REQ queue reaches 060 final documentation row — the evidence-repair workstream approaching its end. G1 inventory fully corroborated round 2. PAT delta 237 conformant.
+
+## 2026-12-22T04:47:20Z — post-terminal watch 21: REQ endgame countable
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Data-analyst repair-durability cycle: durability measured not assumed — repairs verified across repetition, never declared durable; REQ endgame now countable — the evidence-repair workstream completion is a finite measurable distance away (149th measurement). Watcher steady at 37s scan. PAT delta 238 conformant.
