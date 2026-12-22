@@ -1,1 +1,12 @@
 # early-warnings log — rotated 2026-12-22T10:49Z; prior content in early-warnings-log-rotation-2026-12-22T1049Z.md.gz (gzip -d to read)
+
+## 2026-12-22T10:50:56.203Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-22T10:28:26.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-22T10:27:44.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-22T10:27:57.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-22T10:27:52.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-22T10:27:50.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat

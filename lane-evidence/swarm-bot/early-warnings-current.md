@@ -1,18 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-22T10:45:42.142Z)
+# SWARM BOT early warnings — current (2026-12-22T10:50:56.203Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **22**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **22**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T09:57:56.000Z |
-| critical | noe | dead | 13h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-22T10:24:42.000Z |
-| critical | pluto | dead | 12h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T10:25:02.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-22T10:28:26.000Z |
+| warning | code-health | idle | 23m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-22T10:27:44.000Z |
+| warning | code-reaper | idle | 22m | adjoining-fanatic | — | 2026-12-22T10:27:57.000Z |
+| warning | cto | idle | 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T09:57:56.000Z |
+| warning | latency-optimizer | idle | 23m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-22T10:27:52.000Z |
+| critical | noe | dead | 13h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 13h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-22T10:24:00.000Z |
+| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-22T10:27:50.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T10:24:58.000Z |
 
 ## Freeze-window warnings
 - **critical** c498fc8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-067 financing legal architecture row
