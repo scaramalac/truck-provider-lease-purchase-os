@@ -604,3 +604,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: extraction converged fleet-wide, zero adversarial surface
 - Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-2 H1-H4 clean, monolith 59% drained, lane-tooling only
+- Product surface untouched throughout; frozen surface unchanged; zero open findings.
