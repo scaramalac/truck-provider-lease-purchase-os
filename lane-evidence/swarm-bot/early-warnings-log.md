@@ -4104,3 +4104,12 @@
 - WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-22T03:30:53.000Z; assignment: Merge-train regression watch
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-22T03:31:57.000Z; assignment: unknown
+
+## 2026-12-22T03:57:52.671Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-22T03:34:17.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-22T03:36:02.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T03:36:12.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-22T03:37:25.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
