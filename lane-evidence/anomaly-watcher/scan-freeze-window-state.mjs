@@ -218,7 +218,7 @@ export function scanFreezeWindow(ref, context) {
       const holdAdjudication = readFileAt(ref, 'lane-evidence/cto/hard-freeze-hold-class-adjudication-2026-12-22.md') || '';
       const holdAdjudicationClasses = new Map([
         ...['17d2dbb', 'b09bf8c', 'cf8f85c', '74ab502', '511c6ea', 'df1b16b', '994b1e4'].map((sha) => [sha, 'adjudicated-legitimate']),
-        ...['7c144ac', 'f0d44df'].map((sha) => [sha, 'resolved-adjudicated'])
+        ...['7c144ac', 'f0d44df'].map((sha) => [sha, 'adjudicated-subsequently-verified'])
       ]);
       const holdClass = holdAdjudicationClasses.get(short(commit.sha));
       const holdAdjudicationValid = holdAdjudication.includes('Class adjudications') && holdAdjudication.includes('instrument-repair exemption class') && holdAdjudication.includes(short(commit.sha));
@@ -231,7 +231,7 @@ export function scanFreezeWindow(ref, context) {
         upsertFinding({
           id: `AW-HARD-FREEZE-VIOLATION-${short(commit.sha)}`,
           class: 'freeze-window', severity: 'critical', status: `resolved-${holdClass}`,
-          title: `RESOLVED-${holdClass.toUpperCase().replaceAll('-', '-')}: commit ${short(commit.sha)} discharged under CTO hold class adjudication 2026-12-22 — sha machine-cited in ruling, terminal-proof dominance (exact-commit gate passage) controlling`,
+          title: `RESOLVED-${holdClass.toUpperCase().replaceAll('-', '_')}: commit ${short(commit.sha)} discharged under CTO hold class adjudication 2026-12-22 — sha machine-cited in ruling, terminal-proof dominance (exact-commit gate passage) controlling`,
           owner: 'CTO plus commit author lane', refs: { integration: ref, commit: commit.sha },
           evidence: { ruling: 'lane-evidence/cto/hard-freeze-hold-class-adjudication-2026-12-22.md', adjudicatedClass: holdClass, proceduralDeviation: 'recorded not erased — pre-landing review did not happen; subsequent verification at strongest program standard did' },
           recommendedAction: 'None — discharged per class ruling. Standing lesson binding: future freeze doctrines must encode instrument-repair exemption at declaration time.'
