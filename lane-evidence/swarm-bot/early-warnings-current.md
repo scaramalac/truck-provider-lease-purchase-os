@@ -1,13 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-22T07:22:41.612Z)
+# SWARM BOT early warnings — current (2026-12-22T07:27:51.954Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **30**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **30**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-22T07:02:10.000Z |
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-22T07:02:36.000Z |
-| critical | noe | dead | 10h 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 9h 34m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-22T07:05:38.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-22T07:06:01.000Z |
+| critical | noe | dead | 10h 29m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-22T07:06:27.000Z |
+| critical | pluto | dead | 9h 39m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T07:05:52.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
