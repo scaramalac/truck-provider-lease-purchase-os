@@ -301,3 +301,12 @@
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T13:28:47.000Z; assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-22T13:28:38.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T13:55:40.380Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-22T13:31:55.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-22T13:35:20.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-22T13:31:03.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
