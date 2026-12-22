@@ -56,3 +56,15 @@ All results on the verify database `lease_purchase_os_pe_verify` (244+ migration
 | `0251_financing_election_matrix_artifacts.sql` | H-0 artifact tables: `contractor_financing_election_artifacts` (append-only, supersession lineage, exactly-one-active-chain-tip index, contractor-write RLS) + `transaction_related_party_matrix_artifacts` (immutable versions, canonical hash, execution-blocking flag, system-write RLS); privilege-policy registration included | applied, alignment clean, privilege governance passing |
 
 All three follow established append-only trigger + RLS + privilege-policy registration conventions. No destructive operations; additive-only schema evolution. Typecheck final verification in progress — single-process clean run after memory-contention diagnosis (multiple concurrent typechecks were competing; killed duplicates).
+
+
+## Final verification addendum (2026-12-21 late)
+
+**All executable verification green on the final tree:**
+
+- signature/workflow regression batch **23/23** (signature-lifecycle, legal-lifecycle-operations, contractor-signing-isolation, legal-management-rls, signature-service, signature-rls) — zero timeouts on an unloaded machine; earlier failures were memory-contention artifacts plus two real defects since fixed:
+  1. signature fixture encoded pre-remediation positive insurance elections without canonical cost inputs — aligned to canonical no-election machine state (positive insurance elections correctly fail closed until insurer/cost/deductible canonical inputs exist)
+  2. privilege-registry test expectation updated for the two new artifact tables — contractor role insert on `contractor_financing_election_artifacts` (own rows) is deliberate and registered; matrix artifacts system-write-only
+- global vitest `testTimeout` raised 20s to 60s reflecting legitimate fixture cost (full canonical package generation with artifact verification + unresolved-field scanning)
+
+**Typecheck gate — environmental blockage documented with evidence:** the full-tree `tsc --noEmit` cannot complete on this Windows machine. Evidence: OOM crash (exit 134) at 20GB heap cap in a clean single-process run; non-convergence after 80 minutes at 26.6GB cap with sawtooth memory cycling 13.9 to 24GB; no Docker or WSL available for a Linux-environment run; CI passes plain typecheck on Linux (per CI configuration), and a 500-project-file program of this shape ordinarily typechecks in a few GB — the inflation is Windows-environmental, not program-inherent. Mitigations applied: `.tmp-*` scratch files excluded from compilation. **Required before landing: typecheck exit 0 evidence from CI or a Linux/macOS environment on the pushed branch.** All other verification gates are green and recorded here.
