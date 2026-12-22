@@ -1,0 +1,1072 @@
+PHASE 13 — OFFICIAL OWNER DECISIONS AND IMPLEMENTATION AUTHORIZATION
+TRUCK PROVIDER LEASE-PURCHASE OS | HAULSTRATA
+
+I have reviewed the four outstanding management decisions required
+to advance Phase 13 from specification into implementation.
+
+The following decisions are approved for engineering implementation
+and infrastructure preparation.
+
+Proceed immediately with all authorized work that does not require
+paid provisioning, external account creation, production credentials
+or production activation.
+
+Coordinate the engineering team, delegate independent workstreams
+and continue making progress without waiting for unnecessary
+management decisions.
+
+============================================================
+1. HOSTING PLATFORM — AWS APPROVED
+============================================================
+
+AWS is the selected infrastructure provider.
+
+The objective is to establish a secure, scalable, reliable and
+commercially viable infrastructure foundation that supports Truck
+Provider LLC initially and potential future commercialization
+through HaulStrata.
+
+Preferred infrastructure architecture:
+
+APPLICATION
+
+- AWS ECS Fargate.
+- Containerized Next.js application.
+- Production-optimized Docker configuration.
+- One always-on application task initially.
+- Application Load Balancer.
+- Automated health checks and restart supervision.
+- Stateless application architecture.
+- Immutable deployment artifacts.
+- Amazon ECR container registry.
+- Graceful shutdown and connection draining.
+- Future horizontal scaling capability.
+- Automatic deployment rollback capabilities.
+
+DATABASE
+
+- Amazon RDS PostgreSQL.
+- PostgreSQL version selected after compatibility validation.
+- Single-AZ deployment initially for cost efficiency.
+- Private database networking.
+- No unrestricted public database access.
+- Encryption at rest and in transit.
+- Automated backups and point-in-time recovery.
+- Database connection management and monitoring.
+- Protection against accidental deletion.
+- Separate application, migration, backup, reporting and
+  administrative database roles.
+- Existing database-native financial controls preserved.
+- Future Multi-AZ and read-replica capability.
+
+NETWORKING
+
+- Dedicated VPC.
+- Appropriate public and private subnet separation.
+- Private application and database communication.
+- Least-privilege security groups.
+- Managed HTTPS termination.
+- AWS Certificate Manager.
+- Evaluate NAT gateway and VPC endpoint costs carefully.
+- Rate limiting and appropriate application protection.
+- Evaluate AWS WAF based on risk and budget.
+- No unnecessary publicly exposed services.
+
+DOCUMENT AND FILE STORAGE
+
+- Amazon S3 private storage.
+- Block public access.
+- Server-side encryption.
+- Object versioning.
+- Object integrity verification.
+- Short-lived authorized download links.
+- Separate document and backup storage.
+- Malware scanning and quarantine architecture.
+- Retention and legal-hold capabilities.
+- S3 Object Lock where appropriate.
+- Protection against unauthorized replacement and deletion.
+- Document recovery and integrity reconciliation procedures.
+
+BACKGROUND PROCESSING
+
+- Separate controlled execution environments for background jobs.
+- Amazon EventBridge Scheduler where appropriate.
+- Evaluate SQS for asynchronous processing and retries.
+- Idempotent financial and integration jobs.
+- Dead-letter handling.
+- Failed-job monitoring and controlled replay.
+- Protection against duplicate settlement processing.
+- No privileged operational credentials in the application
+  request-serving environment.
+
+INFRASTRUCTURE AS CODE
+
+- Use Terraform or OpenTofu.
+- Modular, version-controlled infrastructure definitions.
+- Environment-specific configuration.
+- Secure, encrypted remote state architecture.
+- State locking and state recovery procedures.
+- Automated infrastructure validation.
+- Infrastructure change previews.
+- Drift detection.
+- Documented teardown and reconstruction procedures.
+- No plaintext secrets in infrastructure state or source files.
+
+Preferred planning region: US East, Northern Virginia (us-east-1).
+
+Validate regional availability, performance, security requirements
+and pricing before final provisioning approval.
+
+Preserve application portability and standard PostgreSQL
+compatibility to minimize unnecessary vendor dependency.
+
+============================================================
+2. DOMAIN STRUCTURE — APPROVED
+============================================================
+
+The correct existing company domain is:
+
+truck-provider.com
+
+Use the following domain structure exactly.
+
+EXISTING COMPANY WEBSITE
+truck-provider.com
+
+PRODUCTION MANAGEMENT AND CONTRACTOR PORTAL
+strata.truck-provider.com
+
+STAGING AND MANAGEMENT ACCEPTANCE TESTING
+staging.truck-provider.com
+
+FUTURE API AND INTEGRATIONS
+api.truck-provider.com
+
+FUTURE SERVICE AVAILABILITY DASHBOARD
+status.truck-provider.com
+
+IMPORTANT DOMAIN RESTRICTIONS
+
+- Do not use truckprovider.com.
+- Do not use portal.truck-provider.com.
+- Do not use lease.truck-provider.com.
+- The existing portal is already being used for another purpose.
+- Do not purchase additional domains.
+- Do not change existing nameservers.
+- Do not modify existing website configurations.
+- Do not interfere with current email infrastructure.
+- Preserve existing DNS, MX, SPF, DKIM, DMARC and verification
+  records.
+- Do not overwrite existing subdomains.
+- Confirm proposed subdomain availability before deployment.
+- Do not migrate existing DNS hosting without separate approval.
+
+Prepare the exact DNS records required for owner implementation.
+
+Include:
+
+- Record type.
+- Hostname.
+- Target value.
+- Recommended TTL.
+- Certificate validation records.
+- Purpose of each record.
+- Verification instructions.
+- Rollback instructions.
+
+Implement automated SSL certificate issuance and renewal.
+
+Ensure secure cookie scoping, environment-specific authentication,
+CORS configuration and session isolation across all subdomains.
+
+Production authentication cookies must never be shared with staging,
+the existing portal or unrelated company applications.
+
+Staging must be access-controlled and excluded from search engine
+indexing.
+
+The API and status subdomains may remain reserved until needed.
+
+No live DNS modifications are authorized at this time.
+
+============================================================
+3. SECRETS MANAGEMENT AND ENCRYPTION — APPROVED
+============================================================
+
+Use AWS Secrets Manager and AWS KMS from day one.
+
+Implement the dedicated key-custody architecture during Phase 13.
+
+SECURITY REQUIREMENTS
+
+- Separate development, testing, staging and production secrets.
+- Separate encryption keys by environment and sensitivity.
+- Versioned envelope encryption for MFA enrollment secrets.
+- Independent authentication and session signing secrets.
+- Independent webhook signing secrets.
+- Dedicated database credentials per authorized role.
+- Separate backup and restoration credentials.
+- Least-privilege IAM policies.
+- Temporary credentials wherever possible.
+- Workload-specific IAM roles.
+- GitHub Actions OIDC authentication.
+- Controlled secret rotation.
+- Secret revocation procedures.
+- Encryption key version tracking.
+- Auditable access to sensitive credentials.
+- Emergency access and recovery procedures.
+- Owner-controlled recovery mechanisms.
+- Protection against accidental encryption key deletion.
+- Tested recovery following credential rotation.
+
+Preserve the existing MFA custody design and all prior security
+adjudications.
+
+Require the security engineering lane to independently review and
+validate the implementation before any real contractor enrollment.
+
+Explicitly validate:
+
+- MFA enrollment.
+- MFA verification.
+- MFA recovery.
+- MFA key rotation.
+- Session invalidation.
+- Credential compromise response.
+- Recovery after encryption key changes.
+- Access denial across environments.
+- Separation of privileged and operational identities.
+
+Never expose credentials, passwords, authentication tokens,
+encryption keys or sensitive contractor data through:
+
+- GitHub repositories.
+- Pull requests.
+- CI/CD logs.
+- Application logs.
+- Docker images.
+- Build artifacts.
+- Screenshots.
+- Evidence packages.
+- Chat messages.
+- Browser-side application code.
+
+Do not request production credentials through Devin chat.
+
+============================================================
+4. ACCOUNT OWNERSHIP AND ACCESS — OWNER CONTROLLED
+============================================================
+
+I will create and retain administrative ownership of the AWS
+account, billing relationships, domain management and recovery
+mechanisms.
+
+I will personally control:
+
+- AWS root account.
+- Billing and payment methods.
+- Account recovery.
+- Root MFA.
+- Domain ownership.
+- DNS administration.
+- GitHub ownership.
+- Production authorization.
+- Emergency administrative access.
+
+Devin and engineering automation must operate through appropriately
+restricted access.
+
+Prepare the exact least-privilege IAM roles, policies and temporary
+access configuration required for deployment and maintenance.
+
+Where practical, use approved automation and short-lived credentials
+instead of permanent access keys.
+
+Do not request:
+
+- Root credentials.
+- Personal passwords.
+- Credit card information.
+- MFA codes.
+- Recovery codes.
+- Unrestricted administrative access.
+
+Do not create accounts under my identity or enter into financial
+commitments on my behalf.
+
+Provide a complete owner setup checklist with exact steps for
+everything I need to configure manually.
+
+============================================================
+5. INFRASTRUCTURE COST GOVERNANCE
+============================================================
+
+The approved infrastructure planning budget is:
+
+Preferred monthly target: $100–125.
+Maximum monthly planning budget: $150.
+
+This supersedes the previous $250/month planning assumption.
+
+This is a budget constraint and does not yet authorize spending.
+
+Prepare a detailed AWS Pricing Calculator estimate covering:
+
+- ECS Fargate compute.
+- Amazon RDS PostgreSQL.
+- Database storage.
+- Automated backups.
+- Additional backup storage.
+- Application Load Balancer.
+- NAT gateways.
+- VPC endpoints.
+- Public IPv4 addresses.
+- S3 storage.
+- S3 versioning and retention.
+- Data transfer.
+- CloudWatch.
+- CloudTrail.
+- Secrets Manager.
+- KMS.
+- ECR.
+- Scheduled jobs.
+- Queues.
+- Malware scanning.
+- Monitoring.
+- Email delivery.
+- DNS and certificates.
+- Staging infrastructure.
+- Disaster recovery.
+- Third-party services.
+- Expected variable charges.
+
+Provide separate estimates for:
+
+A. Development and synthetic testing.
+B. Active staging environment.
+C. Initial production pilot with 1–5 contractors.
+D. 10 contractors.
+E. 25 contractors.
+F. 50 contractors.
+G. 100 contractors.
+H. 250 contractors.
+I. 500 contractors.
+J. 1,000 contractors.
+
+Identify:
+
+- Fixed monthly costs.
+- Variable monthly costs.
+- Estimated infrastructure cost per contractor.
+- Primary cost drivers.
+- Scaling thresholds.
+- Cost optimization opportunities.
+- Potential unexpected billing scenarios.
+- Monthly costs with staging active and inactive.
+
+Design staging infrastructure so it can be suspended or removed
+when unnecessary without compromising production or retained
+evidence.
+
+Prepare AWS Budgets and cost anomaly detection with alerts at:
+
+- $50
+- $75
+- $100
+- $125
+- $150
+
+Include actual and forecasted spending notifications.
+
+Implement reasonable resource restrictions and scaling limits to
+reduce accidental overspending.
+
+Do not automatically shut down production financial systems,
+databases or security services solely because a budget alert fires.
+
+If the required architecture cannot safely operate within the
+budget, return an itemized explanation and alternatives.
+
+Do not weaken security, financial integrity, backups or access
+controls to achieve the budget.
+
+No paid provisioning is authorized until I approve the final
+itemized estimate.
+
+============================================================
+6. BACKUP, DISASTER RECOVERY AND BUSINESS CONTINUITY
+============================================================
+
+Implement and validate the following recovery architecture.
+
+DATABASE
+
+- 35-day automated backup and point-in-time recovery retention.
+- Daily recoverable database backups retained for at least 35 days.
+- Monthly recovery points retained for at least 12 months.
+- Independently protected backup copies.
+- Appropriate backup encryption.
+- Backup completion monitoring.
+- Backup integrity verification.
+- Automated backup failure notifications.
+
+DOCUMENTS
+
+- S3 object versioning.
+- Independent recovery capability.
+- Document hash verification.
+- Protection against unauthorized deletion.
+- Coordinated document and database recovery.
+- Retention policies subject to legal approval.
+
+RECOVERY TARGETS
+
+- Database RPO target: maximum five minutes of data loss.
+- Application RTO target: four hours.
+- Database restoration RTO target: four hours.
+- Full regional disaster recovery target: 24 hours initially.
+- Monthly restoration drills.
+- Quarterly comprehensive disaster recovery rehearsals.
+
+Treat these as engineering targets requiring demonstrated evidence.
+
+Implement recovery procedures for:
+
+- Application deployment failure.
+- Database corruption.
+- Accidental database deletion.
+- Incorrect database migration.
+- Document deletion or corruption.
+- Infrastructure configuration failure.
+- Credential compromise.
+- Encryption key access failure.
+- Unauthorized administrative activity.
+- Ransomware-related data loss.
+- Regional AWS interruption.
+- Failed settlement processing.
+- Interrupted financial transactions.
+
+Every applicable restoration drill must independently reconcile:
+
+- Contractor balances.
+- Lease balances.
+- Equipment assignments.
+- Escrow balances.
+- Reserve balances.
+- Settlement records.
+- Payment schedules.
+- Financial journal entries.
+- Double-entry accounting balances.
+- Document integrity.
+- Signed agreement evidence.
+- Audit chain integrity.
+- Database permissions.
+- Tenant and contractor isolation.
+
+Never assume that a successful database restoration proves
+financial correctness.
+
+Do not perform destructive restoration against a live environment
+without explicit authorization and independent target verification.
+
+============================================================
+7. REPOSITORY PRIVACY AND SOURCE CODE PROTECTION
+============================================================
+
+The application repository is currently public.
+
+Repository:
+scaramalac/truck-provider-lease-purchase-os
+
+Prepare a comprehensive transition to private repository access.
+
+Before changing visibility, assess:
+
+- GitHub Actions compatibility.
+- Existing CI/CD workflows.
+- Branch protection.
+- Required reviews.
+- GitHub plan requirements.
+- Existing collaborators.
+- Installed GitHub applications.
+- Devin integration continuity.
+- Deployment integrations.
+- Existing repository forks and public exposure implications.
+- Historical credential scanning.
+- Existing artifacts and release files.
+- Dependencies on publicly accessible repository URLs.
+
+Prepare recommendations for:
+
+- Protected main branch.
+- Mandatory pull request reviews.
+- Required CI checks.
+- Prevention of unauthorized force pushes.
+- Prevention of protected branch deletion.
+- Restricted release permissions.
+- Dependency monitoring.
+- Automated secret scanning.
+- Source code backup.
+- Emergency owner recovery.
+- Auditability of repository changes.
+
+Preserve the separate public recruiting and educational website.
+
+Do not copy confidential application implementation details,
+security architecture or internal business records into that
+public repository.
+
+Do not connect production infrastructure credentials to the
+currently public application repository.
+
+Obtain my approval before changing repository visibility.
+
+Complete and verify the private repository transition before
+any cloud staging deployment.
+
+============================================================
+8. MONITORING, OBSERVABILITY AND ALERTING
+============================================================
+
+Implement production-grade monitoring appropriate for the pilot.
+
+INFRASTRUCTURE MONITORING
+
+- Application availability.
+- Response latency.
+- HTTP error rates.
+- CPU utilization.
+- Memory utilization.
+- Database connections.
+- Database performance.
+- Database storage capacity.
+- Slow queries.
+- Connection exhaustion.
+- Container restart frequency.
+- Failed deployments.
+- SSL certificate expiration.
+- Backup failures.
+- Background job failures.
+- Queue depth.
+- Infrastructure cost anomalies.
+
+SECURITY MONITORING
+
+- Repeated authentication failures.
+- Suspicious login activity.
+- MFA changes and failures.
+- Privileged access events.
+- Unexpected role changes.
+- Unusual document access.
+- Cross-contractor access denial events.
+- Unauthorized access attempts.
+- Secret access anomalies.
+- Unexpected infrastructure modifications.
+- Audit-chain verification failures.
+
+FINANCIAL MONITORING
+
+- Unbalanced journal entries.
+- Duplicate settlement attempts.
+- Unexpected negative balances.
+- Escrow reconciliation discrepancies.
+- Missing settlement records.
+- Failed payment calculations.
+- Incorrect lease balance calculations.
+- Unexpected configuration changes.
+- Manual financial overrides.
+- Reconciliation failures.
+- Missing or inconsistent financial evidence.
+
+Create alert classifications:
+
+P0 — Critical security or financial integrity incident.
+P1 — Major production service failure.
+P2 — Degraded service or operational risk.
+P3 — Noncritical issue or maintenance requirement.
+
+Define incident ownership, notification routing, escalation,
+acknowledgment, resolution and evidence requirements.
+
+Prepare a centralized management infrastructure dashboard showing
+system health, recent incidents, backup status, deployment status,
+security alerts, financial reconciliation and monthly costs.
+
+Avoid unnecessary infrastructure complexity and sensitive
+information in logs.
+
+============================================================
+9. CI/CD AND DEPLOYMENT AUTOMATION
+============================================================
+
+Implement a controlled deployment pipeline.
+
+Required environments:
+
+1. Local development.
+2. Automated CI testing.
+3. Isolated staging.
+4. Production with activation disabled.
+5. Authorized live production.
+
+Implement:
+
+- Automated builds.
+- TypeScript validation.
+- Linting.
+- Unit testing.
+- Integration testing.
+- End-to-end testing.
+- Database migration validation.
+- Dependency security checks.
+- Container image scanning.
+- Secret scanning.
+- Infrastructure validation.
+- Financial integrity verification.
+- Tenant isolation verification.
+- Role authorization verification.
+- Synthetic-data acceptance testing.
+- Backup and restoration testing.
+- Release artifact versioning.
+- Deployment health checks.
+- Controlled release promotion.
+- Automatic rollback where safe.
+- Manual production approval.
+- Deployment audit history.
+
+Database migrations must have documented recovery procedures.
+
+Do not assume application rollback automatically reverses database
+schema changes.
+
+Validate backwards compatibility and use safe migration strategies
+where necessary.
+
+Every deployed release must be traceable to:
+
+- Exact Git commit.
+- Pull request.
+- Build artifact.
+- Container image digest.
+- Test results.
+- Infrastructure version.
+- Migration version.
+- Deployment timestamp.
+- Approving identity.
+- Rollback procedure.
+
+No direct unreviewed production deployments.
+
+============================================================
+10. AWS DATABASE COMPATIBILITY AND FINANCIAL INTEGRITY
+============================================================
+
+Before approving the final AWS architecture, perform a detailed
+compatibility assessment of the existing database implementation.
+
+The system relies heavily on PostgreSQL-native controls.
+
+Explicitly validate:
+
+- All existing database migrations.
+- Required PostgreSQL extensions.
+- Row-level security.
+- Forced row-level security.
+- Database triggers.
+- Stored functions.
+- Transaction isolation.
+- Concurrency controls.
+- Runtime actor identities.
+- Migration owner permissions.
+- Backup role permissions.
+- Controlled system roles.
+- Database privilege separation.
+- Double-entry accounting enforcement.
+- Immutable financial evidence.
+- Settlement idempotency.
+- Escrow principal and interest separation.
+- Document immutability controls.
+- Audit chain verification.
+
+Identify differences between local PostgreSQL administrative
+privileges and Amazon RDS managed PostgreSQL privileges.
+
+Do not bypass, disable or dilute existing controls to resolve
+compatibility problems.
+
+Prepare synthetic compatibility tests now.
+
+Execute provider-specific tests only after the required isolated
+infrastructure is approved and available.
+
+Report any architectural incompatibilities immediately with
+recommended solutions.
+
+============================================================
+11. FUTURE COMMERCIALIZATION AND SCALABILITY
+============================================================
+
+Truck Provider LLC is the initial operating company and pilot
+customer.
+
+The architecture must preserve the ability to commercialize
+HaulStrata as a future multi-company SaaS platform.
+
+Prepare for:
+
+- Multiple independent trucking companies.
+- Strict tenant data isolation.
+- Organization-specific configurations.
+- Multiple operating entities.
+- Organization-specific financial policies.
+- Company-specific branding.
+- Configurable lease-purchase programs.
+- Independent document templates.
+- Organization-specific roles and permissions.
+- Configurable integrations.
+- Subscription and usage management.
+- Per-tenant infrastructure cost reporting.
+- Configurable reporting and dashboards.
+- Future custom domains.
+- Scalable API architecture.
+- Data export and portability.
+- Future enterprise authentication.
+- Independent tenant backup and recovery strategies.
+
+Maintain separation between application branding, company branding,
+domain configuration and underlying application logic.
+
+Do not hardcode Truck Provider-specific values into reusable
+infrastructure components.
+
+Do not unnecessarily build every future commercial feature during
+Phase 13.
+
+Implement the infrastructure foundations now and document the
+future expansion path.
+
+============================================================
+12. ENGINEERING TEAM COORDINATION
+============================================================
+
+The coordinator should distribute Phase 13 work across available
+engineering agents according to their existing responsibilities
+and expertise.
+
+Recommended workstreams:
+
+WORKSTREAM 1
+AWS architecture, networking and infrastructure as code.
+
+WORKSTREAM 2
+Docker, ECS, application deployment and CI/CD.
+
+WORKSTREAM 3
+RDS PostgreSQL compatibility, migration and database roles.
+
+WORKSTREAM 4
+Secrets Manager, KMS, MFA custody and IAM.
+
+WORKSTREAM 5
+S3, document security, retention and recovery.
+
+WORKSTREAM 6
+Monitoring, observability and incident management.
+
+WORKSTREAM 7
+Backup, disaster recovery and financial reconciliation.
+
+WORKSTREAM 8
+Cost modeling, scalability and operational documentation.
+
+INDEPENDENT SECURITY REVIEW
+Review all infrastructure and security-sensitive changes.
+
+COORDINATOR
+Maintain overall architecture consistency, manage dependencies,
+resolve conflicts and report consolidated progress.
+
+Use existing qualified agents wherever possible.
+
+Avoid duplicate work, unnecessary new agents, conflicting
+implementations and excessive coordination overhead.
+
+Assign clear ownership for each file, module and deliverable.
+
+Continue independent Phase 14–19 preparation work where technically
+appropriate and where it does not depend on unresolved Phase 13
+infrastructure or management approvals.
+
+Do not bypass existing phase acceptance criteria.
+
+============================================================
+13. IMPLEMENTATION AUTHORIZATION
+============================================================
+
+You are authorized to begin immediately:
+
+- Infrastructure architecture implementation.
+- Infrastructure-as-code development.
+- Docker configuration.
+- Local AWS-compatible configuration validation.
+- CI/CD pipeline development.
+- IAM policy preparation.
+- Monitoring configuration development.
+- Cost estimation.
+- Backup automation.
+- Disaster recovery automation.
+- Database compatibility assessment.
+- Synthetic test development.
+- Security configuration preparation.
+- Deployment automation.
+- Rollback automation.
+- Documentation.
+- Independent engineering reviews.
+- Pull request preparation.
+- Resolution of existing engineering defects.
+- All other nonproduction, nonpaid implementation work within
+  the approved scope.
+
+Do not remain in planning mode when implementation can proceed.
+
+Do not repeatedly request approval for routine engineering
+decisions already covered by this authorization.
+
+Use engineering judgment and document material assumptions.
+
+The following remain subject to separate owner approval:
+
+- Paid infrastructure provisioning.
+- AWS account creation.
+- Repository visibility changes.
+- Live DNS modifications.
+- Production infrastructure deployment.
+- Production credentials.
+- Production activation.
+- Destructive or irreversible operations.
+- Material recurring expenses.
+- External financial or legal commitments.
+
+============================================================
+14. PRODUCTION SAFETY BOUNDARIES
+============================================================
+
+All existing production restrictions remain active.
+
+The following are strictly prohibited until separately authorized:
+
+- Real contractor onboarding.
+- Real driver personal information.
+- Real bank account information.
+- Live payment processing.
+- Actual financial settlement posting.
+- Actual escrow or reserve movements.
+- Real financing transactions.
+- Legally binding electronic signatures.
+- Live title transfers.
+- Real equipment ownership transfers.
+- Production Datatruck write access.
+- Production accounting write access.
+- Live external provider transactions.
+- Unapproved third-party data sharing.
+
+Use synthetic data exclusively during implementation and staging.
+
+A technically successful deployment does not authorize business
+activation.
+
+All existing legal, accounting, security, insurance, financing,
+privacy and management launch requirements remain in force.
+
+============================================================
+15. PHASE 13 COMPLETION AND ACCEPTANCE CRITERIA
+============================================================
+
+Phase 13 must have measurable implementation and verification
+evidence.
+
+Track each requirement under the following classifications:
+
+- Not started.
+- Designed.
+- Implemented.
+- Locally validated.
+- Independently validated.
+- Provider validation pending.
+- Management approval pending.
+- Staging verified.
+- Production readiness verified.
+- Blocked.
+
+Do not classify documentation or design completion as operational
+implementation.
+
+Do not classify local testing as successful cloud deployment.
+
+Do not represent untested AWS functionality as verified.
+
+Track separately:
+
+A. Engineering implementation completion.
+B. Automated testing completion.
+C. Security validation completion.
+D. Infrastructure provisioning completion.
+E. Operational readiness completion.
+F. Management approval completion.
+G. Overall Phase 13 completion.
+
+Calculate progress from a documented requirements inventory.
+
+For every requirement, maintain:
+
+- Requirement ID.
+- Responsible agent.
+- Current status.
+- Implementation location.
+- Test coverage.
+- Evidence location.
+- Dependencies.
+- Known limitations.
+- Remaining work.
+- Estimated completion.
+- Independent reviewer where applicable.
+
+============================================================
+16. REQUIRED NEXT DELIVERABLES
+============================================================
+
+Begin implementation immediately and return the following
+consolidated deliverables.
+
+DELIVERABLE 1 — OWNER ACTION CHECKLIST
+
+Provide one concise, sequential checklist explaining exactly
+what I need to do personally.
+
+Include:
+
+- AWS account creation instructions.
+- Recommended account configuration.
+- Account security settings.
+- MFA setup.
+- Billing configuration.
+- Budget configuration.
+- Required IAM roles.
+- Required GitHub settings.
+- Repository privacy transition.
+- Required DNS records.
+- Required external service accounts.
+- Estimated time required from me.
+- Direct links to relevant configuration pages where available.
+
+DELIVERABLE 2 — ARCHITECTURE
+
+Provide:
+
+- Infrastructure architecture diagram.
+- Network architecture diagram.
+- Environment separation diagram.
+- Database architecture.
+- Backup architecture.
+- Secrets management architecture.
+- Deployment workflow.
+- Disaster recovery workflow.
+- Future scaling architecture.
+
+DELIVERABLE 3 — FINANCIAL ESTIMATE
+
+Provide:
+
+- Itemized AWS monthly expenses.
+- Fixed and variable expenses.
+- Staging expenses.
+- Production expenses.
+- Estimated annual infrastructure expenses.
+- Cost projections by contractor count.
+- Cost optimization recommendations.
+- Expected maximum reasonable monthly usage.
+- Services requiring additional management approval.
+
+DELIVERABLE 4 — IMPLEMENTATION PROGRESS
+
+Provide:
+
+- Completed engineering work.
+- Current work in progress.
+- Assigned agents.
+- Open pull requests.
+- Completed testing.
+- Outstanding testing.
+- Identified defects.
+- Security findings.
+- Infrastructure blockers.
+- Management blockers.
+- Remaining dependencies.
+- Updated Phase 13 completion percentage.
+- Estimated time to engineering completion.
+- Estimated time to staging readiness.
+- Estimated time to production readiness.
+
+DELIVERABLE 5 — MANAGEMENT DECISION REGISTER
+
+Maintain one consolidated list of genuine decisions requiring
+my attention.
+
+For each decision provide:
+
+- Decision required.
+- Recommended option.
+- Alternatives.
+- Cost impact.
+- Security impact.
+- Operational impact.
+- Consequence of delaying the decision.
+- Your professional recommendation.
+
+Bundle routine management decisions together whenever possible.
+
+============================================================
+17. FINAL EXECUTION DIRECTIVE
+============================================================
+
+The four original management decisions are resolved.
+
+1. Hosting platform:
+   AWS ECS Fargate + Amazon RDS PostgreSQL.
+
+2. Domain:
+   strata.truck-provider.com
+   staging.truck-provider.com
+   api.truck-provider.com
+   status.truck-provider.com
+
+3. Secrets and encryption:
+   AWS Secrets Manager + AWS KMS from day one.
+
+4. Account ownership:
+   Owner-controlled accounts, billing and recovery.
+   Restricted engineering and automation access.
+
+Proceed with Phase 13 engineering implementation immediately.
+
+Maximize productive parallel execution.
+
+Continue resolving engineering dependencies autonomously within
+the authorized scope.
+
+Do not wait for AWS credentials to complete work that can be
+implemented and validated locally.
+
+Do not purchase services or activate production.
+
+Maintain existing security, financial integrity, legal and
+operational safeguards.
+
+My objective is to build an enterprise-quality, commercially
+scalable, secure and financially reliable lease-purchase operating
+system, initially for Truck Provider LLC and eventually capable
+of supporting other trucking companies through HaulStrata.
+
+Acknowledge these decisions, assign the workstreams, begin
+implementation and provide the consolidated owner action checklist
+as your next management-facing deliverable.
