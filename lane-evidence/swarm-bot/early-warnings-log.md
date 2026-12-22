@@ -4657,3 +4657,11 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-22T09:00:24.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-22T09:27:11.127Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-22T09:05:57.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-22T09:05:58.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-22T09:06:49.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-22T09:05:42.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-22T09:07:07.000Z; assignment: Traceability union repair plus architecture current-state documentation
