@@ -3815,3 +3815,11 @@
 - WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-21T23:39:45.000Z; assignment: unknown
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-21T23:40:12.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-21T23:39:46.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-22T00:06:38.664Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-21T23:45:21.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-21T23:44:40.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-21T23:45:22.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
