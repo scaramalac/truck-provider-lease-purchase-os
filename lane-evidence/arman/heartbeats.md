@@ -536,3 +536,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — REQ-E2ECOUNT-R1 independently reproduced: count-class defect machine-confirmed
 - Adversarial reproduction at current bytes: fd census exactly 21 .spec.ts files in tests/e2e; mfa-setup-helper.ts present as the non-spec 22nd file. The "22 browser spec files" claim is inflating direction, machine-confirmed — and contradicts REQ-001's already-verified 21-count, the worst shape of enumeration drift (drift contradicting verified census). Same genus as REQ-NAVCOUNT-R1: the inflating-direction count discipline operating across the program endgame. Dana caught it in corrective verification; avatar corroborated; this lane now third independent reproduction. Machinery catching its own counting defects even in the quiet era. Zero additional findings beyond corroboration.
+
+## 2026-12-22 — vigil steady: count-class genus analysis landed fleet-wide, E2ECOUNT-R1 convergent
+- Inflating-direction asymmetry now measured and named as genus by data-analyst — the taxonomy evolution completing: instance → direction → genus. Frozen surface unchanged; zero open findings.
