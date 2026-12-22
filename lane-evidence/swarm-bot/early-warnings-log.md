@@ -447,3 +447,9 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-22T15:04:56.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T15:31:56.522Z
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-22T15:11:45.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-22T15:11:50.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
