@@ -4643,3 +4643,12 @@
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-22T08:49:53.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-22T08:48:13.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T08:49:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T09:16:52.596Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-22T08:55:59.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-22T08:56:03.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
