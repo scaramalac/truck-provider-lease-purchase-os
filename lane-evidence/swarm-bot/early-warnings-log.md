@@ -4323,3 +4323,10 @@
 - WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-22T05:47:12.000Z; assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T06:13:22.211Z
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-22T05:51:20.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-22T05:51:32.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-22T05:51:30.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
