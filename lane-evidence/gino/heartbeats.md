@@ -298,3 +298,4 @@
 2026-12-22T11:05Z continuous-role: train-3 steady preparation — no finance-surface movement; migration chain 244/0248; main 9649248bf
 2026-12-22T11:30Z continuous-role: train-3 preparation steady, rotation blocker cleared — no finance-surface movement; migration chain 244/0248; main 9649248bf
 2026-12-22T11:55Z continuous-role: train-3 preparation continuing, scanner-finding lifecycle closure machinery healthy — no finance-surface movement; migration chain 244/0248; main 9649248bf
+2026-12-22T12:15Z continuous-role: steady — rotation intervention converted to standing control w/ continuity-proof binding (hash-exact invariant verification — intervention-to-control institutionalization); no finance-surface movement; migration chain 244/0248; main 9649248bf
