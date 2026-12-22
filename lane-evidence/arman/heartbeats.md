@@ -613,3 +613,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: extraction step-3 gate live-fire proven; CRLF check live in machinery
 - Step-3 notable: the extraction gate actually FIRED and caught dependency entanglement — non-vacuity of the gate proven by live-fire, the exact property this lane demands of every control. H4 discharged. Amendment-8 CRLF check live-applied — F2 blob-bytes doctrine consequence operating in machinery as predicted. Monolith 62% drained, still lane-tooling. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-4 clean; scanMigrationSurface extraction notes measurement-adjacency
+- scanMigrationSurface extraction is measurement-adjacent (migration-surface scanning is certification-path machinery) — this lane's attention elevates accordingly: extraction of measurement-critical paths gets independent spot-verification, not convergence acceptance. Fleet verifications convergent so far; zero adverse signals. Frozen surface unchanged; zero open findings.
