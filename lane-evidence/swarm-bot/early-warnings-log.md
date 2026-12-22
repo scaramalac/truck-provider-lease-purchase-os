@@ -716,3 +716,15 @@
 - WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-22T18:25:32.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-22T18:29:18.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T19:05:49.079Z
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-22T18:41:54.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-22T18:44:44.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 27m, last activity 2026-12-22T18:37:50.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-22T18:43:34.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-22T18:44:48.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
