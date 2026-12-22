@@ -3907,3 +3907,11 @@
 ## 2026-12-22T01:36:40.333Z
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-22T01:15:57.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-22T01:15:28.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T01:42:16.051Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-22T01:21:22.000Z; assignment: Merge-train regression watch
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-22T01:20:41.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T01:20:28.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-22T01:22:02.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
