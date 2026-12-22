@@ -218,3 +218,12 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T13:02:14.462Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-22T12:40:40.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-22T12:39:41.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-22T12:40:47.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-22T12:41:26.000Z; assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-22T12:41:24.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-22T12:40:41.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-22T12:41:31.000Z; assignment: Traceability union repair plus architecture current-state documentation
