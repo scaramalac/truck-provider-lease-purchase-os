@@ -3823,3 +3823,15 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-21T23:44:40.000Z; assignment: V5 conformance review
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-21T23:45:22.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-22T00:12:05.494Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-21T23:51:35.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-21T23:50:06.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-21T23:51:11.000Z; assignment: Merge-train regression watch
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-21T23:50:12.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-21T23:51:15.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-21T23:51:47.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-21T23:51:21.000Z; assignment: Independent wave verification; note stale heavy-green caveat
