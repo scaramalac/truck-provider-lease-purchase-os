@@ -1112,3 +1112,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Closure
 ## 2026-12-22T19:04:10Z — post-terminal watch 56: independent review tasked
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO tasking directive: noe+security-reviewer as independent reviewers of the pluto mainline test-isolation repair. Scale-pressure cycle: measurement-plane cost curve surfaced, degraded method disclosed honestly — even the observatory reports its own degradation (183rd measurement). Drift-watch c241 zero repairs. PAT delta 273 conformant.
+
+## 2026-12-22T19:41:53Z — post-terminal watch 57: timeout-vacuity repaired fail-loud
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCANNER-CRITICAL timeout-vacuity repaired fail-loud: 3 dead detections restored with original firstObserved continuity intact; alva bytes-exact verification plus atlas CONCUR on consumption chain. Scan cost regression disclosed honestly (structural delta-redesign now urgent); arman retro-completeness RESOLVED architecturally. Measurement-plane honesty crisis converted to fail-loud direction (184th measurement). Drift-watch c242 zero repairs. PAT delta 274 conformant.
