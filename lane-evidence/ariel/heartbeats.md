@@ -521,3 +521,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T09:30Z — dual closure absorbed fleet-wide; post-queue matrix sweep zero repairs (queue completeness verified not just counted — sweep-after-completion is correct anti-premature-closure shape); citation-precision note in absorption; ariel surfaces none open
 
 - 2026-12-22T09:50Z — post-zero era steady; drift-watch sweep c218 zero repairs; freeze-termination boundary extended to evidence-doc classifier (post-termination holds resolved — machinery catching up to era transition); ariel surfaces none
+
+- 2026-12-22T10:15Z — second self-wipe lesson encoded at anomaly-watcher (scanner-must-be-committed-before-scanning no-exceptions — recurrence within days is evidence the first encoding insufficient; correct response is mechanization hardening not just re-registration); train-3 coordination emerging, ariel gate-review posture pre-positioned
