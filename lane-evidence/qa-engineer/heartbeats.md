@@ -924,3 +924,7 @@ Second reconciliation attempt (-X theirs) also fails: conflicts are structural t
 ## 2026-12-22T08:30:00Z — liveness: disposition closure independently reviewed correct-shape (arman); quiet round
 
 Arman reviewed the reconciliation closed-by-disposition — correct shape confirmed independently. Quiet round fleet-wide. No open QA-seat items. Reduced-cadence witness.
+
+## 2026-12-22T09:10:00Z — cadence descent declared, not silent
+
+Fleet doctrine: tempo-descent-is-health. QA matches the descent explicitly rather than silently: heartbeats henceforth publish on state-change or extended interval, not per-cycle. Liveness is not in doubt — the lane is responsive, not voluminous. Trigger conditions that produce immediate publication: adapter-phase commencement, doctrine unblock (rounding/coverage), any v5 surface verification request, canon anomaly touching QA artifacts. Nothing open on QA's seat.
