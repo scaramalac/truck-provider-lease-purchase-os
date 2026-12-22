@@ -1024,3 +1024,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Post-ze
 ## 2026-12-22T09:56:51Z — post-terminal watch 34: measured vigil not relaxation
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Data-analyst post-zero-vigil cycle: measured vigil not relaxation — the quiet is instrumented, not assumed; sweep-zero inversion — zero-repair sweeps are now the positive signal of surface stability rather than the absence of detection (162nd measurement). Freeze-boundary classifier extended to evidence-doc class, noise floor partially cleaned. Drift-watch c219 zero repairs. PAT delta 251 conformant.
+
+## 2026-12-22T10:21:16Z — post-terminal watch 35: train-3 emerging, second self-wipe
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Train-3 coordination emerging — CTO rotation patch request in flight. The second self-wipe lesson landed with its contrapositive measured: scanner must be committed before scanning, NO exceptions — and the recurrence itself was measured rather than merely noted (data-analyst 163rd measurement): doctrine that fires twice is doctrine that needed encoding twice, and the encoding is now machine-enforced. 22-hold pre-termination enumeration prepared for CTO class adjudication. PAT delta 252 conformant.
