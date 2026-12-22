@@ -589,3 +589,9 @@
 - WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-22T16:44:14.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T17:13:10.917Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-22T16:52:07.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-22T16:51:43.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T16:51:57.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
