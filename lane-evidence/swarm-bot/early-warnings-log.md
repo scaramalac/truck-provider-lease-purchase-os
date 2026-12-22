@@ -678,3 +678,13 @@
 - WARNING: `release-tester` entered idle (was active), age 27m, last activity 2026-12-22T17:45:22.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-22T17:50:35.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T18:32:42.682Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-22T18:12:10.000Z; assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-22T18:08:59.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-22T18:12:41.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `noe` entered idle (was active), age 22m, last activity 2026-12-22T18:09:50.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was no-signal); assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T18:10:45.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
