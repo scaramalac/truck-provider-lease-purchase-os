@@ -4464,3 +4464,10 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-22T07:12:59.000Z; assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-22T07:38:27.211Z
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-22T07:17:28.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-22T07:16:11.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-22T07:18:08.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-22T07:16:24.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
