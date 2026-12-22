@@ -62,3 +62,8 @@ Scanning every cycle since directive receipt. Detections to date: zero V5/V4 leg
 ## Scope and honesty boundary
 
 Working analysis preparation — not legal advice, not a legal opinion. Additive evidence-only. Zero controlled product/legal surfaces touched in its production. All machinery citations machine-verified during the canon series; verification artifacts in this lane.
+
+## Inventory addendum 2026-12-22 — pre-existing Illinois surface in the corpus
+
+Scan this cycle confirmed: the 49-template corpus already carries `legal-package/documents/illinois-compliance-structural-addendum` (docx + html renditions) with redline machinery (`legal-package/redlines/illinois-compliance-structural-addendum.*-redline.diff`). Provenance: pre-existing corpus content with substantive git history (W4-C5 payment/Indiana control conformance, RR-002/RR-012 independence-facts conformance, RR-004 purchase-credit forfeiture/dollar-exact exit accounting) — NOT the V5/V4 revision set, which has still not arrived. Significance for the analysis: (1) an Illinois-specific structural addendum already exists as a revision target — the V5/V4 documents will likely amend or replace its content rather than create Illinois coverage de novo; (2) redline machinery is already operational for exactly this document class — revision diffs have an established evidence format; (3) the document's history shows prior conformance repair rounds (RR-series) — the revision analysis should read those correction rounds as evidence of which Illinois-specific provisions have already been contested and corrected.
+
