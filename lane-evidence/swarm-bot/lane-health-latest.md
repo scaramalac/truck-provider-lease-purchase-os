@@ -1,6 +1,6 @@
-# SWARM BOT fleet lane health — 2026-12-22T19:44:04.941Z
+# SWARM BOT fleet lane health — 2026-12-22T19:49:48.026Z
 
-Branch: `devin/phase11-ancillary-election-consent` at `2412d655c2bc`. Sessions DB: `C:\Users\scara\AppData\Roaming\devin\cli\sessions.db` (30 fleet sessions).
+Branch: `devin/phase11-ancillary-election-consent` at `fe346adc2a5d`. Sessions DB: `C:\Users\scara\AppData\Roaming\devin\cli\sessions.db` (30 fleet sessions).
 Lane states: **25 active** / **9 idle** / **0 dead** / **1 no-signal**. Idle >20m; dead >120m.
 
 ## Freeze-window compliance
@@ -25,47 +25,47 @@ Lane states: **25 active** / **9 idle** / **0 dead** / **1 no-signal**. Idle >20
 ## Integration commit velocity
 | Window | Commits | Commits/hour | Evidence-only | Validation-surface | Runtime-product | Other/metadata |
 |---|---:|---:|---:|---:|---:|---:|
-| 1h | 18 | 18 | 18 | 0 | 0 | 0 |
-| 6h | 41 | 6.83 | 41 | 0 | 0 | 0 |
-| 24h | 426 | 17.75 | 398 | 3 | 1 | 24 |
+| 1h | 24 | 24 | 24 | 0 | 0 | 0 |
+| 6h | 47 | 7.83 | 47 | 0 | 0 | 0 |
+| 24h | 429 | 17.88 | 401 | 3 | 1 | 24 |
 
 ## Lane health
 | Lane | State | Best age | Session age | Last activity | Source | Session | Assignment |
 |---|---|---:|---:|---|---|---|---|
-| alva | active | 0m | 0m | 2026-12-22T19:43:23.000Z | sessions-db | spot-expansion | CI-truth matrix/pin procedure verification |
-| angel | active | 17m | 17m | 2026-12-22T19:26:56.000Z | sessions-db | mildly-darkness | CI-truth corroboration |
-| anomaly-watcher | active | 13m | 13m | 2026-12-22T19:30:08.000Z | sessions-db | platinum-dedication | Continuous drift/integrity/freeze-window monitoring |
-| ariel | active | 2m | 2m | 2026-12-22T19:41:49.000Z | sessions-db | round-scabiosa | — |
-| arman | active | 13m | 13m | 2026-12-22T19:30:16.000Z | sessions-db | lovely-fruitadens | — |
-| arsen | active (expected-idle) | 13m | 13m | 2026-12-22T19:30:28.000Z | sessions-db | cyan-check | Migration reprovision doctrine empirical support; await next assignment |
-| atlas | active | 18m | 18m | 2026-12-22T19:25:16.000Z | sessions-db | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun |
-| avatar | active | 1m | 1m | 2026-12-22T19:43:00.000Z | sessions-db | young-peace | Merge-train regression watch |
-| ci-doctor | active | 5m | 5m | 2026-12-22T19:38:14.000Z | sessions-db | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine |
-| code-health | active | 1m | 1m | 2026-12-22T19:42:47.000Z | sessions-db | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review |
-| code-reaper | active | 17m | 17m | 2026-12-22T19:27:03.000Z | sessions-db | adjoining-fanatic | — |
-| compliance | active | 10m | 10m | 2026-12-22T19:33:14.000Z | sessions-db | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration |
-| cto | idle | 21m | n/a | 2026-12-22T19:22:46.000Z | evidence-commit | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization |
-| dana | active | 19m | 19m | 2026-12-22T19:24:17.000Z | sessions-db | silk-field | — |
-| data-analyst | idle | 20m | 20m | 2026-12-22T19:23:44.000Z | sessions-db | oasis-petunia | CO baseline/provisional report corrections |
-| devin-coach | active | 11m | 11m | 2026-12-22T19:32:07.000Z | sessions-db | uttermost-sail | — |
-| gino | active | 11m | 11m | 2026-12-22T19:32:10.000Z | sessions-db | showy-viola | Probe-matrix/stem-identity corroboration |
-| latency-optimizer | active | 15m | 15m | 2026-12-22T19:28:40.000Z | sessions-db | precious-durian | Index-gap and CI runtime analysis, design first |
-| metric | idle | 21m | 22m | 2026-12-22T19:22:46.000Z | evidence-commit | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs |
-| noe | idle | 1h 34m | n/a | 2026-12-22T18:09:50.000Z | evidence-commit | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking |
-| pablo | idle | 21m | 21m | 2026-12-22T19:22:47.000Z | sessions-db | repeated-petalite | — |
-| pat | active | 15m | 15m | 2026-12-22T19:28:24.000Z | sessions-db | foremost-balance | V5 conformance review |
-| pluto | idle | 21m | n/a | 2026-12-22T19:22:46.000Z | evidence-commit | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 |
-| pr-shepherd | active | 0m | 0m | 2026-12-22T19:43:34.000Z | sessions-db | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes |
-| product-engineer | active (expected-idle) | 0m | 0m | 2026-12-22T19:43:59.000Z | sessions-db | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work |
-| qa-engineer | idle (expected-idle) | 22m | 22m | 2026-12-22T19:21:25.000Z | sessions-db | tarry-whip | Seed/V5 fixture validation complete; await next assignment |
-| release-tester | active | 10m | 10m | 2026-12-22T19:33:29.000Z | sessions-db | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` |
-| rob | active | 16m | 16m | 2026-12-22T19:27:25.000Z | sessions-db | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path |
-| security-reviewer | idle | 21m | n/a | 2026-12-22T19:22:46.000Z | evidence-commit | cloud/evidence-only | Security review/verdict relay |
-| software-factory | active | 15m | 15m | 2026-12-22T19:28:28.000Z | sessions-db | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first |
-| space | active | 8m | 8m | 2026-12-22T19:35:17.000Z | sessions-db | vanilla-router | — |
-| swarm-bot | active | 0m | 2m | 2026-12-22T19:44:04.941Z | monitor-process | tested-fernleaf | Fleet health/lane activity monitoring |
-| technical-writer | idle | 21m | 22m | 2026-12-22T19:22:46.000Z | evidence-commit | achieved-apple | Traceability union repair plus architecture current-state documentation |
+| alva | active | 1m | 1m | 2026-12-22T19:48:04.000Z | sessions-db | spot-expansion | CI-truth matrix/pin procedure verification |
+| angel | active | 0m | 0m | 2026-12-22T19:49:41.000Z | sessions-db | mildly-darkness | CI-truth corroboration |
+| anomaly-watcher | active | 19m | 19m | 2026-12-22T19:30:08.000Z | sessions-db | platinum-dedication | Continuous drift/integrity/freeze-window monitoring |
+| ariel | active | 7m | 7m | 2026-12-22T19:41:49.000Z | sessions-db | round-scabiosa | — |
+| arman | active | 19m | 19m | 2026-12-22T19:30:16.000Z | sessions-db | lovely-fruitadens | — |
+| arsen | active (expected-idle) | 19m | 19m | 2026-12-22T19:30:28.000Z | sessions-db | cyan-check | Migration reprovision doctrine empirical support; await next assignment |
+| atlas | active | 0m | 0m | 2026-12-22T19:49:48.026Z | sessions-db | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun |
+| avatar | active | 6m | 6m | 2026-12-22T19:43:00.000Z | sessions-db | young-peace | Merge-train regression watch |
+| ci-doctor | active | 11m | 11m | 2026-12-22T19:38:14.000Z | sessions-db | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine |
+| code-health | active | 7m | 7m | 2026-12-22T19:42:47.000Z | sessions-db | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review |
+| code-reaper | active | 0m | 0m | 2026-12-22T19:49:28.000Z | sessions-db | adjoining-fanatic | — |
+| compliance | active | 16m | 16m | 2026-12-22T19:33:14.000Z | sessions-db | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration |
+| cto | idle | 27m | n/a | 2026-12-22T19:22:46.000Z | evidence-commit | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization |
+| dana | active | 0m | 0m | 2026-12-22T19:49:43.000Z | sessions-db | silk-field | — |
+| data-analyst | active | 1m | 1m | 2026-12-22T19:48:28.000Z | sessions-db | oasis-petunia | CO baseline/provisional report corrections |
+| devin-coach | active | 17m | 17m | 2026-12-22T19:32:07.000Z | sessions-db | uttermost-sail | — |
+| gino | active | 17m | 17m | 2026-12-22T19:32:10.000Z | sessions-db | showy-viola | Probe-matrix/stem-identity corroboration |
+| latency-optimizer | idle | 21m | 21m | 2026-12-22T19:28:40.000Z | sessions-db | precious-durian | Index-gap and CI runtime analysis, design first |
+| metric | active | 3m | 3m | 2026-12-22T19:46:26.000Z | sessions-db | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs |
+| noe | idle | 1h 39m | n/a | 2026-12-22T18:09:50.000Z | evidence-commit | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking |
+| pablo | active | 3m | 3m | 2026-12-22T19:46:26.000Z | sessions-db | repeated-petalite | — |
+| pat | idle | 21m | 21m | 2026-12-22T19:28:24.000Z | sessions-db | foremost-balance | V5 conformance review |
+| pluto | idle | 27m | n/a | 2026-12-22T19:22:46.000Z | evidence-commit | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 |
+| pr-shepherd | active | 6m | 6m | 2026-12-22T19:43:34.000Z | sessions-db | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes |
+| product-engineer | active (expected-idle) | 2m | 2m | 2026-12-22T19:47:34.000Z | sessions-db | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work |
+| qa-engineer | active (expected-idle) | 3m | 3m | 2026-12-22T19:46:09.000Z | sessions-db | tarry-whip | Seed/V5 fixture validation complete; await next assignment |
+| release-tester | active | 16m | 16m | 2026-12-22T19:33:29.000Z | sessions-db | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` |
+| rob | idle | 22m | 22m | 2026-12-22T19:27:25.000Z | sessions-db | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path |
+| security-reviewer | idle | 27m | n/a | 2026-12-22T19:22:46.000Z | evidence-commit | cloud/evidence-only | Security review/verdict relay |
+| software-factory | idle | 21m | 21m | 2026-12-22T19:28:28.000Z | sessions-db | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first |
+| space | active | 14m | 14m | 2026-12-22T19:35:17.000Z | sessions-db | vanilla-router | — |
+| swarm-bot | active | 0m | 8m | 2026-12-22T19:49:48.026Z | monitor-process | tested-fernleaf | Fleet health/lane activity monitoring |
+| technical-writer | active | 2m | 2m | 2026-12-22T19:47:06.000Z | sessions-db | achieved-apple | Traceability union repair plus architecture current-state documentation |
 | transport-primary | no-signal | 5d | n/a | — | — | cloud/evidence-only | — |
-| viktor | active | 15m | 15m | 2026-12-22T19:28:51.000Z | sessions-db | deeply-mantis | Independent wave verification; note stale heavy-green caveat |
+| viktor | idle | 20m | 20m | 2026-12-22T19:28:51.000Z | sessions-db | deeply-mantis | Independent wave verification; note stale heavy-green caveat |
 
 Method: sessions.db `sessions.last_activity_at` is the primary local liveness signal (`live_row_times` is available behind `--live-rows` but is intentionally not scanned every cycle because it is unindexed and host-expensive); lane-evidence commits/heartbeats are canon cross-checks and the only signal for cloud lanes. `last-activity` in JSON is the best observed signal, with per-source timestamps retained separately.

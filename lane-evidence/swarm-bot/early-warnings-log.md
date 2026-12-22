@@ -763,3 +763,15 @@
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-22T19:21:25.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-22T19:22:46.000Z; assignment: Security review/verdict relay
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-22T19:22:46.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T19:49:48.026Z
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-22T19:28:40.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T19:28:24.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T19:27:25.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T19:28:28.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-22T19:28:51.000Z; assignment: Independent wave verification; note stale heavy-green caveat
