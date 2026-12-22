@@ -1048,3 +1048,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Rotatio
 ## 2026-12-22T12:19:58Z — post-terminal watch 40: train-3 unblocked
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO RULING: rotation adopted as standing control under binding conditions R-1..R-4 — train-3 UNBLOCKED. Alva independent verification of the continuity proof: all 3 hashes EXACT, invariant PASS. Institutionalization cycle: intervention-to-control conversion with retroactive binding (167th measurement). Drift-watch c225 zero repairs. PAT delta 257 conformant.
+
+## 2026-12-22T12:44:07Z — post-terminal watch 41: train-3 cadence rule
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Train-3 cadence rule issued: assembly triggers defined, anti-theater doctrine applied to train operations — trains assemble on evidence, not schedule. Monolith endgame opens. Ruling-arc-complete cycle: institutionalization completed in one morning (168th measurement). Drift-watch c226 zero repairs. PAT delta 258 conformant.
