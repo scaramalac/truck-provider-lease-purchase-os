@@ -834,6 +834,7 @@ scanHeadShaCache = tips.integration;
 prepareTipReuse(tips);
 console.error('[phase] reuse', ((Date.now()-started)/1000).toFixed(1)+'s');
 const branchTips = scanBranchIntegrity(tips, {
+  integrationBranch,
   commitParents,
   commitTimeSeconds,
   diffFileListBetween,

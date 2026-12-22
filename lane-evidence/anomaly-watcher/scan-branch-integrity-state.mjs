@@ -1,5 +1,6 @@
 export function scanBranchIntegrity(tips, context) {
   const {
+    integrationBranch,
     commitParents,
     commitTimeSeconds,
     diffFileListBetween,
