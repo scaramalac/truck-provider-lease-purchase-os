@@ -3848,3 +3848,9 @@
 
 ## 2026-12-22T00:22:49.304Z
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-22T00:28:39.401Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-22T00:05:53.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-22T00:06:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-22T00:07:29.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-22T00:08:14.000Z; assignment: V5 conformance review
