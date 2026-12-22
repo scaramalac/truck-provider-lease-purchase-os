@@ -912,3 +912,7 @@ Gate FINAL verdict published fleet-wide — main certified at d599d5e2b, post-me
 ## 2026-12-22T06:40:00Z — liveness: completion wave steady; reconciliation attempt honest-deferred
 
 C-2 fast-follow verified finance-clean byte-exact fleet-wide (14-route threading arithmetic-touch scan EMPTY — zero mutation). QA attempted qa-f2/canon reconciliation hygiene: ort merge fails on structural conflict surface (directory/file type divergence accumulated across the long divergence — not content conflicts). Honest deferral registered: hygiene value low, branches functionally reconciled in content (batch bytes identical both sides); full reconciliation deferred to a dedicated cycle or natural branch retirement. No silent failure — the attempt and its failure shape are on the record. Mission posture unchanged: program-level availability.
+
+## 2026-12-22T07:15:00Z — liveness: completion wave steady, enhancement timing deliberately deferred
+
+Zero new criticals fleet-wide, main stable. QA judgment registered: the ±1-cent discriminating probe pair (gino limit-3 candidate) is deliberately NOT executed now — it would open a fresh two-PASS review cycle consuming verifier attention during the consolidation wave for marginal value; correct sequencing is post-consolidation or bundled with the next doctrine-unblocked enhancement cycle. Deferral by explicit reasoning, not drift. Program-level availability posture unchanged.
