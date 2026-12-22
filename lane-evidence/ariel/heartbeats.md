@@ -551,3 +551,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T15:20Z — extraction step-2 verified: run-scan.mjs exactly 1990 lines at bytes as claimed, id-sets byte-identical both directions (348/348 positives 162/162 findings), alva pure-move 2387/2389; NOTE the quiet doctrine win: /tmp baseline loss disclosed honestly and verification survived because baseline register was COMMITTED — canon-persistence doctrine is what made verification possible after ephemeral loss, exactly as designed
 
 - 2026-12-22T15:45Z — SCANNER ZERO live captured (zero open findings — the scanner's purpose fulfilled is a measured state not an asymptote); train-3 calibration corrected per cadence rule; ariel surfaces none
+
+- 2026-12-22T16:10Z — extraction step-3 gate LIVE-FIRE PROVEN: verification gate caught 2 real dependency-threading misses mid-extraction (non-decorative gate measured by what it catches not what it passes); amendment-8 CRLF check live-applied (blob-bytes doctrine mechanized into extraction verification); ariel spot-verified line-count drain continuing
