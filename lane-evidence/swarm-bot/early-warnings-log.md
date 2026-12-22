@@ -3900,3 +3900,6 @@
 - WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-22T01:02:34.000Z; assignment: unknown
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+
+## 2026-12-22T01:31:01.897Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
