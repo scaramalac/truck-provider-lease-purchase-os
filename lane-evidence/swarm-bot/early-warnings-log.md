@@ -194,3 +194,13 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-22T12:17:10.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T12:46:03.820Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-22T12:22:56.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-22T12:23:19.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T12:23:44.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T12:23:34.000Z; assignment: Independent wave verification; note stale heavy-green caveat
