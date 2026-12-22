@@ -554,3 +554,6 @@
 ## 2026-12-22T16:36:00.624Z
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-22T16:41:13.049Z
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-22T16:20:13.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
