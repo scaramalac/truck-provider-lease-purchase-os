@@ -310,3 +310,4 @@
 - 20:10Z structural delta-incremental repair (cost/vacuity treadmill broken at root); gate-C matrix re-pin RATIFIED teeth intact. No metric routing. Lane idle-correct.
 - 20:34Z delta-incremental verified — cost 1054s->438s byte-confirmed coverage identical, cadence-overflow resolved. No metric routing. Lane idle-correct.
 - 20:57Z warm-scan gains verified, CR extinction scoped precise, train-3 near. No metric routing. Lane idle-correct.
+- 21:21Z all 9 hard-freeze holds discharged; 22-hold adjudication filed; train-3 window inside 90min. No metric routing. Lane idle-correct.
