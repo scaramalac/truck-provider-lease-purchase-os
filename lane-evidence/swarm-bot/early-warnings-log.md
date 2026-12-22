@@ -4692,3 +4692,13 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T09:48:31.983Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-22T09:26:01.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-22T09:26:12.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-22T09:26:39.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-22T09:26:41.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-22T09:25:47.000Z; assignment: CO baseline/provisional report corrections
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-22T09:26:46.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
