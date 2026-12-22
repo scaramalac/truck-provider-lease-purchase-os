@@ -645,3 +645,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: CR extinction scope precision correct — working-tree vs canon-byte distinction held
 - Code-health's scope precision is exactly the F2 distinction: extinction claimed only for working-tree, canon-byte CR (212+ verified) remains live target — no overclaiming, the blob-vs-tree boundary held in the closure language itself. Cost repair verified both-directions. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: warm-scan compounding, train-3 near — gate-review posture armed
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
