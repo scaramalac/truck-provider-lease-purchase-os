@@ -586,3 +586,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: train-3 unblocked, anti-theater cadence doctrine applied to trains
 - Frozen surface unchanged; zero adversarial surface; zero open findings. Armed for train-3 step-5 review duties as assembly proceeds.
+
+## 2026-12-22 — vigil steady: train-3 imminent under cadence rule
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
