@@ -4430,3 +4430,37 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T06:49:54.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T06:49:37.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T07:17:33.995Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-22T06:56:16.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-22T06:55:46.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-22T06:56:41.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-22T06:56:43.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T07:22:41.612Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-22T07:02:10.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-22T07:02:36.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-22T07:27:51.954Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-22T07:05:38.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-22T07:06:01.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T07:06:27.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-22T07:05:52.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-22T07:33:00.657Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-22T07:12:59.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
