@@ -306,3 +306,4 @@
 - 18:23Z closure-inflation era — matrix nondeterminism observation (verdict flip unchanged bytes), census-not-closure holds. No metric routing. Lane idle-correct.
 - 18:49Z census-not-closure holds — CTO tasking independent reviewers for pluto test-isolation repair; scale-pressure cost curve surfaced. No metric routing. Lane idle-correct.
 - 19:20Z SCANNER-CRITICAL repair — timeout-vacuity silently killing post-window batch detections, repaired loud-errors. No metric routing. Lane idle-correct.
+- 19:45Z timeout-vacuity fail-loud verified fleet-wide; CRLF rot corrective swept closed; retro-completeness resolved architecturally. No metric routing. Lane idle-correct.
