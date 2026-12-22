@@ -3988,3 +3988,18 @@
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-22T02:06:30.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-22T02:06:48.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T02:34:56.123Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 24m, last activity 2026-12-22T02:09:59.000Z; assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-22T02:12:17.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-22T02:12:13.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 25m, last activity 2026-12-22T02:09:47.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 25m, last activity 2026-12-22T02:09:38.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-22T02:11:05.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-22T02:10:18.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
