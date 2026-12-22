@@ -618,3 +618,11 @@
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-22T17:08:31.000Z; assignment: unknown
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-22T17:08:47.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-22T17:09:21.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-22T17:34:48.276Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-22T17:12:03.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T17:12:45.000Z; assignment: Independent wave verification; note stale heavy-green caveat
