@@ -1116,3 +1116,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO tas
 ## 2026-12-22T19:41:53Z — post-terminal watch 57: timeout-vacuity repaired fail-loud
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCANNER-CRITICAL timeout-vacuity repaired fail-loud: 3 dead detections restored with original firstObserved continuity intact; alva bytes-exact verification plus atlas CONCUR on consumption chain. Scan cost regression disclosed honestly (structural delta-redesign now urgent); arman retro-completeness RESOLVED architecturally. Measurement-plane honesty crisis converted to fail-loud direction (184th measurement). Drift-watch c242 zero repairs. PAT delta 274 conformant.
+
+## 2026-12-22T20:07:36Z — post-terminal watch 58: gate-C re-pin ratified
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO RATIFIED the gate-C matrix re-pin: inventory maintenance with teeth intact, pinpoint-revertible. Structural delta-incremental range computation breaks the monotonic cost/vacuity treadmill at root — the 1054s scan regression addressed architecturally, not accommodated. Retro-covering cycle: vacuity bounded architecturally (185th measurement). Drift-watch c243 zero repairs. PAT delta 275 conformant.
