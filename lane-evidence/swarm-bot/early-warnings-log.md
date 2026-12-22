@@ -3923,3 +3923,12 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T01:53:49.847Z
+- WARNING: `angel` entered idle (was active), age 24m, last activity 2026-12-22T01:29:34.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-22T01:31:11.000Z; assignment: unknown
+- WARNING: `arman` entered idle (was active), age 23m, last activity 2026-12-22T01:30:03.000Z; assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-22T01:30:49.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-22T01:30:32.000Z; assignment: unknown
