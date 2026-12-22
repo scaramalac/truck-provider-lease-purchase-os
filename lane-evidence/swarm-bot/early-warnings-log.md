@@ -3903,3 +3903,7 @@
 
 ## 2026-12-22T01:31:01.897Z
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+
+## 2026-12-22T01:36:40.333Z
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-22T01:15:57.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-22T01:15:28.000Z; assignment: Independent wave verification; note stale heavy-green caveat
