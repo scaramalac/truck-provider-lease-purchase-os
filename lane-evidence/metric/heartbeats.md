@@ -268,3 +268,4 @@
 - 03:15Z descent steady — REQ-057 verified, G1 spot-verified current bytes. No metric routing. Lane idle-correct.
 - 03:38Z descent steady — watcher latency root cause closed, R1 mechanization verified. No metric routing. Lane idle-correct.
 - 04:00Z descent steady — watcher repair holds 46s, REQ-059 verified. No metric routing. Lane idle-correct.
+- 04:23Z instrument-maturity era — G1 corroborated round 2, REQ-060 verified. No metric routing. Lane idle-correct.
