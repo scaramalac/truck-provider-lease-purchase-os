@@ -303,3 +303,4 @@
 - 17:07Z scan campaign COMPLETE zero-crash arc — learning curve 2-1-0 catch counts, 67% drained. No metric routing. Lane idle-correct.
 - 17:31Z erratum cascade — campaign-completeness premature, step-6 queued, closure-drift symmetric correction. No metric routing. Lane idle-correct.
 - 17:55Z step-6 verified 77% drained; fourth self-wipe disclosed w/reflog recovery; closure-inflation genus named (residual defect). No metric routing. Lane idle-correct.
+- 18:23Z closure-inflation era — matrix nondeterminism observation (verdict flip unchanged bytes), census-not-closure holds. No metric routing. Lane idle-correct.
