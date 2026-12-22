@@ -539,3 +539,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — vigil steady: count-class genus analysis landed fleet-wide, E2ECOUNT-R1 convergent
 - Inflating-direction asymmetry now measured and named as genus by data-analyst — the taxonomy evolution completing: instance → direction → genus. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: phase13 paper pre-staging; ARMED ITEM registered — CR normalization implementation
+- CR normalization implementation design pre-staged with provenance-clearance audited — F2 blob-bytes doctrine consequence propagating into tooling design exactly as the doctrine predicted. ARMED: when implementation lands it gets adversarial review at the mutation-safety axis — normalization tooling mutates bytes across the tree, so provenance-clearance (what is blob-pinned vs working-tree) is the decisive correctness axis, and any normalization of certified/evidence surfaces must never touch pinned bytes. Phase13 topology/secrets/promotion drafts are paper-only, no adversarial surface yet. Frozen surface unchanged; zero open findings.
