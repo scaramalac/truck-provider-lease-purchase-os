@@ -3947,3 +3947,10 @@
 - WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-22T01:44:29.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-22T01:44:19.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-22T02:10:59.145Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-22T01:49:37.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
