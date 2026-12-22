@@ -285,3 +285,11 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T13:45:12.155Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-22T13:22:42.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-22T13:22:47.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
