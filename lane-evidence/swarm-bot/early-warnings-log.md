@@ -818,3 +818,6 @@
 
 ## 2026-12-22T20:32:50.832Z
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-22T20:38:08.928Z
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T20:17:01.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
