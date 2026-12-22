@@ -1,0 +1,34 @@
+{
+ "schema": "data-analyst/postpin-evidence-size-scan-observation/v1",
+ "generatedAtUtc": "2026-12-22T13:39Z",
+ "canonPin": "cbb24a3e1f89c3fa66b6f015b108c44ee1a416f8",
+ "scanner": {
+  "path": "scripts/evidence-artifact-size-scan.ts",
+  "sha256AtPin": "8f32b46c2782c6dff657fa0bffa5e412d4506d4a0190ca34ce0911430fe38f07",
+  "policyLimitBytes": 500000
+ },
+ "method": "exact-tree reproduction of scanner semantics at the analysis pin with grandfather entries parsed from scanner bytes at pin (authority-pinning doctrine self-applied).",
+ "currentState": "fail",
+ "findings": [
+  {
+   "file": "lane-evidence/anomaly-watcher/run-scan.mjs",
+   "sizeBytes": 574896,
+   "sha256": "10e328940ed378eb083310ae8e60e532bfeecf143718494e5948335536c2cd1f",
+   "gitBlobSha1": "699cdadd9fca4d8d8d73bbfb8b0abd864b00e930",
+   "reason": "oversize-raw-evidence",
+   "contentClass": "text",
+   "grandfathered": false
+  }
+ ],
+ "grandfatheredArtifactsVerifiedExact": [
+  "docs/evidence/gate-c-final-zero-count-scan.json",
+  "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+  "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json",
+  "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md",
+  "lane-evidence/release-tester/api-evidence/runs-branch-page1.json",
+  "lane-evidence/release-tester/api-evidence/runs-branch-page2.json",
+  "lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json",
+  "lane-evidence/security-reviewer/run2-freeze-package-9c1b812d/ci-gate-evidence.json"
+ ],
+ "grandfatheredEntryCount": 8
+}
