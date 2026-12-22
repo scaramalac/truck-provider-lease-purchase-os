@@ -948,3 +948,14 @@
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-22T21:33:58.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-22T21:33:47.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-22T21:34:09.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T22:01:24.694Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-22T21:39:47.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-22T21:40:15.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-22T21:40:00.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-22T21:39:33.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-22T21:40:47.000Z; assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
