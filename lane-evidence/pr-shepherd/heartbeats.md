@@ -1088,3 +1088,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Extract
 ## 2026-12-22T16:20:07Z — post-terminal watch 50: gate non-vacuity proven
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Extraction step 4 VERIFIED: migration surface scanning extracted byte-identical, monolith 66% drained. The gate caught a builtin-import blind spot and the analysis itself was extended to cover imports — catches improve the instrument. Gate live-fire cycle: non-vacuity proven by real catches, oracle coverage consumed (177th measurement). Drift-watch c235 zero repairs. PAT delta 267 conformant.
+
+## 2026-12-22T16:44:09Z — post-terminal watch 51: last scan extracted
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Extraction step 5 in flight: scanGrandfatheredArtifacts — the last scan function leaving the monolith. Step-4 alva-verified pure-move 195/200 with instrument self-improvement noted. Catch-driven-improvement cycle: detection-repair compounds, catch points migrate mid-campaign (178th measurement). Drift-watch c236 zero repairs. PAT delta 268 conformant.
