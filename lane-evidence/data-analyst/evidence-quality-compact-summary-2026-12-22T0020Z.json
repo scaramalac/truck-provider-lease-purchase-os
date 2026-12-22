@@ -1,0 +1,164 @@
+{
+ "schema": "data-analyst/evidence-quality-compact-summary/v3-series",
+ "generatedAtUtc": "2026-12-22T00:20Z",
+ "ref": "832b248e3bc25cb6ff719e887e93698630580821",
+ "since": "2026-12-21T00:20:26Z",
+ "method": {
+  "unit": "unique added lane-evidence file in reachable git history during rolling window, exact blob content read at analysis ref when present (series-continuity instrument, batch cat-file fast derivation)",
+  "scoreDimensions": [
+   "exactness(file:line or SHA/hash)",
+   "mechanical reproducibility",
+   "provenance/chronology",
+   "verdict/control result"
+  ],
+  "tiers": {
+   "A": "score >= 3",
+   "B": "score = 2",
+   "C": "score = 1",
+   "D": "score = 0"
+  },
+  "limit": "mechanical density heuristic only; instrument-relative per key-collision disclosure 2026-12-20T2000Z cycle"
+ },
+ "totals": {
+  "files": 1150,
+  "byClass": {
+   "tier-a-high-mechanical-density": 953,
+   "operational-heartbeat": 57,
+   "tier-b-anchored-or-reproducible": 107,
+   "tier-c-single-anchor": 31,
+   "missing-at-pin": 2
+  },
+  "byLane": {
+   "alva": 26,
+   "angel": 10,
+   "anomaly-watcher": 387,
+   "ariel": 10,
+   "arman": 19,
+   "arsen": 55,
+   "atlas": 16,
+   "avatar": 2,
+   "ci-doctor": 5,
+   "code-health": 4,
+   "cto": 45,
+   "dana": 53,
+   "data-analyst": 322,
+   "devin-coach": 2,
+   "gino": 6,
+   "noe": 3,
+   "pat": 52,
+   "pluto": 2,
+   "product-engineer": 1,
+   "qa-engineer": 16,
+   "release-tester": 3,
+   "security-reviewer": 1,
+   "technical-writer": 54,
+   "viktor": 56
+  },
+  "bySignal": {
+   "command-query-output-vocabulary": 1014,
+   "verdict-or-control-result": 900,
+   "provenance-or-chronology": 976,
+   "exact-sha-or-hash-token": 626
+  }
+ },
+ "byLaneClass": {
+  "alva": {
+   "tier-a-high-mechanical-density": 24,
+   "operational-heartbeat": 2
+  },
+  "angel": {
+   "tier-b-anchored-or-reproducible": 1,
+   "tier-a-high-mechanical-density": 9
+  },
+  "anomaly-watcher": {
+   "tier-a-high-mechanical-density": 342,
+   "tier-b-anchored-or-reproducible": 42,
+   "tier-c-single-anchor": 3
+  },
+  "ariel": {
+   "tier-a-high-mechanical-density": 10
+  },
+  "arman": {
+   "tier-a-high-mechanical-density": 19
+  },
+  "arsen": {
+   "operational-heartbeat": 54,
+   "tier-a-high-mechanical-density": 1
+  },
+  "atlas": {
+   "tier-a-high-mechanical-density": 15,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "avatar": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "ci-doctor": {
+   "tier-a-high-mechanical-density": 5
+  },
+  "code-health": {
+   "tier-a-high-mechanical-density": 3,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "cto": {
+   "tier-a-high-mechanical-density": 38,
+   "missing-at-pin": 1,
+   "tier-b-anchored-or-reproducible": 6
+  },
+  "dana": {
+   "tier-a-high-mechanical-density": 53
+  },
+  "data-analyst": {
+   "tier-a-high-mechanical-density": 312,
+   "tier-b-anchored-or-reproducible": 10
+  },
+  "devin-coach": {
+   "missing-at-pin": 1,
+   "tier-a-high-mechanical-density": 1
+  },
+  "gino": {
+   "tier-a-high-mechanical-density": 6
+  },
+  "noe": {
+   "tier-a-high-mechanical-density": 3
+  },
+  "pat": {
+   "tier-b-anchored-or-reproducible": 18,
+   "tier-a-high-mechanical-density": 15,
+   "tier-c-single-anchor": 19
+  },
+  "pluto": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "product-engineer": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "qa-engineer": {
+   "tier-a-high-mechanical-density": 15,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "release-tester": {
+   "tier-a-high-mechanical-density": 3
+  },
+  "security-reviewer": {
+   "operational-heartbeat": 1
+  },
+  "technical-writer": {
+   "tier-a-high-mechanical-density": 54
+  },
+  "viktor": {
+   "tier-a-high-mechanical-density": 20,
+   "tier-b-anchored-or-reproducible": 27,
+   "tier-c-single-anchor": 9
+  }
+ },
+ "qualityFlags": {
+  "filesWithActualCarriageReturnBytes": 54,
+  "textFilesWithActualCarriageReturnBytes": 54,
+  "filesWithMovingReferenceTerms": 244
+ },
+ "oversizeArtifacts": [],
+ "carriageReturn": {
+  "textFilesWithCrBytes": 54,
+  "binaryOrCompressedWithCrBytes": 0
+ }
+}
