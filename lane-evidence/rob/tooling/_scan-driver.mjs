@@ -7,7 +7,12 @@ import path from 'node:path';
 const REPO = 'C:/Users/scara/lane-work/rob';
 const TIP = process.argv[2] || 'a48b6cf49c8a0ad52cdc0c0e3fefba3caf42f71e';
 const BASELINE = 'e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9';
-const GIT = 'C:/Users/scara/AppData/Local/Temp/mingit/cmd/git.exe';
+const GIT_CANDIDATES = [
+  'C:/Users/scara/AppData/Local/Temp/mingit/cmd/git.exe',
+  'C:/Program Files/Git/cmd/git.exe',
+  'git',
+];
+const GIT = GIT_CANDIDATES.find(g => g === 'git' || fs.existsSync(g));
 const SCANNER_FILES = [
   'scripts/gate-c-evidence-scan.ts',
   'scripts/gate-c-evidence-registry.ts',
