@@ -46,3 +46,13 @@ All results on the verify database `lease_purchase_os_pe_verify` (244+ migration
 
 - No landing without migration-steward coordination (lane migrations 0249/0250/0251 pending review), authorization confirmation, and two PASS reviews per matrix v4.
 - Primary dev database remains untouched; verify-database-only execution throughout.
+
+## Migration-steward inventory (lane migrations requiring coordinated review)
+
+| Migration | Purpose | Verify-DB state |
+|---|---|---|
+| `0249_reference_only_legal_manifest_eligibility.sql` | extends `electronic_signature_eligibility` vocabulary with `reference_only_nonoperative` for TP-LP-010 reference-material inclusion | applied, alignment clean |
+| `0250_canonical_acquisition_evidence.sql` | canonical acquisition-cost/markup evidence columns on transaction inputs; walk-away purchase-economics coercion removed | applied, alignment clean |
+| `0251_financing_election_matrix_artifacts.sql` | H-0 artifact tables: `contractor_financing_election_artifacts` (append-only, supersession lineage, exactly-one-active-chain-tip index, contractor-write RLS) + `transaction_related_party_matrix_artifacts` (immutable versions, canonical hash, execution-blocking flag, system-write RLS); privilege-policy registration included | applied, alignment clean, privilege governance passing |
+
+All three follow established append-only trigger + RLS + privilege-policy registration conventions. No destructive operations; additive-only schema evolution. Typecheck final verification in progress — single-process clean run after memory-contention diagnosis (multiple concurrent typechecks were competing; killed duplicates).
