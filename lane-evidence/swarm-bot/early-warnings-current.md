@@ -1,17 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-22T09:37:55.975Z)
+# SWARM BOT early warnings — current (2026-12-22T09:43:04.636Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **24**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **24**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-22T09:15:54.000Z |
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-22T09:16:09.000Z |
-| warning | cto | idle | 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T08:43:56.000Z |
-| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-22T09:16:01.000Z |
-| critical | noe | dead | 12h 39m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 11h 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-22T09:21:01.000Z |
+| info | arsen | idle | 23m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-22T09:19:38.000Z |
+| warning | cto | idle | 59m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T08:43:56.000Z |
+| critical | noe | dead | 12h 45m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 11h 55m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-22T09:16:01.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

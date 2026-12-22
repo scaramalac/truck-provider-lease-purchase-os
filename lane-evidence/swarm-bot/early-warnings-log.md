@@ -4684,3 +4684,11 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T09:16:01.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T09:43:04.636Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-22T09:21:01.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-22T09:19:38.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
