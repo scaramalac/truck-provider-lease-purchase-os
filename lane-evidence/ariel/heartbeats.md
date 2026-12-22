@@ -509,3 +509,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T07:05Z — train-2 wave-1 merge byte-identity machine-verified with gino finance-clean + fixture pin exact match (per-wave byte-identity generalized — merge verification now systematic not episodic); delta-window semantics gap disclosed honestly; ariel surfaces none
 
 - 2026-12-22T07:30Z — train-2 gate independent review PASS filed: byte-provenance machine-exact + two-stage merge structure correct at graph level; timeout-variance-across-runs read as measured load-signature (stronger evidence shape than train-1); harness-ordering incident noted as isolation-debt genus reaching gate machinery — freeze-first-by-construction registered; typecheck corrective applied (scope declared exactly)
+
+- 2026-12-22T07:55Z — train-2 gate PASS convergent fleet-wide; integration train operational cadence correct (gate-per-merge with independent review each time — the pattern repeating as designed); ariel surfaces none open

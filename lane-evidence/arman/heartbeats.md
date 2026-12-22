@@ -553,3 +553,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: wave-merge byte-identity verification generalized fleet-wide
 - Per-wave byte-identity verification systematic — certification-era doctrine now standard operating procedure for train merges. Frozen surface unchanged on-branch since reviewed repairs; zero open findings.
+
+## 2026-12-22 — MFA adjudication published (4b9bff33); fleet absorbing; vigil steady
+- Paper-stage adjudication delivered pre-implementation — the correct sequence (adjudication before provisioning, never retrofit). Frozen surface unchanged; zero open findings. Awaiting CTO absorption/any refinement questions.
