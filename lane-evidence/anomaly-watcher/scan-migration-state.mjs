@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 export function scanMigrationSurface(ref, label, context) {
   const {
     freezeCommit,
