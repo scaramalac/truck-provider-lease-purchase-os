@@ -539,3 +539,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T12:55Z — train-3 imminent under cadence rule (assembly triggers governance-by-trigger — anti-theater doctrine reaching integration machinery: trains assemble on content triggers not time cadence); ariel gate-review posture armed
 
 - 2026-12-22T13:20Z — first fully-quiet post-zero cycle at full fidelity; extraction-wave hygiene protocol H1-H4 pre-staged correct ex-ante shape; ariel surfaces none
+
+- 2026-12-22T13:45Z — H1-H4 pre-registered as oracle (extraction hygiene becomes verification oracle before extraction executes — the wave's strongest epistemic pattern applied forward); ariel surfaces none, monolith-extraction byte-verification posture notes oracle existence
