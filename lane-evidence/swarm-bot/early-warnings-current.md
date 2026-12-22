@@ -1,20 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-22T10:40:16.269Z)
+# SWARM BOT early warnings — current (2026-12-22T10:45:42.142Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **22**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **22**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 23m | lovely-fruitadens | — | 2026-12-22T10:17:08.000Z |
-| warning | cto | idle | 42m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T09:57:56.000Z |
-| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-22T10:20:06.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-22T10:18:34.000Z |
-| critical | noe | dead | 13h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-22T10:18:49.000Z |
-| critical | pluto | dead | 12h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T10:18:21.000Z |
+| warning | cto | idle | 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T09:57:56.000Z |
+| critical | noe | dead | 13h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-22T10:24:42.000Z |
+| critical | pluto | dead | 12h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T10:25:02.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-22T10:18:49.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-22T10:24:00.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T10:24:58.000Z |
 
 ## Freeze-window warnings
 - **critical** c498fc8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-067 financing legal architecture row
