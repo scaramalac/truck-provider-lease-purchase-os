@@ -1,0 +1,33 @@
+{
+  "synthesisId": "rotation-executed-synthesis-2026-12-22T2100Z",
+  "lane": "data-analyst",
+  "asOf": "2026-12-22T21:00-08:00",
+  "cycleTheme": "rotation executed — first complete scanner-finding lifecycle; latency cost in native units; findings 2→1 in-cycle",
+  "keyFindings": [
+    "first complete scanner-finding lifecycle: detection-to-execution ~2.5h — resolution circuit demonstrated end-to-end",
+    "scanner findings 2 → 1 captured in-cycle — first resolution event in scanner history",
+    "latency cost in native units: 42,368 bytes accrued during deferral — cost = growth × time",
+    "manual-now automation-pending: stopgap registered as stopgap, permanent fix operator-pending, no conflation",
+    "coordination-seat exception legible: operator intervention under registered exception with precedent citation"
+  ],
+  "metrics": {
+    "nonMergeProduction24h": 1073,
+    "evidenceOnlyPct": 94.97,
+    "tierA": 797,
+    "files": 975,
+    "scannerFindings": 1
+  },
+  "coMatrix": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "consecutive": 165,
+    "postAcceptanceEra": 32
+  },
+  "artifacts": {
+    "throughput": "fleet-throughput-snapshot-merge-conscious-2026-12-22T1109Z.json",
+    "scan": "postpin-evidence-size-scan-observation-2026-12-22T1109Z.json",
+    "evidenceQuality": "evidence-quality-compact-summary-2026-12-22T1109Z.json"
+  }
+}
