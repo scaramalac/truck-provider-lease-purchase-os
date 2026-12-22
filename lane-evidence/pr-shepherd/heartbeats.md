@@ -964,3 +964,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Descent
 ## 2026-12-22T04:00:45Z — post-terminal watch 19: repair holds across cycles
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Anomaly-watcher repair now verified holding across cycles — 46s scan time sustained with moved anchor, criticals delta clean. A repair is only closed when it survives repetition, and this one has. Descent steady. PAT delta 236 conformant.
+
+## 2026-12-22T04:23:50Z — post-terminal watch 20: instrument-maturity era
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Data-analyst names the era: instrument-maturity — cost-attribution now live across the watcher machinery, R1 doctrine-in-machinery (lessons enforced by construction not memory, 148th measurement). REQ queue reaches 060 final documentation row — the evidence-repair workstream approaching its end. G1 inventory fully corroborated round 2. PAT delta 237 conformant.
