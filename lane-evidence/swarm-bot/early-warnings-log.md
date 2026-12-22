@@ -797,3 +797,10 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-22T19:46:26.000Z; assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-22T19:46:09.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T20:13:37.128Z
+- CRITICAL: `noe` entered dead (was idle), age 2h 3m, last activity 2026-12-22T18:09:50.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-22T19:51:42.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-22T19:51:27.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
