@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-22T17:34:48.276Z)
+# SWARM BOT early warnings — current (2026-12-22T17:40:41.620Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-22T17:12:03.000Z |
-| critical | cto | dead | 3h 34m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T14:00:27.000Z |
-| critical | noe | dead | 20h 36m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 19h 46m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-22T17:19:42.000Z |
+| critical | cto | dead | 3h 40m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T14:00:27.000Z |
+| critical | noe | dead | 20h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 19h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T17:19:50.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-22T17:16:46.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T17:12:45.000Z |
 
 ## Freeze-window warnings
 - **critical** 35c9af9 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
