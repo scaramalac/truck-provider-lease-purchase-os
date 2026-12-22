@@ -3954,3 +3954,9 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-22T02:16:16.300Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-22T01:55:20.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-22T01:56:10.000Z; assignment: unknown
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-22T01:55:56.000Z; assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
