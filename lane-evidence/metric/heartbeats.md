@@ -298,3 +298,4 @@
 - 15:08Z extraction step 2 VERIFIED — monolith halved 4386->1990 lines, id-sets byte-identical zero delta. No metric routing. Lane idle-correct.
 - 15:32Z SCANNER ZERO live — step-2 converged, monolith 59% drained. No metric routing. Lane idle-correct.
 - 15:55Z extraction step 3 VERIFIED — gate caught 2 dep misses live, H4 discharged, 62% drained; scanner-zero era opens. No metric routing. Lane idle-correct.
+- 16:20Z extraction step 4 VERIFIED — gate non-vacuity proven by real catches, 66% cumulative drain. No metric routing. Lane idle-correct.
