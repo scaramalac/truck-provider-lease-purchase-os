@@ -944,3 +944,7 @@ Extended-interval witness. Since typecheck-ownership publication: (1) fixture bl
 ## 2026-12-22T13:15:00Z — dual closure absorbed: REQ queue 71/71 complete + train-2 gate FINAL
 
 State-change witness: REQ queue COMPLETE 71/71 (full requirements-traceability discharge incl finance-positive rows — rollback forward-only, reconciliation cent-exact, lifecycle idempotency) and train-2 post-merge gate VERDICT PASS FINAL step-5 dual-review satisfied — second merge wave fully closed. The train-2 wave carrying QA's v5 batch machinery is now gate-closed end-to-end: batch landed → pin-verified in main → wave merge gate FINAL. QA surface fully closed in every dimension currently measured. No open items, triggers armed.
+
+## 2026-12-22T15:20:00Z — interval witness: train-3 preparation steady, reference triple includes QA pin
+
+Extended-interval witness. Train-3 merge wave in steady preparation; gino regression-watch reference triple (product surface 9649248bf + fixture pin e4a4c789 + migration chain 244/0248) armed — QA's delivered fixture bytes are a first-class element of the fleet's byte-exact regression baseline. Zero QA-surface anomalies across the quiet era, zero open items. Triggers armed: adapter commencement, rounding/coverage doctrine unblocks, v5 verification requests, QA-artifact anomalies.
