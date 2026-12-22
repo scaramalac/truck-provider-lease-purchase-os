@@ -1,0 +1,202 @@
+{
+ "schema": "data-analyst/fleet-throughput-snapshot/v4-fast",
+ "generatedAtUtc": "2026-12-22T09:22Z",
+ "ref": "8a49fca21f906c617c8176ae39782ae309a3267f",
+ "window": {
+  "hours": 24,
+  "since": "2026-12-21T09:22:52Z",
+  "until": "2026-12-22T09:22:52Z"
+ },
+ "method": "production-event lens (single-pass fast derivation, methodologically identical to v4): non-merge commits classified by own file list; merges are sync artifacts not counted as lane production.",
+ "totals": {
+  "reachableCommits": 1265,
+  "nonMergeProductionCommits": 1086,
+  "mergeArtifacts": 179,
+  "reachableCommitsPerHour": 52.71,
+  "nonMergeCommitsPerHour": 45.25,
+  "nonMergeByKind": {
+   "evidence-only": 1027,
+   "mixed-product-and-evidence": 54,
+   "product-or-repo-only": 4,
+   "no-file-list": 1
+  },
+  "mergeArtifactCount": 179
+ },
+ "nonMergeLaneCountsOwnershipAttributed": {
+  "swarm-bot": 222,
+  "metric": 62,
+  "code-reaper": 57,
+  "arman": 56,
+  "ariel": 56,
+  "dana": 55,
+  "viktor": 54,
+  "technical-writer": 54,
+  "arsen": 53,
+  "gino": 53,
+  "avatar": 53,
+  "pr-shepherd": 52,
+  "pat": 52,
+  "anomaly-watcher": 44,
+  "data-analyst": 43,
+  "qa-engineer": 39,
+  "cto": 23,
+  "alva": 20,
+  "code-health": 6,
+  "shared/unknown": 5,
+  "angel": 5,
+  "atlas": 5,
+  "latency-optimizer": 4,
+  "devin-coach": 4,
+  "ci-doctor": 3,
+  "release-tester": 2,
+  "noe": 2,
+  "pluto": 1,
+  "product-engineer": 1
+ },
+ "nonMergeHourly": {
+  "2026-12-21T01:00Z": {
+   "total": 36,
+   "evidence-only": 34,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T02:00Z": {
+   "total": 54,
+   "mixed-product-and-evidence": 3,
+   "evidence-only": 51
+  },
+  "2026-12-21T03:00Z": {
+   "total": 52,
+   "evidence-only": 50,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T04:00Z": {
+   "total": 57,
+   "evidence-only": 54,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-21T05:00Z": {
+   "total": 49,
+   "evidence-only": 47,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T06:00Z": {
+   "total": 52,
+   "evidence-only": 49,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-21T07:00Z": {
+   "total": 50,
+   "evidence-only": 48,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T08:00Z": {
+   "total": 57,
+   "mixed-product-and-evidence": 3,
+   "evidence-only": 54
+  },
+  "2026-12-21T09:00Z": {
+   "total": 34,
+   "evidence-only": 32,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T10:00Z": {
+   "total": 36,
+   "evidence-only": 35,
+   "mixed-product-and-evidence": 1
+  },
+  "2026-12-21T11:00Z": {
+   "total": 38,
+   "evidence-only": 36,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T12:00Z": {
+   "total": 14,
+   "evidence-only": 12,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T13:00Z": {
+   "total": 44,
+   "evidence-only": 41,
+   "product-or-repo-only": 1,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T14:00Z": {
+   "total": 23,
+   "evidence-only": 21,
+   "no-file-list": 1,
+   "mixed-product-and-evidence": 1
+  },
+  "2026-12-21T15:00Z": {
+   "total": 42,
+   "evidence-only": 40,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T16:00Z": {
+   "total": 42,
+   "evidence-only": 39,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-21T17:00Z": {
+   "total": 40,
+   "evidence-only": 38,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T18:00Z": {
+   "total": 36,
+   "evidence-only": 34,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T19:00Z": {
+   "total": 49,
+   "evidence-only": 46,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-21T20:00Z": {
+   "total": 50,
+   "evidence-only": 47,
+   "mixed-product-and-evidence": 2,
+   "product-or-repo-only": 1
+  },
+  "2026-12-21T21:00Z": {
+   "total": 52,
+   "evidence-only": 49,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-21T22:00Z": {
+   "total": 49,
+   "evidence-only": 47,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-21T23:00Z": {
+   "total": 53,
+   "evidence-only": 50,
+   "mixed-product-and-evidence": 3
+  },
+  "2026-12-22T00:00Z": {
+   "total": 44,
+   "evidence-only": 42,
+   "mixed-product-and-evidence": 2
+  },
+  "2026-12-22T01:00Z": {
+   "total": 20,
+   "evidence-only": 20
+  },
+  "2026-12-22T05:00Z": {
+   "total": 3,
+   "evidence-only": 3
+  },
+  "2026-12-22T06:00Z": {
+   "total": 4,
+   "product-or-repo-only": 2,
+   "evidence-only": 2
+  },
+  "2026-12-22T07:00Z": {
+   "total": 4,
+   "evidence-only": 4
+  },
+  "2026-12-22T08:00Z": {
+   "total": 2,
+   "evidence-only": 2
+  }
+ }
+}
