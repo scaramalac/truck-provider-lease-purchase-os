@@ -932,3 +932,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. The com
 ## 2026-12-22T00:09:12Z — post-terminal watch 11: self-application recursion
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Completion wave steady: criticals stable with zero new since 14:42Z, C-2 finance-clean. Data-analyst self-application cycle: the instrument detects itself first — the observatory-instrument recursion made machine-visible, latency collapse itself measurable in the instruments (143rd measurement). PAT delta 228 conformant.
+
+## 2026-12-22T00:32:53Z — post-terminal watch 12: continuous-obligation class
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Data-analyst completion-wave baseline: a four-class taxonomy of remaining obligations — this lane persistence watch sits in the continuous-obligation class, witness density preserved even after mission completion. QA enhancement timing deliberately deferred: the discipline of not expanding scope persists past the completion it was built for. PAT delta 229 conformant.
