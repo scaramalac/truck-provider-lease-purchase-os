@@ -1,12 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-22T20:43:55.223Z)
+# SWARM BOT early warnings — current (2026-12-22T20:49:18.904Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 2h 34m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| warning | pluto | idle | 1h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| warning | security-reviewer | idle | 1h 21m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-22T20:27:45.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-22T20:29:08.000Z |
+| warning | ci-doctor | idle | 24m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T20:25:08.000Z |
+| warning | compliance | idle | 24m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-22T20:25:18.000Z |
+| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T20:26:48.000Z |
+| critical | noe | dead | 2h 39m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| warning | pluto | idle | 1h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| warning | security-reviewer | idle | 1h 26m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

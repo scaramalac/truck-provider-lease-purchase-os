@@ -824,3 +824,10 @@
 
 ## 2026-12-22T20:43:55.223Z
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T20:49:18.904Z
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-22T20:27:45.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-22T20:29:08.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 24m, last activity 2026-12-22T20:25:08.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-22T20:25:18.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-22T20:26:48.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
