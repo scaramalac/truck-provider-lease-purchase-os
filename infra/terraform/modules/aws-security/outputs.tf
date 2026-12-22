@@ -14,3 +14,6 @@ output "all_secret_arns" {
     aws_secretsmanager_secret.mfa_custody.arn,
   ]
 }
+output "session_signing_secret_arn" { value = aws_secretsmanager_secret.session_signing.arn }
+output "webhook_signing_secret_arn" { value = aws_secretsmanager_secret.webhook_signing.arn }
+output "mfa_custody_secret_arn" { value = aws_secretsmanager_secret.mfa_custody.arn }

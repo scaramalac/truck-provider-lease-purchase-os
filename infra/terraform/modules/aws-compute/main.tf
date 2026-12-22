@@ -171,7 +171,7 @@ resource "aws_ecs_task_definition" "app" {
       { name = "PORT", value = tostring(var.app_port) },
       { name = "ENVIRONMENT", value = var.environment }
     ]
-    secrets = [] # exact secret-to-env bindings wired per environment after secrets exist
+    secrets = [for env_name, arn in var.secret_env_bindings : { name = env_name, valueFrom = arn }]
     logConfiguration = {
       logDriver = "awslogs"
       options = {
