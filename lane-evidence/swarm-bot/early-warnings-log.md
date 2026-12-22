@@ -678,3 +678,63 @@
 - WARNING: `release-tester` entered idle (was active), age 27m, last activity 2026-12-22T17:45:22.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-22T17:50:35.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T18:32:42.682Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-22T18:12:10.000Z; assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-22T18:08:59.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-22T18:12:41.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `noe` entered idle (was active), age 22m, last activity 2026-12-22T18:09:50.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was no-signal); assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T18:10:45.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T18:40:14.337Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-22T18:16:41.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-22T18:16:17.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-22T18:18:28.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-22T18:18:06.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 25m, last activity 2026-12-22T18:15:02.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 24m, last activity 2026-12-22T18:16:09.000Z; assignment: unknown
+
+## 2026-12-22T18:50:38.439Z
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-22T18:26:50.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 23m, last activity 2026-12-22T18:27:21.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-22T18:28:21.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 25m, last activity 2026-12-22T18:25:18.000Z; assignment: V5 conformance review
+- WARNING: `pluto` entered idle (was active), age 21m, last activity 2026-12-22T18:29:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-22T18:25:32.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-22T18:29:18.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T19:05:49.079Z
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-22T18:41:54.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-22T18:44:44.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 27m, last activity 2026-12-22T18:37:50.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-22T18:43:34.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-22T18:44:48.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T19:20:40.388Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 26m, last activity 2026-12-22T18:53:49.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-22T18:58:23.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 25m, last activity 2026-12-22T18:55:38.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-22T18:57:56.000Z; assignment: V5 conformance review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

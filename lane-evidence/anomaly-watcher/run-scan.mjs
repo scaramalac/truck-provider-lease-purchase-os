@@ -396,7 +396,8 @@ function laneEvidenceNameStatusRange(startExclusive, endInclusive) {
     const cached = diskCacheGet('git', key);
     if (cached.hit) return new Map(cached.value);
   }
-  const result = git(['log', '--reverse', '--format=@COMMIT@%H|%ct|%s', '--name-status', `${startExclusive}..${endInclusive}`, '--', 'lane-evidence'], { allowFailure: true, timeout: 60000 });
+  const result = git(['log', '--reverse', '--format=@COMMIT@%H|%ct|%s', '--name-status', `${startExclusive}..${endInclusive}`, '--', 'lane-evidence'], { allowFailure: true, timeout: 300000 });
+  if (!result.ok) scanErrors.push({ scan: 'lane-evidence-name-status-range', error: `range query failed status ${result.status} — post-window batch detections VACUOUS this scan: ${(result.stderr || '').slice(0, 200)}` });
   const byCommit = new Map();
   let current = null;
   if (result.ok) {
@@ -427,7 +428,8 @@ function laneEvidenceNumstatRange(startExclusive, endInclusive) {
     const cached = diskCacheGet('git', key);
     if (cached.hit) return new Map(cached.value);
   }
-  const result = git(['log', '--reverse', '--format=@COMMIT@%H', '--numstat', `${startExclusive}..${endInclusive}`, '--', 'lane-evidence'], { allowFailure: true, timeout: 60000 });
+  const result = git(['log', '--reverse', '--format=@COMMIT@%H', '--numstat', `${startExclusive}..${endInclusive}`, '--', 'lane-evidence'], { allowFailure: true, timeout: 300000 });
+  if (!result.ok) scanErrors.push({ scan: 'lane-evidence-numstat-range', error: `range query failed status ${result.status} — post-window mutation classifications VACUOUS this scan: ${(result.stderr || '').slice(0, 200)}` });
   const byCommit = new Map();
   let current = null;
   if (result.ok) {
