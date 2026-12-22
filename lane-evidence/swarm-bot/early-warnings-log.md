@@ -4113,3 +4113,12 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T03:36:12.000Z; assignment: V5 conformance review
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-22T03:37:25.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-22T04:03:16.324Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-22T03:41:38.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-22T03:41:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-22T03:42:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat
