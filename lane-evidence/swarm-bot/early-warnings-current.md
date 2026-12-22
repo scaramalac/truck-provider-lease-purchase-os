@@ -1,12 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-22T17:24:22.172Z)
+# SWARM BOT early warnings — current (2026-12-22T17:29:36.431Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 3h 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T14:00:27.000Z |
-| critical | noe | dead | 20h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 19h 36m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T17:08:45.000Z |
+| critical | cto | dead | 3h 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T14:00:27.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-22T17:08:31.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-22T17:08:47.000Z |
+| critical | noe | dead | 20h 31m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 19h 41m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-22T17:09:21.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
