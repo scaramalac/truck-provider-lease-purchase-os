@@ -1,21 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-22T02:21:30.453Z)
+# SWARM BOT early warnings — current (2026-12-22T02:27:32.675Z)
 
 Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **25**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T01:58:54.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-22T02:00:43.000Z |
-| critical | cto | dead | 3h 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-22T02:00:13.000Z |
-| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-22T01:58:58.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-22T02:00:29.000Z |
-| critical | noe | dead | 5h 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 4h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T02:00:10.000Z |
-| critical | security-reviewer | dead | 21h 38m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-22T02:04:46.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-22T02:05:50.000Z |
+| critical | cto | dead | 3h 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-22T02:07:00.000Z |
+| critical | noe | dead | 5h 29m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pablo | idle | 24m | repeated-petalite | — | 2026-12-22T02:03:30.000Z |
+| critical | pluto | dead | 4h 39m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| critical | security-reviewer | dead | 21h 44m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | software-factory | idle | 24m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-22T02:03:31.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-22T02:06:30.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-22T02:06:48.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T02:01:11.000Z |
 
 ## Freeze-window warnings
 - **critical** 8008dc8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-055 integration security hardening row

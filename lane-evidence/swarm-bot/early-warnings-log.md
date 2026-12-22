@@ -3972,3 +3972,19 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-22T02:00:29.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-22T02:00:10.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-22T02:01:11.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T02:27:32.675Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-22T02:04:46.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-22T02:05:50.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-22T02:07:00.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 24m, last activity 2026-12-22T02:03:30.000Z; assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-22T02:03:31.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-22T02:06:30.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-22T02:06:48.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
