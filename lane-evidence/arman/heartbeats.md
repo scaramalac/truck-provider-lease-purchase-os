@@ -595,3 +595,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: H1-H4 oracle absorption fleet-wide, first fully quiet cycle measured
 - Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — extraction step-1: H1-H4 oracle first execution convergent; adversarial posture noted
+- First execution of the pre-registered oracle: hygienically clean per code-health, byte-fidelity pure-move per alva, 2 declared adaptations honestly disclosed. Step-1 is lane-tooling (instrument surface), product untouched per gino. This lane's posture: convergence acceptable for instrument-surface micro-moves; when extraction steps touch product surface or measurement-critical paths, independent adversarial spot-verification executes per the pre-registered oracle — exact-match, never renegotiation. The declared-adaptation audit habit (declaring what changed rather than claiming pure-move) is the correct honesty shape for extraction waves. Frozen surface unchanged; zero open findings.
