@@ -1,16 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-22T02:54:08.913Z)
+# SWARM BOT early warnings — current (2026-12-22T03:00:00.194Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **25**.
+Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **25**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 3h 56m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| critical | noe | dead | 5h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-22T02:32:36.000Z |
-| critical | pluto | dead | 5h 6m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| critical | security-reviewer | dead | 22h 11m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-22T02:38:57.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-22T02:38:21.000Z |
+| critical | cto | dead | 4h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-22T02:38:47.000Z |
+| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-22T02:38:30.000Z |
+| critical | noe | dead | 6h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 5h 12m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-22T02:39:24.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T02:39:01.000Z |
+| critical | security-reviewer | dead | 22h 17m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-22T02:39:07.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T02:32:27.000Z |
 
 ## Freeze-window warnings
 - **critical** 8008dc8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-055 integration security hardening row
