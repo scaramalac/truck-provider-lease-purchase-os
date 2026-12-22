@@ -1,0 +1,52 @@
+{
+  "schema": "data-analyst/completion-wave-baseline/v1",
+  "generatedAtUtc": "2026-12-21T35:00Z",
+  "purpose": "baseline enumeration of lane completion states for completion-wave distribution tracking — completion taxonomy measured, never asserted",
+  "completionTaxonomy": {
+    "structurally-delivered-seat-assigned-residuals": "deliverables complete; residual open surfaces enumerated with owning seats, never silently dropped; lane transitions to program-level availability (canonical instance: qa 2026-12-22T06:00Z)",
+    "discharged-standing-watch": "assignment discharged at terminal verification; lane continues in standing-watch posture (canonical instance: arsen steward C6+D1)",
+    "terminal-verified-mission-complete": "mission closed by terminal verification artifact (canonical instances: arman acceptance-ceremony terminal verification, atlas measurement-owner ledger closed)",
+    "continuous-obligation": "witness/conformance/observatory lanes have NO completion state by construction — mission is continuous measurement; completion taxonomy does not apply (anomaly-watcher, pat, pr-shepherd post-terminal watch, data-analyst report mission, metric report machinery)"
+  },
+  "laneStates": {
+    "structurallyDelivered": [
+      "qa-engineer"
+    ],
+    "dischargedStandingWatch": [
+      "arsen"
+    ],
+    "terminalVerifiedComplete": [
+      "arman",
+      "atlas",
+      "alva",
+      "devin-coach"
+    ],
+    "residualDischargedAdvancing": [
+      "metric",
+      "gino",
+      "viktor"
+    ],
+    "continuousObligation": [
+      "anomaly-watcher",
+      "pat",
+      "pr-shepherd",
+      "data-analyst",
+      "cto",
+      "noe",
+      "avatar"
+    ],
+    "activeObligationsRemaining": [
+      "product-engineer (product adapters)",
+      "pluto (test-isolation debt)",
+      "technical-writer/dana (REQ wave 051+)",
+      "latency-optimizer",
+      "code-health (F5 mechanization queue)"
+    ]
+  },
+  "measuredTexture": {
+    "residualShape": "residuals seat-assigned never orphaned — qa enumerates five residual surfaces each with owning seat (product-engineer, doctrine-seat ×2, qa ×2)",
+    "antiCompressionDistinction": "qa explicitly does not conflate batch-review closure with merge-gate closure — completion declarations carry orthogonal-gate distinctions",
+    "completionIsPostureNotVanishing": "completing lanes transition to availability/standing-watch, never disappearance — the fleet's witness density is preserved through the wave"
+  },
+  "forwardMeasurement": "completion-wave distribution will be tracked as lanes transition; the interesting quantitative questions: wave shape (uniform vs clustered), residual-registry total surface, continuous-obligation lane density through the wave"
+}

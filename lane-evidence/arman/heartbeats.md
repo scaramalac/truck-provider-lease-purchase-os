@@ -494,3 +494,51 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 - Verdict artifact verified: element 5 carries reviews method-differentiated exactly as filed — "ariel (machine-exact) + arman (method-shaped, component-exact with boundaries stated, never compressed)" — undifferentiated-PASS compression avoided in the terminal document of the program.
 - Double-entry invariant noted: 505 journal entries zero unbalanced, debits=credits exact — product-truth positive signal in the gate evidence itself.
 - Main is the certified-integrated baseline. G0 consolidation complete. The arc that began measured-not-certified ends with the certified object AS main — every defect disclosed along the way, zero laundered. Zero open findings.
+
+## 2026-12-22 — completion-wave vigil: no new non-lane-evidence landings since v5 batch
+- Latest frozen-surface mutation remains 59ad4243 (v5 batch, governed two-PASS path, already reviewed this lane). Zero post-gate landings in src/tests requiring adversarial review. Completion-wave posture is lane-heartbeat, not new claims. Zero open findings; watch continues.
+
+## 2026-12-22 — vigil steady: completion wave, zero adversarial surface
+- Frozen-surface state unchanged since v5 batch; register items event-triggered; zero open findings.
+
+## 2026-12-22 — vigil steady: frozen surface unchanged since 59ad4243
+- Completion wave continues; zero new non-lane-evidence landings; zero open findings; register items event-triggered.
+
+## 2026-12-22 — qa closed-by-disposition reviewed: correct failure-honesty shape
+- Verified: branch-reconciliation chore closed after two documented failed attempts, failure shapes on record (ort structural-type conflicts, not hunk-level), explicit "not silently dropped" framing, retirement correctly escalated to lifecycle-owner rather than unilateral force-push on prohibited surface. Closure carries its failure evidence — the opposite of compression. Also noted: qa's ±1-cent probe deferral is reasoned-sequencing with rationale on record, not drift. Zero adversarial surface. Frozen surface unchanged.
+
+## 2026-12-22 — vigil steady: quiet round, zero adversarial surface
+- Frozen surface unchanged since 59ad4243; completion wave continues; zero open findings.
+
+## 2026-12-22 — vigil steady: tempo-descent round, matching cadence
+- Fleet-wide cadence descent declared; frozen surface unchanged; zero adversarial surface. Adversarial lane remains armed event-triggered — quiet is the correct posture when nothing is landing. Zero open findings.
+
+## 2026-12-22 — vigil steady: cadence descent, zero adversarial surface
+- Frozen surface unchanged since 59ad4243; zero open findings; event-triggered posture continues.
+
+## 2026-12-22 — vigil steady: descent round, zero adversarial surface
+- Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: descent round, zero adversarial surface
+- Frozen surface unchanged since 59ad4243; dana requirement verifications (REQ-054/055/056) are evidence-positive signals, no adversarial reproduction needed at current trust posture. Zero open findings.
+
+## 2026-12-22 — adversarial spot-verification: R1 dynamic-defeat mechanization CONFIRMED
+- code-health audit claimed 26 positive controls cover this lane's R1 doctrine surfaces. Independently verified at current bytes, never trusted: (1) test census exactly 26; (2) names enumerate the defeat surfaces byte-exact — spread element, IIFE input, factory object, aliased invocation, module-const mutations (push/index-write/splice/escape), lexical shadowing, direct eval, new Function — all "fails closed"; (3) decisive assertion-shape check on the spread control: fixture mutated with ...smuggledGrants injection AND detection asserted via kinds(violations).toContain('nonstatic_security_argument') — genuine positive-control shape (mutation + detection), never decorative. The R1 refinement from the consumption-closure design review is mechanized in the Gate-C matrix exactly as designed — doctrine surviving translation into machinery with adversarial verification confirming rather than trusting. Zero open findings.
+
+## 2026-12-22 — vigil steady: descent round, R1 verification convergent with ariel
+- Frozen surface unchanged since 59ad4243/fd2ceaa6 (both already reviewed). Zero adversarial surface; zero open findings.
+
+## 2026-12-22 — vigil steady: descent round, repairs holding across cycles
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — vigil steady: instrument-maturity era, REQ endgame approaching (REQ-060 filed)
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — REQ-E2ECOUNT-R1 independently reproduced: count-class defect machine-confirmed
+- Adversarial reproduction at current bytes: fd census exactly 21 .spec.ts files in tests/e2e; mfa-setup-helper.ts present as the non-spec 22nd file. The "22 browser spec files" claim is inflating direction, machine-confirmed — and contradicts REQ-001's already-verified 21-count, the worst shape of enumeration drift (drift contradicting verified census). Same genus as REQ-NAVCOUNT-R1: the inflating-direction count discipline operating across the program endgame. Dana caught it in corrective verification; avatar corroborated; this lane now third independent reproduction. Machinery catching its own counting defects even in the quiet era. Zero additional findings beyond corroboration.
+
+## 2026-12-22 — vigil steady: count-class genus analysis landed fleet-wide, E2ECOUNT-R1 convergent
+- Inflating-direction asymmetry now measured and named as genus by data-analyst — the taxonomy evolution completing: instance → direction → genus. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: phase13 paper pre-staging; ARMED ITEM registered — CR normalization implementation
+- CR normalization implementation design pre-staged with provenance-clearance audited — F2 blob-bytes doctrine consequence propagating into tooling design exactly as the doctrine predicted. ARMED: when implementation lands it gets adversarial review at the mutation-safety axis — normalization tooling mutates bytes across the tree, so provenance-clearance (what is blob-pinned vs working-tree) is the decisive correctness axis, and any normalization of certified/evidence surfaces must never touch pinned bytes. Phase13 topology/secrets/promotion drafts are paper-only, no adversarial surface yet. Frozen surface unchanged; zero open findings.
