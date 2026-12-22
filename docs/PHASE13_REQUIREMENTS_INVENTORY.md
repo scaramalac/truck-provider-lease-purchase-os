@@ -20,7 +20,7 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | 1.3 | Image scan-on-push | Locally validated | ecr scanning config |
 | 1.4 | Circuit-breaker deployment with auto-rollback | Locally validated | ecs deployment_circuit_breaker |
 | 1.5 | Dockerfile production build | Locally validated | docker build PASS end-to-end; container boots production mode (mirror-substituted base due to docker hub rate limit — same image content) |
-| 1.6 | Health endpoint for ALB target health | Implemented | /api/health created — content-free anonymous-lane probe; endpoint did NOT exist before container smoke (integration finding caught by verification) |
+| 1.6 | Health endpoint for ALB target health | Locally validated | /api/health → 200 {"status":"ok"} in production-mode container against migrated pg16; endpoint did not exist before container smoke — integration finding caught by verification |
 | 1.7 | Graceful shutdown / connection draining | Implemented | deregistration_delay 30s; in-app drain behavior needs verification |
 | 1.8 | Non-root container, readonly root fs | Locally validated | taskdef readonlyRootFilesystem, Dockerfile USER app |
 
