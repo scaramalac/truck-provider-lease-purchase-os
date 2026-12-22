@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-22T13:45:12.155Z)
+# SWARM BOT early warnings — current (2026-12-22T13:50:30.119Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T13:22:42.000Z |
-| warning | cto | idle | 1h 5m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T12:39:41.000Z |
-| critical | noe | dead | 16h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 15h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T13:22:47.000Z |
+| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-22T13:28:31.000Z |
+| warning | cto | idle | 1h 10m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T12:39:41.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-22T13:28:02.000Z |
+| critical | noe | dead | 16h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-22T13:28:47.000Z |
+| critical | pluto | dead | 16h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-22T13:28:38.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

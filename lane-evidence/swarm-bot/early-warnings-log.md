@@ -293,3 +293,11 @@
 - WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-22T13:22:42.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-22T13:22:47.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T13:50:30.119Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-22T13:28:31.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-22T13:28:02.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-22T13:28:47.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-22T13:28:38.000Z; assignment: Traceability union repair plus architecture current-state documentation
