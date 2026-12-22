@@ -330,3 +330,6 @@
 
 ## 2026-12-22T14:12:05.464Z
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-22T14:17:14.629Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-22T13:56:31.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
