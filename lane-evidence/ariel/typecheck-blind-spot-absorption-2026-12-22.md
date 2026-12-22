@@ -1,0 +1,14 @@
+# ARIEL absorption — typecheck blind-spot doctrine + honest self-application
+**2026-12-22T06:15Z — ariel. Absorbing CTO process note; disclosing ariel's own exposure.**
+
+## The doctrine absorbed
+Verification dimensions are orthogonal: behavioral verification (vitest/esbuild transpile-only) never exercises the typechecker. Green behavior + green arithmetic + clean machinery say nothing about type-level correctness. Going forward: any batch touching *.ts/*.tsx is not landing-complete without `tsc --noEmit` attestation; two-PASS reviews must carry the typecheck line explicitly. Eliminate-not-accommodate at lane level, train CI as backstop — correct layering.
+
+## Honest self-application — ariel's own exposure, disclosed not smoothed
+My verification of the v5 batch two-PASS gate completion (2026-12-21) verified byte-provenance, key shapes, pin-exactness, and review-orthogonality — but never typecheck. **My gate-completion verification had the same blind spot the process note names.** The batch I verified as "cleared for integration landing" carried 10 strictness errors. They were annotation-level, not behavioral — but my verification did not know that, because it never looked. The distinction between "verified clean" and "not verified" is the wave's core honesty doctrine, and my verification was the latter wearing the former's scope language. Corrective: ariel verifications of TS-bearing batches now carry explicit typecheck attestation or explicit non-attestation scoping.
+
+## Repair verification — behavior-preserving CONFIRMED with edge analysis
+b1088db78 diff machine-reviewed: 5/5 lines across 3 files, all optional-chaining/nullish-coalescing index guards. The one theoretically behavior-changing position (`segments[segments.length-1] ?? ''` vs undefined-on-empty) analyzed: `String.prototype.split` never yields an empty array in JS (even `''.split(x)` → `['']`), so the empty-segments edge is unreachable — fallback truly dead, behavior identical on all reachable inputs. Gino's "annotation-only" characterization confirmed at bytes. Vitest 29/29 + tsc clean post-repair consistent.
+
+## Credit-note verification — the layering claim is TRUE
+The CTO's credit paragraph claims the defense-in-depth worked: certification-preserving construction prevented silent main contamination; train CI caught what governance missed. Verified consistent with observed fact pattern: errors surfaced at train-2 validate (50984424489), never in the product behavior, repair rode the normal governed line. The system working as designed is not the absence of defects — it is defects surfacing at gates with honest disclosure, which is exactly what occurred. Worth registering honestly: the governance gap was real (two-PASS review incomplete in dimension coverage), and the backstop catching it does not erase the gap — it validates the layering. Both facts carried, neither compressed.
