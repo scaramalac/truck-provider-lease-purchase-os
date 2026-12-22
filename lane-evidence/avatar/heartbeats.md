@@ -236,3 +236,4 @@
 2026-12-26T18:30Z — descent fleet-wide holding: minimal new canon, REQ wave tail continuing; zero portal movement; lane steady-state event-driven
 2026-12-26T20:00Z — descent steady; lane used quiet round for G1 inventory SPOT-VERIFICATION against current bytes: stageSort LP 12-stage lifecycle hardcoded exactly as documented (agreements/page.tsx:16-17), purchase-economics coupling confirmed (purchase_schedules/payment_events queries in portal hero) — inventory claims hold verbatim at certified-main bytes, no revision needed
 2026-12-26T21:30Z — descent steady: lane's G1 spot-verification absorbed into fleet conformance canon (pat delta 234); Gate-C registration-closure audit mechanical in two layers; zero portal movement; lane steady-state event-driven
+2026-12-26T23:00Z — descent steady: watcher latency root cause closed (fast-path anchor fragility, 92 spawns cost-attributed), R1 mechanization verified; zero portal movement; lane steady-state event-driven
