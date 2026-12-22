@@ -633,3 +633,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: census-not-closure operative fleet-wide
 - The erratum's corrective binding now operative doctrine: enumeration over inheritance for completeness claims. Security-reviewer lane revived with v2.4 supersession acknowledged. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: pluto test-isolation review tasked to noe+security-reviewer
+- Pre-registered debt repair under governed two-review path; this lane not tasked, remains armed as escalation reviewer if findings emerge. Frozen surface unchanged; zero open findings.
