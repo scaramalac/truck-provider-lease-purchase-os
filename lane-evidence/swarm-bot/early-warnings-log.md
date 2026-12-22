@@ -4352,3 +4352,12 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T06:01:34.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T06:01:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T06:30:27.842Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-22T06:07:55.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
