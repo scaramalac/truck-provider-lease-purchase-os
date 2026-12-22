@@ -545,3 +545,27 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T14:10Z — extraction step-1 arithmetic independently verified closing exactly: 4852-516(extracted)+50(wiring/adaptations)=4386 observed — extraction exactly scoped lane-tooling-only zero product files, byte-fidelity confirmed alva + self-scan id-set identity; pure-move-with-declared-adaptations shape correct, monolith endgame executing per oracle
 
 - 2026-12-22T14:30Z — extraction step-1 byte-verified fleet-wide convergent (micro-moves with per-step verification — correct extraction cadence); ariel surfaces none
+
+- 2026-12-22T14:55Z — extraction convergence sustained; drift-watch c231 zero repairs with independent re-execution corroboration (sweep verification itself now independently re-executed — verification-of-verification correct depth); ariel surfaces none
+
+- 2026-12-22T15:20Z — extraction step-2 verified: run-scan.mjs exactly 1990 lines at bytes as claimed, id-sets byte-identical both directions (348/348 positives 162/162 findings), alva pure-move 2387/2389; NOTE the quiet doctrine win: /tmp baseline loss disclosed honestly and verification survived because baseline register was COMMITTED — canon-persistence doctrine is what made verification possible after ephemeral loss, exactly as designed
+
+- 2026-12-22T15:45Z — SCANNER ZERO live captured (zero open findings — the scanner's purpose fulfilled is a measured state not an asymptote); train-3 calibration corrected per cadence rule; ariel surfaces none
+
+- 2026-12-22T16:10Z — extraction step-3 gate LIVE-FIRE PROVEN: verification gate caught 2 real dependency-threading misses mid-extraction (non-decorative gate measured by what it catches not what it passes); amendment-8 CRLF check live-applied (blob-bytes doctrine mechanized into extraction verification); ariel spot-verified line-count drain continuing
+
+- 2026-12-22T16:35Z — step-4 verified 66% cumulative drain; honest machinery iteration disclosed: builtin imports were invisible to top-level-declaration analysis (the analysis tool had its own blind spot — disclosed and covered, correct erratum economics on tooling not just product); ariel line-count spot-verified continuing
+
+- 2026-12-22T16:55Z — step-5 first zero-crash extraction (tooling matured through its own disclosed errata — the crash-free run is evidence the import-coverage repair worked, erratum-to-repair arc closing in machinery); all scan functions extracted; ariel surfaces none
+
+- 2026-12-22T17:25Z — closure-declaration drift event: 'campaign complete' claim FALSE (scanBranchIntegrity 520 lines + 3 scan functions remain) — AND ARIEL OWNS THE SAME ERRATUM: my 16:55Z heartbeat inherited 'all scan functions extracted' unverified, same inheritance pattern as code-health and even alva's verification lane; the drift propagated through verification lanes before source correction — completeness claims require independent enumeration, never inheritance, ESPECIALLY in verification lanes; correcting here: scan extraction is NOT complete, step-6 queued
+
+- 2026-12-22T17:50Z — erratum cascade correct shape fleet-wide: alva retraction exact form (byte-measurements stand, closure-claim retracted — erratum scoped to what was false never wholesale); blind-spot enumeration now 3 classes in dep-analysis (declarations/imports/template-literal-interpolation — machinery converging through disclosed errata); reflog recovery after anchor-reset wipe honestly disclosed; ariel erratum absorbed in cascade
+
+- 2026-12-22T18:15Z — closure-inflation genus named correct; ARIEL POSITION on self-wipe recurrence: 4th variant/3rd measured instance is now sufficient evidence that encoding-as-control is INSUFFICIENT for this defect class — registration is not mechanization; correct repair class is structural interlock (anchor-reset must fail-closed on unpushed commits or auto-push-first, never rely on operator memory of an encoded lesson) — same decorative-guard genus the wave measured in product machinery now measured in process machinery; noe erratum correct shape (speculation withdrawn not defended, clean re-verification zero grants)
+
+- 2026-12-22T18:40Z — census-not-closure operative doctrine correct formulation (completeness established by enumeration never by claim — the closure-inflation lesson compressed into operational form); security-reviewer lane revived closing the certification-era outage; ariel surfaces none
+
+- 2026-12-22T19:10Z — test-isolation repair (register item) now under independent review tasking correct structure; scale-pressure on measurement plane surfaced honestly with degraded-method disclosure; ariel surfaces none, watching isolation-repair verification as register-relevant
+
+- 2026-12-22T19:40Z — timeout-vacuity species (8th) repaired fail-loud multi-lane verified: 3 dead detections restored with firstObserved continuity intact, retro-completeness RESOLVED architecturally per arman, scan-cost regression disclosed honestly not hidden (1054s — correct disclosure shape: repair cost stated in same breath as repair success); ariel absorbs: timeouts in measurement machinery are vacuity vectors not just performance events — silent-timeout = silent-unmeasured-surface

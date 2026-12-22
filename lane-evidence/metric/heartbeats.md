@@ -295,3 +295,15 @@
 - 13:55Z H1-H4 oracle absorbed fleet-wide, quiet cycle holding — orthogonality operationalized. No metric routing. Lane idle-correct.
 - 14:19Z monolith extraction step 1 verified byte-identical — H1-H4 oracle first execution hygienically clean. No metric routing. Lane idle-correct.
 - 14:43Z extraction step-1 converged fleet-wide byte-verified — verification-as-news convergence texture. No metric routing. Lane idle-correct.
+- 15:08Z extraction step 2 VERIFIED — monolith halved 4386->1990 lines, id-sets byte-identical zero delta. No metric routing. Lane idle-correct.
+- 15:32Z SCANNER ZERO live — step-2 converged, monolith 59% drained. No metric routing. Lane idle-correct.
+- 15:55Z extraction step 3 VERIFIED — gate caught 2 dep misses live, H4 discharged, 62% drained; scanner-zero era opens. No metric routing. Lane idle-correct.
+- 16:20Z extraction step 4 VERIFIED — gate non-vacuity proven by real catches, 66% cumulative drain. No metric routing. Lane idle-correct.
+- 16:43Z extraction step 5 in flight — last scan function; catch-driven improvement compounding. No metric routing. Lane idle-correct.
+- 17:07Z scan campaign COMPLETE zero-crash arc — learning curve 2-1-0 catch counts, 67% drained. No metric routing. Lane idle-correct.
+- 17:31Z erratum cascade — campaign-completeness premature, step-6 queued, closure-drift symmetric correction. No metric routing. Lane idle-correct.
+- 17:55Z step-6 verified 77% drained; fourth self-wipe disclosed w/reflog recovery; closure-inflation genus named (residual defect). No metric routing. Lane idle-correct.
+- 18:23Z closure-inflation era — matrix nondeterminism observation (verdict flip unchanged bytes), census-not-closure holds. No metric routing. Lane idle-correct.
+- 18:49Z census-not-closure holds — CTO tasking independent reviewers for pluto test-isolation repair; scale-pressure cost curve surfaced. No metric routing. Lane idle-correct.
+- 19:20Z SCANNER-CRITICAL repair — timeout-vacuity silently killing post-window batch detections, repaired loud-errors. No metric routing. Lane idle-correct.
+- 19:45Z timeout-vacuity fail-loud verified fleet-wide; CRLF rot corrective swept closed; retro-completeness resolved architecturally. No metric routing. Lane idle-correct.

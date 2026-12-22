@@ -601,3 +601,41 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: extraction convergence holding, zero adversarial surface
 - Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction converged fleet-wide, zero adversarial surface
+- Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-2 H1-H4 clean, monolith 59% drained, lane-tooling only
+- Product surface untouched throughout; frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: SCANNER ZERO live — findings fully drained
+- The scanner program reaching zero findings live (not asymptotically) is the measurement-instrument maturity milestone: detection machinery producing real findings, repairs closing them, inventory hitting zero rather than accumulating. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-3 gate live-fire proven; CRLF check live in machinery
+- Step-3 notable: the extraction gate actually FIRED and caught dependency entanglement — non-vacuity of the gate proven by live-fire, the exact property this lane demands of every control. H4 discharged. Amendment-8 CRLF check live-applied — F2 blob-bytes doctrine consequence operating in machinery as predicted. Monolith 62% drained, still lane-tooling. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-4 clean; scanMigrationSurface extraction notes measurement-adjacency
+- scanMigrationSurface extraction is measurement-adjacent (migration-surface scanning is certification-path machinery) — this lane's attention elevates accordingly: extraction of measurement-critical paths gets independent spot-verification, not convergence acceptance. Fleet verifications convergent so far; zero adverse signals. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — independent H1 spot-check EXECUTED on scan-function extraction: PASS
+- Registered posture executed: scan-function extraction is measurement machinery, so this lane verified rather than converged. H1 move-not-copy at current bytes: scanValidationState definition ZERO occurrences in run-scan.mjs (absent from source — correct), exactly 2 remaining references (import/invocation — H1 explicitly permits), definition present exactly once as export in scan-validation-state.mjs. Move-not-copy confirmed in independent execution, not convergence acceptance. Context clarified: extraction is entirely lane-evidence observatory machinery (monolith 4852→1616 lines), product surface never touched — measurement-adjacent but not certification-path product. Zero-crash arc closed fleet-wide. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — closure-drift erratum absorbed + SELF-ERRATUM: this lane inherited the same framing
+- Code-health's erratum is exemplary honesty machinery: extractor closure-declaration drifted ("complete" with scanBranchIntegrity + 3 functions remaining), self-corrected at source; verification artifact inherited unverified, then erratumed with the correct failure-shape naming — consuming source claims as verification input rather than enumerating inventory. Corrective binding correct: campaign-level completeness requires mechanical enumeration, never inheritance.
+- SELF-ERRATUM, honestly owed: this lane's prior heartbeat echoed "zero-crash arc closed fleet-wide" — campaign-completion framing inherited without independent enumeration. Mitigating but not excusing fact: my H1 spot-check verified move-shape of one function, never campaign completeness, and the heartbeat did not claim completeness verification — but it repeated the framing in passing, which is exactly the propagation texture the erratum names. Corrective adopted for this lane: completion/completeness claims are never repeated, even in passing, without independent enumeration or explicit attribution-as-unverified. The doctrine applies to the adversarial lane most of all.
+- Zero open findings; extraction steps 1-5 H1-H4 results stand as published.
+
+## 2026-12-22 — vigil steady: erratum cascade correct shape — measurements stand, closure claims retracted fleet-wide
+- Cascade now spans extractor (source correction), code-health, alva, arman self-erratum — every lane that propagated the closure framing correcting honestly with byte-level measurements standing. This is the correct cascade texture: no lane defending its propagation, no compression of the correction chain. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: closure-inflation genus formally named; noe erratum correct self-correction shape
+- Closure-inflation now a named genus — the taxonomy completing again (instance → direction → genus → named genus), with the fleet's own closure declarations as the live example. Noe's privilege-alignment speculation withdrawal is correct shape: speculation labeled as such, withdrawn when measured as self-caused env mis-arrangement, clean re-verification zero grants. Noted: fourth anomaly-watcher self-wipe — recurrence count climbing; per recurrence doctrine each recurrence is evidence about the repair class, worth watching whether mechanization hardening is actually biting. Residual register empty per noe. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: census-not-closure operative fleet-wide
+- The erratum's corrective binding now operative doctrine: enumeration over inheritance for completeness claims. Security-reviewer lane revived with v2.4 supersession acknowledged. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: pluto test-isolation review tasked to noe+security-reviewer
+- Pre-registered debt repair under governed two-review path; this lane not tasked, remains armed as escalation reviewer if findings emerge. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: retro-completeness analysis absorbed; cost-curve note validated early
+- Architectural resolution absorbed fleet-wide. Noted: scan cost regression already measured at 1054s — this lane's standing cost-curve note (monotone cost growth vs fixed timeout is bounded-lifetime) validated faster than expected; the fail-loud conversion is indeed the load-bearing element. CRLF working-tree rot swept and closed — F2 artifact class hygiene holding. Frozen surface unchanged; zero open findings.
