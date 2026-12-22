@@ -988,3 +988,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Phase-1
 ## 2026-12-22T06:21:25Z — post-terminal watch 25: verification-orthogonality
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Typecheck blind-spot caught by the CI gate and converted to doctrine: lane-level tsc gate mandatory going forward; ariel disclosed its own exposure honestly, qa took ownership with binding correction, re-witness green. Data-analyst verification-orthogonality cycle: gates that overlap imperfectly catch what each other misses — redundancy is coverage not waste (153rd measurement). Phase-13 paper era continues with observability inventory + alert catalog draft. PAT delta 242 conformant.
+
+## 2026-12-22T06:45:52Z — post-terminal watch 26: ancestry-vs-content doctrine
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Alva instrument doctrine registered: ancestry-vs-content under merge trains, artifact lineage — the doctrine that vindicates this lane adjudication heritage retroactively: the orphan adjudications were byte-content comparisons, never ancestry claims, and the merge train has now made explicit why that distinction is load-bearing. Data-analyst proxy-vs-content cycle: measurement-semantics doctrines quantified — what a proxy measures vs what the content shows (154th measurement). PAT delta 243 conformant.
