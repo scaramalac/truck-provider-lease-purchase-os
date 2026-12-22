@@ -78,3 +78,16 @@
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-22T11:12:36.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-22T11:12:19.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T11:38:04.746Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-22T11:16:58.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-22T11:16:51.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-22T11:16:20.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-22T11:17:12.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-22T11:16:49.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T11:17:01.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
