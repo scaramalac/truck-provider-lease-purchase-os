@@ -82,3 +82,21 @@ Deep read of `legal-package/documents/illinois-compliance-structural-addendum.ht
 
 The V5/V4 revision will not be mapping documents onto a foreign system — it will be revising positions that are already machine-enforced at exact correspondence. Every revision delta therefore has a mechanical propagation question: does the revised position require machinery change, or is the machinery already parameterized to receive it? The analysis framework now carries both sides of that mapping. Sections most likely implicated by a revision: affiliated-financing consequence (if the revision restructures the Equipment Group relationship), prepayment/charge terms (if economics change), go/no-go enumeration (if Illinois-specific requirements expand), usury analysis (if transaction characterization shifts).
 
+## Inventory addendum 2026-12-22 (third) — affected-document blast radius: 15 of 49 corpus documents Illinois-touching
+
+Machine enumeration of the 49-template corpus (document-inventory.json exact at 49 entries) for Illinois references. The revision blast radius, clustered:
+
+**Illinois-dedicated**: illinois-compliance-structural-addendum (39 mentions) — the primary revision target.
+
+**Jurisdictional-transition pair**: indiana-relocation-evidence-artifact-set (10), indiana-relocation-governance-checklist (8) — the relocation surface; revision interacts with the transitional choice-of-law question already flagged in this analysis.
+
+**Core agreements**: independent-contractor-operating-agreement (5), equipment-lease-part-376-addendum (5), lease-purchase-agreement (2) — the contract backbone; any revision to independence facts, lease structure, or purchase terms propagates here.
+
+**Financing/consent cluster**: equipment-group-tri-party-lease-consent (3), security-interest-ucc-authorization (2), walk-away-lease-option-addendum (1) — the contractor-choice and UCC surfaces; implicated if the affiliated-financing characterization changes.
+
+**Disclosure/settlement cluster**: driver-facing-total-cost-disclosure (2), settlement-deduction-chargeback-authorization (1) — the consumer-style disclosure surfaces; implicated by cost-allocation or deduction-rule changes.
+
+**Operational/other**: independent-contractor-1099-onboarding-certification (4), same-day-launch-readiness-checklist (4), equipment-schedule (1), trailer-interchange-lease-addendum (1).
+
+The remaining 34 documents carry zero Illinois references — the revision's non-affected majority, useful as a negative control: content outside the blast radius should remain byte-stable through the revision except for version-stamp/footer propagation. When V5/V4 documents arrive, the first analysis step is mapping each revision delta onto this 15-document affected set and identifying any document the revision touches that is NOT in this enumeration — such a miss would itself be a documentation-completeness finding.
+
