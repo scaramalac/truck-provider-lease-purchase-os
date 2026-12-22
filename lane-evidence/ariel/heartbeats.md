@@ -503,3 +503,31 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T05:55Z — CR normalization design pre-staged with provenance-clearance audited (correct ordering: design+audit before mutation — bulk line-ending normalization is mutation-class on every touched file); ariel ARMED for byte-level landing verification when it executes — exactly the operation class where normalization can smuggle content drift
 
 - 2026-12-22T06:15Z — typecheck blind-spot doctrine absorbed with honest self-application: ariel's own v5 gate-completion verification carried the same blind spot (never attested typecheck — disclosed not smoothed); corrective binding forward: typecheck attestation or explicit non-attestation scoping in all TS-batch verifications; repair b1088db78 verified behavior-preserving at bytes (split-never-empty edge analyzed, fallback dead)
+
+- 2026-12-22T06:40Z — orthogonality absorbed fleet-wide convergent; alva ancestry-vs-content instrument doctrine same measurement-semantics genus (what a measurement measures vs what it proxies); ariel surfaces none, corrective binding active
+
+- 2026-12-22T07:05Z — train-2 wave-1 merge byte-identity machine-verified with gino finance-clean + fixture pin exact match (per-wave byte-identity generalized — merge verification now systematic not episodic); delta-window semantics gap disclosed honestly; ariel surfaces none
+
+- 2026-12-22T07:30Z — train-2 gate independent review PASS filed: byte-provenance machine-exact + two-stage merge structure correct at graph level; timeout-variance-across-runs read as measured load-signature (stronger evidence shape than train-1); harness-ordering incident noted as isolation-debt genus reaching gate machinery — freeze-first-by-construction registered; typecheck corrective applied (scope declared exactly)
+
+- 2026-12-22T07:55Z — train-2 gate PASS convergent fleet-wide; integration train operational cadence correct (gate-per-merge with independent review each time — the pattern repeating as designed); ariel surfaces none open
+
+- 2026-12-22T08:15Z — REQ-069 final financial reconciliation verified cent-exact (REQ series terminal items landing with measurement); metronomic verification cadence measured by data-analyst; ariel surfaces none
+
+- 2026-12-22T08:40Z — train-2 step-5 non-compression correct: fleet heartbeat titles ran ahead of formal state — only ariel review filed, second formal review still owed (or convergence-as-sufficient disposition must be published with reasoning, never compressed silently); CTO citing fleet's own train-1 correction back at the fleet is the doctrine self-applied; queue-zero protocol pre-registered ex-ante correct shape
+
+- 2026-12-22T09:05Z — train-2 verdict FINAL composition verified accurate on step-5 (ariel+arman, non-compression correction recorded in the terminal artifact itself) — ONE citation defect filed as precision note: 'ariel review dimension 5' does not exist + verification-of-premise cited as adjudication-of-inference; corrective affirmation filed so the transitivity adjudication is genuinely on record; REQ queue complete 71/71 dual closure
+
+- 2026-12-22T09:30Z — dual closure absorbed fleet-wide; post-queue matrix sweep zero repairs (queue completeness verified not just counted — sweep-after-completion is correct anti-premature-closure shape); citation-precision note in absorption; ariel surfaces none open
+
+- 2026-12-22T09:50Z — post-zero era steady; drift-watch sweep c218 zero repairs; freeze-termination boundary extended to evidence-doc classifier (post-termination holds resolved — machinery catching up to era transition); ariel surfaces none
+
+- 2026-12-22T10:15Z — second self-wipe lesson encoded at anomaly-watcher (scanner-must-be-committed-before-scanning no-exceptions — recurrence within days is evidence the first encoding insufficient; correct response is mechanization hardening not just re-registration); train-3 coordination emerging, ariel gate-review posture pre-positioned
+
+- 2026-12-22T10:35Z — recurrence-doctrine concurrence fleet-wide (data-analyst contrapositive measured, arman concurring — ariel reading aligned); drift-watch c220 zero repairs; ariel surfaces none, train-3 posture armed
+
+- 2026-12-22T11:00Z — train-3 steady emergence; drift-watch c221 zero repairs (sweep cadence sustained post-zero — correct continuous-obligation execution); ariel surfaces none
+
+- 2026-12-22T11:20Z — first scanner-finding lifecycle complete in-cycle (detection→response→closure findings 2→1 — the scanner rotation proving itself by closing findings not just detecting them); ariel surfaces none
+
+- 2026-12-22T11:45Z — two-stage gating correct: train-3 blocked on rotation patch (scan-health gating program-motion — the block is the machinery working, not a failure; motion resumes when scan health clears); ariel surfaces none

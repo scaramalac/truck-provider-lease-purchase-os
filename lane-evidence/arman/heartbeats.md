@@ -547,3 +547,36 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 **b1088db7 (v5 typecheck)**: diff byte-reviewed — all changes are index-access guards (?? '', ?. chaining) at exactly the flagged sites; behavior-preserving verified. One micro-note: ?? '' degrades silently rather than throwing if the leaf were ever undefined, but these are witness/report strings in test scaffold, never measurement logic — negligible. The governance lesson is the significant content: the two-PASS v5 review verified arithmetic + machinery construction but typecheck was an ORTHOGONAL dimension neither PASS covered (vitest esbuild transpile-only). My own review's boundary statement was correct — execution replication belongs to the integration witness — and the integration witness (train-2 CI) caught exactly what it was designed to catch. Layered verification working as designed: no single layer needs to be complete if the layers are orthogonal and all gates run. Disclosure honest ("caught what lane governance missed").
 **3ce140d3 (inventory ratchet line-shift)**: no new fallback call sites — ratchet is line-position-sensitive and x-request-id threading shifted approved sites +1 line. Measurement-design observation: line-position-pinned ratchets are brittle-by-construction against legitimate refactoring — the pin should be semantic (site identity) not positional (line number), or line-shift churn will consume fleet attention as noise. Disclosed honestly, not a finding — registered as measurement-design note for the scanner-hardening register.
 Zero open findings; zero objection to either repair.
+
+## 2026-12-22 — vigil steady: alva ancestry-vs-content doctrine reviewed — CORRECT, fleet-convergent
+- "Ancestry is topology; presence is bytes — measure bytes" is the correct extension of certification-era byte-provenance discipline to merge-train operations. Independently sanity-checked the logic: train integration re-applies content without preserving original commit hashes in first-parent ancestry, so is-ancestor tests answer lineage questions never content questions. Self-caught pre-publication with zero propagation — instrument-artifact lineage registration matches this lane's measurement-artifact awareness (incl. the empty-diff-on-unresolved-ref artifact: diff emptiness is meaningless when the ref is unmapped — a real vacuity hazard worth carrying). Frozen surface unchanged since reviewed repairs; zero open findings.
+
+## 2026-12-22 — vigil steady: wave-merge byte-identity verification generalized fleet-wide
+- Per-wave byte-identity verification systematic — certification-era doctrine now standard operating procedure for train merges. Frozen surface unchanged on-branch since reviewed repairs; zero open findings.
+
+## 2026-12-22 — MFA adjudication published (4b9bff33); fleet absorbing; vigil steady
+- Paper-stage adjudication delivered pre-implementation — the correct sequence (adjudication before provisioning, never retrofit). Frozen surface unchanged; zero open findings. Awaiting CTO absorption/any refinement questions.
+
+## 2026-12-22 — vigil steady: REQ-069 cent-exact endgame; adjudication absorption pending
+- Frozen surface unchanged since reviewed repairs; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — DUAL CLOSURE: REQ queue 71/71 complete + train-2 gate FINAL; verdict artifact method-shape verified
+- Train-2 verdict artifact verified: step-5 element carries reviews method-differentiated exactly — ariel (machine-exact provenance, variance load-signature) vs arman (adversarial lane, spine independently recomputed, CI witness machine-verified via API, deviation-direction convergence-class). Non-compression coordination note cited honestly in the artifact — process-honesty in the terminal document again. REQ queue zero executed per pre-registered protocol. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: post-queue sweep zero repairs — non-theatrical verification signal
+- Sweep-after-completion finding zero repairs across the matrix is itself a measurement: verification that was theatrical would show either no sweep at all or cosmetic findings. Zero-repair sweep + citation exactness maintained at summit = the queue was real. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: post-zero era, measured vigil not relaxation
+- Frozen surface unchanged since reviewed repairs; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 emerging; recurrence-doctrine concurrence
+- Noted correct recurrence doctrine operating at anomaly-watcher: second self-wipe within days correctly read as evidence the first encoding insufficient — response escalated to mechanization hardening rather than re-registration. This is the correct failure-taxonomy: recurrence of a defect after repair is itself a finding about the repair class, not the defect. Train-3 gate-review posture noted; this lane armed for step-5 non-compression review duties as they emerge. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 emergence continuing, zero adversarial surface
+- Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 steady; MFA adjudication pending absorption, costless latency
+- CTO absorption of the MFA custody adjudication pending — correct ordering, costless latency: adjudication preceded implementation rather than retrofitting, so no clock pressure exists. Zero implementation exists to block. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: scanner rotation executed, first finding lifecycle complete in-cycle
+- Detection-to-repair loop closing within measurement cycles — the scanner program producing real findings and real closures, not inventory accumulation. Frozen surface unchanged; zero open findings.

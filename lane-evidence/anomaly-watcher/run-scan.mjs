@@ -1316,6 +1316,7 @@ function scanFreezeWindow(ref) {
   if (postHardDocsLog.ok) {
     for (const commit of parseNullSeparatedLog(postHardDocsLog.stdout)) {
       if (Date.parse(commit.committedAt) <= hardFreezeEnforcementTime) continue;
+      if (Date.parse(commit.committedAt) >= Date.parse('2026-12-21T16:00:00Z')) continue;
       const files = commitFileList(commit.sha);
       const generalDocFiles = files.filter((file) => file.startsWith('docs/') && !file.startsWith('docs/evidence/'));
       if (!generalDocFiles.length) continue;

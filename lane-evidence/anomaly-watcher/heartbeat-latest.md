@@ -1,13 +1,14 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-22T06:01:59.734Z
-Integration: `b1088db78a662f4eac449788435c6d5bb6c8f3e7`
-Main: `76ba699533c7ece41f20dca2ee7fdf97d693f7e5`
+Generated: 2026-12-22T11:49:56.915Z
+Integration: `62a359dd1a2f13f8e086745cde143887403a3104`
+Main: `9649248bfe8c1e0a604f9c15579d6e3de5ac9590`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 ## Active / tracked findings
 
 - **CRITICAL** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift differs from the steward-dispositioned 0027/0138/0140 plus dropped-0136 shape — status `active`; owner: migration steward / CTO
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-3ce140d` — RESOLVED-POST-TERMINATION: commit 3ce140d landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-b1088db` — RESOLVED-POST-TERMINATION: commit b1088db landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-59ad424` — RESOLVED-POST-TERMINATION: commit 59ad424 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-914b30b` — RESOLVED-POST-TERMINATION: commit 914b30b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
@@ -50,8 +51,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **MEDIUM** `AW-FREEZE-REPAIR-FORWARD-2d3f950` — post-freeze validation commit 2d3f950 is an adjudicated freeze breach held repair-forward — status `tracked-adjudicated-violation`; owner: Metric / Viktor / CTO
 - **MEDIUM** `AW-FREEZE-CONDITIONALLY-RATIFIED-1b2a6b1` — post-freeze validation commit 1b2a6b1 is conditionally ratified but remains a recorded procedure violation — status `tracked-adjudicated-violation`; owner: CTO / Release Tester
 - **MEDIUM** `AW-FREEZE-BATCH-KEEP-6ac16f7` — post-freeze validation commit 6ac16f7 is classified KEEP in the converged Noe+Pat batch table pending single-batch execution/final CTO acceptance — status `tracked-batch-classified`; owner: Noe+Pat batch table / CTO
-- **CRITICAL** `AW-HARD-FREEZE-EVIDENCE-DOC-79b3600` — post-hard-freeze commit 79b3600 directly landed certification/validation-status documentation outside the batch channel — status `active`; owner: CTO plus Technical Writer
-- **CRITICAL** `AW-HARD-FREEZE-EVIDENCE-DOC-8008dc8` — post-hard-freeze commit 8008dc8 directly landed certification/validation-status documentation outside the batch channel — status `active`; owner: CTO plus Technical Writer
 - **CRITICAL** `AW-HARD-FREEZE-EVIDENCE-DOC-b24f536` — post-hard-freeze commit b24f536 directly landed certification/validation-status documentation outside the batch channel — status `active`; owner: CTO plus Technical Writer
 - **CRITICAL** `AW-HARD-FREEZE-EVIDENCE-DOC-4825cb6` — post-hard-freeze commit 4825cb6 directly landed certification/validation-status documentation outside the batch channel — status `active`; owner: CTO plus Technical Writer
 - **CRITICAL** `AW-HARD-FREEZE-EVIDENCE-DOC-965240d` — post-hard-freeze commit 965240d directly landed certification/validation-status documentation outside the batch channel — status `active`; owner: CTO plus Technical Writer

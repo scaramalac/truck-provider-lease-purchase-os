@@ -1,0 +1,38 @@
+{
+ "schema": "data-analyst/req-queue-zero-measurement/v1",
+ "measuredAt": "2026-12-22T15:30Z",
+ "event": "REQ queue zero — 71/71 discharged + train-2 gate FINAL same cycle",
+ "protocolRef": "lane-evidence/data-analyst/req-queue-zero-measurement-protocol-preregistration-2026-12-22.md",
+ "m1_drainageCompletion": {
+  "firstVerificationAt": "2026-12-20T18:05:20-08:00",
+  "finalVerificationAt": "2026-12-22T00:46:11-08:00",
+  "elapsedHours": 30.68,
+  "verificationCount": 70,
+  "medianSpacingMinutes": 23.9,
+  "verdict": "cadence held — final-row spacing within 1.5x endgame median"
+ },
+ "m2_netFinding": {
+  "openingsDuringDrainage": 10,
+  "ledgerOpenAtZero": 9,
+  "verdict": "net-finding positive — endgame verification adversarial through the final row; openings exceeded closures during terminal drainage"
+ },
+ "m3_ledgerDrainageIndependence": {
+  "ledgerOpenAtQueueZero": 9,
+  "verdict": "ledger independent as pre-registered — queue-zero does not mean defect-zero; 9 defects remain open with repair ownership; no conflation detected in canon closure announcements"
+ },
+ "m4_postZeroAllocation": {
+  "verdict": "measurement window opens now — 24h allocation reading due next cycle; initial signals: verification capacity reallocating toward defect-ledger repair verification and scanner-hardening queue"
+ },
+ "m5_terminalCadenceIntegrity": {
+  "finalFiveSpacingsMinutes": [
+   24.2,
+   24.1,
+   23.5,
+   24.1,
+   24.8
+  ],
+  "medianEndgameSpacingMinutes": 23.9,
+  "verdict": "metronome held through row 71 — spacing distribution consistent with endgame median"
+ },
+ "antiRetrofittingNote": "no surprises outside the five pre-registered measurements required post-hoc amendment; the dual-closure coincidence (train-2 FINAL same cycle) is reported as observed texture, not folded into scoring"
+}

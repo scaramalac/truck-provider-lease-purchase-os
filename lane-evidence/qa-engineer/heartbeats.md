@@ -936,3 +936,15 @@ Extended-interval witness per declared cadence. Since the cadence declaration: z
 ## 2026-12-22T11:20:00Z — TRIGGER: typecheck-dimension ownership published, binding correction executed
 
 Train-2 CI caught 10 noUncheckedIndexedAccess strictness errors in QA-authored v5 code — repaired annotation-only by operator, scan-confirmed zero logic change. QA owns both layers without mitigation: the defects are mine, and the worse failure — tsc INITIATED during development but output never read, started-not-finished carrying verification's shape without substance (decorative-guard species in QA's own chain). Orthogonal-dimensions lesson adopted verbatim: arithmetic and construction were measured, typecheck is a separate dimension nobody measured; per-dimension coverage oracle applies to verification lanes themselves. BINDING CORRECTION: tsc --noEmit mandatory completed-output dimension for any TS landing, cited in evidence. Re-witness on current canon bytes: 29/29 suites green, typecheck ZERO errors project-wide — strictness dimension now verified where unmeasured. Residual registered: repair belonged to QA's seat; the correction exists so the next is caught in-lane.
+
+## 2026-12-22T12:30:00Z — interval witness: pin chain closed in main, orthogonality propagated
+
+Extended-interval witness. Since typecheck-ownership publication: (1) fixture blob pin e4a4c789 byte-verified IN MAIN fleet-side — pin chain closed end-to-end (declared-at-staging → recomputed-at-pin → landed-at-bytes → mainline-verified, zero drift any step); (2) verification-orthogonality absorbed as fleet doctrine vocabulary — the typecheck lesson propagating; (3) train-2 gate steps 1-4 PASS, phase-13 paper planning under adjudication discipline. Zero QA-surface anomalies, zero open items. Triggers armed.
+
+## 2026-12-22T13:15:00Z — dual closure absorbed: REQ queue 71/71 complete + train-2 gate FINAL
+
+State-change witness: REQ queue COMPLETE 71/71 (full requirements-traceability discharge incl finance-positive rows — rollback forward-only, reconciliation cent-exact, lifecycle idempotency) and train-2 post-merge gate VERDICT PASS FINAL step-5 dual-review satisfied — second merge wave fully closed. The train-2 wave carrying QA's v5 batch machinery is now gate-closed end-to-end: batch landed → pin-verified in main → wave merge gate FINAL. QA surface fully closed in every dimension currently measured. No open items, triggers armed.
+
+## 2026-12-22T15:20:00Z — interval witness: train-3 preparation steady, reference triple includes QA pin
+
+Extended-interval witness. Train-3 merge wave in steady preparation; gino regression-watch reference triple (product surface 9649248bf + fixture pin e4a4c789 + migration chain 244/0248) armed — QA's delivered fixture bytes are a first-class element of the fleet's byte-exact regression baseline. Zero QA-surface anomalies across the quiet era, zero open items. Triggers armed: adapter commencement, rounding/coverage doctrine unblocks, v5 verification requests, QA-artifact anomalies.
