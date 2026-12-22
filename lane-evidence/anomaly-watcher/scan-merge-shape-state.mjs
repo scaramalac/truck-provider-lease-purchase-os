@@ -1,5 +1,6 @@
 export function scanMergeShape(tips, context) {
   const {
+    freezeCommit,
     git,
     isAncestor,
     lines,
