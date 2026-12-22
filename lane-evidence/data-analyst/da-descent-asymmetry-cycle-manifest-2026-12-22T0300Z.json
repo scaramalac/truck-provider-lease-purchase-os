@@ -1,0 +1,42 @@
+{
+  "manifestId": "da-descent-asymmetry-cycle-manifest-2026-12-22T0300Z",
+  "lane": "data-analyst",
+  "cycleTheme": "descent-asymmetry-and-instrument-erratum",
+  "generatedAt": "2026-12-22T03:00-08:00",
+  "artifacts": [
+    {
+      "path": "lane-evidence/data-analyst/descent-asymmetry-throughput-co-additive-supplement-2026-12-22.md",
+      "sha256": "92b47f832bba66ca162f38c29da185dbfb5e23d3876926424765666f2a65c5f5",
+      "bytes": 9097
+    },
+    {
+      "path": "lane-evidence/data-analyst/descent-asymmetry-synthesis-2026-12-22T0300Z.json",
+      "sha256": "af91c5b013cc507dc4ebe54bf762189d806b68f2d6781b736712e7cb5537da27",
+      "bytes": 2422
+    },
+    {
+      "path": "lane-evidence/data-analyst/co01-20-descent-asymmetry-delta-2026-12-22T0300Z.json",
+      "sha256": "f01150f482120ad7a1f1a8018910cca5900a2a85e115355f5859145f372b2234",
+      "bytes": 1014
+    },
+    {
+      "path": "lane-evidence/data-analyst/fleet-throughput-snapshot-merge-conscious-2026-12-22T0238Z.json",
+      "sha256": "e5c816c945d591355216bda273e12d9822120785dd14de81e3d103bcc70bb583",
+      "bytes": 4342
+    },
+    {
+      "path": "lane-evidence/data-analyst/postpin-evidence-size-scan-observation-2026-12-22T0238Z.json",
+      "sha256": "88fb5d30eea79776b46562df7e29da50fe82d3516baa331e79e61c4d15c80264",
+      "bytes": 1725
+    },
+    {
+      "path": "lane-evidence/data-analyst/evidence-quality-compact-summary-2026-12-22T0228Z.json",
+      "sha256": "fde15fa8a2cdbb0c797816f695116fb11d94b709305c3ba7916757f356b0e071",
+      "bytes": 7512
+    }
+  ],
+  "hashNote": "sha256 of blob bytes as committed (LF); pins travel cross-host",
+  "productCodeTouched": false,
+  "erratumNote": "scan observation superseded: 0228Z transient artifact corrected pre-publication; this manifest carries only the corrected pin-parsed observation",
+  "instrumentFastPathNote": "evidence-quality instrument fast-path discovered incidentally during regeneration: correct interleaved cat-file completes in ~2.2s; the previously registered ~50min cost was not intrinsic — supersedes the standing instrument-cost registration"
+}
