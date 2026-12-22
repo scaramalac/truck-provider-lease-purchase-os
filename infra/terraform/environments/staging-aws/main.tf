@@ -72,6 +72,14 @@ module "compute" {
   db_secret_arn     = module.security.db_app_runtime_secret_arn
   secrets_arns      = module.security.all_secret_arns
   certificate_arn   = "" # wired after ACM validation — dns rows documented in owner checklist
+  # honest current inventory: primary runtime + auth signing.
+  # per-role lane bindings (management/contractor/system/anonymous database roles)
+  # are added when the noe WS4 rotation procedure provisions the per-role credentials —
+  # binding them before the roles exist would be decorative wiring.
+  secret_env_bindings = {
+    DATABASE_URL = module.security.db_app_runtime_secret_arn
+    AUTH_SECRET  = module.security.session_signing_secret_arn
+  }
 }
 
 module "storage" {
