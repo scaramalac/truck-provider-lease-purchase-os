@@ -4064,3 +4064,10 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-22T02:52:56.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-22T03:21:10.084Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-22T02:59:41.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T02:59:54.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
