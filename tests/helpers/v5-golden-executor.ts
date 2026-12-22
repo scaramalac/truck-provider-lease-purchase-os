@@ -167,7 +167,7 @@ export function runMutatedOutputProbe(expected: Record<string, unknown>, actual:
   for (const segment of segments.slice(0, -1)) {
     node = (node[segment] ?? {}) as Record<string, unknown>;
   }
-  const leaf = segments[segments.length - 1];
+  const leaf = segments[segments.length - 1] ?? '';
   if (typeof node[leaf] === 'number') node[leaf] = (node[leaf] as number) + mutationDeltaCents;
   const divergences = detectCentDivergences(expected, mutated);
   return {
@@ -179,7 +179,7 @@ export function runMutatedOutputProbe(expected: Record<string, unknown>, actual:
 }
 
 function detectionDetail(divergences: CentDivergence[], prefix: string): string {
-  return divergences.length > 0 ? `${prefix} — detection fired at ${divergences[0].path}` : `${prefix} — DETECTION ABSENT: pipeline vacuous`;
+  return divergences.length > 0 ? `${prefix} — detection fired at ${divergences[0]?.path ?? 'unknown'}` : `${prefix} — DETECTION ABSENT: pipeline vacuous`;
 }
 
 export type MutatedInputProbeResult = {
@@ -204,7 +204,7 @@ function mutateNumericLeaf(inputs: unknown, mutationPath: string, delta: number)
     }
     node = (next ?? {}) as Record<string, unknown>;
   }
-  const leaf = segments[segments.length - 1];
+  const leaf = segments[segments.length - 1] ?? '';
   const arrayIndex = Number.isInteger(Number(leaf)) && Array.isArray(node) ? Number(leaf) : null;
   if (arrayIndex !== null) {
     return cloned;

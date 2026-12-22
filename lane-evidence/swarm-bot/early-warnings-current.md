@@ -1,20 +1,24 @@
-# SWARM BOT early warnings — current (2026-12-22T05:52:50.306Z)
+# SWARM BOT early warnings — current (2026-12-22T06:24:20.864Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **28**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **30**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 23m | lovely-fruitadens | — | 2026-12-22T05:29:49.000Z |
-| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-22T05:30:11.000Z |
-| critical | noe | dead | 8h 54m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-22T05:30:33.000Z |
-| critical | pluto | dead | 8h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-22T05:30:06.000Z |
+| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-22T06:03:03.000Z |
+| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-22T06:00:53.000Z |
+| warning | cto | idle | 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T06:03:08.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-22T06:04:09.000Z |
+| critical | noe | dead | 9h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pablo | idle | 23m | repeated-petalite | — | 2026-12-22T06:01:04.000Z |
+| critical | pluto | dead | 8h 36m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T06:01:34.000Z |
 | critical | security-reviewer | no-signal | 4d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-22T05:31:00.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T06:01:30.000Z |
 
 ## Freeze-window warnings
+- **critical** 76324e2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
+- **critical** b1088db landed on a frozen product surface after HARD FREEZE with no exemption channel: repair(v5-golden): noUncheckedIndexedAccess strictness — 10 typecheck errors caught by train-2 CI gate
 - **critical** f5d7290 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-062 final independent review row
 - **critical** 79b3600 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-061 enterprise UI row
 - **critical** 3d64003 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-059 production readiness row

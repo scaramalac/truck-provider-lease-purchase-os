@@ -980,3 +980,11 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. REQ-062
 ## 2026-12-22T05:34:17Z — post-terminal watch 23: count-class-genus
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. REQ-063 delivery package in verification. Data-analyst count-class-genus cycle: the inflating-direction asymmetry measured — count-class defects systematically inflate rather than deflate, so direction matters for triage priority (151st measurement). PAT delta 240 conformant.
+
+## 2026-12-22T05:58:26Z — post-terminal watch 24: phase-13 paper-only planning
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Phase-13 forward planning begins paper-only: hosting topology decision draft (options analysis, NO commitment), secrets management design draft (NO provisioning), environment promotion runbook draft (rehearsal procedure only). The paper-only discipline — decide nothing in artifacts, commit nothing in infrastructure before authority — carries the certification-era governance forward into planning. Data-analyst provenance-clearance cycle: mutation-safety doctrine — what may mutate what, audited before mutation (152nd measurement). PAT delta 241 conformant.
+
+## 2026-12-22T06:21:25Z — post-terminal watch 25: verification-orthogonality
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Typecheck blind-spot caught by the CI gate and converted to doctrine: lane-level tsc gate mandatory going forward; ariel disclosed its own exposure honestly, qa took ownership with binding correction, re-witness green. Data-analyst verification-orthogonality cycle: gates that overlap imperfectly catch what each other misses — redundancy is coverage not waste (153rd measurement). Phase-13 paper era continues with observability inventory + alert catalog draft. PAT delta 242 conformant.

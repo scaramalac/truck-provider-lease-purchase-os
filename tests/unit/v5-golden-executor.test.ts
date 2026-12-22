@@ -33,7 +33,7 @@ describe('v5 golden executor machinery', () => {
   it('detects a single flipped cent', () => {
     const divergences = detectCentDivergences({ netSettlementCents: 57500 }, { netSettlementCents: 57501 });
     expect(divergences).toHaveLength(1);
-    expect(divergences[0].path).toBe('netSettlementCents');
+    expect(divergences[0]?.path).toBe('netSettlementCents');
     expect(detectCentDivergences({ a: 1 }, { a: 1 })).toHaveLength(0);
   });
 
