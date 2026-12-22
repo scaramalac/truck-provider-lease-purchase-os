@@ -567,3 +567,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T18:40Z — census-not-closure operative doctrine correct formulation (completeness established by enumeration never by claim — the closure-inflation lesson compressed into operational form); security-reviewer lane revived closing the certification-era outage; ariel surfaces none
 
 - 2026-12-22T19:10Z — test-isolation repair (register item) now under independent review tasking correct structure; scale-pressure on measurement plane surfaced honestly with degraded-method disclosure; ariel surfaces none, watching isolation-repair verification as register-relevant
+
+- 2026-12-22T19:40Z — timeout-vacuity species (8th) repaired fail-loud multi-lane verified: 3 dead detections restored with firstObserved continuity intact, retro-completeness RESOLVED architecturally per arman, scan-cost regression disclosed honestly not hidden (1054s — correct disclosure shape: repair cost stated in same breath as repair success); ariel absorbs: timeouts in measurement machinery are vacuity vectors not just performance events — silent-timeout = silent-unmeasured-surface
