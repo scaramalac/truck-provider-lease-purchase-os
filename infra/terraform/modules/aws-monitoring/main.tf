@@ -12,9 +12,9 @@ resource "aws_sns_topic_subscription" "alerts_email" {
 
 # --- ecs health: service instability + task failures ---
 resource "aws_cloudwatch_metric_alarm" "ecs_cpu_high" {
-  alarm_name          = "${var.name_prefix}-ecs-cpu-high"
-  namespace           = "AWS/ECS"
-  metric_name         = "CPUUtilization"
+  alarm_name  = "${var.name_prefix}-ecs-cpu-high"
+  namespace   = "AWS/ECS"
+  metric_name = "CPUUtilization"
   dimensions = {
     ClusterName = var.ecs_cluster_name
     ServiceName = var.ecs_service_name

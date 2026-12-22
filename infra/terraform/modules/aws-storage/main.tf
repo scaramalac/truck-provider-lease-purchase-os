@@ -2,7 +2,7 @@ resource "aws_s3_bucket" "documents" {
   bucket              = "${var.name_prefix}-${var.environment}-documents"
   object_lock_enabled = true
   force_destroy       = false # deletion is never silent on a legal-evidence store
-  tags = merge(var.labels, { Name = "${var.name_prefix}-documents" })
+  tags                = merge(var.labels, { Name = "${var.name_prefix}-documents" })
 }
 
 resource "aws_s3_bucket_versioning" "documents" {
@@ -65,7 +65,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "documents" {
 resource "aws_s3_bucket" "tfstate" {
   bucket        = "${var.name_prefix}-${var.environment}-tfstate"
   force_destroy = false
-  tags = merge(var.labels, { Name = "${var.name_prefix}-tfstate" })
+  tags          = merge(var.labels, { Name = "${var.name_prefix}-tfstate" })
 }
 
 resource "aws_s3_bucket_versioning" "tfstate" {

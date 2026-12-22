@@ -3,8 +3,8 @@
 # "Do not automatically shut down production financial systems, databases
 # or security services solely because a budget alert fires."
 resource "aws_budgets_budget" "monthly_total" {
-  for_each  = toset(var.thresholds_usd)
-  name      = "${var.name_prefix}-monthly-alert-${each.value}"
+  for_each     = toset(var.thresholds_usd)
+  name         = "${var.name_prefix}-monthly-alert-${each.value}"
   budget_type  = "COST"
   limit_amount = each.value
   limit_unit   = "USD"
@@ -40,8 +40,8 @@ resource "aws_ce_anomaly_monitor" "service" {
 }
 
 resource "aws_ce_anomaly_subscription" "alerts" {
-  name      = "${var.name_prefix}-anomaly-alerts"
-  frequency = "DAILY"
+  name             = "${var.name_prefix}-anomaly-alerts"
+  frequency        = "DAILY"
   monitor_arn_list = [aws_ce_anomaly_monitor.service.arn]
   subscriber {
     type    = "EMAIL"

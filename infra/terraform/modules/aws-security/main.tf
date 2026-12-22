@@ -14,7 +14,7 @@ resource "aws_kms_key" "this" {
   description             = "${var.name_prefix} ${each.key}: ${each.value}"
   deletion_window_in_days = 30 # maximum protection against accidental deletion
   enable_key_rotation     = true
-  tags = merge(var.labels, { Name = "${var.name_prefix}-kms-${each.key}" })
+  tags                    = merge(var.labels, { Name = "${var.name_prefix}-kms-${each.key}" })
 }
 
 resource "aws_kms_alias" "this" {
@@ -52,7 +52,7 @@ resource "aws_kms_key_policy" "this" {
           "kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*",
           "kms:GenerateDataKey*", "kms:DescribeKey"
         ]
-        Resource  = "*"
+        Resource = "*"
         Condition = {
           StringEquals = { "aws:PrincipalAccount" = data.aws_caller_identity.current.account_id }
         }
