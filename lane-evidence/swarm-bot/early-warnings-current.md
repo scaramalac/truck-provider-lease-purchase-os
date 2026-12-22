@@ -1,16 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-22T00:33:51.398Z)
+# SWARM BOT early warnings — current (2026-12-22T00:39:11.465Z)
 
 Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **26**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-22T00:12:55.000Z |
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T00:13:41.000Z |
-| warning | cto | idle | 1h 36m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| critical | noe | dead | 3h 35m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-22T00:13:17.000Z |
-| critical | pluto | dead | 2h 45m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| critical | security-reviewer | dead | 19h 51m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-22T00:17:08.000Z |
+| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-22T00:18:11.000Z |
+| warning | cto | idle | 1h 41m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| critical | noe | dead | 3h 41m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 2h 51m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T00:17:19.000Z |
+| critical | security-reviewer | dead | 19h 56m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
