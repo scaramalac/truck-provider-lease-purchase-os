@@ -497,3 +497,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — completion-wave vigil: no new non-lane-evidence landings since v5 batch
 - Latest frozen-surface mutation remains 59ad4243 (v5 batch, governed two-PASS path, already reviewed this lane). Zero post-gate landings in src/tests requiring adversarial review. Completion-wave posture is lane-heartbeat, not new claims. Zero open findings; watch continues.
+
+## 2026-12-22 — vigil steady: completion wave, zero adversarial surface
+- Frozen-surface state unchanged since v5 batch; register items event-triggered; zero open findings.
