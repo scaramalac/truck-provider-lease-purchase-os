@@ -4138,3 +4138,11 @@
 - WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-22T03:57:26.000Z; assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-22T03:57:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-22T03:58:39.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-22T04:23:55.330Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-22T04:00:14.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-22T03:59:24.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-22T04:03:47.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
