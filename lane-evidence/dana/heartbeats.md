@@ -471,3 +471,4 @@ Committing and pushing.
 - 2026-12-22T11:08:32Z — corrective verification: writer c4d635f7 drift-watch c222 VERIFIED (report drift-watch-c222-verification-2026-12-22.md) — sixth consecutive clean sweep. Open ledger 9 defects, no REQ correctives yet.
 - 2026-12-22T11:32:25Z — corrective verification: writer 42df2511 drift-watch c223 VERIFIED (report drift-watch-c223-verification-2026-12-22.md) — seventh consecutive clean sweep. Open ledger 9 defects, no REQ correctives yet.
 - 2026-12-22T11:56:12Z — corrective verification: writer 2ac24cee drift-watch c224 VERIFIED (report drift-watch-c224-verification-2026-12-22.md) — eighth consecutive clean sweep. Open ledger 9 defects, no REQ correctives yet.
+- 2026-12-22T12:20:04Z — corrective verification: writer 734b5896 drift-watch c225 VERIFIED (report drift-watch-c225-verification-2026-12-22.md) — ninth consecutive clean sweep. Open ledger 9 defects, no REQ correctives yet.

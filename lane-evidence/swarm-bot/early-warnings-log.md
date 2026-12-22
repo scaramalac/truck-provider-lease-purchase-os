@@ -128,3 +128,38 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T11:36:37.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T11:36:24.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T12:03:46.796Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T12:08:54.441Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-22T11:45:50.000Z; assignment: CI-truth corroboration
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-22T11:48:32.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-22T11:47:56.000Z; assignment: unknown
+
+## 2026-12-22T12:14:17.603Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-22T11:52:57.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-22T11:52:51.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-22T12:19:29.603Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-22T11:56:33.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-22T11:58:46.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-22T12:25:11.247Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-22T12:03:46.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-22T12:03:28.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-22T12:03:12.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-22T12:02:22.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-22T12:03:38.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-22T12:03:36.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-22T12:03:38.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

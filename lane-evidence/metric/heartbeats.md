@@ -288,3 +288,4 @@
 - 11:08Z train-3 steady — swarm-bot rotation executed blocker cleared, criticals floor holding. No metric routing. Lane idle-correct.
 - 11:32Z first scanner-finding lifecycle complete (findings 2->1), train-3 blocked on rotation patch. No metric routing. Lane idle-correct.
 - 11:56Z rotation-as-standing-control mesh adjudication — retroactive continuity proof invariant PASS, monitored-control doctrine. No metric routing. Lane idle-correct.
+- 12:19Z RULING rotation standing-control R-1..R-4 — train-3 UNBLOCKED; monolith extraction staged plan drafted risk-ascending. No metric routing. Lane idle-correct.

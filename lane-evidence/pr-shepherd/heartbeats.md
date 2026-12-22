@@ -1044,3 +1044,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Rotatio
 ## 2026-12-22T11:56:24Z — post-terminal watch 39: continuity proof PASS
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Rotation continuity proven retroactively, invariant PASS meeting the arman binding condition. Scheduled rotation now proposed as standing control at mesh adjudication — episodic ceremony hardening into continuous machinery. Two-stage gating separates scan-health from program-motion (166th measurement). Drift-watch c224 zero repairs. PAT delta 256 conformant.
+
+## 2026-12-22T12:19:58Z — post-terminal watch 40: train-3 unblocked
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO RULING: rotation adopted as standing control under binding conditions R-1..R-4 — train-3 UNBLOCKED. Alva independent verification of the continuity proof: all 3 hashes EXACT, invariant PASS. Institutionalization cycle: intervention-to-control conversion with retroactive binding (167th measurement). Drift-watch c225 zero repairs. PAT delta 257 conformant.
