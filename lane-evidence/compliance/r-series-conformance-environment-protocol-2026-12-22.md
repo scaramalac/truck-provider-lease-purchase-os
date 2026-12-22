@@ -24,3 +24,8 @@ Unchanged — see post-queue defect register. REQ-024-MODCOUNT-R1, REQ-061-SPECC
 ## Scope and honesty boundary
 
 Additive evidence-only protocol. Zero controlled product/legal surfaces touched.
+
+## Erratum note — validator discipline
+
+Initial commit of this protocol chained through despite validator RED (needle case-sensitivity mismatch — "inline env-override" vs capitalized "Inline env-override" in the document). Validator corrected to case-robust substrings; validator GREEN confirmed post-fix and recorded in env-protocol-validator-run.txt. Process lesson recorded: chained `&&` after the validator gate was bypassed by the commit pipeline ordering — future artifact pipelines will gate the commit strictly on validator exit before any git operation. This lane's own err-detect-correct-remember instance, second of the day.
+

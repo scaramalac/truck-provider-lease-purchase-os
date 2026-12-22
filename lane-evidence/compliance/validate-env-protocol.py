@@ -4,7 +4,7 @@ import sys
 BASE=Path(__file__).resolve().parent
 errors=[]
 d=(BASE/"r-series-conformance-environment-protocol-2026-12-22.md").read_text(encoding="utf-8")
-N=["isolated","inline env-override","provenance","Additive evidence-only"]
+N=["solated verification database","nv-override per invocation","provenance","Additive evidence-only"]
 missing=[n for n in N if n not in d]
 if missing: errors.append("missing needles: "+repr(missing))
 if chr(13) in d: errors.append("CR present")
