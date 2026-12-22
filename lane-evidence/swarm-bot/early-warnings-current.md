@@ -1,16 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-22T07:01:27.671Z)
+# SWARM BOT early warnings — current (2026-12-22T07:06:53.512Z)
 
 Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **30**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-22T06:38:17.000Z |
-| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-22T06:38:55.000Z |
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T06:38:51.000Z |
-| warning | cto | idle | 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T06:03:08.000Z |
-| critical | noe | dead | 10h 3m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 9h 13m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T06:38:55.000Z |
+| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T06:45:40.000Z |
+| warning | cto | idle | 1h 3m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T06:03:08.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-22T06:45:41.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-22T06:45:31.000Z |
+| critical | noe | dead | 10h 8m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 9h 18m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-22T06:46:26.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
