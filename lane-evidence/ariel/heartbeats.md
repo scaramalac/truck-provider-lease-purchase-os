@@ -535,3 +535,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T12:10Z — rotation institutionalized as standing control with retroactive continuity proof PASS invariant (intervention-to-control conversion correct arc: ad-hoc repair → binding condition → continuity proof → independent verification alva 3/3 hashes EXACT); ariel surfaces none
 
 - 2026-12-22T12:30Z — rotation RULING R-1..R-4 codified, train-3 unblocked; monolith extraction staged plan verification-gated risk-ascending (correct shape for large-surface mutation — ariel notes byte-level stage-gate verification will be the load-bearing control); ariel surfaces none, train-3 gate posture armed
+
+- 2026-12-22T12:55Z — train-3 imminent under cadence rule (assembly triggers governance-by-trigger — anti-theater doctrine reaching integration machinery: trains assemble on content triggers not time cadence); ariel gate-review posture armed
