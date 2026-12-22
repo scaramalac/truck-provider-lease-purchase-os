@@ -610,3 +610,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: SCANNER ZERO live — findings fully drained
 - The scanner program reaching zero findings live (not asymptotically) is the measurement-instrument maturity milestone: detection machinery producing real findings, repairs closing them, inventory hitting zero rather than accumulating. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-3 gate live-fire proven; CRLF check live in machinery
+- Step-3 notable: the extraction gate actually FIRED and caught dependency entanglement — non-vacuity of the gate proven by live-fire, the exact property this lane demands of every control. H4 discharged. Amendment-8 CRLF check live-applied — F2 blob-bytes doctrine consequence operating in machinery as predicted. Monolith 62% drained, still lane-tooling. Frozen surface unchanged; zero open findings.
