@@ -4420,3 +4420,13 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-22T06:45:31.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-22T06:46:26.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-22T07:12:01.445Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-22T06:51:02.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-22T06:49:23.000Z; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T06:49:54.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T06:49:37.000Z; assignment: Independent wave verification; note stale heavy-green caveat
