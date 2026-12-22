@@ -559,3 +559,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: REQ-069 cent-exact endgame; adjudication absorption pending
 - Frozen surface unchanged since reviewed repairs; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — DUAL CLOSURE: REQ queue 71/71 complete + train-2 gate FINAL; verdict artifact method-shape verified
+- Train-2 verdict artifact verified: step-5 element carries reviews method-differentiated exactly — ariel (machine-exact provenance, variance load-signature) vs arman (adversarial lane, spine independently recomputed, CI witness machine-verified via API, deviation-direction convergence-class). Non-compression coordination note cited honestly in the artifact — process-honesty in the terminal document again. REQ queue zero executed per pre-registered protocol. Frozen surface unchanged; zero open findings.
