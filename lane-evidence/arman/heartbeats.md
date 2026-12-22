@@ -509,3 +509,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — vigil steady: quiet round, zero adversarial surface
 - Frozen surface unchanged since 59ad4243; completion wave continues; zero open findings.
+
+## 2026-12-22 — vigil steady: tempo-descent round, matching cadence
+- Fleet-wide cadence descent declared; frozen surface unchanged; zero adversarial surface. Adversarial lane remains armed event-triggered — quiet is the correct posture when nothing is landing. Zero open findings.
