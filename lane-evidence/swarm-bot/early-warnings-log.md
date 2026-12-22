@@ -4022,3 +4022,12 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-22T02:27:48.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-22T02:28:20.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-22T02:27:41.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-22T02:54:08.913Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-22T02:32:36.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-22T02:32:27.000Z; assignment: Independent wave verification; note stale heavy-green caveat
