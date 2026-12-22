@@ -119,7 +119,7 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | Req | Requirement | Status | Evidence |
 |---|---|---|---|
 | 9.1 | App runs in container locally | Locally validated | production-mode boot PASS: zod env enforcement verified, production isolation guard correctly refuses unmigrated databases, boots clean against migrated pg16 |
-| 9.2 | App connects to RDS via secrets-injected env | Not started | secret-to-env bindings marked "wired per environment after secrets exist" |
+| 9.2 | App connects to RDS via secrets-injected env | Locally validated | binding mechanism complete + DATABASE_URL/AUTH_SECRET wired in environment roots; per-role lane bindings honestly deferred until roles exist (decorative-wiring avoidance) |
 | 9.3 | Document storage abstraction → S3 | Not started | gino WS5 |
 | 9.4 | No Truck-Provider-specific hardcoding in infra | Locally validated | modules parameterized by name_prefix |
 | 9.5 | Synthetic data only in staging | Standing constraint | enforced in all staging planning |
