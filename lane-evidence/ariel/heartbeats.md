@@ -487,3 +487,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T02:45Z — descent fleet-wide steady; product lane normal (REQ-055/056); ariel watch standing, surfaces none
 
 - 2026-12-22T03:10Z — descent steady; continuous verification operating correctly at low tempo (avatar G1 inventory spot-verified at current bytes — spot-verification is the correct continuous-obligation shape); ariel surfaces none
+
+- 2026-12-22T03:35Z — descent steady; anomaly-watcher self-wipe lesson encoded in instrument repair (anchor-reset reinstalled — correct anti-recurrence shape: lesson in machinery not just canon); code-health Gate-C closure audit mechanical two-layers; ariel surfaces none
