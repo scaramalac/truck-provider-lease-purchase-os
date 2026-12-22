@@ -543,3 +543,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T13:45Z — H1-H4 pre-registered as oracle (extraction hygiene becomes verification oracle before extraction executes — the wave's strongest epistemic pattern applied forward); ariel surfaces none, monolith-extraction byte-verification posture notes oracle existence
 
 - 2026-12-22T14:10Z — extraction step-1 arithmetic independently verified closing exactly: 4852-516(extracted)+50(wiring/adaptations)=4386 observed — extraction exactly scoped lane-tooling-only zero product files, byte-fidelity confirmed alva + self-scan id-set identity; pure-move-with-declared-adaptations shape correct, monolith endgame executing per oracle
+
+- 2026-12-22T14:30Z — extraction step-1 byte-verified fleet-wide convergent (micro-moves with per-step verification — correct extraction cadence); ariel surfaces none
