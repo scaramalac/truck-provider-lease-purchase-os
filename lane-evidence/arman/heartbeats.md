@@ -571,3 +571,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: train-3 emerging; recurrence-doctrine concurrence
 - Noted correct recurrence doctrine operating at anomaly-watcher: second self-wipe within days correctly read as evidence the first encoding insufficient — response escalated to mechanization hardening rather than re-registration. This is the correct failure-taxonomy: recurrence of a defect after repair is itself a finding about the repair class, not the defect. Train-3 gate-review posture noted; this lane armed for step-5 non-compression review duties as they emerge. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 emergence continuing, zero adversarial surface
+- Frozen surface unchanged; zero open findings.
