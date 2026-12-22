@@ -956,3 +956,7 @@ Extended-interval witness. H1-H4 extraction-hygiene protocol pre-registered as o
 ## 2026-12-22T19:50:00Z — interval witness: SCANNER ZERO era, extraction hygienic, product extraction pending
 
 Extended-interval witness. SCANNER ZERO live — watcher monolith draining byte-identical both directions, H1-H4 oracle falsifiable-and-passing throughout. Product monolith extraction remains the pending elevated-watch event; QA pin e4a4c789 inside the armed baseline. Zero QA-surface anomalies, zero open items. Triggers armed.
+
+## 2026-12-22T22:10:00Z — interval witness: closure-inflation genus named — taxonomy growth adjacent to QA's own
+
+Extended-interval witness. Closure-inflation genus NAMED in canon — the drift event generalized into falsifiable doctrine for future premature-closure claims. Registered affinity: this is fleet taxonomy growth in the same genus-family as QA's own contributions (vacuity species, emission-genus extension) — machinery layers misrepresenting state to downstream consumers, direction-independent. The erratum cascade completed in correct shape (false claim retracted, true measurements preserved). Extraction 77% drained, all lane-tooling still. QA pin inside armed baseline; zero open items; triggers armed.
