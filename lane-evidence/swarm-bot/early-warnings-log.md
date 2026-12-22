@@ -1103,3 +1103,11 @@
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-22T23:13:59.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T23:45:31.274Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-22T23:25:29.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-22T23:24:49.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
