@@ -948,3 +948,7 @@ State-change witness: REQ queue COMPLETE 71/71 (full requirements-traceability d
 ## 2026-12-22T15:20:00Z — interval witness: train-3 preparation steady, reference triple includes QA pin
 
 Extended-interval witness. Train-3 merge wave in steady preparation; gino regression-watch reference triple (product surface 9649248bf + fixture pin e4a4c789 + migration chain 244/0248) armed — QA's delivered fixture bytes are a first-class element of the fleet's byte-exact regression baseline. Zero QA-surface anomalies across the quiet era, zero open items. Triggers armed: adapter commencement, rounding/coverage doctrine unblocks, v5 verification requests, QA-artifact anomalies.
+
+## 2026-12-22T17:40:00Z — interval witness: train-3 imminent holding, extraction oracle pre-registered
+
+Extended-interval witness. H1-H4 extraction-hygiene protocol pre-registered as oracle with falsifiable predictions before monolith execution begins — anti-post-hoc discipline at exactly the regression-risk surface. Train-3 imminent holding. Zero QA-surface anomalies; QA pin e4a4c789 remains inside the armed regression baseline. No open items, triggers armed.
