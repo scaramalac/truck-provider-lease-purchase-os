@@ -1,18 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-22T07:59:12.609Z)
+# SWARM BOT early warnings — current (2026-12-22T08:04:21.391Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **29**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **29**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-22T07:37:53.000Z |
-| warning | cto | idle | 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T07:28:30.000Z |
-| critical | noe | dead | 11h 1m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-22T07:37:03.000Z |
-| critical | pluto | dead | 10h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T07:37:23.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-22T07:43:38.000Z |
+| warning | cto | idle | 35m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T07:28:30.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-22T07:43:51.000Z |
+| critical | noe | dead | 11h 6m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 10h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T07:37:18.000Z |
 
 ## Freeze-window warnings
 - **critical** c498fc8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-067 financing legal architecture row
