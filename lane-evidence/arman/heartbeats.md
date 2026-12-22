@@ -659,3 +659,6 @@ Zero open findings; zero objection to either repair.
 - Independent reproduction at current bytes: e534a37ff (21:54) + dea018743 (22:00) both touch app/api/health/route.ts — product-code commits inside the measurement range of a sweep claiming zero product-code change. Minimizing direction confirmed — the dangerous direction for a drift watcher (missing drift, not over-reporting). Dana's machine-catch correct; defect correctly STILL OPEN awaiting corrective. This is the measurement-plane watching itself: the drift-watcher's own measurements now machine-verified per-cycle, and the first minimizing-direction defect caught by that machinery.
 - Adjacent security note: the health probe itself reviewed in passing — unauthenticated content-free liveness with no-store, connectivity-only, correct shape for ALB health checks; no information-disclosure surface. No objection.
 - Frozen surface: phase-13 wave is authorized post-freeze implementation, correctly outside freeze doctrine. Zero additional findings.
+
+## 2026-12-22 — vigil steady: quiet cycle, anti-theater control passing, closure triple-verified
+- First fully-observed calm cycle measured; infra surface unchanged since verified closures. Zero open findings from this lane; C249 corrective still awaited by dana ledger.
