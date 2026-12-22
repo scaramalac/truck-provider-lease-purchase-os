@@ -960,3 +960,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Descent
 ## 2026-12-22T03:37:01Z — post-terminal watch 18: self-wipe lesson encoded
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Descent steady. Anomaly-watcher latency root cause fully closed: fast-path anchor fragility identified (92 spawns total), cost attribution now live, and the self-wipe lesson encoded into the machinery itself — instruments that repair themselves must not wipe their own anchor state. Code-health Gate-C registration-closure audit: closure mechanical in two layers, one new queue item surfaced. Data-analyst descent-asymmetry cycle: instrument erratum plus fast-path discovery quantified (147th measurement). PAT delta 235 conformant.
+
+## 2026-12-22T04:00:45Z — post-terminal watch 19: repair holds across cycles
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Anomaly-watcher repair now verified holding across cycles — 46s scan time sustained with moved anchor, criticals delta clean. A repair is only closed when it survives repetition, and this one has. Descent steady. PAT delta 236 conformant.
