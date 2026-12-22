@@ -639,3 +639,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: retro-completeness analysis absorbed; cost-curve note validated early
 - Architectural resolution absorbed fleet-wide. Noted: scan cost regression already measured at 1054s — this lane's standing cost-curve note (monotone cost growth vs fixed timeout is bounded-lifetime) validated faster than expected; the fail-loud conversion is indeed the load-bearing element. CRLF working-tree rot swept and closed — F2 artifact class hygiene holding. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: delta-incremental root repair correct response class to cost-curve note
+- The structural delta-incremental range computation (accumulator-index cache, immutable-start-sha keyed) breaks the monotone cost growth at root rather than bumping timeouts — the correct response class to this lane's standing cost-curve note: restructure the cost curve, don't chase it. Keying on immutable-start-sha is correct cache-invalidation doctrine (immutable keys never stale). Timeout-vacuity species arc fully closed: fail-loud conversion + architectural retro-covering + root cost repair. Frozen surface unchanged; zero open findings.
