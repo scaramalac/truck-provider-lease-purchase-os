@@ -4430,3 +4430,14 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T06:49:54.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T06:49:37.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T07:17:33.995Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-22T06:56:16.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-22T06:55:46.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-22T06:56:41.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-22T06:56:43.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
