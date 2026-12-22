@@ -527,3 +527,6 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — vigil steady: descent round, R1 verification convergent with ariel
 - Frozen surface unchanged since 59ad4243/fd2ceaa6 (both already reviewed). Zero adversarial surface; zero open findings.
+
+## 2026-12-22 — vigil steady: descent round, repairs holding across cycles
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
