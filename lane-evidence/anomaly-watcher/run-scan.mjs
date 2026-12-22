@@ -390,15 +390,22 @@ function blobBytesAt(revision, file) {
   return result.ok ? result.stdout : null;
 }
 function laneEvidenceNameStatusRange(startExclusive, endInclusive) {
-  const key = `lane-evidence-name-status-range-v2:${startExclusive}:${endInclusive}`;
   const cacheable = immutableShaRef(startExclusive) && immutableShaRef(endInclusive);
+  const indexKey = `lane-evidence-ns-accum-index-v1:${startExclusive}`;
+  let accum = new Map();
+  let deltaStart = startExclusive;
   if (cacheable) {
-    const cached = diskCacheGet('git', key);
-    if (cached.hit) return new Map(cached.value);
+    const index = diskCacheGet('git', indexKey);
+    if (index.hit && index.value && immutableShaRef(index.value.tipSha) && Array.isArray(index.value.entries)) {
+      const ancestry = git(['merge-base', '--is-ancestor', index.value.tipSha, endInclusive], { allowFailure: true });
+      if (ancestry.ok) {
+        accum = new Map(index.value.entries);
+        deltaStart = index.value.tipSha;
+      }
+    }
   }
-  const result = git(['log', '--reverse', '--format=@COMMIT@%H|%ct|%s', '--name-status', `${startExclusive}..${endInclusive}`, '--', 'lane-evidence'], { allowFailure: true, timeout: 300000 });
+  const result = git(['log', '--reverse', '--format=@COMMIT@%H|%ct|%s', '--name-status', `${deltaStart}..${endInclusive}`, '--', 'lane-evidence'], { allowFailure: true, timeout: 300000 });
   if (!result.ok) scanErrors.push({ scan: 'lane-evidence-name-status-range', error: `range query failed status ${result.status} — post-window batch detections VACUOUS this scan: ${(result.stderr || '').slice(0, 200)}` });
-  const byCommit = new Map();
   let current = null;
   if (result.ok) {
     for (const line of result.stdout.split(/\r?\n/)) {
@@ -407,7 +414,7 @@ function laneEvidenceNameStatusRange(startExclusive, endInclusive) {
         const rest = line.slice('@COMMIT@'.length);
         const [sha, epochText, ...subjectParts] = rest.split('|');
         current = sha.trim();
-        if (!byCommit.has(current)) byCommit.set(current, { sha: current, epoch: Number(epochText) || null, subject: subjectParts.join('|'), entries: [] });
+        if (!accum.has(current)) accum.set(current, { sha: current, epoch: Number(epochText) || null, subject: subjectParts.join('|'), entries: [] });
         continue;
       }
       if (!current) continue;
@@ -415,36 +422,43 @@ function laneEvidenceNameStatusRange(startExclusive, endInclusive) {
       const status = parts[0] || '';
       const file = parts[parts.length - 1] || '';
       if (!file.startsWith('lane-evidence/')) continue;
-      byCommit.get(current).entries.push({ status, file });
+      accum.get(current).entries.push({ status, file });
     }
   }
-  if (cacheable && result.ok) diskCacheSet('git', key, [...byCommit.entries()]);
-  return byCommit;
+  if (cacheable && result.ok) diskCacheSet('git', indexKey, { tipSha: endInclusive, entries: [...accum.entries()] });
+  return accum;
 }
 function laneEvidenceNumstatRange(startExclusive, endInclusive) {
-  const key = `lane-evidence-numstat-range-v1:${startExclusive}:${endInclusive}`;
   const cacheable = immutableShaRef(startExclusive) && immutableShaRef(endInclusive);
+  const indexKey = `lane-evidence-numstat-accum-index-v1:${startExclusive}`;
+  let accum = new Map();
+  let deltaStart = startExclusive;
   if (cacheable) {
-    const cached = diskCacheGet('git', key);
-    if (cached.hit) return new Map(cached.value);
+    const index = diskCacheGet('git', indexKey);
+    if (index.hit && index.value && immutableShaRef(index.value.tipSha) && Array.isArray(index.value.entries)) {
+      const ancestry = git(['merge-base', '--is-ancestor', index.value.tipSha, endInclusive], { allowFailure: true });
+      if (ancestry.ok) {
+        accum = new Map(index.value.entries);
+        deltaStart = index.value.tipSha;
+      }
+    }
   }
-  const result = git(['log', '--reverse', '--format=@COMMIT@%H', '--numstat', `${startExclusive}..${endInclusive}`, '--', 'lane-evidence'], { allowFailure: true, timeout: 300000 });
+  const result = git(['log', '--reverse', '--format=@COMMIT@%H', '--numstat', `${deltaStart}..${endInclusive}`, '--', 'lane-evidence'], { allowFailure: true, timeout: 300000 });
   if (!result.ok) scanErrors.push({ scan: 'lane-evidence-numstat-range', error: `range query failed status ${result.status} — post-window mutation classifications VACUOUS this scan: ${(result.stderr || '').slice(0, 200)}` });
-  const byCommit = new Map();
   let current = null;
   if (result.ok) {
     for (const line of result.stdout.split(/\r?\n/)) {
       if (!line.trim()) continue;
       if (line.startsWith('@COMMIT@')) {
         current = line.slice('@COMMIT@'.length).trim();
-        if (!byCommit.has(current)) byCommit.set(current, []);
+        if (!accum.has(current)) accum.set(current, []);
         continue;
       }
       if (!current) continue;
       const [addedText, deletedText, ...fileParts] = line.split('\t');
       const file = fileParts.join('\t');
       if (!file.startsWith('lane-evidence/')) continue;
-      byCommit.get(current).push({
+      accum.get(current).push({
         added: addedText === '-' ? null : Number.parseInt(addedText, 10),
         deleted: deletedText === '-' ? null : Number.parseInt(deletedText, 10),
         binary: addedText === '-' || deletedText === '-',
@@ -452,9 +466,10 @@ function laneEvidenceNumstatRange(startExclusive, endInclusive) {
       });
     }
   }
-  if (cacheable && result.ok) diskCacheSet('git', key, [...byCommit.entries()]);
-  return byCommit;
+  if (cacheable && result.ok) diskCacheSet('git', indexKey, { tipSha: endInclusive, entries: [...accum.entries()] });
+  return accum;
 }
+
 function laneEvidenceMutationAnalysis(sha, statusEntries, numstatEntries, blobLookup) {
   const numstatByFile = new Map((numstatEntries || []).map((entry) => [entry.file, entry]));
   const entries = statusEntries || (numstatEntries || []).map((entry) => ({ status: 'M?', file: entry.file }));
