@@ -264,3 +264,13 @@
 - WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-22T13:08:41.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-22T13:08:32.000Z; assignment: unknown
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-22T13:08:28.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-22T13:34:12.021Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-22T13:13:56.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-22T13:11:51.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-22T13:12:09.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-22T13:11:33.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-22T13:12:10.000Z; assignment: Independent wave verification; note stale heavy-green caveat
