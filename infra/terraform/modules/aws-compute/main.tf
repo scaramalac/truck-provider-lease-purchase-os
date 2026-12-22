@@ -94,13 +94,13 @@ resource "aws_iam_role_policy" "task_runtime" {
 }
 
 resource "aws_lb" "this" {
-  name               = "${var.name_prefix}-alb"
-  internal           = false
-  load_balancer_type = "application"
-  security_groups    = [var.alb_sg_id]
-  subnets            = var.public_subnet_ids
+  name                       = "${var.name_prefix}-alb"
+  internal                   = false
+  load_balancer_type         = "application"
+  security_groups            = [var.alb_sg_id]
+  subnets                    = var.public_subnet_ids
   drop_invalid_header_fields = true
-  tags = merge(var.labels, { Name = "${var.name_prefix}-alb" })
+  tags                       = merge(var.labels, { Name = "${var.name_prefix}-alb" })
 }
 
 resource "aws_lb_target_group" "app" {
@@ -117,7 +117,7 @@ resource "aws_lb_target_group" "app" {
     timeout             = 5
   }
   deregistration_delay = 30
-  tags = merge(var.labels, { Name = "${var.name_prefix}-app-tg" })
+  tags                 = merge(var.labels, { Name = "${var.name_prefix}-app-tg" })
 }
 
 resource "aws_lb_listener" "https" {
