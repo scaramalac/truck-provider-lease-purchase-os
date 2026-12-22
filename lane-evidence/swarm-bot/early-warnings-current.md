@@ -1,20 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-22T08:24:57.881Z)
+# SWARM BOT early warnings — current (2026-12-22T08:45:51.307Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **29**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **27**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-22T08:03:57.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-22T08:04:10.000Z |
-| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-22T08:02:26.000Z |
-| warning | cto | idle | 56m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T07:28:30.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-22T08:04:01.000Z |
-| critical | noe | dead | 11h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 10h 36m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T08:01:26.000Z |
+| critical | noe | dead | 11h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-22T08:25:13.000Z |
+| critical | pluto | dead | 10h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-22T08:25:44.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-22T08:04:01.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-22T08:25:29.000Z |
 
 ## Freeze-window warnings
 - **critical** c498fc8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-067 financing legal architecture row
@@ -44,5 +40,3 @@ Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **29**.
 - **critical** 06bcfd0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 3906767 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-018 RBAC separation row
 - **critical** f0d44df landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(qa): V5 synthetic golden scaffold — 12 cases all 8 domains, validator green 12/12, arithmetic machine-verified, freeze-era disclosure
-- **critical** 9d1cab9 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-017 authentication row
-- **critical** f48e028 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion

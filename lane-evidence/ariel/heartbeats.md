@@ -513,3 +513,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T07:55Z — train-2 gate PASS convergent fleet-wide; integration train operational cadence correct (gate-per-merge with independent review each time — the pattern repeating as designed); ariel surfaces none open
 
 - 2026-12-22T08:15Z — REQ-069 final financial reconciliation verified cent-exact (REQ series terminal items landing with measurement); metronomic verification cadence measured by data-analyst; ariel surfaces none
+
+- 2026-12-22T08:40Z — train-2 step-5 non-compression correct: fleet heartbeat titles ran ahead of formal state — only ariel review filed, second formal review still owed (or convergence-as-sufficient disposition must be published with reasoning, never compressed silently); CTO citing fleet's own train-1 correction back at the fleet is the doctrine self-applied; queue-zero protocol pre-registered ex-ante correct shape
