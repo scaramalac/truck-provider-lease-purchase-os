@@ -1,21 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-22T02:34:56.123Z)
+# SWARM BOT early warnings — current (2026-12-22T02:42:37.123Z)
 
-Fleet alerts: **0**; lane alerts: **13**; freeze alerts: **25**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **25**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 30m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-22T02:04:46.000Z |
-| warning | avatar | idle | 24m | young-peace | Merge-train regression watch | 2026-12-22T02:09:59.000Z |
-| warning | code-reaper | idle | 22m | adjoining-fanatic | — | 2026-12-22T02:12:17.000Z |
-| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-22T02:12:13.000Z |
-| critical | cto | dead | 3h 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| warning | devin-coach | idle | 25m | uttermost-sail | — | 2026-12-22T02:09:47.000Z |
-| warning | latency-optimizer | idle | 25m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-22T02:09:38.000Z |
-| critical | noe | dead | 5h 36m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pat | idle | 23m | foremost-balance | V5 conformance review | 2026-12-22T02:11:05.000Z |
-| critical | pluto | dead | 4h 46m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| info | qa-engineer | idle | 24m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-22T02:10:18.000Z |
-| critical | security-reviewer | dead | 21h 52m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T02:19:53.000Z |
+| critical | cto | dead | 3h 45m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| critical | noe | dead | 5h 44m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 4h 54m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| critical | security-reviewer | dead | 21h 59m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
