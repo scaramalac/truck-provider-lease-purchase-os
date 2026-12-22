@@ -4122,3 +4122,10 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-22T03:41:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-22T03:42:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-22T04:08:23.951Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-22T03:47:38.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-22T03:46:47.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
