@@ -1,15 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-22T13:55:40.380Z)
+# SWARM BOT early warnings — current (2026-12-22T14:59:54.760Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T13:31:55.000Z |
-| warning | cto | idle | 1h 15m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T12:39:41.000Z |
-| critical | noe | dead | 16h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-22T13:35:20.000Z |
-| critical | pluto | dead | 16h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| info | product-engineer | idle | 24m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-22T13:31:03.000Z |
+| warning | cto | idle | 59m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-22T14:00:27.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-22T14:37:52.000Z |
+| critical | noe | dead | 18h 1m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 17h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
 | critical | security-reviewer | no-signal | 5d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
@@ -28,5 +26,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **16**.
 - **critical** fd2ceaa landed on a frozen product surface after HARD FREEZE with no exemption channel: Repair evidence-artifact size scan: instrument-source classification (fast-follow item 1)
 - **critical** 3d030dd landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-035 decision register row
 - **critical** 4cc1338 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-034 legal package row
-- **critical** e88d81a landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): repair REQ-033 TOTP org accessibility row
-- **critical** 8d0988b landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into qa-f2-seed-expansion
