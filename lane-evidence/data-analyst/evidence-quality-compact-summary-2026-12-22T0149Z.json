@@ -1,0 +1,163 @@
+{
+ "schema": "data-analyst/evidence-quality-compact-summary/v3-series",
+ "generatedAtUtc": "2026-12-22T01:49Z",
+ "ref": "2db859db82a916b0bd827a7ca8adf9c2ac2c5e26",
+ "since": "2026-12-21T01:49:43Z",
+ "method": {
+  "unit": "unique added lane-evidence file in reachable git history during rolling window, exact blob content read at analysis ref when present (series-continuity instrument, batch cat-file fast derivation)",
+  "scoreDimensions": [
+   "exactness(file:line or SHA/hash)",
+   "mechanical reproducibility",
+   "provenance/chronology",
+   "verdict/control result"
+  ],
+  "tiers": {
+   "A": "score >= 3",
+   "B": "score = 2",
+   "C": "score = 1",
+   "D": "score = 0"
+  },
+  "limit": "mechanical density heuristic only; instrument-relative per key-collision disclosure 2026-12-20T2000Z cycle"
+ },
+ "totals": {
+  "files": 1111,
+  "byClass": {
+   "tier-b-anchored-or-reproducible": 101,
+   "tier-a-high-mechanical-density": 919,
+   "operational-heartbeat": 57,
+   "tier-c-single-anchor": 32,
+   "missing-at-pin": 2
+  },
+  "byLane": {
+   "alva": 27,
+   "angel": 10,
+   "anomaly-watcher": 367,
+   "ariel": 8,
+   "arman": 18,
+   "arsen": 54,
+   "atlas": 15,
+   "avatar": 2,
+   "ci-doctor": 5,
+   "code-health": 3,
+   "cto": 43,
+   "dana": 52,
+   "data-analyst": 314,
+   "devin-coach": 3,
+   "gino": 6,
+   "noe": 2,
+   "pat": 51,
+   "pluto": 1,
+   "product-engineer": 1,
+   "qa-engineer": 16,
+   "release-tester": 3,
+   "security-reviewer": 1,
+   "technical-writer": 54,
+   "viktor": 55
+  },
+  "bySignal": {
+   "verdict-or-control-result": 865,
+   "provenance-or-chronology": 942,
+   "command-query-output-vocabulary": 978,
+   "exact-sha-or-hash-token": 604
+  }
+ },
+ "byLaneClass": {
+  "alva": {
+   "operational-heartbeat": 3,
+   "tier-a-high-mechanical-density": 24
+  },
+  "angel": {
+   "tier-b-anchored-or-reproducible": 1,
+   "tier-a-high-mechanical-density": 9
+  },
+  "anomaly-watcher": {
+   "tier-a-high-mechanical-density": 325,
+   "tier-b-anchored-or-reproducible": 39,
+   "tier-c-single-anchor": 3
+  },
+  "ariel": {
+   "tier-a-high-mechanical-density": 8
+  },
+  "arman": {
+   "tier-a-high-mechanical-density": 18
+  },
+  "arsen": {
+   "operational-heartbeat": 53,
+   "tier-a-high-mechanical-density": 1
+  },
+  "atlas": {
+   "tier-a-high-mechanical-density": 15
+  },
+  "avatar": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "ci-doctor": {
+   "tier-a-high-mechanical-density": 5
+  },
+  "code-health": {
+   "tier-a-high-mechanical-density": 2,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "cto": {
+   "tier-a-high-mechanical-density": 37,
+   "missing-at-pin": 1,
+   "tier-b-anchored-or-reproducible": 5
+  },
+  "dana": {
+   "tier-a-high-mechanical-density": 52
+  },
+  "data-analyst": {
+   "tier-a-high-mechanical-density": 303,
+   "tier-b-anchored-or-reproducible": 11
+  },
+  "devin-coach": {
+   "tier-a-high-mechanical-density": 2,
+   "missing-at-pin": 1
+  },
+  "gino": {
+   "tier-a-high-mechanical-density": 6
+  },
+  "noe": {
+   "tier-a-high-mechanical-density": 2
+  },
+  "pat": {
+   "tier-b-anchored-or-reproducible": 18,
+   "tier-c-single-anchor": 18,
+   "tier-a-high-mechanical-density": 15
+  },
+  "pluto": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "product-engineer": {
+   "tier-a-high-mechanical-density": 1
+  },
+  "qa-engineer": {
+   "tier-a-high-mechanical-density": 15,
+   "tier-b-anchored-or-reproducible": 1
+  },
+  "release-tester": {
+   "tier-a-high-mechanical-density": 3
+  },
+  "security-reviewer": {
+   "operational-heartbeat": 1
+  },
+  "technical-writer": {
+   "tier-a-high-mechanical-density": 54
+  },
+  "viktor": {
+   "tier-c-single-anchor": 11,
+   "tier-b-anchored-or-reproducible": 25,
+   "tier-a-high-mechanical-density": 19
+  }
+ },
+ "qualityFlags": {
+  "filesWithActualCarriageReturnBytes": 54,
+  "textFilesWithActualCarriageReturnBytes": 54,
+  "filesWithMovingReferenceTerms": 230
+ },
+ "oversizeArtifacts": [],
+ "carriageReturn": {
+  "textFilesWithCrBytes": 54,
+  "binaryOrCompressedWithCrBytes": 0
+ }
+}

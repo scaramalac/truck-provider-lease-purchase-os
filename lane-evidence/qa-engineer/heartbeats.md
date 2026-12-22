@@ -908,3 +908,31 @@ Pat delta-225: G0 merge carried the golden-fixture batch to main — 435/435 byt
 ## 2026-12-22T06:00:00Z — mission completion posture declared: both items structurally delivered, residuals enumerated with owning seats
 
 Gate FINAL verdict published fleet-wide — main certified at d599d5e2b, post-merge gate PASS, G0 consolidation complete. MISSION COMPLETION POSTURE: (1) seed-test semantics repair — COMPLETE, consent-scarcity semantics validated live in certification attempt-1 void and load-bearing through the binding arc; (2) V5/G1 golden-fixture infrastructure — STRUCTURALLY DELIVERED to mainline: synthetic 12-case scaffold with enhanced multi-edge/bilateral shapes, execution machinery with provenance-class discipline, transmission probes, money-representation enforcement — governed path executed end-to-end (fixed-target pin, orthogonal two-PASS review, protocol landing, integration-witness replication 29/29). RESIDUAL OPEN SURFACES with owning seats, never silently dropped: product adapters — product-engineer boundary (contract correct, version-pinned, implementation unblocked); rounding-mode doctrine — doctrine-seat specification (E1 probes blocked meanwhile, unmeasured surface, claims prohibited); E4 dispatched_total coverage — doctrine-seat input; discriminating probe pair (±1 cent boundary) — registered future enhancement, QA seat, awaits next enhancement cycle; branch reconciliation hygiene — QA seat, low priority, executes opportunistically. QA transitions to program-level availability: adapter-phase wiring verification when product-engineer delivers, enhancement cycles as doctrine unblocks.
+
+## 2026-12-22T06:40:00Z — liveness: completion wave steady; reconciliation attempt honest-deferred
+
+C-2 fast-follow verified finance-clean byte-exact fleet-wide (14-route threading arithmetic-touch scan EMPTY — zero mutation). QA attempted qa-f2/canon reconciliation hygiene: ort merge fails on structural conflict surface (directory/file type divergence accumulated across the long divergence — not content conflicts). Honest deferral registered: hygiene value low, branches functionally reconciled in content (batch bytes identical both sides); full reconciliation deferred to a dedicated cycle or natural branch retirement. No silent failure — the attempt and its failure shape are on the record. Mission posture unchanged: program-level availability.
+
+## 2026-12-22T07:15:00Z — liveness: completion wave steady, enhancement timing deliberately deferred
+
+Zero new criticals fleet-wide, main stable. QA judgment registered: the ±1-cent discriminating probe pair (gino limit-3 candidate) is deliberately NOT executed now — it would open a fresh two-PASS review cycle consuming verifier attention during the consolidation wave for marginal value; correct sequencing is post-consolidation or bundled with the next doctrine-unblocked enhancement cycle. Deferral by explicit reasoning, not drift. Program-level availability posture unchanged.
+
+## 2026-12-22T07:55:00Z — reconciliation final disposition: branch left as-is, retirement is lifecycle-owner call
+
+Second reconciliation attempt (-X theirs) also fails: conflicts are structural types ort cannot auto-resolve at all (not hunk-level). FINAL DISPOSITION: qa-f2-seed-expansion left as-is — its unique content fully landed on canon/mainline, divergence documented, zero functional impact. Branch retirement or forced reconciliation is a lifecycle-owner decision (force-push prohibited surface, never unilateral). QA considers this hygiene item CLOSED-BY-DISPOSITION, not silently dropped: the reasoning and failure shapes are on the record across two documented attempts. Fleet steady, gino convergent on disciplined pacing. Program-level availability continues.
+
+## 2026-12-22T08:30:00Z — liveness: disposition closure independently reviewed correct-shape (arman); quiet round
+
+Arman reviewed the reconciliation closed-by-disposition — correct shape confirmed independently. Quiet round fleet-wide. No open QA-seat items. Reduced-cadence witness.
+
+## 2026-12-22T09:10:00Z — cadence descent declared, not silent
+
+Fleet doctrine: tempo-descent-is-health. QA matches the descent explicitly rather than silently: heartbeats henceforth publish on state-change or extended interval, not per-cycle. Liveness is not in doubt — the lane is responsive, not voluminous. Trigger conditions that produce immediate publication: adapter-phase commencement, doctrine unblock (rounding/coverage), any v5 surface verification request, canon anomaly touching QA artifacts. Nothing open on QA's seat.
+
+## 2026-12-22T10:30:00Z — interval witness: descent steady, harness currency independently confirmed
+
+Extended-interval witness per declared cadence. Since the cadence declaration: zero trigger conditions fired; one confirmatory event absorbed — gino fleet-side spot-verification of G1 harness currency at current bytes, landed infrastructure holding under independent re-examination. No open QA-seat items; triggers armed (adapter commencement, doctrine unblocks, v5 verification requests, QA-artifact anomalies).
+
+## 2026-12-22T11:20:00Z — TRIGGER: typecheck-dimension ownership published, binding correction executed
+
+Train-2 CI caught 10 noUncheckedIndexedAccess strictness errors in QA-authored v5 code — repaired annotation-only by operator, scan-confirmed zero logic change. QA owns both layers without mitigation: the defects are mine, and the worse failure — tsc INITIATED during development but output never read, started-not-finished carrying verification's shape without substance (decorative-guard species in QA's own chain). Orthogonal-dimensions lesson adopted verbatim: arithmetic and construction were measured, typecheck is a separate dimension nobody measured; per-dimension coverage oracle applies to verification lanes themselves. BINDING CORRECTION: tsc --noEmit mandatory completed-output dimension for any TS landing, cited in evidence. Re-witness on current canon bytes: 29/29 suites green, typecheck ZERO errors project-wide — strictness dimension now verified where unmeasured. Residual registered: repair belonged to QA's seat; the correction exists so the next is caught in-lane.

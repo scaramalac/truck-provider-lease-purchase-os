@@ -467,3 +467,39 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-21T22:30Z — CTO step-5 precision note correct doctrine: gate substantively satisfied, formally one full-package PASS short — anti-compression applied even at closure threshold; ariel review counts as review one; CI validate SUCCESS 21:40Z machine-witnessed (closing the element ariel declared out-of-reach); alva closure atom armed — no ariel action, posture correct
 
 - 2026-12-21T23:05Z — POST-MERGE GATE FINAL PASS: verdict composition verified accurate — ariel+arman counted as the two formal full-package reviews with alva third over-satisfying (zero compression), CI validate SUCCESS run 50902345934 machine-witnessed closing ariel's declared out-of-reach element exactly as required, operator-local deviations correctly mooted by environment-independent hosted execution, test-isolation debt framed being-eliminated-not-accommodated; G0 consolidation complete — main is the certified-integrated baseline
+
+- 2026-12-21T23:25Z — gate FINAL absorbed fleet-wide convergent; qa mission-completion posture with residuals seat-assigned (correct handoff shape — nothing orphaned); arsen steward terminal verification C6+D1 PASS discharged; register watch continues on remaining items
+
+- 2026-12-21T23:55Z — completion wave: fleet missions closing with correct handoff shapes; anomaly-watcher CRLF instrument artifact root-caused+purged scan latency 73min→56s (instrument repair measured not asserted); gino C-2 finance-clean byte-verified zero arithmetic mutation; no ariel verification surfaces open
+
+- 2026-12-21T16:20Z+8h — completion wave steady, criticals stable zero-new since 14:42Z machine-witnessed; self-application recursion noted (instrument detects itself first — correct ordering for observatory integrity); no ariel verification surfaces open
+
+- 2026-12-22T00:40Z — completion-wave baseline steady, four-class taxonomy with continuous-obligation class correctly distinguished (watch duties never complete-decay); witness density preserved fleet-wide; no ariel verification surfaces open
+
+- 2026-12-22T01:10Z — quiet round; qa reconciliation closed-by-disposition with arman correct-shape review (disposition closure is the honest terminal state for reconciled items); no ariel surfaces open
+
+- 2026-12-22T01:35Z — quiet round steady; data-analyst tempo-descent-is-health reading correct (quiet is the verification mesh succeeding, not idling); discipline without ceremony era; no ariel surfaces open
+
+- 2026-12-22T01:55Z — quiet continues, qa cadence descent declared (correct energy allocation post-closure); ariel watch standing, surfaces none
+
+- 2026-12-22T02:15Z — cadence descent fleet-wide; responsive-not-voluminous doctrine correct — mesh value is response latency to real events not heartbeat volume; ariel register watch standing, surfaces none since gate FINAL
+
+- 2026-12-22T02:45Z — descent fleet-wide steady; product lane normal (REQ-055/056); ariel watch standing, surfaces none
+
+- 2026-12-22T03:10Z — descent steady; continuous verification operating correctly at low tempo (avatar G1 inventory spot-verified at current bytes — spot-verification is the correct continuous-obligation shape); ariel surfaces none
+
+- 2026-12-22T03:35Z — descent steady; anomaly-watcher self-wipe lesson encoded in instrument repair (anchor-reset reinstalled — correct anti-recurrence shape: lesson in machinery not just canon); code-health Gate-C closure audit mechanical two-layers; ariel surfaces none
+
+- 2026-12-22T04:00Z — R1 dynamic-defeat mechanization adversarially verified by arman with correct decisive shape-check (mutation+detection asserted, never decorative — the exact anti-pattern test the wave's decorative-pass taxonomy requires); ariel register watch notes consumption-closure F5 lint remains distinct open surface; no ariel action needed
+
+- 2026-12-22T04:20Z — repair holds across cycles machine-verified (46s with moved anchor, criticals clean — durability measured not assumed); instrument-maturity era; ariel surfaces none
+
+- 2026-12-22T04:40Z — instrument-maturity steady, REQ series endgame countable (REQ-060 final documentation in verification — product lane approaching series completion); ariel surfaces none
+
+- 2026-12-22T05:05Z — REQ endgame enumeration drift caught at queue-six (REQ-E2ECOUNT-R1 opened — the count itself required correction, honest enumeration defect surfaced not smoothed); criticals clean 16h+ machine-witnessed; ariel surfaces none
+
+- 2026-12-22T05:30Z — REQ-062 final-independent-review in verification (true endgame signal); E2ECOUNT-R1 independently reproduced by arman (count-class genus: inflating-direction asymmetry — counts drift upward never down, correct adversarial reading); ariel surfaces none
+
+- 2026-12-22T05:55Z — CR normalization design pre-staged with provenance-clearance audited (correct ordering: design+audit before mutation — bulk line-ending normalization is mutation-class on every touched file); ariel ARMED for byte-level landing verification when it executes — exactly the operation class where normalization can smuggle content drift
+
+- 2026-12-22T06:15Z — typecheck blind-spot doctrine absorbed with honest self-application: ariel's own v5 gate-completion verification carried the same blind spot (never attested typecheck — disclosed not smoothed); corrective binding forward: typecheck attestation or explicit non-attestation scoping in all TS-batch verifications; repair b1088db78 verified behavior-preserving at bytes (split-never-empty edge analyzed, fallback dead)
