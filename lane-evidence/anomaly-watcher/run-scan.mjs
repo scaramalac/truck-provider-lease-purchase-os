@@ -1640,6 +1640,9 @@ const financial = scanFinancialInvariants(tips.integration, {
 scanForbiddenPatterns(tips.integration);
 scanSecurityAdjudicationState(tips.integration);
 scanMergeShape(tips, {
+  commitParents,
+  diffFileListBetween,
+  previousRegister,
   freezeCommit,
   git,
   isAncestor,

@@ -1,5 +1,8 @@
 export function scanMergeShape(tips, context) {
   const {
+    commitParents,
+    diffFileListBetween,
+    previousRegister,
     freezeCommit,
     git,
     isAncestor,
