@@ -753,3 +753,13 @@
 ## 2026-12-22T19:33:19.476Z
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T19:44:04.941Z
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-22T19:22:46.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-22T19:23:44.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-22T19:22:46.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-22T19:22:47.000Z; assignment: unknown
+- WARNING: `pluto` entered idle (was active), age 21m, last activity 2026-12-22T19:22:46.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-22T19:21:25.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-22T19:22:46.000Z; assignment: Security review/verdict relay
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-22T19:22:46.000Z; assignment: Traceability union repair plus architecture current-state documentation
