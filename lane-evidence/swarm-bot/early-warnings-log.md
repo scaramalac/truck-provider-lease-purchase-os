@@ -4404,3 +4404,9 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T07:01:27.671Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-22T06:38:17.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-22T06:38:55.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-22T06:38:51.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-22T06:38:55.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
