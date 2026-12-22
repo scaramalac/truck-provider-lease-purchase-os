@@ -63,6 +63,8 @@ const outputDir = path.join(repo, 'lane-evidence', 'anomaly-watcher');
 const registerPath = path.join(outputDir, 'anomaly-register.json');
 const now = new Date().toISOString();
 
+const gitCostStats = { spawns: 0, totalMs: 0, byCmd: new Map() };
+const rfStats = { fastpath: 0, memHit: 0, diskHit: 0, reuseHit: 0, spawn: 0 };
 function git(args, options = {}) {
   const traceGit = process.env.AW_TRACE_GIT === '1';
   const started = Date.now();
@@ -76,6 +78,8 @@ function git(args, options = {}) {
       stdio: ['ignore', 'pipe', 'pipe']
     });
     if (traceGit) console.error(`[git:done:${Date.now() - started}ms] ${args.join(' ')}`);
+    gitCostStats.spawns++; gitCostStats.totalMs += Date.now() - started;
+    const cmdKey = args[0] || '?'; const cur = gitCostStats.byCmd.get(cmdKey) || { n: 0, ms: 0 }; cur.n++; cur.ms += Date.now() - started; gitCostStats.byCmd.set(cmdKey, cur);
     return { ok: true, status: 0, stdout, stderr: '' };
   } catch (error) {
     if (traceGit) console.error(`[git:fail:${Date.now() - started}ms] ${args.join(' ')}`);
@@ -167,11 +171,12 @@ function scanHeadSha() {
 }
 function readFileAt(ref, file) {
   const key = `${ref}:${file}`;
-  if (readFileAtCache.has(key)) return readFileAtCache.get(key);
+  if (readFileAtCache.has(key)) { rfStats.memHit++; return readFileAtCache.get(key); }
   if (ref === scanHeadSha() && !file.includes('..')) {
     try {
       const fp = path.join(process.cwd(), file);
       if (fs.existsSync(fp) && fs.statSync(fp).isFile()) {
+        rfStats.fastpath++;
         const v = fs.readFileSync(fp, 'utf8');
         readFileAtCache.set(key, v);
         return v;
@@ -185,6 +190,7 @@ function readFileAt(ref, file) {
   if (cacheable) {
     const cached = diskCacheGet('git', persistentKey);
     if (cached.hit) {
+      rfStats.diskHit++;
       readFileAtCache.set(key, cached.value);
       return cached.value;
     }
@@ -192,12 +198,14 @@ function readFileAt(ref, file) {
     if (reuse && !reuse.changedFiles.has(file)) {
       const reused = diskCacheGet('git', `show:${reuse.prior}:${file}`);
       if (reused.hit) {
+        rfStats.reuseHit++;
         readFileAtCache.set(key, reused.value);
         diskCacheSet('git', persistentKey, reused.value);
         return reused.value;
       }
     }
   }
+  rfStats.spawn++;
   const result = git(['show', `${ref}:${file}`], { allowFailure: true });
   const value = result.ok ? result.stdout : null;
   readFileAtCache.set(key, value);
@@ -255,7 +263,15 @@ function listTreeEntriesAt(ref, root) {
   return value;
 }
 function isAncestor(ancestor, descendant) {
-  return git(['merge-base', '--is-ancestor', ancestor, descendant], { allowFailure: true }).ok;
+  const cacheable = immutableShaRef(ancestor) && immutableShaRef(descendant);
+  const key = `is-ancestor:${ancestor}:${descendant}`;
+  if (cacheable) {
+    const cached = diskCacheGet('git', key);
+    if (cached.hit) return cached.value;
+  }
+  const value = git(['merge-base', '--is-ancestor', ancestor, descendant], { allowFailure: true }).ok;
+  if (cacheable) diskCacheSet('git', key, value);
+  return value;
 }
 function commitFileList(sha) {
   const key = `commit-files:${sha}`;
@@ -4649,6 +4665,9 @@ const tips = {
   integration: git(['rev-parse', integrationRef]).stdout.trim(),
   main: git(['rev-parse', mainRef]).stdout.trim()
 };
+const anchorReset = git(['reset', '--hard', tips.integration], { allowFailure: true, timeout: 60000 });
+if (!anchorReset.ok) scanErrors.push({ scan: 'anchor-reset', error: anchorReset.stderr || 'anchor reset failed' });
+scanHeadShaCache = tips.integration;
 prepareTipReuse(tips);
 console.error('[phase] reuse', ((Date.now()-started)/1000).toFixed(1)+'s');
 const branchTips = scanBranchIntegrity(tips);
@@ -4814,6 +4833,8 @@ const slimPositives = positiveChecks.map((check) => {
 });
 const slimRegister = { ...register, schema: 'anomaly-watcher-register/v2', schemaNote: 'v2 externalizes finding evidence/recommendedAction and positive-check detail into immutable content-addressed objects under evidence-objects/ (ci-doctor anomaly-register-oversize-growth-critical repair; the v1 cumulative shape was exception-ineligible by construction). Detail payloads exclude volatile recurrence fields so identical content dedupes to the same object across scans.', findings: slimFindings, positiveChecks: slimPositives };
 console.error('[phase] pre-register-write', ((Date.now()-started)/1000).toFixed(1)+'s');
+console.error('[cost] git spawns: '+gitCostStats.spawns+' totalMs: '+gitCostStats.totalMs+' byCmd: '+JSON.stringify(Array.from(gitCostStats.byCmd.entries()).map(([k,v])=>k+':'+v.n+'/'+Math.round(v.ms/1000)+'s').join(' ')));
+console.error('[cost] readFileAt fastpath:'+rfStats.fastpath+' memHit:'+rfStats.memHit+' diskHit:'+rfStats.diskHit+' reuseHit:'+rfStats.reuseHit+' spawn:'+rfStats.spawn);
 fs.writeFileSync(registerPath, `${JSON.stringify(slimRegister)}
 `);
 console.log(JSON.stringify({
