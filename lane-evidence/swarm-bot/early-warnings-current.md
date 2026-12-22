@@ -1,16 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-22T04:50:19.888Z)
+# SWARM BOT early warnings — current (2026-12-22T04:55:31.127Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **27**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **27**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 24m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-22T04:25:29.000Z |
-| critical | cto | dead | 5h 52m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-22T04:30:03.000Z |
-| critical | noe | dead | 7h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| critical | pluto | dead | 7h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-22T04:33:43.000Z |
+| warning | code-reaper | idle | 22m | adjoining-fanatic | — | 2026-12-22T04:33:25.000Z |
+| critical | cto | dead | 5h 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| critical | noe | dead | 7h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| critical | pluto | dead | 7h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
 | critical | security-reviewer | no-signal | 4d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-22T04:29:58.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
