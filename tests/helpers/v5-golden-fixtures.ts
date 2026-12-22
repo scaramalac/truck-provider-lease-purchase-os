@@ -355,7 +355,7 @@ export async function runGoldenFixtureCases<TCase extends GoldenFixtureCase>(
         status,
         expected,
         actual,
-        ...(representationViolations.length > 0 ? { error: `money-representation violation: ${representationViolations[0].path} — ${representationViolations[0].reason}` } : {})
+        ...(representationViolations.length > 0 ? { error: `money-representation violation: ${representationViolations[0]?.path ?? 'unknown'} — ${representationViolations[0]?.reason ?? 'unknown'}` } : {})
       });
     } catch (error) {
       results.push({
