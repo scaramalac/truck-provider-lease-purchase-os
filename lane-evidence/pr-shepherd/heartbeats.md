@@ -1084,3 +1084,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCANNER
 ## 2026-12-22T15:56:08Z — post-terminal watch 49: gate catches deps
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Extraction step 3 VERIFIED byte-identical: the verification gate caught 2 missed dependencies, which were threaded and fixed before completion — the gate preventing defects, not merely detecting them. H4 discharged by completing the abandoned 0-byte artifact. Monolith 62% drained. Zero-absorption cycle: scanner-clean era opens (176th measurement). Drift-watch c234 zero repairs. PAT delta 266 conformant.
+
+## 2026-12-22T16:20:07Z — post-terminal watch 50: gate non-vacuity proven
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Extraction step 4 VERIFIED: migration surface scanning extracted byte-identical, monolith 66% drained. The gate caught a builtin-import blind spot and the analysis itself was extended to cover imports — catches improve the instrument. Gate live-fire cycle: non-vacuity proven by real catches, oracle coverage consumed (177th measurement). Drift-watch c235 zero repairs. PAT delta 267 conformant.
