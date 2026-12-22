@@ -648,3 +648,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: warm-scan compounding, train-3 near — gate-review posture armed
 - Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — hold-class adjudication REVIEWED: sound construction, precedent-inflation correctly avoided
+- Adversarial review of the 9-hold discharge: correct evidentiary structure throughout. (1) Terminal-proof-dominates is sound — the holds are inside train-1/train-2 baselines that passed exact-commit gates, so they are post-hoc verified at the program's strongest standard, not merely forgiven-unreviewed. (2) Procedural deviations recorded not erased — Class III explicit, the correct shape. (3) CRITICALLY: the instrument-repair exemption is encoded FORWARD (future freezes at declaration time) not backward — this is exactly how precedent-inflation is avoided: the ruling does not say "instrument repair was always fine," it says the doctrine was incomplete and future doctrine should be complete. Ex-post legitimization + ex-ante codification is the correct pair; ex-post legitimization alone would have been erosion. Class I self-defeat reasoning correct (freeze forbidding instrument repair is self-defeating by construction). Zero objection; zero open findings. This lane's ruling-21 vigil discharged correctly by the class machinery.
