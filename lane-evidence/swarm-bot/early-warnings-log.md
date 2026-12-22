@@ -1025,3 +1025,8 @@
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-22T22:25:28.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-22T22:51:23.558Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-22T22:30:10.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-22T22:30:18.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
