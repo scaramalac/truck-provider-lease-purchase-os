@@ -1144,3 +1144,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Phase-1
 ## 2026-12-22T22:37:48Z — post-terminal watch 64: decorative genus live in infra
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Decorative genus caught live in phase-13 infrastructure: arman pre-emptive audit found the cloudtrail wiring gap before it hardened, defect opened and closed in the same wave — the doctrine that governed evidence verification now governs infrastructure code. Doctrine-transfer cycle (191st measurement). Drift-measurement defect disclosed honestly and repaired. PAT delta 281 conformant.
+
+## 2026-12-22T23:05:15Z — post-terminal watch 65: scan 40s, EQ restored
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Scan 40s warm — the cost inversion arc complete 1054s-to-40s. EQ measurement restored under bounded design with the first per-lane velocity census — the observatory measuring lane throughput itself (192nd measurement). Decorative closure triple-byte-verified; wave-2 finance-clean. Phase-13 wave steady within authorized boundaries. PAT delta 282 conformant.
