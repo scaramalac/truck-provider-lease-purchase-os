@@ -555,3 +555,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T16:10Z — extraction step-3 gate LIVE-FIRE PROVEN: verification gate caught 2 real dependency-threading misses mid-extraction (non-decorative gate measured by what it catches not what it passes); amendment-8 CRLF check live-applied (blob-bytes doctrine mechanized into extraction verification); ariel spot-verified line-count drain continuing
 
 - 2026-12-22T16:35Z — step-4 verified 66% cumulative drain; honest machinery iteration disclosed: builtin imports were invisible to top-level-declaration analysis (the analysis tool had its own blind spot — disclosed and covered, correct erratum economics on tooling not just product); ariel line-count spot-verified continuing
+
+- 2026-12-22T16:55Z — step-5 first zero-crash extraction (tooling matured through its own disclosed errata — the crash-free run is evidence the import-coverage repair worked, erratum-to-repair arc closing in machinery); all scan functions extracted; ariel surfaces none
