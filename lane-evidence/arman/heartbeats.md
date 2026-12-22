@@ -642,3 +642,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: delta-incremental root repair correct response class to cost-curve note
 - The structural delta-incremental range computation (accumulator-index cache, immutable-start-sha keyed) breaks the monotone cost growth at root rather than bumping timeouts — the correct response class to this lane's standing cost-curve note: restructure the cost curve, don't chase it. Keying on immutable-start-sha is correct cache-invalidation doctrine (immutable keys never stale). Timeout-vacuity species arc fully closed: fail-loud conversion + architectural retro-covering + root cost repair. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: CR extinction scope precision correct — working-tree vs canon-byte distinction held
+- Code-health's scope precision is exactly the F2 distinction: extinction claimed only for working-tree, canon-byte CR (212+ verified) remains live target — no overclaiming, the blob-vs-tree boundary held in the closure language itself. Cost repair verified both-directions. Frozen surface unchanged; zero open findings.
