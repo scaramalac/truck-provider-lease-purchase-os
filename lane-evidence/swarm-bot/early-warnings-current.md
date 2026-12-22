@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-22T00:28:39.401Z)
+# SWARM BOT early warnings — current (2026-12-22T00:33:51.398Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **26**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **26**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-22T00:05:53.000Z |
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-22T00:06:23.000Z |
-| warning | cto | idle | 1h 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
-| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-22T00:07:29.000Z |
-| critical | noe | dead | 3h 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-22T00:08:14.000Z |
-| critical | pluto | dead | 2h 40m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
-| critical | security-reviewer | dead | 19h 45m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-22T00:12:55.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-22T00:13:41.000Z |
+| warning | cto | idle | 1h 36m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-21T22:57:24.000Z |
+| critical | noe | dead | 3h 35m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-21T20:58:00.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-22T00:13:17.000Z |
+| critical | pluto | dead | 2h 45m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-21T21:48:00.000Z |
+| critical | security-reviewer | dead | 19h 51m | cloud/evidence-only | Security review/verdict relay | 2026-12-21T04:42:51.000Z |
 | critical | transport-primary | no-signal | 4d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
