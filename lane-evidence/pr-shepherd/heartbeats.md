@@ -1076,3 +1076,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Extract
 ## 2026-12-22T15:08:41Z — post-terminal watch 47: monolith halved
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Extraction step 2 VERIFIED byte-identical: 348/348 positives, 162/162 findings, zero delta both directions; monolith halved 4386-to-1990 lines. Baseline reconstructed from the committed pre-extraction register after /tmp loss — the self-wipe lesson vindicated in practice: what is committed survives, what is not does not. Re-execution-hierarchy cycle (174th measurement). Drift-watch c232 zero repairs. PAT delta 264 conformant.
+
+## 2026-12-22T15:32:11Z — post-terminal watch 48: SCANNER ZERO live
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCANNER ZERO captured live: scanner findings count hit zero mid-drain — the instrument observing its own surface go quiet in real time. Step-2 converged with H1-H4 oracle PASS; monolith 59% drained. Train-3 calibration corrected per CTO cadence rule. Canon-persistence cycle (175th measurement). Drift-watch c233 zero repairs. PAT delta 265 conformant.
