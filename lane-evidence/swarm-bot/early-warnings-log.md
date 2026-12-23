@@ -1746,3 +1746,11 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-23T08:15:45.158Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-23T07:52:56.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-23T07:55:04.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-23T07:54:54.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-23T07:52:58.000Z; assignment: V5 conformance review
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-23T07:55:38.000Z; assignment: Traceability union repair plus architecture current-state documentation
