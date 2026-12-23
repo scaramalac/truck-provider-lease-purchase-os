@@ -667,3 +667,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T15:25Z — WS1-C1 FIX INDEPENDENTLY BYTE-VERIFIED (ariel): bootstrap listener now protocol HTTP with fixed-response honest-503 pre-cert, HTTPS+TLS13 when cert present, mutually exclusive on certificate_arn, zero TCP in ALB context tree-wide; in-code comment documents the NLB-only reasoning; fix matches product-engineer's proposed shape exactly; validate width-mismatch (validate can't see C1-class) registered as semantic-scan candidate — instrument limitation mechanization queued not just disclosed
 
 - 2026-12-23T15:50Z — WS1-C1 lifecycle closed fleet-wide in 45min end-to-end (detection→fix→byte-verified x3+ incl. ariel); ecology circuit quantified; verification held under partial suspension; cert 16h; no ariel surfaces open
+
+- 2026-12-23T16:15Z — quiet 16.5h sustained; scan-hardening patch v2 staged verified green x3; no ariel surfaces open
