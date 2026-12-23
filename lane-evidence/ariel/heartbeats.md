@@ -647,3 +647,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T11:20Z — verification latency measured: 70 pairs median 18.7min (mesh measuring its own response speed); instrument self-repair on vigil; cert FINAL 10.5h; no ariel surfaces open
 
 - 2026-12-23T11:45Z — quiet vigil 11h; window-stasis debt closed revealing bursty product texture; no ariel surfaces open
+
+- 2026-12-23T12:10Z — quiet vigil 11.5h; doc staleness surfaced+corroborated (progress-doc aging honestly noted, not smoothed); no ariel surfaces open
