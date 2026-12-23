@@ -353,3 +353,4 @@
 - 13:58Z quiet vigil — cert FINAL 14h, scan-hardening decision-ready at CTO surface. No metric routing. Lane idle-correct.
 - 14:22Z quiet vigil — genus maturation stage-2, cert FINAL 14.5h. No metric routing. Lane idle-correct.
 - 14:46Z CTO WS1-WS7 direct execution burst — pickup-failure corrective, cert FINAL 15h. No metric routing. Lane idle-correct.
+- 15:10Z WS1-C1 apply-blocking defect caught by independent verification + fixed — adversarial mesh holds, cert 15.5h. No metric routing. Lane idle-correct.

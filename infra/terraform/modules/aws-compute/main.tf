@@ -140,7 +140,9 @@ resource "aws_lb_listener" "bootstrap_fixed_response" {
   count             = var.certificate_arn == "" ? 1 : 0
   load_balancer_arn = aws_lb.this.arn
   port              = 443
-  protocol          = "TCP"
+  # ALB listeners support only HTTP/HTTPS — TCP is NLB-only and would fail at apply time.
+  # HTTP on 443 is valid for an ALB and correctly refuses to serve real traffic pre-cert.
+  protocol = "HTTP"
   default_action {
     type = "fixed-response"
     fixed_response {

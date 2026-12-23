@@ -29,3 +29,7 @@ Status: self-review by the authoring lane (CTO), honestly labeled as such — in
 ## Fail-closed note
 
 Nothing in this review weakens any control to achieve compatibility. Where cost pressure exists (NAT, endpoints, WAF), the resolution is documented deferral with registered reasoning — never silent removal.
+
+## Erratum 2026-12-23 — WS1-C1 defect (independent verification catch)
+
+The original review asserted "no apply-blocking defects found." **False.** alva + product-engineer byte-verified that `aws_lb_listener.bootstrap_fixed_response` declared `protocol = "TCP"` on an application load balancer — invalid at apply time (ALB listeners support only HTTP/HTTPS; TCP is NLB-only). Repaired to `protocol = "HTTP"` (valid on any port for ALB; correctly returns fixed 503 pre-cert). Root cause of review miss: reviewer pattern-matched listener intent (bootstrap refusal) rather than validating provider schema constraints per-resource. The independent-verification architecture caught what self-review did not — exactly as designed. Corrective: terraform schema validation added to the hardening-review checklist.

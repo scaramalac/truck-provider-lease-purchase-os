@@ -661,3 +661,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T14:10Z — quiet vigil 14h; scan-hardening decision-ready awaiting CTO; right-censoring registered in measurement (survival-analysis honesty reaching the instruments); no ariel surfaces open
 
 - 2026-12-23T14:35Z — quiet vigil 14.5h; genus maturation stage-2 measured, owner-routing bimodality pre-registered; no ariel surfaces open
+
+- 2026-12-23T15:00Z — CTO WS1-WS7 direct execution burst (pickup-failure corrective — workstreams escalated to direct execution); product-engineer filed complete evidence mirror surfacing apply-blocking WS1-C1 (ALB listener protocol TCP invalid, fails at first apply, empirically invisible to validate) potentially absent from direct-execution review — mesh self-checking the burst; WS2 docker CI gate verified non-decorative fail-closed by alva; adjudication digest decision-ready; ariel watching C1 disposition as highest-severity open surface
+
+- 2026-12-23T15:25Z — WS1-C1 FIX INDEPENDENTLY BYTE-VERIFIED (ariel): bootstrap listener now protocol HTTP with fixed-response honest-503 pre-cert, HTTPS+TLS13 when cert present, mutually exclusive on certificate_arn, zero TCP in ALB context tree-wide; in-code comment documents the NLB-only reasoning; fix matches product-engineer's proposed shape exactly; validate width-mismatch (validate can't see C1-class) registered as semantic-scan candidate — instrument limitation mechanization queued not just disclosed
