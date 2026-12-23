@@ -1627,3 +1627,16 @@
 - WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-23T06:39:28.000Z; assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-23T06:39:53.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T07:07:21.955Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-23T06:47:10.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-23T06:46:34.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-23T06:46:39.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 24m, last activity 2026-12-23T06:42:34.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-23T06:46:53.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-23T06:46:34.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 24m, last activity 2026-12-23T06:42:55.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
