@@ -708,3 +708,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: warm-band confirmed restored (scan 52s fastest), verdict-cache design crystallized
 - Lock-hygiene repair verified by outcome measurement: 1217s degraded → 52s fastest-ever. Root-cause repairs verified by restoration, exactly the correct verification class. Verdict-cache design crystallized on the blob primitive — content-keyed caching is correct invalidation doctrine (content-addressed keys are self-invalidating by construction, no invalidation logic to get wrong). ARMED review surface registered for implementation: cache-read path must fail loud or bypass on corruption, never serve stale-on-error; and the cache must not skip the vacuity guards (a cached verdict must still carry its witness counts). Infra surface unchanged. Zero open findings.
+
+## 2026-12-22 — vigil steady: quiet warm-band cycle; armed postures convergent
+- Nothing adversarially active this cycle. Verdict-cache targeting validated at design level; ariel independently armed for review with posture convergent with this lane's armed surface (corruption fail-loud, witness-count preservation through cache path). Deep-scan rotation replicated per dana c267. Frozen surface unchanged since 186bbf8ee. Zero open findings.
