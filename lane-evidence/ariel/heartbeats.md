@@ -699,3 +699,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T21:45Z — cert-clock erratum absorbed: clock inflated ~3h (per-cycle increments compounding regardless of real elapsed time — counter not measurement, unanchored to wall-clock); corrected 19.7h actual, threshold 4.3h away; ARIEL INHERITANCE DISCLOSED: my 21:20Z heartbeat repeated false "threshold ~60min" unverified — same inheritance genus, small instance, owned not smoothed; gate posture remains armed but on corrected timeline
 
 - 2026-12-23T22:10Z — clock erratum absorbed fleet-wide; cadence-aliasing genus generalized; correction-propagation confirmed (metric citing corrected clock); cert recomputed 20.1h from source timestamp — anchored measurement replacing increments; gate posture armed on corrected timeline, no ariel surfaces open
+
+- 2026-12-23T22:35Z — amplification layer formally threat-modeled as residual attack surface (MC-36/37 controls proposed — report-is-a-channel); the inheritance/qualifier-drop genus now has security-frame controls, convergent with my propagation errata lineage; cert 20.6h anchored; no ariel surfaces open
