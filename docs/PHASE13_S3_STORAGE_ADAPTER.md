@@ -64,3 +64,16 @@ product-engineer's adversarial review caught three real design defects pre-landi
 **R5-3 — collision semantics resolved: ULID-scoped keys.** Content-addressing collides when two distinct legal events produce byte-identical documents — exactly the deterministic-bytes case this codebase's rc-g24 work produces. Decision: **keys are ULID-scoped**; the content hash is stored in object metadata and the reference triple for integrity verification, but each legal event gets its own object with its own provenance. Duplication cost at pilot volume is trivial; evidence lineage correctness is not negotiable.
 
 The reviewer's honest self-registration (the finding retroactively extends their own aws-storage review, which also missed it) is recorded here as the correct review culture.
+
+## Addendum 2026-12-23 (third) — R5-1a residual: compensating detection control
+
+Removing bucket-level default retention shifted enforcement from **structural** (S3 itself refuses nonconforming writes) to **procedural** (the adapter must set retention correctly at commit). Procedural controls fail silently; the compensating detection control is therefore part of the design, not optional:
+
+**Retention-conformance audit (designed, implemented at adapter landing):**
+1. A scheduled scan (daily at pilot — cheap: inventory or list-objects with retention metadata) enumerates every object in the documents bucket.
+2. Any object older than the commit window (design value: 1 hour) **without compliance-mode retention set** is a finding — it represents either a crashed commit (retention-first ordering failed open) or an adapter defect.
+3. Any object WITH retention whose referenced database commit is absent after the same window is the inverse finding (retained orphan — the object-lock cost of the R5-1 resolution, now bounded and visible rather than silent).
+4. Findings route to the incident channel (WS6 runbook family); zero-findings evidence is recorded in the private evidence location.
+5. The scan itself is fail-closed: scan failure is indistinguishable from nonconformity until proven otherwise.
+
+This restores the enforcement property the bucket default provided — not structurally, but detectably within hours rather than never. Registered honestly: detection-within-hours is weaker than structural-prevention-always; the tradeoff is accepted because structural prevention made correct behavior impossible.
