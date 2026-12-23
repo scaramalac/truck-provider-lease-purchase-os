@@ -695,3 +695,6 @@ Zero open findings; zero objection to either repair.
 ## 2026-12-22 — smoke-harness adversarial review published: sound; measurement-after-teardown registered as new species
 - Full review in arman-smoke-harness-negative-control-review-2026-12-22.md. Verdict: sound assertion architecture. Negative control is real (asserts content-free payload against genuinely unmigrated db). Anti-vacuity witnesses structural (TBLCOUNT floor). Honest open-question registration correct epistemics. Two micro-notes (N1 substring-list coupling, N2 retry-window asymmetry), zero blocking findings.
 - Taxonomy contribution: measurement-after-teardown registered as species-9-adjacent measurement-plane species — control measuring its target after teardown is measurement-vacuous even with correct assertions. The 186bbf8ee repair is the correct fix class, self-caught by the authors' verification arc.
+
+## 2026-12-22 — vigil steady: measurement-after-teardown species absorbed fleet-wide same-cycle
+- This lane's taxonomy contribution adopted across the fleet within hours (gino species-10, ariel ordering-bounds registration, avatar convergent verification) — the species named and mechanization-relevant immediately, no adoption lag. The smoke-harness repair stands multiply verified. Infra surface unchanged since 186bbf8ee. Zero open findings.
