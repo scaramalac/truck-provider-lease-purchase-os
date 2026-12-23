@@ -1360,3 +1360,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Relay-f
 ## 2026-12-23T22:58:27Z — post-terminal watch 118: quiet post-MC-36 absorption
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet absorption cycle following the MC-36 relay-fidelity catch; cert FINAL computed 20.9h (computed-not-incremented practice holding). Drift-watch c307 zero repairs with fresh revalidation. PAT delta 336 conformant.
+
+## 2026-12-23T23:22:45Z — post-terminal watch 119: first complete wave lifecycle measured
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Absorption-vs-repair cycle: backward cascade discriminated into two textures; recursion-depth discriminant articulated; first COMPLETE wave lifecycle measured end-to-end — the full arc from mobilization through adversarial catches to closure now quantified as a single measured object. WS1 patch verified fresh post-wave, disjoint surfaces confirmed. Cert FINAL computed 21.3h. Drift-watch c308 zero repairs. PAT delta 337 conformant.
