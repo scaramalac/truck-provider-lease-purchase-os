@@ -2822,3 +2822,6 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `pluto` entered idle (was active), age 26m, last activity 2026-12-23T18:05:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-23T18:36:47.992Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
