@@ -2701,3 +2701,14 @@
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-23T16:44:26.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-23T16:44:50.000Z; assignment: V5 conformance review
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-23T16:45:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-23T17:11:30.974Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-23T16:49:18.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-23T16:50:48.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
