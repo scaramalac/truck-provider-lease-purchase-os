@@ -112,7 +112,7 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | 8.1 | terraform validate in CI | Independently validated | first CI run success (6674dd686) — green in the real GitHub Actions environment, not just locally |
 | 8.2 | Deploy workflow OIDC manual-dispatch | Implemented | deploy.yml inert until bootstrap |
 | 8.3 | Post-deploy smoke verification | Designed | skeleton in deploy.yml |
-| 8.4 | Migration execution governance in pipeline | Not started | migration_owner role controlled execution |
+| 8.4 | Migration execution governance in pipeline | Locally validated | migration image target verified executing full chain inside container against pg16; one-off-task pattern documented — never in serving container, never at startup |
 
 ## 9. Application cloud-readiness
 
