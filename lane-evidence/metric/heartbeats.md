@@ -330,3 +330,4 @@
 - 04:45Z smoke harness repaired end-to-end SMOKE-PASS — measurement-after-teardown species registered, negative-control sound. No metric routing. Lane idle-correct.
 - 05:13Z species-10 measurement-after-teardown fleet-wide; scan degradation honestly disclosed (cross-lane worktree lock contention incl metric lane). No metric routing. Lane idle-correct.
 - 05:36Z species-10 institutionalized — fail-loud under real contention verified live. No metric routing. Lane idle-correct.
+- 05:59Z lock-hygiene root-cause repaired — false-drift fourth dimension named, lock arc closed. No metric routing. Lane idle-correct.
