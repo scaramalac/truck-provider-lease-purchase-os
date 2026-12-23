@@ -347,3 +347,4 @@
 - 11:34Z quiet vigil — cert FINAL 11h, window-stasis debt closed, bursty product texture. No metric routing. Lane idle-correct.
 - 11:58Z quiet vigil — cert FINAL 11.5h, doc staleness surfaced+corroborated. No metric routing. Lane idle-correct.
 - 12:22Z quiet vigil — cert FINAL 12h, documentation-truth latency registered. No metric routing. Lane idle-correct.
+- 12:46Z closure-inflation caught live in amplification layer — qualifier-drop byte-level proof, cert FINAL 12.5h. No metric routing. Lane idle-correct.
