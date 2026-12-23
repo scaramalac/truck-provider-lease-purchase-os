@@ -2943,3 +2943,11 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-23T19:47:07.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-23T19:47:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-23T20:15:31.154Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-23T19:55:23.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-23T19:53:28.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-23T19:54:25.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-23T19:53:26.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
