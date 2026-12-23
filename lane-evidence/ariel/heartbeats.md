@@ -681,3 +681,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T18:25Z — R5-1 absorbed fleet-wide, open-vs-impossible discipline adopted by arman; pluto tasked on phase13 docker CI workstream; velocity decline honestly registered not smoothed; no ariel surfaces open
 
 - 2026-12-23T18:55Z — WS5 adjudications folded byte-verified; R5-1a residual honest shape: structural-to-procedural enforcement shift compensated by detection control (retention-conformance audit) — enforcement-trade declared not hidden, blind spots enumerated; cert 19h; no ariel surfaces open
+
+- 2026-12-23T19:05Z — DISCLOSURE: merge-race conflict in lane-evidence/gino/heartbeats.md resolved by ariel — pure union-append resolution (HEAD side empty, gino's appended lines preserved byte-intact, zero content loss either side, no gino content altered); freeze-scope note: mechanical merge-resolution only, no editorial content written outside ariel lane; disclosed per honesty doctrine
