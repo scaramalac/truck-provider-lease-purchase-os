@@ -1,0 +1,61 @@
+{
+ "schema": "da.synthesis.v1",
+ "cycle": 248,
+ "theme": "composition-of-quiet",
+ "timestamp": "2026-12-25T0355Z",
+ "findings": {
+  "census": {
+   "heartbeats": {
+    "count": 363,
+    "pct": 32.0
+   },
+   "swarm-bot automation": {
+    "count": 246,
+    "pct": 21.7
+   },
+   "drift-watch (sweep+verify)": {
+    "count": 113,
+    "pct": 10.0
+   },
+   "conformance/watch deltas": {
+    "count": 108,
+    "pct": 9.5
+   },
+   "analysis/supplement/synthesis": {
+    "count": 101,
+    "pct": 8.9
+   },
+   "scanner/witness": {
+    "count": 100,
+    "pct": 8.8
+   },
+   "other evidence": {
+    "count": 75,
+    "pct": 6.6
+   },
+   "product+infra": {
+    "count": 21,
+    "pct": 1.9
+   },
+   "anomaly register": {
+    "count": 7,
+    "pct": 0.6
+   }
+  },
+  "positiveLivenessShare": "~60% of fleet output",
+  "decayDiscriminant": "heartbeat share declining while product absent = decay signature \u2014 preregistered",
+  "selfReferentialHonesty": {
+   "share": ">50% liveness+automation",
+   "discriminant": "byte-verified content vs mere presence"
+  },
+  "certPreThreshold": {
+   "elapsed_h": 21.8,
+   "distance_h": 2.2
+  }
+ },
+ "metrics": {
+  "velocity24h": 1134,
+  "evidenceOnlyPct": "~96.7 band"
+ },
+ "co01_20": "0/9/1/10 \u2014 248th consecutive, 115th post-acceptance"
+}
