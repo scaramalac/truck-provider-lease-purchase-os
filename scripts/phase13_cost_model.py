@@ -41,6 +41,10 @@ def count(pattern, text):
 def main():
     env = sys.argv[sys.argv.index("--env") + 1] if "--env" in sys.argv else "production"
     root = os.path.join(os.path.dirname(__file__), "..", "infra", "terraform")
+    envdir = os.path.join(root, "environments", env)
+    if not os.path.isdir(envdir):
+        print(f"FATAL: environment root {envdir} does not exist — refusing to scan against a phantom environment.", file=sys.stderr)
+        sys.exit(2)
     # scan modules + environment root (module contents are parameterized but single-instance at pilot)
     text = scan(os.path.join(root, "modules")) + scan(os.path.join(root, "environments", env))
     if len(text) < 5000:
