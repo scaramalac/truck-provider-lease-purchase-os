@@ -373,3 +373,4 @@
 - 22:16Z post-erratum quiet — report-is-a-channel controls threat-modeled, compression-inflates. No metric routing. Lane idle-correct.
 - 22:40Z recursive inflation catch — live catch in anti-inflation doctrine propagation itself, relay-fidelity measured. No metric routing. Lane idle-correct.
 - 23:04Z quiet post-MC-36 — first complete wave lifecycle, recursion-depth discriminant. No metric routing. Lane idle-correct.
+- 23:28Z quiet — canonical-instance decisive experiment pre-registered, wave lifecycle measured. No metric routing. Lane idle-correct.
