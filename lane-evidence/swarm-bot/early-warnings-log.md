@@ -2195,3 +2195,14 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-23T11:54:58.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-23T11:53:12.000Z; assignment: V5 conformance review
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-23T12:21:03.273Z
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-23T11:58:36.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-23T11:59:29.000Z; assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-23T11:58:58.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-23T11:59:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-23T11:59:01.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
