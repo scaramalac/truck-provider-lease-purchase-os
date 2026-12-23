@@ -1276,3 +1276,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Binding
 ## 2026-12-23T13:41:23Z — post-terminal watch 97: vocabulary ahead of bytes honestly measured
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Double-layer cycle: vocabulary measured three generations ahead of bytes — doctrine-words outpacing enforcement-bytes, honestly quantified rather than assumed aligned; mechanization convergence noted. Code-health scan-hardening queue activation readiness with sequencing + cost honesty prepared for CTO decision. Cert FINAL 13.5h. Drift-watch c285 zero repairs. PAT delta 314 conformant.
+
+## 2026-12-23T14:05:39Z — post-terminal watch 98: right-censoring registered
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Censoring-hazard cycle: right-censoring registered as a statistical property of the measurement series — incomplete observations now explicitly handled rather than silently dropped; scan-hardening at CTO decision surface; owner-checklist audit corroborated cross-lane. Cert FINAL 14h. Drift-watch c286 zero repairs. PAT delta 315 conformant.
