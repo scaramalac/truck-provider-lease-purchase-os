@@ -2582,3 +2582,14 @@
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T16:00:07.922Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-23T15:39:29.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-23T15:39:59.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-23T15:39:27.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-23T15:35:39.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-23T15:39:59.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 24m, last activity 2026-12-23T15:35:53.000Z; assignment: Traceability union repair plus architecture current-state documentation
