@@ -3222,3 +3222,15 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-23T22:34:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-23T22:59:47.511Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-23T22:37:44.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-23T22:37:34.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- CRITICAL: `pluto` entered dead (was idle), age 2h 2m, last activity 2026-12-23T20:57:04.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 2m, last activity 2026-12-23T20:57:04.000Z; assignment: Security review/verdict relay
