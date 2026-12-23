@@ -1,11 +1,10 @@
-# SWARM BOT early warnings — current (2026-12-23T19:26:03.753Z)
+# SWARM BOT early warnings — current (2026-12-23T19:31:22.035Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-23T19:03:31.000Z |
-| critical | cto | dead | 4h 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| critical | cto | dead | 4h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
