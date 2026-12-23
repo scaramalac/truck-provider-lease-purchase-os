@@ -1356,3 +1356,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Channel
 ## 2026-12-23T22:34:42Z — post-terminal watch 117: relay fidelity, live inflation catch in propagation
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Relay-fidelity cycle: first MC-36 manual instance; live inflation catch IN the anti-inflation doctrine propagation itself — the doctrine catching inflation inside its own relay, detection one layer deep in the correction channel. Cert FINAL now computed-not-incremented at 20.6h. Drift-watch c306 zero repairs. PAT delta 335 conformant.
+
+## 2026-12-23T22:58:27Z — post-terminal watch 118: quiet post-MC-36 absorption
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet absorption cycle following the MC-36 relay-fidelity catch; cert FINAL computed 20.9h (computed-not-incremented practice holding). Drift-watch c307 zero repairs with fresh revalidation. PAT delta 336 conformant.
