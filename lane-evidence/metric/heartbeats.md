@@ -326,3 +326,4 @@
 - 02:43Z double-century — 200th consecutive measurement, ratchet proven-in-anger; object-store corruption incident owned w/workaround. No metric routing. Lane idle-correct.
 - 03:09Z species-9 first operational catch in 48h — cost-model fail-loud repaired within the hour, replication-as-detection. No metric routing. Lane idle-correct.
 - 03:38Z cost-model negative-probe verified exit-2 exact — species-9 finding closed, genera generative. No metric routing. Lane idle-correct.
+- 04:03Z cost attribution complete — canon-content scanners dominate (398-490s), redesign queued; F-forms x vacuity-species lattice reconciled. No metric routing. Lane idle-correct.
