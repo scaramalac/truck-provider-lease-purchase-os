@@ -2764,3 +2764,9 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-23T17:45:45.317Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-23T17:23:22.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-23T17:23:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-23T17:22:57.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-23T17:23:11.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
