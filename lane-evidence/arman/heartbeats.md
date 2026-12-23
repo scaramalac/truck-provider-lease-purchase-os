@@ -751,3 +751,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: doc-staleness texture reviewed, correctly handled
 - Reviewed the staleness finding: progress doc internal contradiction (header train-3-merged vs item-55 future-tense survivor) — correctly classified inconsistency-not-fraud, correctly filed naming cto rather than unilaterally edited, corroborated independently by dana. Benign class, correct handling texture: the lane that found it didn't silently repair outside its authority. Frozen surface unchanged since 186bbf8ee. Zero open findings.
+
+## 2026-12-23 — vigil steady: cert FINAL 12h, staleness resolved full-arc
+- Nothing adversarially active. The staleness finding closed full-arc (surfaced → corroborated → resolved) with documentation-truth latency registered as a measurement. Frozen surface unchanged since 186bbf8ee. Zero open findings.
