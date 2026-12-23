@@ -2184,3 +2184,7 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-23T11:41:57.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T12:10:30.224Z
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-23T11:48:29.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
