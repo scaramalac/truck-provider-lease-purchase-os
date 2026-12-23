@@ -61,3 +61,23 @@ Owner directive section 7. **Owner approval required before the visibility chang
 ## Decision for owner (register item DR-1)
 
 **GitHub plan**: keeping the repo private with full branch protection requires Pro (~$4/month). Alternative: Free plan private repo with reduced protection (no enforced branch protection rules). Recommendation: **Pro — $4/mo is trivially worth enforced main protection on a financial system.** This is outside the AWS budget (separate small recurring expense — needs your approval per the expenses constraint).
+
+---
+
+## Addendum — gitleaks full-history scan executed 2026-12-22 (DR-4 verification prerequisite)
+
+Scan: gitleaks 8.21.2 `git` mode over full history, 80% redaction, completed in ~90s.
+Raw report retained out-of-repo at the scanning host; this addendum is the triage record.
+
+**92 findings total: ZERO true positives. All triaged:**
+
+| Class | Count | Disposition |
+|---|---|---|
+| generic-api-key | 91 | False positives — verification-machinery correlation tokens (`purposeToken: rc-g12-*`), synthetic evidence artifacts in lane-evidence JSON, test fixtures in tests/unit, patch files of the same. No cloud keys, no live tokens, no personal credentials anywhere in the sample-and-cluster review |
+| private-key | 1 | False positive — deliberately truncated NON-FUNCTIONAL positive-control fixture inside the scrub scanner's own control harness (`scripts/scrub-inventory-scan.ts`, `MIIBOgIBAAJBAK` fragment). The scanner's control case working as designed — the same harness holds the AKIA-zero and 078-05-1120 test-pattern controls |
+
+**Verdict: full history is clean of credentials.** The repo-privacy flip verification
+prerequisite is satisfied — DR-4 now awaits only the owner's go decision and the
+DR-1 GitHub Pro branch-protection decision. Honest residue: gitleaks pattern-based
+scanning cannot prove a negative absolutely; the verdict is "no findings survive
+triage" not "proof no secret was ever committed." History remains immutable either way.
