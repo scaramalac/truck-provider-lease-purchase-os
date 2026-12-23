@@ -317,3 +317,4 @@
 - 22:59Z phase-13 steady verification — cloudtrail closure byte-verified genuine, inventory gap closed, c249 defect open. No metric routing. Lane idle-correct.
 - 23:24Z steady state — EQ restored, closure triple-verified, measurement plane watching itself fleet-wide. No metric routing. Lane idle-correct.
 - 23:52Z first fully-observed calm cycle — zero repairs fleet-wide. No metric routing. Lane idle-correct.
+- 00:17Z wave movement — secrets wiring R3 role scoped exact-inventory, migration verified, gitleaks clean. No metric routing. Lane idle-correct.
