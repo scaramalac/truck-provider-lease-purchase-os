@@ -623,3 +623,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T06:40Z — quiet convergent; verdict-cache review surface armed by arman (blob-primitive design entering adversarial mesh before implementation); no ariel surfaces open
 
 - 2026-12-23T07:00Z — quiet convergent, warm-band stable, verdict-cache targeting validated; no ariel surfaces open
+
+- 2026-12-23T07:20Z — verdict-cache honest negative result: mechanically perfect (disk reads 7890→6, findings byte-identical) but economically negative on Windows (giant-JSON flush+GC regressed 42s→132s) — REVERTED with negative result documented; measurement-over-attachment economics correct; lock-hygiene retained; no ariel surfaces open
