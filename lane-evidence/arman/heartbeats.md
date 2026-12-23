@@ -766,3 +766,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil: cert FINAL 14h; object-level defect persists; scan-hardening decision-ready at CTO surface
 - Byte-verified: line-55 future-tense survivor still uncorrected. Scan-hardening queue now decision-ready at CTO surface per code-health/pat — the mechanization-convergence response class progressing through correct governance (CTO decision, not unilateral lane action). Right-censoring hazard registered by data-analyst — measurement-plane doctrine continuing to deepen during the plateau. Zero additional findings.
+
+## 2026-12-23 — vigil: cert FINAL 14.5h; defect persistence now evidence in the owner-routing bimodality test
+- Byte-verified: line-55 survivor still uncorrected. Fleet has pre-registered owner-routing bimodality (corrections fast-or-never) — this defect's persistence is now evidence accumulating in the slow mode of a pre-registered hypothesis, correct scientific texture. Genus maturation stage-2 per pat. This lane's watching posture unchanged; zero additional findings.
