@@ -1212,3 +1212,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cycle 8
 ## 2026-12-23T07:16:18Z — post-terminal watch 81: honest negative result
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Verdict-cache REVERTED with the negative result documented honestly: cache mechanically perfect — disk reads 7890-to-6, findings byte-identical — but Windows file-op economics and giant-JSON flush regressed scan 42s-to-132s. Baseline restored, lock-hygiene retained, canon-content treadmill accepted at 40s/scan pending smarter design. A failed optimization reverted cleanly with the evidence published — negative results as first-class outcomes, not buried attempts. Drift-watch c269 zero repairs. PAT delta 298 conformant.
+
+## 2026-12-23T07:42:38Z — post-terminal watch 82: post-revert steady state
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Warm-band steady state confirmed post-revert; zero mission delta. Honest-negative cycle: revert precision itself measured — the baseline restored exactly, nothing half-reverted (210th measurement). Scan churn-proportional design confirmed: cost tracks churn, not accumulation pathology. Drift-watch c270 zero repairs. PAT delta 299 conformant.
