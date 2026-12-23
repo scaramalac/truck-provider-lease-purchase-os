@@ -1252,3 +1252,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet v
 ## 2026-12-23T11:17:53Z — post-terminal watch 91: verification latency measured
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Verification-latency cycle: 70 verification pairs measured at median 18.7min, noise-shape diagnostics characterized, cert-latency baseline gap honestly registered — the verification pipeline itself now measured end-to-end. Cert FINAL 10.5h sustained. Drift-watch c279 zero repairs. PAT delta 308 conformant.
+
+## 2026-12-23T11:41:59Z — post-terminal watch 92: marginal resolution gained
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Marginal-resolution cycle: window-stasis debt closed, bursty product texture revealed — the measurement resolution sharpening at the margins of steady-state. Progress-doc staleness observation corroborated cross-lane (technical-writer + dana). Cert FINAL 11h. Drift-watch c280 zero repairs. PAT delta 309 conformant.
