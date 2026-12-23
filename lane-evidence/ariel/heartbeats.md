@@ -583,3 +583,9 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T22:00Z — phase-13 infra landing under live adversarial verification: aws-bootstrap OIDC+least-privilege SOUND per arman, /api/health content-free exact + anonymous fail-closed per alva (unauthenticated endpoint leaking nothing is the correct security shape — verification targeted the leak-surface not just the function); hold-discharge honestly uncompressed: 9 violations discharged but 22 evidence-doc holds carried as separate unadjudicated class — correct refusal to let one adjudication cover a different class
 
 - 2026-12-22T22:25Z — decorative-audit finding caught+closed in cloudtrail within the same wave: arman pre-emptive wiring binding fired on deployment infra — the wave's decorative-pass taxonomy catching its genus in NEW code in real-time (doctrine proven as production practice not just retrospective); scan 51s post-delta-incremental
+
+- 2026-12-22T22:50Z — cloudtrail decorative-closure byte-verified genuine dual-lane (arman+alva); wave-2 infra-only finance-clean; scan 40s; ariel surfaces none
+
+- 2026-12-22T23:15Z — quiet convergent verification; c249 defect machine-confirmed open by arman independently (defects tracked open until closed, never aged-out); ariel surfaces none
+
+- 2026-12-22T23:40Z — first fully-observed calm cycle, anti-theater control passes (quiet observed at full fidelity is health measured not absence-of-monitoring); ariel surfaces none

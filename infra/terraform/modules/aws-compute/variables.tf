@@ -33,6 +33,13 @@ variable "secrets_arns" {
   type    = list(string)
   default = []
 }
+variable "secret_env_bindings" {
+  # exact secret-to-env injection map: env var name -> secretsmanager secret arn.
+  # wired per environment after secret shells exist; the mechanism is complete here,
+  # the inventory of WHICH bindings exist is environment configuration, not module design.
+  type    = map(string)
+  default = {}
+}
 variable "db_secret_arn" { type = string }
 variable "aws_region" {
   type    = string

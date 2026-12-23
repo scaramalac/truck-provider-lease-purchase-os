@@ -85,6 +85,16 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | 6.6 | Incident runbooks | Not started | metric WS6 |
 | 6.7 | Status page / status subdomain | Not started | reserved, post-pilot |
 
+## 6b. Audit and evidence trail
+
+| Req | Requirement | Status | Evidence |
+|---|---|---|---|
+| 6b.1 | CloudTrail multi-region with log-file validation | Locally validated | modules/aws-cloudtrail validate green — arman decorative-audit finding closed same-day |
+| 6b.2 | KMS data-event selectors (key-use audit — custody binding) | Locally validated | event selectors cover all four kms keys; data events invisible to default trails — specificity per arman adjudication |
+| 6b.3 | S3 object-level audit on documents bucket | Locally validated | second event selector |
+| 6b.4 | Dedicated audit bucket, glacier lifecycle, 7-year retention posture | Locally validated | force_destroy=false, integrity-separated from documents |
+| 6b.5 | Key-use anomaly alerting wired to sns backbone | Locally validated | pre-baseline generous threshold honestly disclosed — metric WS6 tightens with measurement evidence |
+
 ## 7. Backup, restore, DR
 
 | Req | Requirement | Status | Evidence |
@@ -109,7 +119,7 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | Req | Requirement | Status | Evidence |
 |---|---|---|---|
 | 9.1 | App runs in container locally | Locally validated | production-mode boot PASS: zod env enforcement verified, production isolation guard correctly refuses unmigrated databases, boots clean against migrated pg16 |
-| 9.2 | App connects to RDS via secrets-injected env | Not started | secret-to-env bindings marked "wired per environment after secrets exist" |
+| 9.2 | App connects to RDS via secrets-injected env | Locally validated | binding mechanism complete + DATABASE_URL/AUTH_SECRET wired in environment roots; per-role lane bindings honestly deferred until roles exist (decorative-wiring avoidance) |
 | 9.3 | Document storage abstraction → S3 | Not started | gino WS5 |
 | 9.4 | No Truck-Provider-specific hardcoding in infra | Locally validated | modules parameterized by name_prefix |
 | 9.5 | Synthetic data only in staging | Standing constraint | enforced in all staging planning |
