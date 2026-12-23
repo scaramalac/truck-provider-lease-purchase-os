@@ -665,3 +665,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — R3 applied same-cycle, byte-verified exactly correct
 - 4ba0ae440: Resource now values(var.secret_env_bindings) — exactly the injection inventory, widening only as bindings are added, never forward-broadening. Correct fix with attribution comment. The refinement-to-landing cycle completing in hours again. Next armed surface: terraform-apply role scoping (design landed, zero-permission placeholder — review when implementation proceeds). Zero open findings.
+
+## 2026-12-22 — vigil steady: input-starvation genus (species-9) caught fleet-side; R3 cycle closed
+- Infra surface unchanged since verified landings; zero open findings.

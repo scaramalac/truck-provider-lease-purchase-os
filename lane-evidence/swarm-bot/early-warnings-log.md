@@ -1198,3 +1198,19 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-23T00:49:50.273Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-23T00:27:03.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-23T00:26:57.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-23T00:27:13.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-23T00:55:04.246Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-23T00:34:26.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-23T00:33:28.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-23T00:33:26.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-23T00:34:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
