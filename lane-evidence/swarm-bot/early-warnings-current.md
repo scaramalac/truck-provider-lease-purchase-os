@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-23T20:25:48.983Z)
+# SWARM BOT early warnings — current (2026-12-23T20:30:56.205Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-23T20:03:46.000Z |
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-23T20:03:47.000Z |
-| critical | cto | dead | 5h 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| warning | noe | idle | 1h 3m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| warning | pluto | idle | 56m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T19:29:42.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-23T20:03:15.000Z |
-| warning | security-reviewer | idle | 54m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T19:31:42.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-23T20:04:07.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-23T20:10:48.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-23T20:10:26.000Z |
+| critical | cto | dead | 5h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-23T20:09:47.000Z |
+| warning | noe | idle | 1h 9m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
+| warning | pluto | idle | 1h 1m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T19:29:42.000Z |
+| warning | security-reviewer | idle | 59m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T19:31:42.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
