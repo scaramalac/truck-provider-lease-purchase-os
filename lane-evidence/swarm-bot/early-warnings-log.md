@@ -2653,3 +2653,13 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-23T16:13:18.000Z; assignment: unknown
+
+## 2026-12-23T16:41:22.151Z
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-23T16:19:12.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-23T16:16:41.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 25m, last activity 2026-12-23T16:16:02.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-23T16:19:11.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-23T16:18:00.000Z; assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 24m, last activity 2026-12-23T16:16:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat
