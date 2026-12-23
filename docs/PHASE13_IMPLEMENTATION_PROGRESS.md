@@ -1,5 +1,10 @@
 # Phase 13 — Consolidated Implementation Progress (Deliverable 4)
 
+**Train-3 merged 2026-12-22 ~18:05 PT: everything in this document is now ON MAIN**
+(merge commit `2291118258eb`, PR #143 — ci/evidence-scan/infra-validate all green at the
+train sha; post-merge exact-commit witness running at merge time). Main-carriage upgrades
+every "implemented/locally validated" row below from integration-branch-only to mainline.
+
 Consolidated implementation status as of 2026-12-22 end-of-day — implementation day one.
 Per owner directive: design completion is never operational implementation; local testing
 is never cloud deployment; untested AWS functionality is never verified.
