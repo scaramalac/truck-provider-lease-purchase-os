@@ -748,3 +748,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: cert FINAL 11h, window-stasis refinement executed
 - Nothing adversarially active. Data-analyst's marginal-commit counting refinement (registered during the window-stasis naming) now executed — measurement-plane debt closure at the refinement layer. Frozen surface unchanged since 186bbf8ee. Zero open findings.
+
+## 2026-12-23 — vigil steady: doc-staleness texture reviewed, correctly handled
+- Reviewed the staleness finding: progress doc internal contradiction (header train-3-merged vs item-55 future-tense survivor) — correctly classified inconsistency-not-fraud, correctly filed naming cto rather than unilaterally edited, corroborated independently by dana. Benign class, correct handling texture: the lane that found it didn't silently repair outside its authority. Frozen surface unchanged since 186bbf8ee. Zero open findings.
