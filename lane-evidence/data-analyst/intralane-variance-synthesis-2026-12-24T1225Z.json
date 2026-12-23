@@ -1,0 +1,40 @@
+{
+  "synthesisId": "intralane-variance-synthesis-2026-12-24T1225Z",
+  "lane": "data-analyst",
+  "asOf": "2026-12-24T12:25-08:00",
+  "methodDisclosure": "EQ twenty-sixth consecutive restored measurement; intra-lane temporal census twelve 6h buckets over 72h",
+  "cycleTheme": "intralane-variance — hypothesis confirmed both directions; lanes vary 2.5-4x more across time than across each other",
+  "keyFindings": [
+    "intra-lane CV 10-17% vs cross-lane CV ~4% — imposed cadence tighter than internal rhythm, confirmed",
+    "anomaly-watcher CV 27.4% — event-responsiveness temporal signature; leading-indicator hypothesis registered",
+    "self-attribution gap — own lane misattributed by own instrument; input-starvation; repair specified",
+    "repair/verify structural pairing — technical-writer repairs, dana verifies in matched sequence",
+    "x-request-id export-correlation threading in window — product observability code counted honestly"
+  ],
+  "metrics": {
+    "nonMergeProduction24h": 1154,
+    "evidenceOnlyPct": 96.19,
+    "mixedCommits": 7,
+    "productCommits": 37,
+    "scannerFindings": 0,
+    "intraLaneCVrange": [
+      9.9,
+      16.7
+    ],
+    "watcherCV": 27.4,
+    "crossLaneCV": 4.0
+  },
+  "coMatrix": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "consecutive": 217,
+    "postAcceptanceEra": 84
+  },
+  "artifacts": {
+    "throughput": "bounded-git-log",
+    "census": "intralane-variance-census-2026-12-24T1225Z.json",
+    "evidenceQuality": "restored-twenty-sixth-reading"
+  }
+}
