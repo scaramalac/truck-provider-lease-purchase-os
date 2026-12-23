@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T15:18:31Z",
+  "generatedAt": "2026-12-23T15:43:06Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "9ad30aeea8989a131c8eb7649ae661c0f47acd83",
+    "originIntegration": "8ea7e4bf515da28623d2854a7ce3f6daa2ff4966",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,22 +214,22 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-23T15:18:31Z",
+      "generatedAt": "2026-12-23T15:43:06Z",
       "allNineObservedOpen": false,
       "allNineObservedClosed": true,
       "states": {
+        "136": "CLOSED",
         "105": "CLOSED",
         "132": "CLOSED",
         "77": "CLOSED",
-        "72": "CLOSED",
-        "136": "CLOSED",
         "114": "CLOSED",
         "55": "CLOSED",
-        "44": "CLOSED",
-        "42": "CLOSED"
+        "42": "CLOSED",
+        "72": "CLOSED",
+        "44": "CLOSED"
       },
       "ctoCloseAuthorizationFound": true,
-      "note": "POST-TERMINAL WATCH cycle 101: closed state persists 9/9. WS1-C1 defect lifecycle complete in-cycle — apply-blocking TCP-on-ALB defect caught by independent verification (alva byte-verified), fixed and independently verified sound (validate x3 + zero-TCP assertion). Adversarial validation cycle: independent catch validates gap disclosure; mesh holds despite partial suspension. Cert FINAL 15.5h. Drift-watch c289 zero repairs. PAT delta 318 conformant."
+      "note": "POST-TERMINAL WATCH cycle 102: closed state persists 9/9. Loop-latency cycle — full detection-to-verification circuit quantified at 45min end-to-end for WS1-C1; latency hierarchy measured. Cert FINAL 16h. Drift-watch c290 zero repairs. PAT delta 319 conformant."
     }
   },
   "humanApprovalMergeCheck": {
