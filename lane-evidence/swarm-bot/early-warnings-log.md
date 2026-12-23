@@ -2100,3 +2100,9 @@
 ## 2026-12-23T11:23:27.708Z
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-23T11:02:27.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-23T11:28:34.872Z
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-23T11:07:48.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-23T11:07:28.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-23T11:08:07.000Z; assignment: Traceability union repair plus architecture current-state documentation
