@@ -2622,3 +2622,13 @@
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-23T15:53:20.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-23T15:56:12.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-23T15:53:41.000Z; assignment: V5 conformance review
+
+## 2026-12-23T16:21:33.558Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-23T16:00:19.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-23T16:00:42.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-23T16:01:00.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T16:00:14.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-23T16:01:31.000Z; assignment: Traceability union repair plus architecture current-state documentation
