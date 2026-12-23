@@ -1,14 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-23T13:18:11.413Z)
+# SWARM BOT early warnings — current (2026-12-23T13:23:20.344Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-23T12:56:44.000Z |
-| critical | cto | dead | 8h 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
-| critical | noe | dead | 19h 8m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| critical | pluto | dead | 17h 55m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| critical | security-reviewer | dead | 17h 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-23T13:01:23.000Z |
+| critical | cto | dead | 8h 48m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
+| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-23T13:01:39.000Z |
+| critical | noe | dead | 19h 13m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| critical | pluto | dead | 18h | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| critical | security-reviewer | dead | 18h | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

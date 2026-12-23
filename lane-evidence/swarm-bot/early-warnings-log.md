@@ -2324,3 +2324,8 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T13:23:20.344Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-23T13:01:23.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-23T13:01:39.000Z; assignment: CO baseline/provisional report corrections
