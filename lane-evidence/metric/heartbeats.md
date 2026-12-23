@@ -329,3 +329,4 @@
 - 04:03Z cost attribution complete — canon-content scanners dominate (398-490s), redesign queued; F-forms x vacuity-species lattice reconciled. No metric routing. Lane idle-correct.
 - 04:45Z smoke harness repaired end-to-end SMOKE-PASS — measurement-after-teardown species registered, negative-control sound. No metric routing. Lane idle-correct.
 - 05:13Z species-10 measurement-after-teardown fleet-wide; scan degradation honestly disclosed (cross-lane worktree lock contention incl metric lane). No metric routing. Lane idle-correct.
+- 05:36Z species-10 institutionalized — fail-loud under real contention verified live. No metric routing. Lane idle-correct.
