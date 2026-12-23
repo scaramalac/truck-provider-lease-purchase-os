@@ -2238,3 +2238,13 @@
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-23T12:16:25.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-23T12:16:20.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T12:16:13.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T12:41:59.208Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-23T12:18:58.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-23T12:18:42.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-23T12:19:10.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
