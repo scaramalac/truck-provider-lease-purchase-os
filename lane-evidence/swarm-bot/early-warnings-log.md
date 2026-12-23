@@ -2573,3 +2573,12 @@
 - WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-23T15:28:11.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-23T15:28:53.000Z; assignment: V5 conformance review
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-23T15:28:24.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T15:54:55.929Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-23T15:33:37.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-23T15:31:38.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-23T15:31:28.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
