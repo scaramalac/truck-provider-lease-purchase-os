@@ -1318,3 +1318,10 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-23T01:42:46.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T01:42:14.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-23T01:42:30.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T02:08:29.926Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-23T01:45:39.000Z; assignment: CI-truth corroboration
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-23T01:45:53.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
