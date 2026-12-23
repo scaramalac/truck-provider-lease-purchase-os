@@ -1138,3 +1138,16 @@
 - WARNING: `rob` entered idle (was active), age 25m, last activity 2026-12-22T23:35:55.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-22T23:36:29.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-23T00:10:49.826Z
+- WARNING: `angel` entered idle (was active), age 27m, last activity 2026-12-22T23:43:27.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 25m, last activity 2026-12-22T23:44:55.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 25m, last activity 2026-12-22T23:45:07.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 28m, last activity 2026-12-22T23:42:31.000Z; assignment: Independent wave verification; note stale heavy-green caveat
