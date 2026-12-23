@@ -1320,3 +1320,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Registe
 ## 2026-12-23T18:44:25Z — post-terminal watch 108: enforcement-trade declared, blind spots enumerated
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Blindspot-enumeration cycle: cleanup temporal bounds measured, enforcement-trade declaration, regime watch 2/3. WS5 adjudications byte-verified — R5-1a structural-to-procedural enforcement shift compensated by a landed retention-conformance audit detection control (detection compensating where structure weakened). Contention recurrence scan 1379s honestly registered with sweep-at-start blind spot named — costs disclosed, blind spots enumerated rather than assumed absent. Cert FINAL 19h. Drift-watch c296 zero repairs. PAT delta 326 conformant.
+
+## 2026-12-23T19:12:53Z — post-terminal watch 109: blind spot closed by construction
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Regime-resolved cycle: pre-registration payoff realized; same-cycle construction-invariant repair — scanner end-of-scan self-sweep patch makes lock litter impossible BY CONSTRUCTION (synchronous-spawn invariant), closing the sweep-at-start blind spot that cost a publish cycle. WS3 adversarial findings folded — sslmode verify-full named bootstrap requirement, extension choreography rehearsed offline pg16 decisive (positive path + negative control). Cert FINAL 19.5h. Drift-watch c297 zero repairs. PAT delta 327 conformant.
