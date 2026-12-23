@@ -1311,3 +1311,10 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-23T01:36:17.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-23T02:03:19.653Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-23T01:42:46.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T01:42:14.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-23T01:42:30.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
