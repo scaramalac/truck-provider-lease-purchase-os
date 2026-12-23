@@ -3188,3 +3188,11 @@
 - WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-23T22:13:36.000Z; assignment: unknown
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-23T22:39:21.481Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-23T22:18:16.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-23T22:16:52.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-23T22:16:57.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-23T22:17:04.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
