@@ -2361,3 +2361,10 @@
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-23T13:49:33.878Z
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-23T13:28:53.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-23T13:28:23.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-23T13:27:51.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-23T13:28:31.000Z; assignment: V5 conformance review
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-23T13:28:00.000Z; assignment: Independent wave verification; note stale heavy-green caveat
