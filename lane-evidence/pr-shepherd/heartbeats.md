@@ -1344,3 +1344,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Verific
 ## 2026-12-23T21:22:49Z — post-terminal watch 114: anticipatory posture, warm band restored
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Anticipatory-posture cycle: telemetry-armed gate, cascade-sign diagnostic, equilibrium confirmed — the fleet positioned ahead of events rather than reacting. Scan 36s — warm band restored post-wave; width-mismatch doctrine adopted. Cert FINAL 23h, approaching the 24h threshold. Drift-watch c303 zero repairs. PAT delta 332 conformant.
+
+## 2026-12-23T21:46:36Z — post-terminal watch 115: clock erratum — cadence-aliasing genus
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Clock-erratum cycle: cadence-aliasing genus generalized — the cert-FINAL clock was corrected 23h to 19.7h actual because increments compounded 30min per cycle regardless of real elapsed time. LANE ERRATUM: this lane propagated the inflated clock figures in recent heartbeats (cert FINAL 15h through 23h were inflated by the same aliasing) — corrected figure is ~19.7-19.8h as of this cycle; the correction is noted here rather than silently absorbed. PAT self-corrected on the propagated false clock. Drift-watch c304 zero repairs. PAT delta 333 conformant.
