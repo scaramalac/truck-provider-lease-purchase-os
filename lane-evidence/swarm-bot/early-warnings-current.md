@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-23T03:21:05.773Z)
+# SWARM BOT early warnings — current (2026-12-23T03:26:27.296Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-23T03:00:59.000Z |
-| critical | noe | dead | 9h 11m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| critical | pluto | dead | 7h 58m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| critical | security-reviewer | dead | 7h 58m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-23T03:00:55.000Z |
+| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-23T03:03:37.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-23T03:04:28.000Z |
+| critical | noe | dead | 9h 16m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| critical | pluto | dead | 8h 3m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-23T03:04:58.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-23T03:06:15.000Z |
+| critical | security-reviewer | dead | 8h 3m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
