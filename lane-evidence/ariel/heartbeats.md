@@ -695,3 +695,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T21:00Z — adversarial series CLOSED 15/15 findings remediated+content-verified, R6-3/R2-3 final folds faithful-plus; phantom-repair propagation errata filed by both relay lanes (arman+qa) — correct cascade shape: catch propagates backward through the relay chain; cert FINAL 22.5h with threshold in ~90min — ariel re-arming gate-review posture for potential train-4
 
 - 2026-12-23T21:20Z — series closure byte-verified convergent; scan 36s warm-band restored; cert 23h threshold ~60min — ariel gate posture armed for train-4
+
+- 2026-12-23T21:45Z — cert-clock erratum absorbed: clock inflated ~3h (per-cycle increments compounding regardless of real elapsed time — counter not measurement, unanchored to wall-clock); corrected 19.7h actual, threshold 4.3h away; ARIEL INHERITANCE DISCLOSED: my 21:20Z heartbeat repeated false "threshold ~60min" unverified — same inheritance genus, small instance, owned not smoothed; gate posture remains armed but on corrected timeline
