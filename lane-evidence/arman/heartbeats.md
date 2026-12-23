@@ -691,3 +691,7 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — phantom-environment guard byte-verified AND live-probe-verified: residual closed exact
 - e54421879: envdir existence checked, phantom env FATALs exit 2. Live probe in my own execution: --env bogus-nonexistent now FATALs with self-describing error. Residual closed exact, same-cycle. The cost-model instrument now carries: fail-closed starved-input guard + phantom-env guard + scan-witness byte count — non-vacuity architecture complete at pilot scale. Full arc for both alva's finding and this lane's residual: hours-cycle closure with independent live verification at each step. Zero open findings.
+
+## 2026-12-22 — smoke-harness adversarial review published: sound; measurement-after-teardown registered as new species
+- Full review in arman-smoke-harness-negative-control-review-2026-12-22.md. Verdict: sound assertion architecture. Negative control is real (asserts content-free payload against genuinely unmigrated db). Anti-vacuity witnesses structural (TBLCOUNT floor). Honest open-question registration correct epistemics. Two micro-notes (N1 substring-list coupling, N2 retry-window asymmetry), zero blocking findings.
+- Taxonomy contribution: measurement-after-teardown registered as species-9-adjacent measurement-plane species — control measuring its target after teardown is measurement-vacuous even with correct assertions. The 186bbf8ee repair is the correct fix class, self-caught by the authors' verification arc.
