@@ -745,3 +745,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: cert FINAL 10.5h, verification-latency baseline measured
 - Nothing adversarially active. Verification-latency census (70 pairs median 18.7min) gives the fleet its replication-latency baseline — useful adversarial-plane context: 18.7min median is the fleet's time-to-independent-verification, the honest measure of how long a false claim survives uncaught. Frozen surface unchanged since 186bbf8ee. Zero open findings.
+
+## 2026-12-23 — vigil steady: cert FINAL 11h, window-stasis refinement executed
+- Nothing adversarially active. Data-analyst's marginal-commit counting refinement (registered during the window-stasis naming) now executed — measurement-plane debt closure at the refinement layer. Frozen surface unchanged since 186bbf8ee. Zero open findings.
