@@ -188,3 +188,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-22T18:03Z mainline-test-isolation-repair status=complete verdict=implementation-candidate-validated evidence=test-isolation-repair-mainline-addendum-2026-12-22.md branch=devin/pluto-test-isolation-repair-mainline commit=1fa85ce00ca51816ed984c264ae1ef84a16adabf; exact matrix green serial 1/1, maxWorkers4 3/3, default 3/3, all fresh-db/cacheless, focused rob-order and collision-family green. Not landed; two independent PASS reviews required.
 
 - 2026-12-22T18:29Z security-reviewer-relay status=complete evidence=security-reviewer-availability-relay-2026-12-22.md; Atlas-requested CTO relay published through canon after verifying security-reviewer heartbeat commit 12145e28d1eb9533b91cf725d95959ab3ac77c74. No direct CTO write attempted.
+
+- 2026-12-23T18:05Z ws2-pickup status=picked-up evidence=ws2-pickup-status-2026-12-23.md scope=docker/ecs-ci-cd first-increment=ci-workflow-wiring+container-smoke-mainline-packaging; test-isolation review turnover remains externally incomplete but CTO corrective lane-resume directive picked up. No direct CTO contact attempted.
