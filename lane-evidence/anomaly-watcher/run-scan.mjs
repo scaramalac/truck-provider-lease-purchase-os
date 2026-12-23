@@ -167,6 +167,29 @@ function diskCachePath(namespace, key) {
   const digest = crypto.createHash('sha256').update(`${namespace}\0${key}`).digest('hex');
   return path.join(diskCacheDir, digest.slice(0, 2), `${digest}.json`);
 }
+// Consolidated blob-cache store: per-key disk files cost one Windows file operation per
+// lookup — thousands of tiny reads that erase the win. The blob namespace instead uses a
+// single JSON file loaded once per scan and written once at scan end; lookups are Map.get.
+const blobStorePath = path.join(diskCacheDir, 'blob-store.json');
+let blobStoreMap = null;
+let blobStoreDirty = false;
+function blobStoreLoad() {
+  if (blobStoreMap) return;
+  blobStoreMap = new Map();
+  try {
+    const raw = JSON.parse(fs.readFileSync(blobStorePath, 'utf8'));
+    for (const [k, v] of Object.entries(raw.entries || {})) blobStoreMap.set(k, v);
+  } catch { /* no store yet — empty */ }
+}
+function blobStoreFlush() {
+  if (!blobStoreMap || !blobStoreDirty) return;
+  try {
+    fs.mkdirSync(diskCacheDir, { recursive: true });
+    fs.writeFileSync(blobStorePath, JSON.stringify({ entries: Object.fromEntries(blobStoreMap) }));
+    blobStoreDirty = false;
+  } catch { /* flush failure is non-fatal — next scan repopulates */ }
+}
+
 function diskCacheGet(namespace, key) {
   try {
     const file = diskCachePath(namespace, key);
@@ -264,11 +287,12 @@ function readFileAt(ref, file) {
       if (blobFastpathEnabled && worktreeBlobMap) {
         const blobSha = worktreeBlobMap.get(file);
         if (blobSha) {
-          const blobHit = diskCacheGet('blob', blobSha);
-          if (blobHit.hit) {
+          blobStoreLoad();
+          if (blobStoreMap.has(blobSha)) {
             rfStats.diskHit++;
-            readFileAtCache.set(key, blobHit.value);
-            return blobHit.value;
+            const cachedContent = blobStoreMap.get(blobSha);
+            readFileAtCache.set(key, cachedContent);
+            return cachedContent;
           }
         }
       }
@@ -278,7 +302,7 @@ function readFileAt(ref, file) {
         readFileAtCache.set(key, v);
         if (blobFastpathEnabled && worktreeBlobMap) {
           const blobSha = worktreeBlobMap.get(file);
-          if (blobSha) diskCacheSet('blob', blobSha, v);
+          if (blobSha) { blobStoreLoad(); blobStoreMap.set(blobSha, v); blobStoreDirty = true; }
         }
         return v;
       }
@@ -1207,6 +1231,7 @@ const slimPositives = positiveChecks.map((check) => {
   return { id: check.id, observedAt: check.observedAt, detailRef };
 });
 const slimRegister = { ...register, schema: 'anomaly-watcher-register/v2', schemaNote: 'v2 externalizes finding evidence/recommendedAction and positive-check detail into immutable content-addressed objects under evidence-objects/ (ci-doctor anomaly-register-oversize-growth-critical repair; the v1 cumulative shape was exception-ineligible by construction). Detail payloads exclude volatile recurrence fields so identical content dedupes to the same object across scans.', findings: slimFindings, positiveChecks: slimPositives };
+blobStoreFlush();
 console.error('[phase] pre-register-write', ((Date.now()-started)/1000).toFixed(1)+'s');
 console.error('[cost] git spawns: '+gitCostStats.spawns+' totalMs: '+gitCostStats.totalMs+' byCmd: '+JSON.stringify(Array.from(gitCostStats.byCmd.entries()).map(([k,v])=>k+':'+v.n+'/'+Math.round(v.ms/1000)+'s').join(' ')));
 console.error('[cost] readFileAt fastpath:'+rfStats.fastpath+' memHit:'+rfStats.memHit+' diskHit:'+rfStats.diskHit+' reuseHit:'+rfStats.reuseHit+' spawn:'+rfStats.spawn);
