@@ -1881,3 +1881,8 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T09:28:56.462Z
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-23T09:08:01.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-23T09:07:27.000Z; assignment: unknown
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-23T09:07:24.000Z; assignment: unknown

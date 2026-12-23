@@ -1,13 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-23T09:18:39.926Z)
+# SWARM BOT early warnings — current (2026-12-23T09:28:56.462Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 4h 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
-| critical | noe | dead | 15h 8m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| critical | pluto | dead | 13h 55m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| critical | security-reviewer | dead | 13h 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| critical | cto | dead | 4h 54m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-23T09:08:01.000Z |
+| critical | noe | dead | 15h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-23T09:07:27.000Z |
+| critical | pluto | dead | 14h 6m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| critical | security-reviewer | dead | 14h 6m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-23T09:07:24.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
