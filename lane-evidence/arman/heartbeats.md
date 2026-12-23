@@ -662,3 +662,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: quiet cycle, anti-theater control passing, closure triple-verified
 - First fully-observed calm cycle measured; infra surface unchanged since verified closures. Zero open findings from this lane; C249 corrective still awaited by dana ledger.
+
+## 2026-12-22 — R3 applied same-cycle, byte-verified exactly correct
+- 4ba0ae440: Resource now values(var.secret_env_bindings) — exactly the injection inventory, widening only as bindings are added, never forward-broadening. Correct fix with attribution comment. The refinement-to-landing cycle completing in hours again. Next armed surface: terraform-apply role scoping (design landed, zero-permission placeholder — review when implementation proceeds). Zero open findings.
