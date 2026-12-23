@@ -2535,3 +2535,7 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-23T14:56:25.000Z; assignment: unknown
+
+## 2026-12-23T15:23:05.725Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

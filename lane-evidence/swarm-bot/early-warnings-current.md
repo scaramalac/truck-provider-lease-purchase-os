@@ -1,15 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-23T15:17:51.458Z)
+# SWARM BOT early warnings — current (2026-12-23T15:23:05.725Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-23T14:57:17.000Z |
-| warning | cto | idle | 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| critical | noe | dead | 21h 8m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| critical | pluto | dead | 19h 55m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| critical | security-reviewer | dead | 19h 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-23T14:56:25.000Z |
+| warning | cto | idle | 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| critical | noe | dead | 21h 13m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| critical | pluto | dead | 20h | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| critical | security-reviewer | dead | 20h | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
