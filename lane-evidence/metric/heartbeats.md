@@ -365,3 +365,4 @@
 - 19:07Z scanner self-sweep patch co-landed closing sweep-at-start blind spot; cert FINAL 19.5h. No metric routing. Lane idle-correct.
 - 19:31Z scanner self-sweep byte-verified sound; reference-controls dissociation genus named, cert FINAL 21h. No metric routing. Lane idle-correct.
 - 19:53Z verification wave complete — silent-absence genus named, WS2 adversarial review productive, cert FINAL 21h+. No metric routing. Lane idle-correct.
+- 20:16Z R2-3 DEFECTIVE FOLD caught — claimed not implemented, verification catching fold-fidelity defects. No metric routing. Lane idle-correct.
