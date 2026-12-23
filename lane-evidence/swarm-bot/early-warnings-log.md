@@ -1397,3 +1397,10 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-23T03:04:58.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-23T03:06:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T03:34:11.639Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-23T03:12:45.000Z; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
