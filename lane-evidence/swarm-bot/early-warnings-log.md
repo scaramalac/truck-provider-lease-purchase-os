@@ -1353,3 +1353,6 @@
 ## 2026-12-23T02:25:33.180Z
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-23T02:37:11.327Z
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-23T02:16:15.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
