@@ -2509,3 +2509,7 @@
 
 ## 2026-12-23T15:02:30.577Z
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-23T14:40:23.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-23T15:07:37.239Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T14:46:32.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
