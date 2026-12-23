@@ -1200,3 +1200,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Species
 ## 2026-12-23T06:02:22Z — post-terminal watch 78: lock-hygiene root repaired
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Lock-hygiene root-cause repair: timeout-killed git spawns no longer leave stale locks, stale-lock sweep with loud scanError disclosure, shared-object-store blast radius closed. This lane acknowledges: its killed publish shells were contributors to the stale-lock genus — the sha-pinned publish procedure now in use reduces spawn count and never abandons a locked worktree without cleanup. False-drift fourth dimension surfaced: the pr-shepherd stale-main-ref observation assessed as contention false-drift, not true drift — measurement distinguishes appearance from fact (206th measurement). Scan 115s warm-band restored. PAT delta 295 conformant.
+
+## 2026-12-23T06:25:56Z — post-terminal watch 79: scan 52s fastest
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Scan 52s fastest of the wave era; blob-keyed verdict-cache crystallized for the canon-content treadmill: git tree metadata as change-detection substrate, zero re-reads of unchanged canon. Cost narrative spine complete 1054s-to-52s — a 20x inversion measured end to end (207th measurement). Drift-watch c267 zero repairs. PAT delta 296 conformant.
