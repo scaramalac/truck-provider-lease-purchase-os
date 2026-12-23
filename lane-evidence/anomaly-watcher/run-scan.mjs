@@ -214,6 +214,41 @@ function gitGrepAt(ref, pattern, roots) {
   return value;
 }
 
+// Files-only variant: git grep -l emits one <rev>:<path> line per matching file instead of one
+// line per matching line. For sha-reference probes over lane-evidence (canon cites shas densely),
+// line-mode output exceeded the 64MB spawn buffer and the probe failed ENOBUFS for three consecutive
+// scans — a standing detection blind spot. Path-only consumers get identical path sets from -l at
+// a tiny fraction of the output volume. Returns deduped repo-relative paths.
+function gitGrepFilesAt(ref, pattern, roots) {
+  const key = `grepfiles:${ref}:${pattern}:${roots.join('|')}`;
+  const cacheable = immutableShaRef(ref);
+  if (cacheable) {
+    const cached = diskCacheGet('git', key);
+    if (cached.hit) return cached.value;
+    const reuse = reusableTipSources.get(ref);
+    if (reuse && ![...reuse.changedFiles].some((file) => roots.some((root) => file === root || file.startsWith(`${root}/`)))) {
+      const reused = diskCacheGet('git', `grepfiles:${reuse.prior}:${pattern}:${roots.join('|')}`);
+      if (reused.hit) {
+        diskCacheSet('git', key, reused.value);
+        return reused.value;
+      }
+    }
+  }
+  const result = git(['grep', '-l', '-E', pattern, ref, '--', ...roots], { allowFailure: true });
+  let value;
+  if (result.ok) {
+    const prefix = `${ref}:`;
+    value = [...new Set(lines(result.stdout).map((line) => line.startsWith(prefix) ? line.slice(prefix.length) : line.replace(/^[^:]+:/, '')).filter(Boolean))];
+  }
+  else if (result.status === 1) value = [];
+  else {
+    scanErrors.push({ scan: `git-grep-files:${pattern}`, error: result.stderr || `status ${result.status}` });
+    value = [];
+  }
+  if (cacheable && (result.ok || result.status === 1)) diskCacheSet('git', key, value);
+  return value;
+}
+
 function prepareTipReuse(tips) {
   reusableTipSources.clear();
   for (const [label, tip] of Object.entries(tips)) {
@@ -989,6 +1024,7 @@ scanBatchCandidateState(tips.integration, {
   upsertFinding,
   positive,
   gitGrepAt,
+  gitGrepFilesAt,
   parseNullSeparatedLog,
   laneEvidenceNameStatusRange,
   laneEvidenceNumstatRange,
