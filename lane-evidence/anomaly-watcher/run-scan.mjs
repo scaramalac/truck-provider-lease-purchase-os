@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import fs from 'node:fs';
 import path from 'node:path';
 import { scanValidationState } from './scan-validation-state.mjs';
@@ -1146,11 +1147,22 @@ function externalizeDetail(payload) {
   if (payload == null) return null;
   const json = JSON.stringify(payload);
   const hash = crypto.createHash('sha256').update(json).digest('hex');
-  const fname = `ev-${hash.slice(0, 16)}.json`;
+  // oversize-emission root repair (CTO 2026-12-23): objects approaching the 500KB
+  // raw-evidence scan limit are stored gzip-compressed — content-addressing identity
+  // remains the sha256 of the uncompressed json; the scan policy explicitly allows
+  // compressed captures and gunzip recovers byte-identical content.
+  const compress = json.length > 400_000;
+  const fname = compress ? `ev-${hash.slice(0, 16)}.json.gz` : `ev-${hash.slice(0, 16)}.json`;
   const fpath = path.join(evidenceObjectsDir, fname);
-  if (!fs.existsSync(fpath)) fs.writeFileSync(fpath, `${json}
+  if (!fs.existsSync(fpath)) {
+    if (compress) {
+      fs.writeFileSync(fpath, zlib.gzipSync(Buffer.from(`${json}\n`), { level: 9 }));
+    } else {
+      fs.writeFileSync(fpath, `${json}
 `);
-  return { ref: `lane-evidence/anomaly-watcher/evidence-objects/${fname}`, sha256_16: hash.slice(0, 16), bytes: json.length };
+    }
+  }
+  return { ref: `lane-evidence/anomaly-watcher/evidence-objects/${fname}`, sha256_16: hash.slice(0, 16), bytes: json.length, compressed: compress };
 }
 // self-application: the governance scanner's file-size finding against THIS scanner is carried in this register machine-measured every cycle — the watcher watches itself, never compressed
 const scannerSelfBytes = fs.statSync(new URL(import.meta.url)).size;
