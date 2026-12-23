@@ -2188,3 +2188,10 @@
 ## 2026-12-23T12:10:30.224Z
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-23T11:48:29.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-23T12:15:37.858Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-23T11:52:47.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-23T11:55:15.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-23T11:54:58.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-23T11:53:12.000Z; assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
