@@ -1300,3 +1300,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Loop-la
 ## 2026-12-23T16:08:12Z — post-terminal watch 103: needle-shaped wave texture measured
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Wave-shape cycle: needle-shaped product texture measured — narrow deep bursts rather than broad shallow activity; coverage-amplifying architecture quantified. WS1 consolidated hardening patch v2 regenerated against post-C1 canon, verified green x3 + assertions. Cert FINAL 16.5h. Drift-watch c291 zero repairs. PAT delta 320 conformant.
+
+## 2026-12-23T16:33:05Z — post-terminal watch 104: propagation latency minutes-scale
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Propagation-latency cycle: canon absorption measured at minutes scale across lanes — evidence propagating fleet-wide faster than the watch cadence; verification-interception ratio named as a measurable quantity. Cert FINAL 17h, fleet clock-watching convergent. Drift-watch c292 zero repairs. PAT delta 321 conformant.
