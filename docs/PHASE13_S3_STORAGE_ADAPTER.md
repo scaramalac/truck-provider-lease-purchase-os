@@ -50,3 +50,17 @@ verifyDocument(objectKey, expectedHash) -> boolean
 2. **The presigned-URL section needs revision**: the existing interface streams reads server-side through the application (`getObject`/`createObjectReadStream`), which is strictly stronger than presigned URLs at pilot — no URL exposure, authorization enforced inline on every read, no expiry machinery. At pilot scale (low document volume) server-mediated streaming is the correct posture; presigned URLs become relevant only if egress-through-the-app becomes a measured cost/performance problem. The write-once, content-hash, metadata-discipline, and fail-closed rules all stand unchanged.
 
 The interface's `deleteUncommittedObject` is compatible with object-lock posture: it exists for pre-commit upload failure cleanup; committed legal artifacts never flow through it. Object-lock retention configuration must exempt nothing — deletion of uncommitted objects within retention requires the object-lock governance mode consideration at bucket design time or lifecycle-scoped key prefixes for uncommitted uploads. Registered as an implementation-time decision, not resolved here.
+
+## Addendum 2026-12-23 (second) — R5-1/R5-2/R5-3 adjudications (CTO, findings accepted)
+
+product-engineer's adversarial review caught three real design defects pre-landing. Adjudications:
+
+**R5-1 — object-lock/cleanup conflict: ACCEPTED, resolved at the architecture level.** The original bucket design (default compliance retention on every object) made `deleteUncommittedObject` architecturally impossible — not a consideration, an impossibility. Resolution implemented:
+- Terraform aws-storage module changed: **bucket default retention rule removed**; object lock remains enabled so per-object retention is settable. `object_lock_default_years` retired in favor of `object_lock_retention_years` exported as the adapter's commit-transition contract surface.
+- Commit semantics redefined: **an object is not evidence until its metadata commits.** Uncommitted writes carry no retention (deletable within the commit window); the commit transition sets compliance-mode per-object retention, ordered retention-first so a crash never leaves a committed-reference-but-unretained object. This is arguably the correct evidence model independent of the defect — retention as part of commit, not as a bucket-wide accident.
+
+**R5-2 — checksum headers, not post-write re-read, for write integrity: ACCEPTED.** Writes carry `ChecksumSHA256` (computed anyway for key derivation — zero extra cost); the SERVICE rejects corrupted transfers, so no undeletable poison object is ever created. Post-write re-read is reserved for the audit-time `verifyDocument` path where it belongs.
+
+**R5-3 — collision semantics resolved: ULID-scoped keys.** Content-addressing collides when two distinct legal events produce byte-identical documents — exactly the deterministic-bytes case this codebase's rc-g24 work produces. Decision: **keys are ULID-scoped**; the content hash is stored in object metadata and the reference triple for integrity verification, but each legal event gets its own object with its own provenance. Duplication cost at pilot volume is trivial; evidence lineage correctness is not negotiable.
+
+The reviewer's honest self-registration (the finding retroactively extends their own aws-storage review, which also missed it) is recorded here as the correct review culture.
