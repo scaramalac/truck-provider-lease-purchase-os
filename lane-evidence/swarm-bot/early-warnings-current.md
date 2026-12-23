@@ -1,16 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-23T19:43:44.928Z)
+# SWARM BOT early warnings — current (2026-12-23T19:49:21.888Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-23T19:22:43.000Z |
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-23T19:23:25.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-23T19:21:56.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-23T19:23:22.000Z |
-| critical | cto | dead | 4h 51m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| warning | noe | idle | 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-23T19:21:56.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-23T19:26:40.000Z |
+| critical | cto | dead | 4h 56m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | noe | idle | 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
