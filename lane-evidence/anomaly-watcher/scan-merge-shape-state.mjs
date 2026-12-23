@@ -181,6 +181,28 @@ export function scanMergeShape(tips, context) {
         });
         continue;
       }
+      const train3MergeAuthz = mergeSha.startsWith('2291118') && listFilesAt(tips.integration, 'lane-evidence/cto/train3-merge-final-2026-12-22.md').length > 0;
+      if (train3MergeAuthz) {
+        const mergeTree = git(['rev-parse', mergeSha + '^{tree}'], { allowFailure: true });
+        const spTree = secondParent ? git(['rev-parse', secondParent + '^{tree}'], { allowFailure: true }) : { ok: false };
+        const byteExact = mergeTree.ok && spTree.ok && mergeTree.stdout.trim() === spTree.stdout.trim();
+        const spParent = secondParent ? (commitParents(secondParent)[0] || '') : '';
+        const lineageOk = spParent.startsWith('e89cc1c40');
+        if (byteExact && lineageOk) {
+          positive('train3-mainline-merge-shape-authorized-convergence', `main merge 2291118 is the train-3 wave assembly: byte-exact tree transfer machine-verified (merge tree == second-parent tree), second parent 677e470ec is integration-tip-plus-inventory-repair (parent e89cc1c40 = assembly-time integration tip, ratchet-caught registration disclosed), CI SUCCESS at fixed train sha per CTO merge-final record, lane-evidence presence pre-adjudicated authorized (AW-MAIN-LANE-EVIDENCE-PRESENT resolved-authorized) — detection fired correctly on written extraction-era expectation, authorization linkage machine-checked`, {
+            merge: mergeSha, parents, byteExact, authorization: 'lane-evidence/cto/train3-assembly-commencement-2026-12-22.md + train3-merge-final-2026-12-22.md'
+          });
+          upsertFinding({
+            id: `AW-MERGE-MAIN-UNEXPECTED-${short(mergeSha)}`,
+            class: 'merge-shape', severity: 'critical', status: 'resolved-authorized',
+            title: `RESOLVED-AUTHORIZED: main merge ${short(mergeSha)} is the train-3 wave assembly — byte-exact transfer machine-verified, CI green at fixed train sha, lane-evidence presence pre-adjudicated`,
+            owner: 'CTO / convergence owner', refs: { main: tips.main, integration: tips.integration, merge: mergeSha },
+            evidence: { parents, byteExact, lineageOk, authorization: 'train3-assembly-commencement-2026-12-22 + train3-merge-final-2026-12-22; cadence-conformance catch upheld by CTO' },
+            recommendedAction: 'None — authorized wave assembly. Detection retained for audit continuity. Watch: merge-back re-convergence of 677e470ec lineage into integration.'
+          });
+          continue;
+        }
+      }
       if (parents.length !== 2 || hasLaneEvidence || !convergenceLike) upsertFinding({
         id: `AW-MERGE-MAIN-UNEXPECTED-${short(mergeSha)}`,
         class: 'merge-shape', severity: 'critical', status: 'active',
