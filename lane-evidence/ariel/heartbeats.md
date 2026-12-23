@@ -611,3 +611,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T03:55Z — cost-model hardened further: phantom-environment guard (arman adversarial catch, invalid --env exits 2) — adversarial mesh iterating on new tooling within hours of landing; scan regression disclosed in-instrument (honesty in the instrument itself); no ariel surfaces open
 
 - 2026-12-23T04:25Z — smoke harness verified end-to-end with measurement-after-teardown ordering defect caught+repaired (negative container killed before body collection — measuring the already-dead, vacuity genus in harness form); system-credential exclusion fail-closed verified; readiness-enforcement open question honestly registered; no ariel surfaces open
+
+- 2026-12-23T04:55Z — measurement-after-teardown taxonomized as ordering-bounds species; smoke harness adversarially reviewed SOUND by arman; taxonomy-to-repair arc same-cycle; no ariel surfaces open
