@@ -2004,3 +2004,11 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T10:37:06.872Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-23T10:16:30.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-23T10:16:53.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-23T10:15:20.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-23T10:16:26.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T10:16:51.000Z; assignment: Independent wave verification; note stale heavy-green caveat
