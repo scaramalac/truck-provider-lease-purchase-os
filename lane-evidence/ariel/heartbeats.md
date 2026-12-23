@@ -673,3 +673,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T16:40Z — quiet 17h; verification-interception ratio named (mesh measuring how often verification intercepts defects before merge vs after); propagation minutes-scale; no ariel surfaces open
 
 - 2026-12-23T17:05Z — adversarial pre-landing interception demonstrated: WS4/WS7 review caught four real findings (tfstate key register, AUTH_SECRET capability dependency, schema witness, document-restore scope) folded live before landing — interception-ratio machinery working in vivo; parallel-authorship birth-defect genus named; cert 18h; no ariel surfaces open
+
+- 2026-12-23T17:25Z — WS4/WS7 fold-in verified: four findings closed, two strengthened beyond the findings (repairs exceeding minimum — correct shape); W1 honestly restated open with aggregation gap observed; design loop 28min measured; no ariel surfaces open
