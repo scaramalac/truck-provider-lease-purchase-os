@@ -2465,3 +2465,13 @@
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-23T14:15:57.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-23T14:16:37.000Z; assignment: V5 conformance review
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T14:15:57.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T14:41:59.906Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-23T14:19:00.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-23T14:18:25.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-23T14:19:03.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
