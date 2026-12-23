@@ -2934,3 +2934,12 @@
 - INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-23T19:44:43.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-23T19:43:30.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-23T19:43:59.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-23T20:10:04.290Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-23T19:47:07.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-23T19:47:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
