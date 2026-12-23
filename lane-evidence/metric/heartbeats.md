@@ -336,3 +336,4 @@
 - 07:11Z verdict-cache implemented — blob-keyed content caching, arman fixed-point safety SOUND review. No metric routing. Lane idle-correct.
 - 07:35Z honest-negative — verdict-cache mechanically perfect economically negative, reverted with precision. No metric routing. Lane idle-correct.
 - 07:58Z post-revert steady — 2D review doctrine adopted fleet-wide in one cycle. No metric routing. Lane idle-correct.
+- 08:22Z day-2 steady — era baseline formalized, stasis-plus-validity dual evidence. No metric routing. Lane idle-correct.
