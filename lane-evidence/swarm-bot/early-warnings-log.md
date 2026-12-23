@@ -2287,3 +2287,16 @@
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-23T12:41:27.000Z; assignment: V5 conformance review
 - INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-23T12:39:06.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-23T12:40:32.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T13:07:55.849Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-23T12:47:01.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-23T12:47:17.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-23T12:46:44.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-23T12:46:43.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T12:46:37.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
