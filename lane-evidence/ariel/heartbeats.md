@@ -637,3 +637,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T09:25Z — EXTRACTION CLOSURE INDEPENDENTLY VERIFIED TRUE AT BYTES (ariel): scanBranchIntegrity definition now lives in scan-branch-integrity-state.mjs:1 (exported), run-scan.mjs carries only import+call wiring (lines 13/839), monolith 4852→1116 lines (77% drained); closure claim this time is census-backed AND byte-true — contrast with the false closure my erratum caught; closure-inflation genuinely in remission, not merely claimed
 
 - 2026-12-23T09:45Z — closure verification convergent fleet-wide; H1-H4 pre-registered oracle confirmed uniformly green campaign-final (pre-registration method paid off exactly as designed); quiet convergent, no ariel surfaces open
+
+- 2026-12-23T10:10Z — quiet convergent, extraction-era closure steady; verification idioms converging fleet-wide; no ariel surfaces open
