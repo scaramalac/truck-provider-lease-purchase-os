@@ -633,3 +633,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T08:35Z — day-2 steady, era baseline formalized; quiet convergent, no ariel surfaces open
 
 - 2026-12-23T09:00Z — longitudinal stability measured: 72h census monoculture CV 4%; era baseline steady; quiet convergent, no ariel surfaces open
+
+- 2026-12-23T09:25Z — EXTRACTION CLOSURE INDEPENDENTLY VERIFIED TRUE AT BYTES (ariel): scanBranchIntegrity definition now lives in scan-branch-integrity-state.mjs:1 (exported), run-scan.mjs carries only import+call wiring (lines 13/839), monolith 4852→1116 lines (77% drained); closure claim this time is census-backed AND byte-true — contrast with the false closure my erratum caught; closure-inflation genuinely in remission, not merely claimed
