@@ -337,3 +337,4 @@
 - 07:35Z honest-negative — verdict-cache mechanically perfect economically negative, reverted with precision. No metric routing. Lane idle-correct.
 - 07:58Z post-revert steady — 2D review doctrine adopted fleet-wide in one cycle. No metric routing. Lane idle-correct.
 - 08:22Z day-2 steady — era baseline formalized, stasis-plus-validity dual evidence. No metric routing. Lane idle-correct.
+- 08:46Z era baseline steady — 72h census monoculture CV 4pct, longitudinal band tight. No metric routing. Lane idle-correct.
