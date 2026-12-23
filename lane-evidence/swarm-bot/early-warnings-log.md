@@ -1547,3 +1547,9 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-23T05:48:23.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-23T05:48:12.000Z; assignment: V5 conformance review
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T06:15:34.962Z
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-23T05:55:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
