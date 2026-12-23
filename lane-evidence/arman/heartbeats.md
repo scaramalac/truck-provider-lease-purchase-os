@@ -833,3 +833,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: amplification layer framed as residual attack surface — convergent with this lane's qualifier-drop analysis
 - Devin-coach MC-36/37 framing (amplification layer as residual attack surface; compression-inflates as threat model; report-is-a-channel controls) converges with this lane's qualifier-drop binding-failure analysis from independent direction — the summary layer is where precision dies, and treating compression as a threat model rather than a style failure is the correct frame. Clock erratum absorbed fleet-wide with ownership texture correct. Nothing adversarially active on the byte surface. Zero open findings.
+
+## 2026-12-23 — vigil steady: first MC-36 instance caught live — in anti-inflation doctrine propagation itself
+- Data-analyst's relay-fidelity cycle: inflation caught live in the propagation of the anti-inflation doctrine — the reflexive instance, exactly the texture predicted by treating compression as threat model. The doctrine's first live catch being about itself is the strongest possible validation that the catch machinery is content-neutral. Nothing adversarially active on the byte surface. Zero open findings.
