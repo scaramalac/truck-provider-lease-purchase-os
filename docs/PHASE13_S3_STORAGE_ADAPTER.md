@@ -41,3 +41,12 @@ verifyDocument(objectKey, expectedHash) -> boolean
 - Any write that cannot be verified post-write is a hard error.
 - The adapter never logs object bytes, presigned urls, or bucket internals.
 - Presigned URL generation without a completed authorization check is a defect regardless of outcome.
+
+## Addendum 2026-12-23 — existing seam discovered (design reconciliation)
+
+`lib/storage.ts` already defines exactly the adapter seam this design requires: `PrivateObjectStorageBackend` (`putObject`/`getObject`/`createObjectReadStream`/`deleteUncommittedObject`) with a local-disk implementation behind `PRIVATE_STORAGE_ROOT`. Two consequences:
+
+1. **The migration-path section is partially already done** — step 1 (adapter behind one interface) exists. The remaining work is narrower: implement `S3PrivateObjectStorageBackend` against the same interface, add content-hash key derivation (current local backend uses randomUUID; the interface returns sha256 already — verify-on-write is implementable within the existing shape), and select backend by environment.
+2. **The presigned-URL section needs revision**: the existing interface streams reads server-side through the application (`getObject`/`createObjectReadStream`), which is strictly stronger than presigned URLs at pilot — no URL exposure, authorization enforced inline on every read, no expiry machinery. At pilot scale (low document volume) server-mediated streaming is the correct posture; presigned URLs become relevant only if egress-through-the-app becomes a measured cost/performance problem. The write-once, content-hash, metadata-discipline, and fail-closed rules all stand unchanged.
+
+The interface's `deleteUncommittedObject` is compatible with object-lock posture: it exists for pre-commit upload failure cleanup; committed legal artifacts never flow through it. Object-lock retention configuration must exempt nothing — deletion of uncommitted objects within retention requires the object-lock governance mode consideration at bucket design time or lifecycle-scoped key prefixes for uncommitted uploads. Registered as an implementation-time decision, not resolved here.
