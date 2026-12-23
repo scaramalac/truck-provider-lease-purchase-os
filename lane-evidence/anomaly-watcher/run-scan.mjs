@@ -167,29 +167,6 @@ function diskCachePath(namespace, key) {
   const digest = crypto.createHash('sha256').update(`${namespace}\0${key}`).digest('hex');
   return path.join(diskCacheDir, digest.slice(0, 2), `${digest}.json`);
 }
-// Consolidated blob-cache store: per-key disk files cost one Windows file operation per
-// lookup — thousands of tiny reads that erase the win. The blob namespace instead uses a
-// single JSON file loaded once per scan and written once at scan end; lookups are Map.get.
-const blobStorePath = path.join(diskCacheDir, 'blob-store.json');
-let blobStoreMap = null;
-let blobStoreDirty = false;
-function blobStoreLoad() {
-  if (blobStoreMap) return;
-  blobStoreMap = new Map();
-  try {
-    const raw = JSON.parse(fs.readFileSync(blobStorePath, 'utf8'));
-    for (const [k, v] of Object.entries(raw.entries || {})) blobStoreMap.set(k, v);
-  } catch { /* no store yet — empty */ }
-}
-function blobStoreFlush() {
-  if (!blobStoreMap || !blobStoreDirty) return;
-  try {
-    fs.mkdirSync(diskCacheDir, { recursive: true });
-    fs.writeFileSync(blobStorePath, JSON.stringify({ entries: Object.fromEntries(blobStoreMap) }));
-    blobStoreDirty = false;
-  } catch { /* flush failure is non-fatal — next scan repopulates */ }
-}
-
 function diskCacheGet(namespace, key) {
   try {
     const file = diskCachePath(namespace, key);
@@ -254,56 +231,16 @@ function scanHeadSha() {
   }
   return scanHeadShaCache;
 }
-// Blob-keyed content cache: post-reset the index exactly matches the working tree, so
-// `git ls-files --stage` yields every tracked file's blob sha in ONE spawn without reading
-// any file content. Content is then cached by blob sha across scans — unchanged canon files
-// are never re-read from disk. This attacks the canon-content treadmill at the fastpath,
-// which previously re-read ~8.7k working-tree files every scan. Safety: if the tree is dirty
-// (reset failed or mid-scan mutation), blob fastpath is disabled and behavior reverts to
-// plain disk reads, because index shas can diverge from working-tree content when dirty.
-let worktreeBlobMap = null;
-let blobFastpathEnabled = false;
-function initWorktreeBlobIndex() {
-  worktreeBlobMap = new Map();
-  blobFastpathEnabled = false;
-  try {
-    const ls = git(['ls-files', '--stage'], { allowFailure: true, timeout: 60000 });
-    if (!ls.ok) return;
-    for (const line of lines(ls.stdout)) {
-      const match = line.match(/^\d+\s+([0-9a-f]{40})\s+\d+\t(.+)$/);
-      if (match) worktreeBlobMap.set(match[2], match[1]);
-    }
-    const dirty = git(['diff', '--quiet', 'HEAD', '--'], { allowFailure: true, timeout: 30000 });
-    blobFastpathEnabled = dirty.ok && dirty.status === 0;
-  } catch { /* blob fastpath simply stays disabled */ }
-}
-
 function readFileAt(ref, file) {
   const key = `${ref}:${file}`;
   if (readFileAtCache.has(key)) { rfStats.memHit++; return readFileAtCache.get(key); }
   if (ref === scanHeadSha() && !file.includes('..')) {
     try {
       const fp = path.join(process.cwd(), file);
-      if (blobFastpathEnabled && worktreeBlobMap) {
-        const blobSha = worktreeBlobMap.get(file);
-        if (blobSha) {
-          blobStoreLoad();
-          if (blobStoreMap.has(blobSha)) {
-            rfStats.diskHit++;
-            const cachedContent = blobStoreMap.get(blobSha);
-            readFileAtCache.set(key, cachedContent);
-            return cachedContent;
-          }
-        }
-      }
       if (fs.existsSync(fp) && fs.statSync(fp).isFile()) {
         rfStats.fastpath++;
         const v = fs.readFileSync(fp, 'utf8');
         readFileAtCache.set(key, v);
-        if (blobFastpathEnabled && worktreeBlobMap) {
-          const blobSha = worktreeBlobMap.get(file);
-          if (blobSha) { blobStoreLoad(); blobStoreMap.set(blobSha, v); blobStoreDirty = true; }
-        }
         return v;
       }
       readFileAtCache.set(key, null);
@@ -966,7 +903,6 @@ const tips = {
 };
 const anchorReset = git(['reset', '--hard', tips.integration], { allowFailure: true, timeout: 60000 });
 if (!anchorReset.ok) scanErrors.push({ scan: 'anchor-reset', error: anchorReset.stderr || 'anchor reset failed' });
-initWorktreeBlobIndex();
 scanHeadShaCache = tips.integration;
 prepareTipReuse(tips);
 console.error('[phase] reuse', ((Date.now()-started)/1000).toFixed(1)+'s');
@@ -1231,7 +1167,6 @@ const slimPositives = positiveChecks.map((check) => {
   return { id: check.id, observedAt: check.observedAt, detailRef };
 });
 const slimRegister = { ...register, schema: 'anomaly-watcher-register/v2', schemaNote: 'v2 externalizes finding evidence/recommendedAction and positive-check detail into immutable content-addressed objects under evidence-objects/ (ci-doctor anomaly-register-oversize-growth-critical repair; the v1 cumulative shape was exception-ineligible by construction). Detail payloads exclude volatile recurrence fields so identical content dedupes to the same object across scans.', findings: slimFindings, positiveChecks: slimPositives };
-blobStoreFlush();
 console.error('[phase] pre-register-write', ((Date.now()-started)/1000).toFixed(1)+'s');
 console.error('[cost] git spawns: '+gitCostStats.spawns+' totalMs: '+gitCostStats.totalMs+' byCmd: '+JSON.stringify(Array.from(gitCostStats.byCmd.entries()).map(([k,v])=>k+':'+v.n+'/'+Math.round(v.ms/1000)+'s').join(' ')));
 console.error('[cost] readFileAt fastpath:'+rfStats.fastpath+' memHit:'+rfStats.memHit+' diskHit:'+rfStats.diskHit+' reuseHit:'+rfStats.reuseHit+' spawn:'+rfStats.spawn);
