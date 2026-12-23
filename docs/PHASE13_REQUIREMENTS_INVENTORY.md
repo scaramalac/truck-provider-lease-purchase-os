@@ -112,14 +112,14 @@ Last updated: 2026-12-22 ~14:45 PT — initial inventory, implementation day one
 | 8.1 | terraform validate in CI | Independently validated | first CI run success (6674dd686) — green in the real GitHub Actions environment, not just locally |
 | 8.2 | Deploy workflow OIDC manual-dispatch | Implemented | deploy.yml inert until bootstrap |
 | 8.3 | Post-deploy smoke verification | Designed | skeleton in deploy.yml |
-| 8.4 | Migration execution governance in pipeline | Not started | migration_owner role controlled execution |
+| 8.4 | Migration execution governance in pipeline | Independently validated | alva byte-verified PASS + CTO execution verification (full chain completes in-container); operational enforcement of the one-off-task pattern belongs to ECS task wiring when it lands — honestly noted |
 
 ## 9. Application cloud-readiness
 
 | Req | Requirement | Status | Evidence |
 |---|---|---|---|
 | 9.1 | App runs in container locally | Locally validated | production-mode boot PASS: zod env enforcement verified, production isolation guard correctly refuses unmigrated databases, boots clean against migrated pg16 |
-| 9.2 | App connects to RDS via secrets-injected env | Not started | secret-to-env bindings marked "wired per environment after secrets exist" |
+| 9.2 | App connects to RDS via secrets-injected env | Independently validated | alva byte-verified PASS (mechanism genuine, zero secret values in bytes, honest inventory) + CTO execution verification; per-role lane bindings honestly deferred until roles exist |
 | 9.3 | Document storage abstraction → S3 | Not started | gino WS5 |
 | 9.4 | No Truck-Provider-specific hardcoding in infra | Locally validated | modules parameterized by name_prefix |
 | 9.5 | Synthetic data only in staging | Standing constraint | enforced in all staging planning |

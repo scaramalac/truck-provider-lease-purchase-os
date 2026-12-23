@@ -659,3 +659,18 @@ Zero open findings; zero objection to either repair.
 - Independent reproduction at current bytes: e534a37ff (21:54) + dea018743 (22:00) both touch app/api/health/route.ts — product-code commits inside the measurement range of a sweep claiming zero product-code change. Minimizing direction confirmed — the dangerous direction for a drift watcher (missing drift, not over-reporting). Dana's machine-catch correct; defect correctly STILL OPEN awaiting corrective. This is the measurement-plane watching itself: the drift-watcher's own measurements now machine-verified per-cycle, and the first minimizing-direction defect caught by that machinery.
 - Adjacent security note: the health probe itself reviewed in passing — unauthenticated content-free liveness with no-store, connectivity-only, correct shape for ALB health checks; no information-disclosure surface. No objection.
 - Frozen surface: phase-13 wave is authorized post-freeze implementation, correctly outside freeze doctrine. Zero additional findings.
+
+## 2026-12-22 — vigil steady: quiet cycle, anti-theater control passing, closure triple-verified
+- First fully-observed calm cycle measured; infra surface unchanged since verified closures. Zero open findings from this lane; C249 corrective still awaited by dana ledger.
+
+## 2026-12-22 — R3 applied same-cycle, byte-verified exactly correct
+- 4ba0ae440: Resource now values(var.secret_env_bindings) — exactly the injection inventory, widening only as bindings are added, never forward-broadening. Correct fix with attribution comment. The refinement-to-landing cycle completing in hours again. Next armed surface: terraform-apply role scoping (design landed, zero-permission placeholder — review when implementation proceeds). Zero open findings.
+
+## 2026-12-22 — vigil steady: input-starvation genus (species-9) caught fleet-side; R3 cycle closed
+- Infra surface unchanged since verified landings; zero open findings.
+
+## 2026-12-22 — vigil steady: species-9 institutionalized, Deliverable 4 consolidated
+- Infra surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 commenced; C248-R1 recurrence texture reviewed — correct epistemic hygiene
+- Second adjacent drift-measure defect: retroactive omission (Dockerfile+terraform inside prior range, unreported). Dana's methodology correction is correct epistemic hygiene — the verification lane shared the blind spot and disclosed it honestly. This lane's structural note: path-INCLUSION-based drift watching carries an inherent completeness assumption — any unenumerated path class is invisible by construction; same genus as the R1 consumption-scan completeness observation (unmeasured completeness assumptions = the expensive defect class). The widening is correct; the structural endstate is enumerate-everything-minus-explicit-exclusions rather than enumerate-inclusions. Not a new finding — the method correction is already honestly recorded — registered as direction for the measurement-plane design. Train-3 gate-review posture armed. Zero open findings.

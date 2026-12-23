@@ -51,6 +51,10 @@ module "compute" {
   app_sg_id         = module.network.app_sg_id
   db_secret_arn     = module.security.db_app_runtime_secret_arn
   secrets_arns      = module.security.all_secret_arns
+  secret_env_bindings = {
+    DATABASE_URL = module.security.db_app_runtime_secret_arn
+    AUTH_SECRET  = module.security.session_signing_secret_arn
+  }
 }
 
 module "storage" {
