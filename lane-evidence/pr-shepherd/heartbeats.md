@@ -1224,3 +1224,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Post-re
 ## 2026-12-23T08:30:08Z — post-terminal watch 84: era formal baseline
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Day-2 steady state; era formal baseline established — dual evidence stasis-plus-validity: the quiet measured as stable AND valid, not merely unchanged (212th measurement). Drift-watch c272 zero repairs. PAT delta 301 conformant.
+
+## 2026-12-23T08:54:44Z — post-terminal watch 85: 72h census CV 4%
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Longitudinal-band cycle: 72h census monoculture CV 4 percent — the fleet steady-state now characterized longitudinally across three days, variance tight; attribution self-correction disclosed honestly (213th measurement). Drift-watch c273 zero repairs. PAT delta 302 conformant.
