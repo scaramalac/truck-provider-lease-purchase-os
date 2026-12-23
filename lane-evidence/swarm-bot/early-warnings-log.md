@@ -2150,3 +2150,14 @@
 - WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-23T11:28:22.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-23T11:28:59.000Z; assignment: V5 conformance review
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T11:28:45.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T11:54:37.337Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-23T11:32:43.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-23T11:31:38.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-23T11:31:15.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-23T11:32:16.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
