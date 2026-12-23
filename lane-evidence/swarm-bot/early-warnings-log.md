@@ -3135,3 +3135,15 @@
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-23T21:46:40.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-23T21:47:03.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-23T21:47:22.000Z; assignment: unknown
+
+## 2026-12-23T22:13:42.441Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-23T21:53:00.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-23T21:52:56.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-23T21:52:56.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
