@@ -3043,3 +3043,16 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-23T20:55:00.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-23T20:56:03.000Z; assignment: unknown
+
+## 2026-12-23T21:22:08.017Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-23T21:02:04.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-23T21:01:43.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- CRITICAL: `noe` entered dead (was idle), age 2h, last activity 2026-12-23T19:21:56.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pluto` entered idle (was active), age 25m, last activity 2026-12-23T20:57:04.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-23T20:59:05.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-23T20:58:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-23T20:57:04.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

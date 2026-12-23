@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-23T21:17:01.067Z)
+# SWARM BOT early warnings — current (2026-12-23T21:22:08.017Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-23T20:54:33.000Z |
-| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-23T20:54:56.000Z |
-| critical | cto | dead | 6h 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-23T20:55:00.000Z |
-| warning | noe | idle | 1h 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-23T20:56:03.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-23T21:02:04.000Z |
+| critical | cto | dead | 6h 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-23T21:01:43.000Z |
+| critical | noe | dead | 2h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
+| warning | pluto | idle | 25m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
+| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-23T20:59:05.000Z |
+| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-23T20:58:52.000Z |
+| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
