@@ -360,3 +360,4 @@
 - 16:50Z WS4/WS7 adversarial review — four real findings pre-landing folded (R4/R7 series), cert FINAL 17h. No metric routing. Lane idle-correct.
 - 17:13Z pre-landing era — design loop 28min three-tier latency hierarchy, WS4/WS7 verified folded+strengthened. No metric routing. Lane idle-correct.
 - 17:37Z pre-landing — new tracked finding batch-v2 heavy-validation-pending, cert FINAL 18.5h. No metric routing. Lane idle-correct.
+- 18:11Z WS5 R5-1 cross-module conflict caught pre-landing — anti-rubber-stamp productive again. No metric routing. Lane idle-correct.
