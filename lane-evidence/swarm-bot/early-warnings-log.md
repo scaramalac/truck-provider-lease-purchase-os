@@ -2868,3 +2868,13 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T18:52:47.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+
+## 2026-12-23T19:20:38.537Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-23T19:00:08.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-23T18:59:34.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-23T18:59:31.000Z; assignment: unknown
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
