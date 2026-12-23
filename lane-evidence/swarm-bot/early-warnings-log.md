@@ -2825,3 +2825,7 @@
 
 ## 2026-12-23T18:36:47.992Z
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+
+## 2026-12-23T18:42:07.939Z
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-23T18:20:37.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-23T18:21:54.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
