@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-23T16:50:11.929Z
-Integration: `1750cc003f93d9bafca8b07617a9bab1e26839eb`
+Generated: 2026-12-23T17:23:43.522Z
+Integration: `84b406b83ffd7d799827be403cd12e5e6633154b`
 Main: `2291118258eb523e3b45c71d6c7abcff1e707be9`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -159,6 +159,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-BATCH-MANIFEST-REVIEW-STATE-STALE` — batch manifest candidate remains internally stale against newer review/disposition and replacement-assembly canon — status `active`; owner: Noe / CTO batch coordinators
 - **HIGH** `AW-BATCH-V2-VIKTOR-FINAL-PASS-NOT-INDEPENDENTLY-COUNTABLE` — Viktor replacement-v2 PASS is self-labeled final but Noe rules it not independently countable until raw-machine-output gaps are adjudicated — status `tracked-adjudication-required`; owner: Viktor / Noe / CTO evidence governance
 - **CRITICAL** `AW-POST-BATCH-LANDING-PRODUCT-SURFACE-DRIFT` — product/validation surfaces moved after the authorized staging-v2 landing merge without a new governed batch authorization — status `active`; owner: CTO / integration operator / committing lane owner
+- **HIGH** `AW-BATCH-V2-LANDED-HEAVY-VALIDATION-PENDING` — authorized staging-v2 batch has landed, but exact-SHA heavy validation on the landed merge commit/tree is not yet evidenced as complete — status `tracked-validation-pending`; owner: Release Tester / exact-SHA heavy-validation operators / CTO
 - **MEDIUM** `AW-RC-PIN-SELECTION-FUTURE-DATED-DECLARATION` — RC pin-selection record declares a selection time significantly after the commit time of the evidence artifact — status `active`; owner: Atlas / certification governance
 - **MEDIUM** `AW-RC-PIN-AUTHORITY-DESIGNATION-MACHINE-FORM-INCOMPLETE` — CTO pin ratification exists, but the authority designation is not yet a complete standalone machine-readable JSON artifact in the form requested for exact-pack collection — status `tracked-validation-pending`; owner: CTO / Noe / exact-pack operator
 - **MEDIUM** `AW-CTO-AUTHORITY-DESIGNATION-FUTURE-DATED` — CTO authority designation carries a designatedAt timestamp after the commit time of the ruling artifact — status `active`; owner: CTO / certification evidence governance
@@ -493,7 +494,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `batch-v2-final-composed-tree-dual-pass-detected` — two independent final composed-tree PASS lanes are detected for exact replacement v2 bytes after section-5 publication
 - `batch-v2-cto-landing-authorization-issued` — CTO issued exact landing authorization for staging v2: one --no-ff merge commit preserving reviewed commit ecd594c6 as parent, zero product-surface diff versus staging, immediate SHA/tree capture, and exact-SHA heavy validation on the landed merge commit/tree
 - `batch-v2-release-tester-landed-record-exact` — Release Tester published the exact landed merge record immediately post-push; scanner independently verifies the merge is reachable, preserves reviewed staging as second parent, has the claimed tree hash, and preserves zero product-surface diff versus reviewed staging bytes
-- `batch-v2-landed-heavy-validation-pass-evidence` — exact-SHA heavy validation evidence bound to the landed merge reports PASS/green
 - `batch-rc-pin-selection-exact-and-restricted` — Atlas selected the exact landed merge as RC pin only after exact-commit Linux heavy validation green and the pin announcement carries the required restriction inventory
 - `batch-rc-pin-cut-independent-verification-pass` — Angel and Ariel independently verified the selected pin: 8/8 restriction inventory present, exact-commit Linux heavy validation job depth green, migration/escrow/merge/ancestry properties exact, and zero product movement since landing
 - `batch-rc-pin-security-independent-verification-pass` — Security Reviewer independently PASSed the selected pin record: verbatim mandatory restrictions, migration inventory/head, escrow ancestry, decertified-pin supersession, freeze/op14 citations, and non-inflation boundary all verified
