@@ -231,16 +231,55 @@ function scanHeadSha() {
   }
   return scanHeadShaCache;
 }
+// Blob-keyed content cache: post-reset the index exactly matches the working tree, so
+// `git ls-files --stage` yields every tracked file's blob sha in ONE spawn without reading
+// any file content. Content is then cached by blob sha across scans — unchanged canon files
+// are never re-read from disk. This attacks the canon-content treadmill at the fastpath,
+// which previously re-read ~8.7k working-tree files every scan. Safety: if the tree is dirty
+// (reset failed or mid-scan mutation), blob fastpath is disabled and behavior reverts to
+// plain disk reads, because index shas can diverge from working-tree content when dirty.
+let worktreeBlobMap = null;
+let blobFastpathEnabled = false;
+function initWorktreeBlobIndex() {
+  worktreeBlobMap = new Map();
+  blobFastpathEnabled = false;
+  try {
+    const ls = git(['ls-files', '--stage'], { allowFailure: true, timeout: 60000 });
+    if (!ls.ok) return;
+    for (const line of lines(ls.stdout)) {
+      const match = line.match(/^\d+\s+([0-9a-f]{40})\s+\d+\t(.+)$/);
+      if (match) worktreeBlobMap.set(match[2], match[1]);
+    }
+    const dirty = git(['diff', '--quiet', 'HEAD', '--'], { allowFailure: true, timeout: 30000 });
+    blobFastpathEnabled = dirty.ok && dirty.status === 0;
+  } catch { /* blob fastpath simply stays disabled */ }
+}
+
 function readFileAt(ref, file) {
   const key = `${ref}:${file}`;
   if (readFileAtCache.has(key)) { rfStats.memHit++; return readFileAtCache.get(key); }
   if (ref === scanHeadSha() && !file.includes('..')) {
     try {
       const fp = path.join(process.cwd(), file);
+      if (blobFastpathEnabled && worktreeBlobMap) {
+        const blobSha = worktreeBlobMap.get(file);
+        if (blobSha) {
+          const blobHit = diskCacheGet('blob', blobSha);
+          if (blobHit.hit) {
+            rfStats.diskHit++;
+            readFileAtCache.set(key, blobHit.value);
+            return blobHit.value;
+          }
+        }
+      }
       if (fs.existsSync(fp) && fs.statSync(fp).isFile()) {
         rfStats.fastpath++;
         const v = fs.readFileSync(fp, 'utf8');
         readFileAtCache.set(key, v);
+        if (blobFastpathEnabled && worktreeBlobMap) {
+          const blobSha = worktreeBlobMap.get(file);
+          if (blobSha) diskCacheSet('blob', blobSha, v);
+        }
         return v;
       }
       readFileAtCache.set(key, null);
@@ -903,6 +942,7 @@ const tips = {
 };
 const anchorReset = git(['reset', '--hard', tips.integration], { allowFailure: true, timeout: 60000 });
 if (!anchorReset.ok) scanErrors.push({ scan: 'anchor-reset', error: anchorReset.stderr || 'anchor reset failed' });
+initWorktreeBlobIndex();
 scanHeadShaCache = tips.integration;
 prepareTipReuse(tips);
 console.error('[phase] reuse', ((Date.now()-started)/1000).toFixed(1)+'s');
