@@ -1553,3 +1553,11 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-23T05:55:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-23T06:20:43.898Z
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-23T05:58:14.000Z; assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-23T05:58:38.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-23T05:59:40.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-23T05:58:50.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T05:59:36.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
