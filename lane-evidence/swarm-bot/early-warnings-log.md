@@ -1442,3 +1442,13 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-23T04:14:17.220Z
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-23T03:50:18.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-23T03:53:49.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-23T03:50:19.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-23T03:50:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-23T03:50:14.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-23T03:54:10.000Z; assignment: unknown

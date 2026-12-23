@@ -1,15 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-23T04:06:29.598Z)
+# SWARM BOT early warnings — current (2026-12-23T04:14:17.220Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-reaper | idle | 23m | adjoining-fanatic | — | 2026-12-23T03:42:58.000Z |
-| warning | cto | idle | 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T03:09:26.000Z |
-| warning | dana | idle | 22m | silk-field | — | 2026-12-23T03:44:23.000Z |
-| critical | noe | dead | 9h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| critical | pluto | dead | 8h 43m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| critical | security-reviewer | dead | 8h 43m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-23T03:50:18.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-23T03:53:49.000Z |
+| warning | cto | idle | 1h 4m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T03:09:26.000Z |
+| critical | noe | dead | 10h 4m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| critical | pluto | dead | 8h 51m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| warning | release-tester | idle | 23m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-23T03:50:19.000Z |
+| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-23T03:50:32.000Z |
+| critical | security-reviewer | dead | 8h 51m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | software-factory | idle | 24m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-23T03:50:14.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-23T03:54:10.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
