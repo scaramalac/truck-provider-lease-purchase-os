@@ -2850,3 +2850,8 @@
 ## 2026-12-23T18:58:01.645Z
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-23T18:37:02.000Z; assignment: CI-truth corroboration
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-23T19:03:09.159Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-23T18:42:23.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-23T18:42:13.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
