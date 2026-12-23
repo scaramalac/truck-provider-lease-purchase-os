@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-23T23:04:53.790Z)
+# SWARM BOT early warnings — current (2026-12-23T23:10:04.869Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 21m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-23T22:43:08.000Z |
-| critical | cto | dead | 8h 12m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| critical | noe | dead | 3h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-23T22:44:01.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-23T22:44:42.000Z |
-| critical | pluto | dead | 2h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
-| critical | security-reviewer | dead | 2h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
+| critical | cto | dead | 8h 17m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-23T22:47:00.000Z |
+| critical | noe | dead | 3h 48m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
+| critical | pluto | dead | 2h 13m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
+| critical | security-reviewer | dead | 2h 13m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-23T22:44:29.000Z |
 
 ## Freeze-window warnings
 - **critical** 71aa67d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent

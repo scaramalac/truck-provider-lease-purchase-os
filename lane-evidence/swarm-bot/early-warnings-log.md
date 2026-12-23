@@ -3242,3 +3242,10 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-23T22:44:01.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-23T22:44:42.000Z; assignment: V5 conformance review
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T22:44:29.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T23:10:04.869Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-23T22:47:00.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
