@@ -1576,3 +1576,12 @@
 - WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-23T06:09:20.000Z; assignment: unknown
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-23T06:36:08.868Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-23T06:15:19.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-23T06:15:48.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- CRITICAL: `cto` entered dead (was idle), age 2h 1m, last activity 2026-12-23T04:34:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-23T06:15:40.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T06:15:28.000Z; assignment: Independent wave verification; note stale heavy-green caveat
