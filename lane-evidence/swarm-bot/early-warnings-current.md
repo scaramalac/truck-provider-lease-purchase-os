@@ -1,17 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-23T22:13:42.441Z)
+# SWARM BOT early warnings — current (2026-12-23T22:18:49.404Z)
 
 Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 7h 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-23T21:53:00.000Z |
-| critical | noe | dead | 2h 51m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| warning | pluto | idle | 1h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-23T21:52:56.000Z |
-| warning | security-reviewer | idle | 1h 16m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-23T21:52:56.000Z |
+| critical | cto | dead | 7h 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| critical | noe | dead | 2h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-23T21:56:05.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-23T21:56:49.000Z |
+| warning | pluto | idle | 1h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
+| warning | security-reviewer | idle | 1h 21m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-23T21:56:32.000Z |
 
 ## Freeze-window warnings
 - **critical** 71aa67d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
