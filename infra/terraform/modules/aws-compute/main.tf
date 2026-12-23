@@ -65,9 +65,11 @@ resource "aws_iam_role_policy" "execution_secrets" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect   = "Allow"
-      Action   = ["secretsmanager:GetSecretValue"]
-      Resource = var.secrets_arns
+      Effect = "Allow"
+      Action = ["secretsmanager:GetSecretValue"]
+      # arman R3: scoped to exactly the injection inventory, not all secrets —
+      # widens only as bindings are added, never forward-broadening
+      Resource = values(var.secret_env_bindings)
     }]
   })
 }
