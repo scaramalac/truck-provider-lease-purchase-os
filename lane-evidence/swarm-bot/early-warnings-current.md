@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-23T20:46:22.201Z)
+# SWARM BOT early warnings — current (2026-12-23T20:51:28.617Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 5h 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-23T20:24:10.000Z |
-| warning | noe | idle | 1h 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-23T20:23:41.000Z |
-| warning | pluto | idle | 1h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T19:29:42.000Z |
-| warning | security-reviewer | idle | 1h 14m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T19:31:42.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-23T20:30:28.000Z |
+| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-23T20:31:21.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-23T20:31:15.000Z |
+| critical | cto | dead | 5h 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-23T20:31:02.000Z |
+| warning | noe | idle | 1h 29m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
+| warning | pluto | idle | 1h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T19:29:42.000Z |
+| warning | security-reviewer | idle | 1h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T19:31:42.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
