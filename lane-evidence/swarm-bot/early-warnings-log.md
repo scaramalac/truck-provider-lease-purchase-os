@@ -2829,3 +2829,12 @@
 ## 2026-12-23T18:42:07.939Z
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-23T18:20:37.000Z; assignment: unknown
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-23T18:21:54.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-23T18:47:27.773Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-23T18:26:32.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-23T18:25:48.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-23T18:25:58.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-23T18:26:00.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-23T18:26:35.000Z; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
