@@ -1,18 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-23T12:21:03.273Z)
+# SWARM BOT early warnings — current (2026-12-23T12:26:11.088Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-23T11:58:36.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-23T11:59:29.000Z |
-| critical | cto | dead | 7h 46m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
-| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-23T11:58:58.000Z |
-| critical | noe | dead | 18h 11m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| critical | pluto | dead | 16h 58m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-23T11:59:15.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-23T11:59:01.000Z |
-| critical | security-reviewer | dead | 16h 58m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-23T12:05:28.000Z |
+| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-23T12:02:58.000Z |
+| warning | ci-doctor | idle | 23m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-23T12:02:43.000Z |
+| critical | cto | dead | 7h 51m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-23T12:05:32.000Z |
+| critical | noe | dead | 18h 16m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| critical | pluto | dead | 17h 3m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-23T12:02:57.000Z |
+| critical | security-reviewer | dead | 17h 3m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-23T12:02:46.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
