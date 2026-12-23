@@ -3056,3 +3056,13 @@
 - WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-23T20:58:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-23T20:57:04.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-23T21:27:39.966Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-23T21:06:38.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-23T21:05:05.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-23T21:05:05.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-23T21:05:06.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
