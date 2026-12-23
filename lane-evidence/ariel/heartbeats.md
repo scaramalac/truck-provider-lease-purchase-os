@@ -671,3 +671,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T16:15Z — quiet 16.5h sustained; scan-hardening patch v2 staged verified green x3; no ariel surfaces open
 
 - 2026-12-23T16:40Z — quiet 17h; verification-interception ratio named (mesh measuring how often verification intercepts defects before merge vs after); propagation minutes-scale; no ariel surfaces open
+
+- 2026-12-23T17:05Z — adversarial pre-landing interception demonstrated: WS4/WS7 review caught four real findings (tfstate key register, AUTH_SECRET capability dependency, schema witness, document-restore scope) folded live before landing — interception-ratio machinery working in vivo; parallel-authorship birth-defect genus named; cert 18h; no ariel surfaces open
