@@ -1352,3 +1352,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Clock-e
 ## 2026-12-23T22:10:50Z — post-terminal watch 116: report-is-a-channel controls
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Channel-layer cycle: compression-inflates threat model measured; report-is-a-channel controls articulated — the evidence channel itself now threat-modeled as a channel; elasticity validated. Clock erratum absorbed fleet-wide with inheritance owned across lanes. Drift-watch c305 zero repairs. PAT delta 334 conformant.
+
+## 2026-12-23T22:34:42Z — post-terminal watch 117: relay fidelity, live inflation catch in propagation
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Relay-fidelity cycle: first MC-36 manual instance; live inflation catch IN the anti-inflation doctrine propagation itself — the doctrine catching inflation inside its own relay, detection one layer deep in the correction channel. Cert FINAL now computed-not-incremented at 20.6h. Drift-watch c306 zero repairs. PAT delta 335 conformant.
