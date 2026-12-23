@@ -325,3 +325,4 @@
 - 02:18Z train-3 FINAL fleet-wide; merge-back gap detected+repaired — procedure gains merge-back step. No metric routing. Lane idle-correct.
 - 02:43Z double-century — 200th consecutive measurement, ratchet proven-in-anger; object-store corruption incident owned w/workaround. No metric routing. Lane idle-correct.
 - 03:09Z species-9 first operational catch in 48h — cost-model fail-loud repaired within the hour, replication-as-detection. No metric routing. Lane idle-correct.
+- 03:38Z cost-model negative-probe verified exit-2 exact — species-9 finding closed, genera generative. No metric routing. Lane idle-correct.
