@@ -1198,3 +1198,10 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-23T00:49:50.273Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-23T00:27:03.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-23T00:26:57.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-23T00:27:13.000Z; assignment: Traceability union repair plus architecture current-state documentation
