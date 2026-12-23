@@ -2960,3 +2960,12 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-23T19:59:51.000Z; assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T20:25:48.983Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-23T20:03:46.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-23T20:03:47.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-23T20:03:15.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-23T20:04:07.000Z; assignment: Traceability union repair plus architecture current-state documentation
