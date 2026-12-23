@@ -1,0 +1,43 @@
+{
+ "schema": "data-analyst/postpin-evidence-size-scan-observation/v1",
+ "generatedAtUtc": "2026-12-22T09:50Z",
+ "canonPin": "772dac81e4c23212775eeabe79d9ae3914e2fdd7",
+ "scanner": {
+  "path": "scripts/evidence-artifact-size-scan.ts",
+  "sha256AtPin": "8f32b46c2782c6dff657fa0bffa5e412d4506d4a0190ca34ce0911430fe38f07",
+  "policyLimitBytes": 500000
+ },
+ "method": "exact-tree reproduction of scanner semantics at the analysis pin with grandfather entries parsed from scanner bytes at pin (authority-pinning doctrine self-applied).",
+ "currentState": "fail",
+ "findings": [
+  {
+   "file": "lane-evidence/anomaly-watcher/run-scan.mjs",
+   "sizeBytes": 574806,
+   "sha256": "ed1484fbbcbcc5949aa0af933fc9c1e792bf5f14f254dfbe876ed7b59fdd6c60",
+   "gitBlobSha1": "3d7a35bd0da5037290f5ce6e02fe80302eef95da",
+   "reason": "oversize-raw-evidence",
+   "contentClass": "text",
+   "grandfathered": false
+  },
+  {
+   "file": "lane-evidence/swarm-bot/early-warnings-log.md",
+   "sizeBytes": 532808,
+   "sha256": "4ba51dcd10ad45e77662dd0ab05913e8b298e7ef94c9de02171d966009123253",
+   "gitBlobSha1": "ea8fb01de45952f82b1e473e1f5ac21ca799cf52",
+   "reason": "oversize-raw-evidence",
+   "contentClass": "text",
+   "grandfathered": false
+  }
+ ],
+ "grandfatheredArtifactsVerifiedExact": [
+  "docs/evidence/gate-c-final-zero-count-scan.json",
+  "lane-evidence/atlas/binding-rc-run-2b470085/ci-gate-evidence.json",
+  "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json",
+  "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md",
+  "lane-evidence/release-tester/api-evidence/runs-branch-page1.json",
+  "lane-evidence/release-tester/api-evidence/runs-branch-page2.json",
+  "lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json",
+  "lane-evidence/security-reviewer/run2-freeze-package-9c1b812d/ci-gate-evidence.json"
+ ],
+ "grandfatheredEntryCount": 8
+}

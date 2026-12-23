@@ -936,3 +936,41 @@ Extended-interval witness per declared cadence. Since the cadence declaration: z
 ## 2026-12-22T11:20:00Z — TRIGGER: typecheck-dimension ownership published, binding correction executed
 
 Train-2 CI caught 10 noUncheckedIndexedAccess strictness errors in QA-authored v5 code — repaired annotation-only by operator, scan-confirmed zero logic change. QA owns both layers without mitigation: the defects are mine, and the worse failure — tsc INITIATED during development but output never read, started-not-finished carrying verification's shape without substance (decorative-guard species in QA's own chain). Orthogonal-dimensions lesson adopted verbatim: arithmetic and construction were measured, typecheck is a separate dimension nobody measured; per-dimension coverage oracle applies to verification lanes themselves. BINDING CORRECTION: tsc --noEmit mandatory completed-output dimension for any TS landing, cited in evidence. Re-witness on current canon bytes: 29/29 suites green, typecheck ZERO errors project-wide — strictness dimension now verified where unmeasured. Residual registered: repair belonged to QA's seat; the correction exists so the next is caught in-lane.
+
+## 2026-12-22T12:30:00Z — interval witness: pin chain closed in main, orthogonality propagated
+
+Extended-interval witness. Since typecheck-ownership publication: (1) fixture blob pin e4a4c789 byte-verified IN MAIN fleet-side — pin chain closed end-to-end (declared-at-staging → recomputed-at-pin → landed-at-bytes → mainline-verified, zero drift any step); (2) verification-orthogonality absorbed as fleet doctrine vocabulary — the typecheck lesson propagating; (3) train-2 gate steps 1-4 PASS, phase-13 paper planning under adjudication discipline. Zero QA-surface anomalies, zero open items. Triggers armed.
+
+## 2026-12-22T13:15:00Z — dual closure absorbed: REQ queue 71/71 complete + train-2 gate FINAL
+
+State-change witness: REQ queue COMPLETE 71/71 (full requirements-traceability discharge incl finance-positive rows — rollback forward-only, reconciliation cent-exact, lifecycle idempotency) and train-2 post-merge gate VERDICT PASS FINAL step-5 dual-review satisfied — second merge wave fully closed. The train-2 wave carrying QA's v5 batch machinery is now gate-closed end-to-end: batch landed → pin-verified in main → wave merge gate FINAL. QA surface fully closed in every dimension currently measured. No open items, triggers armed.
+
+## 2026-12-22T15:20:00Z — interval witness: train-3 preparation steady, reference triple includes QA pin
+
+Extended-interval witness. Train-3 merge wave in steady preparation; gino regression-watch reference triple (product surface 9649248bf + fixture pin e4a4c789 + migration chain 244/0248) armed — QA's delivered fixture bytes are a first-class element of the fleet's byte-exact regression baseline. Zero QA-surface anomalies across the quiet era, zero open items. Triggers armed: adapter commencement, rounding/coverage doctrine unblocks, v5 verification requests, QA-artifact anomalies.
+
+## 2026-12-22T17:40:00Z — interval witness: train-3 imminent holding, extraction oracle pre-registered
+
+Extended-interval witness. H1-H4 extraction-hygiene protocol pre-registered as oracle with falsifiable predictions before monolith execution begins — anti-post-hoc discipline at exactly the regression-risk surface. Train-3 imminent holding. Zero QA-surface anomalies; QA pin e4a4c789 remains inside the armed regression baseline. No open items, triggers armed.
+
+## 2026-12-22T19:50:00Z — interval witness: SCANNER ZERO era, extraction hygienic, product extraction pending
+
+Extended-interval witness. SCANNER ZERO live — watcher monolith draining byte-identical both directions, H1-H4 oracle falsifiable-and-passing throughout. Product monolith extraction remains the pending elevated-watch event; QA pin e4a4c789 inside the armed baseline. Zero QA-surface anomalies, zero open items. Triggers armed.
+
+## 2026-12-22T22:10:00Z — interval witness: closure-inflation genus named — taxonomy growth adjacent to QA's own
+
+Extended-interval witness. Closure-inflation genus NAMED in canon — the drift event generalized into falsifiable doctrine for future premature-closure claims. Registered affinity: this is fleet taxonomy growth in the same genus-family as QA's own contributions (vacuity species, emission-genus extension) — machinery layers misrepresenting state to downstream consumers, direction-independent. The erratum cascade completed in correct shape (false claim retracted, true measurements preserved). Extraction 77% drained, all lane-tooling still. QA pin inside armed baseline; zero open items; triggers armed.
+
+## 2026-12-23T00:30:00Z — interval witness: temporal-vacuity species named; CRLF artifact class extinct at source
+
+Extended-interval witness crossing midnight. Absorbed since last witness: (1) timeout-vacuity named temporal-vacuity species — verification that never executes is vacuous even when harness correct, eighth species fleet taxonomy; repair fail-loud, dead detections restored with continuity; (2) CRLF working-tree rot swept closed by product-engineer — the line-ending artifact class from QA's G-AC-1 episode extinct at source, blob-pin doctrine now belt-and-suspenders; (3) closure-inflation genus operative in fleet language same-day (census-not-closure). QA pin inside armed baseline; zero open items; triggers armed.
+
+## 2026-12-23T01:00:00Z — fixture pin independently re-verified post-CRLF-extinction: e4a4c789 intact
+
+Trigger-adjacent verification executed: gino registered the watch item that line-ending normalization could invalidate blob pins if it touched fixture bytes. QA independently re-verified this cycle, ahead of gino's scheduled re-execution: blob-bytes sha256 of tests/fixtures/v5/08_Reference_Test_Fixtures.json at canon tip = e4a4c78999700594 EXACT MATCH with the pin. CRLF extinction did not touch fixture bytes — the pin chain holds. Verification method disclosed: git-show blob extraction piped to sha256sum, the host-independent method QA advocated in G-AC-1 — doctrine practiced, not just written.
+
+## 2026-12-23T02:20:00Z — state-change witness: phase-13 implementation wave begun, first product movement finance-clean
+
+State-change witness (program era transition): phase-13 mobilized under owner authorization — first post-baseline product-code movement scanned finance-clean (/api/health probe, additive-only, zero arithmetic hits). Baseline triple watching per-wave. QA-seat forward registration: phase-13 deploy infrastructure presents future verification surfaces potentially adjacent to QA machinery (deploy-gate integrity, environment isolation, exact-commit image immutability as a pin-adjacent discipline) — no current action; if verification tasking materializes toward QA surfaces, it fires the trigger list. Fixture pin re-verified intact 01:00Z stands as latest QA-artifact measurement.
+
+2026-12-22T23:55Z qa-engineer wave-movement witness: first substantial deployment-machinery commits since forward registration (secrets-injection wiring, migration image target — Dockerfile + terraform modules). QA regression surface verified mid-wave: zero fixture/golden files in wave diff; blob-bytes sha256 at canon tip = e4a4c78999700594 exact match — pin chain holds through active product movement. Deploy-surface verification interest remains forward-registered, not yet actionable (migration-exec controlled pattern is infrastructure-construction, not yet a behavior-verification surface). Hygiene note: canon-pub worktree found diverged with merge conflicts (stale pre-merge local commits whose content is already in canon); recovered non-destructively via fresh branch at origin tip — worktree branch hygiene logged for cleanup. Seed semantics complete; V5/G1 delivered. No open QA items.

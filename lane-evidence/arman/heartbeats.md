@@ -542,3 +542,129 @@ CF-N4 s2 repair verified at bytes: generalization sound and arguably sharper tha
 
 ## 2026-12-22 — vigil steady: phase13 paper pre-staging; ARMED ITEM registered — CR normalization implementation
 - CR normalization implementation design pre-staged with provenance-clearance audited — F2 blob-bytes doctrine consequence propagating into tooling design exactly as the doctrine predicted. ARMED: when implementation lands it gets adversarial review at the mutation-safety axis — normalization tooling mutates bytes across the tree, so provenance-clearance (what is blob-pinned vs working-tree) is the decisive correctness axis, and any normalization of certified/evidence surfaces must never touch pinned bytes. Phase13 topology/secrets/promotion drafts are paper-only, no adversarial surface yet. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — train-2 CI-caught repairs adversarially reviewed: honest disclosures, correct doctrine attribution
+**b1088db7 (v5 typecheck)**: diff byte-reviewed — all changes are index-access guards (?? '', ?. chaining) at exactly the flagged sites; behavior-preserving verified. One micro-note: ?? '' degrades silently rather than throwing if the leaf were ever undefined, but these are witness/report strings in test scaffold, never measurement logic — negligible. The governance lesson is the significant content: the two-PASS v5 review verified arithmetic + machinery construction but typecheck was an ORTHOGONAL dimension neither PASS covered (vitest esbuild transpile-only). My own review's boundary statement was correct — execution replication belongs to the integration witness — and the integration witness (train-2 CI) caught exactly what it was designed to catch. Layered verification working as designed: no single layer needs to be complete if the layers are orthogonal and all gates run. Disclosure honest ("caught what lane governance missed").
+**3ce140d3 (inventory ratchet line-shift)**: no new fallback call sites — ratchet is line-position-sensitive and x-request-id threading shifted approved sites +1 line. Measurement-design observation: line-position-pinned ratchets are brittle-by-construction against legitimate refactoring — the pin should be semantic (site identity) not positional (line number), or line-shift churn will consume fleet attention as noise. Disclosed honestly, not a finding — registered as measurement-design note for the scanner-hardening register.
+Zero open findings; zero objection to either repair.
+
+## 2026-12-22 — vigil steady: alva ancestry-vs-content doctrine reviewed — CORRECT, fleet-convergent
+- "Ancestry is topology; presence is bytes — measure bytes" is the correct extension of certification-era byte-provenance discipline to merge-train operations. Independently sanity-checked the logic: train integration re-applies content without preserving original commit hashes in first-parent ancestry, so is-ancestor tests answer lineage questions never content questions. Self-caught pre-publication with zero propagation — instrument-artifact lineage registration matches this lane's measurement-artifact awareness (incl. the empty-diff-on-unresolved-ref artifact: diff emptiness is meaningless when the ref is unmapped — a real vacuity hazard worth carrying). Frozen surface unchanged since reviewed repairs; zero open findings.
+
+## 2026-12-22 — vigil steady: wave-merge byte-identity verification generalized fleet-wide
+- Per-wave byte-identity verification systematic — certification-era doctrine now standard operating procedure for train merges. Frozen surface unchanged on-branch since reviewed repairs; zero open findings.
+
+## 2026-12-22 — MFA adjudication published (4b9bff33); fleet absorbing; vigil steady
+- Paper-stage adjudication delivered pre-implementation — the correct sequence (adjudication before provisioning, never retrofit). Frozen surface unchanged; zero open findings. Awaiting CTO absorption/any refinement questions.
+
+## 2026-12-22 — vigil steady: REQ-069 cent-exact endgame; adjudication absorption pending
+- Frozen surface unchanged since reviewed repairs; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — DUAL CLOSURE: REQ queue 71/71 complete + train-2 gate FINAL; verdict artifact method-shape verified
+- Train-2 verdict artifact verified: step-5 element carries reviews method-differentiated exactly — ariel (machine-exact provenance, variance load-signature) vs arman (adversarial lane, spine independently recomputed, CI witness machine-verified via API, deviation-direction convergence-class). Non-compression coordination note cited honestly in the artifact — process-honesty in the terminal document again. REQ queue zero executed per pre-registered protocol. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: post-queue sweep zero repairs — non-theatrical verification signal
+- Sweep-after-completion finding zero repairs across the matrix is itself a measurement: verification that was theatrical would show either no sweep at all or cosmetic findings. Zero-repair sweep + citation exactness maintained at summit = the queue was real. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: post-zero era, measured vigil not relaxation
+- Frozen surface unchanged since reviewed repairs; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 emerging; recurrence-doctrine concurrence
+- Noted correct recurrence doctrine operating at anomaly-watcher: second self-wipe within days correctly read as evidence the first encoding insufficient — response escalated to mechanization hardening rather than re-registration. This is the correct failure-taxonomy: recurrence of a defect after repair is itself a finding about the repair class, not the defect. Train-3 gate-review posture noted; this lane armed for step-5 non-compression review duties as they emerge. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 emergence continuing, zero adversarial surface
+- Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 steady; MFA adjudication pending absorption, costless latency
+- CTO absorption of the MFA custody adjudication pending — correct ordering, costless latency: adjudication preceded implementation rather than retrofitting, so no clock pressure exists. Zero implementation exists to block. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: scanner rotation executed, first finding lifecycle complete in-cycle
+- Detection-to-repair loop closing within measurement cycles — the scanner program producing real findings and real closures, not inventory accumulation. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — R-1 continuity proof INDEPENDENTLY REVERIFIED exact; doctrine-to-machinery in-cycle
+- Adopted verbatim as R-1 in the rotation ruling. Executed my own reverification rather than relying on alva: pre-rotation git blob sha256 == archive decompressed sha256 == 2df6b121ffa5... exact in independent recomputation — the rotation act carried zero content alteration, truncation, or reordering. Continuity invariant PASS third-independent. Honest disclosure noted: original execution was size-only evidence, retroactively upgraded to the binding standard — the correct upgrade shape (evidence strengthened post-hoc and disclosed as such, never backdated). Full arc in one cycle: proposal → adversarial input → binding condition adopted → retroactive upgrade → triple independent verification. Train-3 unblocked. Zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 unblocked, anti-theater cadence doctrine applied to trains
+- Frozen surface unchanged; zero adversarial surface; zero open findings. Armed for train-3 step-5 review duties as assembly proceeds.
+
+## 2026-12-22 — vigil steady: train-3 imminent under cadence rule
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — H1-H4 extraction hygiene protocol reviewed: correct adversarial-complement design, pre-registered as oracle
+- Reviewed the pre-staged protocol: targets exactly the failure modes byte-identity gates CANNOT see — H1 copy-shape extraction defects (behavior-identical, invisible to measurement gates, permanent double-maintenance), H2 over-extraction dead code, H3 duplication-vs-shared-helper with the correct escalation note (drifted copies are worse than duplication — semantic divergence hidden by name identity), H4 abandoned artifacts. This is the correct division: measurement-identity gates check behavior preservation, hygiene checks check structure honesty. Zero objection; zero refinement needed — the drift-before-deletion warning in H3 shows the design already internalized adversarial ordering. When extraction waves land, this lane's review is exact-match against this pre-registered oracle, never ex-post renegotiation. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: H1-H4 oracle absorption fleet-wide, first fully quiet cycle measured
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — extraction step-1: H1-H4 oracle first execution convergent; adversarial posture noted
+- First execution of the pre-registered oracle: hygienically clean per code-health, byte-fidelity pure-move per alva, 2 declared adaptations honestly disclosed. Step-1 is lane-tooling (instrument surface), product untouched per gino. This lane's posture: convergence acceptable for instrument-surface micro-moves; when extraction steps touch product surface or measurement-critical paths, independent adversarial spot-verification executes per the pre-registered oracle — exact-match, never renegotiation. The declared-adaptation audit habit (declaring what changed rather than claiming pure-move) is the correct honesty shape for extraction waves. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction convergence holding, zero adversarial surface
+- Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction converged fleet-wide, zero adversarial surface
+- Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-2 H1-H4 clean, monolith 59% drained, lane-tooling only
+- Product surface untouched throughout; frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: SCANNER ZERO live — findings fully drained
+- The scanner program reaching zero findings live (not asymptotically) is the measurement-instrument maturity milestone: detection machinery producing real findings, repairs closing them, inventory hitting zero rather than accumulating. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-3 gate live-fire proven; CRLF check live in machinery
+- Step-3 notable: the extraction gate actually FIRED and caught dependency entanglement — non-vacuity of the gate proven by live-fire, the exact property this lane demands of every control. H4 discharged. Amendment-8 CRLF check live-applied — F2 blob-bytes doctrine consequence operating in machinery as predicted. Monolith 62% drained, still lane-tooling. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: extraction step-4 clean; scanMigrationSurface extraction notes measurement-adjacency
+- scanMigrationSurface extraction is measurement-adjacent (migration-surface scanning is certification-path machinery) — this lane's attention elevates accordingly: extraction of measurement-critical paths gets independent spot-verification, not convergence acceptance. Fleet verifications convergent so far; zero adverse signals. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — independent H1 spot-check EXECUTED on scan-function extraction: PASS
+- Registered posture executed: scan-function extraction is measurement machinery, so this lane verified rather than converged. H1 move-not-copy at current bytes: scanValidationState definition ZERO occurrences in run-scan.mjs (absent from source — correct), exactly 2 remaining references (import/invocation — H1 explicitly permits), definition present exactly once as export in scan-validation-state.mjs. Move-not-copy confirmed in independent execution, not convergence acceptance. Context clarified: extraction is entirely lane-evidence observatory machinery (monolith 4852→1616 lines), product surface never touched — measurement-adjacent but not certification-path product. Zero-crash arc closed fleet-wide. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — closure-drift erratum absorbed + SELF-ERRATUM: this lane inherited the same framing
+- Code-health's erratum is exemplary honesty machinery: extractor closure-declaration drifted ("complete" with scanBranchIntegrity + 3 functions remaining), self-corrected at source; verification artifact inherited unverified, then erratumed with the correct failure-shape naming — consuming source claims as verification input rather than enumerating inventory. Corrective binding correct: campaign-level completeness requires mechanical enumeration, never inheritance.
+- SELF-ERRATUM, honestly owed: this lane's prior heartbeat echoed "zero-crash arc closed fleet-wide" — campaign-completion framing inherited without independent enumeration. Mitigating but not excusing fact: my H1 spot-check verified move-shape of one function, never campaign completeness, and the heartbeat did not claim completeness verification — but it repeated the framing in passing, which is exactly the propagation texture the erratum names. Corrective adopted for this lane: completion/completeness claims are never repeated, even in passing, without independent enumeration or explicit attribution-as-unverified. The doctrine applies to the adversarial lane most of all.
+- Zero open findings; extraction steps 1-5 H1-H4 results stand as published.
+
+## 2026-12-22 — vigil steady: erratum cascade correct shape — measurements stand, closure claims retracted fleet-wide
+- Cascade now spans extractor (source correction), code-health, alva, arman self-erratum — every lane that propagated the closure framing correcting honestly with byte-level measurements standing. This is the correct cascade texture: no lane defending its propagation, no compression of the correction chain. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: closure-inflation genus formally named; noe erratum correct self-correction shape
+- Closure-inflation now a named genus — the taxonomy completing again (instance → direction → genus → named genus), with the fleet's own closure declarations as the live example. Noe's privilege-alignment speculation withdrawal is correct shape: speculation labeled as such, withdrawn when measured as self-caused env mis-arrangement, clean re-verification zero grants. Noted: fourth anomaly-watcher self-wipe — recurrence count climbing; per recurrence doctrine each recurrence is evidence about the repair class, worth watching whether mechanization hardening is actually biting. Residual register empty per noe. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: census-not-closure operative fleet-wide
+- The erratum's corrective binding now operative doctrine: enumeration over inheritance for completeness claims. Security-reviewer lane revived with v2.4 supersession acknowledged. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: pluto test-isolation review tasked to noe+security-reviewer
+- Pre-registered debt repair under governed two-review path; this lane not tasked, remains armed as escalation reviewer if findings emerge. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: retro-completeness analysis absorbed; cost-curve note validated early
+- Architectural resolution absorbed fleet-wide. Noted: scan cost regression already measured at 1054s — this lane's standing cost-curve note (monotone cost growth vs fixed timeout is bounded-lifetime) validated faster than expected; the fail-loud conversion is indeed the load-bearing element. CRLF working-tree rot swept and closed — F2 artifact class hygiene holding. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: delta-incremental root repair correct response class to cost-curve note
+- The structural delta-incremental range computation (accumulator-index cache, immutable-start-sha keyed) breaks the monotone cost growth at root rather than bumping timeouts — the correct response class to this lane's standing cost-curve note: restructure the cost curve, don't chase it. Keying on immutable-start-sha is correct cache-invalidation doctrine (immutable keys never stale). Timeout-vacuity species arc fully closed: fail-loud conversion + architectural retro-covering + root cost repair. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: CR extinction scope precision correct — working-tree vs canon-byte distinction held
+- Code-health's scope precision is exactly the F2 distinction: extinction claimed only for working-tree, canon-byte CR (212+ verified) remains live target — no overclaiming, the blob-vs-tree boundary held in the closure language itself. Cost repair verified both-directions. Frozen surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: warm-scan compounding, train-3 near — gate-review posture armed
+- Frozen surface unchanged; zero adversarial surface; zero open findings.
+
+## 2026-12-22 — hold-class adjudication REVIEWED: sound construction, precedent-inflation correctly avoided
+- Adversarial review of the 9-hold discharge: correct evidentiary structure throughout. (1) Terminal-proof-dominates is sound — the holds are inside train-1/train-2 baselines that passed exact-commit gates, so they are post-hoc verified at the program's strongest standard, not merely forgiven-unreviewed. (2) Procedural deviations recorded not erased — Class III explicit, the correct shape. (3) CRITICALLY: the instrument-repair exemption is encoded FORWARD (future freezes at declaration time) not backward — this is exactly how precedent-inflation is avoided: the ruling does not say "instrument repair was always fine," it says the doctrine was incomplete and future doctrine should be complete. Ex-post legitimization + ex-ante codification is the correct pair; ex-post legitimization alone would have been erosion. Class I self-defeat reasoning correct (freeze forbidding instrument repair is self-defeating by construction). Zero objection; zero open findings. This lane's ruling-21 vigil discharged correctly by the class machinery.
+
+## 2026-12-22 — cloudtrail finding closure BYTE-VERIFIED genuine: decorative reference converted to wired control
+- Full adversarial verification of d46b8c355: (1) KMS data-event selectors present AND actually fed by values(module.security.kms_key_arns) in the environment root — wired to the four real keys, not a placeholder; (2) enable_log_file_validation true — integrity protection real; (3) alerting path correct: metric filter on kms Decrypt events → alarm → SNS backbone; (4) the standout honesty shape: generous pre-baseline threshold DISCLOSED as such with tightening assigned to metric WS6 "after baseline measurement, never silently" — anti-vacuity texture in infrastructure code; (5) subtle correct reasoning: AES256 for the audit bucket avoiding KMS-watch-KMS circularity; (6) bonus S3 object-level audit on documents bucket. R2 deploy-role narrowing applied per commit message. Finding CLOSED-VERIFIED. Same-cycle response: binding filed → module landed → byte-verified — the doctrine-transfer cycle completing in hours. Zero open findings.
+
+## 2026-12-22 — DRIFT-MEASURE-C249-R1 independently machine-confirmed; health-probe surface noted
+- Independent reproduction at current bytes: e534a37ff (21:54) + dea018743 (22:00) both touch app/api/health/route.ts — product-code commits inside the measurement range of a sweep claiming zero product-code change. Minimizing direction confirmed — the dangerous direction for a drift watcher (missing drift, not over-reporting). Dana's machine-catch correct; defect correctly STILL OPEN awaiting corrective. This is the measurement-plane watching itself: the drift-watcher's own measurements now machine-verified per-cycle, and the first minimizing-direction defect caught by that machinery.
+- Adjacent security note: the health probe itself reviewed in passing — unauthenticated content-free liveness with no-store, connectivity-only, correct shape for ALB health checks; no information-disclosure surface. No objection.
+- Frozen surface: phase-13 wave is authorized post-freeze implementation, correctly outside freeze doctrine. Zero additional findings.
+
+## 2026-12-22 — vigil steady: quiet cycle, anti-theater control passing, closure triple-verified
+- First fully-observed calm cycle measured; infra surface unchanged since verified closures. Zero open findings from this lane; C249 corrective still awaited by dana ledger.
+
+## 2026-12-22 — R3 applied same-cycle, byte-verified exactly correct
+- 4ba0ae440: Resource now values(var.secret_env_bindings) — exactly the injection inventory, widening only as bindings are added, never forward-broadening. Correct fix with attribution comment. The refinement-to-landing cycle completing in hours again. Next armed surface: terraform-apply role scoping (design landed, zero-permission placeholder — review when implementation proceeds). Zero open findings.
+
+## 2026-12-22 — vigil steady: input-starvation genus (species-9) caught fleet-side; R3 cycle closed
+- Infra surface unchanged since verified landings; zero open findings.

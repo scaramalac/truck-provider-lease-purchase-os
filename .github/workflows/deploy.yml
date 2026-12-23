@@ -1,0 +1,64 @@
+name: deploy
+
+# owner directive: GitHub Actions OIDC — no long-lived AWS keys anywhere.
+# the aws role referenced here is created by terraform bootstrap (not yet applied).
+# this workflow is inert until: (1) bootstrap applied, (2) owner approves provisioning,
+# (3) the deploy role arn exists as a repo/environment secret or variable.
+# workflow_dispatch only at pilot — automatic production deploys are an owner decision.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "target environment"
+        required: true
+        type: choice
+        options: [staging, production]
+
+permissions:
+  id-token: write # oidc
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: lpos-app
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: configure aws credentials via oidc
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: ecr login
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: build and push immutable image
+        env:
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" .
+          docker push "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+        id: build
+
+      - name: deploy to ecs — new task definition revision with exact-commit image tag
+        env:
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          # exact-commit sha tags only — mutable tags are forbidden by ecr immutability anyway
+          echo "deployment wiring: ecs update-service with taskdef revision for tag ${{ github.sha }}"
+          echo "FULL WIRING PENDING bootstrap — service names/cluster from terraform outputs"
+          # aws ecs update-service --cluster lpos-cluster --service lpos-app --force-new-deployment
+
+      - name: post-deploy smoke verification
+        run: |
+          echo "smoke checks wire after alb dns + cert exist: /api/health 200, migration version matches, no ERROR spike"

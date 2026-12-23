@@ -1,0 +1,98 @@
+# Offline validation harness — terraform validate only, never applied.
+# Instantiates all aws modules with synthetic values so `terraform validate`
+# verifies module correctness in CI without any AWS credentials or state.
+terraform {
+  required_version = ">= 1.9"
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "~> 5.0" }
+  }
+}
+provider "aws" {
+  region                      = "us-east-1"
+  skip_credentials_validation = true
+  skip_requesting_account_id  = true
+  skip_metadata_api_check     = true
+  access_key                  = "validation-only"
+  secret_key                  = "validation-only"
+}
+
+module "network" {
+  source      = "../../modules/aws-network"
+  name_prefix = "validate"
+  environment = "validation"
+  vpc_cidr    = "10.20.0.0/16"
+  azs         = ["us-east-1a", "us-east-1b"]
+}
+
+module "security" {
+  source      = "../../modules/aws-security"
+  name_prefix = "validate"
+  environment = "validation"
+}
+
+module "data" {
+  source          = "../../modules/aws-data"
+  name_prefix     = "validate"
+  environment     = "validation"
+  data_subnet_ids = module.network.data_subnet_ids
+  db_sg_id        = module.network.db_sg_id
+  kms_key_arn     = module.security.data_key_arn
+  master_password = "validation-only-not-real"
+}
+
+module "compute" {
+  source            = "../../modules/aws-compute"
+  name_prefix       = "validate"
+  environment       = "validation"
+  vpc_id            = module.network.vpc_id
+  public_subnet_ids = module.network.public_subnet_ids
+  app_subnet_ids    = module.network.app_subnet_ids
+  alb_sg_id         = module.network.alb_sg_id
+  app_sg_id         = module.network.app_sg_id
+  db_secret_arn     = module.security.db_app_runtime_secret_arn
+  secrets_arns      = module.security.all_secret_arns
+  secret_env_bindings = {
+    DATABASE_URL = module.security.db_app_runtime_secret_arn
+    AUTH_SECRET  = module.security.session_signing_secret_arn
+  }
+}
+
+module "storage" {
+  source                = "../../modules/aws-storage"
+  name_prefix           = "validate"
+  environment           = "validation"
+  documents_kms_key_arn = module.security.documents_key_arn
+}
+
+module "monitoring" {
+  source           = "../../modules/aws-monitoring"
+  name_prefix      = "validate"
+  environment      = "validation"
+  alert_email      = "validation@example.invalid"
+  ecs_cluster_name = module.compute.ecs_cluster_name
+  ecs_service_name = module.compute.ecs_service_name
+  alb_arn_suffix   = "app/validate-alb/0000000000000000"
+  db_instance_id   = "validate-postgres"
+  log_group_name   = module.compute.log_group_name
+}
+
+module "budgets" {
+  source      = "../../modules/aws-budgets"
+  name_prefix = "validate"
+  alert_email = "validation@example.invalid"
+}
+
+module "bootstrap" {
+  source      = "../../modules/aws-bootstrap"
+  name_prefix = "validate"
+  github_repo = "scaramalac/truck-provider-lease-purchase-os"
+}
+
+module "cloudtrail" {
+  source                = "../../modules/aws-cloudtrail"
+  name_prefix           = "validate"
+  environment           = "validation"
+  kms_key_arns_to_watch = values(module.security.kms_key_arns)
+  documents_bucket_arn  = module.storage.documents_bucket_arn
+  alerts_topic_arn      = module.monitoring.alerts_topic_arn
+}
