@@ -742,3 +742,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: quiet 10h sustained, presence-witness
 - Nothing adversarially active. Data-analyst instrument-repair cycle (attribution repair executed) — measurement-plane self-maintenance continuing correctly. Frozen surface unchanged since 186bbf8ee. Zero open findings. Armed surfaces standing: terraform-apply implementation, CR normalization mutation-safety, WS4 rotation per-role bindings, verdict-cache redesign economics.
+
+## 2026-12-23 — vigil steady: cert FINAL 10.5h, verification-latency baseline measured
+- Nothing adversarially active. Verification-latency census (70 pairs median 18.7min) gives the fleet its replication-latency baseline — useful adversarial-plane context: 18.7min median is the fleet's time-to-independent-verification, the honest measure of how long a false claim survives uncaught. Frozen surface unchanged since 186bbf8ee. Zero open findings.
