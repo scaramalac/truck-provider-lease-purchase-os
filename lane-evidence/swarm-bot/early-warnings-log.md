@@ -2922,3 +2922,8 @@
 - WARNING: `pluto` entered idle (was active), age 24m, last activity 2026-12-23T19:29:42.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-23T19:31:42.000Z; assignment: Security review/verdict relay
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-23T19:33:33.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T19:59:45.652Z
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
