@@ -1473,3 +1473,14 @@
 - WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-23T04:53:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-23T04:53:20.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T04:57:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T05:24:45.887Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-23T05:02:12.000Z; assignment: Merge-train regression watch
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-23T05:00:55.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
