@@ -2632,3 +2632,15 @@
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-23T16:01:00.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T16:00:14.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-23T16:01:31.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-23T16:26:51.377Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-23T16:04:49.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-23T16:04:57.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-23T16:05:15.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-23T16:05:11.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-23T16:04:56.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
