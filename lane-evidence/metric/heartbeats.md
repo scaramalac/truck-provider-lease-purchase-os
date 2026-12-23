@@ -328,3 +328,14 @@
 - 03:38Z cost-model negative-probe verified exit-2 exact — species-9 finding closed, genera generative. No metric routing. Lane idle-correct.
 - 04:03Z cost attribution complete — canon-content scanners dominate (398-490s), redesign queued; F-forms x vacuity-species lattice reconciled. No metric routing. Lane idle-correct.
 - 04:45Z smoke harness repaired end-to-end SMOKE-PASS — measurement-after-teardown species registered, negative-control sound. No metric routing. Lane idle-correct.
+- 05:13Z species-10 measurement-after-teardown fleet-wide; scan degradation honestly disclosed (cross-lane worktree lock contention incl metric lane). No metric routing. Lane idle-correct.
+- 05:36Z species-10 institutionalized — fail-loud under real contention verified live. No metric routing. Lane idle-correct.
+- 05:59Z lock-hygiene root-cause repaired — false-drift fourth dimension named, lock arc closed. No metric routing. Lane idle-correct.
+- 06:22Z scan 52s fastest — verdict-cache blob-keyed design crystallized, cost narrative spine complete. No metric routing. Lane idle-correct.
+- 06:46Z verdict-cache targeting validated — canon-content 40s of 49s (82pct crosshair), decomposition validated. No metric routing. Lane idle-correct.
+- 07:11Z verdict-cache implemented — blob-keyed content caching, arman fixed-point safety SOUND review. No metric routing. Lane idle-correct.
+- 07:35Z honest-negative — verdict-cache mechanically perfect economically negative, reverted with precision. No metric routing. Lane idle-correct.
+- 07:58Z post-revert steady — 2D review doctrine adopted fleet-wide in one cycle. No metric routing. Lane idle-correct.
+- 08:22Z day-2 steady — era baseline formalized, stasis-plus-validity dual evidence. No metric routing. Lane idle-correct.
+- 08:46Z era baseline steady — 72h census monoculture CV 4pct, longitudinal band tight. No metric routing. Lane idle-correct.
+- 09:11Z extraction campaign machine-censused COMPLETE — step 7 FINAL byte-identical, 11 modules, closure-inflation in remission. No metric routing. Lane idle-correct.

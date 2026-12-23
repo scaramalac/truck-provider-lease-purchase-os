@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { scanValidationState } from './scan-validation-state.mjs';
+import { scanForbiddenPatterns, scanSecurityAdjudicationState, scanSharedWorktreeObservation } from './scan-forensic-state.mjs';
 import { scanFreezeWindow } from './scan-freeze-window-state.mjs';
 import { scanLaneEvidenceHarnessIntegrity } from './scan-harness-integrity-state.mjs';
 import { scanMergeShape } from './scan-merge-shape-state.mjs';
@@ -71,6 +72,60 @@ const now = new Date().toISOString();
 
 const gitCostStats = { spawns: 0, totalMs: 0, byCmd: new Map() };
 const rfStats = { fastpath: 0, memHit: 0, diskHit: 0, reuseHit: 0, spawn: 0 };
+// Lock hygiene: timeout-killed git processes leave *.lock files in the gitdir, and in a
+// linked-worktree arrangement (shared object store across lanes) one lane's timeout becomes
+// every lane's outage. After any spawn timeout, sweep locks that are verifiably stale
+// (age > 10 minutes — live git operations hold locks for seconds). Every removal is logged
+// loudly into scanErrors because deleting locks is a mutation of shared state.
+let lockSweepDone = false;
+const lockHygieneEvents = [];
+function sweepStaleGitLocks() {
+  if (lockSweepDone) return;
+  lockSweepDone = true;
+  const minAgeMs = 10 * 60 * 1000;
+  const nowMs = Date.now();
+  const removed = [];
+  try {
+    const gitDirRaw = execFileSync('git', ['rev-parse', '--git-dir'], { cwd: repo, encoding: 'utf8', timeout: 10000 }).trim();
+    const commonRaw = execFileSync('git', ['rev-parse', '--git-common-dir'], { cwd: repo, encoding: 'utf8', timeout: 10000 }).trim();
+    const dirs = new Set([path.resolve(repo, gitDirRaw), path.resolve(repo, commonRaw)]);
+    for (const dir of dirs) {
+      const candidates = [];
+      try {
+        for (const entry of fs.readdirSync(dir)) if (entry.endsWith('.lock')) candidates.push(path.join(dir, entry));
+      } catch { /* unreadable dir — nothing to sweep */ }
+      const refsRoot = path.join(dir, 'refs');
+      try {
+        const walk = (d) => {
+          for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+            const full = path.join(d, entry.name);
+            if (entry.isDirectory()) walk(full);
+            else if (entry.name.endsWith('.lock')) candidates.push(full);
+          }
+        };
+        walk(refsRoot);
+      } catch { /* no refs dir — fine */ }
+      for (const lockPath of candidates) {
+        try {
+          const st = fs.statSync(lockPath);
+          const ageMs = nowMs - st.mtimeMs;
+          if (ageMs > minAgeMs) {
+            fs.unlinkSync(lockPath);
+            removed.push({ lock: lockPath, ageMinutes: Math.round(ageMs / 60000) });
+          }
+        } catch { /* vanished or unreadable — fine */ }
+      }
+    }
+  } catch { /* git-dir resolution failed — nothing to sweep */ }
+  for (const event of removed) {
+    lockHygieneEvents.push(event);
+    scanErrors.push({
+      scan: 'lock-hygiene',
+      error: `removed stale git lock ${event.lock} (age ${event.ageMinutes}m) — creator process timeout-killed; loud disclosure because lock deletion mutates shared state`
+    });
+  }
+}
+
 function git(args, options = {}) {
   const traceGit = process.env.AW_TRACE_GIT === '1';
   const started = Date.now();
@@ -95,6 +150,8 @@ function git(args, options = {}) {
       stdout: error.stdout ? String(error.stdout) : '',
       stderr: error.stderr ? String(error.stderr) : String(error.message || error)
     };
+    const timedOut = Boolean(error.killed) || /ETIMEDOUT|timed out/i.test(String(error.message || '')) || /ETIMEDOUT/i.test(result.stderr);
+    if (timedOut) sweepStaleGitLocks();
     if (!options.allowFailure) throw new Error(`git ${args.join(' ')} failed: ${result.stderr || result.stdout}`);
     return result;
   }
@@ -732,68 +789,6 @@ function positive(id, summary, evidence = {}) {
 }
 
 
-function scanForbiddenPatterns(ref) {
-  const roots = ['app', 'lib', 'db', 'tests', 'scripts'];
-  const skipOrOnly = gitGrepAt(ref, '(^|[^A-Za-z0-9_])(it|test|describe)\\.skip\\(|\\.only\\(', roots);
-  if (skipOrOnly.length) upsertFinding({
-    id: 'AW-FORBIDDEN-SKIP-OR-ONLY', class: 'forbidden-pattern', severity: 'critical', status: 'active',
-    title: 'integration tree contains skipped or focused test declarations in scanned product/validation surfaces',
-    owner: 'validation owner / CTO', refs: { integration: ref }, evidence: { matches: skipOrOnly.slice(0, 100), count: skipOrOnly.length },
-    recommendedAction: 'Treat as fail-closed until each occurrence is proven a positive control fixture or removed.'
-  });
-  else positive('forbidden-no-skip-or-only', 'no it/test/describe.skip or .only declarations found in scanned surfaces');
-
-  const chainEvidenceEmpty = gitGrepAt(ref, 'chainEvidence\\s*[:=]\\s*\\[\\s*\\]', roots);
-  if (chainEvidenceEmpty.length) upsertFinding({
-    id: 'AW-FORBIDDEN-VACUOUS-CHAIN-EVIDENCE', class: 'validation-evidence', severity: 'critical', status: 'active',
-    title: 'integration tree contains literal empty chainEvidence assignment/pass shape',
-    owner: 'Release Tester / CTO', refs: { integration: ref }, evidence: { matches: chainEvidenceEmpty.slice(0, 100) },
-    recommendedAction: 'Fail closed; empty chain evidence must never certify.'
-  });
-  else positive('forbidden-no-empty-chain-evidence', 'no literal empty chainEvidence assignment found in scanned surfaces');
-
-  const skipIfMissingLines = gitGrepAt(ref, 'skip-if-missing', roots);
-  const suspiciousSkipIfMissing = skipIfMissingLines.filter((line) => !/no skip-if-missing/i.test(line));
-  if (suspiciousSkipIfMissing.length) upsertFinding({
-    id: 'AW-FORBIDDEN-SKIP-IF-MISSING', class: 'validation-evidence', severity: 'high', status: 'active',
-    title: 'skip-if-missing language appears outside explicit negative doctrine comments',
-    owner: 'Release Tester / validation owner', refs: { integration: ref }, evidence: { matches: suspiciousSkipIfMissing.slice(0, 100) },
-    recommendedAction: 'Classify each occurrence; missing evidence must fail closed rather than skip/pass vacuously.'
-  });
-  else positive('forbidden-no-skip-if-missing', 'only negative doctrine comments mention skip-if-missing; no active weakening pattern found', { benignDoctrineLines: skipIfMissingLines });
-}
-
-function scanSecurityAdjudicationState(ref) {
-  const rlsPack = readFileAt(ref, 'lane-evidence/latency-optimizer/rls-overlap-adjudication-pack-2026-12-18.md') || '';
-  const equipmentNarrowMigration = readFileAt(ref, 'db/migrations/0021_contractor_internal_access_deny.sql') || '';
-  const equipmentBroadMigration = readFileAt(ref, 'db/migrations/0035_portal_child_record_rls.sql') || '';
-  const escrowFoundation = readFileAt(ref, 'db/migrations/0001_foundation.sql') || '';
-  const escrowDynamicRls = readFileAt(ref, 'db/migrations/0011_contractor_rls_hardening.sql') || '';
-  const equipmentOverlapProven = rlsPack.includes('equipment_units') && rlsPack.includes('narrow policy is redundant under current effective visibility') && rlsPack.includes('terminal/historical assignment');
-  const equipmentPolicyShapesPresent = /status\s+in\s*\(\s*'pending'\s*,\s*'active'\s*\)/i.test(equipmentNarrowMigration) && equipmentBroadMigration.includes('equipment_units_tenant_contractor_isolation') && !/status\s+in\s*\(\s*'pending'\s*,\s*'active'\s*\)/i.test(equipmentBroadMigration);
-  if (equipmentOverlapProven && equipmentPolicyShapesPresent) upsertFinding({
-    id: 'AW-SEC-RLS-EQUIPMENT-HISTORICAL-VISIBILITY-ADJUDICATION-PENDING',
-    class: 'security-integrity', severity: 'high', status: 'tracked-adjudication-required',
-    title: 'equipment_units has overlapping permissive RLS policies where any-status contractor visibility dominates the pending/active restriction; historical/terminal-equipment visibility semantics are undecided',
-    owner: 'security-reviewer / CTO / product owner', refs: { integration: ref },
-    evidence: {
-      adjudicationPack: 'lane-evidence/latency-optimizer/rls-overlap-adjudication-pack-2026-12-18.md',
-      mechanicalPolicyShapes: {
-        narrow0021: 'contractor visibility requires a matching pending/active assignment',
-        broad0035: 'contractor visibility requires any matching assignment and lacks a status filter',
-        consequence: 'because both policies are permissive and OR-combined, the broad any-status policy contributes all narrow-policy rows plus terminal/historical-assignment rows'
-      },
-      decisiveCase: 'contractor with only a non-pending/non-active terminal/historical assignment is currently visible; whether that is correct depends on Q-BROAD-INTENDED versus Q-NARROW-INTENDED',
-      boundary: 'static/catalog evidence plus lane truth-table proof; no runtime migration or product mutation authorized during the freeze'
-    },
-    recommendedAction: 'Security/CTO must explicitly adjudicate whether historical/terminal assignment visibility is intended. If narrow semantics are intended, treat the broad policy as a security-expansion defect for post-freeze correction; if broad is intended, record it and consolidate only through the governed post-freeze migration path with the pack’s before/after authorization matrix.'
-  });
-  const escrowDuplicateProven = rlsPack.includes('escrow_accounts') && rlsPack.includes('logically identical under the current helper definition') && escrowFoundation.includes('escrow_accounts_tenant_contractor_isolation') && escrowDynamicRls.includes('tenant_contractor_isolation');
-  if (escrowDuplicateProven) positive('security-rls-escrow-duplicate-semantics-proven', 'latency-optimizer RLS adjudication pack proves the two active escrow_accounts permissive policies logically identical under the current helper semantics, including null/missing-context behavior; consolidation is a maintenance decision only after freeze', {
-    adjudicationPack: 'lane-evidence/latency-optimizer/rls-overlap-adjudication-pack-2026-12-18.md',
-    boundary: 'does not authorize migration during frozen assembly window'
-  });
-}
 
 
 
@@ -801,16 +796,7 @@ function scanSecurityAdjudicationState(ref) {
 
 
 
-function scanSharedWorktreeObservation() {
-  const status = git(['status', '--short'], { allowFailure: true });
-  if (!status.ok) return;
-  const dirtyProduct = lines(status.stdout).map((line) => line.slice(3))
-    .filter((file) => /^(app|lib|db|tests|scripts|\.github)\//.test(file));
-  if (dirtyProduct.length) positive('shared-worktree-product-dirt-observed', 'shared local clone has uncommitted product/validation-surface modifications; scanner scans committed refs only and does not treat local dirt as canon', {
-    files: dirtyProduct,
-    caution: 'do not land these changes without independent pre-landing PASS if they are validation infrastructure; product surfaces remain frozen'
-  });
-}
+
 
 function writeMarkdownReport(register, reportPath) {
   const active = register.findings.filter((finding) => !['resolved', 'closed'].includes(finding.status));
@@ -935,8 +921,8 @@ const financial = scanFinancialInvariants(tips.integration, {
   listFilesAt,
   firstLineEvidence
 });
-scanForbiddenPatterns(tips.integration);
-scanSecurityAdjudicationState(tips.integration);
+scanForbiddenPatterns(tips.integration, { gitGrepAt, positive, upsertFinding });
+scanSecurityAdjudicationState(tips.integration, { readFileAt, positive, upsertFinding });
 scanMergeShape(tips, {
   commitParents,
   diffFileListBetween,
@@ -1020,7 +1006,7 @@ scanBindingRcState(tips.integration, {
   positive,
   gitGrepAt
 });
-scanSharedWorktreeObservation();
+scanSharedWorktreeObservation({ git, lines, positive });
 if (!isAncestor(freezeCommit, tips.integration)) upsertFinding({
   id: 'AW-FREEZE-RULING-NOT-ANCESTOR', class: 'freeze-window', severity: 'critical', status: 'active',
   title: 'freeze ruling commit is not an ancestor of integration tip; scan baseline invalid',

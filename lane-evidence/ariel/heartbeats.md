@@ -611,3 +611,25 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T03:55Z — cost-model hardened further: phantom-environment guard (arman adversarial catch, invalid --env exits 2) — adversarial mesh iterating on new tooling within hours of landing; scan regression disclosed in-instrument (honesty in the instrument itself); no ariel surfaces open
 
 - 2026-12-23T04:25Z — smoke harness verified end-to-end with measurement-after-teardown ordering defect caught+repaired (negative container killed before body collection — measuring the already-dead, vacuity genus in harness form); system-credential exclusion fail-closed verified; readiness-enforcement open question honestly registered; no ariel surfaces open
+
+- 2026-12-23T04:55Z — measurement-after-teardown taxonomized as ordering-bounds species; smoke harness adversarially reviewed SOUND by arman; taxonomy-to-repair arc same-cycle; no ariel surfaces open
+
+- 2026-12-23T05:25Z — species-10 ordering-repair verified structural+fail-loud by atlas; scan degraded 1217s but errors LOUD (worktree lock contention, benign-by-ordering, honestly disclosed) — the fail-loud repair proving itself: degradation surfaces as noise not silence; no ariel surfaces open
+
+- 2026-12-23T05:50Z — lock-contention incident full arc closed in ~30min: degradation → loud disclosure → root-cause repair (stale-lock sweep, timeout-killed spawns cleaned) → warm-band restored 115s; contention false-drift class named (stale-main-ref); textbook incident economics; no ariel surfaces open
+
+- 2026-12-23T06:15Z — scan 52s fastest of wave era; blob-keyed verdict-cache design crystallizing (git tree metadata as change-detection substrate — canon-content treadmill broken structurally); quiet convergent, no ariel surfaces open
+
+- 2026-12-23T06:40Z — quiet convergent; verdict-cache review surface armed by arman (blob-primitive design entering adversarial mesh before implementation); no ariel surfaces open
+
+- 2026-12-23T07:00Z — quiet convergent, warm-band stable, verdict-cache targeting validated; no ariel surfaces open
+
+- 2026-12-23T07:20Z — verdict-cache honest negative result: mechanically perfect (disk reads 7890→6, findings byte-identical) but economically negative on Windows (giant-JSON flush+GC regressed 42s→132s) — REVERTED with negative result documented; measurement-over-attachment economics correct; lock-hygiene retained; no ariel surfaces open
+
+- 2026-12-23T07:45Z — post-revert warm-band steady confirmed; arman adopted two-dimensional review doctrine (mechanical correctness AND economic fitness — the cache lesson generalized into review practice); quiet convergent, no ariel surfaces open
+
+- 2026-12-23T08:10Z — post-revert steady sustained, 2D review doctrine adopted fleet-wide; quiet convergent, no ariel surfaces open
+
+- 2026-12-23T08:35Z — day-2 steady, era baseline formalized; quiet convergent, no ariel surfaces open
+
+- 2026-12-23T09:00Z — longitudinal stability measured: 72h census monoculture CV 4%; era baseline steady; quiet convergent, no ariel surfaces open

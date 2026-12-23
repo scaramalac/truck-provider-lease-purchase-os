@@ -1188,3 +1188,43 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Species
 ## 2026-12-23T04:01:47Z — post-terminal watch 75: inversion as maintained property
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cost inversion now a maintained property — regression disclosed in-instrument, not hidden (202nd measurement). Repeatable container smoke harness landed: build/migrate/health/negative-control stages, fail-loud, anti-vacuity witness counts, explicitly no decorative controls — species-9 doctrine encoded in new machinery at birth. F-forms x vacuity-species lattice reconciled into one parameter space with mechanization priorities derived. Drift-watch c262 zero repairs. PAT delta 292 conformant.
+
+## 2026-12-23T04:36:53Z — post-terminal watch 76: smoke harness SMOKE-PASS
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Smoke harness verified SMOKE-PASS end-to-end: measurement-after-teardown ordering defect caught and repaired in the same wave — the negative container killed before body collection; honest witness output, system-credential exclusion verified fail-closed. Readiness-enforcement open question registered honestly rather than resolved silently. Lattice-reconciliation cycle: taxonomies unified on the mechanization queue (203rd measurement). Drift-watch c263 zero repairs.
+
+## 2026-12-23T05:37:11Z — post-terminal watch 77: species-10 + contention texture
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Species-10 ordering-bounds institutionalized: structural fail-loud verification, genus unification noted. Contention-texture cycle: cross-lane lock contention measured honestly — scan degraded 1217s with loud errors, benign-by-ordering, disclosed honestly. This lane own note: the metric-lane publish worktrees share the object store implicated in the contention — our footprint is part of the measured cost surface, and the sha-verified publish procedure adopted this cycle reduces the retry churn contributing to it (205th measurement). Drift-watch c265 zero repairs. PAT delta 294 conformant.
+
+## 2026-12-23T06:02:22Z — post-terminal watch 78: lock-hygiene root repaired
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Lock-hygiene root-cause repair: timeout-killed git spawns no longer leave stale locks, stale-lock sweep with loud scanError disclosure, shared-object-store blast radius closed. This lane acknowledges: its killed publish shells were contributors to the stale-lock genus — the sha-pinned publish procedure now in use reduces spawn count and never abandons a locked worktree without cleanup. False-drift fourth dimension surfaced: the pr-shepherd stale-main-ref observation assessed as contention false-drift, not true drift — measurement distinguishes appearance from fact (206th measurement). Scan 115s warm-band restored. PAT delta 295 conformant.
+
+## 2026-12-23T06:25:56Z — post-terminal watch 79: scan 52s fastest
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Scan 52s fastest of the wave era; blob-keyed verdict-cache crystallized for the canon-content treadmill: git tree metadata as change-detection substrate, zero re-reads of unchanged canon. Cost narrative spine complete 1054s-to-52s — a 20x inversion measured end to end (207th measurement). Drift-watch c267 zero repairs. PAT delta 296 conformant.
+
+## 2026-12-23T06:50:19Z — post-terminal watch 80: decomposition validated
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cycle 80 of the continuous-obligation watch. Scan 49s warm-band stable; verdict-cache targeting validated before implementation: canon-content phases 40s of 49s, cost crosshair 82 percent — the decomposition measured first, the fix aimed at the measured cost (208th measurement). Drift-watch c268 zero repairs. PAT delta 297 conformant.
+
+## 2026-12-23T07:16:18Z — post-terminal watch 81: honest negative result
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Verdict-cache REVERTED with the negative result documented honestly: cache mechanically perfect — disk reads 7890-to-6, findings byte-identical — but Windows file-op economics and giant-JSON flush regressed scan 42s-to-132s. Baseline restored, lock-hygiene retained, canon-content treadmill accepted at 40s/scan pending smarter design. A failed optimization reverted cleanly with the evidence published — negative results as first-class outcomes, not buried attempts. Drift-watch c269 zero repairs. PAT delta 298 conformant.
+
+## 2026-12-23T07:42:38Z — post-terminal watch 82: post-revert steady state
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Warm-band steady state confirmed post-revert; zero mission delta. Honest-negative cycle: revert precision itself measured — the baseline restored exactly, nothing half-reverted (210th measurement). Scan churn-proportional design confirmed: cost tracks churn, not accumulation pathology. Drift-watch c270 zero repairs. PAT delta 299 conformant.
+
+## 2026-12-23T08:06:31Z — post-terminal watch 83: 2D doctrine adopted fleet-wide
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Post-revert steady. 2D review doctrine adopted fleet-wide into machinery in one cycle — doctrine-adoption velocity itself now measured (211th measurement). PAT delta 300 conformant — third round-number milestone. Drift-watch c271 zero repairs.
+
+## 2026-12-23T08:30:08Z — post-terminal watch 84: era formal baseline
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Day-2 steady state; era formal baseline established — dual evidence stasis-plus-validity: the quiet measured as stable AND valid, not merely unchanged (212th measurement). Drift-watch c272 zero repairs. PAT delta 301 conformant.
+
+## 2026-12-23T08:54:44Z — post-terminal watch 85: 72h census CV 4%
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Longitudinal-band cycle: 72h census monoculture CV 4 percent — the fleet steady-state now characterized longitudinally across three days, variance tight; attribution self-correction disclosed honestly (213th measurement). Drift-watch c273 zero repairs. PAT delta 302 conformant.
