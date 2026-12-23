@@ -331,3 +331,4 @@
 - 05:13Z species-10 measurement-after-teardown fleet-wide; scan degradation honestly disclosed (cross-lane worktree lock contention incl metric lane). No metric routing. Lane idle-correct.
 - 05:36Z species-10 institutionalized — fail-loud under real contention verified live. No metric routing. Lane idle-correct.
 - 05:59Z lock-hygiene root-cause repaired — false-drift fourth dimension named, lock arc closed. No metric routing. Lane idle-correct.
+- 06:22Z scan 52s fastest — verdict-cache blob-keyed design crystallized, cost narrative spine complete. No metric routing. Lane idle-correct.
