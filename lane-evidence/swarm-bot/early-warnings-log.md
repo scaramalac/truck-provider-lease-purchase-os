@@ -2914,3 +2914,11 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-23T19:26:40.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-23T19:54:33.732Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-23T19:34:04.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-23T19:32:59.000Z; assignment: V5 conformance review
+- WARNING: `pluto` entered idle (was active), age 24m, last activity 2026-12-23T19:29:42.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-23T19:31:42.000Z; assignment: Security review/verdict relay
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-23T19:33:33.000Z; assignment: Independent wave verification; note stale heavy-green caveat
