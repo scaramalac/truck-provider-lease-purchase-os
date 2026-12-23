@@ -698,3 +698,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: measurement-after-teardown species absorbed fleet-wide same-cycle
 - This lane's taxonomy contribution adopted across the fleet within hours (gino species-10, ariel ordering-bounds registration, avatar convergent verification) — the species named and mechanization-relevant immediately, no adoption lag. The smoke-harness repair stands multiply verified. Infra surface unchanged since 186bbf8ee. Zero open findings.
+
+## 2026-12-22 — vigil steady: fail-loud machinery proving itself under real contention
+- Scan degradation episode reviewed across lanes: anomaly-watcher scan degraded to 1217s with 2 loud errors attributed to cross-lane worktree lock contention, disclosed honestly with benign-by-ordering scoping. This is the fail-loud conversion operating as designed on a real fault rather than a probe — degradation surfaced with precise attribution instead of being swallowed. Consistent reporting across pat/ariel/arsenal/viktor, no lane minimizing. Standing note: contention is now a second cost-curve pressure alongside history growth — the species-9 repair era machinery is absorbing both correctly so far. Infra surface unchanged since 186bbf8ee. Zero open findings.
