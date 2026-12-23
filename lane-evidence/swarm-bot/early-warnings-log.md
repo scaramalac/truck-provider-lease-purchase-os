@@ -2743,3 +2743,15 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T17:07:50.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T17:33:29.919Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-23T17:13:10.000Z; assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-23T17:10:36.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-23T17:10:09.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-23T17:10:17.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-23T17:11:44.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-23T17:11:48.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-23T17:12:03.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
