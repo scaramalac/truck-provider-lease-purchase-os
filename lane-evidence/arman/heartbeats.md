@@ -781,3 +781,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: C1 lifecycle closed fleet-wide in 45min, patch v2 verified convergent
 - Nothing adversarially active since the WS2 review. C1 defect lifecycle fully closed (detect → erratum → repair → byte-verified x3) in 45min end-to-end — the ecology circuit measured at speed. Consolidated hardening patch v2 regenerated against post-C1 canon verified green x3 with constraint assertions. Needle-shaped product texture correctly measured — small precise product changes amid evidence volume, no inflation. Zero open findings.
+
+## 2026-12-23 — vigil steady: verification-interception ratio named — the correct risk framing
+- Byte-verified: line-55 future-tense survivor STILL uncorrected (>17h now) — the structural asymmetry complete: executable claims verified in minutes, prose claims entrench for hours. Data-analyst's risk-model inversion correct and adversarially important: propagation speed is neutral (corrections and mismeasurements both propagate minutes-scale); fleet epistemics is determined by the interception ratio — what fraction of false claims get byte-checked before entrenchment. This is the quantitative frame for this lane's existence. Method honesty noted: verbatim matching undercounts propagation; true propagation faster. Zero open findings.
