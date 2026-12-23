@@ -2346,3 +2346,13 @@
 - WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-23T13:10:39.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-23T13:11:14.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-23T13:12:28.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-23T13:39:17.053Z
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-23T13:16:47.000Z; assignment: Merge-train regression watch
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-23T13:17:28.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-23T13:18:56.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
