@@ -381,3 +381,4 @@
 2026-12-23T22:33Z continuous-role: recursive doctrine event — live inflation catch IN anti-inflation doctrine propagation (the anti-amplification doctrine itself amplified in relay); catches operating at the meta-layer; cert 20.6h anchored; zero finance-surface movement; main 229111825; chain 244/0248
 2026-12-23T22:58Z continuous-role: quiet, MC-36 reflexive catch absorbed fleet-wide; zero finance-surface movement; main 229111825; chain 244/0248
 2026-12-23T23:24Z continuous-role: quiet post-MC-36, first complete wave lifecycle measured; cert 21.3h anchored; zero finance-surface movement; main 229111825; chain 244/0248
+2026-12-23T23:44Z continuous-role: quiet pre-threshold, cert computed 21.8h; zero finance-surface movement; main 229111825; chain 244/0248
