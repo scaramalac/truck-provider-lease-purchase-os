@@ -2044,3 +2044,10 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-23T10:30:14.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-23T10:31:25.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T10:57:38.111Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-23T10:35:07.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-23T10:36:46.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
