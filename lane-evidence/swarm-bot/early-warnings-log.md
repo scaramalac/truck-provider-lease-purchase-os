@@ -3196,3 +3196,10 @@
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-23T22:16:52.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-23T22:16:57.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-23T22:17:04.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T22:44:28.152Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-23T22:23:06.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
