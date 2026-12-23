@@ -321,3 +321,4 @@
 - 00:40Z input-starvation genus caught (species-9) — R3 applied+verified, doctrine-transfer live. No metric routing. Lane idle-correct.
 - 01:04Z species-9 institutionalized; Deliverable 4 consolidated (verification pyramid, ISR, critical path). No metric routing. Lane idle-correct.
 - 01:28Z TRAIN-3 COMMENCED — overdue honestly admitted, machine-to-executive conformance. No metric routing. Lane idle-correct.
+- 01:53Z TRAIN-3 MERGED FINAL — main carries phase-13 wave at 2291118258eb, byte-provenance exact ratchet live-fire. No metric routing. Lane idle-correct.
