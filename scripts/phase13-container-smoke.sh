@@ -106,8 +106,6 @@ for i in $(seq 1 8); do
   [ "$CODE" = "200" ] && NEG200="yes" && break
   sleep 2
 done
-docker rm -f "$NCID" >/dev/null 2>&1 || true
-$PSQL -d postgres -c "drop database if exists ${DB_NAME}_empty" >/dev/null
 # OPEN DESIGN QUESTION (registered in lane-evidence/cto/smoke-negative-control-finding):
 # the probe is a connectivity liveness check — SELECT 1 succeeds against an unmigrated
 # database, so 200 here is arguably correct liveness behavior. Whether the REQUEST PROCESS
@@ -115,12 +113,20 @@ $PSQL -d postgres -c "drop database if exists ${DB_NAME}_empty" >/dev/null
 # is an architecture adjudication item, not a smoke-harness defect. What this stage MUST
 # assert regardless: the negative-path payload stays content-free.
 if [ "$NEG200" = "yes" ]; then
-  NEGBODY=$(curl -s http://localhost:3124/api/health 2>/dev/null || true)
+  NEGBODY=""
+  for i in 1 2 3; do
+    NEGBODY=$(curl -s http://localhost:3124/api/health 2>/dev/null || true)
+    [ -n "$NEGBODY" ] && break
+    sleep 2
+  done
+  echo "   negative-control body witness: ${NEGBODY:-<empty>}"
   echo "$NEGBODY" | grep -q '"status":"ok"' || fail negative-control-payload-shape
   echo "$NEGBODY" | grep -qiE 'version|schema|migrat|table|user' && fail negative-control-content-leak
   echo "   negative-control witness: 200 against unmigrated db — content-free verified; readiness-enforcement question OPEN (lane-evidence registered)"
 else
   echo "   negative-control witness: no 200 against unmigrated db (stricter posture — also acceptable)"
 fi
+docker rm -f "$NCID" >/dev/null 2>&1 || true
+$PSQL -d postgres -c "drop database if exists ${DB_NAME}_empty" >/dev/null 2>&1 || true
 
 echo "SMOKE-PASS — build, migration-in-container ($TBLCOUNT tables), health 200/no-store content-free; negative-control witness emitted"
