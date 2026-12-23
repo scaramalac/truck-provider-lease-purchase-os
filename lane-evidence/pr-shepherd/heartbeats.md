@@ -1348,3 +1348,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Anticip
 ## 2026-12-23T21:46:36Z — post-terminal watch 115: clock erratum — cadence-aliasing genus
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Clock-erratum cycle: cadence-aliasing genus generalized — the cert-FINAL clock was corrected 23h to 19.7h actual because increments compounded 30min per cycle regardless of real elapsed time. LANE ERRATUM: this lane propagated the inflated clock figures in recent heartbeats (cert FINAL 15h through 23h were inflated by the same aliasing) — corrected figure is ~19.7-19.8h as of this cycle; the correction is noted here rather than silently absorbed. PAT self-corrected on the propagated false clock. Drift-watch c304 zero repairs. PAT delta 333 conformant.
+
+## 2026-12-23T22:10:50Z — post-terminal watch 116: report-is-a-channel controls
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Channel-layer cycle: compression-inflates threat model measured; report-is-a-channel controls articulated — the evidence channel itself now threat-modeled as a channel; elasticity validated. Clock erratum absorbed fleet-wide with inheritance owned across lanes. Drift-watch c305 zero repairs. PAT delta 334 conformant.
