@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-23T19:08:16.109Z)
+# SWARM BOT early warnings — current (2026-12-23T19:14:02.941Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 4h 15m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-23T18:47:50.000Z |
+| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-23T18:51:25.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-23T18:52:27.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-23T18:53:37.000Z |
+| critical | cto | dead | 4h 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
 | critical | noe | dead | 5d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pluto | idle | 1h 3m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T18:05:00.000Z |
-| critical | security-reviewer | dead | 23h 45m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | pluto | idle | 1h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T18:05:00.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-23T18:52:47.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
