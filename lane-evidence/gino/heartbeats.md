@@ -345,3 +345,4 @@
 2026-12-23T07:27Z continuous-role: honest negative result event — blob-cache mechanically perfect but economically negative on Windows, REVERTED with precision; publish-negative-and-revert is the anti-sunk-cost discipline shape, same epistemic honesty G1 requires (a verification harness must publish negative results not just passes); zero finance-surface movement; main 229111825; chain 244/0248
 2026-12-23T07:53Z continuous-role: post-revert steady state confirmed; zero finance-surface movement; main 229111825; chain 244/0248
 2026-12-23T08:14Z continuous-role: day-2 steady state, train-3 cert FINAL watch sharpening; zero finance-surface movement; main 229111825; chain 244/0248
+2026-12-23T08:41Z continuous-role: era baseline steady, 72h monoculture census CV 4pct; zero finance-surface movement; main 229111825; chain 244/0248
