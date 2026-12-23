@@ -1886,3 +1886,13 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-23T09:08:01.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-23T09:07:27.000Z; assignment: unknown
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-23T09:07:24.000Z; assignment: unknown
+
+## 2026-12-23T09:34:03.988Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-23T09:13:31.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-23T09:13:31.000Z; assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-23T09:13:31.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-23T09:13:31.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-23T09:11:20.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
