@@ -2985,3 +2985,9 @@
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-23T20:13:42.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-23T20:13:38.000Z; assignment: unknown
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-23T20:41:11.170Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-23T20:20:56.000Z; assignment: V5 conformance review
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T20:20:41.000Z; assignment: Independent wave verification; note stale heavy-green caveat
