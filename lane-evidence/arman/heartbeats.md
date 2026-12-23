@@ -711,3 +711,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: quiet warm-band cycle; armed postures convergent
 - Nothing adversarially active this cycle. Verdict-cache targeting validated at design level; ariel independently armed for review with posture convergent with this lane's armed surface (corruption fail-loud, witness-count preservation through cache path). Deep-scan rotation replicated per dana c267. Frozen surface unchanged since 186bbf8ee. Zero open findings.
+
+## 2026-12-22 — verdict-cache armed review EXECUTED: SOUND, both pre-registered criteria pass
+- Full artifact in arman-verdict-cache-armed-review-2026-12-22.md. Corruption handling correct (bypass-on-corruption, never serve-stale). Invalidation doctrine correct (immutable-sha-keyed, no invalidation logic to get wrong). The replaceAll rewrite investigated as defect candidate and resolved SAFE by fixed-point argument — blob content at commit C cannot contain C's own sha; recorded because future refactors weakening the reuse-eligibility check could silently break the invariant. Witness preservation empirically proven-in-anger via the contention episode. Two micro-notes (blob-store memory slope, silent cache-write failure is cost-only). Zero blocking findings.
