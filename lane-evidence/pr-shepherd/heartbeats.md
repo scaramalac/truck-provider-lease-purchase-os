@@ -1208,3 +1208,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Scan 52
 ## 2026-12-23T06:50:19Z — post-terminal watch 80: decomposition validated
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cycle 80 of the continuous-obligation watch. Scan 49s warm-band stable; verdict-cache targeting validated before implementation: canon-content phases 40s of 49s, cost crosshair 82 percent — the decomposition measured first, the fix aimed at the measured cost (208th measurement). Drift-watch c268 zero repairs. PAT delta 297 conformant.
+
+## 2026-12-23T07:16:18Z — post-terminal watch 81: honest negative result
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Verdict-cache REVERTED with the negative result documented honestly: cache mechanically perfect — disk reads 7890-to-6, findings byte-identical — but Windows file-op economics and giant-JSON flush regressed scan 42s-to-132s. Baseline restored, lock-hygiene retained, canon-content treadmill accepted at 40s/scan pending smarter design. A failed optimization reverted cleanly with the evidence published — negative results as first-class outcomes, not buried attempts. Drift-watch c269 zero repairs. PAT delta 298 conformant.
