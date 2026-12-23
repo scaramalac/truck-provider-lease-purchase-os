@@ -1659,3 +1659,6 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-23T07:23:24.027Z
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-23T07:03:08.000Z; assignment: CO baseline/provisional report corrections
