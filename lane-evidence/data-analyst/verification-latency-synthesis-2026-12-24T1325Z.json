@@ -1,0 +1,38 @@
+{
+  "synthesisId": "verification-latency-synthesis-2026-12-24T1325Z",
+  "lane": "data-analyst",
+  "asOf": "2026-12-24T13:25-08:00",
+  "methodDisclosure": "EQ twenty-eighth consecutive restored measurement; pairing census 7-day window REQ-id keyed",
+  "cycleTheme": "verification-latency — repair/verify pairing quantified: median 18.7min, completeness 98.6%, noise-shape diagnostics",
+  "keyFindings": [
+    "70 repair/verify pairs over 7d — median verification latency 18.7min, max 53.2",
+    "pairing completeness 98.6% — 1 unpaired repair, 0 orphan verifications",
+    "noise-shape diagnostic — asymmetry is signature of genuine independence; theater would be symmetric",
+    "verification-latency outliers registered as candidate anomaly class",
+    "cert-watch duration measurement question — no baseline distribution for cert-finalization latency",
+    "instrument self-repair propagated fleet-wide in one cycle — reflexivity latency stable"
+  ],
+  "metrics": {
+    "nonMergeProduction24h": 1147,
+    "evidenceOnlyPct": 96.16,
+    "mixedCommits": 7,
+    "productCommits": 37,
+    "scannerFindings": 0,
+    "pairCount": 70,
+    "pairingCompletenessPct": 98.6,
+    "medianVerifyLatencyMin": 18.7
+  },
+  "coMatrix": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "consecutive": 219,
+    "postAcceptanceEra": 86
+  },
+  "artifacts": {
+    "throughput": "bounded-git-log",
+    "pairing": "verification-latency-pairing-2026-12-24T1325Z.json",
+    "evidenceQuality": "restored-twenty-eighth-reading"
+  }
+}
