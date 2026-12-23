@@ -10,7 +10,19 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --ignore-scripts
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
+# Build-only synthetic configuration. These values are not credentials, are never
+# copied into runtime environment metadata, and intentionally point at an unreachable
+# database so prerender-time database dependence fails closed instead of silently
+# baking environment-specific data into the image. Real configuration arrives only
+# as runtime/container-task environment.
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    APP_ENV=test \
+    DATABASE_URL=postgresql://build-only@127.0.0.1:1/build_only \
+    DATABASE_URL_MANAGEMENT=postgresql://build-only@127.0.0.1:1/build_only \
+    DATABASE_URL_CONTRACTOR=postgresql://build-only@127.0.0.1:1/build_only \
+    DATABASE_URL_ANONYMOUS=postgresql://build-only@127.0.0.1:1/build_only \
+    DATABASE_URL_SYSTEM=postgresql://build-only@127.0.0.1:1/build_only \
+    AUTH_SECRET=build-time-only-not-a-secret-0123456789abcdef
 RUN npm run build
 
 
