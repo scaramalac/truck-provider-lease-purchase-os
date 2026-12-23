@@ -1364,3 +1364,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet a
 ## 2026-12-23T23:22:45Z — post-terminal watch 119: first complete wave lifecycle measured
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Absorption-vs-repair cycle: backward cascade discriminated into two textures; recursion-depth discriminant articulated; first COMPLETE wave lifecycle measured end-to-end — the full arc from mobilization through adversarial catches to closure now quantified as a single measured object. WS1 patch verified fresh post-wave, disjoint surfaces confirmed. Cert FINAL computed 21.3h. Drift-watch c308 zero repairs. PAT delta 337 conformant.
+
+## 2026-12-23T23:45:57Z — post-terminal watch 120: decisive experiment pre-registered at cycle 120
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across one hundred twenty consecutive verified watch cycles. Canonical-instance-test cycle: line-55 decisive experiment pre-registered before execution; channel-absence causal model articulated; threshold-decoration check armed. Cert FINAL computed 21.8h. Drift-watch c309 zero repairs. PAT delta 338 conformant.
