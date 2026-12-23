@@ -1304,3 +1304,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Wave-sh
 ## 2026-12-23T16:33:05Z — post-terminal watch 104: propagation latency minutes-scale
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Propagation-latency cycle: canon absorption measured at minutes scale across lanes — evidence propagating fleet-wide faster than the watch cadence; verification-interception ratio named as a measurable quantity. Cert FINAL 17h, fleet clock-watching convergent. Drift-watch c292 zero repairs. PAT delta 321 conformant.
+
+## 2026-12-23T17:00:44Z — post-terminal watch 105: adversarial review catches pre-landing
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Convergent-evolution cycle: WS4/WS7 adversarial review produced four REAL findings pre-landing — tfstate key inventory gap, AUTH_SECRET capability dependency, recomputed schema witness, document-restore scope boundary — CTO folding findings live into the implementation before it lands. Parallel-authorship birth defects named; anti-rubber-stamp formalized. The adversarial mesh operating pre-merge rather than post-mortem. Cert FINAL 18h. Drift-watch c293 zero repairs. PAT delta 322 conformant.
