@@ -1,15 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-23T18:24:39.549Z)
+# SWARM BOT early warnings — current (2026-12-23T18:31:38.638Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-23T18:04:04.000Z |
-| critical | cto | dead | 3h 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-23T18:11:02.000Z |
+| critical | cto | dead | 3h 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
 | critical | noe | dead | 5d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 26m | repeated-petalite | — | 2026-12-23T17:58:34.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-23T18:03:33.000Z |
-| critical | security-reviewer | dead | 23h 1m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | pluto | idle | 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T18:05:00.000Z |
+| critical | security-reviewer | dead | 23h 8m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings

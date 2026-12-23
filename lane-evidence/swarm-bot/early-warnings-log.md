@@ -2815,3 +2815,10 @@
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T18:03:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T18:31:38.638Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-23T18:11:02.000Z; assignment: Merge-train regression watch
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pluto` entered idle (was active), age 26m, last activity 2026-12-23T18:05:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
