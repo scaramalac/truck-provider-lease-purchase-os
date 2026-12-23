@@ -1530,3 +1530,12 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-23T05:39:19.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-23T05:38:01.000Z; assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-23T06:05:17.622Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-23T05:43:49.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-23T05:44:05.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-23T05:43:56.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
