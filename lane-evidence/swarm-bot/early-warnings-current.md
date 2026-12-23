@@ -1,13 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-23T19:59:45.652Z)
+# SWARM BOT early warnings — current (2026-12-23T20:04:57.014Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 5h 7m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| warning | noe | idle | 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| warning | pluto | idle | 30m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T19:29:42.000Z |
-| warning | security-reviewer | idle | 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T19:31:42.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-23T19:44:55.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-23T19:43:53.000Z |
+| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-23T19:44:43.000Z |
+| critical | cto | dead | 5h 12m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-23T19:43:30.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-23T19:43:59.000Z |
+| warning | noe | idle | 43m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
+| warning | pluto | idle | 35m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T19:29:42.000Z |
+| warning | security-reviewer | idle | 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T19:31:42.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
