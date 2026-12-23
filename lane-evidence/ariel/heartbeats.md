@@ -693,3 +693,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T20:35Z — PHANTOM REPAIR CAUGHT: R2-3 fold claimed-but-not-implemented detected by fold verification itself — verification-of-verification layer proven against real defect class (claimed repair absent at bytes); REAL repair subsequently landed BUILD-PASS canonical runtime+migration locally; oversize-emission root repair (gzip externalization at write-time, content-addressing unchanged); cert 22h; verification depth non-decorative in vivo
 
 - 2026-12-23T21:00Z — adversarial series CLOSED 15/15 findings remediated+content-verified, R6-3/R2-3 final folds faithful-plus; phantom-repair propagation errata filed by both relay lanes (arman+qa) — correct cascade shape: catch propagates backward through the relay chain; cert FINAL 22.5h with threshold in ~90min — ariel re-arming gate-review posture for potential train-4
+
+- 2026-12-23T21:20Z — series closure byte-verified convergent; scan 36s warm-band restored; cert 23h threshold ~60min — ariel gate posture armed for train-4
