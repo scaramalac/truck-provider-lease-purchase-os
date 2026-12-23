@@ -1268,3 +1268,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Stalene
 ## 2026-12-23T12:53:39Z — post-terminal watch 95: closure-inflation caught in amplification layer
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Qualifier-drop cycle: closure-inflation genus caught LIVE in the amplification layer with byte-level proof — the genus quiet in practice-layer but surfacing in how evidence gets amplified; detection sharpening exactly where it migrated. Arman self-erratum filed (second qualifier-drop instance), binding strengthened structurally. Cert FINAL 12.5h. Drift-watch c283 zero repairs. PAT delta 312 conformant.
+
+## 2026-12-23T13:17:51Z — post-terminal watch 96: binding-failure measured
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Binding-failure cycle: lexical bindings measured decorative — the words binding nothing structurally; trust gradient inverted, structural repair path named rather than hand-waved. The decorative genus family now mapped into the binding layer itself: the fleet measuring which of its own commitments are load-bearing vs lexical. Cert FINAL 13h. Drift-watch c284 zero repairs. PAT delta 313 conformant.
