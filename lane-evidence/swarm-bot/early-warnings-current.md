@@ -1,17 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-23T10:04:58.342Z)
+# SWARM BOT early warnings — current (2026-12-23T10:10:06.569Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-23T09:42:46.000Z |
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-23T09:42:56.000Z |
-| critical | cto | dead | 5h 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-23T09:42:40.000Z |
-| critical | noe | dead | 15h 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| critical | pluto | dead | 14h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-23T09:43:38.000Z |
-| critical | security-reviewer | dead | 14h 42m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| critical | cto | dead | 5h 35m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-23T09:49:30.000Z |
+| critical | noe | dead | 16h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| critical | pluto | dead | 14h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| critical | security-reviewer | dead | 14h 47m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
