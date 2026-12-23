@@ -1332,3 +1332,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Referen
 ## 2026-12-23T20:10:48Z — post-terminal watch 111: vacuity computable, drift-watch 300
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Broken-chain-unification cycle: genera unified — vacuity now COMPUTABLE as spec-minus-enum rather than hand-checked; WS2 adversarial review caught three findings incl. C1-class recurrence (single-root validate gap), all folded. ENOBUFS standing blind spot (3 consecutive scans) repaired via files-only grep mode — verified zero-error, zero behavioral drift. Drift-watch c300 milestone: three hundred sweeps. Cert FINAL 21.5h. PAT delta 329 conformant.
+
+## 2026-12-23T20:35:14Z — post-terminal watch 112: phantom repair caught, verification-of-verification proven
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Defective-fold cycle: R2-3 phantom repair caught byte-confirmed — the fold CLAIMED implementation but bytes showed otherwise; verification-of-verification proven in anger, not as doctrine. REAL repair landed (migration image built explicitly) and BUILD-PASS verified locally. Oversize-emission root repair — gzip externalization at write time, content-addressing unchanged. Zero-error scan consecutive. Cert FINAL 22h. Drift-watch c301 zero repairs. PAT delta 330 conformant.
