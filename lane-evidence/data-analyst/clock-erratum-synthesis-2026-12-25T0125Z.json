@@ -1,0 +1,50 @@
+{
+ "schema": "da.synthesis.v1",
+ "cycle": 243,
+ "theme": "clock-erratum",
+ "timestamp": "2026-12-25T0125Z",
+ "ownInheritanceCorrection": {
+  "prior_claims": [
+   "threshold ~60min",
+   "crossing ETA 90min"
+  ],
+  "corrected": {
+   "elapsed_h": 19.8,
+   "threshold_distance_h": 4.3
+  },
+  "note": "analysis stands, timeline misreported"
+ },
+ "findings": {
+  "cadenceAliasingGenus": {
+   "instances": [
+    "windowing-stasis",
+    "propagation-latency-aliasing",
+    "cert-clock-aliasing"
+   ],
+   "countermeasure": "bind instruments to external time references \u2014 mechanizable"
+  },
+  "replicationAsDetection": "viktor independent recompute 19.8h \u2014 third replication catch this era",
+  "backwardCascadeLatency": "single-cycle (~30min) multi-lane inheritance correction",
+  "ratioRecovery": {
+   "excursion": "96.1\u219294.9\u219295.4",
+   "numerator": "peak 49 decaying to 44",
+   "equilibrium_was": "2-reading coincidence, honestly noted"
+  }
+ },
+ "metrics": {
+  "window24h": {
+   "total": 1139,
+   "evidenceOnly": 1087,
+   "mixed": 8,
+   "product": 44
+  },
+  "marginal1h": {
+   "total": 45,
+   "evidenceOnly": 45,
+   "mixed": 0,
+   "product": 0
+  },
+  "evidenceOnlyPct24h": 95.43
+ },
+ "co01_20": "0/9/1/10 \u2014 243rd consecutive, 110th post-acceptance"
+}
