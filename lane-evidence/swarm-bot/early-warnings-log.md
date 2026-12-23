@@ -1837,3 +1837,11 @@
 - RESOLVED: `ariel` returned to active (was idle); assignment: unknown
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-23T09:03:03.448Z
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-23T08:40:19.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-23T08:40:46.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-23T08:40:18.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-23T08:41:07.000Z; assignment: V5 conformance review
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-23T08:40:39.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-23T08:40:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat
