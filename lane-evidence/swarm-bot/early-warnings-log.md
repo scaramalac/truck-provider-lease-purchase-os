@@ -1738,3 +1738,11 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-23T07:43:27.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-23T07:40:45.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T08:10:37.159Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-23T07:49:59.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
