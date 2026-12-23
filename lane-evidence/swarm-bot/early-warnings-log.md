@@ -2785,3 +2785,22 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-23T17:30:59.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T18:03:29.984Z
+- WARNING: `angel` entered idle (was active), age 26m, last activity 2026-12-23T17:37:10.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 27m, last activity 2026-12-23T17:36:09.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-23T17:40:38.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-23T17:39:35.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 25m, last activity 2026-12-23T17:37:41.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 25m, last activity 2026-12-23T17:38:02.000Z; assignment: V5 conformance review
+- RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
+- INFO: `product-engineer` entered idle (was active), age 25m, last activity 2026-12-23T17:37:58.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 25m, last activity 2026-12-23T17:37:38.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 24m, last activity 2026-12-23T17:39:25.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 24m, last activity 2026-12-23T17:38:34.000Z; assignment: Traceability union repair plus architecture current-state documentation
