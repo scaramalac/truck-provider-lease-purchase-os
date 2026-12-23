@@ -2722,3 +2722,11 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-23T16:56:34.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-23T16:56:18.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T17:22:22.581Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-23T17:00:41.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-23T16:59:59.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-23T16:59:46.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-23T17:01:51.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
