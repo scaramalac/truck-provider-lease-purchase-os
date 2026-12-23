@@ -3031,3 +3031,7 @@
 
 ## 2026-12-23T21:06:48.514Z
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T21:11:54.670Z
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-23T20:51:45.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-23T20:51:04.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
