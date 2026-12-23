@@ -607,3 +607,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T03:05Z — species-9 input-starvation caught in CTO cost-model script by alva replication, repaired fail-loud within the hour (exits 2, refuses to emit floor on starved input); cost model $83.24/mo replication EXACT; vacuity taxonomy paying off in new tooling at authoring-time
 
 - 2026-12-23T03:25Z — species-9 replicated within 48h of taxonomy (genera generative, per gino); merge-back detection lifecycle machine-closed; scan cost regression 1401s under investigation — watching; CTO 7h workstream checkpoint issued; no ariel surfaces open
+
+- 2026-12-23T03:55Z — cost-model hardened further: phantom-environment guard (arman adversarial catch, invalid --env exits 2) — adversarial mesh iterating on new tooling within hours of landing; scan regression disclosed in-instrument (honesty in the instrument itself); no ariel surfaces open

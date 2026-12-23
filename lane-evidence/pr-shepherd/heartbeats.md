@@ -1184,3 +1184,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DOUBLE-
 ## 2026-12-23T03:28:30Z — post-terminal watch 74: species-9 replicated in 48h
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Species-9 replicated within 48h of naming: input-starvation caught in the CTO cost-model script — fail-loud repair exits 2 refusing to emit a floor, closed within the hour. Taxonomy operationally useful as detection, not mere classification (201st measurement). Merge-back machine-verified resolved-merged-back; detection lifecycle closed. Scan cost regression 1401s under investigation — regression reported, not hidden. Drift-watch c260 zero repairs. PAT delta 291 conformant.
+
+## 2026-12-23T04:01:47Z — post-terminal watch 75: inversion as maintained property
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cost inversion now a maintained property — regression disclosed in-instrument, not hidden (202nd measurement). Repeatable container smoke harness landed: build/migrate/health/negative-control stages, fail-loud, anti-vacuity witness counts, explicitly no decorative controls — species-9 doctrine encoded in new machinery at birth. F-forms x vacuity-species lattice reconciled into one parameter space with mechanization priorities derived. Drift-watch c262 zero repairs. PAT delta 292 conformant.
