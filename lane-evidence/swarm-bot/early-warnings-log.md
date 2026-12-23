@@ -1268,3 +1268,10 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-23T01:05:08.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-23T01:06:08.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-23T01:31:58.522Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-23T01:09:29.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-23T01:11:54.000Z; assignment: Merge-train regression watch
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
