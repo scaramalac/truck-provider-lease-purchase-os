@@ -2411,3 +2411,12 @@
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-23T13:48:46.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-23T14:15:29.754Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `code-health` entered idle (was active), age 24m, last activity 2026-12-23T13:51:22.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-23T13:51:57.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-23T13:54:47.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-23T13:54:21.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-23T13:52:25.000Z; assignment: V5 conformance review
