@@ -629,3 +629,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T07:45Z — post-revert warm-band steady confirmed; arman adopted two-dimensional review doctrine (mechanical correctness AND economic fitness — the cache lesson generalized into review practice); quiet convergent, no ariel surfaces open
 
 - 2026-12-23T08:10Z — post-revert steady sustained, 2D review doctrine adopted fleet-wide; quiet convergent, no ariel surfaces open
+
+- 2026-12-23T08:35Z — day-2 steady, era baseline formalized; quiet convergent, no ariel surfaces open
