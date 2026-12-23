@@ -2506,3 +2506,6 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-23T15:02:30.577Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-23T14:40:23.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
