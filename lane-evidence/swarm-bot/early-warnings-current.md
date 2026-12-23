@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-23T21:43:02.159Z)
+# SWARM BOT early warnings — current (2026-12-23T21:48:08.856Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-23T21:22:29.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-23T21:22:24.000Z |
-| critical | cto | dead | 6h 50m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-23T21:22:37.000Z |
-| critical | noe | dead | 2h 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| warning | pluto | idle | 45m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
-| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-23T21:22:49.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-23T21:22:48.000Z |
-| warning | security-reviewer | idle | 45m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-23T21:25:42.000Z |
+| critical | cto | dead | 6h 55m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | dana | idle | 22m | silk-field | — | 2026-12-23T21:25:56.000Z |
+| critical | noe | dead | 2h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
+| warning | pluto | idle | 51m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
+| warning | security-reviewer | idle | 51m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
