@@ -1172,3 +1172,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. TRAIN-3
 ## 2026-12-23T01:52:52Z — post-terminal watch 71: TRAIN-3 MERGED FINAL
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. TRAIN-3 MERGED FINAL: main carries the phase-13 implementation wave at 2291118258eb — all progress-deliverable rows now main-carried. Armed-posture cycle: verification pre-positioned before the merge rather than scrambled after (198th measurement). Drift-watch c257 zero repairs. PAT delta 288 conformant.
+
+## 2026-12-23T02:18:27Z — post-terminal watch 72: TRAIN-3 FINAL + merge-back repair
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. TRAIN-3 FINAL: exact-commit witness COMPLETE SUCCESS, main certified at 2291118258eb; ariel independent gate review PASS with tree-equality byte-provenance. The scanner then caught what ceremony missed: train-3 repair not merged back into integration — detected, repaired same cycle, integration re-converged, procedure permanently gains the merge-back step. Detection improving the procedure itself. Armed posture payoff end-to-end (199th measurement). PAT delta 289 conformant.
