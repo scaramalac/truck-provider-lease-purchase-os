@@ -1248,3 +1248,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet s
 ## 2026-12-23T10:54:20Z — post-terminal watch 90: instrument self-repair
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet vigil at cycle 90 of the continuous watch. Data-analyst instrument-repair cycle: attribution repair executed, variance doctrine gained — watcher signal robust; the measurement machinery repairing itself in-cycle as a matter of routine. Train-3 cert FINAL 10h sustained. Drift-watch c278 zero repairs. PAT delta 307 conformant.
+
+## 2026-12-23T11:17:53Z — post-terminal watch 91: verification latency measured
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Verification-latency cycle: 70 verification pairs measured at median 18.7min, noise-shape diagnostics characterized, cert-latency baseline gap honestly registered — the verification pipeline itself now measured end-to-end. Cert FINAL 10.5h sustained. Drift-watch c279 zero repairs. PAT delta 308 conformant.
