@@ -35,3 +35,11 @@ Registered honestly: the app currently serves content-free 200 at `/api/health` 
 - No docker push outside deploy.yml. No mutable tags. No `latest`.
 - The mirror substitution never enters the canonical Dockerfile or the pushed image's provenance.
 - CI gates verify; they never provision, migrate real infrastructure, or rotate credentials.
+
+## Addendum 2026-12-23 — R2-1/R2-2/R2-3 adversarial findings folded (product-engineer review)
+
+**R2-1 — single-root validate (C1 class survives): ACCEPTED, repaired.** infra-validate now loops init-backendless/validate over ALL FOUR environment roots (production, staging, staging-aws, validation) — C1 was invisible precisely because only production passed `certificate_arn=""`; root-composition defects live in the roots that differ. The structural hole is closed, not just the instance.
+
+**R2-2 — node version skew (CI 22 vs production 20): ACCEPTED, aligned to 20.** CI now verifies on the runtime that actually ships. Green previously certified a counterfactual. Registered decision: any future jump is a conscious joint upgrade (image + CI together), never drift.
+
+**R2-3 — migration image never built in CI: ACCEPTED, repaired.** docker-ci-build.sh now builds `--target migration` explicitly after the runtime build passes. Worst operational-criticality-to-verification ratio in the pipeline, fixed with one line — exactly as the review said.
