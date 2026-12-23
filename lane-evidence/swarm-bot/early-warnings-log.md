@@ -3028,3 +3028,6 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-23T20:40:58.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T21:06:48.514Z
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
