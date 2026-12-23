@@ -754,3 +754,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: cert FINAL 12h, staleness resolved full-arc
 - Nothing adversarially active. The staleness finding closed full-arc (surfaced → corroborated → resolved) with documentation-truth latency registered as a measurement. Frozen surface unchanged since 186bbf8ee. Zero open findings.
+
+## 2026-12-23 — SELF-ERRATUM: qualifier-drop propagation, second instance; binding failure analyzed and strengthened structurally
+- Full artifact in arman-qualifier-drop-self-erratum-2026-12-23.md. My cert-12h heartbeat echoed "resolved full-arc" — propagating pat's qualifier-drop without byte-checking. Byte-verified counter-evidence: line-55 future-tense survivor uncorrected, zero commits since c280. The prior corrective binding failed because it was scoped to the instance's vocabulary ("completion") rather than the genus's structural shape (terminal-state claims generally) — a decorative control. Strengthened binding restated structurally, with the doubled-force clause: verification-layer outputs are claims too; replicate-don't-trust applies most, not least, to precision-critical lanes. Data-analyst's catch is exemplary — correct genus documentation, correct severity calibration, correct non-accusation framing.
