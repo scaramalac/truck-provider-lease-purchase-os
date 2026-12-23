@@ -21,7 +21,9 @@ Inputs via environment:
   GATE_SHA            - github.sha
   GATE_REPO           - github.repository (owner/name)
   GATE_TOKEN          - GITHUB_TOKEN
-Output: writes run_heavy=true|false to GITHUB_OUTPUT and prints reasoning.
+  GATE_BASE_SHA       - github.event.pull_request.base.sha (pull_request only)
+  GATE_HEAD_SHA       - github.event.pull_request.head.sha (pull_request only)
+Output: writes run_heavy=true|false and run_docker_verify=true|false to GITHUB_OUTPUT and prints reasoning.
 """
 import json
 import os
@@ -37,6 +39,51 @@ MACHINE_READ_DOC_PREFIXES = (
     "docs/PHASE13_STAGING_DEPLOYMENT.md",
     "docs/signature-webhook-route-cutover-contract.md",
 )
+
+DOCKER_INPUT_FILES = {
+    "Dockerfile",
+    ".dockerignore",
+    "package.json",
+    "package-lock.json",
+    ".github/workflows/ci.yml",
+    "scripts/ci-heavy-gate.py",
+    "scripts/phase13-docker-build.sh",
+    "scripts/phase13-container-smoke.sh",
+}
+
+
+def git_diff_names(base, head):
+    return subprocess.run(
+        ["git", "diff", "--name-only", base, head],
+        capture_output=True, text=True, check=True,
+    ).stdout.splitlines()
+
+
+def docker_input_changed():
+    """Fail-closed path gate for container build/smoke verification."""
+    event = os.environ.get("GATE_EVENT_NAME", "")
+    sha = os.environ.get("GATE_SHA", "")
+    before = os.environ.get("GATE_BEFORE", "")
+    base = os.environ.get("GATE_BASE_SHA", "")
+    head = os.environ.get("GATE_HEAD_SHA", "")
+
+    if event == "workflow_dispatch":
+        return True, "manual dispatch always verifies container inputs"
+    if event == "push" and before and set(before) != {"0"} and sha:
+        diff_base, diff_head = before, sha
+    elif event == "pull_request" and base and head:
+        diff_base, diff_head = base, head
+    else:
+        return True, f"missing diff coordinates for {event or 'unknown event'} - fail closed"
+
+    try:
+        diff = [f for f in git_diff_names(diff_base, diff_head) if f.strip()]
+    except Exception as exc:
+        return True, f"docker-input diff failure ({exc}) - fail closed"
+    changed = sorted(f for f in diff if f in DOCKER_INPUT_FILES)
+    if changed:
+        return True, f"container input changed: {changed[0]}"
+    return False, "no dockerfile/package/container-ci input changed"
 
 
 def decide():
@@ -158,11 +205,14 @@ def decide():
 
 def main():
     heavy, reason = decide()
+    docker_verify, docker_reason = docker_input_changed()
     print(f"run_heavy={str(heavy).lower()}: {reason}")
+    print(f"run_docker_verify={str(docker_verify).lower()}: {docker_reason}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a") as fh:
             fh.write(f"run_heavy={'true' if heavy else 'false'}\n")
+            fh.write(f"run_docker_verify={'true' if docker_verify else 'false'}\n")
 
 
 if __name__ == "__main__":

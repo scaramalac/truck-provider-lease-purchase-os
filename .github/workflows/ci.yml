@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       run_heavy: ${{ steps.gate.outputs.run_heavy }}
+      run_docker_verify: ${{ steps.gate.outputs.run_docker_verify }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,7 +26,40 @@ jobs:
           GATE_SHA: ${{ github.sha }}
           GATE_REPO: ${{ github.repository }}
           GATE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GATE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GATE_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python3 scripts/ci-heavy-gate.py
+
+  docker-build:
+    needs: changes
+    if: needs.changes.outputs.run_docker_verify == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify runtime and migration docker image targets
+        run: scripts/phase13-docker-build.sh ci-${{ github.run_id }}-${{ github.run_attempt }}
+
+  container-smoke:
+    needs: [changes, docker-build]
+    if: needs.changes.outputs.run_docker_verify == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify controlled migration execution, boot, and content-free health probe
+        env:
+          PGPASSWORD: postgres
+        run: scripts/phase13-container-smoke.sh ci-${{ github.run_id }}-${{ github.run_attempt }}
 
   validate:
     needs: changes
