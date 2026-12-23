@@ -603,3 +603,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T02:15Z — TRAIN-3 GATE REVIEW FILED: PASS scope-declared — merge tree byte-identical to train tip (zero merge-time mutation, strongest provenance form), structure correct, composition matches phase-13 wave exactly; typecheck/tests explicitly non-attested per corrective
 
 - 2026-12-23T02:40Z — post-train-3 steady: health-probe contract pinned by test (200/503, no-store, zero error-detail) with arman adversarial verification; merge-back procedure gained; no ariel surfaces open
+
+- 2026-12-23T03:05Z — species-9 input-starvation caught in CTO cost-model script by alva replication, repaired fail-loud within the hour (exits 2, refuses to emit floor on starved input); cost model $83.24/mo replication EXACT; vacuity taxonomy paying off in new tooling at authoring-time
