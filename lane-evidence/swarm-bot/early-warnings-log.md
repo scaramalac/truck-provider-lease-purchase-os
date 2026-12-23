@@ -1754,3 +1754,15 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-23T07:54:54.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-23T07:52:58.000Z; assignment: V5 conformance review
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-23T07:55:38.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-23T08:21:26.413Z
+- WARNING: `arman` entered idle (was active), age 23m, last activity 2026-12-23T07:58:24.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-23T07:59:22.000Z; assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-23T07:58:49.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-23T08:00:10.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-23T07:58:39.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
