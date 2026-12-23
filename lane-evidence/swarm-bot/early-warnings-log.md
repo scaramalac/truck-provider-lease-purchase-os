@@ -2567,3 +2567,9 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T15:49:49.383Z
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-23T15:28:24.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-23T15:28:11.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-23T15:28:53.000Z; assignment: V5 conformance review
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-23T15:28:24.000Z; assignment: Independent wave verification; note stale heavy-green caveat
