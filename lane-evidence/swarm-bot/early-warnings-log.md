@@ -2096,3 +2096,7 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T11:23:27.708Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-23T11:02:27.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
