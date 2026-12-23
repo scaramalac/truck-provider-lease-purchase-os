@@ -1495,3 +1495,10 @@
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-23T05:15:50.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-23T05:15:19.000Z; assignment: unknown
+
+## 2026-12-23T05:42:48.756Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-23T05:21:00.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-23T05:20:21.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
