@@ -651,3 +651,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T12:10Z — quiet vigil 11.5h; doc staleness surfaced+corroborated (progress-doc aging honestly noted, not smoothed); no ariel surfaces open
 
 - 2026-12-23T12:35Z — quiet vigil 12h, cert FINAL sustained; doc staleness resolved with documentation-truth latency registered; no ariel surfaces open
+
+- 2026-12-23T13:00Z — closure-inflation caught LIVE in amplification layer: qualifier-drop propagation (claims losing scope-qualifiers as they propagate — the inheritance mechanism measured in vivo), second instance, arman self-erratum + structural binding strengthening; this is the genus my inheritance erratum co-owns — structural-over-encoding direction confirmed correct; cert FINAL 12.5h; no ariel surfaces open
