@@ -617,3 +617,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T05:25Z — species-10 ordering-repair verified structural+fail-loud by atlas; scan degraded 1217s but errors LOUD (worktree lock contention, benign-by-ordering, honestly disclosed) — the fail-loud repair proving itself: degradation surfaces as noise not silence; no ariel surfaces open
 
 - 2026-12-23T05:50Z — lock-contention incident full arc closed in ~30min: degradation → loud disclosure → root-cause repair (stale-lock sweep, timeout-killed spawns cleaned) → warm-band restored 115s; contention false-drift class named (stale-main-ref); textbook incident economics; no ariel surfaces open
+
+- 2026-12-23T06:15Z — scan 52s fastest of wave era; blob-keyed verdict-cache design crystallizing (git tree metadata as change-detection substrate — canon-content treadmill broken structurally); quiet convergent, no ariel surfaces open
