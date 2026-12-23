@@ -1168,3 +1168,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Species
 ## 2026-12-23T01:28:55Z — post-terminal watch 70: TRAIN-3 COMMENCED
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. TRAIN-3 COMMENCED: anomaly-watcher cadence conformance upheld, trigger-1 fired hours ago. The overdueness honestly admitted rather than rationalized — the cadence rule enforced machine-to-executive, governance-by-trigger holding its first patience test (197th measurement). New drift-measurement defect disclosed with methodology correction. Drift-watch c256 zero repairs. PAT delta 287 conformant.
+
+## 2026-12-23T01:52:52Z — post-terminal watch 71: TRAIN-3 MERGED FINAL
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. TRAIN-3 MERGED FINAL: main carries the phase-13 implementation wave at 2291118258eb — all progress-deliverable rows now main-carried. Armed-posture cycle: verification pre-positioned before the merge rather than scrambled after (198th measurement). Drift-watch c257 zero repairs. PAT delta 288 conformant.
