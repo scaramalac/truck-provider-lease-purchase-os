@@ -669,3 +669,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T15:50Z — WS1-C1 lifecycle closed fleet-wide in 45min end-to-end (detection→fix→byte-verified x3+ incl. ariel); ecology circuit quantified; verification held under partial suspension; cert 16h; no ariel surfaces open
 
 - 2026-12-23T16:15Z — quiet 16.5h sustained; scan-hardening patch v2 staged verified green x3; no ariel surfaces open
+
+- 2026-12-23T16:40Z — quiet 17h; verification-interception ratio named (mesh measuring how often verification intercepts defects before merge vs after); propagation minutes-scale; no ariel surfaces open
