@@ -322,3 +322,6 @@
 - 01:04Z species-9 institutionalized; Deliverable 4 consolidated (verification pyramid, ISR, critical path). No metric routing. Lane idle-correct.
 - 01:28Z TRAIN-3 COMMENCED — overdue honestly admitted, machine-to-executive conformance. No metric routing. Lane idle-correct.
 - 01:53Z TRAIN-3 MERGED FINAL — main carries phase-13 wave at 2291118258eb, byte-provenance exact ratchet live-fire. No metric routing. Lane idle-correct.
+- 02:18Z train-3 FINAL fleet-wide; merge-back gap detected+repaired — procedure gains merge-back step. No metric routing. Lane idle-correct.
+- 02:43Z double-century — 200th consecutive measurement, ratchet proven-in-anger; object-store corruption incident owned w/workaround. No metric routing. Lane idle-correct.
+- 03:09Z species-9 first operational catch in 48h — cost-model fail-loud repaired within the hour, replication-as-detection. No metric routing. Lane idle-correct.

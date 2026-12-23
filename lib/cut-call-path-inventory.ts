@@ -446,6 +446,20 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     priority: 'high'
   }),
   entry({
+    id: 'health-liveness-probe',
+    file: 'app/api/health/route.ts',
+    requestPath: 'GET /api/health',
+    functions: ['GET'],
+    accessClasses: ['anonymous-query'],
+    lanes: ['anonymous'],
+    identityTables: [],
+    coveredDirectCalls: { 'anonymous-query': 1 },
+    currentUse: 'Executes a content-free SELECT 1 liveness probe through the anonymous pool for load-balancer health checks; unauthenticated by design, returns only ok/unavailable with no version, schema, tenant or row content, and must never carry request identity or tenant context.',
+    cutoverRequirement: 'Keep the probe content-free and single-statement; ratchet zero additional anonymous uses in this file, zero returned payload beyond the liveness status, and no conversion to lane-scoped or identity-reading queries, or move behind a dedicated database-governed liveness function in a separately approved cutover.',
+    conformanceClass: 'nonauth-direct-anonymous',
+    priority: 'medium'
+  }),
+  entry({
     id: 'dashboard-migration-probe',
     file: 'app/(authenticated)/dashboard/page.tsx',
     requestPath: 'GET /dashboard',
