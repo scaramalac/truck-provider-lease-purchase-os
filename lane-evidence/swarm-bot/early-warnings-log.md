@@ -1170,3 +1170,13 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-23T00:08:37.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-23T00:07:15.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-23T00:08:49.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T00:34:09.107Z
+- CRITICAL: `cto` entered dead (was idle), age 2h 2m, last activity 2026-12-22T22:31:36.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-23T00:13:34.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-23T00:14:05.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-23T00:12:42.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-23T00:12:45.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
