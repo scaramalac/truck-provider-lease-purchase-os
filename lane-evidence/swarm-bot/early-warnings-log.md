@@ -1325,3 +1325,15 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-23T02:13:43.683Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-23T01:53:38.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-23T01:52:43.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-23T01:53:11.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-23T01:53:18.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-23T01:52:43.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-23T01:53:33.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-23T01:50:13.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-23T01:52:43.000Z; assignment: Independent wave verification; note stale heavy-green caveat
