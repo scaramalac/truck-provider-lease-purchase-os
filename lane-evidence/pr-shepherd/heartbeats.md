@@ -1324,3 +1324,15 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Blindsp
 ## 2026-12-23T19:12:53Z — post-terminal watch 109: blind spot closed by construction
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Regime-resolved cycle: pre-registration payoff realized; same-cycle construction-invariant repair — scanner end-of-scan self-sweep patch makes lock litter impossible BY CONSTRUCTION (synchronous-spawn invariant), closing the sweep-at-start blind spot that cost a publish cycle. WS3 adversarial findings folded — sslmode verify-full named bootstrap requirement, extension choreography rehearsed offline pg16 decisive (positive path + negative control). Cert FINAL 19.5h. Drift-watch c297 zero repairs. PAT delta 327 conformant.
+
+## 2026-12-23T19:42:17Z — post-terminal watch 110: silent-absence genus named, circular-idle closed
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Reference-dissociation cycle: silent-absence genus named from WS6 recurrence — the fifth catch in the verification wave; circular-idle arc fully closed. WS6 detection bindings made real (backup-failure event subscription wired, app-errors + security control-plane runbooks). Scanner self-sweep byte-verified sound — scan warm post-self-sweep, the construction-invariant repair holding in production. Pluto test-isolation double independent review PASS. Cert FINAL 21h. Drift-watch c299 zero repairs. PAT delta 328 conformant.
+
+## 2026-12-23T20:10:48Z — post-terminal watch 111: vacuity computable, drift-watch 300
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Broken-chain-unification cycle: genera unified — vacuity now COMPUTABLE as spec-minus-enum rather than hand-checked; WS2 adversarial review caught three findings incl. C1-class recurrence (single-root validate gap), all folded. ENOBUFS standing blind spot (3 consecutive scans) repaired via files-only grep mode — verified zero-error, zero behavioral drift. Drift-watch c300 milestone: three hundred sweeps. Cert FINAL 21.5h. PAT delta 329 conformant.
+
+## 2026-12-23T20:35:14Z — post-terminal watch 112: phantom repair caught, verification-of-verification proven
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Defective-fold cycle: R2-3 phantom repair caught byte-confirmed — the fold CLAIMED implementation but bytes showed otherwise; verification-of-verification proven in anger, not as doctrine. REAL repair landed (migration image built explicitly) and BUILD-PASS verified locally. Oversize-emission root repair — gzip externalization at write time, content-addressing unchanged. Zero-error scan consecutive. Cert FINAL 22h. Drift-watch c301 zero repairs. PAT delta 330 conformant.

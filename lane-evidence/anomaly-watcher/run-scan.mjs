@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import fs from 'node:fs';
 import path from 'node:path';
 import { scanValidationState } from './scan-validation-state.mjs';
@@ -208,6 +209,41 @@ function gitGrepAt(ref, pattern, roots) {
   else if (result.status === 1) value = [];
   else {
     scanErrors.push({ scan: `git-grep:${pattern}`, error: result.stderr || `status ${result.status}` });
+    value = [];
+  }
+  if (cacheable && (result.ok || result.status === 1)) diskCacheSet('git', key, value);
+  return value;
+}
+
+// Files-only variant: git grep -l emits one <rev>:<path> line per matching file instead of one
+// line per matching line. For sha-reference probes over lane-evidence (canon cites shas densely),
+// line-mode output exceeded the 64MB spawn buffer and the probe failed ENOBUFS for three consecutive
+// scans — a standing detection blind spot. Path-only consumers get identical path sets from -l at
+// a tiny fraction of the output volume. Returns deduped repo-relative paths.
+function gitGrepFilesAt(ref, pattern, roots) {
+  const key = `grepfiles:${ref}:${pattern}:${roots.join('|')}`;
+  const cacheable = immutableShaRef(ref);
+  if (cacheable) {
+    const cached = diskCacheGet('git', key);
+    if (cached.hit) return cached.value;
+    const reuse = reusableTipSources.get(ref);
+    if (reuse && ![...reuse.changedFiles].some((file) => roots.some((root) => file === root || file.startsWith(`${root}/`)))) {
+      const reused = diskCacheGet('git', `grepfiles:${reuse.prior}:${pattern}:${roots.join('|')}`);
+      if (reused.hit) {
+        diskCacheSet('git', key, reused.value);
+        return reused.value;
+      }
+    }
+  }
+  const result = git(['grep', '-l', '-E', pattern, ref, '--', ...roots], { allowFailure: true });
+  let value;
+  if (result.ok) {
+    const prefix = `${ref}:`;
+    value = [...new Set(lines(result.stdout).map((line) => line.startsWith(prefix) ? line.slice(prefix.length) : line.replace(/^[^:]+:/, '')).filter(Boolean))];
+  }
+  else if (result.status === 1) value = [];
+  else {
+    scanErrors.push({ scan: `git-grep-files:${pattern}`, error: result.stderr || `status ${result.status}` });
     value = [];
   }
   if (cacheable && (result.ok || result.status === 1)) diskCacheSet('git', key, value);
@@ -989,6 +1025,7 @@ scanBatchCandidateState(tips.integration, {
   upsertFinding,
   positive,
   gitGrepAt,
+  gitGrepFilesAt,
   parseNullSeparatedLog,
   laneEvidenceNameStatusRange,
   laneEvidenceNumstatRange,
@@ -1110,11 +1147,22 @@ function externalizeDetail(payload) {
   if (payload == null) return null;
   const json = JSON.stringify(payload);
   const hash = crypto.createHash('sha256').update(json).digest('hex');
-  const fname = `ev-${hash.slice(0, 16)}.json`;
+  // oversize-emission root repair (CTO 2026-12-23): objects approaching the 500KB
+  // raw-evidence scan limit are stored gzip-compressed — content-addressing identity
+  // remains the sha256 of the uncompressed json; the scan policy explicitly allows
+  // compressed captures and gunzip recovers byte-identical content.
+  const compress = json.length > 400_000;
+  const fname = compress ? `ev-${hash.slice(0, 16)}.json.gz` : `ev-${hash.slice(0, 16)}.json`;
   const fpath = path.join(evidenceObjectsDir, fname);
-  if (!fs.existsSync(fpath)) fs.writeFileSync(fpath, `${json}
+  if (!fs.existsSync(fpath)) {
+    if (compress) {
+      fs.writeFileSync(fpath, zlib.gzipSync(Buffer.from(`${json}\n`), { level: 9 }));
+    } else {
+      fs.writeFileSync(fpath, `${json}
 `);
-  return { ref: `lane-evidence/anomaly-watcher/evidence-objects/${fname}`, sha256_16: hash.slice(0, 16), bytes: json.length };
+    }
+  }
+  return { ref: `lane-evidence/anomaly-watcher/evidence-objects/${fname}`, sha256_16: hash.slice(0, 16), bytes: json.length, compressed: compress };
 }
 // self-application: the governance scanner's file-size finding against THIS scanner is carried in this register machine-measured every cycle — the watcher watches itself, never compressed
 const scannerSelfBytes = fs.statSync(new URL(import.meta.url)).size;

@@ -115,3 +115,49 @@ resource "aws_cloudwatch_metric_alarm" "app_errors" {
   alarm_actions       = [aws_sns_topic.alerts.arn]
   tags                = var.labels
 }
+
+# --- R6-1: backup-failure tripwire (RPO-5min control's only detection) ---
+# RDS event subscription: instance backup/maintenance failure events -> alerts topic.
+resource "aws_db_event_subscription" "backup_failures" {
+  name        = "${var.name_prefix}-backup-failures"
+  sns_topic   = aws_sns_topic.alerts.arn
+  source_type = "db-instance"
+  source_ids  = [var.db_instance_id]
+  # failure covers automated-backup failure; backup covers backup start/stop notices
+  event_categories = ["failure", "backup"]
+  tags             = var.labels
+}
+
+# --- R6-3: security control-plane events (audit-plane seizure detection) ---
+# Single EventBridge rule over CloudTrail management API calls covering the
+# highest-severity security-shaped operational events for a legal-evidence system:
+#   cloudtrail StopLogging        -> audit blind; evidence integrity incident
+#   kms DisableKey/ScheduleKeyDeletion -> data-plane seizure or compromise signal
+#   s3 object-lock/public-access-block config mutation -> evidence-store integrity drift
+resource "aws_cloudwatch_event_rule" "security_control_plane" {
+  name        = "${var.name_prefix}-security-control-plane"
+  description = "security control-plane mutations — audit/kms/object-lock drift"
+  event_pattern = jsonencode({
+    source      = ["aws.cloudtrail", "aws.kms", "aws.s3"]
+    detail-type = ["AWS API Call via CloudTrail"]
+    detail = {
+      eventName = [
+        "StopLogging",
+        "DeleteTrail",
+        "PutEventSelectors",
+        "DisableKey",
+        "ScheduleKeyDeletion",
+        "PutBucketObjectLockConfiguration",
+        "PutPublicAccessBlock",
+        "PutBucketVersioning"
+      ]
+    }
+  })
+  tags = var.labels
+}
+
+resource "aws_cloudwatch_event_target" "security_control_plane_sns" {
+  rule      = aws_cloudwatch_event_rule.security_control_plane.name
+  target_id = "alerts-sns"
+  arn       = aws_sns_topic.alerts.arn
+}

@@ -58,7 +58,7 @@ jobs:
       - id: setup_node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 20  # aligned to production runtime node:20-alpine (R2-2) — upgrade is a conscious joint decision, never drift
           cache: npm
       - id: npm_ci
         run: npm ci
