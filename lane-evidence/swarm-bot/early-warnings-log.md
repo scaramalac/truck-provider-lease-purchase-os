@@ -1914,3 +1914,10 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-23T09:49:32.537Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-23T09:28:50.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-23T09:28:21.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-23T09:29:25.000Z; assignment: V5 conformance review
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-23T09:28:36.000Z; assignment: Independent wave verification; note stale heavy-green caveat
