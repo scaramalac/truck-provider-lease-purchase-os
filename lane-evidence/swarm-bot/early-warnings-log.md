@@ -1275,3 +1275,9 @@
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-23T01:11:54.000Z; assignment: Merge-train regression watch
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-23T01:37:16.687Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-23T01:13:34.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-23T01:15:09.000Z; assignment: Traceability union repair plus architecture current-state documentation
