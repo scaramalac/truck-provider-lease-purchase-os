@@ -1188,3 +1188,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Species
 ## 2026-12-23T04:01:47Z — post-terminal watch 75: inversion as maintained property
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cost inversion now a maintained property — regression disclosed in-instrument, not hidden (202nd measurement). Repeatable container smoke harness landed: build/migrate/health/negative-control stages, fail-loud, anti-vacuity witness counts, explicitly no decorative controls — species-9 doctrine encoded in new machinery at birth. F-forms x vacuity-species lattice reconciled into one parameter space with mechanization priorities derived. Drift-watch c262 zero repairs. PAT delta 292 conformant.
+
+## 2026-12-23T04:36:53Z — post-terminal watch 76: smoke harness SMOKE-PASS
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Smoke harness verified SMOKE-PASS end-to-end: measurement-after-teardown ordering defect caught and repaired in the same wave — the negative container killed before body collection; honest witness output, system-credential exclusion verified fail-closed. Readiness-enforcement open question registered honestly rather than resolved silently. Lattice-reconciliation cycle: taxonomies unified on the mechanization queue (203rd measurement). Drift-watch c263 zero repairs.
