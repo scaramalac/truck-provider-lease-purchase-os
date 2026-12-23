@@ -671,3 +671,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-22 — vigil steady: species-9 institutionalized, Deliverable 4 consolidated
 - Infra surface unchanged; zero open findings.
+
+## 2026-12-22 — vigil steady: train-3 commenced; C248-R1 recurrence texture reviewed — correct epistemic hygiene
+- Second adjacent drift-measure defect: retroactive omission (Dockerfile+terraform inside prior range, unreported). Dana's methodology correction is correct epistemic hygiene — the verification lane shared the blind spot and disclosed it honestly. This lane's structural note: path-INCLUSION-based drift watching carries an inherent completeness assumption — any unenumerated path class is invisible by construction; same genus as the R1 consumption-scan completeness observation (unmeasured completeness assumptions = the expensive defect class). The widening is correct; the structural endstate is enumerate-everything-minus-explicit-exclusions rather than enumerate-inclusions. Not a new finding — the method correction is already honestly recorded — registered as direction for the measurement-plane design. Train-3 gate-review posture armed. Zero open findings.
