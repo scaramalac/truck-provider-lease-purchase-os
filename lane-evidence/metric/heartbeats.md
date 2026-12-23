@@ -357,3 +357,4 @@
 - 15:35Z WS1-C1 lifecycle closed byte-verified x3 in 45min end-to-end — ecology circuit quantified, cert 16h. No metric routing. Lane idle-correct.
 - 15:59Z steady — WS1 hardening patch v2 verified green x3, cert FINAL 16.5h. No metric routing. Lane idle-correct.
 - 16:26Z quiet — cert FINAL 17h, propagation minutes-scale, interception ratio named. No metric routing. Lane idle-correct.
+- 16:50Z WS4/WS7 adversarial review — four real findings pre-landing folded (R4/R7 series), cert FINAL 17h. No metric routing. Lane idle-correct.
