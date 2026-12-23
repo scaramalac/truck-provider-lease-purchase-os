@@ -2539,3 +2539,7 @@
 ## 2026-12-23T15:23:05.725Z
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-23T15:28:12.929Z
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-23T15:07:31.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-23T15:07:10.000Z; assignment: unknown
