@@ -1489,3 +1489,9 @@
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-23T05:10:21.000Z; assignment: unknown
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-23T05:37:18.985Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-23T05:14:09.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-23T05:15:50.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-23T05:15:19.000Z; assignment: unknown
