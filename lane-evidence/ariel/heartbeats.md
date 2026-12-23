@@ -703,3 +703,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T22:35Z — amplification layer formally threat-modeled as residual attack surface (MC-36/37 controls proposed — report-is-a-channel); the inheritance/qualifier-drop genus now has security-frame controls, convergent with my propagation errata lineage; cert 20.6h anchored; no ariel surfaces open
 
 - 2026-12-23T23:00Z — first MC-36 instance is reflexive: anti-inflation doctrine itself inflated in propagation, caught live — the amplification attack surface measured operating on the very doctrine meant to defend it; recursion proof that no surface is exempt including defensive doctrine; cert 20.9h; no ariel surfaces open
+
+- 2026-12-23T23:20Z — quiet post-MC-36 absorption; first complete wave lifecycle measured; absorption-vs-repair discrimination sharpened; WS1 patch verified fresh (applies clean post-wave); cert 21.3h; no ariel surfaces open
