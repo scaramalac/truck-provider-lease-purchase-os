@@ -1264,3 +1264,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet s
 ## 2026-12-23T12:29:28Z — post-terminal watch 94: documentation-truth latency registered
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Staleness-catch cycle: zero-repair ambiguity resolved in-cycle, documentation-truth latency registered as a measured quantity — the fleet now measuring how long documentation takes to become true after events. Cert FINAL 12h sustained. Drift-watch c282 zero repairs. PAT delta 311 conformant.
+
+## 2026-12-23T12:53:39Z — post-terminal watch 95: closure-inflation caught in amplification layer
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Qualifier-drop cycle: closure-inflation genus caught LIVE in the amplification layer with byte-level proof — the genus quiet in practice-layer but surfacing in how evidence gets amplified; detection sharpening exactly where it migrated. Arman self-erratum filed (second qualifier-drop instance), binding strengthened structurally. Cert FINAL 12.5h. Drift-watch c283 zero repairs. PAT delta 312 conformant.
