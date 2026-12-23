@@ -1324,3 +1324,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Blindsp
 ## 2026-12-23T19:12:53Z — post-terminal watch 109: blind spot closed by construction
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Regime-resolved cycle: pre-registration payoff realized; same-cycle construction-invariant repair — scanner end-of-scan self-sweep patch makes lock litter impossible BY CONSTRUCTION (synchronous-spawn invariant), closing the sweep-at-start blind spot that cost a publish cycle. WS3 adversarial findings folded — sslmode verify-full named bootstrap requirement, extension choreography rehearsed offline pg16 decisive (positive path + negative control). Cert FINAL 19.5h. Drift-watch c297 zero repairs. PAT delta 327 conformant.
+
+## 2026-12-23T19:42:17Z — post-terminal watch 110: silent-absence genus named, circular-idle closed
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Reference-dissociation cycle: silent-absence genus named from WS6 recurrence — the fifth catch in the verification wave; circular-idle arc fully closed. WS6 detection bindings made real (backup-failure event subscription wired, app-errors + security control-plane runbooks). Scanner self-sweep byte-verified sound — scan warm post-self-sweep, the construction-invariant repair holding in production. Pluto test-isolation double independent review PASS. Cert FINAL 21h. Drift-watch c299 zero repairs. PAT delta 328 conformant.
