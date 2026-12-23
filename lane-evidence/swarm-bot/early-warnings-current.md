@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-23T06:46:25.887Z)
+# SWARM BOT early warnings — current (2026-12-23T06:51:45.655Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-23T06:25:46.000Z |
-| critical | cto | dead | 2h 11m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
-| critical | noe | dead | 12h 36m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| critical | pluto | dead | 11h 23m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-23T06:22:31.000Z |
-| info | qa-engineer | idle | 23m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-23T06:22:55.000Z |
-| critical | security-reviewer | dead | 11h 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-23T06:30:05.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-23T06:29:37.000Z |
+| critical | cto | dead | 2h 17m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T04:34:40.000Z |
+| critical | noe | dead | 12h 41m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| critical | pluto | dead | 11h 28m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-23T06:29:47.000Z |
+| critical | security-reviewer | dead | 11h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-23T06:29:37.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
