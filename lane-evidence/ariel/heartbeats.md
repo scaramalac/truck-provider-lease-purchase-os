@@ -613,3 +613,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T04:25Z — smoke harness verified end-to-end with measurement-after-teardown ordering defect caught+repaired (negative container killed before body collection — measuring the already-dead, vacuity genus in harness form); system-credential exclusion fail-closed verified; readiness-enforcement open question honestly registered; no ariel surfaces open
 
 - 2026-12-23T04:55Z — measurement-after-teardown taxonomized as ordering-bounds species; smoke harness adversarially reviewed SOUND by arman; taxonomy-to-repair arc same-cycle; no ariel surfaces open
+
+- 2026-12-23T05:25Z — species-10 ordering-repair verified structural+fail-loud by atlas; scan degraded 1217s but errors LOUD (worktree lock contention, benign-by-ordering, honestly disclosed) — the fail-loud repair proving itself: degradation surfaces as noise not silence; no ariel surfaces open
