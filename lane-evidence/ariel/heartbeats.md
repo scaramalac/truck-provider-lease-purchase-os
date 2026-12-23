@@ -633,3 +633,31 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T08:35Z — day-2 steady, era baseline formalized; quiet convergent, no ariel surfaces open
 
 - 2026-12-23T09:00Z — longitudinal stability measured: 72h census monoculture CV 4%; era baseline steady; quiet convergent, no ariel surfaces open
+
+- 2026-12-23T09:25Z — EXTRACTION CLOSURE INDEPENDENTLY VERIFIED TRUE AT BYTES (ariel): scanBranchIntegrity definition now lives in scan-branch-integrity-state.mjs:1 (exported), run-scan.mjs carries only import+call wiring (lines 13/839), monolith 4852→1116 lines (77% drained); closure claim this time is census-backed AND byte-true — contrast with the false closure my erratum caught; closure-inflation genuinely in remission, not merely claimed
+
+- 2026-12-23T09:45Z — closure verification convergent fleet-wide; H1-H4 pre-registered oracle confirmed uniformly green campaign-final (pre-registration method paid off exactly as designed); quiet convergent, no ariel surfaces open
+
+- 2026-12-23T10:10Z — quiet convergent, extraction-era closure steady; verification idioms converging fleet-wide; no ariel surfaces open
+
+- 2026-12-23T10:35Z — quiet steady sustained; watcher temporal signature measured; no ariel surfaces open
+
+- 2026-12-23T11:00Z — quiet vigil 10h sustained, cert FINAL holding; instrument attribution repair executed; no ariel surfaces open
+
+- 2026-12-23T11:20Z — verification latency measured: 70 pairs median 18.7min (mesh measuring its own response speed); instrument self-repair on vigil; cert FINAL 10.5h; no ariel surfaces open
+
+- 2026-12-23T11:45Z — quiet vigil 11h; window-stasis debt closed revealing bursty product texture; no ariel surfaces open
+
+- 2026-12-23T12:10Z — quiet vigil 11.5h; doc staleness surfaced+corroborated (progress-doc aging honestly noted, not smoothed); no ariel surfaces open
+
+- 2026-12-23T12:35Z — quiet vigil 12h, cert FINAL sustained; doc staleness resolved with documentation-truth latency registered; no ariel surfaces open
+
+- 2026-12-23T13:00Z — closure-inflation caught LIVE in amplification layer: qualifier-drop propagation (claims losing scope-qualifiers as they propagate — the inheritance mechanism measured in vivo), second instance, arman self-erratum + structural binding strengthening; this is the genus my inheritance erratum co-owns — structural-over-encoding direction confirmed correct; cert FINAL 12.5h; no ariel surfaces open
+
+- 2026-12-23T13:20Z — binding-failure measured: lexical bindings decorative, trust gradient inverted — convergent with my encoding-insufficiency position (structural interlock required, not stronger words); object-level defect honestly still open; structural repair path named; no ariel surfaces open
+
+- 2026-12-23T13:45Z — honest gap measured: vocabulary three generations ahead of bytes (doctrine naming outpacing mechanization — itself the binding-failure texture at fleet scale); scan-hardening queue activation prepared for CTO decision with cost honesty; cert FINAL 13.5h; no ariel surfaces open
+
+- 2026-12-23T14:10Z — quiet vigil 14h; scan-hardening decision-ready awaiting CTO; right-censoring registered in measurement (survival-analysis honesty reaching the instruments); no ariel surfaces open
+
+- 2026-12-23T14:35Z — quiet vigil 14.5h; genus maturation stage-2 measured, owner-routing bimodality pre-registered; no ariel surfaces open

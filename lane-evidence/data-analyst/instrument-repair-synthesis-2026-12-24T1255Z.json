@@ -1,0 +1,43 @@
+{
+  "synthesisId": "instrument-repair-synthesis-2026-12-24T1255Z",
+  "lane": "data-analyst",
+  "asOf": "2026-12-24T12:55-08:00",
+  "methodDisclosure": "EQ twenty-seventh consecutive restored measurement; census rebuilt with file-path-first attribution (repair executed)",
+  "cycleTheme": "instrument-repair — attribution repair changed the measurements; instrument noise was directional bias toward false event-responsiveness",
+  "keyFindings": [
+    "attribution repair executed — unattributed 145/day phantom to 1.3%",
+    "measured variance = instrument variance + signal variance — repair is variance reduction",
+    "cadence-lane CVs tightened 7.6-13.6% — prior readings carry retroactive caveat",
+    "cto CV 76.9% episodic authority signature — lane-type classification by temporal signature now possible",
+    "qa-engineer CV 61.5% burst-driven — verification fires when repairs land not on schedule",
+    "anomaly-watcher 28.1% survived repair unchanged — what survives instrument repair is real signal",
+    "data-analyst visible in own census first time — missing-is-silent closed by construction"
+  ],
+  "metrics": {
+    "nonMergeProduction24h": 1148,
+    "evidenceOnlyPct": 96.17,
+    "mixedCommits": 7,
+    "productCommits": 37,
+    "scannerFindings": 0,
+    "unattributedPct": 1.3,
+    "cadenceCVrange": [
+      7.6,
+      13.6
+    ],
+    "ctoCV": 76.9,
+    "watcherCV": 28.1
+  },
+  "coMatrix": {
+    "satisfied": 0,
+    "verifiedGap": 9,
+    "inapplicable": 1,
+    "blocked": 10,
+    "consecutive": 218,
+    "postAcceptanceEra": 85
+  },
+  "artifacts": {
+    "throughput": "bounded-git-log",
+    "census": "instrument-repair-census-2026-12-24T1255Z.json",
+    "evidenceQuality": "restored-twenty-seventh-reading"
+  }
+}
