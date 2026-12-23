@@ -43,6 +43,11 @@ def main():
     root = os.path.join(os.path.dirname(__file__), "..", "infra", "terraform")
     # scan modules + environment root (module contents are parameterized but single-instance at pilot)
     text = scan(os.path.join(root, "modules")) + scan(os.path.join(root, "environments", env))
+    if len(text) < 5000:
+        print(f"FATAL: vacuous scan — only {len(text)} bytes of terraform content read from {root}; "
+              "expected the full module tree. Refusing to emit a cost floor from starved input.", file=sys.stderr)
+        sys.exit(2)
+    print(f"(scan witness: {len(text)} bytes of terraform content scanned)", file=sys.stderr)
 
     rows = []
     nat = count(r'resource "aws_nat_gateway"', text) or 1  # single-NAT design default

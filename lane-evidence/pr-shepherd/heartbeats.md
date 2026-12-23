@@ -1176,3 +1176,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. TRAIN-3
 ## 2026-12-23T02:18:27Z — post-terminal watch 72: TRAIN-3 FINAL + merge-back repair
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. TRAIN-3 FINAL: exact-commit witness COMPLETE SUCCESS, main certified at 2291118258eb; ariel independent gate review PASS with tree-equality byte-provenance. The scanner then caught what ceremony missed: train-3 repair not merged back into integration — detected, repaired same cycle, integration re-converged, procedure permanently gains the merge-back step. Detection improving the procedure itself. Armed posture payoff end-to-end (199th measurement). PAT delta 289 conformant.
+
+## 2026-12-23T02:46:42Z — post-terminal watch 73: double-century
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DOUBLE-CENTURY: 200th consecutive measurement — omission-detection live, ratchet proven-in-anger; the unbroken measurement chain itself now the artifact. Object-store corruption incident owned honestly with workaround — infrastructure failure absorbed as evidence, not panic. Pin liveness probe behavior tested: 200/503 contract, no-store, zero error-detail disclosure. Drift-watch c259 zero repairs. PAT delta 290 conformant.
