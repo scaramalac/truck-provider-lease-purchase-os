@@ -2663,3 +2663,13 @@
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 24m, last activity 2026-12-23T16:16:30.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-23T16:47:36.468Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-23T16:25:41.000Z; assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-23T16:24:08.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
