@@ -50,3 +50,30 @@ verifyDocument(objectKey, expectedHash) -> boolean
 2. **The presigned-URL section needs revision**: the existing interface streams reads server-side through the application (`getObject`/`createObjectReadStream`), which is strictly stronger than presigned URLs at pilot — no URL exposure, authorization enforced inline on every read, no expiry machinery. At pilot scale (low document volume) server-mediated streaming is the correct posture; presigned URLs become relevant only if egress-through-the-app becomes a measured cost/performance problem. The write-once, content-hash, metadata-discipline, and fail-closed rules all stand unchanged.
 
 The interface's `deleteUncommittedObject` is compatible with object-lock posture: it exists for pre-commit upload failure cleanup; committed legal artifacts never flow through it. Object-lock retention configuration must exempt nothing — deletion of uncommitted objects within retention requires the object-lock governance mode consideration at bucket design time or lifecycle-scoped key prefixes for uncommitted uploads. Registered as an implementation-time decision, not resolved here.
+
+## Addendum 2026-12-23 (second) — R5-1/R5-2/R5-3 adjudications (CTO, findings accepted)
+
+product-engineer's adversarial review caught three real design defects pre-landing. Adjudications:
+
+**R5-1 — object-lock/cleanup conflict: ACCEPTED, resolved at the architecture level.** The original bucket design (default compliance retention on every object) made `deleteUncommittedObject` architecturally impossible — not a consideration, an impossibility. Resolution implemented:
+- Terraform aws-storage module changed: **bucket default retention rule removed**; object lock remains enabled so per-object retention is settable. `object_lock_default_years` retired in favor of `object_lock_retention_years` exported as the adapter's commit-transition contract surface.
+- Commit semantics redefined: **an object is not evidence until its metadata commits.** Uncommitted writes carry no retention (deletable within the commit window); the commit transition sets compliance-mode per-object retention, ordered retention-first so a crash never leaves a committed-reference-but-unretained object. This is arguably the correct evidence model independent of the defect — retention as part of commit, not as a bucket-wide accident.
+
+**R5-2 — checksum headers, not post-write re-read, for write integrity: ACCEPTED.** Writes carry `ChecksumSHA256` (computed anyway for key derivation — zero extra cost); the SERVICE rejects corrupted transfers, so no undeletable poison object is ever created. Post-write re-read is reserved for the audit-time `verifyDocument` path where it belongs.
+
+**R5-3 — collision semantics resolved: ULID-scoped keys.** Content-addressing collides when two distinct legal events produce byte-identical documents — exactly the deterministic-bytes case this codebase's rc-g24 work produces. Decision: **keys are ULID-scoped**; the content hash is stored in object metadata and the reference triple for integrity verification, but each legal event gets its own object with its own provenance. Duplication cost at pilot volume is trivial; evidence lineage correctness is not negotiable.
+
+The reviewer's honest self-registration (the finding retroactively extends their own aws-storage review, which also missed it) is recorded here as the correct review culture.
+
+## Addendum 2026-12-23 (third) — R5-1a residual: compensating detection control
+
+Removing bucket-level default retention shifted enforcement from **structural** (S3 itself refuses nonconforming writes) to **procedural** (the adapter must set retention correctly at commit). Procedural controls fail silently; the compensating detection control is therefore part of the design, not optional:
+
+**Retention-conformance audit (designed, implemented at adapter landing):**
+1. A scheduled scan (daily at pilot — cheap: inventory or list-objects with retention metadata) enumerates every object in the documents bucket.
+2. Any object older than the commit window (design value: 1 hour) **without compliance-mode retention set** is a finding — it represents either a crashed commit (retention-first ordering failed open) or an adapter defect.
+3. Any object WITH retention whose referenced database commit is absent after the same window is the inverse finding (retained orphan — the object-lock cost of the R5-1 resolution, now bounded and visible rather than silent).
+4. Findings route to the incident channel (WS6 runbook family); zero-findings evidence is recorded in the private evidence location.
+5. The scan itself is fail-closed: scan failure is indistinguishable from nonconformity until proven otherwise.
+
+This restores the enforcement property the bucket default provided — not structurally, but detectably within hours rather than never. Registered honestly: detection-within-hours is weaker than structural-prevention-always; the tradeoff is accepted because structural prevention made correct behavior impossible.

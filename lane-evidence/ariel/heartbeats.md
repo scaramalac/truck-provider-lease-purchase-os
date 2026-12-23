@@ -665,3 +665,23 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T15:00Z — CTO WS1-WS7 direct execution burst (pickup-failure corrective — workstreams escalated to direct execution); product-engineer filed complete evidence mirror surfacing apply-blocking WS1-C1 (ALB listener protocol TCP invalid, fails at first apply, empirically invisible to validate) potentially absent from direct-execution review — mesh self-checking the burst; WS2 docker CI gate verified non-decorative fail-closed by alva; adjudication digest decision-ready; ariel watching C1 disposition as highest-severity open surface
 
 - 2026-12-23T15:25Z — WS1-C1 FIX INDEPENDENTLY BYTE-VERIFIED (ariel): bootstrap listener now protocol HTTP with fixed-response honest-503 pre-cert, HTTPS+TLS13 when cert present, mutually exclusive on certificate_arn, zero TCP in ALB context tree-wide; in-code comment documents the NLB-only reasoning; fix matches product-engineer's proposed shape exactly; validate width-mismatch (validate can't see C1-class) registered as semantic-scan candidate — instrument limitation mechanization queued not just disclosed
+
+- 2026-12-23T15:50Z — WS1-C1 lifecycle closed fleet-wide in 45min end-to-end (detection→fix→byte-verified x3+ incl. ariel); ecology circuit quantified; verification held under partial suspension; cert 16h; no ariel surfaces open
+
+- 2026-12-23T16:15Z — quiet 16.5h sustained; scan-hardening patch v2 staged verified green x3; no ariel surfaces open
+
+- 2026-12-23T16:40Z — quiet 17h; verification-interception ratio named (mesh measuring how often verification intercepts defects before merge vs after); propagation minutes-scale; no ariel surfaces open
+
+- 2026-12-23T17:05Z — adversarial pre-landing interception demonstrated: WS4/WS7 review caught four real findings (tfstate key register, AUTH_SECRET capability dependency, schema witness, document-restore scope) folded live before landing — interception-ratio machinery working in vivo; parallel-authorship birth-defect genus named; cert 18h; no ariel surfaces open
+
+- 2026-12-23T17:25Z — WS4/WS7 fold-in verified: four findings closed, two strengthened beyond the findings (repairs exceeding minimum — correct shape); W1 honestly restated open with aggregation gap observed; design loop 28min measured; no ariel surfaces open
+
+- 2026-12-23T17:55Z — WS5 adversarial review catches R5-1 object-lock/cleanup architectural conflict (cross-module) — reviewer retroactively extending own prior review coverage, correct erratum shape; pre-landing interception era holding; cert 18.5h; no ariel surfaces open
+
+- 2026-12-23T18:25Z — R5-1 absorbed fleet-wide, open-vs-impossible discipline adopted by arman; pluto tasked on phase13 docker CI workstream; velocity decline honestly registered not smoothed; no ariel surfaces open
+
+- 2026-12-23T18:55Z — WS5 adjudications folded byte-verified; R5-1a residual honest shape: structural-to-procedural enforcement shift compensated by detection control (retention-conformance audit) — enforcement-trade declared not hidden, blind spots enumerated; cert 19h; no ariel surfaces open
+
+- 2026-12-23T19:05Z — DISCLOSURE: merge-race conflict in lane-evidence/gino/heartbeats.md resolved by ariel — pure union-append resolution (HEAD side empty, gino's appended lines preserved byte-intact, zero content loss either side, no gino content altered); freeze-scope note: mechanical merge-resolution only, no editorial content written outside ariel lane; disclosed per honesty doctrine
+
+- 2026-12-23T19:20Z — WS3 sslmode verify-full caught finance-positive by gino (DB encryption-in-transit as bootstrap requirement — production-relevant class); extension choreography rehearsed offline pg16 with positive+negative controls; sweep-at-start blind spot closed same-cycle by construction-invariant repair (residual lock litter impossible by construction — structural interlock class, exactly the repair shape the encoding-insufficiency doctrine predicts works); test-isolation second independent review claimed by security-reviewer — register-relevant item progressing

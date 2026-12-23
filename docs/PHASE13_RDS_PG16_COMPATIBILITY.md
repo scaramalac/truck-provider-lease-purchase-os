@@ -32,3 +32,13 @@ Single-AZ db.t4g.micro at pilot per owner budget directive. No replication roles
 ## Verdict
 
 No migration-chain changes required for RDS PostgreSQL 16. The chain is RDS-compatible as written, contingent on the bootstrap extension-creation step. Residual risk is confined to provider-validated items that cannot be checked offline — registered honestly, not papered.
+
+## Addendum 2026-12-23 — R3-1/R3-2 adversarial findings folded (product-engineer review)
+
+**R3-1 — sslmode encryption-vs-authentication distinction: ACCEPTED, bootstrap requirement named explicitly.** `rds.force_ssl=1` guarantees the server requires TLS but says nothing about whether the client authenticates the server. node-postgres with bare `ssl: true` or `sslmode=require` encrypts but does NOT verify the certificate chain — vulnerable to active MITM despite being "SSL". **Bootstrap requirement (now explicit, no longer deferred): all database connections — runtime lanes AND migration lane — must use `sslmode=verify-full` with the RDS CA bundle distributed to the task/container image.** For a system whose database carries ledger writes, encryption-without-authentication is not an acceptable default. ECS task definitions must mount or bake the RDS CA bundle; the secret/env wiring documentation must name verify-full explicitly at implementation time.
+
+**R3-2 — extension pre-existence choreography: REHEARSED offline against local pg16, decisive.** Executed 2026-12-23, synthetic scratch database:
+- positive path: extensions pre-created by superuser; non-superuser migration owner then runs the chain's exact statements (`create extension if not exists pgcrypto/citext/btree_gist`) — all three no-op cleanly with NOTICE, exit 0. **The IF NOT EXISTS short-circuit fires before the privilege check on pg16.**
+- negative control: same non-superuser role creating a non-pre-existing extension (`pg_stat_statements`) correctly fails `permission denied` — the privilege wall is real and the positive result is not vacuous.
+- chain hygiene verified: migration 0001 uses `create extension if not exists` for all three extensions — no bare CREATE EXTENSION anywhere in the 244-migration chain.
+Residual honesty: pg16 minor-version behavior on RDS-managed instances can differ in principle; the offline rehearsal settles the semantics for the versions we control, and the first production migration execution remains the provider-validated confirmation — but it is now a confirmation, not a discovery venue.

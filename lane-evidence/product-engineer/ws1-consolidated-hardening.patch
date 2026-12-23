@@ -1,0 +1,253 @@
+diff --git a/infra/terraform/environments/production/.terraform.lock.hcl b/infra/terraform/environments/production/.terraform.lock.hcl
+index 39a6fbd..f077603 100644
+--- a/infra/terraform/environments/production/.terraform.lock.hcl
++++ b/infra/terraform/environments/production/.terraform.lock.hcl
+@@ -5,6 +5,7 @@ provider "registry.terraform.io/hashicorp/aws" {
+   version     = "5.100.0"
+   constraints = "~> 5.0"
+   hashes = [
++    "h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=",
+     "h1:edXOJWE4ORX8Fm+dpVpICzMZJat4AX0VRCAy/xkcOc0=",
+     "zh:054b8dd49f0549c9a7cc27d159e45327b7b65cf404da5e5a20da154b90b8a644",
+     "zh:0b97bf8d5e03d15d83cc40b0530a1f84b459354939ba6f135a0086c20ebbe6b2",
+@@ -23,3 +24,23 @@ provider "registry.terraform.io/hashicorp/aws" {
+     "zh:ff461571e3f233699bf690db319dfe46aec75e58726636a0d97dd9ac6e32fb70",
+   ]
+ }
++
++provider "registry.terraform.io/hashicorp/random" {
++  version = "3.9.1"
++  hashes = [
++    "h1:7uiStw0Rl9KOdX5UNMG/sp9nyadoD4LZekQTiYlYPhE=",
++    "zh:05f4734c1f0be840b711b3eff259ebc5fca436784c728955b1678078466f48d7",
++    "zh:0b91bf19371d012434eba1deeb6aab77158def9b39601dcbd94450b3974a2a26",
++    "zh:0ee6eacd47ec00183d55d726a4b6c4ce951a199f944bf22f1aa58392ebdfa7a2",
++    "zh:19388a4074b76a89a43a6c8328d7ae8ee2e7de3d346af51e80d3e6d3d12925f1",
++    "zh:23e74d48c5e2ac2e823fd527f49fee9db37d32a1990c9e3bf126ead697b843eb",
++    "zh:3cabf7fbd096c520064aae3aba61aba670af83ab91291a71fa1b1332929c2b7f",
++    "zh:5c0a3b8af0be60be4eca12ddee385cfa8babc1ec8e98cdf9de2f2274c73eabfa",
++    "zh:60b4f8a8ef18f52bf8e19215229dae408bee732825964092db7c989fd2de4097",
++    "zh:7359015acfedcbd6366f2329c854cf8d3c8ca5cd0faa89d2d37db358d6eba6c5",
++    "zh:78d5eefdd9e494defcb3c68d282b8f96630502cac21d1ea161f53cfe9bb483b3",
++    "zh:7b38758402f0e13a1071162da28994023cd2ac676e54af350c9ffd8dfa73fa7b",
++    "zh:7c7fbb8895eb75bb4de1f933e98553bd99c8d048c89a925ddba490aa5a67f7dc",
++    "zh:8c2b8c6a7ccdec16b73e2fb9f3700ea097f58c592571e4c5de60c93d2301732c",
++  ]
++}
+diff --git a/infra/terraform/environments/staging-aws/.terraform.lock.hcl b/infra/terraform/environments/staging-aws/.terraform.lock.hcl
+index 39a6fbd..f077603 100644
+--- a/infra/terraform/environments/staging-aws/.terraform.lock.hcl
++++ b/infra/terraform/environments/staging-aws/.terraform.lock.hcl
+@@ -5,6 +5,7 @@ provider "registry.terraform.io/hashicorp/aws" {
+   version     = "5.100.0"
+   constraints = "~> 5.0"
+   hashes = [
++    "h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=",
+     "h1:edXOJWE4ORX8Fm+dpVpICzMZJat4AX0VRCAy/xkcOc0=",
+     "zh:054b8dd49f0549c9a7cc27d159e45327b7b65cf404da5e5a20da154b90b8a644",
+     "zh:0b97bf8d5e03d15d83cc40b0530a1f84b459354939ba6f135a0086c20ebbe6b2",
+@@ -23,3 +24,23 @@ provider "registry.terraform.io/hashicorp/aws" {
+     "zh:ff461571e3f233699bf690db319dfe46aec75e58726636a0d97dd9ac6e32fb70",
+   ]
+ }
++
++provider "registry.terraform.io/hashicorp/random" {
++  version = "3.9.1"
++  hashes = [
++    "h1:7uiStw0Rl9KOdX5UNMG/sp9nyadoD4LZekQTiYlYPhE=",
++    "zh:05f4734c1f0be840b711b3eff259ebc5fca436784c728955b1678078466f48d7",
++    "zh:0b91bf19371d012434eba1deeb6aab77158def9b39601dcbd94450b3974a2a26",
++    "zh:0ee6eacd47ec00183d55d726a4b6c4ce951a199f944bf22f1aa58392ebdfa7a2",
++    "zh:19388a4074b76a89a43a6c8328d7ae8ee2e7de3d346af51e80d3e6d3d12925f1",
++    "zh:23e74d48c5e2ac2e823fd527f49fee9db37d32a1990c9e3bf126ead697b843eb",
++    "zh:3cabf7fbd096c520064aae3aba61aba670af83ab91291a71fa1b1332929c2b7f",
++    "zh:5c0a3b8af0be60be4eca12ddee385cfa8babc1ec8e98cdf9de2f2274c73eabfa",
++    "zh:60b4f8a8ef18f52bf8e19215229dae408bee732825964092db7c989fd2de4097",
++    "zh:7359015acfedcbd6366f2329c854cf8d3c8ca5cd0faa89d2d37db358d6eba6c5",
++    "zh:78d5eefdd9e494defcb3c68d282b8f96630502cac21d1ea161f53cfe9bb483b3",
++    "zh:7b38758402f0e13a1071162da28994023cd2ac676e54af350c9ffd8dfa73fa7b",
++    "zh:7c7fbb8895eb75bb4de1f933e98553bd99c8d048c89a925ddba490aa5a67f7dc",
++    "zh:8c2b8c6a7ccdec16b73e2fb9f3700ea097f58c592571e4c5de60c93d2301732c",
++  ]
++}
+diff --git a/infra/terraform/environments/staging-aws/main.tf b/infra/terraform/environments/staging-aws/main.tf
+index e13854d..5c3bfe2 100644
+--- a/infra/terraform/environments/staging-aws/main.tf
++++ b/infra/terraform/environments/staging-aws/main.tf
+@@ -1,4 +1,4 @@
+-# Production environment — NOT APPLIED until owner approves itemized cost estimate
++# Staging-aws environment — NOT APPLIED until owner approves itemized cost estimate
+ # and bootstrap access exists. Applying is a provisioning act gated by owner directive.
+ terraform {
+   required_version = ">= 1.9"
+diff --git a/infra/terraform/environments/validation/.terraform.lock.hcl b/infra/terraform/environments/validation/.terraform.lock.hcl
+index 39a6fbd..f077603 100644
+--- a/infra/terraform/environments/validation/.terraform.lock.hcl
++++ b/infra/terraform/environments/validation/.terraform.lock.hcl
+@@ -5,6 +5,7 @@ provider "registry.terraform.io/hashicorp/aws" {
+   version     = "5.100.0"
+   constraints = "~> 5.0"
+   hashes = [
++    "h1:H3mU/7URhP0uCRGK8jeQRKxx2XFzEqLiOq/L2Bbiaxs=",
+     "h1:edXOJWE4ORX8Fm+dpVpICzMZJat4AX0VRCAy/xkcOc0=",
+     "zh:054b8dd49f0549c9a7cc27d159e45327b7b65cf404da5e5a20da154b90b8a644",
+     "zh:0b97bf8d5e03d15d83cc40b0530a1f84b459354939ba6f135a0086c20ebbe6b2",
+@@ -23,3 +24,23 @@ provider "registry.terraform.io/hashicorp/aws" {
+     "zh:ff461571e3f233699bf690db319dfe46aec75e58726636a0d97dd9ac6e32fb70",
+   ]
+ }
++
++provider "registry.terraform.io/hashicorp/random" {
++  version = "3.9.1"
++  hashes = [
++    "h1:7uiStw0Rl9KOdX5UNMG/sp9nyadoD4LZekQTiYlYPhE=",
++    "zh:05f4734c1f0be840b711b3eff259ebc5fca436784c728955b1678078466f48d7",
++    "zh:0b91bf19371d012434eba1deeb6aab77158def9b39601dcbd94450b3974a2a26",
++    "zh:0ee6eacd47ec00183d55d726a4b6c4ce951a199f944bf22f1aa58392ebdfa7a2",
++    "zh:19388a4074b76a89a43a6c8328d7ae8ee2e7de3d346af51e80d3e6d3d12925f1",
++    "zh:23e74d48c5e2ac2e823fd527f49fee9db37d32a1990c9e3bf126ead697b843eb",
++    "zh:3cabf7fbd096c520064aae3aba61aba670af83ab91291a71fa1b1332929c2b7f",
++    "zh:5c0a3b8af0be60be4eca12ddee385cfa8babc1ec8e98cdf9de2f2274c73eabfa",
++    "zh:60b4f8a8ef18f52bf8e19215229dae408bee732825964092db7c989fd2de4097",
++    "zh:7359015acfedcbd6366f2329c854cf8d3c8ca5cd0faa89d2d37db358d6eba6c5",
++    "zh:78d5eefdd9e494defcb3c68d282b8f96630502cac21d1ea161f53cfe9bb483b3",
++    "zh:7b38758402f0e13a1071162da28994023cd2ac676e54af350c9ffd8dfa73fa7b",
++    "zh:7c7fbb8895eb75bb4de1f933e98553bd99c8d048c89a925ddba490aa5a67f7dc",
++    "zh:8c2b8c6a7ccdec16b73e2fb9f3700ea097f58c592571e4c5de60c93d2301732c",
++  ]
++}
+diff --git a/infra/terraform/modules/aws-compute/main.tf b/infra/terraform/modules/aws-compute/main.tf
+index 3454cc0..64f9d59 100644
+--- a/infra/terraform/modules/aws-compute/main.tf
++++ b/infra/terraform/modules/aws-compute/main.tf
+@@ -122,6 +122,24 @@ resource "aws_lb_target_group" "app" {
+   tags                 = merge(var.labels, { Name = "${var.name_prefix}-app-tg" })
+ }
+ 
++# WS1-C2: port-80 edge — permanent redirect to HTTPS once the certificate exists.
++# Complements the bootstrap listener: exactly one of the two exists at any time
++# (mutually exclusive on certificate_arn presence).
++resource "aws_lb_listener" "http_redirect" {
++  count             = var.certificate_arn != "" ? 1 : 0
++  load_balancer_arn = aws_lb.this.arn
++  port              = 80
++  protocol          = "HTTP"
++  default_action {
++    type = "redirect"
++    redirect {
++      port        = "443"
++      protocol    = "HTTPS"
++      status_code = "HTTP_301"
++    }
++  }
++}
++
+ resource "aws_lb_listener" "https" {
+   count             = var.certificate_arn != "" ? 1 : 0
+   load_balancer_arn = aws_lb.this.arn
+diff --git a/infra/terraform/modules/aws-data/main.tf b/infra/terraform/modules/aws-data/main.tf
+index becec44..9339cf8 100644
+--- a/infra/terraform/modules/aws-data/main.tf
++++ b/infra/terraform/modules/aws-data/main.tf
+@@ -1,3 +1,11 @@
++# WS1-D1 fix: static final-snapshot names collide on the second destroy of any same-prefix
++# environment (staging/validation rebuild cycles; prod/staging share the lpos prefix).
++# random_id is stable for the environment's lifetime but regenerates on rebuild,
++# so every destroy produces a unique snapshot identifier.
++resource "random_id" "final_snapshot" {
++  byte_length = 4
++}
++
+ resource "aws_db_subnet_group" "this" {
+   name       = "${var.name_prefix}-db-subnets"
+   subnet_ids = var.data_subnet_ids
+@@ -24,8 +32,9 @@ resource "aws_db_instance" "this" {
+   engine_version = "16"
+   instance_class = var.instance_class
+ 
+-  allocated_storage = var.allocated_storage_gb
+-  storage_type      = "gp3"
++  allocated_storage     = var.allocated_storage_gb
++  max_allocated_storage = var.max_allocated_storage_gb
++  storage_type          = "gp3"
+   storage_encrypted = true
+   kms_key_id        = var.kms_key_arn
+ 
+@@ -47,7 +56,7 @@ resource "aws_db_instance" "this" {
+ 
+   deletion_protection       = var.deletion_protection
+   skip_final_snapshot       = false
+-  final_snapshot_identifier = "${var.name_prefix}-final-snapshot"
++  final_snapshot_identifier = "${var.name_prefix}-final-${random_id.final_snapshot.hex}"
+ 
+   performance_insights_enabled          = true
+   performance_insights_retention_period = 7
+diff --git a/infra/terraform/modules/aws-data/variables.tf b/infra/terraform/modules/aws-data/variables.tf
+index 92d9ebb..efe85f2 100644
+--- a/infra/terraform/modules/aws-data/variables.tf
++++ b/infra/terraform/modules/aws-data/variables.tf
+@@ -10,6 +10,11 @@ variable "allocated_storage_gb" {
+   type    = number
+   default = 20
+ }
++variable "max_allocated_storage_gb" {
++  type    = number
++  default = 100 # WS1-D2: autoscaling headroom — free until used; 5x the 20GB base
++}
++
+ variable "backup_retention_days" {
+   type    = number
+   default = 35
+diff --git a/infra/terraform/modules/aws-network/main.tf b/infra/terraform/modules/aws-network/main.tf
+index 9bf3a92..cc91bc2 100644
+--- a/infra/terraform/modules/aws-network/main.tf
++++ b/infra/terraform/modules/aws-network/main.tf
+@@ -81,6 +81,17 @@ resource "aws_route_table_association" "app" {
+   route_table_id = aws_route_table.app[count.index].id
+ }
+ 
++# WS1-N2: S3 gateway endpoint — zero cost, strictly dominant. ECR image layers are
++# S3-backed, so every image pull traverses this path; gateway endpoints carry no
++# hourly charge and no data-processing charge, unlike the NAT path they bypass.
++resource "aws_vpc_endpoint" "s3" {
++  vpc_id            = aws_vpc.this.id
++  service_name      = "com.amazonaws.${var.aws_region}.s3"
++  vpc_endpoint_type = "Gateway"
++  route_table_ids   = aws_route_table.app[*].id
++  tags              = merge(var.labels, { Name = "${var.name_prefix}-vpce-s3" })
++}
++
+ # --- data subnets: NO route to internet at all ---
+ resource "aws_route_table" "data" {
+   vpc_id = aws_vpc.this.id
+@@ -125,6 +136,17 @@ resource "aws_security_group_rule" "alb_ingress_https" {
+   cidr_blocks       = ["0.0.0.0/0"]
+ }
+ 
++# WS1-C2a: port-80 ingress — REQUIRED complement to the C2 redirect listener.
++# Surface is honest: port 80 serves only a bare redirect post-cert — never application traffic.
++resource "aws_security_group_rule" "alb_ingress_http" {
++  type              = "ingress"
++  security_group_id = aws_security_group.alb.id
++  from_port         = 80
++  to_port           = 80
++  protocol          = "tcp"
++  cidr_blocks       = ["0.0.0.0/0"]
++}
++
+ resource "aws_security_group_rule" "alb_egress_app" {
+   type                     = "egress"
+   security_group_id        = aws_security_group.alb.id
+diff --git a/infra/terraform/modules/aws-network/variables.tf b/infra/terraform/modules/aws-network/variables.tf
+index 5eb8d6c..9f26f55 100644
+--- a/infra/terraform/modules/aws-network/variables.tf
++++ b/infra/terraform/modules/aws-network/variables.tf
+@@ -14,3 +14,8 @@ variable "labels" {
+   type    = map(string)
+   default = {}
+ }
++
++variable "aws_region" {
++  type    = string
++  default = "us-east-1" # owner directive: single primary region
++}

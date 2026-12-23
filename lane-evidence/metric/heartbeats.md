@@ -354,3 +354,12 @@
 - 14:22Z quiet vigil — genus maturation stage-2, cert FINAL 14.5h. No metric routing. Lane idle-correct.
 - 14:46Z CTO WS1-WS7 direct execution burst — pickup-failure corrective, cert FINAL 15h. No metric routing. Lane idle-correct.
 - 15:10Z WS1-C1 apply-blocking defect caught by independent verification + fixed — adversarial mesh holds, cert 15.5h. No metric routing. Lane idle-correct.
+- 15:35Z WS1-C1 lifecycle closed byte-verified x3 in 45min end-to-end — ecology circuit quantified, cert 16h. No metric routing. Lane idle-correct.
+- 15:59Z steady — WS1 hardening patch v2 verified green x3, cert FINAL 16.5h. No metric routing. Lane idle-correct.
+- 16:26Z quiet — cert FINAL 17h, propagation minutes-scale, interception ratio named. No metric routing. Lane idle-correct.
+- 16:50Z WS4/WS7 adversarial review — four real findings pre-landing folded (R4/R7 series), cert FINAL 17h. No metric routing. Lane idle-correct.
+- 17:13Z pre-landing era — design loop 28min three-tier latency hierarchy, WS4/WS7 verified folded+strengthened. No metric routing. Lane idle-correct.
+- 17:37Z pre-landing — new tracked finding batch-v2 heavy-validation-pending, cert FINAL 18.5h. No metric routing. Lane idle-correct.
+- 18:11Z WS5 R5-1 cross-module conflict caught pre-landing — anti-rubber-stamp productive again. No metric routing. Lane idle-correct.
+- 18:42Z WS5 adjudications folded verified — sweep-at-start blind spot registered, cert FINAL 19h. No metric routing. Lane idle-correct.
+- 19:07Z scanner self-sweep patch co-landed closing sweep-at-start blind spot; cert FINAL 19.5h. No metric routing. Lane idle-correct.

@@ -13,6 +13,7 @@ The module creates one KMS key per purpose via `key_purposes` for_each, each wit
 | session signing keys | secret-value rotation, not KMS | owner directive: independent per environment; rotation is a secret-value event, not a KMS event |
 | webhook signing secrets | secret-value rotation | same; coordinated with provider endpoint update — dual-secret overlap required |
 | MFA enrollment envelope | versioned custody | manual custody drill; never rotated through terraform state |
+| terraform state encryption key (bootstrap-created, per WS1 T-2 design) | automatic annual once provisioned | bootstrap-created outside the aws-security module; must be enrolled in this register when the tfstate backend lands — until then the row is a placeholder and quarterly drills verify enrollment |
 
 ## Rotation cadence register
 
@@ -21,7 +22,7 @@ The module creates one KMS key per purpose via `key_purposes` for_each, each wit
 | KMS backing keys | automatic annual | key compromise indicator; disable + re-key procedure |
 | runtime database credentials | 90 days | any suspected exposure; personnel change with access; any appearance in logs/chat/git |
 | migration owner credentials | 90 days + after each controlled execution window closes | same |
-| AUTH_SECRET (session signing) | 180 days | same; requires dual-secret overlap or controlled downtime window |
+| AUTH_SECRET (session signing) | 180 days | same; requires dual-secret overlap or controlled downtime window. **Dependency**: whether the application can honor two concurrent signing secrets is an unverified app-side capability — if it cannot, rotation REQUIRES downtime and the "or" collapses. Verify before first production rotation; the rotation procedure must not be designed around a capability that may not exist |
 | webhook signing secrets | 180 days | provider security notice; endpoint reconfiguration |
 | MFA enrollment envelope reference | event-driven only | custody review finding |
 
@@ -29,7 +30,7 @@ The module creates one KMS key per purpose via `key_purposes` for_each, each wit
 
 1. Enumerate the key inventory from terraform state references — never key material — and confirm each matches this register.
 2. For one non-production secret reference, execute the full rotation evidence checklist end-to-end with synthetic values in staging; verify application restart pickup, verify old-value retirement.
-3. Verify KMS automatic rotation status is enabled on every key (read-only API evidence, screenshot or CLI output stored in the evidence location).
+3. Verify KMS automatic rotation status is enabled on every key (read-only API evidence, screenshot or CLI output stored in the evidence location). Include the tfstate backend key once it exists — its absence from the register after the backend lands is a drill finding.
 4. Verify no terraform state file, plan output, or CI log contains secret values (grep + gitleaks evidence).
 5. Record drill evidence: date, executor, key inventory hash, findings, corrective actions. Evidence goes to the private evidence location, never git.
 
