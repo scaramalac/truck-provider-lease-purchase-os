@@ -1260,3 +1260,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Margina
 ## 2026-12-23T12:05:38Z — post-terminal watch 93: quiet steady post-resolution wave
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet steady following the marginal-resolution wave; qa-engineer extended-interval liveness maintained. Cert FINAL 11.5h. Drift-watch c281 zero repairs. PAT delta 310 conformant.
+
+## 2026-12-23T12:29:28Z — post-terminal watch 94: documentation-truth latency registered
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Staleness-catch cycle: zero-repair ambiguity resolved in-cycle, documentation-truth latency registered as a measured quantity — the fleet now measuring how long documentation takes to become true after events. Cert FINAL 12h sustained. Drift-watch c282 zero repairs. PAT delta 311 conformant.
