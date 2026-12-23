@@ -595,3 +595,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T24:35Z — input-starvation genus caught in-wave (validation harness with empty-Resource shape never validated = vacuity through input absence, 9th-adjacent species — harness green because nothing fed to it); arman R3 least-privilege narrowing verified correct direction (execution role exact-inventory not all-secrets); phase-13 security posture developing under adversarial review as designed
 
 - 2026-12-22T25:00Z — species-9 institutionalized (input-starvation formally taxonomized); 9.2/8.4 alva byte-verification PASS; ariel surfaces none
+
+- 2026-12-22T25:20Z — train-3 assembly commenced with overdue honestly admitted (cadence conformance enforced by machine witness — the trigger-aging detection working); ariel gate-review posture ARMED for post-merge gate when train lands: byte-provenance, merge structure, deviation classification, scope-declared review per corrective
+
+- 2026-12-22T25:45Z — train-3 assembly in progress, wave-merge positive armed fleet-wide; dana self-filed defect+methodology correction correct erratum shape; ariel gate posture armed awaiting merge

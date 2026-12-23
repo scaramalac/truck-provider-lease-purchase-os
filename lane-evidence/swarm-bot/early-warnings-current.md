@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-23T01:16:27.713Z)
+# SWARM BOT early warnings — current (2026-12-23T01:42:24.764Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-23T00:54:25.000Z |
-| critical | noe | dead | 7h 6m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
-| critical | pluto | dead | 5h 53m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-23T00:54:24.000Z |
-| critical | security-reviewer | dead | 5h 53m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-23T00:54:24.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-23T01:21:28.000Z |
+| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-23T01:21:48.000Z |
+| warning | cto | idle | 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T01:13:34.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-23T01:21:45.000Z |
+| critical | noe | dead | 7h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-22T18:09:50.000Z |
+| critical | pluto | dead | 6h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-22T19:22:46.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-23T01:22:03.000Z |
+| critical | security-reviewer | dead | 6h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-22T19:22:46.000Z |
 | critical | transport-primary | no-signal | 5d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
