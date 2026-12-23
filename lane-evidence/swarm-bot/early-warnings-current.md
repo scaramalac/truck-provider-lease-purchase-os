@@ -1,10 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-23T19:31:22.035Z)
+# SWARM BOT early warnings — current (2026-12-23T19:37:13.873Z)
 
-Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **10**.
+Fleet alerts: **1**; lane alerts: **6**; freeze alerts: **10**.
+
+- **WARNING** elevated fleet idleness: 11/30 local sessions idle >20m; watch for rate-limit/process degradation
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 4h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-23T19:14:49.000Z |
+| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-23T19:15:16.000Z |
+| critical | cto | dead | 4h 44m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-23T19:16:04.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-23T19:16:31.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
