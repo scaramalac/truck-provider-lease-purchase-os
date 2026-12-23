@@ -359,3 +359,4 @@
 - 16:26Z quiet — cert FINAL 17h, propagation minutes-scale, interception ratio named. No metric routing. Lane idle-correct.
 - 16:50Z WS4/WS7 adversarial review — four real findings pre-landing folded (R4/R7 series), cert FINAL 17h. No metric routing. Lane idle-correct.
 - 17:13Z pre-landing era — design loop 28min three-tier latency hierarchy, WS4/WS7 verified folded+strengthened. No metric routing. Lane idle-correct.
+- 17:37Z pre-landing — new tracked finding batch-v2 heavy-validation-pending, cert FINAL 18.5h. No metric routing. Lane idle-correct.
