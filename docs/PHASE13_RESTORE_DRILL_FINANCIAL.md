@@ -9,7 +9,7 @@ Prerequisite: staging environment or an isolated scratch database — never dril
 1. **Select restore point**: pick a timestamp within the PITR window (35 days per aws-data module). Record the exact timestamp as drill evidence.
 2. **Restore to isolated instance**: provider-native PITR restore to a NEW instance/instance-class-equal scratch database. Never restore in place over a serving database.
 3. **Time the restore**: measure wall-clock from restore initiation to database-available. This is the RTO evidence — must be under 4h. At pilot scale (db.t4g.micro, small data) expect well under 1h; if it approaches 4h, that is a finding.
-4. **Schema verification**: apply the migration-chain checksum comparison — the restored schema must match the expected migration head. Count public tables (witness value at writing: 195) and verify migration metadata.
+4. **Schema verification**: apply the migration-chain checksum comparison — the restored schema must match the expected migration head. Verify migration metadata, and count public tables against a value **recomputed at drill time** from the migration chain (e.g. apply to scratch and count, or query migration metadata) — never against a constant. (Witness value at writing: 195 public tables; constants drift as migrations land, so the constant is evidence of the procedure's starting point only, never the pass criterion.)
 5. **Financial reconciliation binding** (the core financial-integrity control): run the double-entry ledger integrity checks against the restored data:
    - every ledger transaction balances (debits = credits)
    - escrow principal + interest balances reconcile per account
@@ -23,6 +23,10 @@ Prerequisite: staging environment or an isolated scratch database — never dril
 ## RPO verification (continuous, not just drills)
 
 PITR RPO 5min is a configuration property (backup retention + transaction log archiving), verified monthly by checking the latest restorable time is within 5 minutes of the drill time. A gap larger than 5 minutes is a provider-side failure — escalate same-day.
+
+## Scope boundary (stated, not silent)
+
+This drill is database-only. Document-object restoration (the S3 object layer holding legal-evidence documents) is a **separate drill** with its own forced-RLS and object-lock interaction, to be designed when the WS5 storage adapter lands. A database restore without the documents layer is half the evidence story for a legal-evidence product — financial reconciliation can pass while legal artifacts are unverifiable. The monthly cadence is not complete until both drills exist and run.
 
 ## Fail-closed rules
 
