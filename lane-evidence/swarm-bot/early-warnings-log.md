@@ -2446,3 +2446,13 @@
 - WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-23T14:02:40.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-23T14:02:37.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-23T14:31:42.204Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-23T14:08:40.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
