@@ -589,3 +589,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-22T23:15Z — quiet convergent verification; c249 defect machine-confirmed open by arman independently (defects tracked open until closed, never aged-out); ariel surfaces none
 
 - 2026-12-22T23:40Z — first fully-observed calm cycle, anti-theater control passes (quiet observed at full fidelity is health measured not absence-of-monitoring); ariel surfaces none
+
+- 2026-12-22T24:10Z — gitleaks triage spot-check grade verification: private-key finding (highest-severity class) independently confirmed NON-FUNCTIONAL — deliberate truncated control fixture at scrub-inventory-scan.ts:652, 15-char fragment vs 800+ for real PKCS1, scanner positive-control working as designed; triage honesty-shape correct ('no findings survive triage' not 'proof of negative' — epistemically exact); generic-api-key class plausible-per-context not exhaustively reverified — spot-check grade honestly scoped
