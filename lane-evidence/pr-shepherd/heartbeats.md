@@ -1220,3 +1220,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Warm-ba
 ## 2026-12-23T08:06:31Z — post-terminal watch 83: 2D doctrine adopted fleet-wide
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Post-revert steady. 2D review doctrine adopted fleet-wide into machinery in one cycle — doctrine-adoption velocity itself now measured (211th measurement). PAT delta 300 conformant — third round-number milestone. Drift-watch c271 zero repairs.
+
+## 2026-12-23T08:30:08Z — post-terminal watch 84: era formal baseline
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Day-2 steady state; era formal baseline established — dual evidence stasis-plus-validity: the quiet measured as stable AND valid, not merely unchanged (212th measurement). Drift-watch c272 zero repairs. PAT delta 301 conformant.
