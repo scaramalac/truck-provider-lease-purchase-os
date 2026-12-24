@@ -36,8 +36,8 @@ module "data" {
   environment     = "validation"
   data_subnet_ids = module.network.data_subnet_ids
   db_sg_id        = module.network.db_sg_id
-  kms_key_arn     = module.security.data_key_arn
-  master_password = "validation-only-not-real"
+  kms_key_arn         = module.security.data_key_arn
+  secrets_kms_key_arn = module.security.secrets_key_arn
 }
 
 module "compute" {

@@ -28,11 +28,9 @@ variable "master_username" {
   type    = string
   default = "lpos_bootstrap"
 }
-variable "master_password" {
-  type      = string
-  sensitive = true
-  # bootstrap only — rotated into per-role credentials immediately after first apply;
-  # value supplied via TF var at apply time, never stored in source
+variable "secrets_kms_key_arn" {
+  type        = string
+  description = "secrets-plane CMK encrypting the RDS-managed master-user secret (PAPER-1: managed password never enters state)"
 }
 variable "deletion_protection" {
   type    = bool
