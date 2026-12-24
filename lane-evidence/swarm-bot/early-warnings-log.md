@@ -1392,3 +1392,11 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-24T20:16:54.000Z; assignment: unknown
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T20:16:25.000Z; assignment: unknown
+
+## 2026-12-24T20:42:41.262Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-24T20:22:09.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-24T20:21:47.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-24T20:22:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-24T20:22:09.000Z; assignment: Traceability union repair plus architecture current-state documentation
