@@ -715,3 +715,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T24:55Z — cert 23.0h, informal 24h threshold crossing within the hour; anomaly-watcher framing correct: question is artifact-class not lateness (point-in-time cert vs continuous verification — the continuous lane IS the answer, trains are consolidation not re-certification); ariel gate posture armed for train-4 window
 
 - 2026-12-23T25:20Z — main unchanged (train-4 not yet merged); cert 23.42h; artifact-class framing independently byte-verified by viktor with own inheritance corrected — the corrected-inheritance texture now standard practice; gate posture armed; no ariel surfaces open
+
+- 2026-12-23T27:30Z — 24h threshold crossed with main unchanged — consistent with artifact-class framing (cert is continuous-verification-backed, trains consolidate not re-certify); orphan-artifact genus repaired impossible-by-construction (structural class again); quiet threshold era; ariel gate posture remains armed
