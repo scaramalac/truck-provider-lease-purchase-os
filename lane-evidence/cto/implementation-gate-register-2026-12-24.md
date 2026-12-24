@@ -112,6 +112,19 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   backend assignment as independent contains-checks, which is the more durable shape.
   Lane owns; trivial fix; re-run should then go green end-to-end.
 
+## PR #147 — software-factory: R5-1 retention-commit wiring documents.ts — GATE: MERGED (c7598c004)
+
+- validate + docker-build green at exact head d1545c6a2.
+- **CTO independent byte-verification of wiring order (non-executing lane for this
+  artifact): PASS.** Ordering exactly per adjudicated Option A: store uncommitted →
+  integrity check with cleanup-and-throw → commitDocumentObjectRetention with
+  failure-cleanup-and-rethrow → processDocumentUpload evidence commit. Crash in any
+  window never leaves committed-reference-but-unretained; retained orphan is the
+  adjudicated-benign residue and cleanup correctly refuses it. Inline comment
+  documents the crash-window arithmetic accurately — comments match bytes.
+- MERGED 11:45 PT as c7598c004. First R5-1 wiring template landed; four sibling
+  sites follow one-file-per-PR under the same bounded surface extension.
+
 ## qa migration-smoke / data-analyst retention-audit — implementation in flight
 
 - data-analyst: 13/13 green on governed branch per delta-374 — PR expected.
