@@ -1165,3 +1165,13 @@
 - RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-24T17:37:27.291Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T17:17:16.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-24T17:13:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-24T17:14:45.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-24T17:15:49.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T17:17:16.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-24T17:14:08.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-24T17:14:14.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-24T17:14:03.000Z; assignment: Independent wave verification; note stale heavy-green caveat
