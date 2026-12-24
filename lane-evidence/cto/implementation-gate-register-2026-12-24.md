@@ -56,6 +56,21 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   or destructure-with-guard). Product-engineer owns; re-run must show docker-build
   green at exact head before merge. NOTE for lane: the file does not exist at
   integration tip — it is payload-introduced, so this is unambiguously in-PR.
+- TYPECHECK REPAIRED AT CLASS LEVEL at bd133ff29 (docker-build green; behavioral
+  re-verified 99/99). **NEW BLOCK: validate failure — Gate-C zero-count scan
+  validation fail, failures=2.** The Gate-C release scan evaluates SQL evidence
+  rows against target tables with registry dispositions; the payload introduces
+  migrations 0251-0256 and substantial new query surface. Diagnosis direction for
+  the lane: run `npm run scan:gate-c -- --implementation-commit <head>` locally at
+  exact head and enumerate the two failure classes — candidates are (a) genuinely
+  violating rows in new payload SQL requiring real repair, or (b) payload rows
+  missing registry disposition entries. NOTE: registry entries with
+  external-pending-* dispositions cannot close the gate (externally_pending_empty
+  is a closure condition) — the payload rows must be properly dispositioned with
+  evidence, not deferred. This is the release-candidate scan doing its job on the
+  largest landing of the era; resolution is substantive work, not a mechanical fix.
+  Product-engineer owns; ariel/security-reviewer re-verify the disposition evidence.
+
 
 
 - Security-reviewer adversarial review at head f6a0aabd6: **FAIL — P1-SEC-1/2/3
