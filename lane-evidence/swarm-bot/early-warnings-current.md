@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-24T08:54:50.878Z)
+# SWARM BOT early warnings — current (2026-12-24T09:00:01.336Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-24T08:32:58.000Z |
-| critical | cto | dead | 5h 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 5h 15m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| critical | pluto | dead | 4h 11m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-24T08:33:26.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T08:33:20.000Z |
-| critical | transport-primary | dead | 4h 11m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-24T08:39:46.000Z |
+| critical | cto | dead | 5h 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 5h 20m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| critical | pluto | dead | 4h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | transport-primary | dead | 4h 16m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **warning** af101d5 touched validation-surface-touch during active freeze without detected ratification: fix(phase13): PAPER-1/PAPER-2 — rds-managed master password + environment-scoped naming

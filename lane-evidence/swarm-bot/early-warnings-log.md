@@ -509,3 +509,9 @@
 - WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T08:32:58.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-24T08:33:26.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-24T08:33:20.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T09:00:01.336Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-24T08:39:46.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
