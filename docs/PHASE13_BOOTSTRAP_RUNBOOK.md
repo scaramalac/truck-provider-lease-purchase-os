@@ -35,7 +35,7 @@ module.aws-bootstrap — creates:
 ```
 Verify: `aws iam list-open-id-connect-providers` shows token.actions.githubusercontent.com.
 Record the deploy role ARN — it becomes the GitHub secret AWS_DEPLOY_ROLE_ARN.
-**This is the last step that uses the bootstrap credential.**
+**Steps 3-6 still use the bootstrap credential** (see step 3 ordering repair — deletion is final).
 
 ## Step 3 — core infrastructure apply (~$55-75/mo fixed networking + database)
 
@@ -45,7 +45,7 @@ application-deploy-only (ecr/ecs, zero infrastructure permissions) and terraform
 is a zero-permission placeholder pending least-privilege scoping — neither can apply
 infrastructure. Deleting the bootstrap credential before this step strands the operator
 at exactly this point with no credential capable of executing it. Deletion is therefore
-the FINAL mutating step (step 8), executed only after every apply and verification below
+the FINAL mutating step (step 7), executed only after every apply and verification below
 has completed. Implementing terraform_apply least-privilege scoping is tracked as future
 work; until it lands, bootstrap-credential execution is the designed path, and its
 exposure window is bounded by this runbook completing in one sitting.
