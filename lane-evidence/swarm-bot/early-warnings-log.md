@@ -977,3 +977,8 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-24T14:49:45.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T15:16:28.085Z
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-24T14:54:42.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-24T14:55:05.000Z; assignment: Independent wave verification; note stale heavy-green caveat
