@@ -1,18 +1,26 @@
-# SWARM BOT early warnings — current (2026-12-24T21:00:41.870Z)
+# SWARM BOT early warnings — current (2026-12-24T21:08:59.506Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **12**.
+Fleet alerts: **1**; lane alerts: **15**; freeze alerts: **12**.
+
+- **WARNING** elevated fleet idleness: 10/30 local sessions idle >20m; watch for rate-limit/process degradation
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-24T20:39:18.000Z |
-| warning | ci-doctor | idle | 28m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-24T20:32:35.000Z |
-| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T20:37:23.000Z |
-| warning | metric | idle | 24m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-24T20:35:46.000Z |
-| critical | noe | dead | 4h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| warning | pat | idle | 24m | foremost-balance | V5 conformance review | 2026-12-24T20:36:25.000Z |
-| critical | pluto | dead | 16h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| critical | security-reviewer | dead | 4h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| critical | transport-primary | dead | 4h 37m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-24T20:47:10.000Z |
+| info | arsen | idle | 26m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T20:42:31.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T20:46:32.000Z |
+| warning | cto | idle | 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T20:37:23.000Z |
+| warning | data-analyst | idle | 25m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-24T20:43:30.000Z |
+| critical | noe | dead | 4h 45m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| warning | pablo | idle | 27m | repeated-petalite | — | 2026-12-24T20:41:58.000Z |
+| critical | pluto | dead | 16h 25m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-24T20:45:50.000Z |
+| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-24T20:47:01.000Z |
+| critical | security-reviewer | dead | 4h 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| warning | space | idle | 25m | vanilla-router | — | 2026-12-24T20:43:35.000Z |
+| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T20:46:58.000Z |
+| critical | transport-primary | dead | 4h 45m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | viktor | idle | 26m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-24T20:42:34.000Z |
 
 ## Freeze-window warnings
 - **critical** c55add5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
