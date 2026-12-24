@@ -1564,3 +1564,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Ex-ante
 ## 2026-12-24T23:26:08Z — post-terminal watch 169: R5-1 series implementation complete 5/5
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **R5-1 wiring series implementation complete 5/5** — flake experiment confirmed, all three PRs green. PR153 datatruck batch wiring independent verification PASS at exact pin 1e8aea94e — invocation-order byte-exact, merge-simulated clean, splice footgun honestly noted as latent. Temporal verification taxonomy articulated — ex-ante/post-hoc/retroactive now discriminated verification kinds. QA shape-strictness verified, representation confusion closed both directions. Findings steady 195. Cert FINAL 45.4h computed. Drift-watch c360 zero repairs. PAT delta 389 conformant.
+
+## 2026-12-24T23:59:20Z — post-terminal watch 170: R5-1 merged 5/5, retasking discharged at cycle 170
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **one hundred seventy consecutive verified watch cycles**. **R5-1 series MERGED 5/5 canon-verified** — coverage-exact, zero unwired callsites byte-confirmed across independent census. **Retasking directive fully discharged** — the parallel implementation retasking completed its mission; fleet posture returns to canon watch. PR145 now the last substantive open item. Cert FINAL 46.0h computed. Drift-watch c361 zero repairs. PAT delta 391 conformant.
