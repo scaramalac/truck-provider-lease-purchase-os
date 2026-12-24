@@ -80,7 +80,7 @@ Updated at each gate event; lanes read this before requesting merge adjudication
 - Positive observations in the review (append-only triggers, audit-chain verifier,
   embedded-signing validation) must be preserved during repair — do not regress them.
 
-## PR #146 — software-factory: fail-closed production storage posture — GATE: HOLD
+## PR #146 — software-factory: fail-closed production storage posture — GATE: MERGED (ba36c2c34)
 
 - Verdict on bytes: the diff is correct and exactly scoped — 7 lines throwing when
   PRIVATE_OBJECT_STORAGE_BACKEND is unset in production, plus tests. Logic PASS.
@@ -111,6 +111,16 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   — both -u scrubs still verified present); alternatively assert the two -u flags and the
   backend assignment as independent contains-checks, which is the more durable shape.
   Lane owns; trivial fix; re-run should then go green end-to-end.
+
+- MERGED 11:52 PT as ba36c2c34 at head 569f5bdbd. Final-cycle delta verified
+  test-only and exactly the durable-shape repair (independent contains-checks for
+  the two -u scrubs + backend assignment + npm run start, replacing the brittle
+  exact-string match) — lane adopted the more durable assertion shape rather than
+  the minimal string update. Control behavior unchanged since the ariel env-matrix
+  and release-tester 30/30 independent verification passes; validate green at exact
+  head. Fail-closed production storage posture is now integration law: unset
+  PRIVATE_OBJECT_STORAGE_BACKEND in production throws rather than silently
+  writing legal evidence to ephemeral local disk.
 
 ## PR #147 — software-factory: R5-1 retention-commit wiring documents.ts — GATE: MERGED (c7598c004)
 

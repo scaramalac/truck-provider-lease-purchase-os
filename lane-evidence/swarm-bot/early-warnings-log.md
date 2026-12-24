@@ -1322,3 +1322,21 @@
 ## 2026-12-24T19:43:08.591Z
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-24T19:22:50.000Z; assignment: Merge-train regression watch
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-24T19:23:02.000Z; assignment: unknown
+
+## 2026-12-24T19:48:25.867Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-24T19:27:46.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T19:54:08.854Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T19:59:17.801Z
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-24T19:37:54.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T19:38:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T20:04:28.460Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-24T19:41:28.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-24T19:42:08.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
