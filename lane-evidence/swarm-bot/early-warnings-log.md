@@ -312,3 +312,11 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-24T05:54:59.000Z; assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-24T06:23:06.838Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-24T06:03:04.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T06:00:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T06:01:19.000Z; assignment: unknown
