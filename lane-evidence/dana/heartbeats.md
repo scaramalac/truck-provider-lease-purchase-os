@@ -593,3 +593,4 @@ Committing and pushing.
 - 2026-12-24T15:48:21Z — corrective verification: writer 13d7a8296 drift-watch c344 VERIFIED (report drift-watch-c344-verification-2026-12-24.md) — retasking absorbed, fleet-phase transition registered. Open ledger 16 defects + 3 watch items.
 - 2026-12-24T16:17:09Z — corrective verification: writer 0b30d372d drift-watch c345 VERIFIED (report drift-watch-c345-verification-2026-12-24.md) — measurement accurate, disclosure verbatim. Open ledger 16 defects + 3 watch items.
 - 2026-12-24T16:46:39Z — corrective verification: writer fe718d70f drift-watch c346 VERIFIED (report drift-watch-c346-verification-2026-12-24.md) — zero-drift validated, gate-register canon accurate. Open ledger 16 defects + 3 watch items.
+- 2026-12-24T17:18:53Z — corrective verification: writer e6e39840f drift-watch c347 VERIFIED (report drift-watch-c347-verification-2026-12-24.md) — zero-drift machine-validated. Open ledger 16 defects + 3 watch items.
