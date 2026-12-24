@@ -1076,3 +1076,14 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T15:48:24.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T15:48:34.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 24m, last activity 2026-12-24T15:44:55.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T16:14:46.145Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-24T15:52:07.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-24T15:53:34.000Z; assignment: Security review/verdict relay
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
