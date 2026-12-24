@@ -840,3 +840,11 @@
 ## 2026-12-24T13:38:43.585Z
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T13:48:56.971Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T13:28:46.000Z; assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-24T13:28:49.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-24T13:28:53.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T13:28:41.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-24T13:28:56.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T13:28:44.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
