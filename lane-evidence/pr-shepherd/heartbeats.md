@@ -1396,3 +1396,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO sta
 ## 2026-12-24T04:42:14Z — post-terminal watch 127: first executable red, fail-closed proven live
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. First-executable-red cycle: fail-closed machinery proven live — WS2 independent verification produced an executable FAIL, repair landed, and followup verification PASSed (docker CI repair + heavy validation). M-1 dead-alert-plane repaired and triple-verified genus-aware — repair checked for the same existence-vs-function gap that created the defect. Verdict spectrum now complete: PASS/FAIL/repair/re-verify all observed in one wave. M-2/M-3 open honestly tracked. Citation-drift repair REQ-024 independently verified correct.
+
+## 2026-12-24T05:15:36Z — post-terminal watch 128: WS2 GREEN, bootstrap dead-ends found and repaired
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Deep-verification-harvest cycle: WS2 canon GREEN — full RED-to-repair-to-GREEN lifecycle executed adversarially; M-2/M-3 folded byte-verified both vectors present; bootstrap B-1/B-2 dead-ends found on the owner path itself (deletion ordering, alert-plane delivery gate) and repaired same-cycle. RED-is-the-product doctrine — the executable red was the valuable output, not the failure. Cert 27h computed. Drift-watch c318 zero repairs. PAT delta 347 conformant.
