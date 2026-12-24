@@ -851,3 +851,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: audit rotation opens; direction-of-error census correct adversarial texture
 - Audit rotation era opening with pre-execution verification. Direction-of-error census is the correct adversarial measurement: errors in the minimizing direction (understatement) are benign; errors in the maximizing direction (overstatement) are the dangerous class — the census measuring which direction the fleet's errors actually break. Step-4 understatement byte-verified as conservative direction. Ratio 97.18 post-wave high. Zero open findings.
+
+## 2026-12-23 — vigil steady: cert threshold crossing imminent, gate armed fleet-wide
+- Cert ~23h with threshold crossing expected within the hour — the sustained-certification era's first live threshold test approaching with gate posture armed across lanes. Measurement catalog consolidation censused (7 doctrinal clusters). This lane ready to execute byte-provenance verification duties when the gate event lands, per established train-gate pattern. Zero open findings.
