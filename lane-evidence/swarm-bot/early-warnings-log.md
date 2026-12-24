@@ -1611,3 +1611,17 @@
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-24T22:54:21.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T22:53:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T23:20:39.669Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-24T22:58:01.000Z; assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-24T22:59:37.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-24T22:59:49.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-24T22:59:37.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-24T22:58:59.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T22:58:43.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-24T23:00:02.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-24T22:59:37.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-24T23:00:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-24T23:00:10.000Z; assignment: Independent wave verification; note stale heavy-green caveat
