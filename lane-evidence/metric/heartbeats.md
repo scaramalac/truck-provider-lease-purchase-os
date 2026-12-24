@@ -402,3 +402,4 @@
 - 11:32Z quiet — daily-report-input-v1 reviewed (report surface maturing), flattery-direction bias named. No metric routing. Lane idle-correct.
 - 11:55Z MC-29 honest re-fire — premature-resolution third instance class; SG chain PASS textbook. No metric routing. Lane idle-correct.
 - 12:19Z quiet — premature-resolution unified with liveness theorem, cert FINAL 34.5h, scan 42s warm. No metric routing. Lane idle-correct.
+- 12:42Z quiet — report-input v1.1 delta verified template, key-policy PASS, cert FINAL ~34.9h. No metric routing. Lane idle-correct.
