@@ -50,3 +50,19 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 33m, last activity 2026-12-24T01:58:24.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T02:44:58.583Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-24T02:24:20.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 27m, last activity 2026-12-24T02:17:10.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 30m, last activity 2026-12-24T02:14:21.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 24m, last activity 2026-12-24T02:20:17.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 39m, last activity 2026-12-24T02:05:32.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 38m, last activity 2026-12-24T02:06:21.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-24T02:24:36.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-24T02:22:51.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 31m, last activity 2026-12-24T02:13:01.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 27m, last activity 2026-12-24T02:17:16.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `software-factory` entered idle (was active), age 27m, last activity 2026-12-24T02:17:18.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-24T02:24:27.000Z; assignment: Independent wave verification; note stale heavy-green caveat
