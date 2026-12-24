@@ -898,3 +898,30 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-24T13:51:51.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-24T13:52:02.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-24T14:19:57.485Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T13:58:23.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T13:58:43.000Z; assignment: unknown
+
+## 2026-12-24T14:25:05.760Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T14:35:17.889Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T14:15:07.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-24T14:15:12.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T14:15:10.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T14:15:00.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T14:40:26.018Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-24T14:18:38.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-24T14:18:16.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-24T14:19:03.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-24T14:17:22.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-24T14:19:24.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
