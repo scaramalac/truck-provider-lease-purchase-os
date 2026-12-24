@@ -68,8 +68,10 @@ describe('evaluateRetentionConformance', () => {
   it('flags retained orphan — compliance retention present but no db commit reference', () => {
     const obj = objectAt(2 * HOUR);
     const verdict = evaluate([obj], []);
-    expect(verdict.findings).toHaveLength(1);
-    expect(verdict.findings[0]!.kind).toBe('retained-orphan-object');
+    // zero committed keys + aged inventory co-fires the visibility self-check finding
+    const objectFindings = verdict.findings.filter((f) => f.objectKey !== '(audit-visibility)');
+    expect(objectFindings).toHaveLength(1);
+    expect(objectFindings[0]!.kind).toBe('retained-orphan-object');
     expect(verdict.findings[0]!.detail).toContain('retained orphan');
   });
 
@@ -135,6 +137,33 @@ describe('evaluateRetentionConformance', () => {
     expect(verdict.census.objectsAudited).toBe(2);
     expect(verdict.census.compliantObjects).toBe(1);
     expect(verdict.findings).toHaveLength(1);
+  });
+});
+
+describe('visibility self-check — noe advisory hardening', () => {
+  it('zero committed keys + non-empty past-window inventory fires suspect-visibility finding — the RLS-misconfiguration signature', () => {
+    const obj = objectAt(2 * HOUR); // compliant retention, but no keys committed at all
+    const verdict = evaluate([obj], []);
+    expect(verdict.visibilitySelfCheck.suspectVisibilityIncomplete).toBe(true);
+    expect(verdict.findings.some((f) => f.objectKey === '(audit-visibility)')).toBe(true);
+  });
+
+  it('zero committed keys + empty inventory does NOT fire — brand-new deployment is legitimate', () => {
+    const verdict = evaluate([], []);
+    expect(verdict.visibilitySelfCheck.suspectVisibilityIncomplete).toBe(false);
+  });
+
+  it('zero committed keys + only-within-window inventory does NOT fire — no aged evidence either way', () => {
+    const young = objectAt(10 * 60 * 1000, { retentionMode: null, retainUntil: null });
+    const verdict = evaluate([young], []);
+    expect(verdict.visibilitySelfCheck.suspectVisibilityIncomplete).toBe(false);
+  });
+
+  it('nonzero committed keys never fires even when inventory is large', () => {
+    const obj = objectAt(2 * HOUR);
+    const verdict = evaluate([obj], ['some-other-key']);
+    expect(verdict.visibilitySelfCheck.suspectVisibilityIncomplete).toBe(false);
+    expect(verdict.visibilitySelfCheck.committedKeyCount).toBe(1);
   });
 });
 

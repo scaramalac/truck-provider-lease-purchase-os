@@ -47,6 +47,11 @@ export type RetentionFinding = {
 
 export type RetentionAuditVerdict = {
   status: 'conformant' | 'findings';
+  visibilitySelfCheck: {
+    committedKeyCount: number;
+    suspectVisibilityIncomplete: boolean;
+    detail: string;
+  };
   findings: RetentionFinding[];
   census: {
     objectsEnumerated: number;
@@ -153,8 +158,38 @@ export function evaluateRetentionConformance(input: {
     compliant += 1;
   }
 
+  // Visibility self-check (noe advisory condition 1 hardening): the audit
+  // cannot prove its own row-visibility completeness, but the failure
+  // signature is enumerable — zero committed keys while objects age past the
+  // commit window is exactly what an RLS-misconfigured zero-visibility read
+  // produces. A brand-new deployment legitimately has zero commits; the check
+  // therefore fires only when audited (past-window) inventory is non-empty,
+  // making true-positive noise minimal at pilot while catching the catastrophic
+  // misconfiguration. Suspect visibility is itself a finding — fail-closed.
+  const auditedCount = input.inventory.length - withinWindow;
+  const suspectVisibilityIncomplete = input.committedKeys.size === 0 && auditedCount > 0;
+  const visibilitySelfCheck = {
+    committedKeyCount: input.committedKeys.size,
+    suspectVisibilityIncomplete,
+    detail: suspectVisibilityIncomplete
+      ? 'zero committed keys enumerated while past-window inventory is non-empty — the RLS-misconfiguration signature; visibility is suspect-incomplete (noe advisory hardening)'
+      : 'committed-key visibility consistent with inventory census',
+  };
+  if (suspectVisibilityIncomplete) {
+    findings.push({
+      kind: 'malformed-retention-state',
+      objectKey: '(audit-visibility)',
+      lastModified: input.now.toISOString(),
+      dbReferencePresent: false,
+      retentionMode: null,
+      retainUntil: null,
+      detail: visibilitySelfCheck.detail,
+    });
+  }
+
   return {
     status: findings.length === 0 ? 'conformant' : 'findings',
+    visibilitySelfCheck,
     findings,
     census: {
       objectsEnumerated: input.inventory.length,
