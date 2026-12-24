@@ -723,3 +723,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T28:40Z — verdict spectrum complete: WS2 FAIL→repair→PASS verified (honest negative verdict followed by verified repair — the full adversarial cycle, not just passes); M-1 dead-alert-plane repaired triple-verified genus-aware; first-executable-red proves fail-closed live; citation-drift repair (line-pin shifts — citation maintenance as ongoing obligation); M-2/M-3 honestly open; no ariel surfaces open
 
 - 2026-12-23T29:00Z — WS2 canon GREEN, M-2/M-3 folded; release-tester standing-assignment cycle green (IVC authority + semantic matrix negative verification PASS at canon tip, 63/63); bootstrap B-1 dead-end on owner path honestly registered — owner-action dependency surfacing as the binding constraint; cert 27h; no ariel surfaces open
+
+- 2026-12-23T29:25Z — repair-residue doctrine measured: repairs as defect-generating operations (B-folds introduced self-contradictions caught by contradiction-sweep — repair verification must sweep the repair's own residue, not just the original defect); B-1/B-2 byte-verified; no ariel surfaces open
