@@ -1,15 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-24T16:31:11.321Z)
+# SWARM BOT early warnings — current (2026-12-24T16:54:21.079Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 24m | mildly-darkness | CI-truth corroboration | 2026-12-24T16:07:05.000Z |
-| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T16:08:07.000Z |
-| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-24T16:08:00.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-24T16:10:56.000Z |
-| warning | pablo | idle | 23m | repeated-petalite | — | 2026-12-24T16:07:14.000Z |
-| critical | pluto | dead | 11h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-24T16:33:49.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-24T16:34:14.000Z |
+| warning | noe | idle | 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-24T16:33:42.000Z |
+| critical | pluto | dead | 12h 10m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-24T16:31:48.000Z |
+| warning | transport-primary | idle | 30m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 6345ed7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
