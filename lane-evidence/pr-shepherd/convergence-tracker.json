@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T21:55:22Z",
+  "generatedAt": "2026-12-24T22:29:04Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "9bae80b48cc8d874bbfd875a83127fa145da1d5a",
+    "originIntegration": "964340277d6192406ef036c3ddbc12c4f20878f4",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,22 +214,22 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-24T21:55:22Z",
+      "generatedAt": "2026-12-24T22:29:04Z",
       "allNineObservedOpen": false,
       "allNineObservedClosed": true,
       "states": {
-        "114": "CLOSED",
-        "72": "CLOSED",
-        "42": "CLOSED",
-        "132": "CLOSED",
-        "55": "CLOSED",
-        "105": "CLOSED",
         "136": "CLOSED",
+        "132": "CLOSED",
+        "77": "CLOSED",
+        "105": "CLOSED",
+        "72": "CLOSED",
+        "114": "CLOSED",
+        "55": "CLOSED",
         "44": "CLOSED",
-        "77": "CLOSED"
+        "42": "CLOSED"
       },
       "ctoCloseAuthorizationFound": true,
-      "note": "POST-TERMINAL WATCH cycle 166: closed state persists 9/9. Series progression — wiring 3/5 merged, 4/5 opened (PR150 compensation fold verification PASS, OBS-1 closed byte-exact); PR145 one lint fix from merge; replication-economics measured (merge-latency distribution, series compression, gate-cost pricing). Cert FINAL 43.6h. Drift-watch c357 zero repairs. PAT delta 386 conformant."
+      "note": "POST-TERMINAL WATCH cycle 167: closed state persists 9/9. PR150 MERGED — wiring 4/5 through gates; PR145 23-failure cascade diagnosed as SEC-3 fixture modernization — enforcement correct, tests stale not code regressed (honest both-ways discrimination); lazy-port rootcause measured 10.2s, repair extracted PR152; CO01-20 canonical baseline compiled. Cert FINAL 44.3h. Drift-watch c358 zero repairs double self-registration. PAT delta 387 conformant."
     }
   },
   "humanApprovalMergeCheck": {
