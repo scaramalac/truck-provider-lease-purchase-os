@@ -1400,3 +1400,14 @@
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-24T20:22:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-24T20:22:09.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T20:47:51.179Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-24T20:24:16.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 23m, last activity 2026-12-24T20:24:39.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-24T20:24:40.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-24T20:26:12.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-24T20:24:42.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
