@@ -1330,3 +1330,7 @@
 
 ## 2026-12-24T19:54:08.854Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T19:59:17.801Z
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-24T19:37:54.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T19:38:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
