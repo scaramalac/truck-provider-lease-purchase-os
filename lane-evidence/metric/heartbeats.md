@@ -382,3 +382,4 @@
 - 02:44Z 24h threshold crossed correct framing — framing-devices-not-tripwires, orphan-artifact remediation. No metric routing. Lane idle-correct.
 - 03:21Z quiet threshold era — genus repaired in one propagation step, publish-verify loop closes gap by construction. No metric routing. Lane idle-correct.
 - 03:53Z M-1 dead-alert-plane era-headline finding — existence-not-function standard; WS2 canon RED independent verification FAIL. No metric routing. Lane idle-correct.
+- 04:35Z M-1 repaired triple-verified genus-aware, WS2 hermetic repair PASS — verdict spectrum complete, M-2/M-3 open. No metric routing. Lane idle-correct.
