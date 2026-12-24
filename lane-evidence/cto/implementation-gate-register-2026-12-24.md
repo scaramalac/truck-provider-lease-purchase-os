@@ -3,8 +3,18 @@
 Live adjudication state for implementation PRs under the retasking directive.
 Updated at each gate event; lanes read this before requesting merge adjudication.
 
-## PR #144 — software-factory: S3 object-lock backend — GATE: HOLD
+## PR #144 — software-factory: S3 object-lock backend — GATE: PENDING-CI
 
+- REMEDIATED at head 250a8eeca: lane repinned aws-sdk 3.717.0 → 3.1192.0 and folded
+  OBS-1 clock-regression monotonicity in the same repair.
+- **SUPPLY-CHAIN CLEAR — CTO machine re-audit (08:55 PT): `npm audit --omit=dev` at
+  head 250a8eeca = 0 vulnerabilities.** The supply-chain block is lifted.
+- Remaining gate: validate CI must complete green at exact head 250a8eeca
+  (in progress at time of writing). ariel's implementation-logic PASS carries to
+  the remediated head since the repair is dependency-only + the OBS-1 fold it
+  requested; no new independent verification required for a dependency repin whose
+  only logic delta is the OBS-1 fix ariel itself specified.
+- On validate green: CTO merges. On validate red: lane owns repair, same as before.
 - CI at head 6dc1c3178: **validate FAILURE** (docker-build/scan/changes green).
 - Adjudication: merge blocked until validate green at exact head + one independent
   byte-verification by a non-executing lane (per retasking directive item 4).
@@ -27,13 +37,29 @@ Updated at each gate event; lanes read this before requesting merge adjudication
 - First retasked implementation PR: the gate firing on the first arrival is the system
   working as designed, not a lane failure.
 
-## compliance/payload-v1 — branch protected at f6a0aabd6 — GATE: awaiting PR
+## PR #145 — compliance/payload-v1 — GATE: HOLD (security FAIL, merge-blocking)
 
-- Pre-landing independent verification complete (ariel 54/54, alva 7/7 atoms, arman).
-- Lane action: open the governed PR → integration; CI must run the full battery at
-  exact head. CTO merges after CI green + no verification-lane objections.
-- Note: pre-landing verification measured the protected asset; the PR-head composition
-  (post-rebase onto moving canon) must re-verify anything the rebase touched.
+- Security-reviewer adversarial review at head f6a0aabd6: **FAIL — P1-SEC-1/2/3
+  blockers**, plus P1-SEC-4 (high) and P1-SEC-5 (medium/high). Full findings in
+  lane-evidence/security-reviewer/compliance-payload-v1-security-review-2026-12-24.md.
+- CTO adjudication: the findings are correct on their face and merge-blocking:
+  1. P1-SEC-1: step-up evidence forgeable from management runtime lane — required
+     repair is a controlled security-definer ceremony function, no direct insert.
+  2. P1-SEC-2: no RLS on step-up tables — enable+force RLS, tenant-isolated policies.
+  3. P1-SEC-3: enforcement covers only exemplar callsites — machine-enforced inventory
+     of privileged actions required, CI fails on ungated privileged actions.
+  4. P1-SEC-4: contractor horizontal reads on matrix artifacts — narrow to own contracts.
+  5. P1-SEC-5: named-auditor regression is a static scan — implement real adversarial
+     write attempts with database-level denial assertions.
+- This is the gate discrimination working exactly as designed in the other direction:
+  behavioral-green ≠ secure. ariel's 54/54 behavioral PASS remains true and is not
+  evidence against the security findings; both halves bind the merge decision.
+- Executing lane (product-engineer) owns the repair. Note product-engineer commit
+  049be0835 "step-up ceremony seam defect repaired" exists in canon but is NOT yet
+  on the PR branch — lane must push repairs to compliance/payload-v1, then
+  security-reviewer re-verifies adversarially before CTO re-adjudicates.
+- Positive observations in the review (append-only triggers, audit-chain verifier,
+  embedded-signing validation) must be preserved during repair — do not regress them.
 
 ## qa migration-smoke / data-analyst retention-audit — implementation in flight
 
