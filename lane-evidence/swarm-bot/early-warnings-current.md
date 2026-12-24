@@ -1,17 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-24T00:01:16.480Z)
+# SWARM BOT early warnings — current (2026-12-24T00:06:24.365Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-23T23:38:25.000Z |
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-23T23:38:48.000Z |
-| critical | cto | dead | 9h 8m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| critical | noe | dead | 4h 39m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| critical | pluto | dead | 3h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
-| warning | release-tester | idle | 23m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-23T23:38:10.000Z |
-| critical | security-reviewer | dead | 3h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
-| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-23T23:38:54.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-23T23:45:51.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-23T23:45:38.000Z |
+| critical | cto | dead | 9h 13m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-23T23:45:50.000Z |
+| critical | noe | dead | 4h 44m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
+| critical | pluto | dead | 3h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
+| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-23T23:46:00.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-23T23:46:11.000Z |
+| critical | security-reviewer | dead | 3h 9m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
@@ -23,4 +24,3 @@ Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **9**.
 - **critical** 206f8e6 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 1aa6f7c landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 876f811 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
-- **critical** a7e71a0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
