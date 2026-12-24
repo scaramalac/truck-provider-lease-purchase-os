@@ -1,17 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-24T06:59:13.505Z)
+# SWARM BOT early warnings — current (2026-12-24T07:05:47.334Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 25m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-24T06:33:26.000Z |
-| warning | ci-doctor | idle | 24m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-24T06:34:39.000Z |
-| critical | cto | dead | 3h 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 3h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| critical | pluto | dead | 2h 15m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | release-tester | idle | 23m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-24T06:35:58.000Z |
-| warning | security-reviewer | idle | 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
-| critical | transport-primary | dead | 2h 15m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-24T06:45:11.000Z |
+| critical | cto | dead | 3h 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 3h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| critical | pluto | dead | 2h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | security-reviewer | idle | 1h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
+| critical | transport-primary | dead | 2h 21m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **warning** 9b3eea9 touched validation-surface-touch during active freeze without detected ratification: fix(phase13): D-1 migration execution infrastructure — ecr repo, taskdef, push path, runbook procedure
