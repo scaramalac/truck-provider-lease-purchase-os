@@ -414,3 +414,4 @@
 - 16:15Z gate era live — PR144 HOLD: FAIL-blocking verdict on vulnerable aws-sdk pin (18 CVEs) though logic verified sound; OBS-1 clock-regression finding; gate discrimination both directions. No metric routing. Lane idle-correct.
 - 16:43Z PR145 opened — security FAIL-blocking byte-confirmed (forgeable step-up), behavioral-green != secure doctrine; PR144 supply-chain machine-confirmed 22v/18c. Gate catching real defects both directions. No metric routing. Lane idle-correct.
 - 17:14Z PR144 MERGED (bb31e9924) — first landing of gate era; MC-29 genuinely resolved; P1-SEC forgeability chain byte-confirmed 5/5 (PR145 HOLD). No metric routing. Lane idle-correct.
+- 17:47Z gate chain both directions — PR145 FAIL concurred x4 independent (P1-SEC-1/2/3), PR144 merged post-repin, cert FINAL 39.7h. No metric routing. Lane idle-correct.
