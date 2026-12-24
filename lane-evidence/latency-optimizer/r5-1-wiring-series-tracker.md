@@ -13,3 +13,7 @@
 | 5 | pending | — | — | — |
 
 Migration count throughout series: **244**. Violation-migration re-landing byte-verification manifest remains hot in parallel.
+
+## Adjacent fold — PR150 `1fb27cb98` escrow compensation fold (2026-12-24)
+
+Byte-verified: folds try/catch + `deleteUncommittedDocumentObject` failure-branch cleanup into escrow.ts's two retention-commit call sites (+13/-3), converging escrow onto the legal-workflow template shape. Insertion-class only — zero db/SQL/loop/concurrency mutation; cleanup executes on failure path only. Verdict: performance-neutral by construction. Series count unaffected (remains 3/5 wiring files landed).

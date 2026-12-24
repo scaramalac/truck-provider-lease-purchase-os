@@ -1,13 +1,15 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-24T21:04:31.962Z
-Integration: `c013bf4663bb0e4efde7a89f50fe4f8fcce1f082`
+Generated: 2026-12-24T21:51:44.170Z
+Integration: `1bf921e9aa9cc24ba63ec7a2f65fceab39bdfd2e`
 Main: `2291118258eb523e3b45c71d6c7abcff1e707be9`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 ## Active / tracked findings
 
 - **CRITICAL** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift differs from the steward-dispositioned 0027/0138/0140 plus dropped-0136 shape — status `active`; owner: migration steward / CTO
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-7f3845f` — RESOLVED-POST-TERMINATION: commit 7f3845f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-5af6c36` — RESOLVED-POST-TERMINATION: commit 5af6c36 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-4602e8c` — RESOLVED-POST-TERMINATION: commit 4602e8c landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-569f5bd` — RESOLVED-POST-TERMINATION: commit 569f5bd landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d1545c6` — RESOLVED-POST-TERMINATION: commit d1545c6 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
