@@ -1422,3 +1422,12 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-24T20:29:44.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-24T20:32:56.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-24T21:00:41.870Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-24T20:39:18.000Z; assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-24T20:37:23.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `metric` entered idle (was active), age 24m, last activity 2026-12-24T20:35:46.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-24T20:36:25.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first

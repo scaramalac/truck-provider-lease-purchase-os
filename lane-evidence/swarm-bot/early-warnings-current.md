@@ -1,17 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-24T20:53:00.578Z)
+# SWARM BOT early warnings — current (2026-12-24T21:00:41.870Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 24m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-24T20:28:31.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-24T20:32:35.000Z |
-| critical | noe | dead | 4h 29m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| critical | pluto | dead | 16h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-24T20:29:44.000Z |
-| critical | security-reviewer | dead | 4h 11m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-24T20:32:56.000Z |
-| critical | transport-primary | dead | 4h 29m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-24T20:39:18.000Z |
+| warning | ci-doctor | idle | 28m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-24T20:32:35.000Z |
+| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T20:37:23.000Z |
+| warning | metric | idle | 24m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-24T20:35:46.000Z |
+| critical | noe | dead | 4h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| warning | pat | idle | 24m | foremost-balance | V5 conformance review | 2026-12-24T20:36:25.000Z |
+| critical | pluto | dead | 16h 16m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 4h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| critical | transport-primary | dead | 4h 37m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** c55add5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
@@ -26,4 +27,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **13**.
 - **critical** ada2812 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 64e464b landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(phase13): hermetic docker build — pluto WS2 FAIL fold
 - **critical** 2cc6c29 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(phase13): fold noe WS4 adversarial review — F1 critical AUTH_SECRET rotation mass-bricks MFA; envelope-encryption under mfa-custody key adopted as target architecture
-- **critical** 71aa67d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
