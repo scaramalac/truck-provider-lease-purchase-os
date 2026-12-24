@@ -1322,3 +1322,8 @@
 ## 2026-12-24T19:43:08.591Z
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-24T19:22:50.000Z; assignment: Merge-train regression watch
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-24T19:23:02.000Z; assignment: unknown
+
+## 2026-12-24T19:48:25.867Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-24T19:27:46.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
