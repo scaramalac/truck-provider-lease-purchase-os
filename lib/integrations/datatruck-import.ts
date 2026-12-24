@@ -3,7 +3,7 @@ import { auditLog } from '@/lib/audit';
 import { checkDocumentUploadRetry, processDocumentUpload } from '@/lib/documents/upload';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 import { controlTotals, integrationIdentityKey, parseCsv, payloadHash, sha256Text, validateDatatruckCsvRows } from '@/lib/integrations/csv';
-import { deleteUncommittedDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
+import { commitDocumentObjectRetention, deleteUncommittedDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
 
 type CsvRow = Record<string, string>;
 
@@ -357,7 +357,12 @@ async function processDatatruckImportBatchInternal(db: PoolClient, input: { orga
         const recorded = await processDocumentUpload(db, { ...baseDocumentInput, storageKey: stored.storageKey, scanDetail: scan.detail });
         if (recorded.status === 'conflict') throw new Error(`Delivery document upload conflict for ${row.external_record_id}`);
         documentObjectId = recorded.documentObjectId;
-        if (recorded.status === 'duplicate') await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256);
+        if (recorded.status === 'duplicate') {
+          await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256);
+          // Liveness tracking for end-of-batch retention: a duplicate-deleted
+          // object no longer exists and must not receive a retention commit.
+          pendingDocumentObjects.splice(pendingDocumentObjects.indexOf(stored), 1);
+        }
       } catch (error) {
         await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
         throw error;
@@ -442,6 +447,20 @@ async function processDatatruckImportBatchInternal(db: PoolClient, input: { orga
   );
   if (!processAuditExists.rows[0]) {
     await auditLog({ organizationId: input.organizationId, actorUserId: input.actorUserId, actorType: 'management', action: 'integration.csv_import_processed', entityType: 'integration_import_batch', entityId: input.batchId }, db);
+  }
+  // R5-1 retention-first commit, batch shape (CTO-adjudicated Option A, refined
+  // for batch semantics): retention attaches for every live stored object after
+  // all rows are processed and strictly before this transaction commits — the
+  // commit point is atomic at transaction end, so end-of-batch placement is
+  // retention-first for every row while producing zero mid-batch retained
+  // orphans on row failure (per-store wiring would retain rows 1..N-1 of a
+  // batch that rolls back at row N). If a retention-commit throws here, the
+  // batch aborts: already-retained objects become adjudicated-benign orphans
+  // that the outer cleanup loop correctly refuses, never-retained objects are
+  // cleaned up. Duplicate-deleted objects never reach this loop (liveness
+  // tracking above).
+  for (const object of pendingDocumentObjects) {
+    await commitDocumentObjectRetention(object.storageKey, object.sha256);
   }
   return { status: 'processed', batchId: input.batchId, batchReference: batchRow.batch_reference, freightCount: freightRows.length };
 }
