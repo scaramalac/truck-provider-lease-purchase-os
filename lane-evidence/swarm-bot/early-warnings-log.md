@@ -442,3 +442,10 @@
 ## 2026-12-24T07:57:51.794Z
 - WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-24T07:34:50.000Z; assignment: CI-truth corroboration
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-24T07:35:03.000Z; assignment: unknown
+
+## 2026-12-24T08:03:02.814Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-24T07:43:01.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-24T07:41:49.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-24T07:43:01.000Z; assignment: V5 conformance review
