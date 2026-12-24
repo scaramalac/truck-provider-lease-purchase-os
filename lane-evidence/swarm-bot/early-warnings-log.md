@@ -1481,3 +1481,8 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T21:10:42.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-24T21:36:35.731Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-24T21:16:31.000Z; assignment: CI-truth corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-24T21:12:48.000Z; assignment: unknown
