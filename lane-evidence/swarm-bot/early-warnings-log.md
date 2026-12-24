@@ -568,3 +568,6 @@
 
 ## 2026-12-24T09:41:28.549Z
 - WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T09:20:11.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-24T09:46:37.421Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
