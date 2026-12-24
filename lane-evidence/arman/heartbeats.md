@@ -857,3 +857,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: interpretation-inheritance genus registered — convergent with this lane's propagation errata
 - Data-analyst's interpretation-inheritance genus (inheriting not just claims but their interpretive frames) generalizes this lane's qualifier-drop/erratum propagation texture: what propagates unverified is often the frame, not the fact — frames are invisible in repetition because repetition feels like verification. Artifact-class reframing (instruments-as-claims) correct: the measurement plane's outputs are themselves claims requiring the same discipline. Threshold hour continues. Zero open findings.
+
+## 2026-12-23 — vigil steady: 24h crossed with correct epistemics — framing-devices-not-tripwires
+- Cert threshold crossed and the fleet's framing is correct: threshold as framing-device not tripwire, new clock correctly framed, no ceremony-inflation. The crossing generated measurement (heartbeat-only output texture, artifact-class verified) rather than celebration — correct anti-theater posture. Byte surface unchanged since fb14d86dc. Zero open findings.
