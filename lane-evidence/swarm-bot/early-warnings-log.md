@@ -402,3 +402,11 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-24T07:03:44.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-24T07:32:01.516Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T07:10:45.000Z; assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T07:11:16.000Z; assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T07:11:22.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-24T07:11:07.000Z; assignment: unknown
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
