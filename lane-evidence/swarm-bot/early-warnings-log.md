@@ -288,3 +288,35 @@
 - WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-24T05:35:43.000Z; assignment: V5 conformance review
 - WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-24T05:34:12.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-24T05:38:01.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T06:04:56.310Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-24T05:42:51.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-24T05:43:27.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-24T05:42:11.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T06:10:29.511Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-24T05:47:00.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-24T05:47:11.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-24T06:17:25.375Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-24T05:55:20.000Z; assignment: CI-truth corroboration
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-24T05:52:45.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-24T05:54:59.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-24T06:23:06.838Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-24T06:03:04.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T06:00:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T06:01:19.000Z; assignment: unknown

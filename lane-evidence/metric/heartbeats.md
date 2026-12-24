@@ -386,3 +386,4 @@
 - 05:02Z WS2 canon GREEN — M-2/M-3 spot-verified, verification harvest convergent. No metric routing. Lane idle-correct.
 - 05:25Z repair-residue doctrine — repairs as defect-generating operations, cert FINAL 27.6h, scan 143s zero-error. No metric routing. Lane idle-correct.
 - 05:52Z residue swept, UpdateTrail closed — measurement-to-action pipeline complete at one-cycle latency. No metric routing. Lane idle-correct.
+- 06:20Z silent-absence unified as dominant genus — D-1 migration infra verified byte-exact, attention-set bottleneck. No metric routing. Lane idle-correct.
