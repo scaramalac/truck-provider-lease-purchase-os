@@ -618,3 +618,9 @@
 - WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T10:23:05.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-24T10:22:52.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T10:22:59.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T10:48:21.810Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-24T10:26:18.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
