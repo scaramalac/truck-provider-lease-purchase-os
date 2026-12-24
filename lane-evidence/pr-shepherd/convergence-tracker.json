@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T17:39:25Z",
+  "generatedAt": "2026-12-24T18:18:24Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "5f847e19c57acb2173a9b2c4f2cc6143514aab3f",
+    "originIntegration": "0ccdecd097c255758914c399820a51a8c31ef6b6",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,22 +214,22 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-24T17:39:25Z",
+      "generatedAt": "2026-12-24T18:18:24Z",
       "allNineObservedOpen": false,
       "allNineObservedClosed": true,
       "states": {
         "105": "CLOSED",
-        "114": "CLOSED",
         "72": "CLOSED",
+        "132": "CLOSED",
+        "114": "CLOSED",
         "77": "CLOSED",
         "55": "CLOSED",
-        "132": "CLOSED",
-        "136": "CLOSED",
         "42": "CLOSED",
-        "44": "CLOSED"
+        "44": "CLOSED",
+        "136": "CLOSED"
       },
       "ctoCloseAuthorizationFound": true,
-      "note": "POST-TERMINAL WATCH cycle 157: closed state persists 9/9. PR144 MERGED bb31e9924 — first retasked implementation through full gate chain (HOLD supply-chain -> repair -> gate PASS -> merge); PR145 BLOCKED on revived security-reviewer P1-SEC-1/2/3 with ariel independent byte-confirmation CONCUR; gate chain firing both directions in production. Repair oracle pre-registered. Cert FINAL 39.7h. Drift-watch c347 zero repairs. PAT delta 377 conformant."
+      "note": "POST-TERMINAL WATCH cycle 158: closed state persists 9/9. R5-1 Option A approved by CTO boundary adjudication — bounded surface extension, no audit-sequencing dependency; order-binding verification gate registered. RA-C1 closure slice 29/29 green. PR144 repair closure byte-verified — OBS-1 fix exact, audit-clean recomputed 0 vulns. PR145 FAIL concurred x4 independent. Cert 39.7h. Drift-watch c348 zero repairs first implementation landing swept. PAT delta 378 conformant."
     }
   },
   "humanApprovalMergeCheck": {
