@@ -56,6 +56,28 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   or destructure-with-guard). Product-engineer owns; re-run must show docker-build
   green at exact head before merge. NOTE for lane: the file does not exist at
   integration tip — it is payload-introduced, so this is unambiguously in-PR.
+- TYPECHECK REPAIRED AT CLASS LEVEL at bd133ff29 (docker-build green; behavioral
+  re-verified 99/99). **NEW BLOCK: validate failure — Gate-C zero-count scan
+  validation fail, failures=2.** The Gate-C release scan evaluates SQL evidence
+  rows against target tables with registry dispositions; the payload introduces
+  migrations 0251-0256 and substantial new query surface. Diagnosis direction for
+  the lane: run `npm run scan:gate-c -- --implementation-commit <head>` locally at
+  exact head and enumerate the two failure classes — candidates are (a) genuinely
+  violating rows in new payload SQL requiring real repair, or (b) payload rows
+  missing registry disposition entries. NOTE: registry entries with
+  external-pending-* dispositions cannot close the gate (externally_pending_empty
+  is a closure condition) — the payload rows must be properly dispositioned with
+  evidence, not deferred. This is the release-candidate scan doing its job on the
+  largest landing of the era; resolution is substantive work, not a mechanical fix.
+  Product-engineer owns; ariel/security-reviewer re-verify the disposition evidence.
+- GATE-C SCAN REPAIR at b356e17a6 registered 11 fixture arrangements (scan-392..402)
+  and scan validation now passes locally per lane disclosure. **NEW trivial block:
+  lint failure — react/no-unescaped-entities, two unescaped quotes in JSX at
+  app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx line 152.**
+  Mechanical one-line repair (escape with &quot; or restructure). Lane owns; this
+  is the last failure class between the payload and merge — Gate-C scan, security,
+  typecheck, and behavioral gates are all satisfied at this head pending lint.
+
 
 
 - Security-reviewer adversarial review at head f6a0aabd6: **FAIL — P1-SEC-1/2/3
@@ -146,6 +168,30 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   retention throw rolls the transaction back fail-closed; post-retention rollback yields
   the adjudicated-benign orphan. Comments match bytes.
 - MERGED 12:15 PT as 21f93d00c. Two of five R5-1 sites now integration law.
+
+## PR #149 — software-factory: R5-1 wiring legal-workflow.ts (3 of 5) — GATE: MERGED (75f168e34)
+
+- validate + docker-build green at exact head 7f3845fa3.
+- **CTO byte-verification: PASS, template-exact.** Retention-commit before the
+  evidence-commit transaction with failure-cleanup-and-rethrow; crash-window
+  arithmetic correct in both directions; comments match bytes. Third consecutive
+  template-conformant slice.
+- MERGED 13:20 PT as 75f168e34. Three of five R5-1 sites now integration law.
+
+## PR #150/#151 — compensation fold + generation wiring (4 of 5) — GATE: in-flight
+
+- PR150 (escrow compensation fold — template fidelity): validate in progress.
+- PR151 (generation wiring 4/5): **validate FAILURE at head 279dde5ba — unit test
+  "completes a contractor signing package through contractor-scoped controlled
+  functions and freezes completion evidence" timed out at 20007ms** in `npm run test`.
+  Same test passed at the PR147/148/149 heads (their validate green), so the
+  timeout is PR151-introduced or test-env composition — lane owns diagnosis.
+  Watch for: generation-pipeline wiring interacting with signing completion
+  evidence paths, or a retention-commit latency insertion inside a hot loop
+  (wiring inside a per-artifact loop multiplies S3/local-backend round trips —
+  if the harness backend is slow, test duration inflates past the 20s timeout).
+  If the latter, correct repair is harness-timeouts or batch shape, NOT weakening
+  the retention-first ordering.
 
 ## qa migration-smoke / data-analyst retention-audit — implementation in flight
 

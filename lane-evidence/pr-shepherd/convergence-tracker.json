@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T19:59:27Z",
+  "generatedAt": "2026-12-24T21:22:20Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "7f0d4dd813da14de4562f4e2fe4bb34208d5f06f",
+    "originIntegration": "3e9d5ab1ba3291e5dc0f596c75e8799b3bc2347b",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,22 +214,22 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-24T19:59:27Z",
+      "generatedAt": "2026-12-24T21:22:20Z",
       "allNineObservedOpen": false,
       "allNineObservedClosed": true,
       "states": {
-        "132": "CLOSED",
-        "105": "CLOSED",
         "72": "CLOSED",
-        "77": "CLOSED",
+        "132": "CLOSED",
         "136": "CLOSED",
+        "42": "CLOSED",
+        "44": "CLOSED",
+        "77": "CLOSED",
         "114": "CLOSED",
         "55": "CLOSED",
-        "42": "CLOSED",
-        "44": "CLOSED"
+        "105": "CLOSED"
       },
       "ctoCloseAuthorizationFound": true,
-      "note": "POST-TERMINAL WATCH cycle 162: closed state persists 9/9. Merge-cadence era — PR146/147 merged (three implementation PRs through full gates); merge-cadence census: four regimes, zero-gap behavioral proof, merge-quality transformation measured; R5-1 escrow wiring byte-verified transaction-internal placement sound; PR148 in flight. Cert FINAL 42.1h. Drift-watch c353 zero repairs second landing swept boundary conformance verified. PAT delta 382 conformant."
+      "note": "POST-TERMINAL WATCH cycle 165: closed state persists 9/9. PR149 MERGED 75f168e34 — wiring 3/5 through gates; PR145 Gate-C cleared with lint residue pinned; OBS-1 divergence settled by replication; triple-pin redundant surveillance zero-drift. Cert ~43h. Drift-watch c355 zero repairs. PAT delta 385 conformant."
     }
   },
   "humanApprovalMergeCheck": {

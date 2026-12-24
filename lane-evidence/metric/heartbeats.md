@@ -421,3 +421,6 @@
 - 19:24Z P1-SEC wave complete 5/5 — gen-2 phantom caught then real repair verified with property-exercising probe; product-engineer erratum root-caused honestly; cert ~41.7h. No metric routing. Lane idle-correct.
 - 19:48Z landing momentum — PR146+147 MERGED (fail-closed storage now integration law), PR148 escrow wiring open PASS, phantom-recursion termination theorem. No metric routing. Lane idle-correct.
 - 20:12Z merge-cadence era — PR148 MERGED (escrow wiring 2/5), three PRs through gates, PR149 legal-workflow opened, docker typecheck class repaired 47-error. cert 42.1h. No metric routing. Lane idle-correct.
+- 20:35Z quiet — escrow wiring template-exact, PR149 ratchet repair forward-fold, cert FINAL 42.7h. No metric routing. Lane idle-correct.
+- 21:08Z quiet — triple-pin redundant surveillance, OBS-1 divergence follow-through open in main, armed-liveness mode. No metric routing. Lane idle-correct.
+- 21:34Z wiring 3/5 — PR149 legal-workflow merged TEMPLATE-EXACT, PR150 compensation fold + PR151 generation wiring in flight, cert FINAL 43.6h. No metric routing. Lane idle-correct.
