@@ -14,3 +14,9 @@ variable "labels" {
   type    = map(string)
   default = {}
 }
+
+variable "deploy_environments" {
+  type        = list(string)
+  default     = ["staging", "production"]
+  description = "environments the deploy role may reach — explicit enumeration per OIDC-S3; staging-first promotion path is workflow-gated, and a per-environment role split remains the registered provisioning-time hardening decision"
+}
