@@ -457,3 +457,10 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h 4m, last activity 2026-12-24T06:03:36.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-24T07:45:51.000Z; assignment: unknown
+
+## 2026-12-24T08:13:20.643Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-24T07:52:34.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-24T07:52:34.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-24T07:53:20.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
