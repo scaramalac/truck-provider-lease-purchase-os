@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-23T23:56:04.369Z)
+# SWARM BOT early warnings — current (2026-12-24T00:01:16.480Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 9h 3m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-23T23:34:53.000Z |
-| critical | noe | dead | 4h 34m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| critical | pluto | dead | 2h 59m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
-| critical | security-reviewer | dead | 2h 59m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-23T23:38:25.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-23T23:38:48.000Z |
+| critical | cto | dead | 9h 8m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-23T14:52:38.000Z |
+| critical | noe | dead | 4h 39m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
+| critical | pluto | dead | 3h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-23T20:57:04.000Z |
+| warning | release-tester | idle | 23m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-23T23:38:10.000Z |
+| critical | security-reviewer | dead | 3h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
+| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-23T23:38:54.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
