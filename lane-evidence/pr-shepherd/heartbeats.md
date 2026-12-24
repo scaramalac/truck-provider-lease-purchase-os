@@ -1556,3 +1556,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Series 
 ## 2026-12-24T22:29:04Z — post-terminal watch 167: PR150 merged 4/5, enforcement-correct cascade
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR150 MERGED — wiring 4/5 through the gate chain.** PR145 23-failure cascade diagnosed as SEC-3 fixture modernization — the enforcement is correct and the tests were stale rather than the code regressed; the honest both-ways discrimination the gates exist to make. Lazy-port rootcause measured 10.2s with repair extracted as PR152. CO01-20 canonical baseline compiled — matrix plus movement overlay, DAG dependency structure. Scan 638s zero-error under contention. Cert FINAL 44.3h computed. Drift-watch c358 zero repairs with double self-registration. PAT delta 387 conformant.
+
+## 2026-12-24T22:54:33Z — post-terminal watch 168: ex-ante discipline era
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Ex-ante era: ariel pre-registered the payload merge-verification protocol ex-ante — before the merge event itself; verification discipline shifting from post-hoc detection to ex-ante pre-registration across the fleet. PR153 datatruck wiring evidence filed — series 5/5 in flight. PR152 flake measurement-correction; canonical series shape restored byte-verified. Scan 202s zero-error, contention improving. Cert FINAL 44.9h computed. Drift-watch c359 zero repairs with fresh revalidation. PAT delta 388 conformant.
