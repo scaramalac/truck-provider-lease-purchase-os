@@ -419,3 +419,9 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T07:15:17.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T07:42:24.537Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T07:21:17.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
