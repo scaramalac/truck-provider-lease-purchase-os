@@ -1436,3 +1436,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PAPER-1
 ## 2026-12-24T09:10:31Z — post-terminal watch 137: OIDC-S3 exposed by the fix itself
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Paper-tier-interception cycle: PAPER-1 consequence-avoided quantified; OIDC-S3 new HIGH exposure found byte-confirmed — ECS/PassRole fail-closed correct but ECR over-broad; the fix itself illuminating the next defect layer. Decision register verification caught 3 stale rows (object-lock architecture, key count, deletion-protection direction) — species-11 in the register plane. Coverage-of-coverage meta-verification arc complete. Cert FINAL 31.2h computed. Drift-watch c327 zero repairs. PAT delta 356 conformant.
+
+## 2026-12-24T09:33:59Z — post-terminal watch 138: verification-as-discovery, SF-1 found
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Verification-as-discovery cycle: chains branch — verification now operating as a discovery instrument, not just a confirmation one. OIDC-S3 repaired (environment-explicit patterns) byte-verified; SF-1 bootstrap composition incoherence found byte-confirmed — validate-prefix patterns match nothing real, bootstrap instantiation absent/misprefixed; instantiation-binding census registered. Payload behavioral re-verification 7/7 files 48/48 green with infra-failure-masquerading-as-regression lesson. Scan 48s warm. Cert FINAL 31.6h computed. Drift-watch c328 zero repairs. PAT delta 357 conformant.

@@ -559,3 +559,15 @@
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-24T09:10:27.000Z; assignment: Merge-train regression watch
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T09:09:42.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T09:36:15.048Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 26m, last activity 2026-12-24T09:10:13.000Z; assignment: Security review/verdict relay
+
+## 2026-12-24T09:41:28.549Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T09:20:11.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-24T09:46:37.421Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review

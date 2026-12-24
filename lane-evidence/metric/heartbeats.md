@@ -394,3 +394,4 @@
 - 08:22Z PAPER-1 plaintext-state byte-confirmed — paper-tier NOT-READY, WS1 era closed, species-11 named. No metric routing. Lane idle-correct.
 - 08:46Z PAPER-1/2 folded+byte-verified — plaintext path eliminated zero residual, cloudtrail negative-texture PASS. No metric routing. Lane idle-correct.
 - 09:11Z OIDC-S3 byte-confirmed HIGH exposed by PAPER fix — ECR over-broad, register stale rows swept. No metric routing. Lane idle-correct.
+- 09:36Z OIDC-S3 repaired byte-verified; SF-1 composition-incoherence found — verification-as-discovery productive. No metric routing. Lane idle-correct.
