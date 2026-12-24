@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-24T09:25:51.914Z)
+# SWARM BOT early warnings — current (2026-12-24T09:31:02.513Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 5h 51m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 5h 46m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| critical | pluto | dead | 4h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | space | idle | 24m | vanilla-router | — | 2026-12-24T09:01:44.000Z |
-| critical | transport-primary | dead | 4h 42m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-24T09:09:30.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-24T09:10:27.000Z |
+| critical | cto | dead | 5h 56m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 5h 51m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-24T09:09:42.000Z |
+| critical | pluto | dead | 4h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | transport-primary | dead | 4h 47m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **warning** af101d5 touched validation-surface-touch during active freeze without detected ratification: fix(phase13): PAPER-1/PAPER-2 — rds-managed master password + environment-scoped naming
