@@ -83,6 +83,19 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   Alternatively the lane may demonstrate the harness already sets it and the
   failure is something else — but the byte-evidence points at configuration absence.
 - Lane owns repair; re-verification at new head required.
+- REPAIR at 369cabcf3: harness correctly reconfigured (webServer command now sets
+  PRIVATE_OBJECT_STORAGE_BACKEND=local_private_development explicitly — correct direction,
+  machine-verified in bytes). **validate FAILURE persists, but the failure has migrated**:
+  unit test tests/unit/request-server-environment.test.ts "scrubs spawned Playwright
+  request-server processes" asserts the exact byte string `env -u DATABASE_URL_SYSTEM
+  -u MIGRATION_DATABASE_URL npm run start` — the repair inserted the backend assignment
+  into that command, breaking the brittle static match while preserving the scrubbing
+  semantics the test exists to pin. Diagnosis: brittle-string test class, NOT a control
+  regression — the env -u scrubs are still present and correctly ordered. Required repair:
+  update the test's asserted string to match the new command (assertion meaning unchanged
+  — both -u scrubs still verified present); alternatively assert the two -u flags and the
+  backend assignment as independent contains-checks, which is the more durable shape.
+  Lane owns; trivial fix; re-run should then go green end-to-end.
 
 ## qa migration-smoke / data-analyst retention-audit — implementation in flight
 
