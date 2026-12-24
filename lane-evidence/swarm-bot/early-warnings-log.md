@@ -641,3 +641,10 @@
 ## 2026-12-24T11:03:46.741Z
 - WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T10:42:40.000Z; assignment: CI-truth corroboration
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T10:42:44.000Z; assignment: unknown
+
+## 2026-12-24T11:08:55.269Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-24T10:46:08.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T10:46:18.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 24m, last activity 2026-12-24T10:44:52.000Z; assignment: unknown
