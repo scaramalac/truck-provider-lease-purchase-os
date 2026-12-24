@@ -11,6 +11,16 @@ COPY package.json package-lock.json* ./
 RUN npm ci --ignore-scripts
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# synthetic build-time environment (pluto F1 repair 2026-12-23):
+# `next build` evaluates route modules whose env schema (lib/env.ts) requires
+# DATABASE_URL (min 1) and AUTH_SECRET (min 32) at module-init time. These values are
+# BUILD-ONLY, synthetically invalid, and unreachable by construction — they exist so the
+# build is hermetic in a clean runner with zero host secrets. Runtime containers never
+# inherit them: real values arrive via Secrets Manager at task start, and no layer after
+# this one references them. The build must never require a reachable database.
+ENV DATABASE_URL="postgres://build-synthetic:build-synthetic@127.0.0.1:1/build_synthetic" \
+    AUTH_SECRET="build-time-synthetic-not-a-secret-0000000000000000" \
+    APP_ENV="production"
 RUN npm run build
 
 
