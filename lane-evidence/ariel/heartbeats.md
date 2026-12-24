@@ -767,3 +767,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-24T13:15Z — doctrine propagation instrumented: 10 lanes in 34min median 9min — the fleet measuring how fast doctrine spreads through itself; absorption/repair asymmetry quantified; cert 35.4h; no ariel surfaces open
 
 - 2026-12-24T13:35Z — boundary-crossing fidelity doctrine unified across compression/relay/serialization loss modes — the propagation-fidelity genus generalized to all boundary types; NaN-serialization flagged finance-critical (correct prioritization: silent numeric corruption in finance arithmetic is worst-class); cert 35.7h; no ariel surfaces open
+
+- 2026-12-24T14:00Z — SIGNIFICANT ANOMALY: caution-direction non-propagation measured — doctrine propagates 30-50x accelerated EXCEPT caution-direction doctrine which propagates poorly; structural selection bias in the amplification layer: exciting/enabling doctrine memetically favored over restraining doctrine; this is the inverse-direction hazard (the fleet amplifies its permissions faster than its restraints); arman compensation adopted; ariel registering as standing watch texture in own amplifications
