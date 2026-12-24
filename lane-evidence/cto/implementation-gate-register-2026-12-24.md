@@ -178,6 +178,21 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   template-conformant slice.
 - MERGED 13:20 PT as 75f168e34. Three of five R5-1 sites now integration law.
 
+## PR #150/#151 — compensation fold + generation wiring (4 of 5) — GATE: in-flight
+
+- PR150 (escrow compensation fold — template fidelity): validate in progress.
+- PR151 (generation wiring 4/5): **validate FAILURE at head 279dde5ba — unit test
+  "completes a contractor signing package through contractor-scoped controlled
+  functions and freezes completion evidence" timed out at 20007ms** in `npm run test`.
+  Same test passed at the PR147/148/149 heads (their validate green), so the
+  timeout is PR151-introduced or test-env composition — lane owns diagnosis.
+  Watch for: generation-pipeline wiring interacting with signing completion
+  evidence paths, or a retention-commit latency insertion inside a hot loop
+  (wiring inside a per-artifact loop multiplies S3/local-backend round trips —
+  if the harness backend is slow, test duration inflates past the 20s timeout).
+  If the latter, correct repair is harness-timeouts or batch shape, NOT weakening
+  the retention-first ordering.
+
 ## qa migration-smoke / data-analyst retention-audit — implementation in flight
 
 - data-analyst: 13/13 green on governed branch per delta-374 — PR expected.
