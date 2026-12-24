@@ -78,7 +78,9 @@ describe('ULID generation', () => {
   });
 
   it('is monotonic within the same millisecond', () => {
-    const now = 1700000000000;
+    // Times are clock-relative: the regression freeze pins lastTime to the
+    // greatest time ever seen, so injected times must exceed wall clock.
+    const now = Date.now() + 100000;
     const first = generateUlid(now);
     const second = generateUlid(now);
     const third = generateUlid(now);
@@ -87,7 +89,7 @@ describe('ULID generation', () => {
   });
 
   it('never collides across a burst in one millisecond', () => {
-    const now = 1700000000000;
+    const now = Date.now() + 200000;
     const seen = new Set<string>();
     for (let index = 0; index < 500; index += 1) {
       seen.add(generateUlid(now));
@@ -96,9 +98,21 @@ describe('ULID generation', () => {
   });
 
   it('encodes the timestamp in the time-ordered prefix', () => {
-    const earlier = generateUlid(1700000000000);
-    const later = generateUlid(1700000000001);
+    const base = Date.now() + 300000;
+    const earlier = generateUlid(base);
+    const later = generateUlid(base + 1);
     expect(earlier.slice(0, 10) < later.slice(0, 10)).toBe(true);
+  });
+
+  it('survives clock regression without ordering inversion (OBS-1)', () => {
+    const base = Date.now() + 400000;
+    const advanced = generateUlid(base + 1000);
+    const regressed = generateUlid(base);
+    // Time component freezes at last-seen time; ordering is preserved by the
+    // same-millisecond increment path rather than inverted by the regression.
+    expect(regressed.slice(0, 10) >= advanced.slice(0, 10)).toBe(true);
+    expect(regressed > advanced).toBe(true);
+    expect(regressed).not.toBe(advanced);
   });
 });
 

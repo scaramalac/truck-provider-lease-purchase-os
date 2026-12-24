@@ -67,6 +67,12 @@ function incrementUlidRandom(digits: number[]): number[] | null {
 }
 
 export function generateUlid(now: number = Date.now()): string {
+  // Monotonicity must survive clock regression (NTP step-back, manual adjustment):
+  // freeze the time component at the last-seen time rather than emitting a
+  // time-ordered prefix inversion. Uniqueness is unaffected either way (fresh
+  // entropy or increment both hold), but consumers scanning keys in lexical
+  // order rely on the monotonicity claim being unconditional.
+  if (now < ulidLastTime) now = ulidLastTime;
   if (now === ulidLastTime) {
     const incremented = incrementUlidRandom(ulidLastRandom);
     if (incremented) {
