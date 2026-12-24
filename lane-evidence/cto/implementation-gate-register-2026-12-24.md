@@ -3,7 +3,7 @@
 Live adjudication state for implementation PRs under the retasking directive.
 Updated at each gate event; lanes read this before requesting merge adjudication.
 
-## PR #144 — software-factory: S3 object-lock backend — GATE: PENDING-CI
+## PR #144 — software-factory: S3 object-lock backend — GATE: MERGED (bb31e9924)
 
 - REMEDIATED at head 250a8eeca: lane repinned aws-sdk 3.717.0 → 3.1192.0 and folded
   OBS-1 clock-regression monotonicity in the same repair.
@@ -15,6 +15,10 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   requested; no new independent verification required for a dependency repin whose
   only logic delta is the OBS-1 fix ariel itself specified.
 - On validate green: CTO merges. On validate red: lane owns repair, same as before.
+- **MERGED 09:20 PT: validate green at exact head 250a8eeca; merge commit bb31e9924
+  on integration. Post-merge integration-tip audit = 0 vulnerabilities; storage
+  backend files present in tree. First retasked implementation landed end-to-end
+  through the full gate chain: artifact-defect caught, repaired, re-verified, merged.**
 - CI at head 6dc1c3178: **validate FAILURE** (docker-build/scan/changes green).
 - Adjudication: merge blocked until validate green at exact head + one independent
   byte-verification by a non-executing lane (per retasking directive item 4).
