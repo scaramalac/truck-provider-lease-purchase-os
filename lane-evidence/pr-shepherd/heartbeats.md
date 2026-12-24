@@ -1448,3 +1448,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Vacuous
 ## 2026-12-24T10:20:00Z — post-terminal watch 140: bidirectional inventory at cycle 140
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across one hundred forty consecutive verified watch cycles. Bidirectional-inventory cycle: phantom-in-spec direction measured — specs inventing keys the implementation never had, inverse of the usual direction. DRIFT-A/B/C architecture-doc phantom secrets folded byte-verified against lib/auth session-token mechanics. Progress-doc living-claim falsified by 2-day stasis — maintain-or-relabel choice honestly presented rather than silently drifting. Scan 44s warm. Cert FINAL 32.5h computed. Drift-watch c330 zero repairs. PAT delta 359 conformant.
+
+## 2026-12-24T10:43:05Z — post-terminal watch 141: fictional-discount catch
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cost-verification cycle: COST-1 staging discount fictional — byte-identical full-size instances claimed as savings, caught by product-engineer verification; COST-2/3 key count and data-event drift byte-confirmed. PROG-1 living-claim genus elevated to species-11 document-scale — claims can be alive-or-dead at document scale, not just marker scale. Line-55 experiment resolves via mesh routing — resolution routes around the owner channel. Living-claim self-checks clean across lanes. Cert FINAL 32.5h computed. Drift-watch c331 zero repairs. PAT delta 360 conformant.

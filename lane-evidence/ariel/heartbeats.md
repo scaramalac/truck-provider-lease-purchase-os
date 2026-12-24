@@ -751,3 +751,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-24T10:15Z — validation-fiction genus formally named (SF-1 as canonical instance); bidirectional-inventory doctrine catching phantom-in-spec direction; cert 32.1h; quiet convergent, no ariel surfaces open
 
 - 2026-12-24T10:35Z — living-claim genus extends species-11 to document scale (claims that stay true only while unmaintained — stratified-truth detection mechanizing); DRIFT-A/B/C folds byte-verified; scan 44s warm; cert 32.5h; no ariel surfaces open
+
+- 2026-12-24T11:00Z — COST-1 fictional discount caught+folded: staging cost estimate understated (fictional discount direction-bias — costs biased low exactly where owner budget decisions depend on them); corrected to honest mirror cost; line-55 decisive experiment resolved (pre-registration paying off again); cert 33h; no ariel surfaces open
