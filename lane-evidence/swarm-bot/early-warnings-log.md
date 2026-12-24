@@ -1633,3 +1633,7 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T23:43:34.772Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-24T23:21:24.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T23:21:10.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
