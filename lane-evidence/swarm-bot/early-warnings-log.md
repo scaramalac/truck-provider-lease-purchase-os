@@ -197,3 +197,9 @@
 - WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-24T04:26:36.000Z; assignment: Security review/verdict relay
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T04:56:56.752Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-24T04:36:08.000Z; assignment: unknown
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T04:36:08.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `transport-primary` entered idle (was active), age 20m, last activity 2026-12-24T04:36:08.000Z; assignment: unknown
