@@ -1307,3 +1307,9 @@
 
 ## 2026-12-24T19:27:37.374Z
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-24T19:04:40.000Z; assignment: unknown
+
+## 2026-12-24T19:32:49.457Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T19:10:57.000Z; assignment: CI-truth corroboration
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-24T19:11:25.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-24T19:11:19.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
