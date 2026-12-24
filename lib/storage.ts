@@ -3,6 +3,7 @@ import { createReadStream } from 'node:fs';
 import type { Readable } from 'node:stream';
 import fs from 'fs/promises';
 import path from 'path';
+import { createS3BackendFromEnvironment, S3_BACKEND_IDENTIFIER } from '@/lib/object-storage-s3';
 
 const allowedTypes = new Map([
   ['application/pdf', '.pdf'],
@@ -68,6 +69,12 @@ export interface PrivateObjectStorageBackend {
   getObject(storageKey: string): Promise<Buffer>;
   createObjectReadStream(storageKey: string): Readable;
   deleteUncommittedObject(storageKey: string, expectedSha256: string): Promise<void>;
+  /**
+   * Retention-at-commit transition (phase-13 WS5 R5-1). Callers invoke this
+   * BEFORE the database commit that makes the object referenced evidence, so a
+   * crash never leaves a committed-reference-but-unretained object.
+   */
+  commitObjectRetention(storageKey: string, expectedSha256: string): Promise<void>;
 }
 
 class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
@@ -106,14 +113,29 @@ class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
     if (actualSha256 !== expectedSha256) throw new Error('Uncommitted object cleanup integrity mismatch');
     await fs.rm(objectPath);
   }
+
+  async commitObjectRetention(storageKey: string, expectedSha256: string): Promise<void> {
+    const objectPath = this.objectPath(storageKey);
+    const bytes = await fs.readFile(objectPath);
+    const actualSha256 = crypto.createHash('sha256').update(bytes).digest('hex');
+    if (actualSha256 !== expectedSha256) throw new Error('Object retention commit integrity mismatch');
+    // The local filesystem backend carries no object-lock semantics; retention
+    // is honestly a no-op here. Immutability guarantees exist only on the S3
+    // object-lock backend, which is why local remains development-only.
+  }
 }
 
 export function getPrivateObjectStorageBackend(): PrivateObjectStorageBackend {
   const backend = process.env.PRIVATE_OBJECT_STORAGE_BACKEND ?? 'local_private_development';
-  if (backend !== 'local_private_development') {
-    throw new Error(`Private object storage backend ${backend} is registered as an adapter boundary but is not configured in this environment`);
+  if (backend === 'local_private_development') {
+    return new LocalPrivateObjectStorageBackend();
   }
-  return new LocalPrivateObjectStorageBackend();
+  if (backend === S3_BACKEND_IDENTIFIER) {
+    // Fail-closed: missing or partial bucket configuration throws inside the
+    // factory — there is no silent local fallback when S3 is selected.
+    return createS3BackendFromEnvironment();
+  }
+  throw new Error(`Private object storage backend ${backend} is registered as an adapter boundary but is not configured in this environment`);
 }
 
 export async function storeDocumentBytes(organizationId: string, bytes: Buffer) {
@@ -130,6 +152,10 @@ export function createDocumentObjectReadStream(storageKey: string) {
 
 export async function deleteUncommittedDocumentObject(storageKey: string, expectedSha256: string) {
   return getPrivateObjectStorageBackend().deleteUncommittedObject(storageKey, expectedSha256);
+}
+
+export async function commitDocumentObjectRetention(storageKey: string, expectedSha256: string) {
+  return getPrivateObjectStorageBackend().commitObjectRetention(storageKey, expectedSha256);
 }
 
 export async function hashDocumentObject(storageKey: string) {
