@@ -686,3 +686,12 @@
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-24T11:29:31.000Z; assignment: Merge-train regression watch
 - WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-24T11:29:23.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T11:29:02.000Z; assignment: unknown
+
+## 2026-12-24T11:55:16.677Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-24T11:32:44.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T11:32:37.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T11:33:52.000Z; assignment: unknown
