@@ -320,3 +320,12 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T06:00:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T06:01:19.000Z; assignment: unknown
+
+## 2026-12-24T06:30:11.555Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-24T06:07:33.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-24T06:07:42.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-24T06:07:44.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 26m, last activity 2026-12-24T06:03:36.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
