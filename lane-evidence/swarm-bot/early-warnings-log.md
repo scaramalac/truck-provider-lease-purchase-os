@@ -711,3 +711,14 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T11:55:58.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-24T11:55:17.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T11:55:55.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T12:21:06.910Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-24T11:59:23.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-24T11:59:21.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-24T11:59:50.000Z; assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-24T11:57:55.000Z; assignment: unknown
