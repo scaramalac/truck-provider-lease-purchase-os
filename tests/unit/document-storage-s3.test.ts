@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Readable } from 'node:stream';
 import crypto from 'crypto';
 import {
@@ -285,5 +285,77 @@ describe('S3PrivateObjectStorageBackend cleanup-path deletion', () => {
     await backend.commitObjectRetention(stored.storageKey, stored.sha256);
     await expect(backend.deleteUncommittedObject(stored.storageKey, stored.sha256)).rejects.toThrow(/committed evidence/);
     expect(objects.has(stored.storageKey)).toBe(true);
+  });
+});
+
+describe('backend environment selection (fail-closed production posture)', () => {
+  const ENV_KEYS = ['PRIVATE_OBJECT_STORAGE_BACKEND', 'PRIVATE_OBJECT_STORAGE_S3_BUCKET', 'PRIVATE_OBJECT_STORAGE_S3_RETENTION_YEARS', 'PRIVATE_OBJECT_STORAGE_S3_REGION', 'AWS_REGION'] as const;
+
+  function setEnv(overrides: Record<string, string | undefined>) {
+    for (const key of ENV_KEYS) {
+      if (key in overrides) vi.stubEnv(key, overrides[key] as string);
+      else vi.stubEnv(key, undefined as unknown as string);
+    }
+  }
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('refuses silent local fallback in production when the backend variable is unset', async () => {
+    const { getPrivateObjectStorageBackend } = await import('@/lib/storage');
+    setEnv({});
+    try {
+      vi.stubEnv('NODE_ENV', 'production');
+      expect(() => getPrivateObjectStorageBackend()).toThrow(/refusing silent local fallback/);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('permits the local development default outside production', async () => {
+    const { getPrivateObjectStorageBackend } = await import('@/lib/storage');
+    setEnv({});
+    try {
+      vi.stubEnv('NODE_ENV', 'development');
+      expect(() => getPrivateObjectStorageBackend()).not.toThrow();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('fails closed when s3 is selected without complete configuration', async () => {
+    const { getPrivateObjectStorageBackend } = await import('@/lib/storage');
+    setEnv({ PRIVATE_OBJECT_STORAGE_BACKEND: 's3_private_documents' });
+    try {
+      expect(() => getPrivateObjectStorageBackend()).toThrow(/fail-closed/);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('initializes the s3 backend under complete configuration', async () => {
+    const { getPrivateObjectStorageBackend } = await import('@/lib/storage');
+    setEnv({
+      PRIVATE_OBJECT_STORAGE_BACKEND: 's3_private_documents',
+      PRIVATE_OBJECT_STORAGE_S3_BUCKET: 'documents-bucket',
+      PRIVATE_OBJECT_STORAGE_S3_RETENTION_YEARS: '7',
+      PRIVATE_OBJECT_STORAGE_S3_REGION: 'us-east-1'
+    });
+    try {
+      expect(() => getPrivateObjectStorageBackend()).not.toThrow();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('rejects unknown backend identifiers', async () => {
+    const { getPrivateObjectStorageBackend } = await import('@/lib/storage');
+    setEnv({ PRIVATE_OBJECT_STORAGE_BACKEND: 'mystery_backend' });
+    try {
+      expect(() => getPrivateObjectStorageBackend()).toThrow(/not configured/);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
