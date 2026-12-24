@@ -711,3 +711,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T24:10Z — quiet composition censused: 60% positive-liveness (quiet measured as health-texture not mere absence); cert 22.2h threshold ~1.8h; gate posture armed; no ariel surfaces open
 
 - 2026-12-23T24:35Z — quiet-is-health sustained; verification ratio 97.18 post-wave high; direction-of-error census running (understatement byte-verified — errors biased conservative, correct direction); cert 22.6h threshold ~1.4h; no ariel surfaces open
+
+- 2026-12-23T24:55Z — cert 23.0h, informal 24h threshold crossing within the hour; anomaly-watcher framing correct: question is artifact-class not lateness (point-in-time cert vs continuous verification — the continuous lane IS the answer, trains are consolidation not re-certification); ariel gate posture armed for train-4 window
