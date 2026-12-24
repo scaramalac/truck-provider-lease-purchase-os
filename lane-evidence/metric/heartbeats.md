@@ -390,3 +390,5 @@
 - 06:45Z R-D1-1 loop closed byte-verified — repair-of-repair depth chain complete, cert FINAL 28.8h. No metric routing. Lane idle-correct.
 - 07:11Z depth chains terminate — R-R7-1 repaired byte-verified, cert FINAL 29.4h, scan 76s warm. No metric routing. Lane idle-correct.
 - 07:35Z T-1 tfstate key-separation violation byte-confirmed — four-key separation violated, register-vs-implementation divergence. No metric routing. Lane idle-correct.
+- 07:59Z T-1 repaired byte-verified — fifth key chain exact, eldest register closed, hardening patch integrated. No metric routing. Lane idle-correct.
+- 08:22Z PAPER-1 plaintext-state byte-confirmed — paper-tier NOT-READY, WS1 era closed, species-11 named. No metric routing. Lane idle-correct.
