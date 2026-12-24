@@ -1486,3 +1486,8 @@
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-24T21:16:31.000Z; assignment: CI-truth corroboration
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-24T21:12:48.000Z; assignment: unknown
+
+## 2026-12-24T21:42:49.180Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-24T21:20:07.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
