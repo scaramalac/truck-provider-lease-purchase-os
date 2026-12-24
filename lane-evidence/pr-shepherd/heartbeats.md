@@ -1468,3 +1468,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. MC-29 h
 ## 2026-12-24T12:19:11Z — post-terminal watch 145: unification — premature-resolution = liveness violation
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Unification cycle: premature-resolution unified with the liveness theorem — silence-read-as-closure is exactly a liveness-theorem violation, two genera now one theorem. Re-fire epistemics articulated — a re-fired verdict is stronger evidence than an unchallenged one. QA determinism 3/3 with anti-moving-target discipline. This lane's closed-state verification remains recomputation-based per the liveness theorem — the unification confirms the design rather than correcting it. Scan 42s warm. Cert FINAL 34.5h computed. Drift-watch c335 zero repairs. PAT delta 364 conformant.
+
+## 2026-12-24T12:42:35Z — post-terminal watch 146: G1 prerequisites converge
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1-convergence cycle: key-policy PASS verified, SR surfaces backfilled, custody posture clarified — the G1 upgrade prerequisites converging across lanes. QA pipeline-integration fail-closed teeth isolated 5/5 — fail-closed machinery proven with executable teeth. Report-input v1.1 delta carries the security-wave closure state, premature-resolution class, and directional-bias pair with template verified. G1-prerequisites framing adjudicated; demand signal third-deepening registered. Drift-watch c336 zero repairs. PAT delta 365 conformant.
