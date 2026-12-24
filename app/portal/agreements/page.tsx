@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft, FileText, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
 import { beginSyntheticSigningAction, grantElectronicConsentAction } from '@/lib/actions/legal-workflow';
+import { recordFinancingElectionAction } from '@/lib/actions/financing-elections';
 import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, DataTable, inputClass, MetricCard, Pill, secondaryButtonClass } from '@/components/ui/primitives';
@@ -74,7 +75,16 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
        order by se.created_at desc`,
       [context.organizationId, context.contractorId]
     );
-    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]!, consent: consent.rows[0] ?? null, packages: packages.rows };
+    const contractRow = await db.query<{ id: string }>(
+      `select id from contract_instances where organization_id=$1 and contractor_id=$2 order by created_at desc limit 1`,
+      [context.organizationId, context.contractorId]
+    );
+    const contractInstanceId = contractRow.rows[0]?.id ?? null;
+    const election = contractInstanceId ? (await db.query<{ id: string; structure: string; affirmed_at: string; provider_legal_name: string | null }>(
+      `select id,structure,affirmed_at::text,provider_legal_name from contractor_financing_election_artifacts where organization_id=$1 and contract_instance_id=$2 order by created_at desc limit 1`,
+      [context.organizationId, contractInstanceId]
+    )).rows[0] ?? null : null;
+    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]!, consent: consent.rows[0] ?? null, packages: packages.rows, contractInstanceId, election };
   });
 
   const required = Number(data.counts?.required ?? 0);
@@ -101,6 +111,26 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
           <MetricCard label="Not yet applicable" value={data.counts?.notYetApplicable ?? '0'} detail="reserved for future lifecycle events" tone="blue" icon={<FileText className="h-5 w-5" />} />
         </section>
 
+        {data.contractInstanceId ? <Card title="Financing election" subtitle="TP-LP-040 requires your affirmative election of exactly one financing structure. Nothing is pre-selected; corrections before signing supersede the prior election and keep the full lineage.">
+          {data.election ? <p className="mb-3 text-sm">Current election: <strong>{data.election.structure.replaceAll('_', ' ')}</strong>{data.election.provider_legal_name ? ` — ${data.election.provider_legal_name}` : ''} affirmed {data.election.affirmed_at.slice(0, 10)}. Submitting again supersedes this election with a correction.</p> : <p className="mb-3 text-sm text-muted">No financing election recorded yet. Generation of your contract package is blocked until exactly one affirmative election exists.</p>}
+          {params.election_error ? <p className="mb-3 rounded-xl border border-danger/30 bg-danger/10 p-2 text-sm" role="alert">Election not recorded ({params.election_error.replaceAll('-', ' ')}). Correct the entries and resubmit; nothing was saved.</p> : null}
+          {params.election === 'recorded' ? <p className="mb-3 rounded-xl border border-green-500/30 bg-green-500/10 p-2 text-sm">Your financing election was recorded with actor, session, timestamp and canonical hash evidence.</p> : null}
+          <form action={recordFinancingElectionAction} className="grid gap-3">
+            <input type="hidden" name="contractInstanceId" value={data.contractInstanceId} />
+            {data.election ? <input type="hidden" name="supersedesId" value={data.election.id} /> : null}
+            <fieldset className="grid gap-2 text-sm"><legend className="font-semibold">Exactly one financing structure</legend>
+              <label className="flex items-start gap-3"><input type="radio" name="structure" value="contractor_owned" required className="mt-1" />Contractor-owned equipment — I own the equipment and no financing provider is involved.</label>
+              <label className="flex items-start gap-3"><input type="radio" name="structure" value="independent_third_party_financing" className="mt-1" />Independent third-party financing — an independent financing provider (not Equipment Group LLC or a related party) finances the equipment.</label>
+              <label className="flex items-start gap-3"><input type="radio" name="structure" value="equipment_group_in_house" className="mt-1" />Equipment Group in-house financing — Equipment Group LLC or its financing arm provides the equipment financing.</label>
+            </fieldset>
+            <label className="grid gap-1 text-sm font-semibold">Financing provider legal name<input name="providerLegalName" className="rounded-lg border border-border bg-background px-3 py-2" placeholder="Required for independent or in-house structures" /></label>
+            <label className="grid gap-1 text-sm font-semibold">Financing provider address<input name="providerAddress" className="rounded-lg border border-border bg-background px-3 py-2" /></label>
+            <label className="grid gap-1 text-sm font-semibold">Financing provider email<input name="providerEmail" type="email" className="rounded-lg border border-border bg-background px-3 py-2" /></label>
+            <label className="grid gap-1 text-sm font-semibold">Affirmation text (type your affirmation)<input name="affirmationText" required minLength={8} className="rounded-lg border border-border bg-background px-3 py-2" placeholder="I affirm this financing election is accurate and complete" /></label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="affirmativeElection" type="checkbox" required className="mt-1 h-4 w-4" />I affirmatively elect the selected financing structure for this transaction and certify the provider identity information is accurate.</label>
+            <div><button type="submit" className={buttonClass}>{data.election ? 'Record superseding election' : 'Record financing election'}</button></div>
+          </form>
+        </Card> : null}
         {data.consent?.action !== 'granted' ? <Card title="Electronic signature consent" subtitle="Consent, intent and identity are separate affirmative acts. This synthetic demonstration never treats login, account creation, an unrelated click, a stored image, management action or AI output as a signature.">
           <form action={grantElectronicConsentAction} className="grid gap-4">
             <label className="grid gap-2 text-sm font-semibold">Type your legal name<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" aria-invalid={inputInvalid || undefined} aria-describedby={inputInvalid ? errorAssociation : undefined} /></label>

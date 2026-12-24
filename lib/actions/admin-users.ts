@@ -1,5 +1,9 @@
 'use server';
 
+import { redirect } from 'next/navigation';
+import { PrivilegedStepUpRequiredError, requirePrivilegedStepUp } from '@/lib/step-up';
+
+
 import { z } from 'zod';
 import bcrypt from 'bcryptjs';
 import { requirePermission } from '@/lib/auth/guard';
@@ -120,10 +124,19 @@ export async function assignUserRoleAction(formData: FormData) {
   if (roleCode === 'contractor') throw new Error('Use a contractor-scoped invitation to assign contractor access');
   assertCanAssignRole(context, roleCode);
   const sessionTokenHash = await requiredSessionTokenHash();
-  const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ admin_assign_user_role: boolean }>(
-    `select * from admin_assign_user_role($1,$2,$3,$4)`,
-    [sessionTokenHash, context.organizationId, userId, roleCode]
-  ));
+  let result;
+  try {
+    result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return db.query<{ admin_assign_user_role: boolean }>(
+        `select * from admin_assign_user_role($1,$2,$3,$4)`,
+        [sessionTokenHash, context.organizationId, userId, roleCode]
+      );
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/administration?error=privileged-step-up-required');
+    throw error;
+  }
   if (result.rows[0]?.admin_assign_user_role !== true) throw new Error('User is not a member of this organization');
 }
 
@@ -132,10 +145,19 @@ export async function revokeUserRoleAction(formData: FormData) {
   const userRoleId = String(formData.get('userRoleId') ?? '');
   if (!userRoleId) throw new Error('User role is required');
   const sessionTokenHash = await requiredSessionTokenHash();
-  const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ admin_revoke_user_role: boolean }>(
-    `select * from admin_revoke_user_role($1,$2,$3)`,
-    [sessionTokenHash, context.organizationId, userRoleId]
-  ));
+  let result;
+  try {
+    result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return db.query<{ admin_revoke_user_role: boolean }>(
+        `select * from admin_revoke_user_role($1,$2,$3)`,
+        [sessionTokenHash, context.organizationId, userRoleId]
+      );
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/administration?error=privileged-step-up-required');
+    throw error;
+  }
   if (result.rows[0]?.admin_revoke_user_role !== true) throw new Error('User role not found in this organization');
 }
 

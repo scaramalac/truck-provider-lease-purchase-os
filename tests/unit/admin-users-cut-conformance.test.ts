@@ -104,6 +104,9 @@ async function createActor(
     ...input,
     roles: [input.roleCode],
   });
+  for (const actionClass of ['financial_approval', 'legal_execution', 'administrative_configuration']) {
+    await db.query('select record_privileged_step_up($1,$2,$3,$4)', [input.organizationId, userId, actionClass, 'totp']);
+  }
   const token = randomToken(32);
   await db.query(
     `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id)

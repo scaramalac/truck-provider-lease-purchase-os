@@ -138,6 +138,9 @@ describe('ancillary charge settlement ledger cycles', () => {
         const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`synthetic.cycle.${role}.${tag}@example.invalid`, `Synthetic cycle ${role} ${tag}`]);
         await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
         await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+        for (const actionClass of ['financial_approval','legal_execution','administrative_configuration']) {
+          await db.query('select record_privileged_step_up($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
+        }
         actorIds.push(user.rows[0]!.id);
       }
       return { contractInstanceId, contractorId, serviceId: service.rows[0]!.id, chargeId: charge.rows[0]!.id, passThroughChargeId: passThroughCharge.rows[0]!.id, actorIds };

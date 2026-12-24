@@ -8,6 +8,7 @@ import { withDbContext } from '@/lib/db';
 import { auditLog } from '@/lib/audit';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import type { ContractTransactionPayload, ContractTransactionType } from '@/lib/contracts/field-dictionary';
+import { buildAcceleratedOwnershipEconomics, buildWalkawayLeaseTerms } from '@/lib/contracts/canonical-artifacts';
 
 function sha256(value: string) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -74,8 +75,8 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
   const trailer = equipment.rows.find((row) => row.id === trailerId && row.unit_type === 'trailer');
   if (!tractor || !trailer) throw new Error('select valid tractor and trailer equipment records');
   const equipmentLabel = (unit: NonNullable<typeof tractor>) => `${unit.model_year ?? 'unknown year'} ${unit.make ?? 'unknown make'} ${unit.model ?? 'unknown model'}`.replace(/\s+/g, ' ').trim();
-  const ancillary = await db.query<{ election_id: string; price_version_id: string; service_key: string; name: string; category: string; contractor_price_cents: string; billing_frequency: string }>(
-    `select cse.id election_id,cse.price_version_id,ascat.service_key,ascat.name,ascat.category,aspv.contractor_price_cents::text,aspv.billing_frequency
+  const ancillary = await db.query<{ election_id: string; price_version_id: string; service_key: string; name: string; category: string; contractor_price_cents: string; billing_frequency: string; pricing_version: string; version_hash: string; cancellation_summary: string | null; third_party_provider: string | null; effective_from: string }>(
+    `select cse.id election_id,cse.price_version_id,ascat.service_key,ascat.name,ascat.category,aspv.contractor_price_cents::text,aspv.billing_frequency,aspv.version::text pricing_version,aspv.version_hash,coalesce(ascat.contractor_cancellation_summary,aspv.cancellation_proration_method) cancellation_summary,ascat.third_party_provider,aspv.effective_from::text
        from contractor_service_elections cse
        join ancillary_service_catalog ascat on ascat.id=cse.service_catalog_id and ascat.organization_id=cse.organization_id
        join ancillary_service_price_versions aspv on aspv.id=cse.price_version_id and aspv.organization_id=cse.organization_id
@@ -83,6 +84,93 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
       order by ascat.service_key`,
     [organizationId,contract.contractor_id]
   );
+  // C-1-consent derivation: positive insurance elections derive exclusively from signed
+  // affirmative contractor election rows joined to their typed coverage details — never
+  // from management preparation input. Coverage facts are the contractor-signed canonical
+  // terms of the election; missing or non-weekly facts fail validation closed downstream.
+  const insuranceRows = await db.query<{
+    coverage_type: string; contractor_price_cents: string; billing_frequency: string;
+    third_party_provider: string | null; deductible_cents: string | null; coverage_limit_cents: string | null;
+    fixed_administration_fee_cents: string | null; coverage_details: Record<string, unknown> | null; terms_disclosure_payload: Record<string, unknown> | null;
+  }>(
+    `select aicd.coverage_type,aspv.contractor_price_cents::text,aspv.billing_frequency,ascat.third_party_provider,aicd.deductible_cents::text,aicd.coverage_limit_cents::text,aspv.fixed_administration_fee_cents::text,cse.coverage_details,cse.terms_disclosure_payload
+       from contractor_service_elections cse
+       join ancillary_service_catalog ascat on ascat.id=cse.service_catalog_id and ascat.organization_id=cse.organization_id
+       join ancillary_service_price_versions aspv on aspv.id=cse.price_version_id and aspv.organization_id=cse.organization_id
+       join ancillary_insurance_coverage_details aicd on aicd.contractor_service_election_id=cse.id and aicd.organization_id=cse.organization_id
+      where cse.organization_id=$1 and cse.contractor_id=$2 and cse.status in ('elected_pending_activation','active') and cse.affirmative_election=true
+        and ascat.category='insurance' and aicd.cancelled_at is null`,
+    [organizationId,contract.contractor_id]
+  );
+  type CoverageLineFacts = NonNullable<NonNullable<ContractTransactionPayload['insuranceCoverageFacts']>['physicalDamage']>;
+  const deriveInsuranceFacts = (): {
+    elections: { tractorPhysicalDamage: boolean; trailerPhysicalDamage: boolean; occupationalAccident: boolean; nonTruckingLiability: boolean };
+    facts?: NonNullable<ContractTransactionPayload['insuranceCoverageFacts']>;
+  } => {
+    const elections = { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: false, nonTruckingLiability: false };
+    const facts: NonNullable<ContractTransactionPayload['insuranceCoverageFacts']> = {};
+    let anyFacts = false;
+    for (const row of insuranceRows.rows) {
+      // never convert billing frequencies — only an exact weekly program cost is canonical
+      if (row.billing_frequency !== 'weekly') continue;
+      const details = row.coverage_details ?? {};
+      // consent-bound sourcing: the signed terms disclosure payload is hash-bound at election
+      // time — its cancellation summary and terms summary are exactly what the contractor
+      // signed. coverage_details jsonb terms are a secondary carrier. Neither present → empty,
+      // and validation fails closed downstream.
+      const signedPayload = (row.terms_disclosure_payload ?? {}) as { service?: { cancellationSummary?: unknown; thirdPartyProvider?: unknown }; priceVersion?: { cancellationProrationMethod?: unknown; termsSummary?: unknown } };
+      const signedCancellation = typeof signedPayload.service?.cancellationSummary === 'string' ? signedPayload.service.cancellationSummary : '';
+      const signedTerms = typeof signedPayload.priceVersion?.termsSummary === 'string' ? signedPayload.priceVersion.termsSummary : '';
+      const exclusionsSummary = typeof details.exclusionsSummary === 'string' && details.exclusionsSummary !== '' ? details.exclusionsSummary : signedTerms;
+      const cancellationRightsSummary = typeof details.cancellationRightsSummary === 'string' && details.cancellationRightsSummary !== '' ? details.cancellationRightsSummary : signedCancellation;
+      const limitsFromDetails = typeof details.coverageLimitsSummary === 'string' ? details.coverageLimitsSummary : '';
+      const limitCents = row.coverage_limit_cents === null ? null : Number(row.coverage_limit_cents);
+      const coverageLimitsSummary = limitsFromDetails || (limitCents === null ? '' : `coverage limit ${(limitCents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+      const base: CoverageLineFacts = {
+        weeklyCostCents: Number(row.contractor_price_cents),
+        insurer: typeof signedPayload.service?.thirdPartyProvider === 'string' && signedPayload.service.thirdPartyProvider !== '' ? signedPayload.service.thirdPartyProvider : row.third_party_provider ?? '',
+        coverageLimitsSummary,
+        exclusionsSummary,
+        cancellationRightsSummary,
+        administrativeMarginCents: row.fixed_administration_fee_cents === null ? 0 : Number(row.fixed_administration_fee_cents)
+      };
+      if (row.coverage_type === 'tractor_physical_damage' || row.coverage_type === 'trailer_physical_damage') {
+        if (row.coverage_type === 'tractor_physical_damage') elections.tractorPhysicalDamage = true;
+        else elections.trailerPhysicalDamage = true;
+        // tractor and trailer physical damage render as one combined election line; when both
+        // are elected the facts must agree on a single program cost, or validation fails closed
+        // downstream through the positive-election completeness oracle.
+        const lineFacts = { ...base, deductibleCents: row.deductible_cents === null ? 0 : Number(row.deductible_cents) };
+        if (!facts.physicalDamage) {
+          facts.physicalDamage = lineFacts;
+          anyFacts = true;
+        } else {
+          // both tractor and trailer elected: the combined template line can only render
+          // honestly when the two coverages carry identical cost, deductible, and insurer
+          // (one program coverage over the unit combination). Distinct facts can never be
+          // silently merged — dropping the facts fails validation closed downstream rather
+          // than misrepresenting either coverage. Itemized per-equipment rendering is a
+          // canon design decision (see status-stepup-coverage-matrix-policy-input-2026-12-22);
+          // this guard forecloses none of the options.
+          const existing = facts.physicalDamage;
+          const agree = existing.weeklyCostCents === lineFacts.weeklyCostCents
+            && existing.deductibleCents === lineFacts.deductibleCents
+            && existing.insurer === lineFacts.insurer;
+          if (!agree) delete facts.physicalDamage;
+        }
+      } else if (row.coverage_type === 'non_trucking_liability') {
+        elections.nonTruckingLiability = true;
+        facts.nonTruckingLiability = { ...base };
+        anyFacts = true;
+      } else if (row.coverage_type === 'occupational_accident') {
+        elections.occupationalAccident = true;
+        facts.occupationalAccident = { ...base };
+        anyFacts = true;
+      }
+    }
+    return { elections, facts: anyFacts ? facts : undefined };
+  };
+  const derivedInsurance = deriveInsuranceFacts();
   const paymentTermMonths = integerField(formData, 'paymentTermMonths');
   const payload: ContractTransactionPayload = {
     transactionType: textField(formData, 'transactionType', 'accelerated_lease_purchase') as ContractTransactionType,
@@ -104,8 +192,6 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     lessorIndependenceConfirmed: booleanField(formData, 'lessorIndependenceConfirmed'),
     financingProviderType: textField(formData, 'financingProviderType', 'independent_financing_provider') as ContractTransactionPayload['financingProviderType'],
     relatedPartyRelationshipSummary: textField(formData, 'relatedPartyRelationshipSummary'),
-    financingChargeCents: moneyCentsField(formData, 'financingChargeDollars'),
-    nominalAnnualFinancingRatePercent: Number(String(formData.get('nominalAnnualFinancingRatePercent') ?? '0')),
     paymentContinuationIndependentOfCarrier: booleanField(formData, 'paymentContinuationIndependentOfCarrier'),
     tractorUnitId: tractor.id,
     tractorUnitNumber: tractor.unit_number,
@@ -116,14 +202,10 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     trailerUnitNumber: trailer.unit_number,
     trailerVin: trailer.vin ?? '',
     trailerYearMakeModel: equipmentLabel(trailer),
-    purchasePriceCents: moneyCentsField(formData, 'purchasePriceDollars'),
     downPaymentCents: moneyCentsField(formData, 'downPaymentDollars'),
     weeklyPaymentCents: moneyCentsField(formData, 'weeklyPaymentDollars'),
     paymentTermMonths,
     paymentTermWeeks: Math.round(paymentTermMonths * 52 / 12),
-    startupDeferralWeeks: integerField(formData, 'startupDeferralWeeks'),
-    purchaseOptionType: textField(formData, 'purchaseOptionType'),
-    residualAmountCents: moneyCentsField(formData, 'residualAmountDollars'),
     businessConfigurationSnapshot: {
       configVersionId: contract.config_version_id ?? '',
       configVersion: contract.config_version ?? '',
@@ -141,18 +223,21 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     carrierPercent: Number(contract.gross_pool_percent),
     weeklyTrailerRentCents: Number(contract.weekly_trailer_rent_cents ?? 0),
     trailerRentalElection: booleanField(formData, 'trailerRentalElection'),
-    insuranceElections: {
-      tractorPhysicalDamage: booleanField(formData, 'insuranceTractorPhysicalDamage'),
-      trailerPhysicalDamage: booleanField(formData, 'insuranceTrailerPhysicalDamage'),
-      occupationalAccident: booleanField(formData, 'insuranceOccupationalAccident'),
-      nonTruckingLiability: booleanField(formData, 'insuranceNonTruckingLiability')
-    },
+    // C-1 consent repair: management preparation input never contains insurance, reserve,
+    // security-escrow, or fuel elections. Insurance elections and their exact coverage cost
+    // facts derive exclusively from signed affirmative contractor election rows joined to
+    // typed coverage details in the ancillary module (see deriveInsuranceFacts above) — they
+    // are consent-bound applicability evidence, never management-captured values. Maintenance
+    // and tire reserves are canonical program constants (TP-LP-008/009); no operative security
+    // escrow exists (TP-LP-010 NOT USED).
+    insuranceElections: derivedInsurance.elections,
+    insuranceCoverageFacts: derivedInsurance.facts,
     escrowReserveElections: {
-      maintenanceReserve: booleanField(formData, 'reserveMaintenance'),
-      tireReserve: booleanField(formData, 'reserveTire'),
-      securityEscrow: booleanField(formData, 'securityEscrow')
+      maintenanceReserve: true,
+      tireReserve: true,
+      securityEscrow: false
     },
-    operationalElections: { fuelCardTollAdvances: booleanField(formData, 'fuelCardTollAdvances') },
+    operationalElections: { fuelCardTollAdvances: false },
     ancillaryServiceElections: ancillary.rows.map((row) => ({
       electionId: row.election_id,
       priceVersionId: row.price_version_id,
@@ -160,15 +245,124 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
       name: row.name,
       category: row.category,
       contractorPriceCents: Number(row.contractor_price_cents),
-      billingFrequency: row.billing_frequency
+      billingFrequency: row.billing_frequency,
+      pricingVersion: row.pricing_version,
+      pricingVersionHash: row.version_hash,
+      cancellationSummary: row.cancellation_summary,
+      thirdPartyProvider: row.third_party_provider,
+      effectiveFrom: row.effective_from
     })),
     applicableFees: parseFeeLines(textField(formData, 'applicableFees')),
     noAdditionalFeesAttested: booleanField(formData, 'noAdditionalFeesAttested'),
     governingLaw: textField(formData, 'governingLaw'),
     jurisdiction: textField(formData, 'jurisdiction'),
     contractualDeadlines: parseDeadlineLines(textField(formData, 'contractualDeadlines')),
-    equipmentPurchaseCharacterization: 'counsel_unresolved'
+    equipmentPurchaseCharacterization: 'counsel_unresolved',
+    // Batch E/F/G pre-signing material inputs captured at preparation (C2A-R3 endgame):
+    // equipment operational facts, allocation elections, warranty/PM facts, possession
+    // transfer, program service intervals, tax classification, and payment-method elections.
+    tractorEngineHours: textField(formData, 'tractorEngineHours') === '' ? null : integerField(formData, 'tractorEngineHours'),
+    tractorColor: textField(formData, 'tractorColor'),
+    tractorPlateNumber: textField(formData, 'tractorPlateNumber'),
+    tractorLastPmDate: textField(formData, 'tractorLastPmDate') || null,
+    tractorLastPmMileage: textField(formData, 'tractorLastPmMileage') === '' ? null : integerField(formData, 'tractorLastPmMileage'),
+    tractorKnownDefectsSummary: textField(formData, 'tractorKnownDefectsSummary'),
+    factoryWarrantyStatus: textField(formData, 'factoryWarrantyStatus'),
+    extendedWarrantyCoverage: textField(formData, 'extendedWarrantyCoverage'),
+    mileageLimitationTerms: textField(formData, 'mileageLimitationTerms'),
+    excessMileageChargeTerms: textField(formData, 'excessMileageChargeTerms') || undefined,
+    firstSafetyComplianceEvidenceDueDate: textField(formData, 'firstSafetyComplianceEvidenceDueDate'),
+    possessionTransferDate: textField(formData, 'possessionTransferDate'),
+    possessionTransferTimeOfDay: textField(formData, 'possessionTransferTimeOfDay'),
+    possessionTransferLocation: textField(formData, 'possessionTransferLocation'),
+    salesUseTaxAllocation: textField(formData, 'salesUseTaxAllocation', 'contractor') as ContractTransactionPayload['salesUseTaxAllocation'],
+    titleRegistrationFeeAllocation: textField(formData, 'titleRegistrationFeeAllocation', 'contractor') as ContractTransactionPayload['titleRegistrationFeeAllocation'],
+    heavyVehicleUseTaxAllocation: textField(formData, 'heavyVehicleUseTaxAllocation', 'contractor') as ContractTransactionPayload['heavyVehicleUseTaxAllocation'],
+    lumperCostAllocation: textField(formData, 'lumperCostAllocation', 'contractor_actual_documented_cost') as ContractTransactionPayload['lumperCostAllocation'],
+    fuelCostAllocation: textField(formData, 'fuelCostAllocation', 'contractor') as ContractTransactionPayload['fuelCostAllocation'],
+    iftaCostAllocation: textField(formData, 'iftaCostAllocation', 'contractor_actual_documented_cost') as ContractTransactionPayload['iftaCostAllocation'],
+    permitsPlatesCostAllocation: textField(formData, 'permitsPlatesCostAllocation', 'contractor_actual_documented_cost') as ContractTransactionPayload['permitsPlatesCostAllocation'],
+    ferriesScalesCostAllocation: textField(formData, 'ferriesScalesCostAllocation', 'contractor_actual_documented_cost') as ContractTransactionPayload['ferriesScalesCostAllocation'],
+    uccFilingResponsibility: textField(formData, 'uccFilingResponsibility'),
+    titleHoldingArrangement: textField(formData, 'titleHoldingArrangement'),
+    pmAInterval: textField(formData, 'pmAInterval'),
+    pmBInterval: textField(formData, 'pmBInterval'),
+    pmCInterval: textField(formData, 'pmCInterval'),
+    brakesServiceInterval: textField(formData, 'brakesServiceInterval'),
+    tiresServiceInterval: textField(formData, 'tiresServiceInterval'),
+    alignmentServiceInterval: textField(formData, 'alignmentServiceInterval'),
+    aftertreatmentDefServiceInterval: textField(formData, 'aftertreatmentDefServiceInterval'),
+    coolingSystemServiceInterval: textField(formData, 'coolingSystemServiceInterval'),
+    fifthWheelServiceInterval: textField(formData, 'fifthWheelServiceInterval'),
+    lightsServiceInterval: textField(formData, 'lightsServiceInterval'),
+    mudflapsServiceInterval: textField(formData, 'mudflapsServiceInterval'),
+    maintenanceAccountUsableForSchedule: booleanField(formData, 'maintenanceAccountUsableForSchedule'),
+    leasePaymentIncludesScheduleServices: booleanField(formData, 'leasePaymentIncludesScheduleServices'),
+    illinoisTaxClassification: textField(formData, 'illinoisTaxClassification'),
+    equipmentPaymentMethodElection: textField(formData, 'equipmentPaymentMethodElection', 'direct_pay') as ContractTransactionPayload['equipmentPaymentMethodElection'],
+    trailerPaymentMethodElection: (textField(formData, 'trailerPaymentMethodElection') || undefined) as ContractTransactionPayload['trailerPaymentMethodElection'],
+    trailerRentalTermElection: (textField(formData, 'trailerRentalTermElection') || undefined) as ContractTransactionPayload['trailerRentalTermElection'],
+    trailerRentalFixedTermEndDate: textField(formData, 'trailerRentalFixedTermEndDate') || undefined,
+    trailerSubstitutionProcedure: textField(formData, 'trailerSubstitutionProcedure') || undefined
   };
+  // C-2 canonical transaction economics: purchase economics are never independent
+  // management inputs. The accelerated track derives the authoritative economics object
+  // from evidence-bound acquisition inputs (exact 25% markup, zero financing/residual/
+  // purchase-option, fixed two-week deferral, exact payment-stream equality); the
+  // walk-away track carries no purchase economics fields at all.
+  const evidenceField = (prefix: string) => ({
+    evidenceType: textField(formData, `${prefix}EvidenceType`),
+    evidenceDate: textField(formData, `${prefix}EvidenceDate`),
+    evidenceReference: textField(formData, `${prefix}EvidenceReference`),
+    documentObjectId: textField(formData, `${prefix}EvidenceDocumentObjectId`)
+  });
+  if (payload.transactionType === 'accelerated_lease_purchase') {
+    const economics = buildAcceleratedOwnershipEconomics({
+      documentedVehiclePurchaseCostCents: moneyCentsField(formData, 'documentedVehiclePurchaseCostDollars'),
+      vehiclePurchaseEvidence: evidenceField('vehiclePurchase'),
+      documentedReconditioningCostCents: moneyCentsField(formData, 'documentedReconditioningCostDollars'),
+      reconditioningEvidence: evidenceField('reconditioning'),
+      valuationEvidence: {
+        providerOrSource: textField(formData, 'valuationProviderOrSource'),
+        valuationDate: textField(formData, 'valuationDate'),
+        valuationAmountCents: moneyCentsField(formData, 'valuationAmountDollars'),
+        documentObjectId: textField(formData, 'valuationDocumentObjectId')
+      },
+      downPaymentCents: payload.downPaymentCents,
+      weeklyPaymentCents: payload.weeklyPaymentCents,
+      paymentCount: payload.paymentTermWeeks
+    });
+    payload.acceleratedOwnershipEconomics = economics;
+    payload.walkawayLeaseTerms = undefined;
+    payload.documentedVehiclePurchaseCostCents = economics.documentedVehiclePurchaseCostCents;
+    payload.documentedReconditioningCostCents = economics.documentedReconditioningCostCents;
+    payload.vehiclePurchaseEvidence = economics.vehiclePurchaseEvidence;
+    payload.reconditioningEvidence = economics.reconditioningEvidence;
+    payload.valuationEvidence = economics.valuationEvidence;
+    // Derived flat mirrors, exactly equal to the authoritative object. Never inputs.
+    payload.purchasePriceCents = economics.cashPriceCents;
+    payload.residualAmountCents = 0;
+    payload.financingChargeCents = 0;
+    payload.nominalAnnualFinancingRatePercent = 0;
+    payload.purchaseOptionType = 'zero_full_amortization';
+    payload.startupDeferralWeeks = economics.startupDeferralWeeks;
+  } else {
+    payload.walkawayLeaseTerms = buildWalkawayLeaseTerms({
+      weeklyWalkawayPaymentCents: payload.weeklyPaymentCents,
+      maximumLeaseTermYears: integerField(formData, 'maximumLeaseTermYears') || 3,
+      maximumLeaseEndDate: textField(formData, 'maximumLeaseEndDate') || payload.endDate,
+      downPaymentCents: payload.downPaymentCents
+    });
+    payload.acceleratedOwnershipEconomics = undefined;
+    payload.walkawayStructure = 'no_purchase_right';
+    // Walk-away payloads carry no purchase-economics keys, not even zero placeholders.
+    delete payload.purchasePriceCents;
+    delete payload.residualAmountCents;
+    delete payload.financingChargeCents;
+    delete payload.nominalAnnualFinancingRatePercent;
+    delete payload.purchaseOptionType;
+    payload.startupDeferralWeeks = payload.walkawayLeaseTerms.startupDeferralWeeks;
+  }
   return { payload, contractorId: contract.contractor_id, programOptionId: contract.program_option_id, tractorId, trailerId };
 }
 

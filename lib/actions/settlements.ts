@@ -1,5 +1,6 @@
 'use server';
 
+import { PrivilegedStepUpRequiredError, requirePrivilegedStepUp } from '@/lib/step-up';
 import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
 import { getSessionTokenHash } from '@/lib/auth/session';
@@ -389,7 +390,9 @@ export async function approveSettlementAction(formData: FormData) {
   const settlementId = requiredString(formData, 'settlementId');
   if (!isUuidString(settlementId)) redirect('/settlements?error=not-approvable');
   const negativeHandling = optionalString(formData, 'negativeHandling');
+  try {
   await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
     const existing = await db.query<{ status: string; net_settlement_cents: string; prepared_by: string | null }>(`select status,net_settlement_cents::text,prepared_by from settlement_statements where id=$1 and organization_id=$2 for update`, [settlementId, context.organizationId]);
     const row = existing.rows[0];
     if (!row || !['draft', 'pending_review'].includes(row.status)) redirect('/settlements?error=not-approvable');
@@ -447,6 +450,10 @@ export async function approveSettlementAction(formData: FormData) {
     );
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.approved', entityType: 'settlement_statement', entityId: settlementId }, db);
   });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
+    throw error;
+  }
   redirect('/settlements?approved=1');
 }
 

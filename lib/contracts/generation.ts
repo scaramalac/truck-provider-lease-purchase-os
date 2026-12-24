@@ -3,10 +3,12 @@ import type { PoolClient } from 'pg';
 import JSZip from 'jszip';
 import type { ContractTransactionPayload } from './field-dictionary';
 import { CONTRACT_FIELD_DICTIONARY, CONTRACT_FIELD_DICTIONARY_VERSION, validateContractTransactionPayload } from './field-dictionary';
-import { INTERNAL_POLICY_OR_CHECKLIST_SLUGS, selectApplicableContractDocuments } from './document-selection';
+import { INTERNAL_POLICY_OR_CHECKLIST_SLUGS, selectApplicableDocumentsFromFacts } from './document-selection';
+import { deriveLegalTransactionFacts } from '@/lib/legal-workflow/fact-derivation';
 import { populateTemplateSections, renderGeneratedArtifacts, scanUnresolvedContractFields, sha256, transactionControlSection, validateCrossDocumentConsistency, DOCUMENT_FIELD_MAPPINGS } from './rendering';
 import { safeFilename } from '@/lib/legal-document-access';
 import { syncLegalWorkflowChecklistFromAuthoritativeFacts } from '@/lib/legal-workflow/persistence';
+import { verifyTransactionArtifacts } from './artifact-verification';
 import { storeDocumentBytes } from '@/lib/storage';
 
 export function canonicalJson(value: unknown): string {
@@ -157,7 +159,22 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
   const errors = validateContractTransactionPayload(transactionInput.payload);
   if (errors.length) throw new Error(`contract transaction validation failed: ${errors.join('; ')}`);
 
-  const applicable = selectApplicableContractDocuments(transactionInput.payload);
+  // H0-R1/H0-R2: generation consumes the contractor-facing financing-election artifact and
+  // the transaction-scoped TP-LP-048 matrix artifact — never the management enum/boolean/
+  // free-text trio as authority. Verification fails closed inside this transaction until
+  // exactly one active election artifact and a hash-verified matrix artifact exist.
+  const verifiedArtifacts = await verifyTransactionArtifacts(db, { organizationId: input.organizationId, contractInstanceId: input.contractInstanceId, payload: transactionInput.payload });
+
+  // C1-R1: one authoritative applicability path. Package generation consumes the same
+  // authoritative database-backed fact derivation as the legal workflow checklist; the
+  // heuristic payload mapper is never used for generation. Canonical reserve facts
+  // (C1-R2) and consent-bound service elections (C1-R3) come from database evidence and
+  // canonical program rules, never from management checkbox copies in the payload.
+  const derivedFacts = await deriveLegalTransactionFacts(db, input.organizationId, transactionInput.contractor_id, input.contractInstanceId);
+  if (!derivedFacts.facts.equipmentTransactionPresent) {
+    throw new Error('authoritative fact derivation found no equipment transaction for this contract; generation is blocked');
+  }
+  const applicable = selectApplicableDocumentsFromFacts(derivedFacts.facts);
   const snapshots = await db.query<SnapshotRow>(
     `select cts.id snapshot_id,cts.template_id,cts.version_id,cts.document_identifier,cts.slug,cts.title,cts.version,
             v.source_sections,v.html_sha256 template_html_sha256,v.docx_sha256 template_docx_sha256,v.pdf_sha256 template_pdf_sha256,
@@ -190,13 +207,33 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
   }> = [];
   for (const row of snapshots.rows) {
     const applicability = applicable.find((document) => document.slug === row.slug)!;
-    const sections = populateTemplateSections(row.source_sections, transactionInput.payload, row.slug);
+    const templateVersions = Object.fromEntries(snapshots.rows.map((snapshot) => [snapshot.slug, { version: snapshot.version, htmlSha256: snapshot.template_html_sha256 }]));
+    const sections = populateTemplateSections(row.source_sections, transactionInput.payload, row.slug, { templateVersions, election: verifiedArtifacts.election, matrix: { id: verifiedArtifacts.matrix.id, version: verifiedArtifacts.matrix.version, contentSha256: verifiedArtifacts.matrix.contentSha256, rows: verifiedArtifacts.matrix.content.rows } });
     const artifacts = await renderGeneratedArtifacts(row.title, sections, { documentIdentifier: row.document_identifier, version: row.version, contractInstanceId: input.contractInstanceId });
-    generated.push({ row, applicabilityReason: applicability.reason, classification: applicability.classification, sections, unresolvedFields: scanUnresolvedContractFields(row.slug, sections), ...artifacts });
+    // C1-R8: reference-only artifacts carry no operative blanks. Their unresolved tokens are
+    // nonoperative reference material, never transaction inputs; the canonical NOT USED control
+    // text itself must be intact or generation fails closed.
+    const isReferenceOnly = applicability.classification === 'reference_material';
+    if (isReferenceOnly && row.slug === 'security-escrow-agreement') {
+      const fullText = sections.map((section) => section.body).join('\n');
+      if (!fullText.includes('NOT USED — the program does not use a security escrow')) {
+        throw new Error('TP-LP-010 reference copy is missing its canonical NOT USED control text; generation is blocked');
+      }
+    }
+    const unresolvedFields = scanUnresolvedContractFields(row.slug, sections).map((entry) =>
+      isReferenceOnly && entry.classification !== 'intentional_future_event'
+        ? { ...entry, classification: 'reference_only_nonoperative' as const, blockingScope: 'reference_only_nonoperative' as const, reason: 'Blank is nonoperative reference material in a NOT USED controlled form retained for regulatory framework documentation only.' }
+        : entry
+    );
+    generated.push({ row, applicabilityReason: applicability.reason, classification: applicability.classification, sections, unresolvedFields, ...artifacts });
   }
 
-  const missingTransactionInputs = generated.flatMap((document) => document.unresolvedFields.filter((entry) => entry.classification === 'missing_transaction_input').map((entry) => `${document.row.slug}: ${entry.line}`));
-  if (missingTransactionInputs.length) throw new Error(`material transaction fields remained unpopulated: ${missingTransactionInputs.slice(0, 5).join(' | ')}`);
+  // C2A-R2: generation hard-fails before writing final artifacts when any populated document
+  // carries pre-signing material blanks. The failure names document/slug, line, and blocking
+  // classification; because this throws inside the generation transaction, zero generated
+  // document rows and zero package manifest rows are committed for the attempt.
+  const preSigningMaterial = generated.flatMap((document) => document.unresolvedFields.filter((entry) => entry.blockingScope === 'pre_signing_material').map((entry) => `${document.row.document_identifier}/${document.row.slug} [pre_signing_material/${entry.classification}]: ${entry.line.slice(0, 160)}`));
+  if (preSigningMaterial.length) throw new Error(`pre-signing material fields remained unpopulated; generation fails closed (${preSigningMaterial.length} entries): ${preSigningMaterial.slice(0, 6).join(' | ')}`);
 
   const crossDocumentConsistencyIssues = validateCrossDocumentConsistency(generated.map((document) => ({ slug: document.row.slug, sections: document.sections })), transactionInput.payload);
   if (crossDocumentConsistencyIssues.length) throw new Error(`cross-document transaction consistency failure: ${crossDocumentConsistencyIssues.join('; ')}`);
@@ -287,7 +324,19 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     contractInstanceId: input.contractInstanceId,
     createdBy: input.userId
   });
+  // C1-R6 congruence gate: a generated artifact may link into the legal checklist only when
+  // the authoritative resolution marks that document applicable for this transaction.
+  // not_applicable, not_yet_applicable, and awaiting_information documents are never promoted
+  // to awaiting_internal_approval merely because a generated row exists.
+  const applicableSlugs = new Set(
+    legalWorkflow.resolution.documents
+      .filter((item) => item.applicabilityStatus === 'applicable')
+      .map((item) => item.slug)
+  );
   for (const document of generated) {
+    if (!applicableSlugs.has(document.row.slug)) {
+      throw new Error(`generated document ${document.row.slug} is not applicable under the authoritative resolution; generation/checklist congruence is broken`);
+    }
     const linked = await db.query<{ id: string }>(
       `update legal_required_document_instances rdi
           set generated_document_id=cgd.id,state='awaiting_internal_approval',updated_at=now()

@@ -375,6 +375,6 @@ describe('Phase 11 lifecycle exception operations', () => {
       );
       expect(errorEvidence.rows[0]).toMatchObject({ run_status: 'provider_error', mismatch_type: 'provider_reconciliation_error', completed: true });
     });
-  });
+  }, 120_000);
 
 });

@@ -88,17 +88,17 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
     functionName: 'createContractFreightFixture',
-    bodySha256: 'bceda6369658da40b148cdbe5474800ce79c44d3aeced75f0596a8d0e0c36309',
+    bodySha256: 'c8663a48f0e85e97766d7917e1e8b8a6faaa26d5cb0bf95d0047d4fbc0c2955d',
     approvedCallSites: [
-      { line: 141, enclosingFunction: null },
-      { line: 183, enclosingFunction: null },
-      { line: 234, enclosingFunction: null },
-      { line: 295, enclosingFunction: null },
-      { line: 307, enclosingFunction: null },
-      { line: 329, enclosingFunction: null },
-      { line: 393, enclosingFunction: null },
-      { line: 476, enclosingFunction: null },
-      { line: 499, enclosingFunction: null }
+      { line: 144, enclosingFunction: null },
+      { line: 186, enclosingFunction: null },
+      { line: 237, enclosingFunction: null },
+      { line: 298, enclosingFunction: null },
+      { line: 310, enclosingFunction: null },
+      { line: 332, enclosingFunction: null },
+      { line: 396, enclosingFunction: null },
+      { line: 479, enclosingFunction: null },
+      { line: 502, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
@@ -234,7 +234,10 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     approvedCallSites: [
       { line: 74, enclosingFunction: null },
       { line: 122, enclosingFunction: null },
-      { line: 161, enclosingFunction: null }
+      { line: 161, enclosingFunction: null },
+      { line: 232, enclosingFunction: null },
+      { line: 256, enclosingFunction: null },
+      { line: 274, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['company_owner'],
@@ -246,13 +249,13 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'purchase-credit-rr061.createSessionUser',
     file: 'tests/unit/purchase-credit-rr061.test.ts',
     functionName: 'createSessionUser',
-    bodySha256: '525d20e3609c467d93537cfc13ba062fd8cb75748f04a18704e3c9d8a0949014',
+    bodySha256: 'ba7392c579014f0aadc602283dd1cc317a10bedcc1a1053913c7b5388a1be076',
     approvedCallSites: [
-      { line: 59, enclosingFunction: null },
-      { line: 60, enclosingFunction: null },
-      { line: 61, enclosingFunction: null },
       { line: 62, enclosingFunction: null },
-      { line: 63, enclosingFunction: null }
+      { line: 63, enclosingFunction: null },
+      { line: 64, enclosingFunction: null },
+      { line: 65, enclosingFunction: null },
+      { line: 66, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'company_owner', 'financial_controller'],
@@ -350,13 +353,13 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-permission-boundary.createSessionUser',
     file: 'tests/unit/settlement-permission-boundary.test.ts',
     functionName: 'createSessionUser',
-    bodySha256: '7166032be1e71f19a4b79a31242110661140fd15c50fec90ced2c3068929c05c',
+    bodySha256: 'e1463ef3e667e7ec6d24b7fb751145d59918ae9fd7c0e857ee4aa5b6ea213500',
     approvedCallSites: [
-      { line: 142, enclosingFunction: null },
-      { line: 143, enclosingFunction: null },
-      { line: 144, enclosingFunction: null },
       { line: 145, enclosingFunction: null },
-      { line: 146, enclosingFunction: null }
+      { line: 146, enclosingFunction: null },
+      { line: 147, enclosingFunction: null },
+      { line: 148, enclosingFunction: null },
+      { line: 149, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'executive_management', 'financial_controller'],
@@ -368,13 +371,13 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-tractor-payment-linkage.createSessionUser',
     file: 'tests/unit/settlement-tractor-payment-linkage.test.ts',
     functionName: 'createSessionUser',
-    bodySha256: '252fae17d6accf6a82abc47fb71d11e7948a4b67c41782a6eaf3ac6e2eb2aa8d',
+    bodySha256: '5fdc08473df8158626cd528b3c341f15a6af8984f28e9eafd99879ecd70ca026',
     approvedCallSites: [
-      { line: 59, enclosingFunction: null },
-      { line: 60, enclosingFunction: null },
-      { line: 61, enclosingFunction: null },
       { line: 62, enclosingFunction: null },
-      { line: 63, enclosingFunction: null }
+      { line: 63, enclosingFunction: null },
+      { line: 64, enclosingFunction: null },
+      { line: 65, enclosingFunction: null },
+      { line: 66, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'company_owner', 'financial_controller'],

@@ -47,6 +47,9 @@ async function createSessionUser(db: PoolClient, input: { organizationId: string
      values($1,$2,true,now()+interval '2 hours',$3)`,
     [userId, hashToken(token), input.organizationId]
   );
+  for (const actionClass of ['financial_approval', 'legal_execution', 'administrative_configuration']) {
+    await db.query('select record_privileged_step_up($1,$2,$3,$4)', [input.organizationId, userId, actionClass, 'totp']);
+  }
   return { userId, token };
 }
 
