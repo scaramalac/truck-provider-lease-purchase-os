@@ -478,3 +478,8 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-24T08:02:19.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T08:02:31.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T08:28:46.591Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-24T08:05:59.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
