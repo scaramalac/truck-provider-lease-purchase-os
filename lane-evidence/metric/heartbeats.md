@@ -380,3 +380,4 @@
 - 01:03Z quiet — threshold hour armed, interpretation-inheritance genus, instruments-as-claims. No metric routing. Lane idle-correct.
 - 02:00Z threshold hour — cert computed 23.42h, artifact-class byte-verified, interpretation-inheritance convergent. No metric routing. Lane idle-correct.
 - 02:44Z 24h threshold crossed correct framing — framing-devices-not-tripwires, orphan-artifact remediation. No metric routing. Lane idle-correct.
+- 03:21Z quiet threshold era — genus repaired in one propagation step, publish-verify loop closes gap by construction. No metric routing. Lane idle-correct.
