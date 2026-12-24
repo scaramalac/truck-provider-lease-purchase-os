@@ -65,6 +65,25 @@ Updated at each gate event; lanes read this before requesting merge adjudication
 - Positive observations in the review (append-only triggers, audit-chain verifier,
   embedded-signing validation) must be preserved during repair — do not regress them.
 
+## PR #146 — software-factory: fail-closed production storage posture — GATE: HOLD
+
+- Verdict on bytes: the diff is correct and exactly scoped — 7 lines throwing when
+  PRIVATE_OBJECT_STORAGE_BACKEND is unset in production, plus tests. Logic PASS.
+- **validate FAILURE at exact head 77a9f791d (run 51642483734): 6 e2e failures** —
+  datatruck CSV upload, legal approver, package archive, wet-signing lifecycle,
+  escrow interest, UAT management. Failure signature consistent with the PR's own
+  throw firing inside e2e: the e2e harness runs production-mode builds without
+  PRIVATE_OBJECT_STORAGE_BACKEND configured, so document-upload flows now correctly
+  refuse — the control works, the harness is unconfigured.
+- Adjudication: PR-introduced, not integration-branch defect (the throw does not
+  exist at integration tip). **Required repair: the e2e/CI harness must explicitly
+  configure PRIVATE_OBJECT_STORAGE_BACKEND for its environment** — that is the
+  correct fix direction, since requiring explicit configuration is the entire point
+  of the control. Weakening the throw to accommodate the harness is forbidden.
+  Alternatively the lane may demonstrate the harness already sets it and the
+  failure is something else — but the byte-evidence points at configuration absence.
+- Lane owns repair; re-verification at new head required.
+
 ## qa migration-smoke / data-analyst retention-audit — implementation in flight
 
 - data-analyst: 13/13 green on governed branch per delta-374 — PR expected.
