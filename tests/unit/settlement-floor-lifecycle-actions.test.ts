@@ -73,7 +73,7 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
       for (const actionClass of ['financial_approval','legal_execution','administrative_configuration']) {
-        await db.query('select record_privileged_step_up($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
+        await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
       }
       actorIds.push(user.rows[0]!.id);
     }

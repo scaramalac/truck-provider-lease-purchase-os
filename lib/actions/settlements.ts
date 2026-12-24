@@ -463,7 +463,9 @@ export async function approveReconciliationExceptionAction(formData: FormData) {
   if (!isUuidString(reconciliationId)) redirect('/settlements?error=reconciliation-not-disposable');
   const dispositionReason = optionalString(formData, 'dispositionReason');
   if (!dispositionReason) redirect('/settlements?error=reconciliation-disposition-reason-required');
+  try {
   await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
     const updated = await db.query<{ id: string }>(
       `update reconciliation_records
           set status='approved_exception',approved_by=$1,approved_exception_reason=$2,approved_exception_at=now()
@@ -474,6 +476,10 @@ export async function approveReconciliationExceptionAction(formData: FormData) {
     if (!updated.rows[0]) redirect('/settlements?error=reconciliation-not-disposable');
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reconciliation_exception_approved', entityType: 'reconciliation_record', entityId: reconciliationId, afterHash: objectHash({ reconciliationId, dispositionReason }) }, db);
   });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
+    throw error;
+  }
   redirect('/settlements?reconciliationException=approved');
 }
 
@@ -481,7 +487,9 @@ export async function triageReconciliationOpenAction(formData: FormData) {
   const context = await requirePermission('settlement.approve');
   const reconciliationId = requiredString(formData, 'reconciliationId');
   if (!isUuidString(reconciliationId)) redirect('/settlements?error=reconciliation-not-triagable');
+  try {
   await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
     // OBS-V-51-1 triage transition: open -> exception carries NO attribution
     // fields — it is a triage act, not a disposition. Attribution is written only
     // by the lawful exception -> approved_exception disposition path.
@@ -495,6 +503,10 @@ export async function triageReconciliationOpenAction(formData: FormData) {
     if (!updated.rows[0]) redirect('/settlements?error=reconciliation-not-triagable');
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reconciliation_open_triaged', entityType: 'reconciliation_record', entityId: reconciliationId, afterHash: objectHash({ reconciliationId }) }, db);
   });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
+    throw error;
+  }
   redirect('/settlements?reconciliationOpen=triaged');
 }
 
@@ -1251,7 +1263,9 @@ export async function postSettlementAction(formData: FormData) {
   const context = await requirePermission('settlement.post');
   const settlementId = requiredString(formData, 'settlementId');
   if (!isUuidString(settlementId)) redirect('/settlements?error=not-postable');
+  try {
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
     const statementResult = await db.query<{ id: string; contractor_id: string; period_start: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null }>(
       `select id,contractor_id,period_start::text,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id from settlement_statements where id=$1 and organization_id=$2 for update`,
       [settlementId, context.organizationId]
@@ -1549,5 +1563,9 @@ export async function postSettlementAction(formData: FormData) {
     if (error instanceof PurchasePaymentAllocationConflictError) redirect('/settlements?error=purchase-payment-allocation-conflict');
     throw error;
   });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
+    throw error;
+  }
   redirect('/settlements?posted=1');
 }

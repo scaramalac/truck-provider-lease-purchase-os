@@ -7,6 +7,7 @@ import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { addDaysIso } from '@/lib/settlements';
+import { PrivilegedStepUpRequiredError, requirePrivilegedStepUp } from '@/lib/step-up';
 import { storeDocumentBytes } from '@/lib/storage';
 import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '@/lib/escrow';
 import { isFiniteNumericString, isIsoDateString, isUuidString } from '@/lib/validation-guards';
@@ -244,6 +245,7 @@ export async function payEscrowInterestAction(formData: FormData) {
   const sourceReference = `interest-payment:${idempotencyKey}`;
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
     // ROB I-1 remediation: the account row lock (same shape as the
     // disbursement/refund siblings) makes the accrued-interest and per-period
     // paid-sum checks atomic — two concurrent payments can no longer both
@@ -292,6 +294,7 @@ export async function payEscrowInterestAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.interest_paid_synthetic', entityType: 'escrow_transaction', entityId: result.rows[0]!.id }, db);
   });
   } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/escrow-reserves?error=privileged-step-up-required');
     // The posting_batches (organization_id, legal_entity_id, source_type,
     // source_reference) unique constraint is the ledger-layer idempotency
     // backstop. It is reachable only when one key is reused concurrently across
@@ -419,7 +422,9 @@ export async function processEscrowRefundAction(formData: FormData) {
   const postingUserId = requiredString(formData, 'postingUserId');
   if (!isUuidString(preparedByUserId) || !isUuidString(postingUserId)) redirect('/escrow-reserves?error=invalid-ledger-user');
   const sessionTokenHash = await requiredSessionTokenHash();
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
     const accountLock = await db.query<{ id: string }>(`select id from escrow_accounts where id=$1 and organization_id=$2 for update`, [accountId, context.organizationId]);
     if (!accountLock.rows[0]) redirect('/escrow-reserves?error=insufficient-principal');
     const balance = await db.query<{ principal: string; interest: string; legal_due: string | null }>(`select (select coalesce(sum(principal_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text principal,(select coalesce(sum(interest_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text interest,a.legal_refund_due_date::text legal_due from escrow_accounts a where a.id=$1 and a.organization_id=$2`, [accountId, context.organizationId]);
@@ -463,6 +468,10 @@ export async function processEscrowRefundAction(formData: FormData) {
     await db.query(`update escrow_accounts set refund_status=$1,status=case when $2=0 then 'closed' else status end,closed_at=case when $2=0 then now() else closed_at end,final_accounting_document_id=coalesce($5,final_accounting_document_id) where id=$3 and organization_id=$4`, [remaining === 0 ? 'paid' : 'pending', remaining, accountId, context.organizationId, finalDocumentId]);
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.refund_recorded_synthetic', entityType: 'escrow_transaction', entityId: result.rows[0]!.id, afterHash: objectHash({ remaining, finalDocumentId }) }, db);
   });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/escrow-reserves?error=privileged-step-up-required');
+    throw error;
+  }
   revalidatePath('/escrow-reserves');
   redirect('/escrow-reserves?refund=recorded');
 }
@@ -482,6 +491,7 @@ export async function processMaintenanceDisbursementAction(formData: FormData) {
   const sourceReference = `maintenance-disbursement:${idempotencyKey}`;
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
       const account = await db.query<{ contractor_id: string; account_type: string }>(
         `select contractor_id,account_type from escrow_accounts where id=$1 and organization_id=$2 for update`,
         [accountId, context.organizationId]
@@ -529,6 +539,7 @@ export async function processMaintenanceDisbursementAction(formData: FormData) {
       await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', contractorId: accountRow.contractor_id, action: 'escrow.maintenance_disbursement_recorded_synthetic', entityType: 'escrow_transaction', entityId: result.rows[0]!.id, beforeHash: objectHash({ principal: principalBefore }), afterHash: objectHash({ principal: principalBefore - amountCents, amountCents, disbursementDate, supportingDocumentId, journalEntryId }) }, db);
     });
   } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/escrow-reserves?error=privileged-step-up-required');
     const pgError = error as { code?: string; constraint?: string };
     if (pgError.code === '23505' && pgError.constraint === 'posting_batches_source_unique') redirect('/escrow-reserves?error=maintenance-disbursement-idempotency-conflict');
     throw error;

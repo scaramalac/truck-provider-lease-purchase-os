@@ -58,7 +58,7 @@ describe('R-4: privileged-action step-up MFA enforcement', () => {
     try {
       await systemDb(async (db) => {
         for (const actionClass of Object.keys(POLICY_WINDOWS)) {
-          await db.query('select record_privileged_step_up($1,$2,$3,$4)', [orgId, userId, actionClass, 'totp']);
+          await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [orgId, userId, actionClass, 'totp']);
           const result = await db.query('select assert_privileged_step_up($1,$2,$3)', [orgId, userId, actionClass]);
           expect(result.rows).toHaveLength(1);
         }
@@ -115,7 +115,7 @@ describe('R-4: privileged-action step-up MFA enforcement', () => {
     const { orgId, userId } = await fixtureUser('shape');
     try {
       await systemDb(async (db) => {
-        const id = await db.query<{ id: string }>('select record_privileged_step_up($1,$2,$3,$4) id', [orgId, userId, 'financial_approval', 'totp']);
+        const id = await db.query<{ id: string }>('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4) returning id', [orgId, userId, 'financial_approval', 'totp']);
         const row = await db.query<{ action_class: string; mfa_method: string; verified_at: Date }>(
           'select action_class, mfa_method, verified_at from privileged_step_up_verifications where id=$1',
           [id.rows[0].id]
@@ -154,13 +154,16 @@ describe('R-4: privileged-action step-up MFA enforcement', () => {
 
   it('R4-CEREMONY: the step-up ceremony action verifies and consumes fresh TOTP before recording, never records on invalid codes', () => {
     const ceremony = readFileSync(join(process.cwd(), 'lib', 'actions', 'step-up.ts'), 'utf-8');
-    // TOTP verification and replay-safe consumption precede any record insertion
+    // TOTP verification precedes the ceremony; consumption and evidence insertion are
+    // atomic inside the security-definer ceremony (P1-SEC-1 repair) — there is no separate
+    // application-visible consumption step and no direct-insert path at all.
     const verifyIdx = ceremony.indexOf('verifyTotpStep(decryptSecret(');
-    const consumeIdx = ceremony.indexOf('auth_mfa_confirm');
-    const recordIdx = ceremony.indexOf('record_privileged_step_up');
+    const recordIdx = ceremony.indexOf('record_privileged_step_up_ceremony');
     expect(verifyIdx).toBeGreaterThan(-1);
-    expect(consumeIdx).toBeGreaterThan(verifyIdx);
-    expect(recordIdx).toBeGreaterThan(consumeIdx);
+    expect(recordIdx).toBeGreaterThan(verifyIdx);
+    expect(ceremony).not.toContain('auth_mfa_confirm');
+    // the ceremony executes on the management lane, never the anonymous pool
+    expect(ceremony).toContain("withDbContext({ actorType: 'management'");
     // invalid or consumed codes redirect away before any recording
     expect(ceremony).toContain('=step-up-invalid');
     // open-redirect protection on the return path

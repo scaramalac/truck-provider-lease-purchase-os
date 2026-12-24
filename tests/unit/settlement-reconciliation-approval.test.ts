@@ -41,7 +41,7 @@ async function createFixture(tag: string, reconciliationStatus: 'open' | 'except
   const actorUserId = await firstUser();
   return systemDb(async (db) => {
     for (const actionClass of ['financial_approval', 'legal_execution', 'administrative_configuration']) {
-      await db.query('select record_privileged_step_up($1,$2,$3,$4)', [organizationId, actorUserId, actionClass, 'totp']);
+      await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, actorUserId, actionClass, 'totp']);
     }
     const contractor = await db.query<{ id: string }>(
       `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,

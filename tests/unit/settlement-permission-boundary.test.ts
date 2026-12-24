@@ -48,7 +48,7 @@ async function createSessionUser(db: PoolClient, input: { organizationId: string
     [userId, hashToken(token), input.organizationId]
   );
   for (const actionClass of ['financial_approval', 'legal_execution', 'administrative_configuration']) {
-    await db.query('select record_privileged_step_up($1,$2,$3,$4)', [input.organizationId, userId, actionClass, 'totp']);
+    await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [input.organizationId, userId, actionClass, 'totp']);
   }
   return { userId, token };
 }

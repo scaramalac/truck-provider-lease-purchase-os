@@ -51,6 +51,6 @@ export function hash64(value: string) {
 // requires. Records are append-only evidence rows in the disposable verify database.
 export async function recordStepUpFixture(db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, userId: string, actionClasses: string[]) {
   for (const actionClass of actionClasses) {
-    await db.query('select record_privileged_step_up($1,$2,$3,$4)', [organizationId, userId, actionClass, 'totp']);
+    await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, userId, actionClass, 'totp']);
   }
 }

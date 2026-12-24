@@ -46,7 +46,7 @@ async function createSessionUser(db: PoolClient, input: { organizationId: string
   await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [input.organizationId, userId]);
   await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`, [input.organizationId, userId, input.roleCode]);
   for (const actionClass of ['financial_approval', 'legal_execution', 'administrative_configuration']) {
-    await db.query('select record_privileged_step_up($1,$2,$3,$4)', [input.organizationId, userId, actionClass, 'totp']);
+    await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [input.organizationId, userId, actionClass, 'totp']);
   }
   const token = randomToken(32);
   await db.query(

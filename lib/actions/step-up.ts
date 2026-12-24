@@ -43,11 +43,28 @@ export async function recordStepUpAction(formData: FormData) {
   if (!row) redirect(`${returnPath}?${errorParam}=step-up-enrollment-missing`);
   const step = verifyTotpStep(decryptSecret(row.secret_package), code);
   if (step === null) redirect(`${returnPath}?${errorParam}=step-up-invalid`);
-  const confirmed = await query<{ auth_mfa_confirm: boolean }>('select * from auth_mfa_confirm($1,$2)', [tokenHash, Number(step)]);
-  if (confirmed.rows[0]?.auth_mfa_confirm !== true) redirect(`${returnPath}?${errorParam}=step-up-invalid`);
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: session.userId }, async (db) => {
-    await db.query('select record_privileged_step_up($1,$2,$3,$4)', [context.organizationId, session.userId, actionClass, 'totp']);
-    await auditLog({ organizationId: context.organizationId, actorUserId: session.userId, actorType: 'management', action: 'auth.step_up_verified', entityType: 'user', entityId: session.userId }, db);
-  });
+  // P1-SEC-1 repair: evidence is written only through the controlled security-definer
+  // ceremony — session-authenticated, membership-validated, otp-step-consuming, atomic.
+  // The application tier verifies TOTP cryptography (AUTH-A residual: secrets are encrypted
+  // app-side); the database consumes the monotonic step and binds it to the evidence row
+  // in one operation. There is no direct-insert path for runtime lanes.
+  // The ceremony executes on the management runtime lane (least-permissive execution
+  // grant: management only) — never the anonymous pool.
+  let evidenceId: string | null = null;
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: session.userId }, async (db) => {
+      const ceremony = await db.query<{ record_privileged_step_up_ceremony: string }>(
+        'select * from record_privileged_step_up_ceremony($1,$2,$3,$4,$5)',
+        [tokenHash, context.organizationId, actionClass, Number(step), 'totp']
+      );
+      evidenceId = ceremony.rows[0]?.record_privileged_step_up_ceremony ?? null;
+      if (evidenceId) {
+        await auditLog({ organizationId: context.organizationId, actorUserId: session.userId, actorType: 'management', action: 'auth.step_up_verified', entityType: 'user', entityId: session.userId }, db);
+      }
+    });
+  } catch {
+    evidenceId = null;
+  }
+  if (!evidenceId) redirect(`${returnPath}?${errorParam}=step-up-invalid`);
   redirect(`${returnPath}?step_up=recorded`);
 }
