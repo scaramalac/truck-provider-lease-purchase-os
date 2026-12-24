@@ -1340,3 +1340,8 @@
 - WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-24T19:41:28.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-24T19:42:08.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T20:09:38.429Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T19:48:22.000Z; assignment: unknown
