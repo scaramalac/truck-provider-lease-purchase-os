@@ -964,3 +964,10 @@
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-24T15:06:10.438Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-24T14:44:18.000Z; assignment: unknown
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T14:44:52.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-24T14:43:45.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-24T14:45:52.000Z; assignment: unknown
