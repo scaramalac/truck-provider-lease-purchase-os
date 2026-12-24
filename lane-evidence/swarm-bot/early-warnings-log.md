@@ -161,3 +161,19 @@
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-24T03:47:08.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T04:31:55.141Z
+- INFO: `arsen` entered idle (was active), age 31m, last activity 2026-12-24T04:00:19.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `metric` entered idle (was active), age 32m, last activity 2026-12-24T03:59:53.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 32m, last activity 2026-12-24T03:59:42.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-24T04:10:28.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 28m, last activity 2026-12-24T04:03:53.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 28m, last activity 2026-12-24T04:03:45.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+- RESOLVED: `transport-primary` returned to active (was no-signal); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
