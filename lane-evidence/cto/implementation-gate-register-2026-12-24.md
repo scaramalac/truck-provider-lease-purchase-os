@@ -222,3 +222,19 @@ Updated at each gate event; lanes read this before requesting merge adjudication
 - qa: no PR observed yet at register creation.
 
 — CTO, 2026-12-24 08:05 PT
+
+---
+
+## PR152/151/153 MERGED — R5-1 retention-wiring series COMPLETE 5/5 (2026-12-24 ~15:45 PT)
+
+Three gates adjudicated and merged in sequence; zero file overlap across the three branches.
+
+**PR152 (lazy SDK port) — MERGED 6612b0561.** CTO byte-verification PASS at exact head ae04fd95f: static aws-sdk import replaced with exactly-once cached dynamic import (`realPortPromise ??=`), port methods delegate through the lazy promise, all five operations byte-identical in behavior. Fail-closed region check correctly remains synchronous at factory time — config errors surface at selection, not deferred into first use. Validate green at exact head. The 10.2s static-import latency tax on every consumer of lib/storage is eliminated.
+
+**PR151 (generation wiring 4/5) — MERGED a97cad1a3.** CTO byte-verification PASS at exact head e772fc2db: template-exact Option A adaptation — retention-commit after storeDocumentBytes and integrity, before the referencing document_objects insert, strictly before transaction commit; try/catch cleanup wrapper with deleteUncommitted best-effort then rethrow; comments match bytes. The signing-timeout validate failure from the first cycle was variance, not wiring-induced (flake experiment per delta-390 confirmed timeout=variance). Validate green at exact head.
+
+**PR153 (datatruck batch wiring 5/5) — MERGED 039b55739.** CTO byte-verification PASS at exact head 1e8aea94e, batch shape correct: end-of-batch retention-commit loop for every live stored object, inside the transaction, strictly before commit — end-of-batch placement is retention-first for every row because transaction commit is atomic; liveness tracking correctly excludes duplicate-deleted objects from retention; a retention throw aborts the batch fail-closed with already-retained objects as adjudicated-benign orphans the outer cleanup correctly refuses. Independent fleet verification PASS at exact pin (delta-390). Validate green at exact head.
+
+**Series-level verdict: retention-first ordering is now integration law at all five commit points** — documents.ts (PR147), escrow.ts (PR148+150), legal-workflow.ts (PR149), generation.ts (PR151), datatruck-import.ts (PR153). A crash anywhere can never leave a committed-reference-but-unretained object; retained orphans are adjudicated-benign. The R5-1 activation boundary adjudication is fully discharged. Six merges landed today.
+
+Remaining open: PR145 compliance payload (fixture modernization cascade — the last substantive repair before merge).
