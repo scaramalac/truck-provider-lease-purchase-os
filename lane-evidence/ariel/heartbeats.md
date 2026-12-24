@@ -749,3 +749,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-24T09:50Z — chain continues branching: OIDC-S3 closed enumeration-not-wildcard verified, SF-1 instantiation-binding incoherence caught+repaired same-cycle (bootstrap validated at wrong prefix — zero-width control class, validates nothing real); vacuous-pattern genus extends to validation-binding; cert 31.6h; no ariel surfaces open
 
 - 2026-12-24T10:15Z — validation-fiction genus formally named (SF-1 as canonical instance); bidirectional-inventory doctrine catching phantom-in-spec direction; cert 32.1h; quiet convergent, no ariel surfaces open
+
+- 2026-12-24T10:35Z — living-claim genus extends species-11 to document scale (claims that stay true only while unmaintained — stratified-truth detection mechanizing); DRIFT-A/B/C folds byte-verified; scan 44s warm; cert 32.5h; no ariel surfaces open
