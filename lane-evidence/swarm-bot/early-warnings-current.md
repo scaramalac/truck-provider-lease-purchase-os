@@ -1,19 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-24T05:30:05.558Z)
+# SWARM BOT early warnings — current (2026-12-24T05:35:20.128Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **7**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **7**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T05:09:13.000Z |
-| warning | cto | idle | 1h 55m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| warning | dana | idle | 20m | silk-field | — | 2026-12-24T05:09:13.000Z |
-| warning | noe | idle | 1h 50m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-24T05:09:13.000Z |
-| warning | pluto | idle | 46m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-24T05:07:04.000Z |
-| warning | security-reviewer | idle | 46m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T04:43:48.000Z |
-| warning | space | idle | 22m | vanilla-router | — | 2026-12-24T05:07:09.000Z |
-| warning | transport-primary | idle | 46m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-24T05:14:34.000Z |
+| critical | cto | dead | 2h | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| warning | latency-optimizer | idle | 24m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-24T05:11:17.000Z |
+| warning | noe | idle | 1h 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| warning | pluto | idle | 51m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| info | qa-engineer | idle | 23m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-24T05:12:18.000Z |
+| warning | security-reviewer | idle | 51m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T04:43:48.000Z |
+| warning | technical-writer | idle | 23m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T05:11:47.000Z |
+| warning | transport-primary | idle | 51m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **critical** caf6a43 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(phase13): B-1/B-2 bootstrap runbook repair — deletion reordered final, alert-plane delivery gate
