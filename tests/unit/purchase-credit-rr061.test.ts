@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { firstOrganization, suffix } from './helpers';
+import { recordStepUpFixture, firstOrganization, suffix  } from './helpers';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
@@ -58,13 +58,19 @@ async function createSessionUser(db: PoolClient, input: { organizationId: string
 }
 
 async function createActors(organizationId: string, tag: string) {
-  return migrationFixtureDb(async (db) => ({
-    preparer: await createSessionUser(db, { organizationId, tag, label: 'preparer', roleCode: 'accounting' }),
-    approver: await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'financial_controller' }),
-    poster: await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' }),
-    corrector: await createSessionUser(db, { organizationId, tag, label: 'corrector', roleCode: 'financial_controller' }),
-    paymentRecorder: await createSessionUser(db, { organizationId, tag, label: 'paymentrecorder', roleCode: 'company_owner' })
-  }));
+  return migrationFixtureDb(async (db) => {
+    const preparer = await createSessionUser(db, { organizationId, tag, label: 'preparer', roleCode: 'accounting' });
+    const approver = await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
+    const poster = await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' });
+    const corrector = await createSessionUser(db, { organizationId, tag, label: 'corrector', roleCode: 'financial_controller' });
+    const paymentRecorder = await createSessionUser(db, { organizationId, tag, label: 'paymentrecorder', roleCode: 'company_owner' });
+    // P1-SEC-3 fixture modernization: actors performing gated financial actions carry
+    // valid step-up evidence in arrangement — enforcement unchanged, exactly as production.
+    for (const actor of [preparer, approver, poster, corrector, paymentRecorder]) {
+      await recordStepUpFixture(db, organizationId, actor.userId, ['financial_approval']);
+    }
+    return { preparer, approver, poster, corrector, paymentRecorder };
+  });
 }
 
 type ZeroChargeFixture = Awaited<ReturnType<typeof createZeroChargeFixture>>;

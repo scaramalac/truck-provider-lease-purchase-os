@@ -6,7 +6,7 @@ import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { randomToken, hashToken } from '@/lib/crypto';
-import { firstOrganization, suffix } from './helpers';
+import { firstOrganization, recordStepUpFixture, suffix } from './helpers';
 import { calculateEscrowInterestAction, payEscrowInterestAction, processMaintenanceDisbursementAction } from '@/lib/actions/escrow';
 
 // Migration 0248 catch-binding proof (CTO ruling
@@ -109,6 +109,11 @@ async function createActors(organizationId: string, tag: string) {
     const approver2 = await createSessionUser(db, { organizationId, tag, label: 'approver2', roleCode: 'financial_controller' });
     const calculator = await createSessionUser(db, { organizationId, tag, label: 'calculator', roleCode: ['accounting', 'financial_controller'] });
     const poster = await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' });
+    // P1-SEC-3 fixture modernization: valid step-up evidence in arrangement for actors
+    // performing gated financial actions — enforcement unchanged, exactly as production.
+    for (const actor of [approver, approver2, calculator, poster]) {
+      await recordStepUpFixture(db, organizationId, actor.userId, ['financial_approval']);
+    }
     return { approver, approver2, calculator, poster };
   });
 }

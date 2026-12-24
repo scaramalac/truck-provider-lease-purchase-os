@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { firstOrganization, suffix } from './helpers';
+import { recordStepUpFixture, firstOrganization, suffix  } from './helpers';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 
 const sessionState = vi.hoisted(() => ({ token: null as string | null }));
@@ -147,6 +147,12 @@ describe('settlement posting and reversal permission boundaries', () => {
       const poster = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'poster', roleCode: 'accounting' });
       const corrector = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'corrector', roleCode: 'financial_controller' });
       const postDenied = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'postdenied', roleCode: 'executive_management' });
+      // P1-SEC-3 fixture modernization: approver/poster perform gated financial actions —
+      // valid step-up evidence in arrangement. Permission-denied actors need none:
+      // requirePermission fires before the oracle.
+      for (const actor of [preparer, approver, poster, corrector]) {
+        await recordStepUpFixture(db, fixture.organizationId, actor.userId, ['financial_approval']);
+      }
       return { preparer, approver, poster, corrector, postDenied };
     });
 
