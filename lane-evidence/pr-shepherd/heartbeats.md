@@ -1400,3 +1400,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. First-e
 ## 2026-12-24T05:15:36Z — post-terminal watch 128: WS2 GREEN, bootstrap dead-ends found and repaired
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Deep-verification-harvest cycle: WS2 canon GREEN — full RED-to-repair-to-GREEN lifecycle executed adversarially; M-2/M-3 folded byte-verified both vectors present; bootstrap B-1/B-2 dead-ends found on the owner path itself (deletion ordering, alert-plane delivery gate) and repaired same-cycle. RED-is-the-product doctrine — the executable red was the valuable output, not the failure. Cert 27h computed. Drift-watch c318 zero repairs. PAT delta 347 conformant.
+
+## 2026-12-24T05:41:58Z — post-terminal watch 129: repair-residue doctrine
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Repair-residue cycle: repairs measured as defect-generating operations themselves — contradiction-sweep doctrine born (stale credential-finality line + step-number self-contradiction swept); UpdateTrail eventName coverage closes the trail-config mutation vector; MC-29 dead-executant RESOLVED under the wake-state ruling. Scan 143s zero-error, contention subsiding. Drift-watch c319 zero repairs. PAT delta 348 conformant.
