@@ -24,11 +24,14 @@ export const POSTED_ENTRY_TABLES = [
 ] as const;
 
 // Exact pinned grantee set per posted-entry table for UPDATE/DELETE privileges.
-// lpos is the migration-owner role (governed migration path); the four runtime roles carry
-// table-level grants because governed posting/reversal functions execute as those roles —
-// row-level immutability is trigger/RLS enforced (see depth note above).
+// The four runtime roles carry table-level grants because governed posting/reversal
+// functions execute as those roles — row-level immutability is trigger/RLS enforced
+// (see depth note above). The migration-owner role is deliberately absent: it holds
+// no explicit grants — its relacl entries are ownership artifacts, and ownership is
+// environment-dependent (lpos on lane hosts, lpos_ci in CI), never a grant in the
+// security sense. Auditing it as one was a category error that made the audit
+// environment-sensitive; owner-self acl entries are excluded from the scan below.
 export const PINNED_MUTATION_GRANTEES = [
-  'lpos',
   'lpos_runtime_anonymous',
   'lpos_runtime_contractor',
   'lpos_runtime_management',
@@ -57,6 +60,7 @@ export async function auditPostedRowPrivileges(db: Db): Promise<PostedRowPrivile
        cross join lateral aclexplode(c.relacl) a
       where c.relname = any($1::text[])
         and a.privilege_type in ('UPDATE','DELETE')
+        and (a.grantee = 0 or a.grantee <> c.relowner)
       order by 1,2,3`,
     [POSTED_ENTRY_TABLES as unknown as string[]]
   );
