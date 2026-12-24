@@ -1,1 +1,13 @@
 # early-warnings log — rotated 2026-12-24T00:51Z; prior content in early-warnings-log-rotation-2026-12-24T0051Z.md.gz (gzip -d to read)
+
+## 2026-12-24T00:52:25.450Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-24T00:29:11.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-24T00:29:19.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-24T00:29:55.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-24T00:30:16.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-24T00:29:50.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-24T00:29:56.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
