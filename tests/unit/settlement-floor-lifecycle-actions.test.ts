@@ -754,6 +754,11 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
       [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
+    // triage is financial-approval privileged post-P1-SEC-3: arrange fresh step-up evidence
+    await migrationFixtureDb(async (db) => db.query(
+      `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
+      [organizationId, userId]
+    ));
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
     const state = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null; approved_exception_reason: string | null; approved_exception_at: string | null }>(
       `select status,approved_by,approved_exception_reason,approved_exception_at::text from reconciliation_records where organization_id=$1 and id=$2`,
@@ -785,6 +790,11 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
       [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
+    // triage is financial-approval privileged post-P1-SEC-3: arrange fresh step-up evidence
+    await migrationFixtureDb(async (db) => db.query(
+      `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
+      [organizationId, userId]
+    ));
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
     // second triage attempt: the row is now exception, not open — refused.
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?error=reconciliation-not-triagable');

@@ -56,9 +56,15 @@ describe('R-4: privileged-action step-up MFA enforcement', () => {
   it('R4-FRESH: step-up recorded within the policy window permits completion', async () => {
     const { orgId, userId } = await fixtureUser('fresh');
     try {
+      // P1-SEC-1 cascade: runtime lanes hold no evidence-insert authority — arrangement
+      // belongs on the migration-owner fixture lane, assertions on the runtime lane.
+      await migrationFixtureDb(async (mdb) => {
+        for (const actionClass of Object.keys(POLICY_WINDOWS)) {
+          await mdb.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [orgId, userId, actionClass, 'totp']);
+        }
+      });
       await systemDb(async (db) => {
         for (const actionClass of Object.keys(POLICY_WINDOWS)) {
-          await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [orgId, userId, actionClass, 'totp']);
           const result = await db.query('select assert_privileged_step_up($1,$2,$3)', [orgId, userId, actionClass]);
           expect(result.rows).toHaveLength(1);
         }
@@ -114,8 +120,9 @@ describe('R-4: privileged-action step-up MFA enforcement', () => {
   it('R4-EVIDENCE-SHAPE: step-up records carry action-class, timestamp and MFA-method and are append-only', async () => {
     const { orgId, userId } = await fixtureUser('shape');
     try {
+      const seeded = await migrationFixtureDb(async (mdb) => mdb.query<{ id: string }>('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4) returning id', [orgId, userId, 'financial_approval', 'totp']));
+      const id = { rows: seeded.rows };
       await systemDb(async (db) => {
-        const id = await db.query<{ id: string }>('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4) returning id', [orgId, userId, 'financial_approval', 'totp']);
         const row = await db.query<{ action_class: string; mfa_method: string; verified_at: Date }>(
           'select action_class, mfa_method, verified_at from privileged_step_up_verifications where id=$1',
           [id.rows[0].id]

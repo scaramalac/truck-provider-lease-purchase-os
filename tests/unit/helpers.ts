@@ -49,6 +49,8 @@ export function hash64(value: string) {
 // R-4: test fixture helper — records fresh step-up verifications for the action classes
 // a suite exercises, so privileged-action enforcement is satisfied exactly as production
 // requires. Records are append-only evidence rows in the disposable verify database.
+// P1-SEC-1 cascade: invoke ONLY with a migration-owner fixture client — runtime lanes
+// hold no evidence-insert authority post-repair.
 export async function recordStepUpFixture(db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, userId: string, actionClasses: string[]) {
   for (const actionClass of actionClasses) {
     await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, userId, actionClass, 'totp']);

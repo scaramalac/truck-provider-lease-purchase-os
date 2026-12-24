@@ -44,6 +44,7 @@ declare
   v_session_id uuid;
   v_enrollment_id uuid;
   v_evidence_id uuid;
+  v_previous_actor text;
 begin
   -- 1. Resolve and authenticate the caller session.
   select s.user_id, s.id into v_user_id, v_session_id
@@ -110,10 +111,17 @@ begin
   update users set mfa_enabled = true where id = v_user_id;
   update auth_sessions set mfa_verified = true where id = v_session_id;
 
-  -- 4. Insert the evidence in the same atomic operation.
+  -- 4. Insert the evidence in the same atomic operation. FORCE RLS binds the function
+  --    owner too, and the write policy is system-only by design — so the ceremony
+  --    elevates actor context transaction-locally for exactly the insert, the
+  --    established controlled-elevation pattern (0071). The caller lane cannot
+  --    reproduce this outside the ceremony because it holds no direct INSERT grant.
+  v_previous_actor := current_setting('app.actor_type', true);
+  perform set_config('app.actor_type', 'system', true);
   insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method)
   values (p_organization_id, v_user_id, p_action_class, p_mfa_method)
   returning id into v_evidence_id;
+  perform set_config('app.actor_type', coalesce(v_previous_actor, ''), true);
   return v_evidence_id;
 end;
 $$;
