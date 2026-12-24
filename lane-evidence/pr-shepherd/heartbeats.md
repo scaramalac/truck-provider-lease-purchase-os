@@ -1444,3 +1444,11 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Verific
 ## 2026-12-24T09:57:02Z — post-terminal watch 139: validation-fiction genus named
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Vacuous-pattern cycle: SF-1 closed byte-verified — composition arithmetic exact, bootstrap validated at its real singleton prefix. Validation-fiction / zero-width-controls genus named — controls matching nothing real now a tracked species. QA honest negative on array-path investigation — negative results continuing as first-class outcomes. Phantom session-signing keys caught in architecture doc verification (AUTH_SECRET absent, key count drift). Scan 41s warm. Cert FINAL 32.1h computed. Drift-watch c329 zero repairs. PAT delta 358 conformant.
+
+## 2026-12-24T10:20:00Z — post-terminal watch 140: bidirectional inventory at cycle 140
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across one hundred forty consecutive verified watch cycles. Bidirectional-inventory cycle: phantom-in-spec direction measured — specs inventing keys the implementation never had, inverse of the usual direction. DRIFT-A/B/C architecture-doc phantom secrets folded byte-verified against lib/auth session-token mechanics. Progress-doc living-claim falsified by 2-day stasis — maintain-or-relabel choice honestly presented rather than silently drifting. Scan 44s warm. Cert FINAL 32.5h computed. Drift-watch c330 zero repairs. PAT delta 359 conformant.
+
+## 2026-12-24T10:43:05Z — post-terminal watch 141: fictional-discount catch
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cost-verification cycle: COST-1 staging discount fictional — byte-identical full-size instances claimed as savings, caught by product-engineer verification; COST-2/3 key count and data-event drift byte-confirmed. PROG-1 living-claim genus elevated to species-11 document-scale — claims can be alive-or-dead at document scale, not just marker scale. Line-55 experiment resolves via mesh routing — resolution routes around the owner channel. Living-claim self-checks clean across lanes. Cert FINAL 32.5h computed. Drift-watch c331 zero repairs. PAT delta 360 conformant.
