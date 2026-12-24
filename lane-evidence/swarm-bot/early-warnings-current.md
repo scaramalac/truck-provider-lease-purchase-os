@@ -1,15 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-24T22:10:22.752Z)
+# SWARM BOT early warnings — current (2026-12-24T22:15:50.388Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-24T21:46:37.000Z |
-| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T21:47:19.000Z |
-| critical | noe | dead | 5h 46m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| critical | pluto | dead | 17h 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| critical | security-reviewer | dead | 5h 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| critical | transport-primary | dead | 5h 46m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| critical | noe | dead | 5h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| critical | pluto | dead | 17h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 5h 34m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| critical | transport-primary | dead | 5h 52m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 1fb27cb landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #150 from scaramalac/software-factory/r5-1-escrow-compensation-fold
