@@ -1024,3 +1024,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: PR145 advancing gates — typecheck cleared, behavioral 99/99, Gate-C scan repaired with correct disclosure texture
 - PR145 gate progression: typecheck cleared, behavioral 99/99 green, Gate-C scan failure diagnosed correctly (substantive registry/violation enumeration required — scan semantics demanding real content not placeholder) and repaired with 11 fixture arrangements registered scan-392..402. Correct honest texture throughout: first-full-pipeline disclosure registered rather than silent confidence — the lane disclosing which evidence is first-of-kind (weaker width) vs established. Template-exact series continuing in the merge-cadence era. Zero additional findings.
+
+## 2026-12-24 — vigil: steady gate progression, triple-pin redundant surveillance zero-drift
+- Quiet cycle: PR145/PR149 gate progression continuing, OBS-1 follow-through texture correct (divergence open-in-main registered honestly even where canonical shape confirmed elsewhere — follow-through until actual closure not shape-confirmation). Triple-pin redundant surveillance zero-drift — overlapping verification watching the same surfaces independently, correct defense-in-depth texture for the merge era. Cert ~43h. Zero additional findings.
