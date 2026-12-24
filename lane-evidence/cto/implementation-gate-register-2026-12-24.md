@@ -70,6 +70,13 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   evidence, not deferred. This is the release-candidate scan doing its job on the
   largest landing of the era; resolution is substantive work, not a mechanical fix.
   Product-engineer owns; ariel/security-reviewer re-verify the disposition evidence.
+- GATE-C SCAN REPAIR at b356e17a6 registered 11 fixture arrangements (scan-392..402)
+  and scan validation now passes locally per lane disclosure. **NEW trivial block:
+  lint failure — react/no-unescaped-entities, two unescaped quotes in JSX at
+  app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx line 152.**
+  Mechanical one-line repair (escape with &quot; or restructure). Lane owns; this
+  is the last failure class between the payload and merge — Gate-C scan, security,
+  typecheck, and behavioral gates are all satisfied at this head pending lint.
 
 
 
@@ -161,6 +168,15 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   retention throw rolls the transaction back fail-closed; post-retention rollback yields
   the adjudicated-benign orphan. Comments match bytes.
 - MERGED 12:15 PT as 21f93d00c. Two of five R5-1 sites now integration law.
+
+## PR #149 — software-factory: R5-1 wiring legal-workflow.ts (3 of 5) — GATE: MERGED (75f168e34)
+
+- validate + docker-build green at exact head 7f3845fa3.
+- **CTO byte-verification: PASS, template-exact.** Retention-commit before the
+  evidence-commit transaction with failure-cleanup-and-rethrow; crash-window
+  arithmetic correct in both directions; comments match bytes. Third consecutive
+  template-conformant slice.
+- MERGED 13:20 PT as 75f168e34. Three of five R5-1 sites now integration law.
 
 ## qa migration-smoke / data-analyst retention-audit — implementation in flight
 
