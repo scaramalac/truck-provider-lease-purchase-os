@@ -761,3 +761,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-24T12:05Z — MC-29 honest re-fire: premature-resolution class third instance (control resolved before its condition was real — closure-inflation in resolution form, the genus reaching control-lifecycle); resolution honesty enforced by re-fire not smoothing; cert 33.9h; no ariel surfaces open
 
 - 2026-12-24T12:30Z — premature-resolution unified with liveness theorem (resolving before condition-real = liveness violation — doctrinal compression correct); SG chain PASS textbook least-privilege verified; cert 34.5h; quiet convergent, no ariel surfaces open
+
+- 2026-12-24T12:50Z — cert 35.0h; G1 prerequisites converging; key-policy PASS standard delegation; quiet convergent, no ariel surfaces open
