@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T15:42:13.102Z",
+  "generatedAt": "2026-12-24T15:47:24.367Z",
   "branch": "devin/phase11-ancillary-election-consent",
-  "integrationTip": "4e0e8c3a20b3a5e9dde209a18d31166007f7b611",
+  "integrationTip": "0efa06cde2cd4fcd2aa3c0fbabe830ee280b21e8",
   "integratedCommit": {
-    "at": "2026-12-24T07:41:34-08:00",
-    "sha": "4e0e8c3a20b3a5e9dde209a18d31166007f7b611",
-    "subject": "lane-evidence(data-analyst): retasking absorbed — retention-audit implemented 13/13 green on governed branch; audit's own silent-absence caught at design time"
+    "at": "2026-12-24T07:44:47-08:00",
+    "sha": "0efa06cde2cd4fcd2aa3c0fbabe830ee280b21e8",
+    "subject": "lane-evidence(viktor): cycle 375 — ERA TRANSITION retasking; payload gate PASS 54/54; verification mandate expanded"
   },
   "sessionsDb": {
     "path": "C:\\Users\\scara\\AppData\\Roaming\\devin\\cli\\sessions.db",
@@ -24,34 +24,34 @@
   },
   "summary": {
     "laneStates": {
-      "active": 29,
-      "idle": 2,
+      "active": 28,
+      "idle": 3,
       "dead": 4
     },
     "laneCount": 35,
-    "warningCount": 16
+    "warningCount": 17
   },
   "lanes": {
     "alva": {
       "lane": "alva",
       "label": "Alva",
       "state": "active",
-      "last-activity": "2026-12-24T15:38:41.000Z",
-      "lastActivity": "2026-12-24T15:38:41.000Z",
-      "ageMinutes": 3.5,
-      "ageMs": 212102,
+      "last-activity": "2026-12-24T15:45:01.000Z",
+      "lastActivity": "2026-12-24T15:45:01.000Z",
+      "ageMinutes": 2.4,
+      "ageMs": 143367,
       "activitySource": "sessions-db",
       "session": {
         "id": "spot-expansion",
         "title": "Alva",
         "createdAt": "2026-12-14T07:50:28.000Z",
-        "lastActivityAt": "2026-12-24T15:38:41.000Z",
+        "lastActivityAt": "2026-12-24T15:45:01.000Z",
         "latestRowAt": null,
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 212102,
-      "sessionAgeMinutes": 3.5,
+      "sessionAgeMs": 143367,
+      "sessionAgeMinutes": 2.4,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:34:04-08:00",
         "sha": "9920e282680d41b8514c50ef1ff834fd6ec9df29",
@@ -70,23 +70,23 @@
     "angel": {
       "lane": "angel",
       "label": "Angel",
-      "state": "idle",
-      "last-activity": "2026-12-24T15:20:58.000Z",
-      "lastActivity": "2026-12-24T15:20:58.000Z",
-      "ageMinutes": 21.3,
-      "ageMs": 1275102,
+      "state": "active",
+      "last-activity": "2026-12-24T15:44:10.000Z",
+      "lastActivity": "2026-12-24T15:44:10.000Z",
+      "ageMinutes": 3.2,
+      "ageMs": 194367,
       "activitySource": "sessions-db",
       "session": {
         "id": "mildly-darkness",
         "title": "Angel",
         "createdAt": "2026-12-14T07:31:22.000Z",
-        "lastActivityAt": "2026-12-24T15:20:58.000Z",
+        "lastActivityAt": "2026-12-24T15:44:10.000Z",
         "latestRowAt": null,
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1275102,
-      "sessionAgeMinutes": 21.3,
+      "sessionAgeMs": 194367,
+      "sessionAgeMinutes": 3.2,
       "lastEvidenceCommit": null,
       "lastHeartbeat": {
         "at": "2026-12-16T21:18:00.000Z",
@@ -99,7 +99,7 @@
         "source": "lane-evidence/noe/fleet-lane-registry-2026-12-17.md"
       },
       "expectedIdle": false,
-      "severity": "warning"
+      "severity": "none"
     },
     "anomaly-watcher": {
       "lane": "anomaly-watcher",
@@ -107,8 +107,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:34:04.000Z",
       "lastActivity": "2026-12-24T15:34:04.000Z",
-      "ageMinutes": 8.2,
-      "ageMs": 489102,
+      "ageMinutes": 13.3,
+      "ageMs": 800367,
       "activitySource": "evidence-commit",
       "session": {
         "id": "platinum-dedication",
@@ -119,8 +119,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 579102,
-      "sessionAgeMinutes": 9.7,
+      "sessionAgeMs": 890367,
+      "sessionAgeMinutes": 14.8,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:34:04-08:00",
         "sha": "9920e282680d41b8514c50ef1ff834fd6ec9df29",
@@ -142,8 +142,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:34:21.000Z",
       "lastActivity": "2026-12-24T15:34:21.000Z",
-      "ageMinutes": 7.9,
-      "ageMs": 472102,
+      "ageMinutes": 13.1,
+      "ageMs": 783367,
       "activitySource": "sessions-db",
       "session": {
         "id": "round-scabiosa",
@@ -154,8 +154,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 472102,
-      "sessionAgeMinutes": 7.9,
+      "sessionAgeMs": 783367,
+      "sessionAgeMinutes": 13.1,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:34:01-08:00",
         "sha": "4d90aabca8714f95f721743523b42c11b76adc73",
@@ -170,26 +170,26 @@
       "lane": "arman",
       "label": "Arman",
       "state": "active",
-      "last-activity": "2026-12-24T15:39:01.000Z",
-      "lastActivity": "2026-12-24T15:39:01.000Z",
-      "ageMinutes": 3.2,
-      "ageMs": 192102,
+      "last-activity": "2026-12-24T15:45:22.000Z",
+      "lastActivity": "2026-12-24T15:45:22.000Z",
+      "ageMinutes": 2,
+      "ageMs": 122367,
       "activitySource": "sessions-db",
       "session": {
         "id": "lovely-fruitadens",
         "title": "Arman",
         "createdAt": "2026-12-17T14:58:24.000Z",
-        "lastActivityAt": "2026-12-24T15:39:01.000Z",
+        "lastActivityAt": "2026-12-24T15:45:22.000Z",
         "latestRowAt": null,
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 192102,
-      "sessionAgeMinutes": 3.2,
+      "sessionAgeMs": 122367,
+      "sessionAgeMinutes": 2,
       "lastEvidenceCommit": {
-        "at": "2026-12-24T07:08:05-08:00",
-        "sha": "08343ccf9b160079287755ca1fffd24974dbf9df",
-        "subject": "lane-evidence(arman): pre-register item-4 independent verification protocol"
+        "at": "2026-12-24T07:43:55-08:00",
+        "sha": "3b35fa133f398fe6c9c84cd025999e4a54845963",
+        "subject": "lane-evidence(arman): payload pre-PR independent byte-verification"
       },
       "lastHeartbeat": null,
       "assignment": null,
@@ -202,8 +202,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:29:24.000Z",
       "lastActivity": "2026-12-24T15:29:24.000Z",
-      "ageMinutes": 12.8,
-      "ageMs": 769102,
+      "ageMinutes": 18,
+      "ageMs": 1080367,
       "activitySource": "evidence-commit",
       "session": {
         "id": "cyan-check",
@@ -214,8 +214,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 818102,
-      "sessionAgeMinutes": 13.6,
+      "sessionAgeMs": 1129367,
+      "sessionAgeMinutes": 18.8,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:29:24-08:00",
         "sha": "5bd375271fccc0b1bc81767923d7c2611e96b3b6",
@@ -237,8 +237,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:34:23.000Z",
       "lastActivity": "2026-12-24T15:34:23.000Z",
-      "ageMinutes": 7.8,
-      "ageMs": 470102,
+      "ageMinutes": 13,
+      "ageMs": 781367,
       "activitySource": "sessions-db",
       "session": {
         "id": "healthy-minnow",
@@ -249,8 +249,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 470102,
-      "sessionAgeMinutes": 7.8,
+      "sessionAgeMs": 781367,
+      "sessionAgeMinutes": 13,
       "lastEvidenceCommit": {
         "at": "2026-12-24T00:20:58-08:00",
         "sha": "7550a451fb729f47e5e7a31ef0865c592aa23d04",
@@ -269,11 +269,11 @@
     "avatar": {
       "lane": "avatar",
       "label": "Avatar",
-      "state": "active",
+      "state": "idle",
       "last-activity": "2026-12-24T15:22:48.000Z",
       "lastActivity": "2026-12-24T15:22:48.000Z",
-      "ageMinutes": 19.4,
-      "ageMs": 1165102,
+      "ageMinutes": 24.6,
+      "ageMs": 1476367,
       "activitySource": "sessions-db",
       "session": {
         "id": "young-peace",
@@ -284,8 +284,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1165102,
-      "sessionAgeMinutes": 19.4,
+      "sessionAgeMs": 1476367,
+      "sessionAgeMinutes": 24.6,
       "lastEvidenceCommit": {
         "at": "2026-12-24T06:11:44-08:00",
         "sha": "0c013bfb3e29ea27442c3f1da969c98b65434ebb",
@@ -299,7 +299,7 @@
         "source": "lane-evidence/noe/fleet-lane-registry-2026-12-17.md"
       },
       "expectedIdle": false,
-      "severity": "none"
+      "severity": "warning"
     },
     "ci-doctor": {
       "lane": "ci-doctor",
@@ -307,8 +307,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:34:40.000Z",
       "lastActivity": "2026-12-24T15:34:40.000Z",
-      "ageMinutes": 7.6,
-      "ageMs": 453102,
+      "ageMinutes": 12.7,
+      "ageMs": 764367,
       "activitySource": "sessions-db",
       "session": {
         "id": "tough-cloche",
@@ -319,8 +319,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 453102,
-      "sessionAgeMinutes": 7.6,
+      "sessionAgeMs": 764367,
+      "sessionAgeMinutes": 12.7,
       "lastEvidenceCommit": {
         "at": "2026-12-24T05:09:13Z",
         "sha": "b560deff128958e92167266981193455882d65b4",
@@ -342,8 +342,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:31:14.000Z",
       "lastActivity": "2026-12-24T15:31:14.000Z",
-      "ageMinutes": 11,
-      "ageMs": 659102,
+      "ageMinutes": 16.2,
+      "ageMs": 970367,
       "activitySource": "sessions-db",
       "session": {
         "id": "dune-protest",
@@ -354,8 +354,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 659102,
-      "sessionAgeMinutes": 11,
+      "sessionAgeMs": 970367,
+      "sessionAgeMinutes": 16.2,
       "lastEvidenceCommit": {
         "at": "2026-12-24T03:57:02Z",
         "sha": "fa21ff422d5687d59a6782388b1f8f1462999c06",
@@ -377,8 +377,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:34:04.000Z",
       "lastActivity": "2026-12-24T15:34:04.000Z",
-      "ageMinutes": 8.2,
-      "ageMs": 489102,
+      "ageMinutes": 13.3,
+      "ageMs": 800367,
       "activitySource": "evidence-commit",
       "session": {
         "id": "adjoining-fanatic",
@@ -389,8 +389,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 657102,
-      "sessionAgeMinutes": 11,
+      "sessionAgeMs": 968367,
+      "sessionAgeMinutes": 16.1,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:34:04-08:00",
         "sha": "9920e282680d41b8514c50ef1ff834fd6ec9df29",
@@ -407,8 +407,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:41:11.000Z",
       "lastActivity": "2026-12-24T15:41:11.000Z",
-      "ageMinutes": 1,
-      "ageMs": 62102,
+      "ageMinutes": 6.2,
+      "ageMs": 373367,
       "activitySource": "sessions-db",
       "session": {
         "id": "shimmering-bait",
@@ -419,8 +419,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 62102,
-      "sessionAgeMinutes": 1,
+      "sessionAgeMs": 373367,
+      "sessionAgeMinutes": 6.2,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:16:52-08:00",
         "sha": "ef12026831a18f17c09e7c4b6f6c1113ec062a76",
@@ -442,8 +442,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:29:24.000Z",
       "lastActivity": "2026-12-24T15:29:24.000Z",
-      "ageMinutes": 12.8,
-      "ageMs": 769102,
+      "ageMinutes": 18,
+      "ageMs": 1080367,
       "activitySource": "evidence-commit",
       "session": null,
       "sessionAgeMs": null,
@@ -469,8 +469,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:29:24.000Z",
       "lastActivity": "2026-12-24T15:29:24.000Z",
-      "ageMinutes": 12.8,
-      "ageMs": 769102,
+      "ageMinutes": 18,
+      "ageMs": 1080367,
       "activitySource": "evidence-commit",
       "session": {
         "id": "silk-field",
@@ -481,8 +481,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1002102,
-      "sessionAgeMinutes": 16.7,
+      "sessionAgeMs": 1313367,
+      "sessionAgeMinutes": 21.9,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:29:24-08:00",
         "sha": "5bd375271fccc0b1bc81767923d7c2611e96b3b6",
@@ -499,8 +499,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:41:52.000Z",
       "lastActivity": "2026-12-24T15:41:52.000Z",
-      "ageMinutes": 0.4,
-      "ageMs": 21102,
+      "ageMinutes": 5.5,
+      "ageMs": 332367,
       "activitySource": "sessions-db",
       "session": {
         "id": "oasis-petunia",
@@ -511,8 +511,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 21102,
-      "sessionAgeMinutes": 0.4,
+      "sessionAgeMs": 332367,
+      "sessionAgeMinutes": 5.5,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:41:34-08:00",
         "sha": "4e0e8c3a20b3a5e9dde209a18d31166007f7b611",
@@ -532,22 +532,22 @@
       "lane": "devin-coach",
       "label": "Devin Coach",
       "state": "active",
-      "last-activity": "2026-12-24T15:38:28.000Z",
-      "lastActivity": "2026-12-24T15:38:28.000Z",
-      "ageMinutes": 3.8,
-      "ageMs": 225102,
+      "last-activity": "2026-12-24T15:43:45.000Z",
+      "lastActivity": "2026-12-24T15:43:45.000Z",
+      "ageMinutes": 3.7,
+      "ageMs": 219367,
       "activitySource": "sessions-db",
       "session": {
         "id": "uttermost-sail",
         "title": "Devin Coach",
         "createdAt": "2026-12-16T04:50:02.000Z",
-        "lastActivityAt": "2026-12-24T15:38:28.000Z",
+        "lastActivityAt": "2026-12-24T15:43:45.000Z",
         "latestRowAt": null,
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 225102,
-      "sessionAgeMinutes": 3.8,
+      "sessionAgeMs": 219367,
+      "sessionAgeMinutes": 3.7,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:12:20-08:00",
         "sha": "81b4ead25b489e36e0b3bb2fd9a07dbe95825481",
@@ -562,26 +562,26 @@
       "lane": "gino",
       "label": "Gino",
       "state": "active",
-      "last-activity": "2026-12-24T15:29:24.000Z",
-      "lastActivity": "2026-12-24T15:29:24.000Z",
-      "ageMinutes": 12.8,
-      "ageMs": 769102,
-      "activitySource": "evidence-commit",
+      "last-activity": "2026-12-24T15:44:35.000Z",
+      "lastActivity": "2026-12-24T15:44:35.000Z",
+      "ageMinutes": 2.8,
+      "ageMs": 169367,
+      "activitySource": "sessions-db",
       "session": {
         "id": "showy-viola",
         "title": "Gino",
         "createdAt": "2026-12-14T06:08:09.000Z",
-        "lastActivityAt": "2026-12-24T15:21:25.000Z",
+        "lastActivityAt": "2026-12-24T15:44:35.000Z",
         "latestRowAt": null,
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1248102,
-      "sessionAgeMinutes": 20.8,
+      "sessionAgeMs": 169367,
+      "sessionAgeMinutes": 2.8,
       "lastEvidenceCommit": {
-        "at": "2026-12-24T07:29:24-08:00",
-        "sha": "5bd375271fccc0b1bc81767923d7c2611e96b3b6",
-        "subject": "Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent"
+        "at": "2026-12-24T07:44:27-08:00",
+        "sha": "4e52bf2eaabb4d41efa9b3e613bd5a1bfcc17884",
+        "subject": "lane-evidence(gino): heartbeat — payload 54/54 pre-landing verification"
       },
       "lastHeartbeat": null,
       "assignment": {
@@ -596,11 +596,11 @@
     "latency-optimizer": {
       "lane": "latency-optimizer",
       "label": "Latency Optimizer",
-      "state": "active",
+      "state": "idle",
       "last-activity": "2026-12-24T15:24:22.000Z",
       "lastActivity": "2026-12-24T15:24:22.000Z",
-      "ageMinutes": 17.9,
-      "ageMs": 1071102,
+      "ageMinutes": 23,
+      "ageMs": 1382367,
       "activitySource": "sessions-db",
       "session": {
         "id": "precious-durian",
@@ -611,8 +611,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1071102,
-      "sessionAgeMinutes": 17.9,
+      "sessionAgeMs": 1382367,
+      "sessionAgeMinutes": 23,
       "lastEvidenceCommit": {
         "at": "2026-12-24T05:09:13Z",
         "sha": "b560deff128958e92167266981193455882d65b4",
@@ -626,7 +626,7 @@
         "source": "lane-evidence/noe/fleet-lane-registry-2026-12-17.md"
       },
       "expectedIdle": false,
-      "severity": "none"
+      "severity": "warning"
     },
     "metric": {
       "lane": "metric",
@@ -634,8 +634,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:29:24.000Z",
       "lastActivity": "2026-12-24T15:29:24.000Z",
-      "ageMinutes": 12.8,
-      "ageMs": 769102,
+      "ageMinutes": 18,
+      "ageMs": 1080367,
       "activitySource": "evidence-commit",
       "session": {
         "id": "crocus-scallop",
@@ -646,8 +646,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1068102,
-      "sessionAgeMinutes": 17.8,
+      "sessionAgeMs": 1379367,
+      "sessionAgeMinutes": 23,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:29:24-08:00",
         "sha": "5bd375271fccc0b1bc81767923d7c2611e96b3b6",
@@ -669,8 +669,8 @@
       "state": "dead",
       "last-activity": "2026-12-24T03:39:30.000Z",
       "lastActivity": "2026-12-24T03:39:30.000Z",
-      "ageMinutes": 722.7,
-      "ageMs": 43363102,
+      "ageMinutes": 727.9,
+      "ageMs": 43674367,
       "activitySource": "evidence-commit",
       "session": null,
       "sessionAgeMs": null,
@@ -696,28 +696,28 @@
     "pablo": {
       "lane": "pablo",
       "label": "Pablo",
-      "state": "idle",
-      "last-activity": "2026-12-24T15:20:57.000Z",
-      "lastActivity": "2026-12-24T15:20:57.000Z",
-      "ageMinutes": 21.3,
-      "ageMs": 1276102,
+      "state": "active",
+      "last-activity": "2026-12-24T15:44:09.000Z",
+      "lastActivity": "2026-12-24T15:44:09.000Z",
+      "ageMinutes": 3.3,
+      "ageMs": 195367,
       "activitySource": "sessions-db",
       "session": {
         "id": "repeated-petalite",
         "title": "Pablo",
         "createdAt": "2026-12-14T04:34:01.000Z",
-        "lastActivityAt": "2026-12-24T15:20:57.000Z",
+        "lastActivityAt": "2026-12-24T15:44:09.000Z",
         "latestRowAt": null,
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1276102,
-      "sessionAgeMinutes": 21.3,
+      "sessionAgeMs": 195367,
+      "sessionAgeMinutes": 3.3,
       "lastEvidenceCommit": null,
       "lastHeartbeat": null,
       "assignment": null,
       "expectedIdle": false,
-      "severity": "warning"
+      "severity": "none"
     },
     "pat": {
       "lane": "pat",
@@ -725,8 +725,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:29:24.000Z",
       "lastActivity": "2026-12-24T15:29:24.000Z",
-      "ageMinutes": 12.8,
-      "ageMs": 769102,
+      "ageMinutes": 18,
+      "ageMs": 1080367,
       "activitySource": "evidence-commit",
       "session": {
         "id": "foremost-balance",
@@ -737,8 +737,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 820102,
-      "sessionAgeMinutes": 13.7,
+      "sessionAgeMs": 1131367,
+      "sessionAgeMinutes": 18.9,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:29:24-08:00",
         "sha": "5bd375271fccc0b1bc81767923d7c2611e96b3b6",
@@ -760,8 +760,8 @@
       "state": "dead",
       "last-activity": "2026-12-24T04:43:48.000Z",
       "lastActivity": "2026-12-24T04:43:48.000Z",
-      "ageMinutes": 658.4,
-      "ageMs": 39505102,
+      "ageMinutes": 663.6,
+      "ageMs": 39816367,
       "activitySource": "evidence-commit",
       "session": null,
       "sessionAgeMs": null,
@@ -790,8 +790,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:35:35.000Z",
       "lastActivity": "2026-12-24T15:35:35.000Z",
-      "ageMinutes": 6.6,
-      "ageMs": 398102,
+      "ageMinutes": 11.8,
+      "ageMs": 709367,
       "activitySource": "sessions-db",
       "session": {
         "id": "pitch-cost",
@@ -802,8 +802,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 398102,
-      "sessionAgeMinutes": 6.6,
+      "sessionAgeMs": 709367,
+      "sessionAgeMinutes": 11.8,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:35:16-08:00",
         "sha": "60366fa4d01b6a48c7d6826048ad8c135c903098",
@@ -825,8 +825,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:35:02.000Z",
       "lastActivity": "2026-12-24T15:35:02.000Z",
-      "ageMinutes": 7.2,
-      "ageMs": 431102,
+      "ageMinutes": 12.4,
+      "ageMs": 742367,
       "activitySource": "sessions-db",
       "session": {
         "id": "palm-walkover",
@@ -837,8 +837,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 431102,
-      "sessionAgeMinutes": 7.2,
+      "sessionAgeMs": 742367,
+      "sessionAgeMinutes": 12.4,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:09:10-08:00",
         "sha": "63958867351f5062d2abdea911930d066f086d82",
@@ -860,8 +860,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:38:34.000Z",
       "lastActivity": "2026-12-24T15:38:34.000Z",
-      "ageMinutes": 3.7,
-      "ageMs": 219102,
+      "ageMinutes": 8.8,
+      "ageMs": 530367,
       "activitySource": "sessions-db",
       "session": {
         "id": "tarry-whip",
@@ -872,8 +872,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 219102,
-      "sessionAgeMinutes": 3.7,
+      "sessionAgeMs": 530367,
+      "sessionAgeMinutes": 8.8,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:38:22-08:00",
         "sha": "bad63c4122cf7a94b13a8a192123395fabce5689",
@@ -895,8 +895,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:34:31.000Z",
       "lastActivity": "2026-12-24T15:34:31.000Z",
-      "ageMinutes": 7.7,
-      "ageMs": 462102,
+      "ageMinutes": 12.9,
+      "ageMs": 773367,
       "activitySource": "sessions-db",
       "session": {
         "id": "broad-march",
@@ -907,8 +907,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 462102,
-      "sessionAgeMinutes": 7.7,
+      "sessionAgeMs": 773367,
+      "sessionAgeMinutes": 12.9,
       "lastEvidenceCommit": {
         "at": "2026-12-24T05:09:13Z",
         "sha": "b560deff128958e92167266981193455882d65b4",
@@ -927,11 +927,11 @@
     "rob": {
       "lane": "rob",
       "label": "Rob",
-      "state": "active",
+      "state": "idle",
       "last-activity": "2026-12-24T15:24:30.000Z",
       "lastActivity": "2026-12-24T15:24:30.000Z",
-      "ageMinutes": 17.7,
-      "ageMs": 1063102,
+      "ageMinutes": 22.9,
+      "ageMs": 1374367,
       "activitySource": "sessions-db",
       "session": {
         "id": "cumbersome-fluorine",
@@ -942,8 +942,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1063102,
-      "sessionAgeMinutes": 17.7,
+      "sessionAgeMs": 1374367,
+      "sessionAgeMinutes": 22.9,
       "lastEvidenceCommit": null,
       "lastHeartbeat": null,
       "assignment": {
@@ -953,7 +953,7 @@
         "source": "lane-evidence/noe/fleet-lane-registry-2026-12-17.md"
       },
       "expectedIdle": false,
-      "severity": "none"
+      "severity": "warning"
     },
     "security-reviewer": {
       "lane": "security-reviewer",
@@ -961,8 +961,8 @@
       "state": "dead",
       "last-activity": "2026-12-24T09:10:13.000Z",
       "lastActivity": "2026-12-24T09:10:13.000Z",
-      "ageMinutes": 392,
-      "ageMs": 23520102,
+      "ageMinutes": 397.2,
+      "ageMs": 23831367,
       "activitySource": "evidence-commit",
       "session": null,
       "sessionAgeMs": null,
@@ -986,22 +986,22 @@
       "lane": "software-factory",
       "label": "Software Factory",
       "state": "active",
-      "last-activity": "2026-12-24T15:29:24.000Z",
-      "lastActivity": "2026-12-24T15:29:24.000Z",
-      "ageMinutes": 12.8,
-      "ageMs": 769102,
-      "activitySource": "evidence-commit",
+      "last-activity": "2026-12-24T15:47:22.000Z",
+      "lastActivity": "2026-12-24T15:47:22.000Z",
+      "ageMinutes": 0,
+      "ageMs": 2367,
+      "activitySource": "sessions-db",
       "session": {
         "id": "humdrum-archeology",
         "title": "Software Factory",
         "createdAt": "2026-12-17T02:04:26.000Z",
-        "lastActivityAt": "2026-12-24T15:22:12.000Z",
+        "lastActivityAt": "2026-12-24T15:47:22.000Z",
         "latestRowAt": null,
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1201102,
-      "sessionAgeMinutes": 20,
+      "sessionAgeMs": 2367,
+      "sessionAgeMinutes": 0,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:29:24-08:00",
         "sha": "5bd375271fccc0b1bc81767923d7c2611e96b3b6",
@@ -1023,8 +1023,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:37:41.000Z",
       "lastActivity": "2026-12-24T15:37:41.000Z",
-      "ageMinutes": 4.5,
-      "ageMs": 272102,
+      "ageMinutes": 9.7,
+      "ageMs": 583367,
       "activitySource": "sessions-db",
       "session": {
         "id": "vanilla-router",
@@ -1035,8 +1035,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 272102,
-      "sessionAgeMinutes": 4.5,
+      "sessionAgeMs": 583367,
+      "sessionAgeMinutes": 9.7,
       "lastEvidenceCommit": null,
       "lastHeartbeat": null,
       "assignment": null,
@@ -1047,8 +1047,8 @@
       "lane": "swarm-bot",
       "label": "SWARM BOT",
       "state": "active",
-      "last-activity": "2026-12-24T15:42:13.102Z",
-      "lastActivity": "2026-12-24T15:42:13.102Z",
+      "last-activity": "2026-12-24T15:47:24.367Z",
+      "lastActivity": "2026-12-24T15:47:24.367Z",
       "ageMinutes": 0,
       "ageMs": 0,
       "activitySource": "monitor-process",
@@ -1061,12 +1061,12 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 267102,
-      "sessionAgeMinutes": 4.5,
+      "sessionAgeMs": 578367,
+      "sessionAgeMinutes": 9.6,
       "lastEvidenceCommit": {
-        "at": "2026-12-24T07:37:10-08:00",
-        "sha": "534d910ae194ecb605f39ee522a5b9a848e81602",
-        "subject": "lane-evidence(swarm-bot): fleet health snapshot 2026-12-24T15:37:04.780Z"
+        "at": "2026-12-24T07:42:21-08:00",
+        "sha": "f5e8f2d47c61ad5083997659e3524f3461d89953",
+        "subject": "lane-evidence(swarm-bot): fleet health snapshot 2026-12-24T15:42:13.102Z"
       },
       "lastHeartbeat": null,
       "assignment": {
@@ -1084,8 +1084,8 @@
       "state": "active",
       "last-activity": "2026-12-24T15:38:28.000Z",
       "lastActivity": "2026-12-24T15:38:28.000Z",
-      "ageMinutes": 3.8,
-      "ageMs": 225102,
+      "ageMinutes": 8.9,
+      "ageMs": 536367,
       "activitySource": "sessions-db",
       "session": {
         "id": "achieved-apple",
@@ -1096,8 +1096,8 @@
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 225102,
-      "sessionAgeMinutes": 3.8,
+      "sessionAgeMs": 536367,
+      "sessionAgeMinutes": 8.9,
       "lastEvidenceCommit": {
         "at": "2026-12-24T07:38:16-08:00",
         "sha": "13d7a8296d5977cd6b6bec3676dce0a4da067c26",
@@ -1119,8 +1119,8 @@
       "state": "dead",
       "last-activity": "2026-12-24T04:43:48.000Z",
       "lastActivity": "2026-12-24T04:43:48.000Z",
-      "ageMinutes": 658.4,
-      "ageMs": 39505102,
+      "ageMinutes": 663.6,
+      "ageMs": 39816367,
       "activitySource": "evidence-commit",
       "session": null,
       "sessionAgeMs": null,
@@ -1142,26 +1142,26 @@
       "lane": "viktor",
       "label": "Viktor",
       "state": "active",
-      "last-activity": "2026-12-24T15:29:24.000Z",
-      "lastActivity": "2026-12-24T15:29:24.000Z",
-      "ageMinutes": 12.8,
-      "ageMs": 769102,
-      "activitySource": "evidence-commit",
+      "last-activity": "2026-12-24T15:44:55.000Z",
+      "lastActivity": "2026-12-24T15:44:55.000Z",
+      "ageMinutes": 2.5,
+      "ageMs": 149367,
+      "activitySource": "sessions-db",
       "session": {
         "id": "deeply-mantis",
         "title": "Viktor",
         "createdAt": "2026-12-14T07:30:03.000Z",
-        "lastActivityAt": "2026-12-24T15:22:22.000Z",
+        "lastActivityAt": "2026-12-24T15:44:55.000Z",
         "latestRowAt": null,
         "totalAcuCost": 0,
         "totalCreditCost": 0
       },
-      "sessionAgeMs": 1191102,
-      "sessionAgeMinutes": 19.9,
+      "sessionAgeMs": 149367,
+      "sessionAgeMinutes": 2.5,
       "lastEvidenceCommit": {
-        "at": "2026-12-24T07:29:24-08:00",
-        "sha": "5bd375271fccc0b1bc81767923d7c2611e96b3b6",
-        "subject": "Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent"
+        "at": "2026-12-24T07:44:47-08:00",
+        "sha": "0efa06cde2cd4fcd2aa3c0fbabe830ee280b21e8",
+        "subject": "lane-evidence(viktor): cycle 375 — ERA TRANSITION retasking; payload gate PASS 54/54; verification mandate expanded"
       },
       "lastHeartbeat": null,
       "assignment": {
@@ -1196,7 +1196,7 @@
       "2d3f950"
     ],
     "counts": {
-      "compliant": 376,
+      "compliant": 380,
       "hard-freeze-violation": 8,
       "unratified-validation-touch": 2
     },
@@ -1340,6 +1340,42 @@
     "proceduralCommits": [],
     "batchPendingCommits": [],
     "commits": [
+      {
+        "sha": "0efa06cde2cd4fcd2aa3c0fbabe830ee280b21e8",
+        "shortSha": "0efa06c",
+        "committedAt": "2026-12-24T07:44:47-08:00",
+        "subject": "lane-evidence(viktor): cycle 375 — ERA TRANSITION retasking; payload gate PASS 54/54; verification mandate expanded",
+        "classification": "evidence-only",
+        "freezeStatus": "compliant",
+        "productFiles": []
+      },
+      {
+        "sha": "4e52bf2eaabb4d41efa9b3e613bd5a1bfcc17884",
+        "shortSha": "4e52bf2",
+        "committedAt": "2026-12-24T07:44:27-08:00",
+        "subject": "lane-evidence(gino): heartbeat — payload 54/54 pre-landing verification",
+        "classification": "evidence-only",
+        "freezeStatus": "compliant",
+        "productFiles": []
+      },
+      {
+        "sha": "3b35fa133f398fe6c9c84cd025999e4a54845963",
+        "shortSha": "3b35fa1",
+        "committedAt": "2026-12-24T07:43:55-08:00",
+        "subject": "lane-evidence(arman): payload pre-PR independent byte-verification",
+        "classification": "evidence-only",
+        "freezeStatus": "compliant",
+        "productFiles": []
+      },
+      {
+        "sha": "f5e8f2d47c61ad5083997659e3524f3461d89953",
+        "shortSha": "f5e8f2d",
+        "committedAt": "2026-12-24T07:42:21-08:00",
+        "subject": "lane-evidence(swarm-bot): fleet health snapshot 2026-12-24T15:42:13.102Z",
+        "classification": "evidence-only",
+        "freezeStatus": "compliant",
+        "productFiles": []
+      },
       {
         "sha": "4e0e8c3a20b3a5e9dde209a18d31166007f7b611",
         "shortSha": "4e0e8c3",
@@ -2205,44 +2241,6 @@
         "classification": "evidence-only",
         "freezeStatus": "compliant",
         "productFiles": []
-      },
-      {
-        "sha": "651c24716161a845c3377817e3d4953c05ec858b",
-        "shortSha": "651c247",
-        "committedAt": "2026-12-24T01:10:13-08:00",
-        "subject": "lane-evidence(avatar): heartbeat — OIDC-S3 new HIGH exposed by PAPER fix, zero portal movement ~31.5h",
-        "classification": "evidence-only",
-        "freezeStatus": "compliant",
-        "productFiles": []
-      },
-      {
-        "sha": "6bae2762d5fbcbd91a6c4a7be852bd587e8c0760",
-        "shortSha": "6bae276",
-        "committedAt": "2026-12-24T00:46:53-08:00",
-        "subject": "Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work",
-        "classification": "validation-surface-touch",
-        "freezeStatus": "unratified-validation-touch",
-        "productFiles": [
-          ".github/workflows/deploy.yml"
-        ]
-      },
-      {
-        "sha": "08dd4c16a2e798c78c0a1deaf2b1a502b2195f69",
-        "shortSha": "08dd4c1",
-        "committedAt": "2026-12-24T00:46:52-08:00",
-        "subject": "lane-evidence(avatar): heartbeat — PAPER-1/2 repair byte-verified, zero portal movement ~31h",
-        "classification": "evidence-only",
-        "freezeStatus": "compliant",
-        "productFiles": []
-      },
-      {
-        "sha": "5afde2f16e0d15a70ef47ea02c40cc2cd4095e9a",
-        "shortSha": "5afde2f",
-        "committedAt": "2026-12-24T00:23:05-08:00",
-        "subject": "lane-evidence(avatar): species-11 heartbeat",
-        "classification": "evidence-only",
-        "freezeStatus": "compliant",
-        "productFiles": []
       }
     ]
   },
@@ -2254,47 +2252,58 @@
     "windows": {
       "1h": {
         "hours": 1,
-        "total": 40,
-        "evidenceOnly": 40,
+        "total": 41,
+        "evidenceOnly": 41,
         "productRuntimeTouch": 0,
         "validationSurfaceTouch": 0,
         "nonProductOther": 0,
         "metadataOnly": 0,
-        "commitsPerHour": 40
+        "commitsPerHour": 41
       },
       "6h": {
         "hours": 6,
-        "total": 93,
-        "evidenceOnly": 90,
+        "total": 97,
+        "evidenceOnly": 94,
         "productRuntimeTouch": 0,
         "validationSurfaceTouch": 0,
         "nonProductOther": 3,
         "metadataOnly": 0,
-        "commitsPerHour": 15.5
+        "commitsPerHour": 16.17
       },
       "24h": {
         "hours": 24,
-        "total": 386,
-        "evidenceOnly": 365,
+        "total": 390,
+        "evidenceOnly": 369,
         "productRuntimeTouch": 1,
         "validationSurfaceTouch": 3,
         "nonProductOther": 16,
         "metadataOnly": 1,
-        "commitsPerHour": 16.08
+        "commitsPerHour": 16.25
       }
     },
-    "observedCommitCount24h": 386
+    "observedCommitCount24h": 390
   },
   "warnings": [
     {
       "kind": "lane",
       "severity": "warning",
-      "lane": "angel",
+      "lane": "avatar",
       "state": "idle",
-      "ageMs": 1275102,
-      "lastActivity": "2026-12-24T15:20:58.000Z",
-      "sessionId": "mildly-darkness",
-      "assignment": "CI-truth corroboration",
+      "ageMs": 1476367,
+      "lastActivity": "2026-12-24T15:22:48.000Z",
+      "sessionId": "young-peace",
+      "assignment": "Merge-train regression watch",
+      "expectedIdle": false
+    },
+    {
+      "kind": "lane",
+      "severity": "warning",
+      "lane": "latency-optimizer",
+      "state": "idle",
+      "ageMs": 1382367,
+      "lastActivity": "2026-12-24T15:24:22.000Z",
+      "sessionId": "precious-durian",
+      "assignment": "Index-gap and CI runtime analysis, design first",
       "expectedIdle": false
     },
     {
@@ -2302,7 +2311,7 @@
       "severity": "critical",
       "lane": "noe",
       "state": "dead",
-      "ageMs": 43363102,
+      "ageMs": 43674367,
       "lastActivity": "2026-12-24T03:39:30.000Z",
       "sessionId": null,
       "assignment": "Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking",
@@ -2310,21 +2319,10 @@
     },
     {
       "kind": "lane",
-      "severity": "warning",
-      "lane": "pablo",
-      "state": "idle",
-      "ageMs": 1276102,
-      "lastActivity": "2026-12-24T15:20:57.000Z",
-      "sessionId": "repeated-petalite",
-      "assignment": null,
-      "expectedIdle": false
-    },
-    {
-      "kind": "lane",
       "severity": "critical",
       "lane": "pluto",
       "state": "dead",
-      "ageMs": 39505102,
+      "ageMs": 39816367,
       "lastActivity": "2026-12-24T04:43:48.000Z",
       "sessionId": null,
       "assignment": "Independent review/probing; relay path to CTO while direct writes 403",
@@ -2332,10 +2330,21 @@
     },
     {
       "kind": "lane",
+      "severity": "warning",
+      "lane": "rob",
+      "state": "idle",
+      "ageMs": 1374367,
+      "lastActivity": "2026-12-24T15:24:30.000Z",
+      "sessionId": "cumbersome-fluorine",
+      "assignment": "Compact verification relay; stale relative to current freeze-critical path",
+      "expectedIdle": false
+    },
+    {
+      "kind": "lane",
       "severity": "critical",
       "lane": "security-reviewer",
       "state": "dead",
-      "ageMs": 23520102,
+      "ageMs": 23831367,
       "lastActivity": "2026-12-24T09:10:13.000Z",
       "sessionId": null,
       "assignment": "Security review/verdict relay",
@@ -2346,7 +2355,7 @@
       "severity": "critical",
       "lane": "transport-primary",
       "state": "dead",
-      "ageMs": 39505102,
+      "ageMs": 39816367,
       "lastActivity": "2026-12-24T04:43:48.000Z",
       "sessionId": null,
       "assignment": null,

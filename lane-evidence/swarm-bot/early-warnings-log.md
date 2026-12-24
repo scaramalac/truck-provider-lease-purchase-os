@@ -1027,3 +1027,10 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T15:20:57.000Z; assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T15:47:24.367Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 24m, last activity 2026-12-24T15:22:48.000Z; assignment: Merge-train regression watch
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-24T15:24:22.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T15:24:30.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
