@@ -338,3 +338,14 @@
 ## 2026-12-24T06:41:40.124Z
 - WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T06:20:06.000Z; assignment: CI-truth corroboration
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T06:20:17.000Z; assignment: unknown
+
+## 2026-12-24T06:47:36.422Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-24T06:26:50.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 25m, last activity 2026-12-24T06:22:05.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-24T06:26:50.000Z; assignment: V5 conformance review
+- CRITICAL: `pluto` entered dead (was idle), age 2h 3m, last activity 2026-12-24T04:43:48.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-24T06:26:50.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T06:25:42.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `transport-primary` entered dead (was idle), age 2h 3m, last activity 2026-12-24T04:43:48.000Z; assignment: unknown
