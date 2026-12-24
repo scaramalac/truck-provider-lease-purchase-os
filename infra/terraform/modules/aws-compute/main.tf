@@ -102,10 +102,8 @@ resource "aws_iam_role_policy" "execution_secrets" {
       Effect = "Allow"
       Action = ["secretsmanager:GetSecretValue"]
       # arman R3: scoped to exactly the injection inventory, not all secrets —
-      # widens only as bindings are added, never forward-broadening.
-      # migration secret is execution-injected into the migration task only
-      # (MIGRATION_DATABASE_URL) — same injection mechanism, disjoint task family.
-      Resource = concat(values(var.secret_env_bindings), [var.migration_secret_arn])
+      # widens only as bindings are added, never forward-broadening
+      Resource = values(var.secret_env_bindings)
     }]
   })
 }
@@ -256,6 +254,34 @@ resource "aws_ecs_service" "app" {
 }
 
 # --- migration execution path (D-1) ---
+# R-D1-1 repair: the migration task gets its OWN execution role. sharing the app
+# execution role would put the migration_owner credential inside the app role's
+# secret scope — breaking at IAM level the credential isolation the migration path
+# exists to enforce. this role's secret scope is exactly one secret, forever.
+resource "aws_iam_role" "migration_execution" {
+  name               = "${var.name_prefix}-migration-execution"
+  assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
+  tags               = var.labels
+}
+
+resource "aws_iam_role_policy_attachment" "migration_execution_managed" {
+  role       = aws_iam_role.migration_execution.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+}
+
+resource "aws_iam_role_policy" "migration_execution_secrets" {
+  name = "${var.name_prefix}-migration-execution-secrets"
+  role = aws_iam_role.migration_execution.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["secretsmanager:GetSecretValue"]
+      Resource = [var.migration_secret_arn]
+    }]
+  })
+}
+
 # task role carries identity only: migrations talk exclusively to postgres over the
 # network; no AWS API access is required or granted. secret injection is execution-role
 # work, not task-role work.
@@ -273,7 +299,7 @@ resource "aws_ecs_task_definition" "migration" {
   network_mode             = "awsvpc"
   cpu                      = var.task_cpu
   memory                   = var.task_memory
-  execution_role_arn       = aws_iam_role.execution.arn
+  execution_role_arn       = aws_iam_role.migration_execution.arn
   task_role_arn            = aws_iam_role.migration_task.arn
 
   container_definitions = jsonencode([{
