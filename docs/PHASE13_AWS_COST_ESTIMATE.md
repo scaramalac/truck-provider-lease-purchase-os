@@ -14,9 +14,9 @@
 | VPC endpoints | 3 interface endpoints (ECR api+dkr, Secrets Manager) to cut NAT traffic — evaluated against NAT data-processing savings | ~$22 *or* $0 if NAT-only design wins (see §4) |
 | S3 | documents + backups, versioning, pilot-scale GBs | ~$1–2 |
 | Secrets Manager | ~15 secrets × $0.40 | ~$6 |
-| KMS | 4 customer-managed keys × $1 + trivial request volume | ~$4–5 |
+| KMS | 5 customer-managed keys × $1 (data, documents, secrets, mfa-custody, tfstate) + trivial request volume | ~$5–6 |
 | CloudWatch | logs ~2–4 GB/mo ingested, ~20 alarms, dashboard | ~$8–12 |
-| CloudTrail | management events trail + S3 storage | ~$1–2 |
+| CloudTrail | management events + KMS/documents-bucket data events (billed per-100k events) + S3 storage — data-event term scales with key usage and document-plane activity; trivial at pilot, a real line at scale | ~$1–3 |
 | ECR | few GB of images | ~$1 |
 | Public IPv4 | ALB/NLB elastic IPs (~2 × $3.60) | ~$7 |
 | EventBridge/SQS | scheduler + queues, pilot volume | ~$1–2 |
@@ -30,7 +30,7 @@
 | Environment | Monthly | Notes |
 |---|---|---|
 | **A. Development/synthetic** (local) | **$0** | everything local; no AWS needed |
-| **B. Staging active** | ~$55–70 | smaller RDS (t4g.micro), smaller Fargate (0.25 vCPU), shared NAT not needed if scheduled; **designed for suspension — suspended staging costs ~$2–5/mo** (RDS stopped 7-day limit means true suspension = destroy+recreate from snapshot/IaC, which the IaC makes routine; retained evidence lives in cheap S3) |
+| **B. Staging active** | ~$110–130 | **honest figure, byte-verified against the implementation:** staging-aws is an exact environment-isomorph of production — same Fargate sizing (0.5 vCPU/1 GB), same db.t4g.micro, same single-NAT; no smaller shapes exist in the roots, so active staging costs within a few dollars of production. Implementing smaller staging shapes is possible but weakens staging's mirror-verification value — a real trade-off, not a free saving. **The designed control is suspension, not shrinking: suspended staging costs ~$2–5/mo** (RDS stopped 7-day limit means true suspension = destroy+recreate from snapshot/IaC, which the IaC makes routine; retained evidence lives in cheap S3) — operate staging inside acceptance windows only |
 | **C. Production pilot (1–5 contractors)** | ~$118–138 | table above |
 
 ## 3. Scaling tiers (production, staging excluded)
@@ -56,7 +56,7 @@ The economics of this system: **costs are dominated by fixed networking/baseline
 
 1. **Single NAT gateway** saves ~$33/mo vs the two-AZ default. Risk: if that AZ fails, outbound internet (image pulls, Secrets Manager at cold start) degrades for tasks in the other AZ until failover. Acceptable at pilot **because** the app is single-task anyway — we are not pretending to be HA at this tier. Documented as approved-deviation candidate, not silently chosen.
 2. **Interface VPC endpoints vs NAT data processing**: endpoints cost $7.20/mo each flat; NAT data processing is $0.045/GB. Break-even is ~160 GB/endpoint/month — pilot never reaches it. **Recommendation: skip interface endpoints at pilot, route ECR/Secrets Manager traffic through NAT; revisit at scale.** This removes the ~$22 endpoint line; pilot total lands ~$110–125.
-3. **Staging suspension discipline** — biggest single saving available: staging active only during acceptance windows saves ~$40-50/mo average.
+3. **Staging suspension discipline** — biggest single saving available, and larger than originally estimated: active staging is a full-size mirror (~$110–130/mo), so confining it to acceptance windows saves ~$90–110/mo average. This is the correct primary staging cost control — aggressive suspension, not shrinking the mirror.
 4. **CloudWatch log retention** 30 days app / 90 days security / audit-chain evidence exported to S3 (cheaper) rather than hot logs.
 5. **No WAF at pilot** — ALB + security groups + application rate limiting instead; WAF added at tier H+. Documented risk acceptance — the app is not public-marketing-facing; it's an authenticated portal.
 6. **Single-AZ RDS at pilot** — honest non-HA posture, exactly as your directive specifies; Multi-AZ enters at tier H.
