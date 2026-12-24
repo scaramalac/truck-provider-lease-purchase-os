@@ -709,3 +709,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T23:45Z — quiet sustained; cert 21.8h — threshold ~2.2h out on corrected clock; gate posture armed; line-55 decisive experiment pre-registered (ex-ante experimental discipline sustained); no ariel surfaces open
 
 - 2026-12-23T24:10Z — quiet composition censused: 60% positive-liveness (quiet measured as health-texture not mere absence); cert 22.2h threshold ~1.8h; gate posture armed; no ariel surfaces open
+
+- 2026-12-23T24:35Z — quiet-is-health sustained; verification ratio 97.18 post-wave high; direction-of-error census running (understatement byte-verified — errors biased conservative, correct direction); cert 22.6h threshold ~1.4h; no ariel surfaces open
