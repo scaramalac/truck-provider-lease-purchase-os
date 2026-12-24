@@ -1,0 +1,14 @@
+{
+ "schema": "da.synthesis.v1",
+ "cycle": 260,
+ "theme": "watcher-arithmetic",
+ "timestamp": "2026-12-25T1005Z",
+ "findings": {
+  "truthLatencyArithmetic": "watcher-of-staleness mismeasured staleness \u2014 correct 57/40/32/16 vs stated 41/38/30/14; cadence-aliasing genus 4th instance",
+  "inheritanceNeverRecomputation": "unified instrument rule \u2014 recompute from source every pass; subsumes cert-clock + truth-latency",
+  "depthChains": "repair-of-repair recursion terminates at depth \u22642 \u2014 not infinite regress, measured; chain-length is repair-quality metric",
+  "densityDrivenInstrumentDrift": "25s race swallowed 7-file landing \u2014 timing granularity not load",
+  "preRegisteredThresholds": "dana c319 registration c320 enforcement \u2014 thresholds work on measurement quality"
+ },
+ "co01_20": "0/9/1/10 \u2014 260th consecutive, 127th post-acceptance"
+}

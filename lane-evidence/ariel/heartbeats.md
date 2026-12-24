@@ -731,3 +731,7 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T30:10Z — D-1 steward-critical catch+same-cycle repair: migration execution infrastructure absent (ECR repo/push path/taskdef — docs correct, resources missing; existence-genus in deployment infra); repaired same-cycle with byte verification sound; pattern: deep verification finding real absence-class defects in phase-13 surface, fast fold cycles; cert 28.2h; no ariel surfaces open
 
 - 2026-12-23T30:35Z — repair-depth chain complete: D-1 repair itself adversarially reviewed → R-D1-1 residual caught (execution-role sharing broke IAM credential isolation) → dedicated migration role repair byte-verified exact with isolation restored; repairs-of-repairs now adversarially verified as standard — depth non-decorative; silent-absence named dominant genus of the era; cert ~28.5h; no ariel surfaces open
+
+- 2026-12-23T31:00Z — R-R7-1 restore-drill coherence caught+repaired same-cycle (migration-forward reconciliation — restore path verification finding real incoherence); depth chains terminating; inheritance-never-recomputation unified as rule; no ariel surfaces open
+
+- 2026-12-23T31:25Z — quiet convergent; G-AC-1 defect class verified absent (my erratum territory staying clean under re-verification); scan 76s warm zero-error; cert 29.4h; no ariel surfaces open
