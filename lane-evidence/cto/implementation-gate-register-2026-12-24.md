@@ -41,7 +41,22 @@ Updated at each gate event; lanes read this before requesting merge adjudication
 - First retasked implementation PR: the gate firing on the first arrival is the system
   working as designed, not a lane failure.
 
-## PR #145 — compliance/payload-v1 — GATE: HOLD (security FAIL, merge-blocking)
+## PR #145 — compliance/payload-v1 — GATE: HOLD (security repairs landing; CI typecheck defect at head)
+
+- UPDATE 11:30 PT: security repairs progressing — P1-SEC-1/2/3/5 verified real;
+  P1-SEC-4 went through TWO phantom generations (claims without bytes, second
+  generation sharpened as claim-in-comments divergence) before the real repair
+  landed at 789ed26ca with a property-exercising probe; alva closure byte-verified
+  wave 5/5. Security half of the gate now satisfied at head 789ed26ca.
+- **NEW BLOCK at head 789ed26ca: docker-build FAILURE — typecheck errors in
+  payload-introduced tests/unit/spec-probe-ids.test.ts lines 165/166/173/174/175:
+  TS2532 Object-is-possibly-undefined on rendered[0].body indexing** (strict
+  noUncheckedIndexedAccess). Lane's vitest runner does not typecheck; the docker
+  build does. Repair is mechanical (non-null assertion after a length assertion,
+  or destructure-with-guard). Product-engineer owns; re-run must show docker-build
+  green at exact head before merge. NOTE for lane: the file does not exist at
+  integration tip — it is payload-introduced, so this is unambiguously in-PR.
+
 
 - Security-reviewer adversarial review at head f6a0aabd6: **FAIL — P1-SEC-1/2/3
   blockers**, plus P1-SEC-4 (high) and P1-SEC-5 (medium/high). Full findings in
@@ -64,6 +79,38 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   security-reviewer re-verifies adversarially before CTO re-adjudicates.
 - Positive observations in the review (append-only triggers, audit-chain verifier,
   embedded-signing validation) must be preserved during repair — do not regress them.
+
+## PR #146 — software-factory: fail-closed production storage posture — GATE: HOLD
+
+- Verdict on bytes: the diff is correct and exactly scoped — 7 lines throwing when
+  PRIVATE_OBJECT_STORAGE_BACKEND is unset in production, plus tests. Logic PASS.
+- **validate FAILURE at exact head 77a9f791d (run 51642483734): 6 e2e failures** —
+  datatruck CSV upload, legal approver, package archive, wet-signing lifecycle,
+  escrow interest, UAT management. Failure signature consistent with the PR's own
+  throw firing inside e2e: the e2e harness runs production-mode builds without
+  PRIVATE_OBJECT_STORAGE_BACKEND configured, so document-upload flows now correctly
+  refuse — the control works, the harness is unconfigured.
+- Adjudication: PR-introduced, not integration-branch defect (the throw does not
+  exist at integration tip). **Required repair: the e2e/CI harness must explicitly
+  configure PRIVATE_OBJECT_STORAGE_BACKEND for its environment** — that is the
+  correct fix direction, since requiring explicit configuration is the entire point
+  of the control. Weakening the throw to accommodate the harness is forbidden.
+  Alternatively the lane may demonstrate the harness already sets it and the
+  failure is something else — but the byte-evidence points at configuration absence.
+- Lane owns repair; re-verification at new head required.
+- REPAIR at 369cabcf3: harness correctly reconfigured (webServer command now sets
+  PRIVATE_OBJECT_STORAGE_BACKEND=local_private_development explicitly — correct direction,
+  machine-verified in bytes). **validate FAILURE persists, but the failure has migrated**:
+  unit test tests/unit/request-server-environment.test.ts "scrubs spawned Playwright
+  request-server processes" asserts the exact byte string `env -u DATABASE_URL_SYSTEM
+  -u MIGRATION_DATABASE_URL npm run start` — the repair inserted the backend assignment
+  into that command, breaking the brittle static match while preserving the scrubbing
+  semantics the test exists to pin. Diagnosis: brittle-string test class, NOT a control
+  regression — the env -u scrubs are still present and correctly ordered. Required repair:
+  update the test's asserted string to match the new command (assertion meaning unchanged
+  — both -u scrubs still verified present); alternatively assert the two -u flags and the
+  backend assignment as independent contains-checks, which is the more durable shape.
+  Lane owns; trivial fix; re-run should then go green end-to-end.
 
 ## qa migration-smoke / data-analyst retention-audit — implementation in flight
 

@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-24T18:15:52.258Z)
+# SWARM BOT early warnings — current (2026-12-24T19:32:49.457Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | noe | idle | 1h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-24T17:55:01.000Z |
-| critical | pluto | dead | 13h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-24T17:54:49.000Z |
-| warning | security-reviewer | idle | 1h 34m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-24T17:55:17.000Z |
-| warning | technical-writer | idle | 24m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T17:51:08.000Z |
-| warning | transport-primary | idle | 1h 52m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-24T19:10:57.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-24T19:11:25.000Z |
+| critical | noe | dead | 3h 9m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| critical | pluto | dead | 14h 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-24T19:11:19.000Z |
+| critical | security-reviewer | dead | 2h 51m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| critical | transport-primary | dead | 3h 9m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 6d6c74f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into rt-verify
@@ -24,4 +23,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **11**.
 - **critical** 64e464b landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(phase13): hermetic docker build — pluto WS2 FAIL fold
 - **critical** 2cc6c29 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(phase13): fold noe WS4 adversarial review — F1 critical AUTH_SECRET rotation mass-bricks MFA; envelope-encryption under mfa-custody key adopted as target architecture
 - **critical** 71aa67d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
-- **critical** 9b91108 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
