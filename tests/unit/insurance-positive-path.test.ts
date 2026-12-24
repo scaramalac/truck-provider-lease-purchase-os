@@ -50,9 +50,8 @@ describe('INS-POS: positive insurance election canonical rendering', () => {
   it('INS-POS-FAILCLOSED-3: zero or negative weekly cost is not a valid canonical cost fact', () => {
     const errors = validateContractTransactionPayload(positivePayload({
       insuranceCoverageFacts: {
-        physicalDamage: { weeklyCostCents: 0, deductibleCents: 250000, insurer: 'Synthetic Mutual Insurance Co', coverageLimitsSummary: 'x', exclusionsSummary: 'x', cancellationRightsSummary: 'x', administrativeMarginCents: 0 },
-        occupationalAccident: { weeklyCostCents: 4200, insurer: 'Synthetic Occupational Underwriters' },
-        nonTruckingLiability: { weeklyCostCents: 3800, insurer: 'Synthetic Liability Exchange' }
+        ...positivePayload().insuranceCoverageFacts!,
+        physicalDamage: { weeklyCostCents: 0, deductibleCents: 250000, insurer: 'Synthetic Mutual Insurance Co', coverageLimitsSummary: 'x', exclusionsSummary: 'x', cancellationRightsSummary: 'x', administrativeMarginCents: 0 }
       }
     }));
     expect(errors.some((e) => e.includes('weeklyCostCents must be positive integer cents'))).toBe(true);
@@ -87,8 +86,8 @@ describe('INS-POS: positive insurance election canonical rendering', () => {
     const incomplete = positivePayload({
       insuranceCoverageFacts: {
         physicalDamage: { weeklyCostCents: 18500, deductibleCents: 250000, insurer: 'Synthetic Mutual Insurance Co' } as never,
-        occupationalAccident: positivePayload().insuranceCoverageFacts!.occupationalAccident,
-        nonTruckingLiability: positivePayload().insuranceCoverageFacts!.nonTruckingLiability
+        occupationalAccident: positivePayload().insuranceCoverageFacts!.occupationalAccident!,
+        nonTruckingLiability: positivePayload().insuranceCoverageFacts!.nonTruckingLiability!
       }
     });
     const errors = validateContractTransactionPayload(incomplete);

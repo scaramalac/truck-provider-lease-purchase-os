@@ -8,7 +8,7 @@ import { withDbContext } from '@/lib/db';
 import { auditLog } from '@/lib/audit';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import type { ContractTransactionPayload, ContractTransactionType } from '@/lib/contracts/field-dictionary';
-import { buildAcceleratedOwnershipEconomics, buildWalkawayLeaseTerms } from '@/lib/contracts/canonical-artifacts';
+import { STARTUP_DEFERRAL_WEEKS,  buildAcceleratedOwnershipEconomics, buildWalkawayLeaseTerms } from '@/lib/contracts/canonical-artifacts';
 
 function sha256(value: string) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -126,7 +126,7 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
       const limitsFromDetails = typeof details.coverageLimitsSummary === 'string' ? details.coverageLimitsSummary : '';
       const limitCents = row.coverage_limit_cents === null ? null : Number(row.coverage_limit_cents);
       const coverageLimitsSummary = limitsFromDetails || (limitCents === null ? '' : `coverage limit ${(limitCents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
-      const base: CoverageLineFacts = {
+      const base: Omit<CoverageLineFacts, 'deductibleCents'> = {
         weeklyCostCents: Number(row.contractor_price_cents),
         insurer: typeof signedPayload.service?.thirdPartyProvider === 'string' && signedPayload.service.thirdPartyProvider !== '' ? signedPayload.service.thirdPartyProvider : row.third_party_provider ?? '',
         coverageLimitsSummary,
@@ -168,11 +168,12 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
         anyFacts = true;
       }
     }
-    return { elections, facts: anyFacts ? facts : undefined };
+    return anyFacts ? { elections, facts } : { elections };
   };
   const derivedInsurance = deriveInsuranceFacts();
   const paymentTermMonths = integerField(formData, 'paymentTermMonths');
   const payload: ContractTransactionPayload = {
+    startupDeferralWeeks: STARTUP_DEFERRAL_WEEKS,
     transactionType: textField(formData, 'transactionType', 'accelerated_lease_purchase') as ContractTransactionType,
     effectiveDate: textField(formData, 'effectiveDate'),
     commencementDate: textField(formData, 'commencementDate'),
@@ -231,7 +232,6 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     // and tire reserves are canonical program constants (TP-LP-008/009); no operative security
     // escrow exists (TP-LP-010 NOT USED).
     insuranceElections: derivedInsurance.elections,
-    insuranceCoverageFacts: derivedInsurance.facts,
     escrowReserveElections: {
       maintenanceReserve: true,
       tireReserve: true,
@@ -248,7 +248,7 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
       billingFrequency: row.billing_frequency,
       pricingVersion: row.pricing_version,
       pricingVersionHash: row.version_hash,
-      cancellationSummary: row.cancellation_summary,
+      ...(row.cancellation_summary === null || row.cancellation_summary === undefined ? {} : { cancellationSummary: row.cancellation_summary }),
       thirdPartyProvider: row.third_party_provider,
       effectiveFrom: row.effective_from
     })),
@@ -270,7 +270,6 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     factoryWarrantyStatus: textField(formData, 'factoryWarrantyStatus'),
     extendedWarrantyCoverage: textField(formData, 'extendedWarrantyCoverage'),
     mileageLimitationTerms: textField(formData, 'mileageLimitationTerms'),
-    excessMileageChargeTerms: textField(formData, 'excessMileageChargeTerms') || undefined,
     firstSafetyComplianceEvidenceDueDate: textField(formData, 'firstSafetyComplianceEvidenceDueDate'),
     possessionTransferDate: textField(formData, 'possessionTransferDate'),
     possessionTransferTimeOfDay: textField(formData, 'possessionTransferTimeOfDay'),
@@ -300,11 +299,19 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     leasePaymentIncludesScheduleServices: booleanField(formData, 'leasePaymentIncludesScheduleServices'),
     illinoisTaxClassification: textField(formData, 'illinoisTaxClassification'),
     equipmentPaymentMethodElection: textField(formData, 'equipmentPaymentMethodElection', 'direct_pay') as ContractTransactionPayload['equipmentPaymentMethodElection'],
-    trailerPaymentMethodElection: (textField(formData, 'trailerPaymentMethodElection') || undefined) as ContractTransactionPayload['trailerPaymentMethodElection'],
-    trailerRentalTermElection: (textField(formData, 'trailerRentalTermElection') || undefined) as ContractTransactionPayload['trailerRentalTermElection'],
-    trailerRentalFixedTermEndDate: textField(formData, 'trailerRentalFixedTermEndDate') || undefined,
-    trailerSubstitutionProcedure: textField(formData, 'trailerSubstitutionProcedure') || undefined
   };
+  if (derivedInsurance.facts !== undefined) payload.insuranceCoverageFacts = derivedInsurance.facts;
+  const excessMileageChargeTermsInput = textField(formData, 'excessMileageChargeTerms');
+  if (excessMileageChargeTermsInput !== '') payload.excessMileageChargeTerms = excessMileageChargeTermsInput;
+  const trailerPaymentMethodElectionInput = textField(formData, 'trailerPaymentMethodElection');
+  if (trailerPaymentMethodElectionInput !== '') payload.trailerPaymentMethodElection = trailerPaymentMethodElectionInput as NonNullable<ContractTransactionPayload['trailerPaymentMethodElection']>;
+  const trailerRentalTermElectionInput = textField(formData, 'trailerRentalTermElection');
+  if (trailerRentalTermElectionInput !== '') payload.trailerRentalTermElection = trailerRentalTermElectionInput as NonNullable<ContractTransactionPayload['trailerRentalTermElection']>;
+  const trailerRentalFixedTermEndDateInput = textField(formData, 'trailerRentalFixedTermEndDate');
+  if (trailerRentalFixedTermEndDateInput !== '') payload.trailerRentalFixedTermEndDate = trailerRentalFixedTermEndDateInput;
+  const trailerSubstitutionProcedureInput = textField(formData, 'trailerSubstitutionProcedure');
+  if (trailerSubstitutionProcedureInput !== '') payload.trailerSubstitutionProcedure = trailerSubstitutionProcedureInput;
+
   // C-2 canonical transaction economics: purchase economics are never independent
   // management inputs. The accelerated track derives the authoritative economics object
   // from evidence-bound acquisition inputs (exact 25% markup, zero financing/residual/
@@ -333,7 +340,7 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
       paymentCount: payload.paymentTermWeeks
     });
     payload.acceleratedOwnershipEconomics = economics;
-    payload.walkawayLeaseTerms = undefined;
+    delete payload.walkawayLeaseTerms;
     payload.documentedVehiclePurchaseCostCents = economics.documentedVehiclePurchaseCostCents;
     payload.documentedReconditioningCostCents = economics.documentedReconditioningCostCents;
     payload.vehiclePurchaseEvidence = economics.vehiclePurchaseEvidence;
@@ -353,7 +360,7 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
       maximumLeaseEndDate: textField(formData, 'maximumLeaseEndDate') || payload.endDate,
       downPaymentCents: payload.downPaymentCents
     });
-    payload.acceleratedOwnershipEconomics = undefined;
+    delete payload.acceleratedOwnershipEconomics;
     payload.walkawayStructure = 'no_purchase_right';
     // Walk-away payloads carry no purchase-economics keys, not even zero placeholders.
     delete payload.purchasePriceCents;

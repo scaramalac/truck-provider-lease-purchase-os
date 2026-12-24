@@ -23,12 +23,12 @@ const AUDITOR_ROLE = 'independent_auditor';
 describe('P1-SEC-5: adversarial auditor write execution — database-level denial', () => {
   it('auditor write attempts fail at the database across the privileged completion chain', async () => {
     const fixture = await migrationFixtureDb(async (db) => {
-      const orgId = await firstOrganization(db);
+      const orgId = await firstOrganization();
       const user = await db.query<{ id: string }>(
         `insert into users(email, full_name, status) values($1, 'SEC5 Adversarial Auditor', 'active') returning id`,
         [`sec5-auditor-${Date.now()}@probe.invalid`]
       );
-      const userId = user.rows[0].id;
+      const userId = user.rows[0]!.id;
       await db.query(`insert into organization_memberships(organization_id, user_id) values($1,$2)`, [orgId, userId]);
       await db.query(`insert into user_roles(organization_id, user_id, role_code) values($1,$2,$3)`, [orgId, userId, AUDITOR_ROLE]);
       const token = randomToken(32);
@@ -120,7 +120,7 @@ describe('P1-SEC-5: adversarial auditor write execution — database-level denia
           `select count(*)::text count from privileged_step_up_verifications where organization_id <> $1`,
           [orgId]
         );
-        expect(crossRows.rows[0]?.count, 'cross-tenant step-up evidence must be invisible').toBe('0');
+        expect(crossRows.rows[0]!?.count, 'cross-tenant step-up evidence must be invisible').toBe('0');
         denials.push('rls:cross-tenant-invisible');
       });
       expect(denials.length).toBe(5);

@@ -19,7 +19,7 @@ function scanActionWritePermissions(): string[] {
   const permissions = new Set<string>();
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts'))) {
     for (const match of readFileSync(join(dir, file), 'utf-8').matchAll(/requirePermission\('([^']+)'\)/g)) {
-      permissions.add(match[1]);
+      if (match[1] !== undefined) permissions.add(match[1]);
     }
   }
   return [...permissions].filter((p) => !p.endsWith('.read')).sort();
@@ -31,12 +31,12 @@ const FINANCIAL_WRITE_SURFACE_PATTERN = /^(settlement\.|escrow\.|purchase\.manag
 describe('R-5: named-auditor read-only regression', () => {
   it('AUD-R5-WRITE-DENIED + AUD-R5-READ + AUD-R5-BIND: auditor writes universally denied, reads permitted, pin bound by exact role name', async () => {
     const fixture = await migrationFixtureDb(async (db) => {
-      const orgId = await firstOrganization(db);
+      const orgId = await firstOrganization();
       const user = await db.query<{ id: string }>(
         `insert into users(email, full_name, status) values($1, 'R5 Probe Auditor', 'active') returning id`,
         [`r5-probe-auditor-` + `${Date.now()}@probe.invalid`]
       );
-      const userId = user.rows[0].id;
+      const userId = user.rows[0]!.id;
       await db.query(`insert into organization_memberships(organization_id, user_id) values($1,$2)`, [orgId, userId]);
 
       // AUD-R5-BIND: role assignment binds by exact name through the FK — if the role
@@ -53,12 +53,12 @@ describe('R-5: named-auditor read-only regression', () => {
       const results: { permission: string; allowed: boolean }[] = [];
       for (const permission of writePermissions) {
         const r = await db.query<{ allowed: boolean }>('select user_has_permission($1,$2,$3) allowed', [orgId, userId, permission]);
-        results.push({ permission, allowed: r.rows[0].allowed });
+        results.push({ permission, allowed: r.rows[0]!.allowed });
       }
       const readResults: { permission: string; allowed: boolean }[] = [];
       for (const permission of ['finance.profitability.read', 'ancillary.read']) {
         const r = await db.query<{ allowed: boolean }>('select user_has_permission($1,$2,$3) allowed', [orgId, userId, permission]);
-        readResults.push({ permission, allowed: r.rows[0].allowed });
+        readResults.push({ permission, allowed: r.rows[0]!.allowed });
       }
       return { results, readResults };
     }).catch((e) => ({ error: e.message as string }));

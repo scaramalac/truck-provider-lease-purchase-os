@@ -785,7 +785,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
 
   it('triage refuses rows that are not open', async () => {
     const tag = suffix();
-    const { reconciliationId } = await insertOpenReconciliation(tag);
+    const { organizationId, reconciliationId } = await insertOpenReconciliation(tag);
     const userId = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
       [`${tag}-triage@example.invalid`]

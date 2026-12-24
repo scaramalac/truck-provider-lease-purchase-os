@@ -124,10 +124,12 @@ describe('spec probe identifiers — stable acceptance oracle (spec section 6.1)
       'Lessor acquisition cost: $[____] — mandatory pre-signing disclosure to Contractor, never omitted or left blank. Markup or margin over acquisition cost: $[____], stated as a distinct visible line item.'
     ].join('\n');
     const rendered = populateTemplateSections([{ heading: 'Economics', body: templateBody }], payload, 'equipment-schedule');
-    expect(rendered[0].body).toContain(money(6760000));
-    expect(rendered[0].body).toContain(money(5408000));
-    expect(rendered[0].body).toContain(money(1352000));
-    expect(rendered[0].body).not.toContain('[____]');
+    expect(rendered.length).toBeGreaterThanOrEqual(1);
+    const economicsRenderedBody = rendered[0]!.body;
+    expect(economicsRenderedBody).toContain(money(6760000));
+    expect(economicsRenderedBody).toContain(money(5408000));
+    expect(economicsRenderedBody).toContain(money(1352000));
+    expect(economicsRenderedBody).not.toContain('[____]');
 
     const missingEvidence = { ...payload, vehiclePurchaseEvidence: undefined as never };
     expect(validateContractTransactionPayload(missingEvidence).length).toBeGreaterThan(0);
@@ -160,19 +162,23 @@ describe('spec probe identifiers — stable acceptance oracle (spec section 6.1)
 
     const templateBody = 'Lessor acquisition cost, if required for review: $[____]';
     const rendered = populateTemplateSections([{ heading: 'Review', body: templateBody }], walkaway, 'equipment-purchase-financial-disclosure');
-    expect(rendered[0].body).toMatch(/no purchase right/);
-    expect(rendered[0].body).not.toMatch(/\$[\d,]+\.\d\d/);
-    expect(rendered[0].body).not.toContain('[____]');
-    expect(rendered[0].body).not.toMatch(/months months/);
+    expect(rendered.length).toBeGreaterThanOrEqual(1);
+    const renderedBody = rendered[0]!.body;
+    expect(renderedBody).toMatch(/no purchase right/);
+    expect(renderedBody).not.toMatch(/\$[\d,]+\.\d\d/);
+    expect(renderedBody).not.toContain('[____]');
+    expect(renderedBody).not.toMatch(/months months/);
 
     // cost disclosure: no total-cost-to-own dollar representation for walk-away — the entire
     // line resolves to the no-ownership negation (end-to-end zero-blank generation is pinned
     // separately in UNRESOLVED-1; this pins the walk-away content-level oracle)
     const costLine = 'Total cost to own, including purchase option and $0 prepayment penalty: $[____].';
     const costRendered = populateTemplateSections([{ heading: 'Cost', body: costLine }], walkaway, 'equipment-schedule');
-    expect(costRendered[0].body).toMatch(/no purchase right/);
-    expect(costRendered[0].body).not.toMatch(/\$[\d,]+\.\d\d/);
-    expect(costRendered[0].body).not.toContain('[____]');
+    expect(costRendered.length).toBeGreaterThanOrEqual(1);
+    const costRenderedBody = costRendered[0]!.body;
+    expect(costRenderedBody).toMatch(/no purchase right/);
+    expect(costRenderedBody).not.toMatch(/\$[\d,]+\.\d\d/);
+    expect(costRenderedBody).not.toContain('[____]');
 
     // separate-purchase-option variant missing exact schedule identity/version/hash fails closed
     const separateMissing = { ...walkaway, walkawayStructure: 'separate_purchase_option' as const };

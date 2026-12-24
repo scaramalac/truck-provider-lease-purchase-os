@@ -28,10 +28,12 @@ export function scanMigrationGateCoverage(migrationsDir: string): { gateCode: st
   for (const file of readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()) {
     const content = readFileSync(join(migrationsDir, file), 'utf-8');
     for (const match of content.matchAll(/launch_gate_approved\([^,]+,\s*'([a-z_]+)'\)/g)) {
-      const key = `${match[1]}|${file}`;
+      const gateCode = match[1];
+      if (gateCode === undefined) continue;
+      const key = `${gateCode}|${file}`;
       if (!seen.has(key)) {
         seen.add(key);
-        results.push({ gateCode: match[1], migrationFile: file });
+        results.push({ gateCode, migrationFile: file });
       }
     }
   }

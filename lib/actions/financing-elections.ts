@@ -100,7 +100,7 @@ export async function recordFinancingElectionAction(formData: FormData) {
         content,
         actorUserId: context.session.userId,
         sessionTokenHash,
-        supersedesId: supersedesIdRaw ?? undefined
+        ...(supersedesIdRaw === null || supersedesIdRaw === undefined ? {} : { supersedesId: supersedesIdRaw })
       });
       savedId = saved.id;
       await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'contracts.financing_election_recorded', entityType: 'contractor_financing_election_artifact', entityId: saved.id, afterHash: contentHash, afterReference: { structure, supersedesId: supersedesIdRaw ?? null } }, db);

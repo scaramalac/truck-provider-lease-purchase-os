@@ -97,6 +97,7 @@ export async function loadActiveFinancingElection(
   const r = row.rows[0]!;
   // REL-H0-HASH-TAMPER: recompute the canonical content hash from the stored columns and
   // verify it against the stored hash before any consumer may trust this artifact.
+  if (r.artifact_template_version !== 'tp-lp-040-financing-election-v1') return null;
   const recomputed = financingElectionCanonicalHash({
     artifactType: 'tp_lp_040_financing_election',
     artifactTemplateVersion: r.artifact_template_version,

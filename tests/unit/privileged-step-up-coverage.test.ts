@@ -16,9 +16,11 @@ function extractActions(source: string): ActionSpan[] {
   const re = /export async function (\w+)\(/g;
   const matches = [...source.matchAll(re)];
   for (let i = 0; i < matches.length; i++) {
-    const start = matches[i].index!;
-    const end = i + 1 < matches.length ? matches[i + 1].index! : source.length;
-    spans.push({ name: matches[i][1], body: source.slice(start, end) });
+    const current = matches[i]!;
+    const following = matches[i + 1];
+    const start = current.index!;
+    const end = following ? following.index! : source.length;
+    spans.push({ name: current[1]!, body: source.slice(start, end) });
   }
   return spans;
 }

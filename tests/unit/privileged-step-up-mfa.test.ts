@@ -19,13 +19,13 @@ const POLICY_WINDOWS: Record<string, number> = {
 
 async function fixtureUser(tag: string) {
   return migrationFixtureDb(async (db) => {
-    const orgId = await firstOrganization(db);
+    const orgId = await firstOrganization();
     const user = await db.query<{ id: string }>(
       `insert into users(email, full_name, status) values($1, 'R4 Probe User', 'active') returning id`,
       [`r4-probe-${tag}-${Date.now()}@probe.invalid`]
     );
-    await db.query(`insert into organization_memberships(organization_id, user_id) values($1,$2)`, [orgId, user.rows[0].id]);
-    return { orgId, userId: user.rows[0].id };
+    await db.query(`insert into organization_memberships(organization_id, user_id) values($1,$2)`, [orgId, user.rows[0]!.id]);
+    return { orgId, userId: user.rows[0]!.id };
   });
 }
 
@@ -125,20 +125,20 @@ describe('R-4: privileged-action step-up MFA enforcement', () => {
       await systemDb(async (db) => {
         const row = await db.query<{ action_class: string; mfa_method: string; verified_at: Date }>(
           'select action_class, mfa_method, verified_at from privileged_step_up_verifications where id=$1',
-          [id.rows[0].id]
+          [id.rows[0]!.id]
         );
-        expect(row.rows[0].action_class).toBe('financial_approval');
-        expect(row.rows[0].mfa_method).toBe('totp');
-        expect(row.rows[0].verified_at).toBeTruthy();
+        expect(row.rows[0]!.action_class).toBe('financial_approval');
+        expect(row.rows[0]!.mfa_method).toBe('totp');
+        expect(row.rows[0]!.verified_at).toBeTruthy();
         // runtime lane: mutation is denied (grant absence or trigger — both are denial)
         await db.query('savepoint r4_shape_sp1');
         await expect(
-          db.query('update privileged_step_up_verifications set verified_at=now() where id=$1', [id.rows[0].id])
+          db.query('update privileged_step_up_verifications set verified_at=now() where id=$1', [id.rows[0]!.id])
         ).rejects.toThrow();
         await db.query('rollback to savepoint r4_shape_sp1');
         await db.query('savepoint r4_shape_sp2');
         await expect(
-          db.query('delete from privileged_step_up_verifications where id=$1', [id.rows[0].id])
+          db.query('delete from privileged_step_up_verifications where id=$1', [id.rows[0]!.id])
         ).rejects.toThrow();
         await db.query('rollback to savepoint r4_shape_sp2');
       });

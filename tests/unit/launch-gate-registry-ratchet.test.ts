@@ -25,7 +25,8 @@ describe('R-7: consequential-action launch-gate coverage ratchet', () => {
     const violations = ratchetLaunchGateCoverage(expanded, scanned);
     const ungated = violations.filter((v) => v.kind === 'ungated_action');
     expect(ungated).toHaveLength(1);
-    expect(ungated[0].kind === 'ungated_action' && ungated[0].surface).toBe('hypothetical_new_consequential_action');
+    const firstUngated = ungated[0]!;
+    expect(firstUngated.kind === 'ungated_action' && firstUngated.surface).toBe('hypothetical_new_consequential_action');
   });
 
   it('RAT-REG-3: dropping migration coverage for a registered action fails the ratchet naming it', () => {
