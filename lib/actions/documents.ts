@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { deleteUncommittedDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
+import { commitDocumentObjectRetention, deleteUncommittedDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
 import { isUuidString } from '@/lib/validation-guards';
 import { checkDocumentUploadRetry, processDocumentUpload, type DocumentUploadRecordInput } from '@/lib/documents/upload';
 
@@ -54,6 +54,18 @@ export async function uploadDocumentAction(formData: FormData) {
   if (stored.sha256 !== inputWithoutStorage.sha256) {
     await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
     throw new Error('Stored document integrity evidence mismatch');
+  }
+  // R5-1 retention-first commit (CTO-adjudicated Option A): compliance-mode
+  // per-object retention attaches BEFORE the evidence commit point below, so a
+  // crash can never leave a committed-reference-but-unretained object. If this
+  // throws, the object never carried retention and the cleanup path remains
+  // valid; if it succeeds and the database write later fails, the object is an
+  // adjudicated-benign retained orphan that cleanup correctly refuses.
+  try {
+    await commitDocumentObjectRetention(stored.storageKey, stored.sha256);
+  } catch (error) {
+    await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
+    throw error;
   }
   let upload;
   try {
