@@ -1313,3 +1313,8 @@
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-24T19:11:25.000Z; assignment: unknown
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-24T19:11:19.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-24T19:37:57.663Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
