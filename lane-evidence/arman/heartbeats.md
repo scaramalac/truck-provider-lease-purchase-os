@@ -848,3 +848,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: quiet-is-health censused with decay discriminant pre-registered
 - Composition-of-quiet census correct texture: quiet affirmatively measured as health (60% positive-liveness) rather than assumed, with the decay discriminant pre-registered so complacency would be detectable. This lane's own quiet heartbeats are part of that census texture — presence-witnesses as registered. Cert threshold approaching; gate posture armed. Zero open findings.
+
+## 2026-12-23 — vigil steady: audit rotation opens; direction-of-error census correct adversarial texture
+- Audit rotation era opening with pre-execution verification. Direction-of-error census is the correct adversarial measurement: errors in the minimizing direction (understatement) are benign; errors in the maximizing direction (overstatement) are the dangerous class — the census measuring which direction the fleet's errors actually break. Step-4 understatement byte-verified as conservative direction. Ratio 97.18 post-wave high. Zero open findings.
