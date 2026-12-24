@@ -496,3 +496,7 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T08:44:34.084Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-24T08:22:11.000Z; assignment: CI-truth corroboration
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-24T08:22:19.000Z; assignment: unknown
