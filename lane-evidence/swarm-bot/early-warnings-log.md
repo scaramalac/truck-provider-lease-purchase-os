@@ -149,3 +149,15 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-24T03:39:30.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-24T03:39:30.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T04:10:22.492Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-24T03:46:43.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 29m, last activity 2026-12-24T03:40:44.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 28m, last activity 2026-12-24T03:42:20.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `pablo` entered idle (was active), age 25m, last activity 2026-12-24T03:44:40.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-24T03:47:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-24T03:47:08.000Z; assignment: Independent wave verification; note stale heavy-green caveat
