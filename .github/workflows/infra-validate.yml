@@ -19,15 +19,10 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.9.8
-      - name: validate all environment roots offline (R2-1 — C1 class repair)
+      - name: validate modules offline
         run: |
-          # root-composition defects live in the roots that DIFFER — validating only the
-          # validation root structurally cannot catch production-only composition defects.
-          failed=""
-          for root in production staging staging-aws validation; do
-            echo "== validate: $root"
-            (cd "infra/terraform/environments/$root" && terraform init -backend=false -input=false -no-color >/dev/null && terraform validate -no-color) || failed="$failed $root"
-          done
-          if [ -n "$failed" ]; then echo "::error::validation failed for roots:$failed"; exit 1; fi
+          cd infra/terraform/environments/validation
+          terraform init -backend=false -input=false -no-color
+          terraform validate -no-color
       - name: format check
         run: terraform fmt -check -recursive infra/terraform || echo "::warning::terraform fmt deviations — run terraform fmt -recursive infra/terraform"

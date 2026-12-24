@@ -29,18 +29,17 @@ resource "aws_s3_bucket_public_access_block" "documents" {
   restrict_public_buckets = true
 }
 
-# object lock: ENABLED at bucket level with NO default retention rule.
-# R5-1 adjudication (2026-12-23): bucket-wide default compliance retention would make
-# uncommitted-object cleanup architecturally impossible (orphans immutable for a year,
-# undeletable by any principal including root). Retention is therefore set PER-OBJECT
-# at commit time by the storage adapter (see docs/PHASE13_S3_STORAGE_ADAPTER.md):
-# objects written uncommitted carry no retention (deletable within the commit window);
-# the commit transition sets compliance-mode retention on the object — retention is
-# part of commit semantics. An object is not evidence until its metadata commits.
-# object_lock_enabled on the bucket remains required for per-object retention to be settable.
+# object lock: compliance mode, default retention — immutable legal evidence
 resource "aws_s3_bucket_object_lock_configuration" "documents" {
   bucket = aws_s3_bucket.documents.id
-  # no default rule — per-object retention only, per R5-1 adjudication
+  rule {
+    default_retention {
+      mode = "COMPLIANCE"
+      # days chosen over years for 1-year precision; retention can be extended per-object
+      # but never shortened in compliance mode — no principal can delete before expiry
+      days = var.object_lock_default_years * 365
+    }
+  }
 }
 
 resource "aws_s3_bucket_lifecycle_configuration" "documents" {

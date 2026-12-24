@@ -1,10 +1,9 @@
 variable "name_prefix" { type = string }
 variable "environment" { type = string }
 variable "documents_kms_key_arn" { type = string }
-variable "object_lock_retention_years" {
+variable "object_lock_default_years" {
   type    = number
-  default = 1 # compliance-mode retention applied PER-OBJECT at commit time (R5-1 adjudication);
-  # not a bucket default — exported for the adapter's commit-transition documentation
+  default = 1 # compliance mode — legal hold binding per arbitration-grade evidence
 }
 variable "labels" {
   type    = map(string)
