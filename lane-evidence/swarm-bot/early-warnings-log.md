@@ -504,3 +504,8 @@
 ## 2026-12-24T08:49:43.023Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T08:54:50.878Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T08:32:58.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-24T08:33:26.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-24T08:33:20.000Z; assignment: Traceability union repair plus architecture current-state documentation
