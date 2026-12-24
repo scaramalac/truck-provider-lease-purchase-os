@@ -472,3 +472,9 @@
 - RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-24T07:55:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T08:23:36.941Z
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-24T08:02:19.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T08:02:31.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
