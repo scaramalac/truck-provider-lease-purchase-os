@@ -1107,3 +1107,10 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-24T16:10:56.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-24T16:07:14.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T16:37:03.376Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T16:15:13.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
