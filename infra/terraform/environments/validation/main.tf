@@ -49,7 +49,8 @@ module "compute" {
   app_subnet_ids    = module.network.app_subnet_ids
   alb_sg_id         = module.network.alb_sg_id
   app_sg_id         = module.network.app_sg_id
-  db_secret_arn     = module.security.db_app_runtime_secret_arn
+  db_secret_arn        = module.security.db_app_runtime_secret_arn
+  migration_secret_arn = module.security.db_migration_secret_arn
   secrets_arns      = module.security.all_secret_arns
   secret_env_bindings = {
     DATABASE_URL = module.security.db_app_runtime_secret_arn

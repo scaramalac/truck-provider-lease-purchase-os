@@ -88,6 +88,27 @@ is retired. Verify: application connects using ONLY the app-runtime secret.
 
 The 248-migration chain executes against RDS via the migration lane —
 the exact chain already verified applying clean on local pg16.
+
+**Execution infrastructure (D-1 repair):** the migration image publishes to the
+immutable `lpos-migration` ECR repository (deploy.yml builds+pushes both targets);
+execution is a controlled one-off ECS task — never the service, never at startup:
+
+```
+aws ecs run-task \
+  --cluster <name_prefix>-cluster \
+  --task-definition <name_prefix>-migration \
+  --launch-type FARGATE \
+  --network-configuration 'awsvpcConfiguration={
+    subnets=[<app subnet ids>],
+    securityGroups=[<app security group id>],
+    assignPublicIp=DISABLED}'
+```
+
+The task definition injects `MIGRATION_DATABASE_URL` from the migration_owner secret
+shell only — the runtime credential never enters the migration path. CloudWatch log
+group `/ecs/<name_prefix>-migration` carries the execution transcript; confirm the
+chain completes and the task exits 0 before proceeding.
+
 Verify: migration version matches canon tip; production isolation guard passes.
 
 ## Step 6 — first deployment + smoke (staging first, always)
