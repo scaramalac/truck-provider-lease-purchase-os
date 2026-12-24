@@ -753,3 +753,12 @@
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-24T12:15:40.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T12:15:19.000Z; assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-24T12:41:39.559Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-24T12:19:00.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T12:19:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
