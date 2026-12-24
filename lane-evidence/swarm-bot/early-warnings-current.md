@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-24T06:35:45.908Z)
+# SWARM BOT early warnings — current (2026-12-24T06:41:40.124Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 3h 1m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 2h 56m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| warning | pluto | idle | 1h 51m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | security-reviewer | idle | 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
-| warning | transport-primary | idle | 1h 51m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-24T06:20:06.000Z |
+| critical | cto | dead | 3h 7m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 3h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-24T06:20:17.000Z |
+| warning | pluto | idle | 1h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | security-reviewer | idle | 38m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
+| warning | transport-primary | idle | 1h 57m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **warning** 9b3eea9 touched validation-surface-touch during active freeze without detected ratification: fix(phase13): D-1 migration execution infrastructure — ecr repo, taskdef, push path, runbook procedure
