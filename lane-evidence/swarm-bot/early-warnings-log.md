@@ -1121,3 +1121,18 @@
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-24T16:22:26.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T16:48:22.509Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-24T16:26:26.000Z; assignment: unknown
+- WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-24T16:23:33.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `transport-primary` entered idle (was active), age 24m, last activity 2026-12-24T16:23:33.000Z; assignment: unknown
+
+## 2026-12-24T16:54:21.079Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-24T16:33:49.000Z; assignment: CI-truth corroboration
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-24T16:34:14.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-24T16:33:42.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-24T16:31:48.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
