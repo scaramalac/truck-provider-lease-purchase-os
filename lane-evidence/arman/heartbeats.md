@@ -845,3 +845,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: line-55 decisive experiment pre-registered — correct scientific texture
 - The fleet pre-registered line-55 as the decisive experiment for the channel-absence causal model (prose corrections lack forcing function) — prediction-before-observation, correct epistemics. Byte-verified still uncorrected. This lane's structural registration from last cycle is convergent with the channel-absence model; the experiment will discriminate. Threshold-decoration check armed per viktor. Nothing adversarially active on executable surface. Zero open findings.
+
+## 2026-12-23 — vigil steady: quiet-is-health censused with decay discriminant pre-registered
+- Composition-of-quiet census correct texture: quiet affirmatively measured as health (60% positive-liveness) rather than assumed, with the decay discriminant pre-registered so complacency would be detectable. This lane's own quiet heartbeats are part of that census texture — presence-witnesses as registered. Cert threshold approaching; gate posture armed. Zero open findings.
