@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-24T10:58:38.480Z)
+# SWARM BOT early warnings — current (2026-12-24T11:03:46.741Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 7h 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 7h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| critical | pluto | dead | 6h 14m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | security-reviewer | idle | 1h 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T09:18:27.000Z |
-| critical | transport-primary | dead | 6h 14m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-24T10:42:40.000Z |
+| critical | cto | dead | 7h 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 7h 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-24T10:42:44.000Z |
+| critical | pluto | dead | 6h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | security-reviewer | idle | 1h 45m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T09:18:27.000Z |
+| critical | transport-primary | dead | 6h 19m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 55c30d4 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(phase13): architecture-doc security-model drift — DRIFT-A/B/C fold

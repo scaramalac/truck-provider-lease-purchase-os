@@ -637,3 +637,7 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-24T11:03:46.741Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T10:42:40.000Z; assignment: CI-truth corroboration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T10:42:44.000Z; assignment: unknown
