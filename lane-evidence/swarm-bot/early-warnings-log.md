@@ -898,3 +898,9 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-24T13:51:51.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-24T13:52:02.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-24T14:19:57.485Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T13:58:23.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T13:58:43.000Z; assignment: unknown
