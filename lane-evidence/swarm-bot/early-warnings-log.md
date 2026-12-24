@@ -1637,3 +1637,10 @@
 ## 2026-12-24T23:43:34.772Z
 - WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-24T23:21:24.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T23:21:10.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T23:48:43.897Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-24T23:27:38.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-24T23:26:36.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-24T23:27:49.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
