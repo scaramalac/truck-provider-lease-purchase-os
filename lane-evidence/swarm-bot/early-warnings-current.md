@@ -1,13 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-24T16:48:22.509Z)
+# SWARM BOT early warnings — current (2026-12-24T16:54:21.079Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-24T16:26:26.000Z |
-| warning | noe | idle | 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| critical | pluto | dead | 12h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | transport-primary | idle | 24m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-24T16:33:49.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-24T16:34:14.000Z |
+| warning | noe | idle | 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-24T16:33:42.000Z |
+| critical | pluto | dead | 12h 10m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-24T16:31:48.000Z |
+| warning | transport-primary | idle | 30m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 6345ed7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
