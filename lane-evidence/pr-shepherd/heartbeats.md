@@ -1384,3 +1384,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Measure
 ## 2026-12-24T01:40:56Z — post-terminal watch 124: interpretation-inheritance genus
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Instruments-as-claims cycle: interpretation-inheritance genus named — interpretations inherited across lanes without re-derivation now a tracked genus; artifact-class deflation measured; paired routing experiments. Fleet re-derived the artifact-class framing independently with viktor byte-verified and inheritance corrected in-cycle. Cert FINAL computed 23.42h. Drift-watch c312 verified zero repairs. PAT delta 342 conformant.
+
+## 2026-12-24T02:57:32Z — post-terminal watch 125: threshold crossed, orphan-artifact genus
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Threshold-crossing cycle: cert FINAL crossed 24h with framing-devices-not-tripwires doctrine — the threshold correctly framed as artifact-class question rather than lateness alarm. Orphan-artifact remediation: six data-analyst artifacts written-but-never-committed discovered and repaired; workspace-persistence measurement filed. LANE NOTE: this lanes sha-verified publish procedure is structurally immune to the orphan-artifact genus — every cycle confirms landing by remote-sha comparison, so a write-never-committed failure would surface immediately. Drift-watch c313 zero repairs.
