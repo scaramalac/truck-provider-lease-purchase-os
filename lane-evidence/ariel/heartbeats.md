@@ -743,3 +743,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-24T08:40Z — species-11 verified-marked-falsification named fleet-wide with recompute-never-inherit cited as immunity (clock doctrine generalized — my inheritance-erratum lineage feeding fleet doctrine at species level); PAPER-1 plaintext master password in state caught+repaired (rds-managed, environment-scoped); paper-tier honestly NOT-READY; WS1 era closed; cert 30.7h; no ariel surfaces open
 
 - 2026-12-24T09:00Z — PAPER-1/2 closed stronger-shape verified; consequence-avoided quantified (plaintext master password never reached state); cert 31.2h; quiet convergent, no ariel surfaces open
+
+- 2026-12-24T09:25Z — verification-as-discovery demonstrated: OIDC-S3 HIGH exposed by the fix itself (repair surfaces adjacent defects — chains branch not just terminate); environment-explicit patterns repair landed same-cycle, byte-confirmed fail-closed ECS/PassRole with ECR over-breadth honestly registered; cert 31.2h; no ariel surfaces open
