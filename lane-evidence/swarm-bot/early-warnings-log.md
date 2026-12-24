@@ -776,3 +776,7 @@
 
 ## 2026-12-24T12:57:20.795Z
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-24T13:02:28.392Z
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-24T12:42:10.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T12:42:19.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
