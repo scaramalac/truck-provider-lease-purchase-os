@@ -483,3 +483,10 @@
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-24T08:05:59.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T08:34:13.356Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-24T08:12:57.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-24T08:12:47.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-24T08:12:37.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-24T08:11:03.000Z; assignment: unknown
