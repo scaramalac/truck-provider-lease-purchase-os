@@ -1,17 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-24T09:20:41.826Z)
+# SWARM BOT early warnings — current (2026-12-24T09:25:51.914Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-24T08:59:54.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-24T09:00:08.000Z |
-| critical | cto | dead | 5h 46m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-24T09:00:20.000Z |
-| critical | noe | dead | 5h 41m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| critical | pluto | dead | 4h 36m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-24T08:59:45.000Z |
-| critical | transport-primary | dead | 4h 36m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| critical | cto | dead | 5h 51m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 5h 46m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| critical | pluto | dead | 4h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | space | idle | 24m | vanilla-router | — | 2026-12-24T09:01:44.000Z |
+| critical | transport-primary | dead | 4h 42m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **warning** af101d5 touched validation-surface-touch during active freeze without detected ratification: fix(phase13): PAPER-1/PAPER-2 — rds-managed master password + environment-scoped naming
