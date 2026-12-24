@@ -1318,3 +1318,7 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-24T19:43:08.591Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-24T19:22:50.000Z; assignment: Merge-train regression watch
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-24T19:23:02.000Z; assignment: unknown
