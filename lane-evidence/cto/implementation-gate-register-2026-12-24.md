@@ -77,6 +77,21 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   Mechanical one-line repair (escape with &quot; or restructure). Lane owns; this
   is the last failure class between the payload and merge — Gate-C scan, security,
   typecheck, and behavioral gates are all satisfied at this head pending lint.
+- LINT FIXED, but validate at c3e95752b fails with **23 failures across the escrow/
+  disbursement/idempotency financial suites plus scan-conformance suites**. CTO
+  diagnosis: this is the predictable cascade of the P1-SEC-3 repair — step-up
+  enforcement now correctly gates the full privileged-action taxonomy (disbursements,
+  reversals, interest payments, settlement posting), and the pre-existing financial
+  test fixtures never complete a step-up ceremony, so every privileged-path test
+  fails at the oracle. THE ENFORCEMENT IS CORRECT — the fixtures are stale.
+  Required repair: test fixtures perform a valid step-up ceremony in arrangement
+  (or a controlled test-only ceremony helper), never a weakening of enforcement.
+  Scan-conformance failures (zero-violations, GUC reads, registry reconciliation)
+  need per-item adjudication: payload's new migrations must be dispositioned in the
+  scan inventories with evidence, same discipline as the Gate-C registry repair.
+  This is the last substantive work package before the payload merges — the SEC-3
+  cascade was always going to require fixture modernization; it arriving here
+  rather than post-merge is the gate ordering working as designed.
 
 
 
@@ -177,6 +192,14 @@ Updated at each gate event; lanes read this before requesting merge adjudication
   arithmetic correct in both directions; comments match bytes. Third consecutive
   template-conformant slice.
 - MERGED 13:20 PT as 75f168e34. Three of five R5-1 sites now integration law.
+
+## PR #150 — software-factory: escrow compensation fold — GATE: MERGED (1fb27cb98)
+
+- validate green at exact head; CTO byte-verification PASS: restores template fidelity
+  in escrow.ts (try/catch failure-cleanup-and-rethrow around commitDocumentObjectRetention,
+  matching documents.ts exactly). The fold corrects the template divergence honestly
+  registered at PR148 verification — verification-driven repair working as designed.
+- MERGED 14:10 PT as 1fb27cb98.
 
 ## PR #150/#151 — compensation fold + generation wiring (4 of 5) — GATE: in-flight
 
