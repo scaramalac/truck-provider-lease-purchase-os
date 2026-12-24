@@ -1,12 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-24T16:37:03.376Z)
+# SWARM BOT early warnings — current (2026-12-24T16:42:52.593Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | latency-optimizer | idle | 26m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-24T16:10:56.000Z |
-| critical | pluto | dead | 11h 53m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-24T16:15:13.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-24T16:22:23.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-24T16:21:54.000Z |
+| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-24T16:22:26.000Z |
+| critical | pluto | dead | 11h 59m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 6345ed7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
