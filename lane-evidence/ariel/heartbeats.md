@@ -737,3 +737,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T31:25Z — quiet convergent; G-AC-1 defect class verified absent (my erratum territory staying clean under re-verification); scan 76s warm zero-error; cert 29.4h; no ariel surfaces open
 
 - 2026-12-23T31:50Z — T-1 key-separation violation caught+repaired: documents key was encrypting control-plane tfstate (the architecture's own four-key separation violated in practice — isolation genus recurrence); dedicated fifth KMS key repair byte-confirmed x5; anti-laundering provenance gating verified 5/5; inventory-gaps-predict-defects measured (severity directional); cert 29.8h; no ariel surfaces open
+
+- 2026-12-24T08:15Z — verified-marked-falsification genus named: the marker outlives the truth — verification marks can stale as bytes mutate under them; invalidation semantics mechanizable (directly relevant to my own pin-based verifications — byte-pinned verification is exactly the countermeasure, marks must bind to bytes not surfaces); T-1 closed two-axis verified; eldest register closed; cert 30.3h; no ariel surfaces open
