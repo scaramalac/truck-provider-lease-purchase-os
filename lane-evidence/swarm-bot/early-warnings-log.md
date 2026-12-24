@@ -1651,3 +1651,6 @@
 - WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-24T23:31:17.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-24T23:59:08.229Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
