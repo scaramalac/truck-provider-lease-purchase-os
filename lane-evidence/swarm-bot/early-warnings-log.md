@@ -1304,3 +1304,6 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-24T19:27:37.374Z
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-24T19:04:40.000Z; assignment: unknown
