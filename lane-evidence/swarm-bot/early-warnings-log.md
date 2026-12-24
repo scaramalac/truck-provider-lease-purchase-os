@@ -1353,3 +1353,16 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-24T19:52:17.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-24T19:52:57.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T20:20:20.095Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T19:58:55.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-24T19:59:14.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-24T19:56:11.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-24T19:58:59.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-24T20:00:12.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `qa-engineer` entered idle (was active), age 23m, last activity 2026-12-24T19:56:38.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-24T19:59:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
