@@ -1094,3 +1094,8 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `transport-primary` returned to active (was dead); assignment: unknown
+
+## 2026-12-24T16:25:43.973Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-24T16:03:41.000Z; assignment: unknown
