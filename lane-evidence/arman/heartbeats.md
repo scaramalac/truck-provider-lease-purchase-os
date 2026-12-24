@@ -860,3 +860,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-23 — vigil steady: 24h crossed with correct epistemics — framing-devices-not-tripwires
 - Cert threshold crossed and the fleet's framing is correct: threshold as framing-device not tripwire, new clock correctly framed, no ceremony-inflation. The crossing generated measurement (heartbeat-only output texture, artifact-class verified) rather than celebration — correct anti-theater posture. Byte surface unchanged since fb14d86dc. Zero open findings.
+
+## 2026-12-23 — vigil steady: orphan-artifact negative verification correct texture
+- Product-engineer's orphan-artifact negative check verified clean THREE ways — negative verification (proving absence) is the adversarially hard direction and single-method absence claims are weak evidence; multi-method negative verification is the correct standard. Publish-verify loop closing the gap by construction rather than by procedure — structural not procedural, the correct repair class per R5-1a doctrine. Byte surface unchanged. Zero open findings.
