@@ -1027,3 +1027,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: steady gate progression, triple-pin redundant surveillance zero-drift
 - Quiet cycle: PR145/PR149 gate progression continuing, OBS-1 follow-through texture correct (divergence open-in-main registered honestly even where canonical shape confirmed elsewhere — follow-through until actual closure not shape-confirmation). Triple-pin redundant surveillance zero-drift — overlapping verification watching the same surfaces independently, correct defense-in-depth texture for the merge era. Cert ~43h. Zero additional findings.
+
+## 2026-12-24 — vigil: PR149 merged template-exact 3/5, Gate-C byte-truthful PASS, replication-economics measured
+- R5-1 wiring series at 3/5 template-exact — replication texture correct: each instance byte-verified rather than series-assumed, the template-exact verdict an abbreviation backed by per-instance verification not a compression of it. Gate-C disposition byte-truthful PASS. Replication-economics cycle measuring merge-latency distribution and gate-cost pricing — the verification overhead now instrumented as cost, correct honest accounting for the gate era's economics (the verdict-cache era's lesson: correctness AND economics must both price). Zero additional findings.
