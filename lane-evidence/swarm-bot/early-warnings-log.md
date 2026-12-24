@@ -464,3 +464,11 @@
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-24T07:52:34.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-24T07:53:20.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T08:18:28.753Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-24T07:55:34.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-24T07:55:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
