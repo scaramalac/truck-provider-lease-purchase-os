@@ -192,7 +192,7 @@ resource "aws_db_event_subscription" "backup_failures" {
 # Single EventBridge rule over CloudTrail management API calls covering the
 # highest-severity security-shaped operational events for a legal-evidence system:
 #   cloudtrail StopLogging        -> audit blind; evidence integrity incident
-#   kms DisableKey/ScheduleKeyDeletion -> data-plane seizure or compromise signal
+#   kms DisableKey/ScheduleKeyDeletion/PutKeyPolicy -> data-plane seizure, compromise, or principal-injection signal
 #   s3 object-lock/public-access-block config mutation -> evidence-store integrity drift
 resource "aws_cloudwatch_event_rule" "security_control_plane" {
   name        = "${var.name_prefix}-security-control-plane"
@@ -207,8 +207,10 @@ resource "aws_cloudwatch_event_rule" "security_control_plane" {
         "PutEventSelectors",
         "DisableKey",
         "ScheduleKeyDeletion",
+        "PutKeyPolicy",
         "PutBucketObjectLockConfiguration",
         "PutPublicAccessBlock",
+        "DeletePublicAccessBlock",
         "PutBucketVersioning"
       ]
     }
