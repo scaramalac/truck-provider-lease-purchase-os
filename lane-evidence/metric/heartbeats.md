@@ -375,3 +375,4 @@
 - 23:04Z quiet post-MC-36 — first complete wave lifecycle, recursion-depth discriminant. No metric routing. Lane idle-correct.
 - 23:28Z quiet — canonical-instance decisive experiment pre-registered, wave lifecycle measured. No metric routing. Lane idle-correct.
 - 23:52Z composition-of-quiet censused — 60pct positive-liveness, quiet-is-health texture confirmed. No metric routing. Lane idle-correct.
+- 00:16Z quiet — audit-rotation pre-execution verification, ratio 97.18 post-wave high. No metric routing. Lane idle-correct.
