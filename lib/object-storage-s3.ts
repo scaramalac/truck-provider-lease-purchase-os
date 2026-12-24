@@ -1,6 +1,5 @@
 import crypto from 'crypto';
 import { PassThrough, Readable } from 'node:stream';
-import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, PutObjectRetentionCommand, S3Client } from '@aws-sdk/client-s3';
 
 /**
  * Phase 13 WS5: S3 object-lock backend for private document storage.
@@ -253,41 +252,61 @@ export function createS3BackendFromEnvironment(): S3PrivateObjectStorageBackend 
   const config = readS3BackendConfigFromEnvironment();
   const region = process.env.PRIVATE_OBJECT_STORAGE_S3_REGION ?? process.env.AWS_REGION;
   if (!region) throw new Error('S3 private object storage requires PRIVATE_OBJECT_STORAGE_S3_REGION or AWS_REGION; refusing to initialize (fail-closed)');
-  const client = new S3Client({ region });
-  const port: S3ObjectLockPort = {
-    async putObject(input) {
-      const response = await client.send(new PutObjectCommand({
-        Bucket: input.bucket,
-        Key: input.key,
-        Body: input.body,
-        ChecksumSHA256: input.checksumSha256Base64,
-        Metadata: input.metadata
-      }));
-      return { checksumSha256Base64: response.ChecksumSHA256 ?? undefined };
-    },
-    async headObject(input) {
-      const response = await client.send(new HeadObjectCommand({ Bucket: input.bucket, Key: input.key }));
+  // Lazy SDK loading: the aws-sdk module graph costs seconds to import and must
+  // not be paid by every consumer of lib/storage in every environment — only by
+  // the first actual S3 operation in an environment that selected this backend.
+  // The factory stays synchronous (the selection seam is synchronous); the cost
+  // defers into the first port call, which was always async. The promise is
+  // cached so the import happens exactly once per process.
+  let realPortPromise: Promise<S3ObjectLockPort> | null = null;
+  const realPort = (): Promise<S3ObjectLockPort> => {
+    realPortPromise ??= (async (): Promise<S3ObjectLockPort> => {
+      const { S3Client, PutObjectCommand, HeadObjectCommand, GetObjectCommand, PutObjectRetentionCommand, DeleteObjectCommand } = await import('@aws-sdk/client-s3');
+      const client = new S3Client({ region });
       return {
-        metadata: (response.Metadata ?? {}) as Record<string, string>,
-        objectLockRetainUntilDate: response.ObjectLockRetainUntilDate ?? undefined,
-        objectLockMode: response.ObjectLockMode ?? undefined
+        async putObject(input) {
+          const response = await client.send(new PutObjectCommand({
+            Bucket: input.bucket,
+            Key: input.key,
+            Body: input.body,
+            ChecksumSHA256: input.checksumSha256Base64,
+            Metadata: input.metadata
+          }));
+          return { checksumSha256Base64: response.ChecksumSHA256 ?? undefined };
+        },
+        async headObject(input) {
+          const response = await client.send(new HeadObjectCommand({ Bucket: input.bucket, Key: input.key }));
+          return {
+            metadata: (response.Metadata ?? {}) as Record<string, string>,
+            objectLockRetainUntilDate: response.ObjectLockRetainUntilDate ?? undefined,
+            objectLockMode: response.ObjectLockMode ?? undefined
+          };
+        },
+        async getObject(input) {
+          const response = await client.send(new GetObjectCommand({ Bucket: input.bucket, Key: input.key }));
+          if (!response.Body) throw new Error('S3 object response carried no body');
+          return { body: response.Body as unknown as Readable };
+        },
+        async putObjectRetention(input) {
+          await client.send(new PutObjectRetentionCommand({
+            Bucket: input.bucket,
+            Key: input.key,
+            Retention: { Mode: input.mode, RetainUntilDate: input.retainUntilDate }
+          }));
+        },
+        async deleteObject(input) {
+          await client.send(new DeleteObjectCommand({ Bucket: input.bucket, Key: input.key }));
+        }
       };
-    },
-    async getObject(input) {
-      const response = await client.send(new GetObjectCommand({ Bucket: input.bucket, Key: input.key }));
-      if (!response.Body) throw new Error('S3 object response carried no body');
-      return { body: response.Body as unknown as Readable };
-    },
-    async putObjectRetention(input) {
-      await client.send(new PutObjectRetentionCommand({
-        Bucket: input.bucket,
-        Key: input.key,
-        Retention: { Mode: input.mode, RetainUntilDate: input.retainUntilDate }
-      }));
-    },
-    async deleteObject(input) {
-      await client.send(new DeleteObjectCommand({ Bucket: input.bucket, Key: input.key }));
-    }
+    })();
+    return realPortPromise;
+  };
+  const port: S3ObjectLockPort = {
+    putObject: async (input) => (await realPort()).putObject(input),
+    headObject: async (input) => (await realPort()).headObject(input),
+    getObject: async (input) => (await realPort()).getObject(input),
+    putObjectRetention: async (input) => (await realPort()).putObjectRetention(input),
+    deleteObject: async (input) => (await realPort()).deleteObject(input)
   };
   return new S3PrivateObjectStorageBackend(port, config);
 }
