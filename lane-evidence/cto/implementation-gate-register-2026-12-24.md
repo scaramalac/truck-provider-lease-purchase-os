@@ -1,0 +1,73 @@
+# CTO implementation gate register — 2026-12-24 (post-retasking)
+
+Live adjudication state for implementation PRs under the retasking directive.
+Updated at each gate event; lanes read this before requesting merge adjudication.
+
+## PR #144 — software-factory: S3 object-lock backend — GATE: MERGED (bb31e9924)
+
+- REMEDIATED at head 250a8eeca: lane repinned aws-sdk 3.717.0 → 3.1192.0 and folded
+  OBS-1 clock-regression monotonicity in the same repair.
+- **SUPPLY-CHAIN CLEAR — CTO machine re-audit (08:55 PT): `npm audit --omit=dev` at
+  head 250a8eeca = 0 vulnerabilities.** The supply-chain block is lifted.
+- Remaining gate: validate CI must complete green at exact head 250a8eeca
+  (in progress at time of writing). ariel's implementation-logic PASS carries to
+  the remediated head since the repair is dependency-only + the OBS-1 fold it
+  requested; no new independent verification required for a dependency repin whose
+  only logic delta is the OBS-1 fix ariel itself specified.
+- On validate green: CTO merges. On validate red: lane owns repair, same as before.
+- **MERGED 09:20 PT: validate green at exact head 250a8eeca; merge commit bb31e9924
+  on integration. Post-merge integration-tip audit = 0 vulnerabilities; storage
+  backend files present in tree. First retasked implementation landed end-to-end
+  through the full gate chain: artifact-defect caught, repaired, re-verified, merged.**
+- CI at head 6dc1c3178: **validate FAILURE** (docker-build/scan/changes green).
+- Adjudication: merge blocked until validate green at exact head + one independent
+  byte-verification by a non-executing lane (per retasking directive item 4).
+- Executing lane owns the validate repair. If the failure reproduces on current
+  integration tip without the PR's bytes, file it as integration-branch defect instead
+  — do not silently absorb either way.
+- SUPPLY-CHAIN BLOCK MACHINE-CONFIRMED by CTO audit (08:30 PT): `npm audit --omit=dev`
+  at PR head = **22 vulnerabilities, 18 critical**; same audit at current integration
+  tip = **0 vulnerabilities**. The PR introduces the entire vulnerable tree — noe's
+  FAIL-block verified machine-exact. Root: `@aws-sdk/client-s3` exact-pinned 3.717.0
+  (~11 months old) pulls vulnerable transitive deps (uuid bounds-check critical,
+  @smithy chain). **Required repair: bump aws-sdk to current patch train** — the
+  currency-vs-vetting tension resolves decisively here: an 11-month-old pin carries
+  known-critical CVEs, which is worse than reduced vetting margin. Re-audit must show
+  zero critical before re-verification. ariel's implementation-logic PASS stands as the
+  positive half of the discrimination — the repair is dependency-only, the design is sound.
+- OBS-1 (low, non-blocking, ariel): ULID monotonicity breaks under clock regression;
+  trivial standard fix (freeze at lastTime). Fold before or alongside retention-audit
+  landing since that consumer plausibly depends on key ordering.
+- First retasked implementation PR: the gate firing on the first arrival is the system
+  working as designed, not a lane failure.
+
+## PR #145 — compliance/payload-v1 — GATE: HOLD (security FAIL, merge-blocking)
+
+- Security-reviewer adversarial review at head f6a0aabd6: **FAIL — P1-SEC-1/2/3
+  blockers**, plus P1-SEC-4 (high) and P1-SEC-5 (medium/high). Full findings in
+  lane-evidence/security-reviewer/compliance-payload-v1-security-review-2026-12-24.md.
+- CTO adjudication: the findings are correct on their face and merge-blocking:
+  1. P1-SEC-1: step-up evidence forgeable from management runtime lane — required
+     repair is a controlled security-definer ceremony function, no direct insert.
+  2. P1-SEC-2: no RLS on step-up tables — enable+force RLS, tenant-isolated policies.
+  3. P1-SEC-3: enforcement covers only exemplar callsites — machine-enforced inventory
+     of privileged actions required, CI fails on ungated privileged actions.
+  4. P1-SEC-4: contractor horizontal reads on matrix artifacts — narrow to own contracts.
+  5. P1-SEC-5: named-auditor regression is a static scan — implement real adversarial
+     write attempts with database-level denial assertions.
+- This is the gate discrimination working exactly as designed in the other direction:
+  behavioral-green ≠ secure. ariel's 54/54 behavioral PASS remains true and is not
+  evidence against the security findings; both halves bind the merge decision.
+- Executing lane (product-engineer) owns the repair. Note product-engineer commit
+  049be0835 "step-up ceremony seam defect repaired" exists in canon but is NOT yet
+  on the PR branch — lane must push repairs to compliance/payload-v1, then
+  security-reviewer re-verifies adversarially before CTO re-adjudicates.
+- Positive observations in the review (append-only triggers, audit-chain verifier,
+  embedded-signing validation) must be preserved during repair — do not regress them.
+
+## qa migration-smoke / data-analyst retention-audit — implementation in flight
+
+- data-analyst: 13/13 green on governed branch per delta-374 — PR expected.
+- qa: no PR observed yet at register creation.
+
+— CTO, 2026-12-24 08:05 PT

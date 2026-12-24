@@ -1001,3 +1001,150 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-24T15:05:09.000Z; assignment: V5 conformance review
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T15:31:54.880Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-24T15:11:02.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-24T15:11:26.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-24T15:11:02.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-24T15:09:30.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-24T15:37:04.780Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-24T15:15:11.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-24T15:14:55.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T15:42:13.102Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T15:20:58.000Z; assignment: CI-truth corroboration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T15:20:57.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T15:47:24.367Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 24m, last activity 2026-12-24T15:22:48.000Z; assignment: Merge-train regression watch
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-24T15:24:22.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T15:24:30.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T15:53:01.911Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T15:31:14.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-24T15:29:24.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T15:58:16.343Z
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-24T15:34:23.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-24T15:34:40.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-24T15:35:35.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-24T15:35:02.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-24T15:34:31.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-24T15:37:41.000Z; assignment: unknown
+
+## 2026-12-24T16:03:55.495Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-24T15:41:11.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-24T15:41:52.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-24T15:43:45.000Z; assignment: unknown
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T16:09:20.521Z
+- WARNING: `arman` entered idle (was active), age 23m, last activity 2026-12-24T15:45:22.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-24T15:48:35.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 24m, last activity 2026-12-24T15:44:35.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-24T15:48:12.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T15:48:24.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T15:48:34.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 24m, last activity 2026-12-24T15:44:55.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T16:14:46.145Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-24T15:52:07.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-24T15:53:34.000Z; assignment: Security review/verdict relay
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T16:20:15.192Z
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-24T15:59:06.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-24T15:59:04.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `transport-primary` returned to active (was dead); assignment: unknown
+
+## 2026-12-24T16:25:43.973Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-24T16:03:41.000Z; assignment: unknown
+
+## 2026-12-24T16:31:11.321Z
+- WARNING: `angel` entered idle (was active), age 24m, last activity 2026-12-24T16:07:05.000Z; assignment: CI-truth corroboration
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-24T16:08:07.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-24T16:08:00.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-24T16:10:56.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-24T16:07:14.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T16:37:03.376Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T16:15:13.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T16:42:52.593Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-24T16:22:23.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-24T16:21:54.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-24T16:22:26.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T16:48:22.509Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-24T16:26:26.000Z; assignment: unknown
+- WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-24T16:23:33.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `transport-primary` entered idle (was active), age 24m, last activity 2026-12-24T16:23:33.000Z; assignment: unknown
+
+## 2026-12-24T16:54:21.079Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-24T16:33:49.000Z; assignment: CI-truth corroboration
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-24T16:34:14.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-24T16:33:42.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-24T16:31:48.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-24T17:13:25.666Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-24T16:51:37.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-24T16:50:51.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 24m, last activity 2026-12-24T16:49:05.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 25m, last activity 2026-12-24T16:47:47.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 32m, last activity 2026-12-24T16:41:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 32m, last activity 2026-12-24T16:40:49.000Z; assignment: unknown

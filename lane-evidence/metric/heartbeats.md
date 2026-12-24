@@ -410,3 +410,7 @@
 - 14:38Z freeze TERMINATED 12-21T16Z (constraint dissolved) — landing-watch armed, payload landing routes to CTO channel. cert FINAL 36.8h. No metric routing. Lane idle-correct.
 - 15:01Z CTO payload directive — compliance governed landing (fresh-branch PR, independent-verification gate pre-registered); 860-artifact overlay repair of relay transport defect since 12-19. Landing-watch active. No metric routing yet. Lane idle-correct.
 - 15:24Z payload-v1 pre-landing governed — ariel claims independent verification gate, R-series CONFORMANT 8/8 at f6a0aabd6, manifest erratum 51v53 corrected. No metric routing. Lane idle-correct.
+- 15:48Z ERA TRANSITION retasking — payload-v1 gate PASS 54/54 at exact pin (ariel), verification mandate expanded fleet-wide, retention-audit 13/13 green on governed branch. No metric routing yet. Lane idle-correct.
+- 16:15Z gate era live — PR144 HOLD: FAIL-blocking verdict on vulnerable aws-sdk pin (18 CVEs) though logic verified sound; OBS-1 clock-regression finding; gate discrimination both directions. No metric routing. Lane idle-correct.
+- 16:43Z PR145 opened — security FAIL-blocking byte-confirmed (forgeable step-up), behavioral-green != secure doctrine; PR144 supply-chain machine-confirmed 22v/18c. Gate catching real defects both directions. No metric routing. Lane idle-correct.
+- 17:14Z PR144 MERGED (bb31e9924) — first landing of gate era; MC-29 genuinely resolved; P1-SEC forgeability chain byte-confirmed 5/5 (PR145 HOLD). No metric routing. Lane idle-correct.
