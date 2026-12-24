@@ -203,3 +203,12 @@
 - WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T04:36:08.000Z; assignment: unknown
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `transport-primary` entered idle (was active), age 20m, last activity 2026-12-24T04:36:08.000Z; assignment: unknown
+
+## 2026-12-24T05:02:10.490Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T04:41:02.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-24T04:42:02.000Z; assignment: unknown
+- WARNING: `pluto` entered idle (was active), age 23m, last activity 2026-12-24T04:38:25.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T04:40:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-24T04:39:42.000Z; assignment: unknown
