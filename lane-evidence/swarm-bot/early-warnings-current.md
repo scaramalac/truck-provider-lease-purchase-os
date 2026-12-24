@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-24T08:03:02.814Z)
+# SWARM BOT early warnings — current (2026-12-24T08:08:12.104Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T07:43:01.000Z |
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T07:41:49.000Z |
-| critical | cto | dead | 4h 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 4h 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-24T07:43:01.000Z |
-| critical | pluto | dead | 3h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | security-reviewer | idle | 1h 59m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
-| critical | transport-primary | dead | 3h 19m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | code-health | idle | 23m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-24T07:45:11.000Z |
+| critical | cto | dead | 4h 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 4h 28m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| critical | pluto | dead | 3h 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 2h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-24T07:45:51.000Z |
+| critical | transport-primary | dead | 3h 24m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 6ed7d2a landed on a frozen product surface after HARD FREEZE with no exemption channel: adjudicate(phase13): eldest register closed — consolidated hardening patch integrated, cost items decided
