@@ -1505,3 +1505,14 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T21:35:12.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-24T21:30:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T22:04:03.085Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-24T21:41:57.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 27m, last activity 2026-12-24T21:36:21.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-24T21:42:28.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 25m, last activity 2026-12-24T21:38:35.000Z; assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
