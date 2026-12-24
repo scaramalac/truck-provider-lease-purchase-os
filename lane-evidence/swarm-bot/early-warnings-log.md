@@ -126,3 +126,14 @@
 - WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-24T03:21:34.000Z; assignment: V5 conformance review
 - WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-24T03:21:58.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-24T03:23:02.000Z; assignment: unknown
+
+## 2026-12-24T03:51:18.914Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-24T03:29:57.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-24T03:30:15.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-24T03:29:14.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
