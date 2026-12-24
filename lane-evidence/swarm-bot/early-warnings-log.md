@@ -1223,3 +1223,12 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-24T18:12:12.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-24T18:14:11.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T18:40:08.135Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-24T18:18:22.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-24T18:19:12.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T18:18:38.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-24T18:20:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
