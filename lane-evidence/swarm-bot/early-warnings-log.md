@@ -1605,3 +1605,9 @@
 - RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
 - WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T22:49:42.000Z; assignment: unknown
 - WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-24T22:49:20.000Z; assignment: unknown
+
+## 2026-12-24T23:15:18.062Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-24T22:54:21.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T22:53:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
