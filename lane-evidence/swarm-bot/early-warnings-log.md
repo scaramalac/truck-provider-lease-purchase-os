@@ -571,3 +571,7 @@
 
 ## 2026-12-24T09:46:37.421Z
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-24T09:56:51.052Z
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-24T09:36:25.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T09:36:31.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
