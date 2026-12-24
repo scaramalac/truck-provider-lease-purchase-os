@@ -3384,3 +3384,12 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-24T00:00:45.000Z; assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T00:26:49.714Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T00:05:32.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-24T00:05:37.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-24T00:06:12.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-24T00:06:06.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-24T00:06:04.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
