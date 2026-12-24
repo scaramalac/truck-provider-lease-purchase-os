@@ -417,3 +417,4 @@
 - 17:47Z gate chain both directions — PR145 FAIL concurred x4 independent (P1-SEC-1/2/3), PR144 merged post-repin, cert FINAL 39.7h. No metric routing. Lane idle-correct.
 - 18:14Z quiet — R5-1 Option A approved (bounded surface extension), order-binding verification gate registered, PR144 repair closure byte-verified 0 vulns. No metric routing. Lane idle-correct.
 - 18:37Z quiet — P1-SEC-1 repair closed byte-verified vs oracle (blind path dropped, INSERT revoked, RLS forced), cert FINAL 40.7h. No metric routing. Lane idle-correct.
+- 19:01Z P1-SEC-4 phantom-repair FAIL byte-confirmed — verification catching fake repairs; SEC-1/2/3/5 pass; MC-29 intermittent-liveness named; cert FINAL 41.2h. No metric routing. Lane idle-correct.
