@@ -565,3 +565,6 @@
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `security-reviewer` entered idle (was active), age 26m, last activity 2026-12-24T09:10:13.000Z; assignment: Security review/verdict relay
+
+## 2026-12-24T09:41:28.549Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T09:20:11.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
