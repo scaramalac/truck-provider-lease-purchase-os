@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-24T07:52:42.375Z)
+# SWARM BOT early warnings — current (2026-12-24T07:57:51.794Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 4h 18m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 4h 13m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| critical | pluto | dead | 3h 8m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | security-reviewer | idle | 1h 49m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
-| critical | transport-primary | dead | 3h 8m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-24T07:34:50.000Z |
+| critical | cto | dead | 4h 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 4h 18m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-24T07:35:03.000Z |
+| critical | pluto | dead | 3h 14m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | security-reviewer | idle | 1h 54m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
+| critical | transport-primary | dead | 3h 14m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 6ed7d2a landed on a frozen product surface after HARD FREEZE with no exemption channel: adjudicate(phase13): eldest register closed — consolidated hardening patch integrated, cost items decided
