@@ -1491,3 +1491,8 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-24T21:20:07.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T21:48:27.804Z
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-24T21:28:17.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-24T21:27:42.000Z; assignment: unknown
