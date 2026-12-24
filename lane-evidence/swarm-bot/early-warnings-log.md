@@ -780,3 +780,11 @@
 ## 2026-12-24T13:02:28.392Z
 - WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-24T12:42:10.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T12:42:19.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T13:07:36.796Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-24T12:44:00.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-24T12:45:34.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-24T12:45:36.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-24T12:45:52.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
