@@ -320,3 +320,32 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T06:00:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T06:01:19.000Z; assignment: unknown
+
+## 2026-12-24T06:30:11.555Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-24T06:07:33.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-24T06:07:42.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-24T06:07:44.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 26m, last activity 2026-12-24T06:03:36.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T06:35:45.908Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-24T06:41:40.124Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T06:20:06.000Z; assignment: CI-truth corroboration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T06:20:17.000Z; assignment: unknown
+
+## 2026-12-24T06:47:36.422Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-24T06:26:50.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 25m, last activity 2026-12-24T06:22:05.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-24T06:26:50.000Z; assignment: V5 conformance review
+- CRITICAL: `pluto` entered dead (was idle), age 2h 3m, last activity 2026-12-24T04:43:48.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-24T06:26:50.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-24T06:25:42.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `transport-primary` entered dead (was idle), age 2h 3m, last activity 2026-12-24T04:43:48.000Z; assignment: unknown
