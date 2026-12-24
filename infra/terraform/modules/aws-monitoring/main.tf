@@ -4,6 +4,66 @@ resource "aws_sns_topic" "alerts" {
   tags = merge(var.labels, { Name = "${var.name_prefix}-alerts" })
 }
 
+# M-1 dead-alert-plane repair (2026-12-23): a topic without a resource policy is a dead
+# channel — cloudwatch alarms, eventbridge rules and rds event subscriptions all publish
+# through SERVICE principals that must be explicitly granted. terraform validate cannot see
+# cross-service authorization (offline-validation blindness, third independent demonstration);
+# existence-of-wiring is not evidence-of-function. Scoped by SourceAccount to the owner account.
+data "aws_caller_identity" "current" {}
+
+data "aws_iam_policy_document" "alerts_topic_policy" {
+  statement {
+    sid    = "AllowCloudWatchAlarmsPublish"
+    effect = "Allow"
+    principals {
+      type        = "Service"
+      identifiers = ["cloudwatch.amazonaws.com"]
+    }
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.alerts.arn]
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceAccount"
+      values   = [data.aws_caller_identity.current.account_id]
+    }
+  }
+  statement {
+    sid    = "AllowEventBridgePublish"
+    effect = "Allow"
+    principals {
+      type        = "Service"
+      identifiers = ["events.amazonaws.com"]
+    }
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.alerts.arn]
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceAccount"
+      values   = [data.aws_caller_identity.current.account_id]
+    }
+  }
+  statement {
+    sid    = "AllowRdsEventSubscriptionPublish"
+    effect = "Allow"
+    principals {
+      type        = "Service"
+      identifiers = ["rds.amazonaws.com"]
+    }
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.alerts.arn]
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceAccount"
+      values   = [data.aws_caller_identity.current.account_id]
+    }
+  }
+}
+
+resource "aws_sns_topic_policy" "alerts" {
+  arn    = aws_sns_topic.alerts.arn
+  policy = data.aws_iam_policy_document.alerts_topic_policy.json
+}
+
 resource "aws_sns_topic_subscription" "alerts_email" {
   topic_arn = aws_sns_topic.alerts.arn
   protocol  = "email"
