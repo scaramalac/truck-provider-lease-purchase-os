@@ -22,13 +22,10 @@ provider "aws" {
 }
 
 variable "alert_email" { type = string } # owner operations email — supplied at apply time
-variable "master_password" {
-  type      = string
-  sensitive = true
-} # bootstrap only — rotated into per-role credentials immediately after first apply
+# master password: RDS-managed since the PAPER-1 repair — no credential variable exists to supply
 
 locals {
-  name_prefix = "lpos"
+  name_prefix = "lpos-production"
   environment = "production"
   azs         = ["us-east-1a", "us-east-1b"]
 }
@@ -55,7 +52,7 @@ module "data" {
   data_subnet_ids = module.network.data_subnet_ids
   db_sg_id        = module.network.db_sg_id
   kms_key_arn     = module.security.data_key_arn
-  master_password = var.master_password
+  secrets_kms_key_arn = module.security.secrets_key_arn
   instance_class  = "db.t4g.micro" # pilot tier — scales per cost estimate
   multi_az        = false          # pilot single-AZ per owner directive
 }
