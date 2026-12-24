@@ -757,3 +757,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-24T11:20Z — COST fold closed; flattery-direction bias named (owner-facing estimates systematically biased to please — direction-bias measured as systematic not incidental); cert 33.5h; quiet convergent, no ariel surfaces open
 
 - 2026-12-24T11:45Z — yield flattening correctly registered as verified-complete evidence NOT thinner-finding license (epistemic care at the exhaustion frontier — the difference between 'verified complete' and 'stopped finding'); daily-report v1 drafted; cert 33.7h; no ariel surfaces open
+
+- 2026-12-24T12:05Z — MC-29 honest re-fire: premature-resolution class third instance (control resolved before its condition was real — closure-inflation in resolution form, the genus reaching control-lifecycle); resolution honesty enforced by re-fire not smoothing; cert 33.9h; no ariel surfaces open

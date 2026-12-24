@@ -1,18 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-24T11:50:08.658Z)
+# SWARM BOT early warnings — current (2026-12-24T12:05:43.172Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-24T11:28:58.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-24T11:29:31.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-24T11:29:23.000Z |
-| critical | cto | dead | 8h 15m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 8h 10m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-24T11:29:02.000Z |
-| critical | pluto | dead | 7h 6m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| critical | security-reviewer | dead | 2h 39m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T09:10:13.000Z |
-| critical | transport-primary | dead | 7h 6m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| critical | cto | dead | 8h 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 8h 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| critical | pluto | dead | 7h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 2h 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T09:10:13.000Z |
+| critical | transport-primary | dead | 7h 21m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 6345ed7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
