@@ -204,6 +204,7 @@ resource "aws_cloudwatch_event_rule" "security_control_plane" {
       eventName = [
         "StopLogging",
         "DeleteTrail",
+        "UpdateTrail",
         "PutEventSelectors",
         "DisableKey",
         "ScheduleKeyDeletion",
