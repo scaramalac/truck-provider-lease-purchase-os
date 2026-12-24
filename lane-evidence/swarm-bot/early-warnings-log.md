@@ -137,3 +137,15 @@
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-24T03:30:15.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-24T03:29:14.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T03:59:31.423Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `cto` entered idle (was active), age 25m, last activity 2026-12-24T03:34:21.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `noe` entered idle (was active), age 20m, last activity 2026-12-24T03:39:30.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-24T03:39:30.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-24T03:39:30.000Z; assignment: Traceability union repair plus architecture current-state documentation
