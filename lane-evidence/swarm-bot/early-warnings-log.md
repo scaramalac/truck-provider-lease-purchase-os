@@ -376,3 +376,9 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-24T06:49:37.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T06:49:09.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T07:16:32.046Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-24T06:53:47.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-24T06:53:47.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path

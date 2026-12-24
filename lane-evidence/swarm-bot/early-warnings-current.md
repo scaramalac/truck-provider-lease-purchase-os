@@ -1,16 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-24T07:11:15.227Z)
+# SWARM BOT early warnings — current (2026-12-24T07:16:32.046Z)
 
 Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T06:49:37.000Z |
-| critical | cto | dead | 3h 36m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 3h 31m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| critical | pluto | dead | 2h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-24T06:49:09.000Z |
-| warning | security-reviewer | idle | 1h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
-| critical | transport-primary | dead | 2h 27m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T06:53:47.000Z |
+| critical | cto | dead | 3h 42m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 3h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-24T06:53:47.000Z |
+| critical | pluto | dead | 2h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | security-reviewer | idle | 1h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T06:03:36.000Z |
+| critical | transport-primary | dead | 2h 32m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **warning** 9b3eea9 touched validation-surface-touch during active freeze without detected ratification: fix(phase13): D-1 migration execution infrastructure — ecr repo, taskdef, push path, runbook procedure
