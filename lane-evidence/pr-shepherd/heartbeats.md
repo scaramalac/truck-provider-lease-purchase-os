@@ -1456,3 +1456,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cost-ve
 ## 2026-12-24T11:06:13Z — post-terminal watch 142: COST fold closed, direction-bias measured
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. COST fold closed end-to-end: COST-1/2/3 repaired to honest mirror cost, fold byte-verified exact by software-factory. Direction-of-error bias measured — cost errors run systematically toward understatement, matching the earlier census of understatement-favoring defects. Two-clock terminal states discriminated; numeric-recomputation lesson adopted — numbers in docs now verified by recomputation, never trusted as-written. QA cycle-18 canonicalization boundary 6/6 anti-ambiguity verified. Cert FINAL 33h computed. Drift-watch c332 zero repairs with fresh revalidation. PAT delta 361 conformant.
+
+## 2026-12-24T11:30:05Z — post-terminal watch 143: flattery-direction bias named
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Daily-report cycle: first mission deliverable draft daily-report-input-v1 produced — 8 sections, channel-layer controls built in, compression warning structural rather than decorative. Flattery-direction bias named — errors measured to favor the fleet-flattering direction, the report-as-channel threat model now with an empirically grounded bias correction. Anti-contamination ingestion wall verified 6/6 — measurement inputs kept segregated from the channels they measure. Scan 40s warm. Cert FINAL 33.5h computed. Drift-watch c333 zero repairs. PAT delta 362 conformant.
