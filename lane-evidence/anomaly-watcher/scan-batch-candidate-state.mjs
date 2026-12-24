@@ -15,6 +15,7 @@ export function scanBatchCandidateState(ref, context) {
     upsertFinding,
     positive,
     gitGrepAt,
+    gitGrepFilesAt,
     parseNullSeparatedLog,
     laneEvidenceNameStatusRange,
     laneEvidenceNumstatRange,
@@ -204,10 +205,7 @@ export function scanBatchCandidateState(ref, context) {
   const ciCnRepairsVerifiedBatch = viktorArmanReReviewBatch.includes('repairs are correct and verified') && viktorArmanReReviewBatch.includes('ARMAN-CN-4') && viktorArmanReReviewBatch.includes('lib/rc-g24-uat-rollup.ts');
   const ciCnExtendedContainmentFailedBatch = ciCnContainmentRereviewBatch.includes('Verdict:** **FAIL') && ciCnContainmentRereviewBatch.includes('extended-length inside-repo spelling bypasses containment');
   const syntheticSweepReviewBatch = readFileAt(ref, 'lane-evidence/ci-doctor/synthetic-email-sweep-review-2026-12-17.md') || '';
-  const syntheticSweepReferencePathsBatch = syntheticSweepShaBatch ? Array.from(new Set(gitGrepAt(ref, syntheticSweepShaBatch, ['lane-evidence']).map((line) => {
-    const match = line.match(/^[^:]+:([^:]+):\d+:/);
-    return match ? match[1] : null;
-  }).filter(Boolean))) : [];
+  const syntheticSweepReferencePathsBatch = syntheticSweepShaBatch ? gitGrepFilesAt(ref, syntheticSweepShaBatch, ['lane-evidence']) : [];
   const syntheticSweepReviewCandidatesBatch = syntheticSweepReferencePathsBatch
     .filter((file) => !/^lane-evidence\/(noe|anomaly-watcher|cto|swarm-bot)\//.test(file) && !/heartbeats\.md$/.test(file))
     .map((file) => ({ file, text: readFileAt(ref, file) || '' }));
@@ -1557,7 +1555,7 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
   });
   if (batchV2ValidationBound && batchV2CompositionSha) {
     const batchV2Short = short(batchV2CompositionSha);
-    const batchV2ReferencePaths = Array.from(new Set(gitGrepAt(ref, batchV2Short, ['lane-evidence']).map((line) => line.split(':')[1]).filter((file) => file && file.endsWith('.md'))));
+    const batchV2ReferencePaths = gitGrepFilesAt(ref, batchV2Short, ['lane-evidence']).filter((file) => file.endsWith('.md'));
     const batchV2ReferenceEntries = batchV2ReferencePaths.map((file) => ({ file, lane: file.split('/')[1] || 'unknown', text: readFileAt(ref, file) || '' }))
       .filter((entry) => entry.text.includes(batchV2CompositionSha) || entry.text.includes(batchV2Short));
     const noeV2PassCorrection = readFileAt(ref, 'lane-evidence/noe/staging-v2-pass-count-status-correction-alva-2026-12-18.md') || '';
@@ -1680,7 +1678,7 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
         surfaces: batchV2LandingSurfaces,
         boundary: 'lane-evidence may continue moving; this check covers the CTO landing-authorization product surfaces'
       });
-      const heavyReferencePaths = Array.from(new Set(gitGrepAt(ref, short(batchV2LandedMergeSha), ['lane-evidence']).map((line) => line.split(':')[1]).filter((file) => file && file.endsWith('.md'))));
+      const heavyReferencePaths = gitGrepFilesAt(ref, short(batchV2LandedMergeSha), ['lane-evidence']).filter((file) => file.endsWith('.md'));
       const heavyEvidenceEntries = heavyReferencePaths.map((file) => ({ file, lane: file.split('/')[1] || 'unknown', text: readFileAt(ref, file) || '' }))
         .filter((entry) => entry.text.includes(batchV2LandedMergeSha) && /heavy[- ]validation|exact-SHA heavy/i.test(entry.text))
         .filter((entry) => !/heartbeat|all-lanes|landing-verification|landed-record|authorization|execute-authorized|fleet-health|conformance-delta/i.test(entry.file))
@@ -2285,10 +2283,7 @@ ${doc.text || ''}`) && /explicitly accept|substituted evidentiary basis|substitu
       const emitterPresent = Boolean(emitterSource && emitterSource.includes('environment-attestation') && emitterSource.includes('loopback-only') && emitterSource.includes('exact-pin evidence only'));
       const emitterControlLabelGap = emitterControlsSource.includes('EA-C2') && !emitterControlsSource.includes("check('EA-C2");
       const emitterDirtyInBinding = Boolean((harnessProvenance?.checkout?.dirtyFilesAtMemberProduction || []).some((file) => String(file).includes(emitterPath)));
-      const emitterReferenceFiles = emitterSha256 ? Array.from(new Set(gitGrepAt(ref, emitterSha256.slice(0, 16), ['lane-evidence']).map((line) => {
-        const match = line.match(/^[^:]+:([^:]+):\d+:/);
-        return match ? match[1] : null;
-      }).filter(Boolean))) : [];
+      const emitterReferenceFiles = emitterSha256 ? gitGrepFilesAt(ref, emitterSha256.slice(0, 16), ['lane-evidence']) : [];
       const emitterReviewFiles = emitterReferenceFiles.filter((file) => !file.startsWith('lane-evidence/atlas/') && !file.startsWith('lane-evidence/anomaly-watcher/') && !/heartbeats?\.md$/.test(file));
       const emitterIndependentPassFiles = emitterReviewFiles.filter((file) => /(?:\*\*Verdict:|##\s*Verdict)[\s\S]{0,120}\bPASS\b/i.test(readFileAt(ref, file) || '') && /environment-attestation|emitter/i.test(readFileAt(ref, file) || ''));
       const emitterIndependentFailFiles = emitterReviewFiles.filter((file) => /(?:\*\*Verdict:|##\s*Verdict)[\s\S]{0,120}\bFAIL\b/i.test(readFileAt(ref, file) || '') && /environment-attestation|emitter/i.test(readFileAt(ref, file) || ''));

@@ -27,6 +27,16 @@ jobs:
           GATE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/ci-heavy-gate.py
 
+
+  docker-build:
+    needs: changes
+    if: needs.changes.outputs.run_heavy == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker build verification (WS2 gate 1)
+        run: scripts/docker-ci-build.sh
+
   validate:
     needs: changes
     if: needs.changes.outputs.run_heavy == 'true'
@@ -48,7 +58,7 @@ jobs:
       - id: setup_node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 20  # aligned to production runtime node:20-alpine (R2-2) — upgrade is a conscious joint decision, never drift
           cache: npm
       - id: npm_ci
         run: npm ci
