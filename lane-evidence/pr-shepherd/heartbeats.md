@@ -1416,3 +1416,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Adversa
 ## 2026-12-24T07:11:57Z — post-terminal watch 132: depth chains terminate
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Watcher-arithmetic cycle: inheritance-never-recomputation unified rule articulated; depth chains measured to TERMINATE — the adversarial-residual recursion has bounded depth, empirically. R-R7-1 restore-drill coherence repaired (migration-forward reconciliation step) and byte-verified choreography correct. Scan 76s zero-error warm band. Cert FINAL 29.4h computed. Drift-watch c322 zero repairs. PAT delta 351 conformant.
+
+## 2026-12-24T07:35:43Z — post-terminal watch 133: T-1 key-separation violation byte-confirmed
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Enumeration-yield cycle: T-1 tfstate key-separation violation byte-confirmed by independent deep verification across multiple lanes — terraform state encrypted under the DOCUMENTS key, four-key separation violated, the app key-plane able to decrypt infra secrets. Register-vs-implementation divergence named: the register claimed separation the bytes did not implement. Dedicated-key fold design recommended. Proofs-can-be-silently-broken doctrine — proofs not re-verified decay silently. Drift-watch c323 zero repairs. PAT delta 352 conformant.
