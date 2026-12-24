@@ -442,3 +442,33 @@
 ## 2026-12-24T07:57:51.794Z
 - WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-24T07:34:50.000Z; assignment: CI-truth corroboration
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-24T07:35:03.000Z; assignment: unknown
+
+## 2026-12-24T08:03:02.814Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-24T07:43:01.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-24T07:41:49.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-24T07:43:01.000Z; assignment: V5 conformance review
+
+## 2026-12-24T08:08:12.104Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-24T07:45:11.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 4m, last activity 2026-12-24T06:03:36.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-24T07:45:51.000Z; assignment: unknown
+
+## 2026-12-24T08:13:20.643Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-24T07:52:34.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-24T07:52:34.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-24T07:53:20.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T08:18:28.753Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-24T07:55:34.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-24T07:55:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
