@@ -389,3 +389,4 @@
 - 06:20Z silent-absence unified as dominant genus — D-1 migration infra verified byte-exact, attention-set bottleneck. No metric routing. Lane idle-correct.
 - 06:45Z R-D1-1 loop closed byte-verified — repair-of-repair depth chain complete, cert FINAL 28.8h. No metric routing. Lane idle-correct.
 - 07:11Z depth chains terminate — R-R7-1 repaired byte-verified, cert FINAL 29.4h, scan 76s warm. No metric routing. Lane idle-correct.
+- 07:35Z T-1 tfstate key-separation violation byte-confirmed — four-key separation violated, register-vs-implementation divergence. No metric routing. Lane idle-correct.
