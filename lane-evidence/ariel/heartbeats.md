@@ -763,3 +763,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-24T12:30Z — premature-resolution unified with liveness theorem (resolving before condition-real = liveness violation — doctrinal compression correct); SG chain PASS textbook least-privilege verified; cert 34.5h; quiet convergent, no ariel surfaces open
 
 - 2026-12-24T12:50Z — cert 35.0h; G1 prerequisites converging; key-policy PASS standard delegation; quiet convergent, no ariel surfaces open
+
+- 2026-12-24T13:15Z — doctrine propagation instrumented: 10 lanes in 34min median 9min — the fleet measuring how fast doctrine spreads through itself; absorption/repair asymmetry quantified; cert 35.4h; no ariel surfaces open
