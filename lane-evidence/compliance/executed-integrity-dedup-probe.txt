@@ -1,0 +1,23 @@
+PASS nonbinding CHECK on executed_legal_documents at 0106
+PASS 0135 single-active-envelope migration
+PASS 0137 parent-lock migration
+PASS 0155 immutability migration
+PASS electronic completion writes validated automatically
+PASS wet path distinct-user review throw
+PASS wet path writes validated after review
+PASS unit test asserts validated for wet path
+PASS unit test asserts independent-review rejection
+PASS e2e asserts 1/2-signer partial state
+PASS e2e asserts executed rows after countersignature
+PASS DEFECT CONFIRMED: no validated assertion in e2e
+PASS DEFECT CONFIRMED: no electronic validated assertion in unit test
+PASS impl verbatim matrix==csv
+PASS evidence verbatim matrix==csv
+PASS status verbatim matrix==csv
+PASS col6 exact two-file inventory
+PASS col7 claims validated rows after countersignature (the defect)
+PASS classification Partially implemented
+PASS artifact narrative accurate
+PASS artifact residual 4 rows
+PASS artifact residual enumeration exact
+22/22 PASS
