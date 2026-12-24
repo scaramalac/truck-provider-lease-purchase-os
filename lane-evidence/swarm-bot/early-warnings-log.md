@@ -1264,3 +1264,12 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-24T18:35:12.000Z; assignment: V5 conformance review
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T19:01:46.156Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T18:41:42.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-24T18:41:23.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-24T18:40:50.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-24T18:39:36.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-24T18:39:34.000Z; assignment: Independent wave verification; note stale heavy-green caveat
