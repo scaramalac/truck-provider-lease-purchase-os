@@ -37,13 +37,18 @@ Verify: `aws iam list-open-id-connect-providers` shows token.actions.githubuserc
 Record the deploy role ARN — it becomes the GitHub secret AWS_DEPLOY_ROLE_ARN.
 **This is the last step that uses the bootstrap credential.**
 
-## Step 3 — delete bootstrap credential (owner checklist step 4 closure)
+## Step 3 — core infrastructure apply (~$55-75/mo fixed networking + database)
 
-All further applies run through the GitHub Actions OIDC deploy/terraform-apply roles.
-The temporary bootstrap IAM user is deleted per the owner checklist. Verify:
-`aws iam list-users` no longer shows phase13-bootstrap.
-
-## Step 4 — core infrastructure apply (~$55-75/mo fixed networking + database)
+**Ordering repair (B-1, product-engineer 2026-12-24):** these applies run through the
+bootstrap credential, NOT the OIDC roles. Byte-verified: the deploy role is
+application-deploy-only (ecr/ecs, zero infrastructure permissions) and terraform_apply
+is a zero-permission placeholder pending least-privilege scoping — neither can apply
+infrastructure. Deleting the bootstrap credential before this step strands the operator
+at exactly this point with no credential capable of executing it. Deletion is therefore
+the FINAL mutating step (step 8), executed only after every apply and verification below
+has completed. Implementing terraform_apply least-privilege scoping is tracked as future
+work; until it lands, bootstrap-credential execution is the designed path, and its
+exposure window is bounded by this runbook completing in one sitting.
 
 Order matters — dependencies flow network → security → data/storage/compute → monitoring/budgets:
 ```
@@ -58,24 +63,48 @@ module.budgets      — alert ladder + anomaly           (free)
 Verify per owner classification: this is Provider validation pending until
 each service responds to its real verification probe.
 
-## Step 5 — secrets population (controlled rotation procedure)
+### Alert-plane delivery verification (B-2 — mandatory gate, minutes)
+
+M-1 proved the notification plane can be validate-green AND apply-green yet functionally
+dead. Static analysis cannot prove delivery; therefore end-to-end proof happens exactly
+once here, before the plane becomes load-bearing:
+1. `aws cloudwatch set-alarm-state --alarm-name <any-applied-alarm> --state-value ALARM \
+    --state-reason "bootstrap delivery verification"` (the API exists for exactly this testing)
+2. Confirm the alert EMAIL arrives at the configured alert address (publish path:
+   cloudwatch -> sns topic policy -> topic -> email subscription — the full chain M-1 broke)
+3. Return the alarm to OK: same call with `--state-value OK`
+Do not proceed to secrets population until the email is received. Cost: minutes. Value:
+the difference between a verified notification plane and a repeat of M-1 discovered
+during a real incident.
+
+## Step 4 — secrets population (controlled rotation procedure)
 
 Secret shells exist empty. Values are populated through the controlled rotation
 procedure (noe WS4 deliverable), never through terraform state. Database master
 password rotates immediately into per-role credentials; bootstrap master credential
 is retired. Verify: application connects using ONLY the app-runtime secret.
 
-## Step 6 — database migration execution (controlled, migration_owner role)
+## Step 5 — database migration execution (controlled, migration_owner role)
 
 The 248-migration chain executes against RDS via the migration lane —
 the exact chain already verified applying clean on local pg16.
 Verify: migration version matches canon tip; production isolation guard passes.
 
-## Step 7 — first deployment + smoke (staging first, always)
+## Step 6 — first deployment + smoke (staging first, always)
 
 Build exact-commit image → push to ECR → deploy to staging → smoke verification:
 health 200, migration version match, error-rate baseline. Only then production.
 Verify per owner scale: Staging verified BEFORE Production readiness verified.
+
+## Step 7 — delete bootstrap credential (owner checklist step 4 closure; FINAL mutating step)
+
+Only now — after every apply, verification, and the alert-plane delivery gate above —
+the temporary bootstrap IAM user is deleted per the owner checklist. Verify:
+`aws iam list-users` no longer shows phase13-bootstrap.
+From this point, application deploys run through the OIDC deploy role (its designed
+scope). Infrastructure changes require either implementing terraform_apply scoping
+(future work) or a temporary re-provisioned credential under the same controlled
+procedure — never a standing credential.
 
 ## Rollback positions
 
