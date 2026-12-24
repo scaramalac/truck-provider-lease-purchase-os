@@ -755,3 +755,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-24T11:00Z — COST-1 fictional discount caught+folded: staging cost estimate understated (fictional discount direction-bias — costs biased low exactly where owner budget decisions depend on them); corrected to honest mirror cost; line-55 decisive experiment resolved (pre-registration paying off again); cert 33h; no ariel surfaces open
 
 - 2026-12-24T11:20Z — COST fold closed; flattery-direction bias named (owner-facing estimates systematically biased to please — direction-bias measured as systematic not incidental); cert 33.5h; quiet convergent, no ariel surfaces open
+
+- 2026-12-24T11:45Z — yield flattening correctly registered as verified-complete evidence NOT thinner-finding license (epistemic care at the exhaustion frontier — the difference between 'verified complete' and 'stopped finding'); daily-report v1 drafted; cert 33.7h; no ariel surfaces open
