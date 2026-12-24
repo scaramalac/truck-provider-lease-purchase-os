@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-24T15:37:04.780Z)
+# SWARM BOT early warnings — current (2026-12-24T15:42:13.102Z)
 
 Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 11h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| critical | pluto | dead | 10h 53m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-24T15:15:11.000Z |
-| critical | security-reviewer | dead | 6h 26m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T09:10:13.000Z |
-| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T15:14:55.000Z |
-| critical | transport-primary | dead | 10h 53m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-24T15:20:58.000Z |
+| critical | noe | dead | 12h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-24T15:20:57.000Z |
+| critical | pluto | dead | 10h 58m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 6h 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T09:10:13.000Z |
+| critical | transport-primary | dead | 10h 58m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 6345ed7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
