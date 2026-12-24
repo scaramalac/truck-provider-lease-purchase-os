@@ -61,7 +61,12 @@ resource "aws_iam_role_policy" "deploy" {
           "ecr:InitiateLayerUpload", "ecr:PutImage", "ecr:UploadLayerPart",
           "ecr:DescribeImages", "ecr:BatchGetImage"
         ]
-        Resource = length(var.ecr_repository_arns) > 0 ? var.ecr_repository_arns : ["arn:aws:ecr:*:*:repository/${var.name_prefix}-*"]
+        # OIDC-S3 repair: explicit per-environment enumeration — never a bare wildcard.
+        # post-PAPER-2 resources are lpos-<env>-* shaped; a lpos-* pattern is simultaneously
+        # fail-closed where exact match is required and over-broad where it does match.
+        Resource = length(var.ecr_repository_arns) > 0 ? var.ecr_repository_arns : [
+          for env in var.deploy_environments : "arn:aws:ecr:*:*:repository/${var.name_prefix}-${env}-*"
+        ]
       },
       {
         Sid    = "ecs-service-update"
@@ -71,12 +76,14 @@ resource "aws_iam_role_policy" "deploy" {
           "ecs:ListTasks", "ecs:DescribeTasks"
         ]
         # arman R2: these actions DO support resource-level scoping — narrowed per review
-        Resource = [
-          "arn:aws:ecs:*:*:service/${var.name_prefix}-cluster/*",
-          "arn:aws:ecs:*:*:cluster/${var.name_prefix}-cluster",
-          "arn:aws:ecs:*:*:task/${var.name_prefix}-cluster/*",
-          "arn:aws:ecs:*:*:container-instance/${var.name_prefix}-cluster/*"
-        ]
+        Resource = flatten([
+          for env in var.deploy_environments : [
+            "arn:aws:ecs:*:*:service/${var.name_prefix}-${env}-cluster/*",
+            "arn:aws:ecs:*:*:cluster/${var.name_prefix}-${env}-cluster",
+            "arn:aws:ecs:*:*:task/${var.name_prefix}-${env}-cluster/*",
+            "arn:aws:ecs:*:*:container-instance/${var.name_prefix}-${env}-cluster/*"
+          ]
+        ])
       },
       {
         Sid    = "ecs-taskdef-register"
@@ -89,10 +96,12 @@ resource "aws_iam_role_policy" "deploy" {
         # compensating control is cloudtrail audit of the deploy role's use
       },
       {
-        Sid      = "pass-execution-roles"
-        Effect   = "Allow"
-        Action   = ["iam:PassRole"]
-        Resource = "arn:aws:iam::*:role/${var.name_prefix}-ecs-*"
+        Sid    = "pass-execution-roles"
+        Effect = "Allow"
+        Action = ["iam:PassRole"]
+        Resource = [
+          for env in var.deploy_environments : "arn:aws:iam::*:role/${var.name_prefix}-${env}-ecs-*"
+        ]
         Condition = {
           StringEquals = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" }
         }
