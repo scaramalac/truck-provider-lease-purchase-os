@@ -500,3 +500,23 @@
 ## 2026-12-24T08:44:34.084Z
 - WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-24T08:22:11.000Z; assignment: CI-truth corroboration
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-24T08:22:19.000Z; assignment: unknown
+
+## 2026-12-24T08:49:43.023Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T08:54:50.878Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T08:32:58.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-24T08:33:26.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-24T08:33:20.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T09:00:01.336Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-24T08:39:46.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T09:05:13.620Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-24T08:43:01.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-24T08:43:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
