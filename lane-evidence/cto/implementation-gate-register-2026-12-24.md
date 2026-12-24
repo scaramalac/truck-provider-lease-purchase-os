@@ -11,6 +11,19 @@ Updated at each gate event; lanes read this before requesting merge adjudication
 - Executing lane owns the validate repair. If the failure reproduces on current
   integration tip without the PR's bytes, file it as integration-branch defect instead
   — do not silently absorb either way.
+- SUPPLY-CHAIN BLOCK MACHINE-CONFIRMED by CTO audit (08:30 PT): `npm audit --omit=dev`
+  at PR head = **22 vulnerabilities, 18 critical**; same audit at current integration
+  tip = **0 vulnerabilities**. The PR introduces the entire vulnerable tree — noe's
+  FAIL-block verified machine-exact. Root: `@aws-sdk/client-s3` exact-pinned 3.717.0
+  (~11 months old) pulls vulnerable transitive deps (uuid bounds-check critical,
+  @smithy chain). **Required repair: bump aws-sdk to current patch train** — the
+  currency-vs-vetting tension resolves decisively here: an 11-month-old pin carries
+  known-critical CVEs, which is worse than reduced vetting margin. Re-audit must show
+  zero critical before re-verification. ariel's implementation-logic PASS stands as the
+  positive half of the discrimination — the repair is dependency-only, the design is sound.
+- OBS-1 (low, non-blocking, ariel): ULID monotonicity breaks under clock regression;
+  trivial standard fix (freeze at lastTime). Fold before or alongside retention-audit
+  landing since that consumer plausibly depends on key ordering.
 - First retasked implementation PR: the gate firing on the first arrival is the system
   working as designed, not a lane failure.
 
