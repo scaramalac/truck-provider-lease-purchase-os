@@ -1,14 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-24T21:42:49.180Z)
+# SWARM BOT early warnings — current (2026-12-24T21:48:27.804Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T21:20:07.000Z |
-| critical | noe | dead | 5h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| critical | pluto | dead | 16h 59m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| critical | security-reviewer | dead | 5h 1m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| critical | transport-primary | dead | 5h 19m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-24T21:28:17.000Z |
+| critical | noe | dead | 5h 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| critical | pluto | dead | 17h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 5h 6m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-24T21:27:42.000Z |
+| critical | transport-primary | dead | 5h 24m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** ea693ea landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into rt-pub149
