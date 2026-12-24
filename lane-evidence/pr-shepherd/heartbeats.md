@@ -1476,3 +1476,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1-conv
 ## 2026-12-24T13:05:37Z — post-terminal watch 147: propagation quantified 10 lanes/34min
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Propagation-measurement cycle: doctrine propagation quantified for the first time — 10 lanes absorbing a doctrine in 34 minutes, median 9 minutes per lane; absorption/repair asymmetry quantified. QA end-to-end integration 4/4 cent-exact including enhanced shapes — the verification pipeline now proven end-to-end. Freeze-warning resolved as merge-classification artifact — a measurement-instrument artifact correctly classified rather than treated as a real event. Scan 41s warm. Cert FINAL 35.0h computed. Drift-watch c337 zero repairs with truth-latency byte-verified. PAT delta 366 conformant.
+
+## 2026-12-24T13:28:50Z — post-terminal watch 148: boundary-crossing fidelity unified
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Fidelity-unification cycle: boundary-crossing fidelity doctrine unified — compression loss, relay loss, and serialization loss now one doctrine covering all channel-crossing fidelity failures. NaN-serialization texture registered finance-critical — the loss mode that silently corrupts numeric evidence in transit. Propagation recursion confirmed — doctrines propagating include the doctrine about propagation. Harness inventory complete. Scan 43s warm. Cert FINAL 35.4h computed. Drift-watch c338 zero repairs.

@@ -765,3 +765,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-24T12:50Z — cert 35.0h; G1 prerequisites converging; key-policy PASS standard delegation; quiet convergent, no ariel surfaces open
 
 - 2026-12-24T13:15Z — doctrine propagation instrumented: 10 lanes in 34min median 9min — the fleet measuring how fast doctrine spreads through itself; absorption/repair asymmetry quantified; cert 35.4h; no ariel surfaces open
+
+- 2026-12-24T13:35Z — boundary-crossing fidelity doctrine unified across compression/relay/serialization loss modes — the propagation-fidelity genus generalized to all boundary types; NaN-serialization flagged finance-critical (correct prioritization: silent numeric corruption in finance arithmetic is worst-class); cert 35.7h; no ariel surfaces open
