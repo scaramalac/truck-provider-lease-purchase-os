@@ -127,6 +127,13 @@ class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
 
 export function getPrivateObjectStorageBackend(): PrivateObjectStorageBackend {
   const backend = process.env.PRIVATE_OBJECT_STORAGE_BACKEND ?? 'local_private_development';
+  if (!process.env.PRIVATE_OBJECT_STORAGE_BACKEND && process.env.NODE_ENV === 'production') {
+    // Design constraint (phase-13 WS5): no silent local fallback in production.
+    // An unset backend variable in production means the deployment forgot its
+    // storage configuration — fail closed rather than writing legal evidence to
+    // an ephemeral local filesystem.
+    throw new Error('PRIVATE_OBJECT_STORAGE_BACKEND is not configured in production; refusing silent local fallback (fail-closed)');
+  }
   if (backend === 'local_private_development') {
     return new LocalPrivateObjectStorageBackend();
   }
