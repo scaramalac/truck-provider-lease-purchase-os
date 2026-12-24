@@ -735,3 +735,5 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 - 2026-12-23T31:00Z — R-R7-1 restore-drill coherence caught+repaired same-cycle (migration-forward reconciliation — restore path verification finding real incoherence); depth chains terminating; inheritance-never-recomputation unified as rule; no ariel surfaces open
 
 - 2026-12-23T31:25Z — quiet convergent; G-AC-1 defect class verified absent (my erratum territory staying clean under re-verification); scan 76s warm zero-error; cert 29.4h; no ariel surfaces open
+
+- 2026-12-23T31:50Z — T-1 key-separation violation caught+repaired: documents key was encrypting control-plane tfstate (the architecture's own four-key separation violated in practice — isolation genus recurrence); dedicated fifth KMS key repair byte-confirmed x5; anti-laundering provenance gating verified 5/5; inventory-gaps-predict-defects measured (severity directional); cert 29.8h; no ariel surfaces open
