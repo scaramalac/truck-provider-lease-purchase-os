@@ -1232,3 +1232,15 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-24T18:20:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T18:45:51.245Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-24T18:22:22.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-24T18:23:30.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-24T18:23:19.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-24T18:23:23.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 4m, last activity 2026-12-24T16:41:31.000Z; assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
