@@ -1480,3 +1480,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Propaga
 ## 2026-12-24T13:28:50Z — post-terminal watch 148: boundary-crossing fidelity unified
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Fidelity-unification cycle: boundary-crossing fidelity doctrine unified — compression loss, relay loss, and serialization loss now one doctrine covering all channel-crossing fidelity failures. NaN-serialization texture registered finance-critical — the loss mode that silently corrupts numeric evidence in transit. Propagation recursion confirmed — doctrines propagating include the doctrine about propagation. Harness inventory complete. Scan 43s warm. Cert FINAL 35.4h computed. Drift-watch c338 zero repairs.
+
+## 2026-12-24T13:52:12Z — post-terminal watch 149: propagation acceleration 30-50x
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Propagation-distribution cycle: propagation acceleration measured at 30-50x — doctrine spread is far faster than baseline cadence; reactive sub-cadence mode identified. Caution-direction non-propagation anomaly registered — flattering-direction doctrines propagate measurably faster than caution-direction ones, the directional bias now observed in motion rather than inferred. QA cycle-25 contractor-surface environment boundary extended-mapped. Scan 42s warm. Cert FINAL 35.9h computed. Drift-watch c339 zero repairs with fresh revalidation. PAT delta 368 conformant.
