@@ -1,14 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-24T03:33:05.307Z)
+# SWARM BOT early warnings — current (2026-12-24T03:39:03.332Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **4**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **4**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-24T03:11:33.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-24T03:12:11.000Z |
-| critical | noe | dead | 8h 11m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-23T19:21:56.000Z |
-| critical | security-reviewer | dead | 6h 36m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T03:12:30.000Z |
+| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-24T03:16:26.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-24T03:18:59.000Z |
+| critical | security-reviewer | dead | 6h 41m | cloud/evidence-only | Security review/verdict relay | 2026-12-23T20:57:04.000Z |
 | critical | transport-primary | no-signal | 6d | cloud/evidence-only | — | never observed |
 
 ## Freeze-window warnings
