@@ -1372,3 +1372,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across o
 ## 2026-12-24T00:10:18Z — post-terminal watch 121: composition-of-quiet census
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Composition-of-quiet census: quiet measured as 60% positive-liveness texture — quiet-is-health characterized as composition rather than mere absence of events; decay discriminant pre-registered. Cert FINAL computed 22.2h. Drift-watch c310 zero repairs with bootstrap-runbook audit. PAT delta 339 conformant.
+
+## 2026-12-24T00:33:43Z — post-terminal watch 122: audit rotation opens
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Audit-rotation cycle: pre-execution verification, direction-of-error census — errors now censused by direction not just count; ratio 97.18 post-wave high; step-4 understatement byte-verified. Cert FINAL computed 22.6h, 24h threshold approaching. Drift-watch c311 zero repairs with owner-checklist audit. PAT delta 340 conformant.
