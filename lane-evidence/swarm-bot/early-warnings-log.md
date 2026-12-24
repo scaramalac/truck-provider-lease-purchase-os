@@ -753,3 +753,26 @@
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-24T12:15:40.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T12:15:19.000Z; assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-24T12:41:39.559Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-24T12:19:00.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T12:19:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-24T12:46:56.639Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T12:25:33.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-24T12:24:08.000Z; assignment: unknown
+
+## 2026-12-24T12:52:04.748Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-24T12:29:07.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T12:57:20.795Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
