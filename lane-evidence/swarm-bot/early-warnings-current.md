@@ -1,20 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-24T05:59:03.107Z)
+# SWARM BOT early warnings — current (2026-12-24T06:04:56.310Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **7**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 23m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T05:35:43.000Z |
-| critical | cto | dead | 2h 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-24T05:36:51.000Z |
-| critical | noe | dead | 2h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| warning | pat | idle | 23m | foremost-balance | V5 conformance review | 2026-12-24T05:35:43.000Z |
-| warning | pluto | idle | 1h 15m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | rob | idle | 24m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-24T05:34:12.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T05:38:01.000Z |
-| warning | transport-primary | idle | 1h 15m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-24T05:42:51.000Z |
+| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-24T05:43:27.000Z |
+| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-24T05:42:11.000Z |
+| critical | cto | dead | 2h 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 2h 25m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| warning | pluto | idle | 1h 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | transport-primary | idle | 1h 21m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
+- **warning** 9b3eea9 touched validation-surface-touch during active freeze without detected ratification: fix(phase13): D-1 migration execution infrastructure — ecr repo, taskdef, push path, runbook procedure
 - **critical** caf6a43 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(phase13): B-1/B-2 bootstrap runbook repair — deletion reordered final, alert-plane delivery gate
 - **critical** ada2812 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 64e464b landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(phase13): hermetic docker build — pluto WS2 FAIL fold
