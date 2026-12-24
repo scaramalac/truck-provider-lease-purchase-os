@@ -30,7 +30,7 @@ export function createDocumentObjectsReferenceSource(pool: Pool): CommitReferenc
 // PRIVATE_STORAGE_ROOT). The local backend implements no retention, so every
 // object it holds enumerates with retentionMode null — the honest contract
 // reflection of a backend that does not support the commit transition.
-export function createLocalDiskInventorySource(storageRoot: string): RetentionInventorySource {
+export function createLocalDiskInventorySource(storageRoot: string, options?: { allowMissingRoot?: boolean }): RetentionInventorySource {
   return {
     async listObjects(): Promise<InventoryObject[]> {
       const objects: InventoryObject[] = [];
@@ -38,7 +38,14 @@ export function createLocalDiskInventorySource(storageRoot: string): RetentionIn
       try {
         orgEntries = await fs.readdir(storageRoot);
       } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+        // Vacuity-hazard repair (security review 2026-12-24): a missing or
+        // misconfigured root is NOT an empty inventory — 'empty existing root'
+        // and 'missing root' are different security states. Default is
+        // fail-closed; empty-store attestation must be explicit and operator-visible.
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+          if (options?.allowMissingRoot) return [];
+          throw new Error(`inventory root missing: ${storageRoot} — fail-closed; set explicit allowMissingRoot attestation only for a known-empty store`);
+        }
         throw error;
       }
       for (const orgEntry of orgEntries) {

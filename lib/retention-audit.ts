@@ -32,7 +32,8 @@ export interface CommitReferenceSource {
 export type RetentionFindingKind =
   | 'unretained-object-past-commit-window'
   | 'retained-orphan-object'
-  | 'retention-short-of-policy';
+  | 'retention-short-of-policy'
+  | 'malformed-retention-state';
 
 export type RetentionFinding = {
   kind: RetentionFindingKind;
@@ -76,6 +77,18 @@ export function evaluateRetentionConformance(input: {
   let compliant = 0;
 
   for (const object of input.inventory) {
+    if (!(object.lastModified instanceof Date) || Number.isNaN(object.lastModified.getTime()) || typeof object.key !== 'string' || object.key.length === 0) {
+      findings.push({
+        kind: 'malformed-retention-state',
+        objectKey: typeof object?.key === 'string' ? object.key : '(unreadable)',
+        lastModified: '(unreadable)',
+        dbReferencePresent: false,
+        retentionMode: object?.retentionMode ?? null,
+        retainUntil: null,
+        detail: 'inventory entry malformed at runtime — missing key or invalid last-modified; inventory-adapter output cannot be trusted as conformance evidence',
+      });
+      continue;
+    }
     const ageMs = nowMs - object.lastModified.getTime();
     if (ageMs < commitWindowMs) {
       withinWindow += 1;
@@ -87,7 +100,7 @@ export function evaluateRetentionConformance(input: {
       lastModified: object.lastModified.toISOString(),
       dbReferencePresent,
       retentionMode: object.retentionMode,
-      retainUntil: object.retainUntil ? object.retainUntil.toISOString() : null,
+      retainUntil: object.retainUntil instanceof Date && !Number.isNaN(object.retainUntil.getTime()) ? object.retainUntil.toISOString() : null,
     };
     if (object.retentionMode !== 'COMPLIANCE') {
       findings.push({
@@ -99,6 +112,28 @@ export function evaluateRetentionConformance(input: {
       });
       continue;
     }
+    // RA-B1 repair: malformed or incomplete inventory data is fail-closed.
+    // Mode alone is never the policy surface — COMPLIANCE mode with missing,
+    // non-Date, or impossible retain-until is a finding, never conformance.
+    // Scan failure is indistinguishable from nonconformity; partial adapter
+    // output must not erase the evidence this audit exists to detect.
+    const retainUntilValid = object.retainUntil instanceof Date && !Number.isNaN(object.retainUntil.getTime());
+    if (!retainUntilValid) {
+      findings.push({
+        ...base,
+        kind: 'malformed-retention-state',
+        detail: 'compliance-mode retention reported without a valid retain-until — inventory data incomplete or malformed; fail-closed per detection-control doctrine',
+      });
+      continue;
+    }
+    if (object.retainUntil!.getTime() <= object.lastModified.getTime()) {
+      findings.push({
+        ...base,
+        kind: 'malformed-retention-state',
+        detail: 'retain-until precedes or equals last-modified — impossible retention state indicates inventory-adapter defect; fail-closed',
+      });
+      continue;
+    }
     if (!dbReferencePresent) {
       findings.push({
         ...base,
@@ -107,7 +142,7 @@ export function evaluateRetentionConformance(input: {
       });
       continue;
     }
-    if (object.retainUntil && object.retainUntil.getTime() < object.lastModified.getTime() + input.policyRetentionMs) {
+    if (object.retainUntil!.getTime() < object.lastModified.getTime() + input.policyRetentionMs) {
       findings.push({
         ...base,
         kind: 'retention-short-of-policy',

@@ -4,7 +4,7 @@ import type { InventoryObject } from '@/lib/retention-audit';
 
 const NOW = new Date('2026-12-24T12:00:00Z');
 const HOUR = 60 * 60 * 1000;
-const POLICY_MS = 7 * 365 * 24 * HOUR; // 7-year contract surface
+const POLICY_MS = 7 * 365.25 * 24 * HOUR; // 7-year contract surface (RA-L1 canonical arithmetic)
 
 function objectAt(ageMs: number, overrides: Partial<InventoryObject> = {}): InventoryObject {
   return {
@@ -87,10 +87,35 @@ describe('evaluateRetentionConformance', () => {
     expect(verdict.census.objectsAudited).toBe(1);
   });
 
-  it('treats missing retainUntil with compliance mode as not-short-of-policy (mode is the contract surface)', () => {
+  it('RA-B1: missing retainUntil with compliance mode is a finding, never conformance — fail-closed on malformed inventory', () => {
     const obj = objectAt(2 * HOUR, { retainUntil: null });
     const verdict = evaluate([obj], [obj.key]);
-    expect(verdict.status).toBe('conformant');
+    expect(verdict.status).toBe('findings');
+    expect(verdict.findings[0]!.kind).toBe('malformed-retention-state');
+    expect(verdict.findings[0]!.detail).toContain('without a valid retain-until');
+  });
+
+  it('RA-B1: impossible retention state (retain-until before last-modified) is malformed, not conformant', () => {
+    const obj = objectAt(2 * HOUR, { retainUntil: new Date(NOW.getTime() - 3 * HOUR) });
+    const verdict = evaluate([obj], [obj.key]);
+    expect(verdict.findings[0]!.kind).toBe('malformed-retention-state');
+    expect(verdict.findings[0]!.detail).toContain('impossible retention state');
+  });
+
+  it('RA-B1: non-Date retainUntil at runtime is malformed — TypeScript types are not runtime evidence', () => {
+    const obj = objectAt(2 * HOUR);
+    (obj as { retainUntil: unknown }).retainUntil = 'not-a-date';
+    const verdict = evaluate([obj], [obj.key]);
+    expect(verdict.findings[0]!.kind).toBe('malformed-retention-state');
+  });
+
+  it('RA-B1: malformed inventory entry (invalid last-modified) is a finding, never silently skipped', () => {
+    const obj = objectAt(2 * HOUR);
+    (obj as { lastModified: unknown }).lastModified = 'garbage';
+    const verdict = evaluate([obj], []);
+    expect(verdict.status).toBe('findings');
+    expect(verdict.findings[0]!.kind).toBe('malformed-retention-state');
+    expect(verdict.findings[0]!.detail).toContain('inventory entry malformed');
   });
 
   it('commit-window boundary is exclusive — object exactly at window age is audited', () => {

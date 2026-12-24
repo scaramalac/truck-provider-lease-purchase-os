@@ -15,8 +15,13 @@ afterEach(async () => {
 });
 
 describe('createLocalDiskInventorySource', () => {
-  it('returns empty inventory for nonexistent root — empty-bucket shape not scan failure', async () => {
+  it('missing root fails closed by default — vacuity hazard repair: missing root is not an empty inventory', async () => {
     const source = createLocalDiskInventorySource(path.join(root, 'does-not-exist'));
+    await expect(source.listObjects()).rejects.toThrow('inventory root missing');
+  });
+
+  it('missing root returns empty only under explicit operator attestation', async () => {
+    const source = createLocalDiskInventorySource(path.join(root, 'does-not-exist'), { allowMissingRoot: true });
     expect(await source.listObjects()).toEqual([]);
   });
 

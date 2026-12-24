@@ -11,10 +11,16 @@
 //   PRIVATE_STORAGE_ROOT                          local-disk inventory root
 //   RETENTION_AUDIT_POLICY_RETENTION_YEARS        object_lock_retention_years contract surface
 //   RETENTION_AUDIT_COMMIT_WINDOW_MS              optional override (default 1h)
-//   DATABASE_URL                                  commit-reference connection (system visibility — see lib/retention-audit-inventory.ts contract)
+//   RETENTION_AUDIT_DATABASE_URL                  controlled audit credential — REQUIRED; least-privilege
+//                                                 audit/system role with global document_objects visibility.
+//                                                 DATABASE_URL is never a fallback: RA-B2 — the request-runtime
+//                                                 lane is RLS-incomplete and would manufacture false
+//                                                 retained-orphan findings or invite over-privileging.
+//   RETENTION_AUDIT_ALLOW_MISSING_ROOT=1          explicit operator attestation for empty/missing inventory
+//                                                 root — without it a missing root fails closed (vacuity hazard)
 
 import path from 'path';
-import { getPool } from '@/lib/db';
+import { Pool } from 'pg';
 import { runRetentionAudit } from '@/lib/retention-audit';
 import { createDocumentObjectsReferenceSource, createLocalDiskInventorySource } from '@/lib/retention-audit-inventory';
 import fs from 'fs/promises';
@@ -44,18 +50,25 @@ async function main() {
   if (!policyYearsRaw || !/^\d+(\.\d+)?$/.test(policyYearsRaw)) {
     return emit({ status: 'scan-failure', detail: 'RETENTION_AUDIT_POLICY_RETENTION_YEARS is not configured or invalid — the policy horizon is a required contract surface' }, 2);
   }
+  const auditDatabaseUrl = process.env.RETENTION_AUDIT_DATABASE_URL;
+  if (!auditDatabaseUrl) {
+    return emit({ status: 'scan-failure', detail: 'RETENTION_AUDIT_DATABASE_URL is not configured — the audit requires an explicit controlled credential with global document_objects visibility; DATABASE_URL fallback is prohibited (RA-B2)' }, 2);
+  }
   if (inventorySelector !== 'local-disk') {
     return emit({ status: 'scan-failure', detail: `inventory binding '${inventorySelector}' is not implemented — the S3 inventory source binds at backend landing (software-factory surface); unknown bindings are scan failures, never silent passes` }, 2);
   }
 
   const storageRoot = path.resolve(process.cwd(), process.env.PRIVATE_STORAGE_ROOT ?? path.join('.storage', 'documents'));
-  const policyRetentionMs = Number(policyYearsRaw) * 365 * 24 * 60 * 60 * 1000;
+  // RA-L1 alignment: 365.25-day years matching the backend contract arithmetic
+  // (lib/object-storage-s3.ts) — canonical-calendar adjudication remains a CTO
+  // register item; prevention and detection must not drift by quarter-days.
+  const policyRetentionMs = Number(policyYearsRaw) * 365.25 * 24 * 60 * 60 * 1000;
   const commitWindowMs = process.env.RETENTION_AUDIT_COMMIT_WINDOW_MS ? Number(process.env.RETENTION_AUDIT_COMMIT_WINDOW_MS) : undefined;
 
   try {
     const verdict = await runRetentionAudit({
-      inventorySource: createLocalDiskInventorySource(storageRoot),
-      referenceSource: createDocumentObjectsReferenceSource(getPool()),
+      inventorySource: createLocalDiskInventorySource(storageRoot, { allowMissingRoot: process.env.RETENTION_AUDIT_ALLOW_MISSING_ROOT === '1' }),
+      referenceSource: createDocumentObjectsReferenceSource(new Pool({ connectionString: auditDatabaseUrl, max: 1 })),
       policyRetentionMs,
       ...(commitWindowMs !== undefined ? { commitWindowMs } : {}),
     });
