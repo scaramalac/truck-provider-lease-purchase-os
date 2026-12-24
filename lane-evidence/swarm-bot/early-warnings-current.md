@@ -1,28 +1,23 @@
-# SWARM BOT early warnings — current (2026-12-24T21:08:59.506Z)
+# SWARM BOT early warnings — current (2026-12-24T21:17:17.029Z)
 
-Fleet alerts: **1**; lane alerts: **15**; freeze alerts: **12**.
-
-- **WARNING** elevated fleet idleness: 10/30 local sessions idle >20m; watch for rate-limit/process degradation
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-24T20:47:10.000Z |
-| info | arsen | idle | 26m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T20:42:31.000Z |
-| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T20:46:32.000Z |
-| warning | cto | idle | 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T20:37:23.000Z |
-| warning | data-analyst | idle | 25m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-24T20:43:30.000Z |
-| critical | noe | dead | 4h 45m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| warning | pablo | idle | 27m | repeated-petalite | — | 2026-12-24T20:41:58.000Z |
-| critical | pluto | dead | 16h 25m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-24T20:45:50.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-24T20:47:01.000Z |
-| critical | security-reviewer | dead | 4h 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| warning | space | idle | 25m | vanilla-router | — | 2026-12-24T20:43:35.000Z |
-| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T20:46:58.000Z |
-| critical | transport-primary | dead | 4h 45m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
-| warning | viktor | idle | 26m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-24T20:42:34.000Z |
+| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-24T20:54:01.000Z |
+| warning | compliance | idle | 30m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T20:46:32.000Z |
+| warning | devin-coach | idle | 27m | uttermost-sail | — | 2026-12-24T20:49:25.000Z |
+| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-24T20:55:22.000Z |
+| critical | noe | dead | 4h 53m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| critical | pluto | dead | 16h 33m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | pr-shepherd | idle | 26m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-24T20:50:51.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-24T20:56:29.000Z |
+| critical | security-reviewer | dead | 4h 35m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| warning | technical-writer | idle | 30m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T20:46:58.000Z |
+| critical | transport-primary | dead | 4h 53m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
+- **critical** 75f168e landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #149 from scaramalac/software-factory/r5-1-wiring-legal-workflow
 - **critical** c55add5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 034f9cd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** ba07ad2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent

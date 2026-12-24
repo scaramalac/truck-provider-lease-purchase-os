@@ -1447,3 +1447,19 @@
 - WARNING: `space` entered idle (was active), age 25m, last activity 2026-12-24T20:43:35.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-24T20:46:58.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 26m, last activity 2026-12-24T20:42:34.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-24T21:17:17.029Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-24T20:54:01.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 27m, last activity 2026-12-24T20:49:25.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-24T20:55:22.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 26m, last activity 2026-12-24T20:50:51.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-24T20:56:29.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
