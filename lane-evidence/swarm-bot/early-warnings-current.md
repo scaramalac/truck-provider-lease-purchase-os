@@ -1,16 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-24T17:24:06.632Z)
+# SWARM BOT early warnings — current (2026-12-24T17:30:10.554Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 31m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-24T16:52:51.000Z |
-| warning | devin-coach | idle | 24m | uttermost-sail | — | 2026-12-24T16:59:57.000Z |
-| warning | noe | idle | 1h | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| critical | pluto | dead | 12h 40m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| info | qa-engineer | idle | 27m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-24T16:56:24.000Z |
-| warning | security-reviewer | idle | 42m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| warning | transport-primary | idle | 1h | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | noe | idle | 1h 6m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| critical | pluto | dead | 12h 46m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | security-reviewer | idle | 48m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| warning | transport-primary | idle | 1h 6m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 6d6c74f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into rt-verify
