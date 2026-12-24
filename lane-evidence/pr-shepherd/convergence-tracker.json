@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T19:11:46Z",
+  "generatedAt": "2026-12-24T19:34:56Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "a68dc6a9164f6742e08b76260da50c889a5dbe44",
+    "originIntegration": "8c9c5225d9e66385cf08bd82d6307dd5a9d25d44",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,22 +214,22 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-24T19:11:46Z",
+      "generatedAt": "2026-12-24T19:34:56Z",
       "allNineObservedOpen": false,
       "allNineObservedClosed": true,
       "states": {
-        "105": "CLOSED",
-        "132": "CLOSED",
-        "72": "CLOSED",
-        "77": "CLOSED",
         "136": "CLOSED",
+        "77": "CLOSED",
+        "132": "CLOSED",
+        "105": "CLOSED",
+        "72": "CLOSED",
         "114": "CLOSED",
         "55": "CLOSED",
-        "42": "CLOSED",
-        "44": "CLOSED"
+        "44": "CLOSED",
+        "42": "CLOSED"
       },
       "ctoCloseAuthorizationFound": true,
-      "note": "POST-TERMINAL WATCH cycle 160: closed state persists 9/9 across 160 consecutive verified cycles. Second-generation phantom caught — SEC-4 phantom-repair VERIFIED-FAIL blocking at the repairs-complete tip itself; vulnerable policy byte-identical after claimed repair; SEC-1/2/3/5 pass per-item enumeration. MC-29 intermittent-liveness measured both directions (re-fire real measurement, not noise). PR146 brittle-string test migration. Cert FINAL 41.2h. Drift-watch c351 zero repairs. PAT delta 380 conformant."
+      "note": "POST-TERMINAL WATCH cycle 161: closed state persists 9/9. SEC wave 5/5 complete — P1-SEC-4 real repair verified at 789ed26ca, phantom root-caused to truncation, probe added both-directions; phantom-recursion depth-2 measured with termination theorem (completion-claims as attractors). PR147 MERGED c7598c004 R5-1 wiring template, CTO byte-verification PASS. PR145 security half satisfied. Cert FINAL 41.7h. Drift-watch c352 zero repairs. PAT delta 381 conformant."
     }
   },
   "humanApprovalMergeCheck": {
