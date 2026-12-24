@@ -392,3 +392,5 @@
 - 07:35Z T-1 tfstate key-separation violation byte-confirmed — four-key separation violated, register-vs-implementation divergence. No metric routing. Lane idle-correct.
 - 07:59Z T-1 repaired byte-verified — fifth key chain exact, eldest register closed, hardening patch integrated. No metric routing. Lane idle-correct.
 - 08:22Z PAPER-1 plaintext-state byte-confirmed — paper-tier NOT-READY, WS1 era closed, species-11 named. No metric routing. Lane idle-correct.
+- 08:46Z PAPER-1/2 folded+byte-verified — plaintext path eliminated zero residual, cloudtrail negative-texture PASS. No metric routing. Lane idle-correct.
+- 09:11Z OIDC-S3 byte-confirmed HIGH exposed by PAPER fix — ECR over-broad, register stale rows swept. No metric routing. Lane idle-correct.

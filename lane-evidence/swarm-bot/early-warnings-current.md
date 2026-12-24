@@ -1,16 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-24T08:28:46.591Z)
+# SWARM BOT early warnings — current (2026-12-24T09:15:33.794Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T08:05:59.000Z |
-| critical | cto | dead | 4h 54m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
-| critical | noe | dead | 4h 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| critical | pluto | dead | 3h 44m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| critical | transport-primary | dead | 3h 44m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T08:53:10.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T08:53:02.000Z |
+| critical | cto | dead | 5h 41m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T03:34:21.000Z |
+| critical | noe | dead | 5h 36m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-24T08:53:35.000Z |
+| critical | pluto | dead | 4h 31m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | transport-primary | dead | 4h 31m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
+- **warning** af101d5 touched validation-surface-touch during active freeze without detected ratification: fix(phase13): PAPER-1/PAPER-2 — rds-managed master password + environment-scoped naming
 - **critical** 6ed7d2a landed on a frozen product surface after HARD FREEZE with no exemption channel: adjudicate(phase13): eldest register closed — consolidated hardening patch integrated, cost items decided
 - **warning** 9b3eea9 touched validation-surface-touch during active freeze without detected ratification: fix(phase13): D-1 migration execution infrastructure — ecr repo, taskdef, push path, runbook procedure
 - **critical** caf6a43 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(phase13): B-1/B-2 bootstrap runbook repair — deletion reordered final, alert-plane delivery gate
