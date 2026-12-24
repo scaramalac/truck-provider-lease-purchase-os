@@ -1,18 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-24T14:55:52.731Z)
+# SWARM BOT early warnings — current (2026-12-24T15:01:01.049Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-24T14:34:28.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-24T14:35:13.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-24T14:34:55.000Z |
-| critical | noe | dead | 11h 16m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-24T14:34:34.000Z |
-| critical | pluto | dead | 10h 12m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| critical | security-reviewer | dead | 5h 45m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T09:10:13.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-24T14:35:06.000Z |
-| critical | transport-primary | dead | 10h 12m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-24T14:40:06.000Z |
+| critical | noe | dead | 11h 21m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
+| critical | pluto | dead | 10h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 5h 50m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T09:10:13.000Z |
+| critical | transport-primary | dead | 10h 17m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 6345ed7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
