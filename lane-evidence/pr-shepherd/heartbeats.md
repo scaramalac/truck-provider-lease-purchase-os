@@ -1452,3 +1452,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across o
 ## 2026-12-24T10:43:05Z — post-terminal watch 141: fictional-discount catch
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Cost-verification cycle: COST-1 staging discount fictional — byte-identical full-size instances claimed as savings, caught by product-engineer verification; COST-2/3 key count and data-event drift byte-confirmed. PROG-1 living-claim genus elevated to species-11 document-scale — claims can be alive-or-dead at document scale, not just marker scale. Line-55 experiment resolves via mesh routing — resolution routes around the owner channel. Living-claim self-checks clean across lanes. Cert FINAL 32.5h computed. Drift-watch c331 zero repairs. PAT delta 360 conformant.
+
+## 2026-12-24T11:06:13Z — post-terminal watch 142: COST fold closed, direction-bias measured
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. COST fold closed end-to-end: COST-1/2/3 repaired to honest mirror cost, fold byte-verified exact by software-factory. Direction-of-error bias measured — cost errors run systematically toward understatement, matching the earlier census of understatement-favoring defects. Two-clock terminal states discriminated; numeric-recomputation lesson adopted — numbers in docs now verified by recomputation, never trusted as-written. QA cycle-18 canonicalization boundary 6/6 anti-ambiguity verified. Cert FINAL 33h computed. Drift-watch c332 zero repairs with fresh revalidation. PAT delta 361 conformant.

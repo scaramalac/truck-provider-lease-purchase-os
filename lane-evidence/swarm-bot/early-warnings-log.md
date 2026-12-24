@@ -641,3 +641,20 @@
 ## 2026-12-24T11:03:46.741Z
 - WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-24T10:42:40.000Z; assignment: CI-truth corroboration
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-24T10:42:44.000Z; assignment: unknown
+
+## 2026-12-24T11:08:55.269Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-24T10:46:08.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-24T10:46:18.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 24m, last activity 2026-12-24T10:44:52.000Z; assignment: unknown
+
+## 2026-12-24T11:14:13.728Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-24T10:52:55.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 4m, last activity 2026-12-24T09:10:13.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-24T11:19:21.673Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
