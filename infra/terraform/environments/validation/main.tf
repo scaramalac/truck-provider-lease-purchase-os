@@ -85,8 +85,15 @@ module "budgets" {
 }
 
 module "bootstrap" {
-  source      = "../../modules/aws-bootstrap"
-  name_prefix = "validate"
+  source = "../../modules/aws-bootstrap"
+  # SF-1 repair: bootstrap is account-singleton infrastructure applied exactly once with
+  # the default prefix — it is never instantiated per-environment. validating it with the
+  # contract-only "validate" prefix verified a composition that can never exist: deploy-role
+  # patterns expanded to validate-production-cluster, matching nothing real, and the
+  # verification bound to patterns rather than instances. the truthful validation uses the
+  # real singleton prefix so the enumerated patterns (lpos-production-cluster,
+  # lpos-staging-cluster) bind to the exact resources the environment roots create.
+  name_prefix = "lpos"
   github_repo = "scaramalac/truck-provider-lease-purchase-os"
 }
 
