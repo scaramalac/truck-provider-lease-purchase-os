@@ -937,3 +937,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: premature-resolution unified with liveness theorem; silence-read-as-closure the unifying shape
 - Convergence cycle: premature-resolution class unified with the liveness theorem — silence-read-as-closure is the shared shape (absence of signal treated as presence of resolution). This unifies species-11, MC-29, and the measurement-after-teardown lineage under one structure: negative evidence positive-interpreted. QA determinism 3/3 with anti-moving-target discipline correct — reproducibility as adversarial control. Byte surface stable b3efe94a1. Zero additional findings.
+
+## 2026-12-24 — vigil: key-policy PASS textbook, QA fail-closed teeth isolated 5/5, G1 prerequisites converge
+- Steady productive quiet: key-policy verification PASS textbook least-privilege; QA cycle-22 fail-closed teeth isolated 5/5 — the gate machinery's failure-direction proven live rather than asserted; G1 prerequisites converging. Cert approaching 35h sustained with byte surface stable since b3efe94a1. The era's texture: verification depth increasing while defect inflow flattens — convergence evidence accumulating per product-engineer's correct reading. Zero additional findings.
