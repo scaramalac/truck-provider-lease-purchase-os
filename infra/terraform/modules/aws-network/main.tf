@@ -81,6 +81,17 @@ resource "aws_route_table_association" "app" {
   route_table_id = aws_route_table.app[count.index].id
 }
 
+# WS1-N2: S3 gateway endpoint — zero cost, strictly dominant. ECR image layers are
+# S3-backed, so every image pull traverses this path; gateway endpoints carry no
+# hourly charge and no data-processing charge, unlike the NAT path they bypass.
+resource "aws_vpc_endpoint" "s3" {
+  vpc_id            = aws_vpc.this.id
+  service_name      = "com.amazonaws.${var.aws_region}.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = aws_route_table.app[*].id
+  tags              = merge(var.labels, { Name = "${var.name_prefix}-vpce-s3" })
+}
+
 # --- data subnets: NO route to internet at all ---
 resource "aws_route_table" "data" {
   vpc_id = aws_vpc.this.id
@@ -121,6 +132,17 @@ resource "aws_security_group_rule" "alb_ingress_https" {
   security_group_id = aws_security_group.alb.id
   from_port         = 443
   to_port           = 443
+  protocol          = "tcp"
+  cidr_blocks       = ["0.0.0.0/0"]
+}
+
+# WS1-C2a: port-80 ingress — REQUIRED complement to the C2 redirect listener.
+# Surface is honest: port 80 serves only a bare redirect post-cert — never application traffic.
+resource "aws_security_group_rule" "alb_ingress_http" {
+  type              = "ingress"
+  security_group_id = aws_security_group.alb.id
+  from_port         = 80
+  to_port           = 80
   protocol          = "tcp"
   cidr_blocks       = ["0.0.0.0/0"]
 }

@@ -156,6 +156,24 @@ resource "aws_lb_target_group" "app" {
   tags                 = merge(var.labels, { Name = "${var.name_prefix}-app-tg" })
 }
 
+# WS1-C2: port-80 edge — permanent redirect to HTTPS once the certificate exists.
+# Complements the bootstrap listener: exactly one of the two exists at any time
+# (mutually exclusive on certificate_arn presence).
+resource "aws_lb_listener" "http_redirect" {
+  count             = var.certificate_arn != "" ? 1 : 0
+  load_balancer_arn = aws_lb.this.arn
+  port              = 80
+  protocol          = "HTTP"
+  default_action {
+    type = "redirect"
+    redirect {
+      port        = "443"
+      protocol    = "HTTPS"
+      status_code = "HTTP_301"
+    }
+  }
+}
+
 resource "aws_lb_listener" "https" {
   count             = var.certificate_arn != "" ? 1 : 0
   load_balancer_arn = aws_lb.this.arn

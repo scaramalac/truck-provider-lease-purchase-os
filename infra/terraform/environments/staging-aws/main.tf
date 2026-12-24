@@ -1,4 +1,4 @@
-# Production environment — NOT APPLIED until owner approves itemized cost estimate
+# Staging-aws environment — NOT APPLIED until owner approves itemized cost estimate
 # and bootstrap access exists. Applying is a provisioning act gated by owner directive.
 terraform {
   required_version = ">= 1.9"

@@ -10,6 +10,11 @@ variable "allocated_storage_gb" {
   type    = number
   default = 20
 }
+variable "max_allocated_storage_gb" {
+  type    = number
+  default = 100 # WS1-D2: autoscaling headroom — free until used; 5x the 20GB base
+}
+
 variable "backup_retention_days" {
   type    = number
   default = 35

@@ -1,3 +1,11 @@
+# WS1-D1 fix: static final-snapshot names collide on the second destroy of any same-prefix
+# environment (staging/validation rebuild cycles; prod/staging share the lpos prefix).
+# random_id is stable for the environment's lifetime but regenerates on rebuild,
+# so every destroy produces a unique snapshot identifier.
+resource "random_id" "final_snapshot" {
+  byte_length = 4
+}
+
 resource "aws_db_subnet_group" "this" {
   name       = "${var.name_prefix}-db-subnets"
   subnet_ids = var.data_subnet_ids
@@ -24,8 +32,9 @@ resource "aws_db_instance" "this" {
   engine_version = "16"
   instance_class = var.instance_class
 
-  allocated_storage = var.allocated_storage_gb
-  storage_type      = "gp3"
+  allocated_storage     = var.allocated_storage_gb
+  max_allocated_storage = var.max_allocated_storage_gb
+  storage_type          = "gp3"
   storage_encrypted = true
   kms_key_id        = var.kms_key_arn
 
@@ -47,7 +56,7 @@ resource "aws_db_instance" "this" {
 
   deletion_protection       = var.deletion_protection
   skip_final_snapshot       = false
-  final_snapshot_identifier = "${var.name_prefix}-final-snapshot"
+  final_snapshot_identifier = "${var.name_prefix}-final-${random_id.final_snapshot.hex}"
 
   performance_insights_enabled          = true
   performance_insights_retention_period = 7
