@@ -1600,3 +1600,8 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T23:09:58.912Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T22:49:42.000Z; assignment: unknown
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-24T22:49:20.000Z; assignment: unknown
