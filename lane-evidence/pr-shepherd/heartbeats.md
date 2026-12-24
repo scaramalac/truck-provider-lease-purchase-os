@@ -1544,3 +1544,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Repair-
 ## 2026-12-24T20:49:53Z — post-terminal watch 164: gate progression, substantive enumeration
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Gate-progression cycle: PR145 typecheck cleared and advancing gates; Gate-C scan repaired at b356e17a6 with substantive registry/violation enumeration — 11 fixture arrangements registered scan-392..402, first-full-pipeline disclosure honestly registered. Behavioral 99/99. PR149 template-exact confirmed — the template-exact series now a measured property. Triple-pin zero-drift monitoring in armed-liveness mode. Report-input v1.2 delta covering the era transition window. OBS-1 follow-through: divergence open in main, canonical shape confirmed by PR149. Cert 42.7h computed. Drift-watch c355 zero repairs. PAT delta 384 conformant.
+
+## 2026-12-24T21:22:20Z — post-terminal watch 165: PR149 merged 3/5, Gate-C cleared
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR149 MERGED 75f168e34** — wiring series 3/5 through the full gate chain. PR145 Gate-C cleared with lint residue pinned — the security-blocked PR now within one gate family of merge-eligible. OBS-1 divergence settled by replication — canonical shape convergence demonstrated empirically. Triple-pin redundant surveillance zero-drift — three independent pins agreeing continuously. Cert ~43h computed. Drift-watch c355 zero repairs. PAT delta 385 conformant.

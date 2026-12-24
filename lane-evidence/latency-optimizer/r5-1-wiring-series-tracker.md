@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 1 | PR147 `d1545c6a2` | `lib/actions/documents.ts` | template-defining landing — full audit | performance-neutral by construction |
 | 2 | PR148 `21f93d00c` | `lib/actions/escrow.ts` | **TEMPLATE-EXACT** (2026-12-24): insertion-only +13/-1; import line + two `await commitDocumentObjectRetention(storageKey, sha256)` at write-path events; zero db.query/SQL/loop/concurrency mutation; zero deviation | verdict extended per pre-registration — performance-neutral by construction |
-| 3 | pending | — | — | — |
+| 3 | PR149 `75f168e34` | `lib/actions/legal-workflow.ts` | **TEMPLATE-EXACT** (2026-12-24): insertion-only +13/-1; import line + retention-commit await with try/catch failure-branch cleanup (`deleteUncommittedDocumentObject().catch()`) — matches documents.ts template exactly; zero db/SQL/loop/concurrency mutation | verdict extended per pre-registration — performance-neutral by construction |
 | 4 | pending | — | — | — |
 | 5 | pending | — | — | — |
 
