@@ -1,15 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-24T15:42:13.102Z)
+# SWARM BOT early warnings — current (2026-12-24T16:09:20.521Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-24T15:20:58.000Z |
-| critical | noe | dead | 12h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T03:39:30.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-24T15:20:57.000Z |
-| critical | pluto | dead | 10h 58m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| critical | security-reviewer | dead | 6h 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T09:10:13.000Z |
-| critical | transport-primary | dead | 10h 58m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | arman | idle | 23m | lovely-fruitadens | — | 2026-12-24T15:45:22.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-24T15:48:35.000Z |
+| warning | gino | idle | 24m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-24T15:44:35.000Z |
+| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-24T15:48:12.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-24T15:48:24.000Z |
+| critical | pluto | dead | 11h 25m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-24T15:48:34.000Z |
+| critical | transport-primary | dead | 11h 25m | cloud/evidence-only | — | 2026-12-24T04:43:48.000Z |
+| warning | viktor | idle | 24m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-24T15:44:55.000Z |
 
 ## Freeze-window warnings
 - **critical** 6345ed7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work

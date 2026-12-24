@@ -410,3 +410,4 @@
 - 14:38Z freeze TERMINATED 12-21T16Z (constraint dissolved) — landing-watch armed, payload landing routes to CTO channel. cert FINAL 36.8h. No metric routing. Lane idle-correct.
 - 15:01Z CTO payload directive — compliance governed landing (fresh-branch PR, independent-verification gate pre-registered); 860-artifact overlay repair of relay transport defect since 12-19. Landing-watch active. No metric routing yet. Lane idle-correct.
 - 15:24Z payload-v1 pre-landing governed — ariel claims independent verification gate, R-series CONFORMANT 8/8 at f6a0aabd6, manifest erratum 51v53 corrected. No metric routing. Lane idle-correct.
+- 15:48Z ERA TRANSITION retasking — payload-v1 gate PASS 54/54 at exact pin (ariel), verification mandate expanded fleet-wide, retention-audit 13/13 green on governed branch. No metric routing yet. Lane idle-correct.

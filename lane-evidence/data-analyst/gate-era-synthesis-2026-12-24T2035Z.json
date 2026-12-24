@@ -1,0 +1,19 @@
+{
+ "schema": "da.synthesis.v1",
+ "cycle": 281,
+ "theme": "gate-era",
+ "timestamp": "2026-12-24T2035Z",
+ "execution": {
+  "branch": "data-analyst/retention-audit-v1",
+  "head": "8f00e9bf",
+  "tests": "17/17",
+  "keyAlignment": "posix-join contract verified"
+ },
+ "findings": {
+  "gateDiscrimination": "PASS 54/54 + HOLD same cycle \u2014 both directions evidenced, healthiest gate signal",
+  "supplyChainSurface": "logic-sound != dependency-safe \u2014 distinct verification surface caught on first live traffic",
+  "mc29Repair": "security-reviewer revived \u2014 asymmetry timeline complete: 34min absorption vs hours-days repair",
+  "scanLatency": "104s elevated vs 42-50 baseline \u2014 capacity watch item"
+ },
+ "co01_20": "0/9/1/10 \u2014 281st consecutive, 148th post-acceptance"
+}
