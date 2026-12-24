@@ -93,3 +93,13 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-24T03:07:09.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-24T03:33:05.307Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-24T03:11:33.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-24T03:12:11.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-24T03:12:30.000Z; assignment: Traceability union repair plus architecture current-state documentation
