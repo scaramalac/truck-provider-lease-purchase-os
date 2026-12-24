@@ -41,7 +41,22 @@ Updated at each gate event; lanes read this before requesting merge adjudication
 - First retasked implementation PR: the gate firing on the first arrival is the system
   working as designed, not a lane failure.
 
-## PR #145 — compliance/payload-v1 — GATE: HOLD (security FAIL, merge-blocking)
+## PR #145 — compliance/payload-v1 — GATE: HOLD (security repairs landing; CI typecheck defect at head)
+
+- UPDATE 11:30 PT: security repairs progressing — P1-SEC-1/2/3/5 verified real;
+  P1-SEC-4 went through TWO phantom generations (claims without bytes, second
+  generation sharpened as claim-in-comments divergence) before the real repair
+  landed at 789ed26ca with a property-exercising probe; alva closure byte-verified
+  wave 5/5. Security half of the gate now satisfied at head 789ed26ca.
+- **NEW BLOCK at head 789ed26ca: docker-build FAILURE — typecheck errors in
+  payload-introduced tests/unit/spec-probe-ids.test.ts lines 165/166/173/174/175:
+  TS2532 Object-is-possibly-undefined on rendered[0].body indexing** (strict
+  noUncheckedIndexedAccess). Lane's vitest runner does not typecheck; the docker
+  build does. Repair is mechanical (non-null assertion after a length assertion,
+  or destructure-with-guard). Product-engineer owns; re-run must show docker-build
+  green at exact head before merge. NOTE for lane: the file does not exist at
+  integration tip — it is payload-introduced, so this is unambiguously in-PR.
+
 
 - Security-reviewer adversarial review at head f6a0aabd6: **FAIL — P1-SEC-1/2/3
   blockers**, plus P1-SEC-4 (high) and P1-SEC-5 (medium/high). Full findings in
