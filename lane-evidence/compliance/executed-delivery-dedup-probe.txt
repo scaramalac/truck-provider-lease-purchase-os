@@ -1,0 +1,22 @@
+PASS electronic path synthetic_portal_record method
+PASS manual path synthetic_manual_record method
+PASS contractor_portal recipient identifier
+PASS legal_command_center recipient identifier
+PASS carrier_internal recipient type
+PASS evidence JSON synthetic+nonbinding electronic
+PASS evidence JSON synthetic+nonbinding manual
+PASS gate requires exists-delivered-record
+PASS gate has NO recipient constraint
+PASS test asserts two delivered records
+PASS test does NOT assert recipient pairs (disclosure accurate)
+PASS impl verbatim matrix==csv
+PASS evidence verbatim matrix==csv
+PASS status verbatim matrix==csv
+PASS col6 exact single-file inventory
+PASS impl discloses enforcement boundary
+PASS col7 discloses non-asserted recipient pairs
+PASS classification Partially implemented
+PASS artifact narrative accurate
+PASS artifact residual 2 rows
+PASS artifact residual enumeration exact
+21/21 PASS
