@@ -21,7 +21,8 @@ permissions:
 
 env:
   AWS_REGION: us-east-1
-  ECR_REPOSITORY: lpos-app
+  # repository names are environment-scoped (PAPER-2 mechanical naming): repos are
+  # lpos-<environment>-app / lpos-<environment>-migration in terraform
 
 jobs:
   deploy:
@@ -45,8 +46,15 @@ jobs:
           ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
+          # runtime image (default target) + migration image (migration target) —
+          # D-1 repair: the migration execution path requires its image in its own
+          # immutable ecr repository; both tags are the exact commit sha.
+          ECR_REPOSITORY="lpos-${{ inputs.environment }}-app"
+          ECR_MIGRATION_REPOSITORY="lpos-${{ inputs.environment }}-migration"
           docker build -t "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" .
           docker push "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+          docker build --target migration -t "$ECR_REGISTRY/$ECR_MIGRATION_REPOSITORY:$IMAGE_TAG" .
+          docker push "$ECR_REGISTRY/$ECR_MIGRATION_REPOSITORY:$IMAGE_TAG"
           echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
         id: build
 

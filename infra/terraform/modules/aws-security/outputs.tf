@@ -3,6 +3,7 @@ output "data_key_arn" { value = aws_kms_key.this["data"].arn }
 output "documents_key_arn" { value = aws_kms_key.this["documents"].arn }
 output "secrets_key_arn" { value = aws_kms_key.this["secrets"].arn }
 output "mfa_custody_key_arn" { value = aws_kms_key.this["mfa-custody"].arn }
+output "tfstate_key_arn" { value = aws_kms_key.this["tfstate"].arn }
 output "db_app_runtime_secret_arn" { value = aws_secretsmanager_secret.db_app_runtime.arn }
 output "db_migration_secret_arn" { value = aws_secretsmanager_secret.db_migration.arn }
 output "all_secret_arns" {

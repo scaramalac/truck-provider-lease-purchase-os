@@ -22,6 +22,40 @@ resource "aws_ecr_lifecycle_policy" "app" {
   })
 }
 
+# D-1 repair (2026-12-23): migration execution infrastructure. The migration image
+# (Dockerfile `migration` stage) exists for controlled one-off execution — never in the
+# serving container, never at startup. Distinct repo keeps lifecycle policies clean and
+# the immutability boundary per-image-class.
+resource "aws_ecr_repository" "migration" {
+  name                 = "${var.name_prefix}-migration"
+  image_tag_mutability = "IMMUTABLE"
+  image_scanning_configuration { scan_on_push = true }
+  encryption_configuration { encryption_type = "KMS" }
+  tags = merge(var.labels, { Name = "${var.name_prefix}-migration-ecr" })
+}
+
+resource "aws_ecr_lifecycle_policy" "migration" {
+  repository = aws_ecr_repository.migration.name
+  policy = jsonencode({
+    rules = [{
+      rulePriority = 1
+      description  = "retain last 10 migration images"
+      selection = {
+        tagStatus   = "any"
+        countType   = "imageCountMoreThan"
+        countNumber = 10
+      }
+      action = { type = "expire" }
+    }]
+  })
+}
+
+resource "aws_cloudwatch_log_group" "migration" {
+  name              = "/ecs/${var.name_prefix}-migration"
+  retention_in_days = var.log_retention_days
+  tags              = merge(var.labels, { Name = "${var.name_prefix}-migration-logs" })
+}
+
 resource "aws_cloudwatch_log_group" "app" {
   name              = "/ecs/${var.name_prefix}-app"
   retention_in_days = var.log_retention_days
@@ -122,6 +156,24 @@ resource "aws_lb_target_group" "app" {
   tags                 = merge(var.labels, { Name = "${var.name_prefix}-app-tg" })
 }
 
+# WS1-C2: port-80 edge — permanent redirect to HTTPS once the certificate exists.
+# Complements the bootstrap listener: exactly one of the two exists at any time
+# (mutually exclusive on certificate_arn presence).
+resource "aws_lb_listener" "http_redirect" {
+  count             = var.certificate_arn != "" ? 1 : 0
+  load_balancer_arn = aws_lb.this.arn
+  port              = 80
+  protocol          = "HTTP"
+  default_action {
+    type = "redirect"
+    redirect {
+      port        = "443"
+      protocol    = "HTTPS"
+      status_code = "HTTP_301"
+    }
+  }
+}
+
 resource "aws_lb_listener" "https" {
   count             = var.certificate_arn != "" ? 1 : 0
   load_balancer_arn = aws_lb.this.arn
@@ -215,4 +267,78 @@ resource "aws_ecs_service" "app" {
 
   depends_on = [aws_lb_target_group.app]
   tags       = merge(var.labels, { Name = "${var.name_prefix}-app-service" })
+}
+
+# --- migration execution path (D-1) ---
+# R-D1-1 repair: the migration task gets its OWN execution role. sharing the app
+# execution role would put the migration_owner credential inside the app role's
+# secret scope — breaking at IAM level the credential isolation the migration path
+# exists to enforce. this role's secret scope is exactly one secret, forever.
+resource "aws_iam_role" "migration_execution" {
+  name               = "${var.name_prefix}-migration-execution"
+  assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
+  tags               = var.labels
+}
+
+resource "aws_iam_role_policy_attachment" "migration_execution_managed" {
+  role       = aws_iam_role.migration_execution.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+}
+
+resource "aws_iam_role_policy" "migration_execution_secrets" {
+  name = "${var.name_prefix}-migration-execution-secrets"
+  role = aws_iam_role.migration_execution.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["secretsmanager:GetSecretValue"]
+      Resource = [var.migration_secret_arn]
+    }]
+  })
+}
+
+# task role carries identity only: migrations talk exclusively to postgres over the
+# network; no AWS API access is required or granted. secret injection is execution-role
+# work, not task-role work.
+resource "aws_iam_role" "migration_task" {
+  name               = "${var.name_prefix}-migration-task"
+  assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
+  tags               = var.labels
+}
+
+# one-off task definition — NO service. execution is a controlled `aws ecs run-task`
+# per the bootstrap runbook; the task never runs as part of the serving fleet.
+resource "aws_ecs_task_definition" "migration" {
+  family                   = "${var.name_prefix}-migration"
+  requires_compatibilities = ["FARGATE"]
+  network_mode             = "awsvpc"
+  cpu                      = var.task_cpu
+  memory                   = var.task_memory
+  execution_role_arn       = aws_iam_role.migration_execution.arn
+  task_role_arn            = aws_iam_role.migration_task.arn
+
+  container_definitions = jsonencode([{
+    name      = "migration"
+    image     = "${aws_ecr_repository.migration.repository_url}:${var.image_tag}"
+    essential = true
+    environment = [
+      { name = "NODE_ENV", value = "production" },
+      { name = "ENVIRONMENT", value = var.environment }
+    ]
+    # migration_owner credentials ONLY — never the runtime credential. the Dockerfile
+    # migration stage default entrypoint is the controlled migration runner.
+    secrets = [{ name = "MIGRATION_DATABASE_URL", valueFrom = var.migration_secret_arn }]
+    logConfiguration = {
+      logDriver = "awslogs"
+      options = {
+        awslogs-group         = aws_cloudwatch_log_group.migration.name
+        awslogs-region        = var.aws_region
+        awslogs-stream-prefix = "migration"
+      }
+    }
+    readonlyRootFilesystem = true
+  }])
+
+  tags = merge(var.labels, { Name = "${var.name_prefix}-migration-taskdef" })
 }

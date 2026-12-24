@@ -28,11 +28,11 @@ flowchart TB
         S3D[S3 documents bucket<br/>versioning + Object Lock<br/>SSE-KMS, block public]
         S3B[S3 backup/evidence bucket<br/>versioning, lifecycle rules]
         SM[Secrets Manager<br/>per-environment secrets]
-        KMS[KMS customer-managed keys<br/>4 keys: data, documents,<br/>secrets, mfa-custody]
+        KMS[KMS customer-managed keys<br/>5 keys: data, documents, secrets,<br/>mfa-custody, tfstate]
         EB[EventBridge Scheduler<br/>settlement/cron jobs]
         SQS[SQS queues + DLQ<br/>async financial jobs]
         CW[CloudWatch<br/>logs, alarms, dashboard]
-        CT[CloudTrail<br/>management events → S3]
+        CT[CloudTrail: management + KMS/documents<br/>data events → S3, log-file validation,<br/>dual-path CloudWatch alerting]
     end
 
     U -->|HTTPS 443| ALB
@@ -155,7 +155,7 @@ flowchart LR
 flowchart TB
     subgraph SM[AWS Secrets Manager]
         S1[db-credentials per role]
-        S2[session-signing keys]
+        S2[AUTH_SECRET: encryption-at-rest key<br/>derivation for MFA TOTP packages<br/>— rotation mass-bricks MFA until<br/>envelope migration; target: degenerates<br/>to downtime-only rotation]
         S3[webhook-signing secrets]
         S4[mfa-enrollment envelope keys]
     end
@@ -164,10 +164,13 @@ flowchart TB
         K2[kms-documents: S3]
         K3[kms-secrets: SM encryption]
         K4[kms-mfa-custody: versioned<br/>envelope encryption — arman design]
+        K5[kms-tfstate: terraform state plane<br/>— infrastructure isolation, T-1]
     end
     IAMD[Workload IAM roles<br/>ECS task role: read ONLY the<br/>secrets its function needs<br/>no wildcard paths]
     GH[GitHub Actions OIDC<br/>role assumption, short-lived<br/>no stored AWS keys in GitHub]
 ```
+
+Note on sessions: no session-signing key class exists — sessions are bearer tokens stored as sha256 hashes; no key participates in sessions at all. The inventory above reflects the verified implementation, not a labeling of future state.
 
 Key-custody design follows the arman-adjudicated MFA custody standard: versioned envelope encryption, key-use logging binding, independent security validation before any real enrollment. Rotation: controlled, with rotation evidence in the audit chain.
 

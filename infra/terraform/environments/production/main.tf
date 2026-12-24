@@ -22,13 +22,10 @@ provider "aws" {
 }
 
 variable "alert_email" { type = string } # owner operations email — supplied at apply time
-variable "master_password" {
-  type      = string
-  sensitive = true
-} # bootstrap only — rotated into per-role credentials immediately after first apply
+# master password: RDS-managed since the PAPER-1 repair — no credential variable exists to supply
 
 locals {
-  name_prefix = "lpos"
+  name_prefix = "lpos-production"
   environment = "production"
   azs         = ["us-east-1a", "us-east-1b"]
 }
@@ -55,23 +52,24 @@ module "data" {
   data_subnet_ids = module.network.data_subnet_ids
   db_sg_id        = module.network.db_sg_id
   kms_key_arn     = module.security.data_key_arn
-  master_password = var.master_password
+  secrets_kms_key_arn = module.security.secrets_key_arn
   instance_class  = "db.t4g.micro" # pilot tier — scales per cost estimate
   multi_az        = false          # pilot single-AZ per owner directive
 }
 
 module "compute" {
-  source            = "../../modules/aws-compute"
-  name_prefix       = local.name_prefix
-  environment       = local.environment
-  vpc_id            = module.network.vpc_id
-  public_subnet_ids = module.network.public_subnet_ids
-  app_subnet_ids    = module.network.app_subnet_ids
-  alb_sg_id         = module.network.alb_sg_id
-  app_sg_id         = module.network.app_sg_id
-  db_secret_arn     = module.security.db_app_runtime_secret_arn
-  secrets_arns      = module.security.all_secret_arns
-  certificate_arn   = "" # wired after ACM validation — dns rows documented in owner checklist
+  source               = "../../modules/aws-compute"
+  name_prefix          = local.name_prefix
+  environment          = local.environment
+  vpc_id               = module.network.vpc_id
+  public_subnet_ids    = module.network.public_subnet_ids
+  app_subnet_ids       = module.network.app_subnet_ids
+  alb_sg_id            = module.network.alb_sg_id
+  app_sg_id            = module.network.app_sg_id
+  db_secret_arn        = module.security.db_app_runtime_secret_arn
+  migration_secret_arn = module.security.db_migration_secret_arn
+  secrets_arns         = module.security.all_secret_arns
+  certificate_arn      = "" # wired after ACM validation — dns rows documented in owner checklist
   # honest current inventory: primary runtime + auth signing.
   # per-role lane bindings (management/contractor/system/anonymous database roles)
   # are added when the noe WS4 rotation procedure provisions the per-role credentials —
@@ -87,6 +85,7 @@ module "storage" {
   name_prefix           = local.name_prefix
   environment           = local.environment
   documents_kms_key_arn = module.security.documents_key_arn
+  tfstate_kms_key_arn   = module.security.tfstate_key_arn
 }
 
 module "monitoring" {

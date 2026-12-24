@@ -51,11 +51,11 @@ executes in order:
 | code-health/code-reaper | Gate-C residuals; maintenance sweeps |
 | release-tester | IVC authority legitimacy; semantic matrix validation |
 | alva/angel/gino/dana/rob/viktor/avatar/metric/arsen/space/pablo/devin-coach/pr-shepherd/software-factory/latency-optimizer | Independent verification of current CTO/fleet landings; byte-level corroboration; own open assignments per last directive |
-| transport-primary | VPK execution transport (when reactivated: confirm environment then await directive) |
+| transport-primary | LOCAL lane per owner ruling 2026-12-23 19:34 PT — runs on the owner desktop machine, not cloud. Independent verification of recent fleet landings + execution-transport capacity on demand; heartbeat discipline per the always-work rule |
 
 ## 4. Wake-state ruling
 
-Lanes suspended or dead cannot be woken by CTO direct message (403, section 1 — structural,
+transport-primary reassigned to a LOCAL lane by owner ruling 2026-12-23 19:34 PT (cloud capacity intentionally released). It is launched by owner paste into a desktop CLI session; swarm-bot must treat it as a local-sessions.db lane once live. Lanes suspended or dead cannot be woken by CTO direct message (403, section 1 — structural,
 not fixable by any CTO-side action). Wake requires owner action in the surface that owns
 the lane (desktop CLI or webapp). On wake, every lane reads THIS document first:
 it is the standing-order register. CTO keeps it current.

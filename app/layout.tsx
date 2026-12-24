@@ -5,6 +5,8 @@ import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Truck Provider Lease-Purchase OS',
   description: 'Private synthetic-data lease-purchase operations foundation'

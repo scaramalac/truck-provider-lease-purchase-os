@@ -41,6 +41,10 @@ variable "secret_env_bindings" {
   default = {}
 }
 variable "db_secret_arn" { type = string }
+variable "migration_secret_arn" {
+  type        = string
+  description = "secretsmanager arn of the migration_owner database credential shell — injected as MIGRATION_DATABASE_URL into the one-off migration task only"
+}
 variable "aws_region" {
   type    = string
   default = "us-east-1"

@@ -36,21 +36,22 @@ module "data" {
   environment     = "validation"
   data_subnet_ids = module.network.data_subnet_ids
   db_sg_id        = module.network.db_sg_id
-  kms_key_arn     = module.security.data_key_arn
-  master_password = "validation-only-not-real"
+  kms_key_arn         = module.security.data_key_arn
+  secrets_kms_key_arn = module.security.secrets_key_arn
 }
 
 module "compute" {
-  source            = "../../modules/aws-compute"
-  name_prefix       = "validate"
-  environment       = "validation"
-  vpc_id            = module.network.vpc_id
-  public_subnet_ids = module.network.public_subnet_ids
-  app_subnet_ids    = module.network.app_subnet_ids
-  alb_sg_id         = module.network.alb_sg_id
-  app_sg_id         = module.network.app_sg_id
-  db_secret_arn     = module.security.db_app_runtime_secret_arn
-  secrets_arns      = module.security.all_secret_arns
+  source               = "../../modules/aws-compute"
+  name_prefix          = "validate"
+  environment          = "validation"
+  vpc_id               = module.network.vpc_id
+  public_subnet_ids    = module.network.public_subnet_ids
+  app_subnet_ids       = module.network.app_subnet_ids
+  alb_sg_id            = module.network.alb_sg_id
+  app_sg_id            = module.network.app_sg_id
+  db_secret_arn        = module.security.db_app_runtime_secret_arn
+  migration_secret_arn = module.security.db_migration_secret_arn
+  secrets_arns         = module.security.all_secret_arns
   secret_env_bindings = {
     DATABASE_URL = module.security.db_app_runtime_secret_arn
     AUTH_SECRET  = module.security.session_signing_secret_arn
@@ -62,6 +63,7 @@ module "storage" {
   name_prefix           = "validate"
   environment           = "validation"
   documents_kms_key_arn = module.security.documents_key_arn
+  tfstate_kms_key_arn   = module.security.tfstate_key_arn
 }
 
 module "monitoring" {
@@ -83,8 +85,15 @@ module "budgets" {
 }
 
 module "bootstrap" {
-  source      = "../../modules/aws-bootstrap"
-  name_prefix = "validate"
+  source = "../../modules/aws-bootstrap"
+  # SF-1 repair: bootstrap is account-singleton infrastructure applied exactly once with
+  # the default prefix — it is never instantiated per-environment. validating it with the
+  # contract-only "validate" prefix verified a composition that can never exist: deploy-role
+  # patterns expanded to validate-production-cluster, matching nothing real, and the
+  # verification bound to patterns rather than instances. the truthful validation uses the
+  # real singleton prefix so the enumerated patterns (lpos-production-cluster,
+  # lpos-staging-cluster) bind to the exact resources the environment roots create.
+  name_prefix = "lpos"
   github_repo = "scaramalac/truck-provider-lease-purchase-os"
 }
 
