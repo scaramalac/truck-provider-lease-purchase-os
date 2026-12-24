@@ -1,25 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-24T22:26:24.695Z)
+# SWARM BOT early warnings — current (2026-12-24T22:33:48.349Z)
 
-Fleet alerts: **1**; lane alerts: **14**; freeze alerts: **14**.
-
-- **WARNING** elevated fleet idleness: 10/30 local sessions idle >20m; watch for rate-limit/process degradation
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T22:05:48.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-24T22:06:15.000Z |
-| warning | ci-doctor | idle | 25m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-24T22:01:10.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-24T22:05:01.000Z |
-| warning | metric | idle | 25m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-24T22:00:50.000Z |
-| critical | noe | dead | 6h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-24T22:05:29.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-24T22:06:16.000Z |
-| critical | pluto | dead | 17h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | pr-shepherd | idle | 24m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-24T22:02:08.000Z |
-| warning | release-tester | idle | 25m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-24T22:00:39.000Z |
-| critical | security-reviewer | dead | 5h 44m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| critical | transport-primary | dead | 6h 2m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-24T22:06:16.000Z |
+| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-24T22:12:08.000Z |
+| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-24T22:12:38.000Z |
+| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T22:07:07.000Z |
+| critical | noe | dead | 6h 10m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| critical | pluto | dead | 17h 50m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-24T22:13:15.000Z |
+| critical | security-reviewer | dead | 5h 52m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-24T22:13:33.000Z |
+| critical | transport-primary | dead | 6h 10m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 1fb27cb landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #150 from scaramalac/software-factory/r5-1-escrow-compensation-fold
