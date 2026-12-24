@@ -515,3 +515,8 @@
 - WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-24T08:39:46.000Z; assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-24T09:05:13.620Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-24T08:43:01.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-24T08:43:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
