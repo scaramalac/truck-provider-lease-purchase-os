@@ -904,3 +904,7 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T13:58:43.000Z; assignment: unknown
+
+## 2026-12-24T14:25:05.760Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
