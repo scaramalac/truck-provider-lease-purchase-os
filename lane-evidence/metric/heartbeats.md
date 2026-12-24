@@ -405,3 +405,4 @@
 - 12:42Z quiet — report-input v1.1 delta verified template, key-policy PASS, cert FINAL ~34.9h. No metric routing. Lane idle-correct.
 - 13:05Z quiet — cycle-23 e2e cent-exact 4/4 enhanced shapes, doctrine propagation measured 10 lanes/34min. No metric routing. Lane idle-correct.
 - 13:28Z quiet — NaN-serialization texture finance-critical, boundary-crossing fidelity doctrine unified, zero portal ~35.7h. No metric routing. Lane idle-correct.
+- 13:51Z quiet — propagation 30-50x acceleration measured, caution-direction non-propagation anomaly, cert FINAL 35.9h. No metric routing. Lane idle-correct.
