@@ -23,6 +23,7 @@ import path from 'path';
 import { Pool } from 'pg';
 import { runRetentionAudit } from '@/lib/retention-audit';
 import { createDocumentObjectsReferenceSource, createLocalDiskInventorySource } from '@/lib/retention-audit-inventory';
+import { createS3InventorySource } from '@/lib/retention-audit-inventory-s3';
 import fs from 'fs/promises';
 
 async function main() {
@@ -54,11 +55,24 @@ async function main() {
   if (!auditDatabaseUrl) {
     return emit({ status: 'scan-failure', detail: 'RETENTION_AUDIT_DATABASE_URL is not configured — the audit requires an explicit controlled credential with global document_objects visibility; DATABASE_URL fallback is prohibited (RA-B2)' }, 2);
   }
-  if (inventorySelector !== 'local-disk') {
-    return emit({ status: 'scan-failure', detail: `inventory binding '${inventorySelector}' is not implemented — the S3 inventory source binds at backend landing (software-factory surface); unknown bindings are scan failures, never silent passes` }, 2);
+  if (inventorySelector !== 'local-disk' && inventorySelector !== 's3') {
+    return emit({ status: 'scan-failure', detail: `inventory binding '${inventorySelector}' is not implemented — known bindings: local-disk, s3; unknown bindings are scan failures, never silent passes` }, 2);
   }
 
-  const storageRoot = path.resolve(process.cwd(), process.env.PRIVATE_STORAGE_ROOT ?? path.join('.storage', 'documents'));
+  // inventory-source construction — RA-C1 closure slice: the s3 binding wires
+  // the documents-bucket enumeration against the service contract.
+  let inventorySource;
+  if (inventorySelector === 's3') {
+    const bucket = process.env.PRIVATE_OBJECT_STORAGE_S3_BUCKET;
+    const region = process.env.PRIVATE_OBJECT_STORAGE_S3_REGION ?? process.env.AWS_REGION;
+    if (!bucket || !region) {
+      return emit({ status: 'scan-failure', detail: 's3 inventory binding requires PRIVATE_OBJECT_STORAGE_S3_BUCKET and a region — missing configuration is scan failure, never silent fallback' }, 2);
+    }
+    inventorySource = createS3InventorySource({ bucket, region });
+  } else {
+    const storageRoot = path.resolve(process.cwd(), process.env.PRIVATE_STORAGE_ROOT ?? path.join('.storage', 'documents'));
+    inventorySource = createLocalDiskInventorySource(storageRoot, { allowMissingRoot: process.env.RETENTION_AUDIT_ALLOW_MISSING_ROOT === '1' });
+  }
   // RA-L1 alignment: 365.25-day years matching the backend contract arithmetic
   // (lib/object-storage-s3.ts) — canonical-calendar adjudication remains a CTO
   // register item; prevention and detection must not drift by quarter-days.
@@ -67,7 +81,7 @@ async function main() {
 
   try {
     const verdict = await runRetentionAudit({
-      inventorySource: createLocalDiskInventorySource(storageRoot, { allowMissingRoot: process.env.RETENTION_AUDIT_ALLOW_MISSING_ROOT === '1' }),
+      inventorySource,
       referenceSource: createDocumentObjectsReferenceSource(new Pool({ connectionString: auditDatabaseUrl, max: 1 })),
       policyRetentionMs,
       ...(commitWindowMs !== undefined ? { commitWindowMs } : {}),
