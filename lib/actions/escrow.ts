@@ -7,7 +7,7 @@ import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { addDaysIso } from '@/lib/settlements';
-import { storeDocumentBytes } from '@/lib/storage';
+import { commitDocumentObjectRetention, storeDocumentBytes } from '@/lib/storage';
 import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '@/lib/escrow';
 import { isFiniteNumericString, isIsoDateString, isUuidString } from '@/lib/validation-guards';
 import { optionalString, requiredPositiveIntegerCents, requiredString } from '@/lib/form-data-validation';
@@ -391,6 +391,12 @@ export async function closeEscrowAccountAction(formData: FormData) {
       ].join('\n');
       const statementBytes = Buffer.from(statementText, 'utf8');
       const stored = await storeDocumentBytes(context.organizationId!, statementBytes);
+      // R5-1 retention-first commit (CTO-adjudicated Option A, documents.ts template):
+      // compliance-mode retention attaches before the referencing insert below and
+      // strictly before this transaction commits, so a crash can never leave a
+      // committed-reference-but-unretained object. A throw here rolls the transaction
+      // back fail-closed; a later rollback yields an adjudicated-benign retained orphan.
+      await commitDocumentObjectRetention(stored.storageKey, stored.sha256);
       const document = await db.query<{ id: string }>(
         `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,immutable_executed,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
          values($1,$2,'contractor',$2,$3,$4,'text/plain',$5,$6,'confidential',false,$7,'not_required',now(),'system-generated-artifact-scan-not-required-v1') returning id`,
@@ -453,6 +459,12 @@ export async function processEscrowRefundAction(formData: FormData) {
       ].join('\n');
       const bytes = Buffer.from(statementText, 'utf8');
       const stored = await storeDocumentBytes(context.organizationId!, bytes);
+      // R5-1 retention-first commit (CTO-adjudicated Option A, documents.ts template):
+      // compliance-mode retention attaches before the referencing insert below and
+      // strictly before this transaction commits, so a crash can never leave a
+      // committed-reference-but-unretained object. A throw here rolls the transaction
+      // back fail-closed; a later rollback yields an adjudicated-benign retained orphan.
+      await commitDocumentObjectRetention(stored.storageKey, stored.sha256);
       const document = await db.query<{ id: string }>(
         `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,immutable_executed,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
          values($1,$2,'contractor',$2,$3,$4,'text/plain',$5,$6,'confidential',false,$7,'not_required',now(),'system-generated-artifact-scan-not-required-v1') returning id`,

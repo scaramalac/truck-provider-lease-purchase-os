@@ -420,3 +420,4 @@
 - 19:01Z P1-SEC-4 phantom-repair FAIL byte-confirmed — verification catching fake repairs; SEC-1/2/3/5 pass; MC-29 intermittent-liveness named; cert FINAL 41.2h. No metric routing. Lane idle-correct.
 - 19:24Z P1-SEC wave complete 5/5 — gen-2 phantom caught then real repair verified with property-exercising probe; product-engineer erratum root-caused honestly; cert ~41.7h. No metric routing. Lane idle-correct.
 - 19:48Z landing momentum — PR146+147 MERGED (fail-closed storage now integration law), PR148 escrow wiring open PASS, phantom-recursion termination theorem. No metric routing. Lane idle-correct.
+- 20:12Z merge-cadence era — PR148 MERGED (escrow wiring 2/5), three PRs through gates, PR149 legal-workflow opened, docker typecheck class repaired 47-error. cert 42.1h. No metric routing. Lane idle-correct.

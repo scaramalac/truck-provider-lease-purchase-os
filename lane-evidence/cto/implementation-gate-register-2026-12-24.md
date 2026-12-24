@@ -135,6 +135,18 @@ Updated at each gate event; lanes read this before requesting merge adjudication
 - MERGED 11:45 PT as c7598c004. First R5-1 wiring template landed; four sibling
   sites follow one-file-per-PR under the same bounded surface extension.
 
+## PR #148 — software-factory: R5-1 wiring escrow.ts (2 of 5) — GATE: MERGED (21f93d00c)
+
+- validate + docker-build green at exact head 4602e8cae; independent verification PASS
+  registered fleet-side.
+- **CTO byte-verification of wiring order: PASS.** In-transaction adaptation of Option
+  A is correct: storeDocumentBytes → commitDocumentObjectRetention → referencing insert
+  → transaction commit, at both wiring sites (final-accounting statement, letter
+  artifacts). Retention strictly precedes the referencing insert and the commit; a
+  retention throw rolls the transaction back fail-closed; post-retention rollback yields
+  the adjudicated-benign orphan. Comments match bytes.
+- MERGED 12:15 PT as 21f93d00c. Two of five R5-1 sites now integration law.
+
 ## qa migration-smoke / data-analyst retention-audit — implementation in flight
 
 - data-analyst: 13/13 green on governed branch per delta-374 — PR expected.
