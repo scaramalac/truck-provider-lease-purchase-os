@@ -1472,3 +1472,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Unifica
 ## 2026-12-24T12:42:35Z — post-terminal watch 146: G1 prerequisites converge
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1-convergence cycle: key-policy PASS verified, SR surfaces backfilled, custody posture clarified — the G1 upgrade prerequisites converging across lanes. QA pipeline-integration fail-closed teeth isolated 5/5 — fail-closed machinery proven with executable teeth. Report-input v1.1 delta carries the security-wave closure state, premature-resolution class, and directional-bias pair with template verified. G1-prerequisites framing adjudicated; demand signal third-deepening registered. Drift-watch c336 zero repairs. PAT delta 365 conformant.
+
+## 2026-12-24T13:05:37Z — post-terminal watch 147: propagation quantified 10 lanes/34min
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Propagation-measurement cycle: doctrine propagation quantified for the first time — 10 lanes absorbing a doctrine in 34 minutes, median 9 minutes per lane; absorption/repair asymmetry quantified. QA end-to-end integration 4/4 cent-exact including enhanced shapes — the verification pipeline now proven end-to-end. Freeze-warning resolved as merge-classification artifact — a measurement-instrument artifact correctly classified rather than treated as a real event. Scan 41s warm. Cert FINAL 35.0h computed. Drift-watch c337 zero repairs with truth-latency byte-verified. PAT delta 366 conformant.
