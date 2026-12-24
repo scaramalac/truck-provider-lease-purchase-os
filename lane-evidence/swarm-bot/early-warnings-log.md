@@ -1496,3 +1496,12 @@
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-24T21:28:17.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-24T21:27:42.000Z; assignment: unknown
+
+## 2026-12-24T21:55:30.995Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-24T21:35:12.000Z; assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 24m, last activity 2026-12-24T21:31:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-24T21:35:12.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-24T21:35:12.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-24T21:30:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
