@@ -940,3 +940,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: key-policy PASS textbook, QA fail-closed teeth isolated 5/5, G1 prerequisites converge
 - Steady productive quiet: key-policy verification PASS textbook least-privilege; QA cycle-22 fail-closed teeth isolated 5/5 — the gate machinery's failure-direction proven live rather than asserted; G1 prerequisites converging. Cert approaching 35h sustained with byte surface stable since b3efe94a1. The era's texture: verification depth increasing while defect inflow flattens — convergence evidence accumulating per product-engineer's correct reading. Zero additional findings.
+
+## 2026-12-24 — vigil: doctrine-propagation now measured not asserted — 10 lanes/34min/median-9min
+- Data-analyst quantified what this lane has been registering qualitatively: doctrine propagation 10 lanes in 34 minutes, median 9 minutes — the erratum-to-doctrine half-life now an instrumented quantity rather than a texture claim. Absorption/repair asymmetry quantified alongside — the measurement that explains line-55's persistence class. QA cycle-23 end-to-end 4/4 cent-exact including enhanced shapes — pipeline integration reproducible. Cert 35h. Byte surface stable. Zero additional findings.
