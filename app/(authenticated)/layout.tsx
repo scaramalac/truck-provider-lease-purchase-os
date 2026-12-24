@@ -5,6 +5,9 @@ import { withDbContext } from '@/lib/db';
 import { Pill } from '@/components/ui/primitives';
 import { AppShell, type ShellNavSection } from '@/components/shell/app-shell';
 
+// authenticated surfaces are session-bound per-request renderers — never prerendered at build time
+export const dynamic = 'force-dynamic';
+
 const navigation: ShellNavSection[] = [
   {
     title: 'Executive Intelligence',

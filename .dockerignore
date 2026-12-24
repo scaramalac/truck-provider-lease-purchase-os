@@ -1,0 +1,40 @@
+# docker build context exclusions — pluto F2 repair (2026-12-23)
+# provenance/security: host-local secret material must never enter the build context;
+# build-weight: generated artifacts and fleet evidence serve no purpose inside the image.
+
+# secret-bearing host files — the critical exclusion. `.env` present on any developer
+# or CTO host must never be COPYd into a build stage (it both contaminates the build
+# and risks baking host-specific material into .next)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# private document storage / local runtime state
+.storage/
+
+# vcs + ci metadata
+.git
+.github/
+
+# generated artifacts
+node_modules
+.next
+coverage
+dist
+*.log
+tmp
+
+# fleet evidence + documentation — hundreds of MB, no runtime function
+lane-evidence/
+docs/
+*.md
+!README.md
+
+# local tooling / patch scripts / scratch
+patch_*.py
+scripts/phase13_cost_model.py
+.hv-run6/
+
+# os noise
+.DS_Store
