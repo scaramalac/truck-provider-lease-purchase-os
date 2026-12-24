@@ -1,11 +1,14 @@
-# KMS keys — four-key separation per owner directive + arman custody adjudication:
-# data (rds), documents (s3), secrets (secrets manager), mfa-custody (envelope encryption)
+# KMS keys — five-key separation per owner directive + arman custody adjudication:
+# data (rds), documents (s3), secrets (secrets manager), mfa-custody (envelope encryption),
+# tfstate (infrastructure-plane state — T-1: tfstate under the documents key let the
+# application key-plane decrypt infrastructure secrets; cross-plane exposure closed)
 locals {
   key_purposes = {
     data        = "rds and general data encryption"
     documents   = "s3 document and backup encryption"
     secrets     = "secrets manager encryption"
     mfa-custody = "mfa enrollment envelope encryption — versioned key custody per adjudication"
+    tfstate     = "terraform state encryption — infrastructure-plane isolation (T-1 repair)"
   }
 }
 

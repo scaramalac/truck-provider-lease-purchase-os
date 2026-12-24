@@ -79,7 +79,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "tfstate" {
   rule {
     apply_server_side_encryption_by_default {
       sse_algorithm     = "aws:kms"
-      kms_master_key_id = var.documents_kms_key_arn
+      kms_master_key_id = var.tfstate_kms_key_arn
     }
     bucket_key_enabled = true
   }

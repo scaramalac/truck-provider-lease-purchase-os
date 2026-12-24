@@ -61,18 +61,18 @@ module "data" {
 }
 
 module "compute" {
-  source            = "../../modules/aws-compute"
-  name_prefix       = local.name_prefix
-  environment       = local.environment
-  vpc_id            = module.network.vpc_id
-  public_subnet_ids = module.network.public_subnet_ids
-  app_subnet_ids    = module.network.app_subnet_ids
-  alb_sg_id         = module.network.alb_sg_id
-  app_sg_id         = module.network.app_sg_id
+  source               = "../../modules/aws-compute"
+  name_prefix          = local.name_prefix
+  environment          = local.environment
+  vpc_id               = module.network.vpc_id
+  public_subnet_ids    = module.network.public_subnet_ids
+  app_subnet_ids       = module.network.app_subnet_ids
+  alb_sg_id            = module.network.alb_sg_id
+  app_sg_id            = module.network.app_sg_id
   db_secret_arn        = module.security.db_app_runtime_secret_arn
   migration_secret_arn = module.security.db_migration_secret_arn
-  secrets_arns      = module.security.all_secret_arns
-  certificate_arn   = "" # wired after ACM validation — dns rows documented in owner checklist
+  secrets_arns         = module.security.all_secret_arns
+  certificate_arn      = "" # wired after ACM validation — dns rows documented in owner checklist
   # honest current inventory: primary runtime + auth signing.
   # per-role lane bindings (management/contractor/system/anonymous database roles)
   # are added when the noe WS4 rotation procedure provisions the per-role credentials —
@@ -88,6 +88,7 @@ module "storage" {
   name_prefix           = local.name_prefix
   environment           = local.environment
   documents_kms_key_arn = module.security.documents_key_arn
+  tfstate_kms_key_arn   = module.security.tfstate_key_arn
 }
 
 module "monitoring" {
