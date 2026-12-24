@@ -1,6 +1,6 @@
 # Security review verdict — compliance/payload-v1
 
-**Verdict: FAIL — merge-blocking.** `origin/compliance/payload-v1` at `f6a0aabd663bddb3e14f7167dacc438d6267688f` must not merge into `devin/phase11-ancillary-election-consent` until findings P1-SEC-1 through P1-SEC-3 are remediated or explicitly adjudicated by CTO as accepted residual risk. P1-SEC-4 and P1-SEC-5 are also merge-relevant conformance defects but are secondary to the step-up control failure.
+**Verdict: FAIL — merge-blocking.** `origin/compliance/payload-v1` (PR #145 head) at `f6a0aabd663bddb3e14f7167dacc438d6267688f` must not merge into `devin/phase11-ancillary-election-consent` until findings P1-SEC-1 through P1-SEC-3 are remediated or explicitly adjudicated by CTO as accepted residual risk. P1-SEC-4 and P1-SEC-5 are also merge-relevant conformance defects but are secondary to the step-up control failure.
 
 **Review mode:** adversarial security review, not a behavioral-test rerun. Canonical review inputs were branch blob bytes, not working-tree bytes. Reviewed diff base: `2eae05300698ac87a40403cea485d46504b04185`; canonical integration tip at review time: `9960ebd429b05d2d1b0cef6474e8e4c08050d00c`. Scope was the security-sensitive payload surface: migrations `0251`-`0254`, privileged step-up implementation and callsites, artifact RLS/privilege registration, audit-chain verification, posted-row privilege audit, and the named-auditor regression fixture.
 
