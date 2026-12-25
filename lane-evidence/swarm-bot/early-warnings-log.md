@@ -2275,3 +2275,8 @@
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T07:54:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - CRITICAL: `security-reviewer` entered dead (was active), age 2h 47m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T07:54:41.000Z; assignment: unknown
+
+## 2026-12-25T08:20:52.846Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
