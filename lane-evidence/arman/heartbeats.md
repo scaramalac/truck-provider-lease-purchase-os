@@ -1157,3 +1157,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-2 fully covered, round-3 pickup beginning; incomplete-repair defect registered
 - Round-2 closure texture complete: PR160 staging access control byte-verified deny-by-default correct. Dana registering an incomplete-repair defect — repair-residue genus continuing to instance at low rate in the mature era, correct baseline texture (the census reflex catching residue without drama). Round-3 pickup beginning. Zero additional findings.
+
+## 2026-12-25 — vigil: round-3 in motion, plan-time enforcement semantics correction registered
+- Round-3 executing at instant-pickup velocity: PR162/163/164 in gate. Notable registration: PAPER-2 plan-time enforcement semantics correction — plan-time enforcement vs apply-time enforcement distinction matters adversarially (plan-time controls are advisory-shaped; apply-time controls are binding; conflating them inflates the apparent enforcement coverage — width-mismatch in control-plane vocabulary). Zero additional findings.
