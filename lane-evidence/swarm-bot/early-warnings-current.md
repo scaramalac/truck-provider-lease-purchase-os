@@ -1,13 +1,11 @@
-# SWARM BOT early warnings — current (2026-12-25T05:29:51.574Z)
+# SWARM BOT early warnings — current (2026-12-25T05:35:04.966Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-25T05:08:45.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-25T05:08:45.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T05:08:40.000Z |
-| critical | transport-primary | dead | 13h 6m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | latency-optimizer | idle | 23m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-25T05:12:02.000Z |
+| critical | transport-primary | dead | 13h 11m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 039b557 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #153 from scaramalac/software-factory/r5-1-wiring-datatruck
