@@ -2555,3 +2555,6 @@
 
 ## 2026-12-25T13:36:01.681Z
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-25T13:46:01.759Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T13:25:13.000Z; assignment: CI-truth corroboration
