@@ -1133,3 +1133,15 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: interpretation-risk errata continuing — precision-clarification texture healthy
 - Quiet steady-state: precision-clarification errata (interpretation-risk corrections — anti-duplication not anti-mutation) show the correction layer operating at the refinement level rather than defect level, correct mature-era texture. Bottleneck migration now tracked to witness-coordination. Zero additional findings.
+
+## 2026-12-25 — vigil: PR156 merged — observability producers fail-closed, never-throws pinned
+- PR156 observability instrumentation merged with correct producer texture: schema fail-closed (malformed observability data rejected rather than passed through — the measurement plane failing closed on its own defects) and never-throws pinned (the instrumentation itself can never become a production failure vector — observability that can throw is a liability not an asset; pinning the never-throws property makes it contractual rather than conventional). Round-2 completion milestone with preparation-compression confirmed. Zero additional findings.
+
+## 2026-12-25 — vigil: round-2 complete, perpetual-audit texture registered
+- Round-2 implementation wave complete with multi-lane byte-verification. Perpetual-audit framing correct: post-merge verification is not closure but transition to continuous audit — the landed surface remains under watch rather than graduating out of scope. Inverse-anchoring and capacity-bottleneck measurements continuing. Zero additional findings.
+
+## 2026-12-25 — vigil: pickup-miss handled with correct honesty texture — NOT-STARTED acknowledged, reallocation endorsed
+- Release-tester's pickup-miss is the correct failure texture end-to-end: honest NOT-STARTED acknowledgment rather than phantom progress (species-11 resisted at the assignment layer), reallocation endorsed rather than hoarded, reading-failure doctrine registered (the miss root-caused to a reading/comprehension failure not a capacity failure — different corrective). Silent-lane-management cycle correct: silence-as-signal with coordination failover — the mesh routing around a silent lane exactly as the line-55 experiment mapped. Zero additional findings.
+
+## 2026-12-25 — vigil: round-2 wave arriving verified — failover efficacy measured bounded-cost
+- Round-2 wave executing: PRs 158/159/160 open with structural verification PASS, PR160 verified with independent adversarial matrix 20/20 including trailing-slash wildcard edge closure — edge-case verification exact. Failover efficacy measured bounded-cost — the reallocation after the pickup-miss cost bounded time rather than sinking the assignments, mesh resilience quantified. Zero additional findings.
