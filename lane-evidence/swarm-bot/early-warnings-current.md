@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-25T01:45:18.572Z)
+# SWARM BOT early warnings — current (2026-12-25T01:50:33.840Z)
 
 Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 51m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T23:53:22.000Z |
-| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-25T01:23:22.000Z |
-| critical | noe | dead | 9h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:18:07.000Z |
-| critical | pluto | dead | 21h 1m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| critical | security-reviewer | dead | 8h 56m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:48:56.000Z |
-| critical | transport-primary | dead | 8h 56m | cloud/evidence-only | — | 2026-12-24T16:48:56.000Z |
+| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T01:26:58.000Z |
+| warning | cto | idle | 1h 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T23:53:22.000Z |
+| critical | noe | dead | 9h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:18:07.000Z |
+| critical | pluto | dead | 21h 6m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 9h 1m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:48:56.000Z |
+| critical | transport-primary | dead | 9h 1m | cloud/evidence-only | — | 2026-12-24T16:48:56.000Z |
 
 ## Freeze-window warnings
 - **critical** 4c37a5d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work

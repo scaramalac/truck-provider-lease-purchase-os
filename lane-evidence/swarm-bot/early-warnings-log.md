@@ -1831,3 +1831,7 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-25T01:23:22.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-25T01:50:33.840Z
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-25T01:26:58.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
