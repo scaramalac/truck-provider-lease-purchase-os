@@ -1130,3 +1130,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: bottleneck migration measured — attention-economics now tracking constraint movement
 - Bottleneck migration measured with owner lever identified — the attention-economics measurement now tracking WHERE the constraint sits rather than treating it as static, correct dynamic texture (the binding constraint migrates as layers clear; measuring the migration is what enables intervention at the right layer). Harness doctrine convergence registered. Zero additional findings.
+
+## 2026-12-25 — vigil: interpretation-risk errata continuing — precision-clarification texture healthy
+- Quiet steady-state: precision-clarification errata (interpretation-risk corrections — anti-duplication not anti-mutation) show the correction layer operating at the refinement level rather than defect level, correct mature-era texture. Bottleneck migration now tracked to witness-coordination. Zero additional findings.
