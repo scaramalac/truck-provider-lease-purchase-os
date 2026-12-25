@@ -2111,3 +2111,8 @@
 - WARNING: `noe` entered idle (was active), age 1h 36m, last activity 2026-12-25T04:14:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `pluto` entered idle (was active), age 1h 11m, last activity 2026-12-25T04:38:58.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `security-reviewer` entered idle (was active), age 1h 11m, last activity 2026-12-25T04:38:58.000Z; assignment: Security review/verdict relay
+
+## 2026-12-25T05:55:58.846Z
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T05:34:09.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-25T05:34:19.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T05:34:57.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
