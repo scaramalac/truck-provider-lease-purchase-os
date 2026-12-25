@@ -19,6 +19,18 @@
  * 4. SCHEMA FAIL-CLOSED — events failing schema validation are not emitted raw;
  *    a schema-violation security event is emitted instead, so producer defects
  *    are visible without leaking arbitrary content.
+ *
+ * Known design compromises (registered, not silent):
+ * - The schema-violation fallback emits under eventType 'auth' because the
+ *   taxonomy is closed and the fallback must itself conform to schema; the
+ *   violated eventType is carried in detail. If the taxonomy ever gains a
+ *   meta-observability type, the fallback should migrate to it.
+ * - The default sink is synchronous process.stdout.write. Under extreme
+ *   stdout backpressure this can stall the event loop turn; accepted for the
+ *   first tranche because async sinks would complicate the additive-only
+ *   invariance argument (fire-and-forget promise churn at instrumented
+ *   sites). Tranche-2 should evaluate an async batched sink behind the same
+ *   total-interface contract.
  */
 
 export type ObservabilityEventType =
