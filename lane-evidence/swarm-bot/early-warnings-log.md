@@ -2287,3 +2287,10 @@
 ## 2026-12-25T08:31:11.803Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-25T08:11:09.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T08:36:20.154Z
+- WARNING: `cto` entered idle (was active), age 27m, last activity 2026-12-25T08:09:00.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `noe` entered idle (was dead), age 27m, last activity 2026-12-25T08:09:00.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pluto` entered idle (was dead), age 27m, last activity 2026-12-25T08:09:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `security-reviewer` entered idle (was dead), age 27m, last activity 2026-12-25T08:09:00.000Z; assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
