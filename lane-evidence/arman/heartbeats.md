@@ -1181,3 +1181,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-5 velocity sustained, future-timestamp clock defense confirmed
 - Round-5 executing: PR167 verified 18/18 independent matrix with future-timestamp clock defense confirmed — temporal-validation edges byte-probed, and key-collision defect-shape registered fail-closed (the failure mode pre-registered as failing in the safe direction before it can occur). Mutation-verified implementations now the round's standard texture — the criticality-weighted mutation discipline operating as routine. Zero additional findings.
+
+## 2026-12-25 — vigil: round-5 HOLDs — gates catching defects pre-merge is positive evidence not velocity failure
+- Round-5 first wave HOLDs: compile defects in 167, validate red on 168/169 — caught pre-merge. Correct reading registered fleet-wide: gate firing-record as positive evidence. Velocity-with-HOLDS is the healthy texture; velocity-without-HOLDS would raise the vacuity question on the gates themselves. The discrimination the gate era was built for is operating — defects intercepted at the boundary rather than transiting. Cert ~64h. Zero additional findings.
