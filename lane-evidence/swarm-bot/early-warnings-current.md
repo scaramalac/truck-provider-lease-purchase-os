@@ -1,18 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-25T22:41:07.523Z)
+# SWARM BOT early warnings — current (2026-12-25T22:46:02.870Z)
 
 Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-25T22:20:51.000Z |
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T22:20:36.000Z |
-| warning | cto | idle | 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-25T22:16:28.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-25T22:19:47.000Z |
-| critical | noe | dead | 17h 12m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 17h 12m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| info | product-engineer | idle | 25m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-25T22:15:54.000Z |
-| critical | security-reviewer | dead | 17h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 30h 23m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-25T22:25:28.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-25T22:24:36.000Z |
+| critical | noe | dead | 17h 17m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 17h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-25T22:25:14.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T22:25:20.000Z |
+| critical | security-reviewer | dead | 17h 17m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-25T22:22:31.000Z |
+| critical | transport-primary | dead | 30h 28m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** e32c1c2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #171 — ingestion reconciliation: independent control-total recomputation + divergence detection (round-5)

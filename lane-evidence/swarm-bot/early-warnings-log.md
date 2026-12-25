@@ -3240,3 +3240,15 @@
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T22:20:36.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-25T22:16:28.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-25T22:19:47.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-25T22:46:02.870Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-25T22:25:28.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T22:24:36.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-25T22:25:14.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-25T22:25:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-25T22:22:31.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
