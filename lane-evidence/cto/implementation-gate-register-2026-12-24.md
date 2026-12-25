@@ -301,3 +301,7 @@ The 23→3→2→1→0 cascade arc is closed end-to-end: SEC-3 fixture moderniza
 ## PR #156 MERGED — observability producers first tranche (merge commit 6d24c9a60, ~04:45 PT 2026-12-25)
 
 Round-2 second fruit. Gate: validate green at exact head ef79e474e; byte-verification PASS — instrumentation is textbook additive-only: same await/return/throw semantics at every instrumented site (storage retention commit verified line-by-line), emission total-by-construction, structured JSON producers in new lib/observability.ts with machine-checked parseable-records test (exactly-one-parseable-line-per-emission assertion). Independent pre-verification by fleet lanes (additive-only PASS) convergent. Assignment constraint "additive logging only, no behavior change" verified at the byte level. Thirteenth merge of the wave.
+
+## PR #157 OPEN — migration-currency deployment witness (head 0eabead56) — HOLD
+
+Round-2 reallocated assignment 3 (software-factory, picked up within one cycle of reallocation — coordination failover working). Gate state: docker-build FAILURE at exact head (next build compile error inside the docker build step; validate still in progress at observation time). Lane owns the diagnosis and repair. Gate holds per CI-at-exact-head doctrine. Notable positive: reallocation-to-first-PR latency ~90 minutes, consistent with round-1/round-2 velocity norms.
