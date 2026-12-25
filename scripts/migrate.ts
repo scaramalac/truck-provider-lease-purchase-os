@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { Pool, type PoolClient } from 'pg';
 import { canonicalizeMigrationSql } from '@/lib/migration-manifest';
 import { requireMigrationDatabaseUrl } from './migration-database-url';
+import { emitMigrationExecution } from '@/lib/observability';
 
 export { requireMigrationDatabaseUrl } from './migration-database-url';
 
@@ -187,14 +188,24 @@ async function executeMigrationPlan(client: PoolClient, migrationDir: string, pl
   for (const migration of pending) {
     const sql = canonicalizeMigrationSql(fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8'));
     console.log(`applying ${migration.filename}`);
-    await client.query(sql);
-    await client.query('insert into schema_migrations(filename,sha256) values($1,$2)', [migration.filename, sha256(sql)]);
+    // Observability instrumentation (additive-only): emissions are total by
+    // construction — they cannot throw. Filenames and counts only.
+    try {
+      await client.query(sql);
+      await client.query('insert into schema_migrations(filename,sha256) values($1,$2)', [migration.filename, sha256(sql)]);
+      emitMigrationExecution({ migrationFilename: migration.filename, outcome: 'success' });
+    } catch (error) {
+      emitMigrationExecution({ migrationFilename: migration.filename, outcome: 'failure', errorClass: (error as Error)?.constructor?.name ?? 'unknown' });
+      throw error;
+    }
     applied.push(migration.filename);
   }
 
+  const alreadyApplied = planned.filter((migration) => appliedFilenames.has(migration.filename)).map((migration) => migration.filename);
+  emitMigrationExecution({ outcome: 'success', appliedCount: applied.length, alreadyAppliedCount: alreadyApplied.length });
   return {
     applied,
-    alreadyApplied: planned.filter((migration) => appliedFilenames.has(migration.filename)).map((migration) => migration.filename)
+    alreadyApplied
   };
 }
 

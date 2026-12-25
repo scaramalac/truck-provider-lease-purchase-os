@@ -1,4 +1,5 @@
 import type { PoolClient } from 'pg';
+import { emitAuthEvent } from '@/lib/observability';
 
 type Db = Pick<PoolClient, 'query'>;
 
@@ -35,16 +36,38 @@ export async function issuePasswordResetToken(
     return mapIssuance(result.rows[0]);
   };
 
+  // Observability instrumentation (additive-only): emissions are total by
+  // construction — they cannot throw. Ids only: never email, never token
+  // material. resetTokenId is the id-key naming per the hygiene doctrine.
+  const observe = (result: PasswordResetIssuance) => {
+    emitAuthEvent({
+      action: 'password-reset-issuance',
+      outcome: 'success',
+      organizationId: input.organizationId,
+      entityId: result.status === 'unavailable' ? null : result.passwordResetTokenId,
+      detail: { issuanceStatus: result.status }
+    });
+  };
   await db.query('savepoint governed_password_reset_issue');
   try {
     const result = await issue();
     await db.query('release savepoint governed_password_reset_issue');
+    observe(result);
     return result;
   } catch (error) {
     await db.query('rollback to savepoint governed_password_reset_issue');
-    if ((error as { code?: string }).code !== '23505') throw error;
+    if ((error as { code?: string }).code !== '23505') {
+      emitAuthEvent({
+        action: 'password-reset-issuance',
+        outcome: 'failure',
+        organizationId: input.organizationId,
+        detail: { errorClass: (error as Error)?.constructor?.name ?? 'unknown' }
+      });
+      throw error;
+    }
     const retry = await issue();
     await db.query('release savepoint governed_password_reset_issue');
+    observe(retry);
     return retry;
   }
 }

@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { emitStorageRetentionCommit } from '@/lib/observability';
 import { createReadStream } from 'node:fs';
 import type { Readable } from 'node:stream';
 import fs from 'fs/promises';
@@ -162,7 +163,17 @@ export async function deleteUncommittedDocumentObject(storageKey: string, expect
 }
 
 export async function commitDocumentObjectRetention(storageKey: string, expectedSha256: string) {
-  return getPrivateObjectStorageBackend().commitObjectRetention(storageKey, expectedSha256);
+  // Observability instrumentation (additive-only): emission is total by
+  // construction — it cannot throw and runs synchronously after the outcome
+  // is determined, so behavior at this site is invariant with or without it.
+  try {
+    const result = await getPrivateObjectStorageBackend().commitObjectRetention(storageKey, expectedSha256);
+    emitStorageRetentionCommit({ storageKey, outcome: 'success' });
+    return result;
+  } catch (error) {
+    emitStorageRetentionCommit({ storageKey, outcome: 'failure', errorClass: (error as Error)?.constructor?.name ?? 'unknown' });
+    throw error;
+  }
 }
 
 export async function hashDocumentObject(storageKey: string) {
