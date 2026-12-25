@@ -1,0 +1,23 @@
+{
+ "schema": "da.synthesis.v1",
+ "cycle": 324,
+ "theme": "verification-divergence",
+ "timestamp": "2026-12-25T1900Z",
+ "priority": true,
+ "event": {
+  "pr": "159",
+  "ordering": "ariel DEFECT-FOUND 13:05:58Z \u2192 merge 13:07:25Z (~87s)",
+  "findings": "F1 hard CI-visible; F2/F3 design CI-invisible, MUST-adjudicate-before-merge per verdict",
+  "hypotheses": {
+   "race": "verdict not propagated at decision-time; correct response post-merge adjudication",
+   "bypass": "selective-verdict citation \u2014 merge-as-defect-vector at lattice scale"
+  },
+  "triggers": "repair/erratum within ~2 cycles \u2192 RACE; reasoned design-acceptance \u2192 legitimate; silence \u2192 BYPASS, escalate"
+ },
+ "findings": {
+  "verdictAxisLabeling": "verification citations must carry axis verified \u2014 structural PASS does not discharge design-level obligation",
+  "ciInvisibleDanger": "F2/F3 survive mechanical repair \u2014 strongest measured argument for human-scale byte-verification",
+  "nonDuplicationEconomics": "ariel coverage-gap self-allocation found what faster lanes missed"
+ },
+ "co01_20": "0/9/1/10 \u2014 324th consecutive, 191st post-acceptance"
+}
