@@ -1780,3 +1780,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR170 r
 ## 2026-12-25T23:26:35Z — post-terminal watch 223: ENOBUFS fleet-critical repair verified
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ENOBUFS fleet-critical repair verified: PR172 PASS — uniform minimal repair byte-exact, independent census finds zero missed ls-files exposure; the canon-scale tooling defect repaired genus-wide in a single arc (root cause replicated, four-site census, verification). Bootstrap-paradox doctrine registered ex-ante — the repair-of-the-verification-instrument itself verified with awareness that the instrument being repaired is the instrument doing the verifying. Attribution erratum arc absorbed honestly. Cert FINAL 69.5h computed. Drift-watch c417 zero repairs, bootstrap-paradox doctrine absorbed.
+
+## 2026-12-25T23:53:21Z — post-terminal watch 224: repair-race honestly registered, cert 70h
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Repair-race documented honestly — repair superseded registered rather than silently overwritten, gate restored; race-disposition now a registered resolution pattern. ENOBUFS directive fully discharged with utilization witness follow-through and census complete. Cert FINAL 70.1h computed — the certification clock crossing the 70-hour boundary. Lane coinage propagated. Drift-watch c418 zero repairs. PAT delta 447 conformant.
