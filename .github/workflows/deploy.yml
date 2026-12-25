@@ -21,6 +21,18 @@ on:
         required: true
         type: choice
         options: [staging, production]
+      promote_digest:
+        description: "staging-witnessed app image digest to promote (sha256:...) — omit to build fresh (staging only)"
+        required: false
+        type: string
+      promote_migration_digest:
+        description: "staging-witnessed migration image digest — required with promote_digest"
+        required: false
+        type: string
+      witness_source_sha:
+        description: "commit the promoted digests were built from — must equal the dispatch commit"
+        required: false
+        type: string
 
 permissions:
   id-token: write # oidc
@@ -62,7 +74,34 @@ jobs:
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
 
+      - name: promotion-mode gate — fail closed before any AWS mutation
+        run: |
+          # PAPER-7 build-once/promote-same-digest semantics:
+          #   BUILD mode (no digest inputs): staging only — production NEVER rebuilds;
+          #     a fresh production build would sever the staging-witness binding.
+          #   PROMOTE mode: all three inputs or none — partial promotion evidence is
+          #     a lineage defect and fails closed. witness_source_sha must equal the
+          #     dispatch commit: the digest's provenance binds to these exact bytes.
+          if [ -n "${{ inputs.promote_digest }}" ]; then
+            if [ -z "${{ inputs.promote_migration_digest }}" ] || [ -z "${{ inputs.witness_source_sha }}" ]; then
+              echo "partial promotion evidence — digest inputs are all-or-nothing; refusing" >&2; exit 1
+            fi
+            if [ "${{ inputs.witness_source_sha }}" != "${{ github.sha }}" ]; then
+              echo "witness source sha differs from dispatch commit — promotion evidence lineage broken; refusing" >&2; exit 1
+            fi
+            echo "promote mode: digest witnesses will be verified against the staging repositories"
+          else
+            if [ "${{ inputs.environment }}" = "production" ]; then
+              echo "production deployment without staging-witnessed digests — build-once violation; refusing. Deploy to staging first, then promote the witnessed digests." >&2; exit 1
+            fi
+            if [ -n "${{ inputs.promote_migration_digest }}" ] || [ -n "${{ inputs.witness_source_sha }}" ]; then
+              echo "partial promotion evidence — digest inputs are all-or-nothing; refusing" >&2; exit 1
+            fi
+            echo "build mode: staging build — the resolved digests ARE the promotion witness; record them for promotion"
+          fi
+
       - name: build and push immutable image
+        if: ${{ inputs.promote_digest == '' }}
         env:
           ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
           IMAGE_TAG: ${{ github.sha }}
@@ -76,6 +115,66 @@ jobs:
           docker build --target migration -t "$ECR_REGISTRY/$ECR_MIGRATION_REPOSITORY:$IMAGE_TAG" .
           docker push "$ECR_REGISTRY/$ECR_MIGRATION_REPOSITORY:$IMAGE_TAG"
 
+
+      - name: promote staging-witnessed digests without rebuilding
+        if: ${{ inputs.promote_digest != '' }}
+        env:
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          # promotion evidence verification, fail-closed at every check:
+          #   1. the app digest must exist in the STAGING repository carrying the
+          #      witness sha tag — proves staged lineage and source binding
+          #   2. same for the migration digest
+          #   3. promotion-copy into the target repository by manifest (never a
+          #      rebuild) when absent — content-addressed copy preserves the digest
+          #   4. the digest in the target repo after copy must equal the input exactly
+          STAGING_APP_REPO="lpos-staging-app"
+          STAGING_MIG_REPO="lpos-staging-migration"
+          TARGET_APP_REPO="lpos-${{ inputs.environment }}-app"
+          TARGET_MIG_REPO="lpos-${{ inputs.environment }}-migration"
+          APP_DIGEST="${{ inputs.promote_digest }}"
+          MIG_DIGEST="${{ inputs.promote_migration_digest }}"
+          WITNESS_SHA="${{ inputs.witness_source_sha }}"
+
+          verify_staging_witness() {
+            local repo="$1" digest="$2" label="$3"
+            local tagged
+            tagged=$(aws ecr describe-images --repository-name "$repo" --image-ids imageTag="$WITNESS_SHA" --query 'imageDetails[0].imageDigest' --output text 2>/dev/null || echo None)
+            if [ "$tagged" != "$digest" ]; then
+              echo "$label staging witness verification failed: $repo:$WITNESS_SHA resolves to $tagged, not $digest — the digest was not staged from this commit; refusing promotion" >&2
+              exit 1
+            fi
+            echo "$label staging witness verified: $repo digest $digest carries source tag $WITNESS_SHA"
+          }
+          verify_staging_witness "$STAGING_APP_REPO" "$APP_DIGEST" "app"
+          verify_staging_witness "$STAGING_MIG_REPO" "$MIG_DIGEST" "migration"
+
+          promote_copy() {
+            local src_repo="$1" dst_repo="$2" digest="$3" label="$4"
+            local existing
+            existing=$(aws ecr describe-images --repository-name "$dst_repo" --image-ids imageDigest="$digest" --query 'imageDetails[0].imageDigest' --output text 2>/dev/null || echo None)
+            if [ "$existing" = "$digest" ]; then
+              echo "$label digest already present in $dst_repo — copy unnecessary"
+            else
+              echo "$label promotion-copying $digest from $src_repo into $dst_repo by manifest — never a rebuild"
+              local manifest
+              manifest=$(aws ecr batch-get-image --repository-name "$src_repo" --image-ids imageDigest="$digest" --query 'images[0].imageManifest' --output text)
+              if [ -z "$manifest" ] || [ "$manifest" = "None" ]; then
+                echo "$label manifest retrieval failed from $src_repo — refusing promotion" >&2; exit 1
+              fi
+              aws ecr put-image --repository-name "$dst_repo" --image-tag "$WITNESS_SHA" --image-manifest "$manifest" >/dev/null
+              local copied
+              copied=$(aws ecr describe-images --repository-name "$dst_repo" --image-ids imageTag="$WITNESS_SHA" --query 'imageDetails[0].imageDigest' --output text 2>/dev/null || echo None)
+              if [ "$copied" != "$digest" ]; then
+                echo "$label promotion-copy digest mismatch: copied digest $copied != witnessed digest $digest — promotion evidence broken; refusing" >&2
+                exit 1
+              fi
+              echo "$label promotion-copy verified: $dst_repo now carries exactly $digest"
+            fi
+          }
+          promote_copy "$STAGING_APP_REPO" "$TARGET_APP_REPO" "$APP_DIGEST" "app"
+          promote_copy "$STAGING_MIG_REPO" "$TARGET_MIG_REPO" "$MIG_DIGEST" "migration"
+
       - name: resolve digest-pinned image reference
         id: digest
         env:
@@ -83,14 +182,21 @@ jobs:
           IMAGE_TAG: ${{ github.sha }}
         run: |
           # the deployment act consumes digest-pinned references only — never the
-          # mutable tag, even though the tag is sha-shaped. the digest is the
-          # registry-attested immutable identity of the bytes just pushed.
+          # mutable tag, even though the tag is sha-shaped. in build mode the digest
+          # is the registry-attested identity of the bytes just pushed; in promote
+          # mode it is the staging-witnessed input digest, already verified present
+          # in the target repository by the promotion step.
           ECR_REPOSITORY="lpos-${{ inputs.environment }}-app"
-          DIGEST=$(aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids imageTag="$IMAGE_TAG" --query 'imageDetails[0].imageDigest' --output text)
+          if [ -n "${{ inputs.promote_digest }}" ]; then
+            DIGEST="${{ inputs.promote_digest }}"
+          else
+            DIGEST=$(aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids imageTag="$IMAGE_TAG" --query 'imageDetails[0].imageDigest' --output text)
+          fi
           if [ -z "$DIGEST" ] || [ "$DIGEST" = "None" ]; then
             echo "digest resolution failed for $ECR_REPOSITORY:$IMAGE_TAG — refusing deployment" >&2
             exit 1
           fi
+          case "$DIGEST" in sha256:*) ;; *) echo "digest shape invalid — refusing" >&2; exit 1;; esac
           echo "reference=$ECR_REGISTRY/$ECR_REPOSITORY@$DIGEST" >> "$GITHUB_OUTPUT"
           echo "deploying immutable reference: $ECR_REGISTRY/$ECR_REPOSITORY@$DIGEST"
 

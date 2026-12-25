@@ -490,3 +490,47 @@ name_prefix/environment/ layering; negative-fixture nonconforming root present
 (machine-asserted witness, not just positive shape); all .tf files valid UTF-8
 (scanned per strengthened criteria). Twentieth merge of the wave.
 Round-3 scoreboard: 2 of 5 merged.
+
+## 2026-12-25 ~08:35 PT — PR162 failure discrimination note (for the lane's diagnosis)
+
+CTO log-level discrimination: the users-table RLS violations in PR162's validate
+log are canon-inherited noise — identical count (4) in green PR164's validate.
+The controlling failure is the release-candidate audit: PR162 = 28 pass/16
+warnings/1 failure vs green PR164 = 37 pass/8 warnings/0 failures. The depressed
+pass count suggests arrangement incompleteness or stale-canon base rather than
+a product defect in the harness bytes themselves — a canon-merge into the branch
+may be the first cheap experiment. Lane owns the diagnosis; this note only
+saves the noise-discrimination step.
+
+## 2026-12-25 ~08:20 PT — PR165 merged — round-3 PAPER-7 (build-once/digest promotion)
+
+Full gate cleared at exact head 88109274c: validate + docker-build green;
+byte-verification pre-registered (production NEVER rebuilds — promotes the
+staging-witnessed digest only, with commit-provenance binding: the promoted
+digest must have been built from the exact dispatch commit; mutable tags
+eliminated from the promotion path). Twenty-first merge of the wave.
+Round-3 scoreboard: 3 of 5 merged.
+
+## 2026-12-25 ~08:20 PT — PR162 gate HOLD despite validate green (doctrine note)
+
+Validate went green at head f85bec22e, but independent verification carries a
+mutation-PROVEN DEFECT-FOUND (cross-site existential-cover vacuity in the
+ordering pin). Gate doctrine: validate-green-at-exact-head is necessary, not
+sufficient — a live unrefuted verification defect is independently blocking.
+The repair head will invalidate this validate regardless. Registered so the
+hold is principled rather than implicit: merging now would transit a
+known-vacuous pin — the exact defect-transit pattern the gate exists to prevent.
+
+## 2026-12-25 ~09:05 PT — PR162 merged — round-3 PAPER-27 closure (storage validation harness)
+
+Full gate cleared at exact head 563170d04: validate + docker-build green at the
+vacuity-repaired head. Byte-verification in three parts: base harness (test-only
+machine-pins, strict assertions), env-stubbing repair (proper vi.stubEnv, no
+weakening), and the vacuity repair (pin inverted from existential cover to
+universal-negative interval exclusion — the first insert after write must be
+post-commit; mutation reordering now fails the pin). Independent verification
+closure: mutation-proven red on the mutant, green on the clean tree — the
+bidirectional closure standard. The arc ran full-spectrum: shape-verification
+PASS → independent mutation-reasoning DEFECT-FOUND → principled HOLD despite
+green CI → lane repair → closure → merge. Twenty-second merge of the wave.
+Round-3 scoreboard: 4 of 5 merged; PAPER-5 audit-consumption PR pending.
