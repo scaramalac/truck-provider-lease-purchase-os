@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-25T19:06:16.122Z)
+# SWARM BOT early warnings — current (2026-12-25T19:11:03.685Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **20**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **20**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-25T18:45:08.000Z |
-| critical | noe | dead | 13h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-25T18:45:01.000Z |
-| critical | pluto | dead | 13h 37m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| warning | rob | idle | 24m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T18:41:53.000Z |
-| critical | security-reviewer | dead | 13h 37m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 26h 48m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-25T18:49:09.000Z |
+| critical | noe | dead | 13h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 13h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 13h 42m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 26h 53m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 4eb4998 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
