@@ -238,3 +238,9 @@ Three gates adjudicated and merged in sequence; zero file overlap across the thr
 **Series-level verdict: retention-first ordering is now integration law at all five commit points** — documents.ts (PR147), escrow.ts (PR148+150), legal-workflow.ts (PR149), generation.ts (PR151), datatruck-import.ts (PR153). A crash anywhere can never leave a committed-reference-but-unretained object; retained orphans are adjudicated-benign. The R5-1 activation boundary adjudication is fully discharged. Six merges landed today.
 
 Remaining open: PR145 compliance payload (fixture modernization cascade — the last substantive repair before merge).
+
+---
+
+## PR145 progress observation (2026-12-24 ~18:25 PT)
+
+Head c9e9bf28d: validate failure narrowed from the 23-failure SEC-3 cascade to **3 e2e failures** — contractor-portal agreement percent-overflow, legal-documents package-archive, legal-signing synthetic signature flow. The fixture modernization has substantially cleared; remaining failures are e2e-surface and lane-owned. docker-build green. Merge protocol stays armed; adjudication on green at exact head.
