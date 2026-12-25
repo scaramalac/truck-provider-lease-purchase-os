@@ -1,14 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-25T08:26:02.812Z)
+# SWARM BOT early warnings — current (2026-12-25T08:31:11.803Z)
 
 Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 2h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-25T08:04:09.000Z |
-| critical | pluto | dead | 2h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 2h 57m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 16h 2m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| critical | noe | dead | 3h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 3h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 3h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-25T08:11:09.000Z |
+| critical | transport-primary | dead | 16h 7m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** a82363b landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): drift-watch sweep cycle 381 — payload citation-drift repair, 26 pins re-pinned

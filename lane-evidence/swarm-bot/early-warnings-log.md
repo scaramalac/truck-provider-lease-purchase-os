@@ -2283,3 +2283,7 @@
 
 ## 2026-12-25T08:26:02.812Z
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T08:04:09.000Z; assignment: unknown
+
+## 2026-12-25T08:31:11.803Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-25T08:11:09.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
