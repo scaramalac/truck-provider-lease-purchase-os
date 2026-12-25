@@ -1,19 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-25T21:31:06.958Z)
+# SWARM BOT early warnings — current (2026-12-25T21:36:04.811Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **21**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **21**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-25T21:09:26.000Z |
-| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-25T21:09:37.000Z |
-| warning | cto | idle | 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-25T21:03:40.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-25T21:10:12.000Z |
-| critical | noe | dead | 16h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 16h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-25T21:09:24.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T21:10:44.000Z |
-| critical | security-reviewer | dead | 16h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 29h 13m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-25T21:14:20.000Z |
+| warning | anomaly-watcher | idle | 24m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-25T21:11:18.000Z |
+| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-25T21:13:06.000Z |
+| warning | cto | idle | 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-25T21:03:40.000Z |
+| critical | noe | dead | 16h 7m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| warning | pablo | idle | 23m | repeated-petalite | — | 2026-12-25T21:12:45.000Z |
+| critical | pluto | dead | 16h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 16h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 29h 18m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** e32c1c2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #171 — ingestion reconciliation: independent control-total recomputation + divergence detection (round-5)
