@@ -2505,3 +2505,8 @@
 
 ## 2026-12-25T12:46:02.659Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T12:51:02.624Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-25T12:29:32.000Z; assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-25T12:29:38.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-25T12:29:42.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
