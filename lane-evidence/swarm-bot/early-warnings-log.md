@@ -2998,3 +2998,15 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T19:30:49.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-25T19:30:04.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-25T19:56:03.137Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T19:35:36.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-25T19:35:23.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 24m, last activity 2026-12-25T19:31:59.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-25T19:33:25.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
