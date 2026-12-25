@@ -2558,3 +2558,7 @@
 
 ## 2026-12-25T13:46:01.759Z
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T13:25:13.000Z; assignment: CI-truth corroboration
+
+## 2026-12-25T13:51:01.692Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-25T13:28:28.000Z; assignment: unknown
