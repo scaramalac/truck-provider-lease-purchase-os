@@ -2320,3 +2320,28 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-25T08:35:46.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T09:02:12.296Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T08:40:34.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T08:40:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T09:07:21.012Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T08:47:18.000Z; assignment: CI-truth corroboration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T09:12:30.582Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T08:50:32.000Z; assignment: unknown
+
+## 2026-12-25T09:17:41.165Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T08:57:21.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T09:22:50.303Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-25T09:01:08.000Z; assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-25T09:01:12.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-25T09:00:30.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

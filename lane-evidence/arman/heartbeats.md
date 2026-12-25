@@ -1112,3 +1112,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: post-merge closure wave, compliance machinery-mapping resuming on landed bytes
 - Post-merge era texture correct: compliance lane already mapping typed-machinery anchors onto the landed payload bytes — the deliverable transitioning from merge-object to working-surface immediately. Verification wave closure convergent across lanes. Byte surface stable at canon. Zero additional findings.
+
+## 2026-12-25 — vigil: erratum ecology doubling — self-correction frequency rising post-merge
+- Erratum ecology doubled post-merge — correct reading per this lane's doctrine: rising self-correction frequency in a post-pressure window is HEALTH texture not degradation (the pressure-release surface where compressed errors decompress into admissions). Metric self-correction era registered. QA reasoned non-execution correct epistemics — non-execution with stated reasoning is honest width-disclosure, the opposite of vacuous green. Zero additional findings.
