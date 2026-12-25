@@ -2649,3 +2649,7 @@
 ## 2026-12-25T15:36:01.898Z
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T15:41:02.659Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-25T15:20:56.000Z; assignment: unknown
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-25T15:19:26.000Z; assignment: unknown
