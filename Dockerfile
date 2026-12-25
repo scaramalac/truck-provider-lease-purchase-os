@@ -1,11 +1,18 @@
 # Lease-Purchase OS — production image
 # Multi-stage: deps -> build -> runtime. Immutable, stateless, non-root.
-FROM node:20-alpine AS deps
+# PAPER-7: base images are pinned by immutable manifest-list digest (multi-arch
+# index, cross-verified against two independent registry sources at pin time).
+# CONTROLLED UPDATE PROCEDURE: bumping the base image means (1) resolve the new
+# tag digest from the registry, (2) cross-verify the identical digest through a
+# second independent source, (3) update all four pins in one commit with the
+# digest value in the commit message, (4) never pin fewer than all stages --
+# partial pinning reopens the substitution window it exists to close.
+FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS deps
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev --ignore-scripts
 
-FROM node:20-alpine AS build
+FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS build
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --ignore-scripts
@@ -28,7 +35,7 @@ RUN npm run build
 # production pattern: one-off ECS task (not the service) runs this image with the
 # migration_owner credentials; migrations never execute inside the serving container,
 # never at container startup, never from CI runners outside the VPC.
-FROM node:20-alpine AS migration
+FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS migration
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
 RUN addgroup -S app && adduser -S app -G app
@@ -43,7 +50,7 @@ USER app
 # MIGRATION_DATABASE_URL (migration_owner role) — never the runtime credential
 CMD ["node", "--import", "tsx", "scripts/migrate.ts"]
 
-FROM node:20-alpine AS runtime
+FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000
 RUN addgroup -S app && adduser -S app -G app
