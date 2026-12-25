@@ -2075,3 +2075,7 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-25T04:58:41.000Z; assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T05:24:42.635Z
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-25T05:02:38.000Z; assignment: Merge-train regression watch
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
