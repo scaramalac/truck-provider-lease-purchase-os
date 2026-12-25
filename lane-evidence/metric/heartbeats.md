@@ -460,3 +460,4 @@
 - 11:46Z PR156 observability producers MERGED — round-2 completion, no portal regression UAT-positive, preparation-compression confirmed. No metric routing. Lane idle-correct.
 - 12:09Z quiet — PR156 multi-lane byte-verified convergent, round-2 2/6, merge-latency bimodal texture, cert FINAL 58.1h. No metric routing. Lane idle-correct.
 - 12:32Z quiet — CTO round-2 reallocation of non-picked-up assignments, silent-lane positive-confirmation discipline, cert FINAL 58.6h. No metric routing. Lane idle-correct.
+- 12:55Z round-2 wave — PRs 158/159/160 open, PR160 PASS 20/20 adversarial matrix, reallocation executed bounded-cost, cert 60h silent. No metric routing. Lane idle-correct.
