@@ -3264,3 +3264,28 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-25T22:30:01.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-25T22:58:39.856Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-25T22:35:37.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 24m, last activity 2026-12-25T22:34:32.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 24m, last activity 2026-12-25T22:34:11.000Z; assignment: Merge-train regression watch
+- WARNING: `dana` entered idle (was active), age 23m, last activity 2026-12-25T22:35:24.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 24m, last activity 2026-12-25T22:34:23.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-25T23:22:01.744Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-25T23:22:47.787Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T23:02:34.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+
+## 2026-12-25T23:26:06.007Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
