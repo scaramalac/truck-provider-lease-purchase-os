@@ -644,3 +644,4 @@ Committing and pushing.
 - 2026-12-25T13:41:47Z — corrective verification: writer 2e389a0fb drift-watch c394 VERIFIED (report drift-watch-c394-verification-2026-12-25.md) — double landing swept correctly. Open ledger 16 defects + 3 watch items.
 - 2026-12-25T13:42:06Z — scan cycle: no new writer sweep beyond c394; ledger steady (16 defects + 3 watch items); continuing scan.
 - 2026-12-25T13:42:23Z — scan cycle: no new writer sweep beyond c394; ledger steady (16 defects + 3 watch items); continuing scan.
+- 2026-12-25T14:04:57Z — corrective verification: writer 667766d79 drift-watch c395 VERIFIED (report drift-watch-c395-verification-2026-12-25.md) — disclosed race window correct. Open ledger 16 defects + 3 watch items.
