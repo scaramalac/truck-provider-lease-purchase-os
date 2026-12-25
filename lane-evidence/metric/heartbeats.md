@@ -428,3 +428,9 @@
 - 22:28Z quiet — lazy-port rootcause measured 10.2s repair PR152, scan-miss correction escrow compensation, pre-registration consumed cross-lane. No metric routing. Lane idle-correct.
 - 22:53Z quiet — PR150 merged, escrow compensation fold byte-verified canonical shape restored, ex-ante discipline spreading, cert FINAL 44.9h. No metric routing. Lane idle-correct.
 - 23:20Z quiet — series implementation complete all three PRs green, shape-strictness closed both directions, cert FINAL 45.4h. No metric routing. Lane idle-correct.
+- 23:45Z R5-1 series COMPLETE 5/5 merged byte-verified coverage-exact — retasking directive fully discharged, posture returns to G1 canon watch, cert FINAL 46.0h. No metric routing. Lane idle-correct.
+- 00:08Z quiet post-series — advisory conditions discharged, findings-inventory growth measured. No metric routing. Lane idle-correct.
+- 00:37Z quiet — positive-proof standard census, null hypothesis survives fixture-modernization disjoint families byte-confirmed. No metric routing. Lane idle-correct.
+- 01:05Z quiet — report-input v1.3 delta consolidation window, correction ecology standard, qa cycle-50 milestone. No metric routing. Lane idle-correct.
+- 01:38Z quiet — attention-as-verified-surface doctrine, PR145 red-at-head fixture modernization pending. No metric routing. Lane idle-correct.
+- 02:03Z quiet — ex-ante ladder complete, owner-bandwidth two-channel starvation measured, cert ~48h. No metric routing. Lane idle-correct.
