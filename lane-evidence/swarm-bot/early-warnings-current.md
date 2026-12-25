@@ -1,16 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-25T16:16:03.128Z)
+# SWARM BOT early warnings — current (2026-12-25T16:21:02.010Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **19**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-25T15:55:06.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-25T15:55:10.000Z |
-| critical | noe | dead | 10h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-25T15:54:31.000Z |
-| critical | pluto | dead | 10h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 10h 47m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 23h 52m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T16:00:21.000Z |
+| critical | noe | dead | 10h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 10h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 10h 52m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-25T16:00:46.000Z |
+| critical | transport-primary | dead | 23h 57m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 92e12b8 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent

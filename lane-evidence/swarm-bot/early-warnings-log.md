@@ -2704,3 +2704,10 @@
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-25T15:55:06.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-25T15:55:10.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T15:54:31.000Z; assignment: unknown
+
+## 2026-12-25T16:21:02.010Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T16:00:21.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-25T16:00:46.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
