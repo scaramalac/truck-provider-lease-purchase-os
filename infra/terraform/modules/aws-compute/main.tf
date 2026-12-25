@@ -275,7 +275,11 @@ resource "aws_ecs_service" "app" {
 # R-D1-1 repair: the migration task gets its OWN execution role. sharing the app
 # execution role would put the migration_owner credential inside the app role's
 # secret scope — breaking at IAM level the credential isolation the migration path
-# exists to enforce. this role's secret scope is exactly one secret, forever.
+# exists to enforce. The isolation invariant is directional: migration_owner never
+# enters the app plane. Actor-lane runtime credentials are admitted here (only) because
+# the controlled provisioning and runtime-privilege verification procedures execute in
+# this plane and must connect as each lane — least-privilege identities inside the
+# more-controlled plane, never the reverse.
 resource "aws_iam_role" "migration_execution" {
   name               = "${var.name_prefix}-migration-execution"
   assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
@@ -295,7 +299,13 @@ resource "aws_iam_role_policy" "migration_execution_secrets" {
     Statement = [{
       Effect   = "Allow"
       Action   = ["secretsmanager:GetSecretValue"]
-      Resource = [var.migration_secret_arn]
+      # migration owner credential plus the actor-lane runtime credentials the
+      # provisioning/privilege-verification procedures connect as. The isolation
+      # control this role exists for is directional and unchanged: the migration_owner
+      # credential never enters the APP plane's secret scope. Lane credentials here
+      # are least-privilege runtime roles inside the more-controlled plane, not the
+      # reverse — no custody weakening.
+      Resource = concat([var.migration_secret_arn], values(var.migration_lane_secret_bindings))
     }]
   })
 }
@@ -328,9 +338,14 @@ resource "aws_ecs_task_definition" "migration" {
       { name = "NODE_ENV", value = "production" },
       { name = "APP_ENV", value = var.environment }
     ]
-    # migration_owner credentials ONLY — never the runtime credential. the Dockerfile
-    # migration stage default entrypoint is the controlled migration runner.
-    secrets = [{ name = "MIGRATION_DATABASE_URL", valueFrom = var.migration_secret_arn }]
+    # migration_owner credentials plus the actor-lane credentials needed by the
+    # controlled provisioning/privilege-verification procedures — never the app-runtime
+    # serving credential. the Dockerfile migration stage default entrypoint is the
+    # controlled migration runner.
+    secrets = concat(
+      [{ name = "MIGRATION_DATABASE_URL", valueFrom = var.migration_secret_arn }],
+      [for env_name, arn in var.migration_lane_secret_bindings : { name = env_name, valueFrom = arn }]
+    )
     logConfiguration = {
       logDriver = "awslogs"
       options = {

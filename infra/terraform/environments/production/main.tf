@@ -70,13 +70,27 @@ module "compute" {
   migration_secret_arn = module.security.db_migration_secret_arn
   secrets_arns         = module.security.all_secret_arns
   certificate_arn      = "" # wired after ACM validation — dns rows documented in owner checklist
-  # honest current inventory: primary runtime + auth signing.
-  # per-role lane bindings (management/contractor/system/anonymous database roles)
-  # are added when the noe WS4 rotation procedure provisions the per-role credentials —
-  # binding them before the roles exist would be decorative wiring.
+  # actor-lane database credential custody: the four runtime lanes are bound into the
+  # serving container from governed shells. Shells are provisioned through the controlled
+  # rotation procedure BEFORE first service deployment per
+  # docs/PHASE13_ACTOR_LANE_CREDENTIAL_CUSTODY.md — unfilled shells are an intentional
+  # fail-closed deployment gate, not a wiring defect.
   secret_env_bindings = {
-    DATABASE_URL = module.security.db_app_runtime_secret_arn
-    AUTH_SECRET  = module.security.session_signing_secret_arn
+    DATABASE_URL           = module.security.db_app_runtime_secret_arn
+    AUTH_SECRET            = module.security.session_signing_secret_arn
+    DATABASE_URL_MANAGEMENT = module.security.db_runtime_management_secret_arn
+    DATABASE_URL_CONTRACTOR = module.security.db_runtime_contractor_secret_arn
+    DATABASE_URL_ANONYMOUS  = module.security.db_runtime_anonymous_secret_arn
+    DATABASE_URL_SYSTEM     = module.security.db_runtime_system_secret_arn
+  }
+  # the controlled migration/provisioning plane connects as each lane to verify
+  # least-privilege conformance — lane credentials in the migration task, never the
+  # app-runtime serving credential.
+  migration_lane_secret_bindings = {
+    DATABASE_URL_MANAGEMENT = module.security.db_runtime_management_secret_arn
+    DATABASE_URL_CONTRACTOR = module.security.db_runtime_contractor_secret_arn
+    DATABASE_URL_ANONYMOUS  = module.security.db_runtime_anonymous_secret_arn
+    DATABASE_URL_SYSTEM     = module.security.db_runtime_system_secret_arn
   }
 }
 

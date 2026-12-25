@@ -311,3 +311,81 @@ Round-2 reallocated assignment 3 (software-factory, picked up within one cycle o
 All three remaining reallocated assignments opened within the same hour: PR158 actor-lane credential custody (product-engineer — pickup confirmed by delivery), PR159 backup-custody separation design (software-factory), PR160 staging access/noindex (product-engineer). docker-build green at all three heads; validate in progress.
 
 PR158 byte-verification PASS (pre-CI-completion, structural): KMS-encrypted Secrets Manager shells per actor lane (management/contractor/anonymous/system) with controlled-rotation descriptions; all four DATABASE_URL_* bindings wired in both runtime secret bindings and migration-lane bindings; zero plaintext in diff. Exactly the assignment shape — shells + injection wiring only, no real credentials. Full byte-verification of 159/160 follows validate completion; gate per PR remains green-at-exact-head plus independent verification.
+
+## 2026-12-25 ~05:55 PT — PR158 merged (752bdb22a5) — round-2 reallocated assignment 1 (actor-lane credential custody)
+
+Validate green at exact head c8e9be7e9 + structural byte-verification PASS (previously
+registered: KMS-encrypted Secrets Manager shells per actor lane, all four DATABASE_URL_*
+bindings wired in both runtime secret bindings and migration-lane bindings, zero plaintext).
+Merge-tree against canon clean. Fourteenth merge of the wave.
+
+## 2026-12-25 ~05:57 PT — PR159 merged (aec2b914e4) — round-2 reallocated assignment 4 (backup-custody separation)
+
+Validate green at exact head 4b2a9a508 + structural byte-verification PASS: the deliverable
+is machine-asserted custody invariants — terraform module aws-backup-custody with variable
+validations plus validation-root check block; monthly recovery points >= 365 days in custody
+vault; S3 cross-region replication shape honestly marked as activating at provisioning
+(provisioning-gated residue, exactly as assigned). Merge-tree clean post-158. Fifteenth
+merge of the wave.
+
+Round-2 scoreboard: 4 of 6 assignments discharged (155, 156, 158, 159). Remaining in flight:
+PR157 migration-currency witness (lane repair cycle — docker-build red at head) and
+PR160 staging access/noindex (validate failure — lane owns diagnosis; independent adversarial
+matrix passes but CI-at-exact-head controls).
+
+## 2026-12-25 ~06:30 PT — PR157 repair cycle: byte-verification PASS at head e195230e5 (pre-validate)
+
+docker-build repaired green at the new head. Byte-verification of the payload:
+exact-match semantics implemented via the EXISTING compareMigrationManifestEntries
+primitive (no duplicate comparison ledger — CO21-A conformant); all three drift
+species fail-closed (database-behind, database-ahead/divergent, hash-mismatch);
+startup witness wired in instrumentation.ts failing closed before service
+registration, including no-credential scan failure never silent; cryptographic
+signing honestly registered as provisioning-gated residue, not pretended. Gate
+now pends validate green at exact head.
+
+## 2026-12-25 ~06:50 PT — DEFECT-TRANSIT adjudication: PR159 merged with terraform-validate-breaking bytes (honest accounting)
+
+THE DEFECT (verified personally): module aws-backup-custody declares
+custody_region_differs and custody_keys_separated as required variables with no
+defaults; the validation-root call site omits both. terraform validate on the
+validation environment fails on canon at merge commit aec2b914e4. Additionally
+the module file carried non-UTF8 em-dash bytes (binary-file signature).
+
+ROOT CAUSES, honestly apportioned:
+1. Implementation defect — lane shipped a module/call-site arity mismatch
+   (software-factory; self-acknowledged in its repair-cycle filing).
+2. CTO verification coverage gap — my byte-verification checked invariant
+   SEMANTICS (machine-asserted custody separation present) but not module
+   interface ARITY (required vars vs call-site args). The defect class was
+   mechanical and cheaply checkable; my check did not include it. My part, owned.
+3. Merge raced in-flight independent verification — ariel's verification flagged
+   DEFECT-FOUND pre-merge; the merge proceeded on my gate criteria (CI green +
+   my byte-verification) without a window for fleet verification results. The
+   ex-ante machinery worked up to the merge event and failed AT it.
+4. CI coverage hole — the validate job does not exercise terraform validate on
+   the validation environment, so CI-green-at-exact-head was satisfied while
+   the terraform surface was red. Infra-only PRs exercise less CI surface.
+
+WHAT THIS WAS NOT: not a bypass of registered gate criteria (they were met as
+registered); not a weakening of assertions. It was a coverage gap plus a race —
+both repaired below.
+
+REPAIRS:
+1. Payload repair: PR161 open — verified personally as a strict STRENGTHENING:
+   caller-attested booleans (launderable by unconditional true) replaced with
+   direct cross-variable comparisons (custody_region != primary_region,
+   custody_account_id != primary_account_id) machine-checked from actual inputs;
+   terraform >= 1.9 pinned in the validation root; non-UTF8 bytes removed. The
+   invariant is now NON-LAUNDERABLE — strictly stronger than the pre-merge shape.
+   Gate: validate green at exact head + this byte-verification (done) + merge.
+2. Gate-criteria strengthening, effective immediately and pre-registered for all
+   subsequent terraform-touching PRs: byte-verification must include module
+   interface arity (every required module variable satisfied at every call site)
+   AND non-UTF8 byte scan of infra files. Both are cheap mechanical checks.
+3. Merge-window discipline: where independent verification is known in flight,
+   the merge waits for its result or an explicit timeout registration. CI
+   coverage of terraform validate is registered as a lane-assignable repair.
+
+Red-baseline exposure window: aec2b914e4..PR161-merge. No terraform-touching
+PR may merge inside the window other than the repair itself.
