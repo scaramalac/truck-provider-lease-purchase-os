@@ -1,4 +1,5 @@
 import './load-env';
+import { assertDeploymentIdentityWitness } from '@/lib/deployment-identity';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,6 +9,8 @@ import { canonicalizeMigrationSql } from '@/lib/migration-manifest';
 import { requireMigrationDatabaseUrl } from './migration-database-url';
 
 export { requireMigrationDatabaseUrl } from './migration-database-url';
+
+assertDeploymentIdentityWitness(process.env);
 
 const defaultMigrationDir = path.resolve(process.cwd(), 'db/migrations');
 const canonicalMigrationPattern = /^(\d{4,})_[a-z0-9_]+\.sql$/;

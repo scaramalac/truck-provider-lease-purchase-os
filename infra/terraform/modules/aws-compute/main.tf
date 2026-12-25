@@ -225,7 +225,7 @@ resource "aws_ecs_task_definition" "app" {
     environment = [
       { name = "NODE_ENV", value = "production" },
       { name = "PORT", value = tostring(var.app_port) },
-      { name = "ENVIRONMENT", value = var.environment }
+      { name = "APP_ENV", value = var.environment }
     ]
     secrets = [for env_name, arn in var.secret_env_bindings : { name = env_name, valueFrom = arn }]
     logConfiguration = {
@@ -326,7 +326,7 @@ resource "aws_ecs_task_definition" "migration" {
     essential = true
     environment = [
       { name = "NODE_ENV", value = "production" },
-      { name = "ENVIRONMENT", value = var.environment }
+      { name = "APP_ENV", value = var.environment }
     ]
     # migration_owner credentials ONLY — never the runtime credential. the Dockerfile
     # migration stage default entrypoint is the controlled migration runner.
