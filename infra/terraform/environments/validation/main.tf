@@ -96,6 +96,50 @@ module "monitoring" {
   log_group_name   = module.compute.log_group_name
 }
 
+# Backup-custody separation validation instance (round-2 assignment 4): synthetic
+# custody-plane values prove the module shape validates, and the check block
+# machine-asserts every custody invariant readable in the outputs. The variable
+# validations inside the module make false inputs impossible — the check is the
+# second, independent layer: tampering with the wiring rather than the inputs
+# surfaces here.
+module "backup_custody" {
+  source                       = "../../modules/aws-backup-custody"
+  name_prefix                  = "validate"
+  environment                  = "validation"
+  primary_region               = "us-east-1"
+  custody_region               = "us-west-2"
+  primary_account_id           = "111111111111"
+  custody_account_id           = "222222222222"
+  source_db_instance_arn       = "arn:aws:rds:us-east-1:111111111111:db:validate-postgres"
+  source_documents_bucket_arn  = module.storage.documents_bucket_arn
+  custody_vault_kms_key_arn    = "arn:aws:kms:us-west-2:222222222222:key/00000000-0000-0000-0000-000000000001"
+  custody_documents_kms_key_arn = "arn:aws:kms:us-west-2:222222222222:key/00000000-0000-0000-0000-000000000002"
+  primary_data_kms_key_arn     = module.security.data_key_arn
+}
+
+check "custody_separation_invariants" {
+  assert {
+    condition     = module.backup_custody.custody_invariants.account_separated == true
+    error_message = "custody invariant unreadable-or-false: account separation"
+  }
+  assert {
+    condition     = module.backup_custody.custody_invariants.region_separated == true
+    error_message = "custody invariant unreadable-or-false: region separation"
+  }
+  assert {
+    condition     = module.backup_custody.custody_invariants.key_plane_separated == true
+    error_message = "custody invariant unreadable-or-false: key-plane separation"
+  }
+  assert {
+    condition     = module.backup_custody.custody_invariants.monthly_retention >= 365
+    error_message = "custody invariant unreadable-or-false: monthly recovery retention 12 months"
+  }
+  assert {
+    condition     = module.backup_custody.custody_invariants.pit_minimum >= 35
+    error_message = "custody invariant unreadable-or-false: PIT minimum 35 days"
+  }
+}
+
 module "budgets" {
   source      = "../../modules/aws-budgets"
   name_prefix = "validate"
