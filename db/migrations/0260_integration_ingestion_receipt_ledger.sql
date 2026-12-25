@@ -43,7 +43,9 @@ create trigger integration_ingestion_receipts_append_only
 
 insert into runtime_table_privilege_policy(table_name, actor_class, privilege_mode, rationale, migration_version) values
   ('integration_ingestion_receipts', 'system', 'append_only', 'adapter extraction receipts are immutable evidence — idempotent re-import and reconciliation depend on receipt integrity', '0260'),
-  ('integration_ingestion_receipts', 'management', 'append_only', 'management-lane adapter executions record through the same immutable receipt plane', '0260');
+  ('integration_ingestion_receipts', 'management', 'append_only', 'management-lane adapter executions record through the same immutable receipt plane', '0260'),
+  ('integration_ingestion_receipts', 'contractor', 'read_only', 'receipt visibility is a read ceiling only — tenant isolation binds in the RLS policy; no contractor write path exists', '0260'),
+  ('integration_ingestion_receipts', 'anonymous', 'read_only', 'receipt visibility is a read ceiling only — tenant isolation binds in the RLS policy; no anonymous write path exists', '0260');
 
 alter table integration_ingestion_receipts enable row level security;
 alter table integration_ingestion_receipts force row level security;
