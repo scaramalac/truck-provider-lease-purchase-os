@@ -255,3 +255,51 @@ describe('observability producers — secret-access and audit-consumption emissi
     expect(() => emitAuditConsumptionEvent({ action: 'cadence-validation-run', outcome: 'success' }, sink)).not.toThrow();
   });
 });
+
+describe('ground-truth anchoring — partially-anchored attestation (ariel upgrade direction)', () => {
+  const HOUR = 60 * 60 * 1000;
+  const DAY = 24 * HOUR;
+  const base = 1_800_000_000_000;
+
+  function anchored(chain: { count: number; events: number }[]): { attestations: ReviewAttestation[]; truth: Record<string, number> } {
+    const attestations = chain.map((c, i) => ({
+      reviewerId: 'reviewer-1',
+      windowStartMs: base + i * DAY,
+      windowEndMs: base + (i + 1) * DAY,
+      reviewedAtMs: base + (i + 1) * DAY + HOUR,
+      eventsReviewed: c.events,
+      unexpectedFindings: 0
+    }));
+    const truth: Record<string, number> = {};
+    chain.forEach((c, i) => {
+      truth[String(base + (i + 1) * DAY)] = c.count;
+    });
+    return { attestations, truth };
+  }
+
+  it('anchored counts matching machine-computed truth pass cleanly', () => {
+    const { attestations, truth } = anchored([{ count: 10, events: 10 }, { count: 4, events: 4 }]);
+    expect(validateReviewAttestations(attestations, undefined, undefined, truth)).toEqual([]);
+    expect(consumptionWitnessPasses(attestations, truth)).toBe(true);
+  });
+
+  it('count departure from machine truth is ground-truth-mismatch — fabrication cost raised at the anchored point', () => {
+    const { attestations, truth } = anchored([{ count: 10, events: 999 }]);
+    const violations = validateReviewAttestations(attestations, undefined, undefined, truth);
+    expect(violations.some((v) => v.kind === 'ground-truth-mismatch')).toBe(true);
+    expect(consumptionWitnessPasses(attestations, truth)).toBe(false);
+  });
+
+  it('anchoring is optional — absence of truth data preserves the unanchored semantics exactly', () => {
+    const { attestations } = anchored([{ count: 10, events: 999 }]);
+    expect(validateReviewAttestations(attestations)).toEqual([]);
+    expect(consumptionWitnessPasses(attestations)).toBe(true);
+  });
+
+  it('windows without truth coverage are not penalized — partial anchoring is honest partial anchoring', () => {
+    const { attestations, truth } = anchored([{ count: 10, events: 999 }]);
+    const partialTruth: Record<string, number> = {};
+    expect(validateReviewAttestations(attestations, undefined, undefined, partialTruth)).toEqual([]);
+    void truth;
+  });
+});

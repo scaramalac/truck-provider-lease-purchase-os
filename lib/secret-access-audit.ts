@@ -36,6 +36,17 @@
  * - Escalation thresholds are initial values chosen conservatively (alert at a
  *   single unexpected read). Tuning is an operational decision requiring live
  *   traffic data; the arithmetic supports reconfiguration without code change.
+ *
+ * ATTESTATION-FABRICATION CEILING (registered per ariel's PR170 verification —
+ * the deepest residual of the design): attestations are self-asserted data.
+ * Chain validation constrains internal consistency, not correspondence to
+ * reality; deliberate fabrication of a well-formed chain is unaddressed except
+ * at the ground-truth anchor (optional machine-computed event counts binding
+ * eventsReviewed — partial anchoring at exactly one machine-computable point).
+ * Full machine-binding of human review is impossible at the epistemic ceiling;
+ * whether stronger binding (countersignature, append-only-store anchoring) is
+ * required is an owner/CTO adjudication — same launderable-attestation genus
+ * as PR159's custody booleans, one level up.
  */
 
 // ---------------------------------------------------------------------------
@@ -250,7 +261,8 @@ export type AttestationViolation = {
     | 'non-monotonic-windows'
     | 'invalid-attestation-shape'
     | 'review-before-window-close'
-    | 'empty-reviewer';
+    | 'empty-reviewer'
+    | 'ground-truth-mismatch';
   detail: string;
   attestationIndex?: number;
 };
@@ -282,7 +294,8 @@ function attestationShapeValid(a: ReviewAttestation): boolean {
 export function validateReviewAttestations(
   attestations: readonly ReviewAttestation[],
   cadenceMs: number = REVIEW_CADENCE_MS,
-  chainToleranceMs: number = 0
+  chainToleranceMs: number = 0,
+  groundTruthEventCounts?: Readonly<Record<string, number>>
 ): AttestationViolation[] {
   const violations: AttestationViolation[] = [];
   attestations.forEach((a, index) => {
@@ -293,6 +306,16 @@ export function validateReviewAttestations(
         attestationIndex: index
       });
       return;
+    }
+    if (groundTruthEventCounts) {
+      const machineCount = groundTruthEventCounts[String(a.windowEndMs)];
+      if (typeof machineCount === 'number' && Number.isInteger(machineCount) && machineCount >= 0 && a.eventsReviewed !== machineCount) {
+        violations.push({
+          kind: 'ground-truth-mismatch',
+          detail: `eventsReviewed ${a.eventsReviewed} does not match machine-computed count ${machineCount} for the window — attestation departs from anchored ground truth`,
+          attestationIndex: index
+        });
+      }
     }
     if (a.reviewedAtMs < a.windowEndMs) {
       violations.push({
@@ -345,6 +368,9 @@ export function validateReviewAttestations(
  * the witness chain is violation-free. This is the function a CI or gate
  * harness calls to assert consumption-not-merely-collection.
  */
-export function consumptionWitnessPasses(attestations: readonly ReviewAttestation[]): boolean {
-  return validateReviewAttestations(attestations).length === 0;
+export function consumptionWitnessPasses(
+  attestations: readonly ReviewAttestation[],
+  groundTruthEventCounts?: Readonly<Record<string, number>>
+): boolean {
+  return validateReviewAttestations(attestations, undefined, undefined, groundTruthEventCounts).length === 0;
 }

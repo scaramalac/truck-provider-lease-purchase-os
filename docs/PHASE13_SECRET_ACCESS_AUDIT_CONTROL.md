@@ -64,9 +64,13 @@ Escalation arithmetic (`evaluateEscalation`):
 - overlaps and non-monotonic orderings flagged — reconstruction-after-the-fact is distinguishable from routine review
 - shape validity enforced — inverted windows, negative counts, empty reviewer identities all invalid
 
-`consumptionWitnessPasses` is the single-verdict function a CI or gate harness calls. A review process that cannot produce passing attestations is, by construction, detectable as non-consumption. **This is the direct closure of the paper's core gap: consumption is now machine-checkable, not merely asserted.**
+`consumptionWitnessPasses` is the single-verdict function a CI or gate harness calls. A review process that cannot produce passing attestations is, by construction, detectable as non-consumption. **The honest epistemic boundary, precisely: non-consumption is machine-detectable (absent, late, gapped, or inconsistent chains are decidable); consumption itself is attested-with-structural-constraints, not machine-proven — a reviewer who consumes nothing can fabricate a well-formed chain, because chain validation constrains internal consistency, not correspondence to reality. Full machine-binding of human review is impossible at the epistemic ceiling; what is designable is the fabrication COST, see the ground-truth anchoring below.**
 
 **Consumption events are themselves audited:** `emitAuditConsumptionEvent` emits observability events when attestations are recorded and when cadence validation runs — the watcher watches the watcher; the control leaves its own evidence trail.
+
+## 4a. Ground-truth anchoring (post-verification hardening, ariel upgrade direction)
+
+`validateReviewAttestations` accepts optional per-window machine-computed event counts (`groundTruthEventCounts`: map of windowEndMs to count). When supplied, each attestation's `eventsReviewed` must match the machine count for its window exactly — mismatch is a `ground-truth-mismatch` violation. This converts pure assertion into partially-anchored attestation: the witness chain touches ground truth at exactly one machine-computable point. Fabrication cost rises (correct counts required) though the epistemic ceiling stands — anchored counts prove the attestation references reality, never that a human attended to it.
 
 ## 5. Audit-log access least-privilege
 
@@ -79,6 +83,7 @@ The paper requires byte-verification that audit-log access itself is least-privi
 3. **Inventory population with live identities**: deployed reader identities (task role ARNs etc.) are provisioning-gated knowledge. The inventory format and seeded role-model entries are the deliverable; live-identity reconciliation is operational residue at first deployment.
 4. **Review ownership assignment**: the reviewer org-role assignment is an owner decision at adoption.
 5. **IAM-plane least-privilege verification for audit-log access**: requires account access; byte-verification here covers only the application-plane properties (read-only consumption, no secret material in attestations).
+6. **Attestation-fabrication ceiling** (the deepest residual of the design): attestations are self-asserted data. Chain validation is arithmetic over internal consistency — shape, cadence, monotonicity, gaps — and cannot by itself prove a human actually reviewed anything. Deliberate fabrication of a well-formed chain is constrained only in part: the ground-truth anchoring upgrade (section 4a) binds `eventsReviewed` to machine-computable counts where callers supply them, raising fabrication cost at exactly one anchored point; everything beyond that anchor remains assertion. Whether issuance needs stronger binding (countersignature, append-only-store anchoring) is an owner/CTO adjudication — same launderable-attestation genus as PR159's custody booleans, one level up, registered fleet-wide.
 
 ## 7. Machine-checked witnesses (tests)
 
