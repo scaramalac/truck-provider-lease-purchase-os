@@ -2793,3 +2793,11 @@
 
 ## 2026-12-25T17:36:09.087Z
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-25T17:41:22.544Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-25T17:20:52.000Z; assignment: Merge-train regression watch
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-25T17:17:11.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-25T17:20:21.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-25T17:20:21.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-25T17:19:27.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-25T17:20:21.000Z; assignment: Traceability union repair plus architecture current-state documentation
