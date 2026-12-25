@@ -448,3 +448,4 @@
 - 07:07Z PR145 merge-structure gate blocking — conflict-resolution hazard pre-registered, R5-1 survival byte-fingerprint spec. No metric routing. Lane idle-correct.
 - 07:30Z PR145 VALIDATE GREEN — merge-structure final gate only remaining, merge-as-defect-vector genus. No metric routing. Lane idle-correct.
 - 07:54Z PR145 conflict resolution oracle PASS — genuine integration both sides whole, oracle lattice at four lanes, zero portal ~54.2h. No metric routing. Lane idle-correct.
+- 08:17Z PR145 MERGED — cascade arc closed end-to-end, NO PORTAL REGRESSION additive-only byte-verified G1-positive, era-closure zero open items, cert FINAL 54.4h. No metric routing. Lane idle-correct.
