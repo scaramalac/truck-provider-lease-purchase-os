@@ -3314,3 +3314,8 @@
 
 ## 2026-12-25T23:51:08.557Z
 - WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-25T23:29:42.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-25T23:56:04.140Z
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-25T23:34:50.000Z; assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-25T23:34:27.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-25T23:34:54.000Z; assignment: Independent wave verification; note stale heavy-green caveat
