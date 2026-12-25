@@ -490,3 +490,14 @@ name_prefix/environment/ layering; negative-fixture nonconforming root present
 (machine-asserted witness, not just positive shape); all .tf files valid UTF-8
 (scanned per strengthened criteria). Twentieth merge of the wave.
 Round-3 scoreboard: 2 of 5 merged.
+
+## 2026-12-25 ~08:35 PT — PR162 failure discrimination note (for the lane's diagnosis)
+
+CTO log-level discrimination: the users-table RLS violations in PR162's validate
+log are canon-inherited noise — identical count (4) in green PR164's validate.
+The controlling failure is the release-candidate audit: PR162 = 28 pass/16
+warnings/1 failure vs green PR164 = 37 pass/8 warnings/0 failures. The depressed
+pass count suggests arrangement incompleteness or stale-canon base rather than
+a product defect in the harness bytes themselves — a canon-merge into the branch
+may be the first cheap experiment. Lane owns the diagnosis; this note only
+saves the noise-discrimination step.
