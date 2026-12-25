@@ -3283,3 +3283,6 @@
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-25T23:22:47.787Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T23:02:34.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
