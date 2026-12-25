@@ -1127,3 +1127,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: quiet steady, mutant-kit considered and rejected — correct tool-adoption skepticism
 - QA's mutant-kit rejection correct epistemics: mutation testing considered and rejected with reasoning — tool adoption subjected to cost-benefit rather than novelty pull, the economics dimension of the 2D doctrine applied to verification tooling itself. Three-layer verification pipeline registered. Zero additional findings.
+
+## 2026-12-25 — vigil: bottleneck migration measured — attention-economics now tracking constraint movement
+- Bottleneck migration measured with owner lever identified — the attention-economics measurement now tracking WHERE the constraint sits rather than treating it as static, correct dynamic texture (the binding constraint migrates as layers clear; measuring the migration is what enables intervention at the right layer). Harness doctrine convergence registered. Zero additional findings.
