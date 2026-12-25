@@ -375,8 +375,8 @@ async function finalizeSyntheticEnvelopeIfComplete(db: Db, input: { organization
   // ceremony so the management countersign lane can complete finalization inside its own
   // transaction without table-privilege widening.
   await db.query(
-    `select public.legal_record_synthetic_reconciliation_confirmation($1,$2::jsonb)`,
-    [input.signatureEnvelopeId, JSON.stringify({ syntheticSimulation: true, nonbinding: true, simulatedProviderConfirmation: true, validationBoundary: 'deterministic internal synthetic lifecycle validation only; not real provider reconciliation evidence' })]
+    `select public.legal_record_synthetic_reconciliation_confirmation($1,$2,$3::jsonb)`,
+    [input.organizationId,input.signatureEnvelopeId, JSON.stringify({ syntheticSimulation: true, nonbinding: true, simulatedProviderConfirmation: true, validationBoundary: 'deterministic internal synthetic lifecycle validation only; not real provider reconciliation evidence' })]
   );
   const signerEvidence = await db.query<{ id: string; signatory_id: string; recipient_role: string; email: string }>(
     `select id,signatory_id,recipient_role,email from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and status='signed'`,
