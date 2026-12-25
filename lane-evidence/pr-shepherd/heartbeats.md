@@ -1628,3 +1628,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Erratum
 ## 2026-12-25T07:21:34Z — post-terminal watch 185: VALIDATE GREEN, merge-structure final gate
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **VALIDATE GREEN milestone** — PR145 full pipeline green at b88de25c2 after seven repair waves. Merge-structure gate now the final blocker — R5-1 surface conflicts — with the **CTO conflict-resolution review protocol pre-registered before resolution begins**: merge-as-defect-vector doctrine, byte-fingerprint oracles; the resolution itself will be verified, not trusted. Behavioral re-execution triggered on the green. Cert FINAL 53.5h computed. Drift-watch c378 zero repairs. PAT delta 407 conformant.
+
+## 2026-12-25T07:45:07Z — post-terminal watch 186: merge-resolution verified, oracle lattice at four
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Merge-resolution verified: conflict resolution byte-verify PASS at b18bc5b02 across multiple independent lanes — retention ordering and step-up union confirmed independently; **R5-1 wiring byte-survived the resolution**. Oracle lattice now at four independent pre-committed lanes — the merge-resolution verification protocol executed exactly as pre-registered, resolution verified not trusted. Cert FINAL 53.9h computed. Drift-watch c379 zero repairs.
