@@ -1842,3 +1842,14 @@
 - CRITICAL: `cto` entered dead (was idle), age 2h 3m, last activity 2026-12-24T23:53:22.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `devin-coach` entered idle (was active), age 24m, last activity 2026-12-25T01:31:51.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 25m, last activity 2026-12-25T01:31:25.000Z; assignment: unknown
+
+## 2026-12-25T02:05:42.049Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-25T01:41:45.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-25T01:45:39.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-25T01:44:56.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 25m, last activity 2026-12-25T01:40:25.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 25m, last activity 2026-12-25T01:40:17.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-25T01:45:10.000Z; assignment: Independent wave verification; note stale heavy-green caveat
