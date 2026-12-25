@@ -1695,3 +1695,16 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-25T00:02:12.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-25T00:32:07.218Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T00:11:59.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-25T00:09:09.000Z; assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-25T00:08:50.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-25T00:12:04.000Z; assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-25T00:08:59.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-25T00:11:58.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-25T00:08:56.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-25T00:09:39.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
