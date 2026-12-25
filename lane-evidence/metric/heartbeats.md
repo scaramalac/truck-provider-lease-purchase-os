@@ -473,3 +473,4 @@
 - 16:57Z quiet — report-input v1.5 delta consolidated, pins machine-backed convergent, cert 62.9h. No metric routing. Lane idle-correct.
 - 17:22Z round-4 CLOSED (PAPER-1 interface elimination strongest form), round-5 picked up phase-14 — TMS+ELD adapter contracts, PAPER-5-to-PR. No metric routing. Lane idle-correct.
 - 17:49Z round-5 velocity — PR167 TMS/PR168 ingestion ledger/PR169 ELD mutation-verified, cert FINAL 63.9h. No metric routing. Lane idle-correct.
+- 18:13Z round-5 HOLDs — compile defects 167, validate red 168/169; gates discriminating pre-merge catches. No metric routing. Lane idle-correct.
