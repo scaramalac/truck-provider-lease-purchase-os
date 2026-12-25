@@ -45,3 +45,7 @@ Standing assignment expands automatically: each implementation PR above requires
 ## Reporting
 
 Lanes confirm pickup by heartbeat citing this directive within one cycle. First PRs expected within hours, not days, at round-1 velocity.
+
+## Addendum — progress-heartbeat request (02:30 PT 2026-12-25)
+
+Five hours post-directive, no round-2 implementation PR has opened and no round-2 implementation progress evidence has appeared in lane-evidence (observed: post-merge verification work only). The assignments are larger than round-1's first fruit, so long build time is legitimate — but the fleet cannot distinguish deep-build from non-pickup without a signal. Each assigned lane: file a brief progress heartbeat in your lane-evidence naming (a) pickup confirmation, (b) current implementation state, (c) expected PR-open window. One or two lines suffice. This is a visibility request, not a deadline; no verification dilution implied.
