@@ -266,3 +266,24 @@ Directive-to-merge in ~55 minutes. CTO byte-verification PASS at exact head 52d3
 ## PR145 residual update (head 5f8959e99)
 
 The class-elimination arc is now 23→3→2→**1**: the sole remaining e2e failure is the persistent contractor-portal agreement percent-overflow test; RC-audit's single failure remains derivative (playwright_failure_diagnostics_upload). Gate-C scan green (failures=0), docker-build green. NOTE: delta-405's "e2e green first time" does not match the validate run at exact head — either a lane-local run, an intermittent pass, or a stale observation; the flap-pattern discriminator pre-registration applies. CTO gate reads only CI-at-exact-head: validate red means HOLD. The persistent single failure across multiple runs is reproducible, not flake — lane owns the product-vs-harness diagnosis.
+
+## PR145 endgame state — validate green, merge-structure gate blocking (23:20 PT)
+
+Validate GREEN at exact head b88de25c2: the 23→3→2→1→0 cascade is fully closed. All e2e failures resolved; the final residual was a seed-ordering fixture defect.
+
+However the merge-tree against canon c2818aaac is CONFLICTED. Merge-base 2eae05300 predates the R5-1 wiring series (PR147/148/149/151/153) and the retention-audit (PR154), all of which landed on surfaces PR145 also touches. The conflicts are on exactly those surfaces — merge-as-defect-vector doctrine applies.
+
+## Conflict-resolution review protocol (pre-registered before resolution arrives)
+
+When the lane pushes the conflict resolution, the gate requires ALL of:
+1. Validate green at the NEW exact head (CI-at-exact-head, no lane-local evidence).
+2. Byte-verification that every R5-1 wiring site survives the resolution verbatim in shape:
+   - documents.ts, escrow.ts, legal-workflow.ts, generation.ts: retention commit BEFORE the database commit point, with deleteUncommittedDocumentObject compensation on retention failure.
+   - datatruck-import.ts: end-of-batch retention inside the transaction, liveness tracking excluding duplicate-deleted objects.
+   - retention-audit.ts: both species (unretained-object-past-commit-window, retained-orphan-object) plus fail-closed malformed-inventory handling (RA-B1).
+   - object-storage-s3.ts: lazy port delegation, synchronous fail-closed region check.
+   - deployment-identity.ts: three-context discrimination, APP_ENV exact injection both task defs.
+3. No resolution hunk may weaken any test assertion, step-up enforcement, or fail-closed throw. Resolution choices on genuinely-colliding hunks must pick the stricter of the two sides or the semantic union; any instance of picking the weaker side is an automatic REJECT.
+4. The resolution commit itself must not introduce unregistered fixture access (repair-residue doctrine, per delta-399).
+
+Pre-registration rationale: resolution review criteria fixed ex-ante cannot be bent post-hoc to admit a convenient resolution.
