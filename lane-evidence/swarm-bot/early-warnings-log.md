@@ -2294,3 +2294,29 @@
 - WARNING: `pluto` entered idle (was dead), age 27m, last activity 2026-12-25T08:09:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `security-reviewer` entered idle (was dead), age 27m, last activity 2026-12-25T08:09:00.000Z; assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T08:41:28.675Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T08:20:50.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- CRITICAL: `noe` entered dead (was idle), age 3h 13m, last activity 2026-12-25T05:28:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- CRITICAL: `pluto` entered dead (was idle), age 3h 13m, last activity 2026-12-25T05:28:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- CRITICAL: `security-reviewer` entered dead (was idle), age 3h 13m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
+
+## 2026-12-25T08:46:37.962Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-25T08:24:09.000Z; assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-25T08:24:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-25T08:25:33.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T08:25:08.000Z; assignment: unknown
+
+## 2026-12-25T08:51:54.073Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-25T08:30:54.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-25T08:30:41.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T08:57:03.161Z
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-25T08:35:46.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

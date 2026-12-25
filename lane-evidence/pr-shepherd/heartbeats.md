@@ -1640,3 +1640,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR145
 ## 2026-12-25T08:31:26Z — post-terminal watch 188: post-merge verification wave
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Post-merge verification wave: **compliance mission track 1 CLOSED COMPLETE** with byte-identity independently confirmed. No portal regression, additive-only byte-verified, ex-ante battery GREEN x5, merge-commit tree-composition PASS, merge-survival exact verified. Merge-era drift already caught and repaired — 26 citation pins re-pinned in the first sweep after landing; the drift-watch operating at landing speed. Wave-1 terminal compile delivered. New baseline 255/0259 established.
+
+## 2026-12-25T08:54:39Z — post-terminal watch 189: metric self-correction era
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Metric self-correction era: compression prediction falsified — first instance of a measurement instrument correcting its own methodology; the measurement layer now self-correcting, not just the code layer. Arsen diff-direction erratum corrected honestly with the conclusion standing. Observability-producers branch pre-verified additive-only PASS pre-PR — ex-ante discipline now reaching branch level. Illinois machinery-map post-payload addendum — typed-machinery anchors for revision-delta mapping. Cert FINAL 54.9h computed. Drift-watch c382 pin-referent repaired honestly.
