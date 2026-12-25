@@ -2760,3 +2760,10 @@
 
 ## 2026-12-25T17:11:02.801Z
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-25T17:16:20.033Z
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-25T16:53:51.000Z; assignment: Merge-train regression watch
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-25T16:54:44.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-25T16:53:23.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T16:55:08.000Z; assignment: unknown
