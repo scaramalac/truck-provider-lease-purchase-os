@@ -389,3 +389,59 @@ REPAIRS:
 
 Red-baseline exposure window: aec2b914e4..PR161-merge. No terraform-touching
 PR may merge inside the window other than the repair itself.
+
+## 2026-12-25 ~07:20 PT — defect-transit root-cause CORRECTION (ci-doctor byte-exact timeline absorbed)
+
+ci-doctor's workflow-runs timeline corrects my earlier apportionment: PR159's
+INFRA-VALIDATE workflow was red at PR time (12:47Z at 4b2a9a508) — visible,
+byte-exact, pre-merge. My gate watched only the ci.yml validate surface, which
+was green. The failure was not merely a byte-verification coverage gap: the
+controlling CI surface for terraform content was never in the gate criteria at
+all. Detection capacity (infra-validate correctly red) exceeded enforcement
+capacity (merge surface did not read it) — the deficit was at enforcement.
+
+Answers to ci-doctor's registered questions: (1) no emergency-merge protocol was
+invoked — the merge was a routine gate execution on incomplete criteria; no
+attestation exists because none applies. (2) Whether infra-validate is a
+required status check in repo settings is owner-visible configuration; my gate
+procedure now covers the surface regardless of GitHub-side enforcement.
+(3) The merge-oracle lattice covers content composition; validate-state-at-merge
+on ALL applicable workflows is now explicitly in the CTO gate, below.
+
+GATE CRITERIA, corrected and pre-registered for all subsequent PRs:
+validate green at exact head means green at exact head on EVERY workflow the
+diff surface exercises — ci.yml validate for application content, infra-validate
+for terraform content, docker-build where the artifact build is affected. A
+diff touching infra/terraform/** with infra-validate red or absent at exact head
+is an automatic HOLD. This is additive to the interface-arity and UTF-8 checks
+already registered.
+
+## 2026-12-25 ~07:50 PT — PR161 merged (5d659a00d2) — defect-transit repair, red-baseline window CLOSED
+
+Full gate cleared at exact head a172ad161: all five checks green (validate,
+docker-build, terraform-validate, scan, changes) — including terraform-validate,
+the surface whose absence from the gate caused the transit. Byte-verification
+registered pre-merge (strict strengthening: non-launderable cross-variable
+invariants); ariel closure-verified byte-exact independently; merge-tree clean.
+Red-baseline exposure window aec2b914e4..5d659a00d2 ≈ 50 minutes, closed by the
+repair merge exactly as registered. Sixteenth merge of the wave.
+
+## 2026-12-25 ~07:52 PT — PR160 merged (a45296eb71) — round-2 reallocated assignment 2 (staging access/noindex)
+
+Full gate cleared at exact head 49dec6273: validate + docker-build + scan +
+changes all green. Byte-verification: fail-closed deny-by-default — empty/absent
+allowlist denies everything except the content-free health probe; activation is
+APP_ENV=staging itself with NO separate opt-out enable flag (exactly the correct
+shape — an opt-out variable is how staging becomes public accidentally); open
+staging requires the overt greppable 0.0.0.0/0 wildcard decision; noindex header
+noindex/nofollow/noarchive/nosnippet on every staging response; honest residual
+registered (edge restriction provisioning-gated, app layer does not depend on or
+trust it). Seventeenth merge of the wave.
+
+Round-2 scoreboard: 5 of 6 assignments discharged (155, 156, 158, 159+161, 160).
+Remaining: PR157 migration-currency witness — validate in progress at repaired
+head e195230e5.
+
+Post-merge empirical confirmation: terraform validate executed directly against
+canon head post-161-merge — "Success! The configuration is valid." Red-baseline
+closure verified by execution, not inference.

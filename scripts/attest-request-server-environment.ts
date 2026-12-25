@@ -30,9 +30,19 @@ function freePort() {
   });
 }
 
+// The attestation probe plays the part of a correctly-configured operator client:
+// the staging access gate is deny-by-default and denies unattributable requests, so
+// the probe attributes itself through the same x-forwarded-for contract the ALB
+// enforces in the real ingress path, using an RFC 5737 documentation prefix that is
+// never a real host.
+const attestationClientIp = '203.0.113.10';
+
 async function probeStatus(port: number) {
   try {
-    const response = await fetch(`http://127.0.0.1:${port}/login`, { redirect: 'manual' });
+    const response = await fetch(`http://127.0.0.1:${port}/login`, {
+      redirect: 'manual',
+      headers: { 'x-forwarded-for': attestationClientIp }
+    });
     return response.status;
   } catch {
     return undefined;
@@ -142,6 +152,12 @@ async function main() {
   const spawnEnvironment = {
     ...withoutControlledRequestCredentials(),
     APP_ENV: 'staging',
+    // A correctly-configured staging deployment carries an access allowlist — the gate
+    // is deny-by-default and fails closed when unconfigured, so positive-path readiness
+    // attestation must configure it exactly as the operating runbook requires. The
+    // allowlist carries only the probe's own documentation-prefix identity; the gate's
+    // fail-closed-unconfigured behavior is pinned by the unit decision matrix.
+    STAGING_ACCESS_ALLOWLIST: attestationClientIp,
     APP_URL: baseUrl,
     APP_VERSION: commitSha(),
     NEXT_TELEMETRY_DISABLED: '1'
