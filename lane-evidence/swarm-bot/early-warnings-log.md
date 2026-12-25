@@ -2490,3 +2490,10 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T12:09:03.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T12:09:49.000Z; assignment: unknown
+
+## 2026-12-25T12:36:04.548Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T12:15:41.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-25T12:15:55.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

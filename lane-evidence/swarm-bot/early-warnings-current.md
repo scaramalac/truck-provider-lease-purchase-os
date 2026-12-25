@@ -1,16 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-25T12:31:02.618Z)
+# SWARM BOT early warnings — current (2026-12-25T12:36:04.548Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-25T12:09:07.000Z |
-| critical | noe | dead | 6h 4m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
-| critical | pluto | dead | 6h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T12:09:03.000Z |
-| critical | security-reviewer | dead | 6h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-25T12:09:49.000Z |
-| critical | transport-primary | dead | 20h 7m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-25T12:15:41.000Z |
+| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-25T12:15:55.000Z |
+| critical | noe | dead | 6h 9m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
+| critical | pluto | dead | 6h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
+| critical | security-reviewer | dead | 6h 9m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
+| critical | transport-primary | dead | 20h 12m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 3fee934 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
