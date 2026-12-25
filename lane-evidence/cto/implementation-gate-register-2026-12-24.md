@@ -549,3 +549,21 @@ errors). Byte-scan correctly handles the manage_master_user_password substring
 collision. UTF-8 valid; arity exercised directly by the fixture. Twenty-third merge
 of the wave. Round-4: 1 of 1 merged. Implementable-locally queue: PAPER-5
 audit-consumption PR is the last open round-3 item.
+
+## 2026-12-25 ~10:15 PT — round-5 first wave: 3 PRs open, byte-verification PASS, CI red — HOLDs
+
+PR167 (TMS adapter, 60c514f6d), PR168 (ingestion ledger, 47e49de0b), PR169 (ELD
+adapter, 451e77690) all open — additive-only, disjoint surfaces, shape-level
+byte-verification PASS on each: provenance quad mandatory-by-type with strict
+schema (167); control-total mismatch refuses BEFORE any write + idempotent
+re-import + explicit collision refusal + append-only at DB layer (168); unknown
+initial state, no path from absent data to fresh/compliant, anti-relabeling
+refusal (169). BUT: validate red on all three, docker-build red on 167+169.
+PR167's failure is genuine self-inflicted — TypeScript compile errors in its own
+new files (TS2554 adapter.ts:44, TS2345 synthetic-fixture.ts:71+90). The
+users-table RLS violations remain canon-inherited noise per established
+discrimination. Gate HOLDs on all three at current heads; lanes own repairs.
+Independent verification lanes report deep passes (18/18 matrix, mutation kills)
+— the channel-discrimination doctrine applies: independent PASS is evidence about
+the matrix scope, CI green at exact head is the merge requirement. Both channels
+must green at the same head.
