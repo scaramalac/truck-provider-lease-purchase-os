@@ -2861,3 +2861,10 @@
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-25T18:05:02.000Z; assignment: V5 conformance review
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-25T18:31:46.305Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-25T18:09:04.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-25T18:09:30.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-25T18:09:16.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-25T18:10:03.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
