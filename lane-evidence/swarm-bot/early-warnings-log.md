@@ -2451,3 +2451,6 @@
 ## 2026-12-25T11:56:02.820Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-25T12:01:02.552Z
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-25T11:40:59.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
