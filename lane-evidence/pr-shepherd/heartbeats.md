@@ -1752,3 +1752,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Round-5
 ## 2026-12-25T20:11:15Z — post-terminal watch 216: post-ingestion convergence quiet
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Post-ingestion convergence quiet — 0260 chain-verified end-to-end with baseline updated; reconciliation contract aligned to canon ledger with two-plane complementarity registered. Cert FINAL 66.0h computed. Drift-watch c409 zero repairs. Invariant holding at 256. The quiet measured as convergence evidence, not absence.
+
+## 2026-12-25T20:35:04Z — post-terminal watch 217: blind-recompute protocol
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Blind-recompute protocol — G1 per-case independent verification matrix registered: verification now blind to claimed results, recomputing independently rather than checking claims. Cert-boundary preflight — ex-ante crossing framework prepared before the cert boundary event, owner-stall measurement instrumented. Reconciliation branch pre-verified PASS. Cert FINAL 66.5h computed. Drift-watch c410 zero repairs with fresh revalidation.
