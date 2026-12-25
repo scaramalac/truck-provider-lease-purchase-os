@@ -3038,3 +3038,14 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-25T19:55:02.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T19:55:06.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-25T19:55:02.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-25T20:21:03.106Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T20:00:28.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-25T20:00:34.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-25T20:00:21.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
