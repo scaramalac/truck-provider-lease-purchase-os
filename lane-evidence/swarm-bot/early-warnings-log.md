@@ -2472,3 +2472,7 @@
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-25T11:55:49.000Z; assignment: unknown
+
+## 2026-12-25T12:21:02.632Z
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-25T11:59:04.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
