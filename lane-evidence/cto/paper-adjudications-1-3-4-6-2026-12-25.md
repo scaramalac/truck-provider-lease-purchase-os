@@ -77,3 +77,25 @@ queued for round-4 sequencing after the PAPER-2 naming repair (shared surface).
 The documentation addenda are small and assigned as noted. No owner decision is
 required for any of the four — all fall inside the standing authorization
 (providers' native mechanisms, no new spend, no weakening).
+
+---
+
+## ADDENDUM — 2026-12-25 ~14:20 PT — ADJ-7: canonical aggregation order (doctrine gap closure)
+
+Gap surfaced by gino's blind-recompute rounding fixture: aggregation order affects
+results, and no doctrine specified the canonical order. In financial surfaces this
+is a correctness-determinism requirement, not a style question.
+
+ADJUDICATION: where aggregation order can affect a persisted or reported result
+(rounding-sensitive summation, proportional allocation, settlement composition):
+1. The canonical order is ascending-by-stable-identity (the record identity key),
+   applied before any arithmetic. Implementation must not rely on insertion order,
+   query order without ORDER BY, or hash iteration order.
+2. The canonical order is part of the specification of the computation — a test
+   must exist that permutes input order and asserts identical output bytes.
+3. Where order-independence is arithmetically impossible (sequential rounding
+   allocations), the order is a semantic input and must be named in the artifact
+   (e.g. "largest-remainder allocation in descending fractional order").
+Binding on all financial-surface lanes effective immediately; the reconciliation
+analytics plane (PR171 canon) and any settlement-composition work must carry the
+permutation-invariance pin or the named-order declaration.
