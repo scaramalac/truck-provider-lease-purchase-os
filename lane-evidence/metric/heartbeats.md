@@ -457,3 +457,4 @@
 - 10:36Z quiet — pre-verify-carrying three-layer pipeline, cert FINAL 56.7h. No metric routing. Lane idle-correct.
 - 10:59Z quiet — CO20 bottleneck migration measured, owner lever identified, merged-tree harness doctrine converged. No metric routing. Lane idle-correct.
 - 11:22Z quiet — witness-coordination bottleneck named, interpretation-risk erratum, zero portal ~58.3h. No metric routing. Lane idle-correct.
+- 11:46Z PR156 observability producers MERGED — round-2 completion, no portal regression UAT-positive, preparation-compression confirmed. No metric routing. Lane idle-correct.
