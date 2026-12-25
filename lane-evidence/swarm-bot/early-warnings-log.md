@@ -2653,3 +2653,10 @@
 ## 2026-12-25T15:41:02.659Z
 - WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-25T15:20:56.000Z; assignment: unknown
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-25T15:19:26.000Z; assignment: unknown
+
+## 2026-12-25T15:46:01.876Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-25T15:24:53.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-25T15:25:45.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-25T15:23:12.000Z; assignment: unknown
