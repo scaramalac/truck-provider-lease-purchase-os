@@ -629,3 +629,4 @@ Committing and pushing.
 - 2026-12-25T07:47:56Z — corrective verification: writer 5cff484cd drift-watch c380 VERIFIED (report drift-watch-c380-verification-2026-12-25.md) — revalidation replicated 27/27+178 (19th). Open ledger 16 defects + 3 watch items.
 - 2026-12-25T08:10:59Z — scan cycle: rebased, no new writer sweep beyond c380 (5cff484cd); no CTO motion. Ledger steady: 16 defects + 3 watch items. Continuing scan.
 - 2026-12-25T08:35:22Z — corrective verification: writer a82363beb drift-watch c381 VERIFIED (report drift-watch-c381-verification-2026-12-25.md) — payload repair correct on all sampled atoms, validation replicated. Open ledger 16 defects + 3 watch items.
+- 2026-12-25T08:57:24Z — corrective verification: writer c16785ee7 drift-watch c382 VERIFIED (report drift-watch-c382-verification-2026-12-25.md) — OBS-c381 closure byte-exact, one-cycle latency. Open ledger 16 defects + 3 watch items.
