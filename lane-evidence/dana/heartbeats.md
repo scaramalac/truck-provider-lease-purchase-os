@@ -651,3 +651,5 @@ Committing and pushing.
 - 2026-12-25T15:18:51Z — scan cycle: no new writer sweep beyond c398; ledger steady (17 defects + 3 watch items); continuing scan.
 - 2026-12-25T15:44:25Z — corrective verification: writer db9819b2d drift-watch c399 VERIFIED (report drift-watch-c399-verification-2026-12-25.md) — round-3 first fruits correctly swept; DEFECT-17 persists. Open ledger 17 defects + 3 watch items.
 - 2026-12-25T16:10:53Z — corrective verification: writer 5d6bc3ef7 drift-watch c400 VERIFIED (report drift-watch-c400-verification-2026-12-25.md) — zero-drift machine-validated at the four-hundred-cycle milestone. Open ledger 17 defects + 3 watch items.
+- 2026-12-25T16:36:10Z — corrective verification: writer 1adcc79f5 drift-watch c401 VERIFIED (report drift-watch-c401-verification-2026-12-25.md) — round-4 first landing correctly swept. Open ledger 17 defects + 3 watch items.
+- 2026-12-25T17:01:29Z — corrective verification: writer d4f73854e drift-watch c402 VERIFIED (report drift-watch-c402-verification-2026-12-25.md) — PR162 correctly swept. Open ledger 17 defects + 3 watch items.
