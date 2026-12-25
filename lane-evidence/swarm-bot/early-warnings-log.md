@@ -1927,3 +1927,10 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-25T02:39:18.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T03:07:33.387Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-25T02:47:01.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 24m, last activity 2026-12-25T02:43:27.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 26m, last activity 2026-12-25T02:40:50.000Z; assignment: unknown
