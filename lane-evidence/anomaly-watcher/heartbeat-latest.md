@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-25T21:36:37.547Z
-Integration: `8dfeef3f07f731cf6c5dc5b9bf404f90ab5cf671`
+Generated: 2026-12-25T22:13:39.151Z
+Integration: `e3de35806768e4c72e132c91f61dbdb0fb37c1e5`
 Main: `2291118258eb523e3b45c71d6c7abcff1e707be9`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -214,7 +214,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-BATCH-GMR3-CAPABILITY-INVENTORY-SPEC-GAP` — GM-R3 exact-corpus one-cycle specification lacks a finite capability inventory; executable probes show setPrototypeOf, process.env mutation, and Proxy interposition zero-finding classes — status `tracked-design-gap`; owner: CTO / Pluto / Code Health implementer
 - **MEDIUM** `AW-BATCH-MATRIX-GMR3-V7-CLOSURE-FAILED-DEFER-PENDING` — GM-R3 v7 failed independent review; CTO-ratified one-cycle exact-corpus redesign and final compensating audit are now the controlled path — status `tracked-fast-follow`; owner: Code Health implementer / Pluto prober / independent non-implementer reviewer / final pin owner
 - **MEDIUM** `AW-FREEZE-POST-RESTORATION-TRACEABILITY-DOCS-DRIFT` — post-restoration traceability/status documentation drift is outside frozen write surfaces but still requires semantic taxonomy review — status `tracked-review-pending`; owner: Technical Writer / CTO semantic-docs reviewer
-- **HIGH** `AW-BATCH-REPLACEMENT-WRITELOCK-PRODUCT-MOVEMENT` — post-replacement-write-lock product landings are CTO-adjudicated as mis-targeted lane work and partially restored; full-tree residual completeness remains separately gated — status `tracked-adjudicated-violation`; owner: CTO / integration operator / product-engineer / Release Tester
 - **HIGH** `AW-BATCH-WRITELOCK-LANE-EVIDENCE-WRITES-AFTER-WINDOW` — post-window lane-evidence commits include non-additive in-place rewrites/deletions despite the CTO additivity clarification — status `active`; owner: CTO / committing lane owners
 - **MEDIUM** `AW-BATCH-CANONICAL-PREVIEW-REMEDIATION-BLOCKED` — canonical preview remediation for /operating-kpis and /settlements remains blocked; security scratch preview is visual stopgap only — status `tracked-blocked-owner-action`; owner: product/CTO host owner
 - **MEDIUM** `AW-VALIDATION-GOLDEN-HARNESS-ANTICIRCULARITY-CONTROL-GAP` — landed V5 golden-fixture harness lacks loader-level canonical monetary representation enforcement and a permanent negative-space anti-circularity probe — status `tracked-active-repair`; owner: QA / doctrine-compliance / batch machinery owners
