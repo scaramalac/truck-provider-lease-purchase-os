@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-25T21:56:06.810Z)
+# SWARM BOT early warnings — current (2026-12-25T22:30:46.940Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **21**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **20**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 16h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 16h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-25T21:35:17.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T21:35:53.000Z |
-| critical | security-reviewer | dead | 16h 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 29h 38m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-25T22:09:03.000Z |
+| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-25T22:08:39.000Z |
+| critical | noe | dead | 17h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 17h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 17h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 30h 12m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** e32c1c2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #171 — ingestion reconciliation: independent control-total recomputation + divergence detection (round-5)
@@ -32,4 +32,3 @@ Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **21**.
 - **critical** a97cad1 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #151 from scaramalac/software-factory/r5-1-wiring-generation
 - **critical** 6612b05 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #152 from scaramalac/software-factory/lazy-sdk-port
 - **critical** 1305036 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
-- **critical** 5187dcd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
