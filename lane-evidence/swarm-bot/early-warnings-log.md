@@ -3072,3 +3072,12 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-25T20:15:04.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T20:41:38.511Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-25T20:21:23.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-25T20:21:15.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-25T20:21:22.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path

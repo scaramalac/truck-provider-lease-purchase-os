@@ -1,18 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-25T20:36:02.709Z)
+# SWARM BOT early warnings — current (2026-12-25T20:41:38.511Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **20**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **20**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-25T20:15:56.000Z |
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-25T20:14:32.000Z |
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T20:14:52.000Z |
-| warning | cto | idle | 1h 12m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-25T19:23:40.000Z |
-| critical | noe | dead | 15h 7m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 15h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-25T20:15:04.000Z |
-| critical | security-reviewer | dead | 15h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 28h 18m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-25T20:21:23.000Z |
+| warning | cto | idle | 1h 17m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-25T19:23:40.000Z |
+| critical | noe | dead | 15h 13m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 15h 13m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-25T20:21:15.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T20:21:22.000Z |
+| critical | security-reviewer | dead | 15h 13m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 28h 23m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 4e85d33 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): drift-watch sweep cycle 408 — REQ-013 pin repair 403→404
