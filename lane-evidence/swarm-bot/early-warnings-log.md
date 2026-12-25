@@ -2916,3 +2916,13 @@
 - WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-25T18:38:40.000Z; assignment: unknown
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-25T18:38:26.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-25T18:38:50.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-25T19:06:16.122Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-25T18:45:08.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T18:45:01.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-25T18:41:53.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
