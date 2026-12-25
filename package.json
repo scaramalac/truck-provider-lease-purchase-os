@@ -5,6 +5,7 @@
   "description": "Synthetic-data Truck Provider Lease-Purchase OS corrective implementation; production use remains disabled pending external approvals.",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "tsx scripts/embed-migration-currency.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -15,6 +16,7 @@
     "test:freeze-seed-readiness": "vitest run --config vitest.seed.config.mts",
     "test:cut-auth": "tsx scripts/run-cut-auth-suite.ts",
     "db:migrate": "tsx scripts/migrate.ts",
+    "witness:migration-currency": "tsx scripts/migration-currency-check.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/reset-db.ts",
     "db:up": "docker compose up -d postgres",
