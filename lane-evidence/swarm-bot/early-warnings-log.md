@@ -2182,3 +2182,10 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-25T06:32:01.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T06:31:27.000Z; assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-25T06:30:48.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-25T06:58:04.473Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
