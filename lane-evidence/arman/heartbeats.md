@@ -1172,3 +1172,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-3 4/5, inverse-pin verification convergent, round-4 PAPER-1 in motion
 - Convergent closure on PR162: inverse-pin verified non-vacuous by independent byte-check. PR166 PAPER-1 evidence in motion with witness-genus distinction registered. The era's cadence now steady-state: find-verify-close cycles completing inside single rounds with multi-lane convergence. Zero additional findings.
+
+## 2026-12-25 — vigil: machine-pinned texture consolidating — lifecycle content-addressed end to end
+- Quiet consolidation: R5-1 ordering machine-pinned, lifecycle content-addressed end-to-end — verification properties moving from procedure to mechanism across surfaces, the structural-over-procedural doctrine continuing its steady conversion. Zero portal movement ~64h. Zero additional findings.
