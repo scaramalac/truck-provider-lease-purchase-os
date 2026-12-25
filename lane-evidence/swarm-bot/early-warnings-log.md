@@ -2193,3 +2193,14 @@
 ## 2026-12-25T07:08:18.791Z
 - WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T06:48:01.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-25T06:48:06.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-25T07:13:28.726Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-25T06:51:11.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-25T06:53:27.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-25T06:51:33.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-25T06:51:38.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-25T06:53:27.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-25T06:53:27.000Z; assignment: V5 conformance review
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-25T06:53:27.000Z; assignment: Independent wave verification; note stale heavy-green caveat
