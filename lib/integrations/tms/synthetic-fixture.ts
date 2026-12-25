@@ -68,7 +68,7 @@ export function parseSyntheticTmsFixture(input: {
   }
   let header: { fixtureFormat?: unknown; sourceSystem?: unknown; extractionTimestamp?: unknown };
   try {
-    header = JSON.parse(lines[0]);
+    header = JSON.parse(lines[0]!); // length-checked above; noUncheckedIndexedAccess requires the assertion
   } catch {
     return { status: 'refused', detail: 'header line is not valid JSON' };
   }
@@ -91,7 +91,7 @@ export function parseSyntheticTmsFixture(input: {
   for (let index = 1; index < lines.length; index++) {
     let record: { entityType?: unknown; recordIdentity?: unknown; payload?: unknown; payloadHash?: unknown };
     try {
-      record = JSON.parse(lines[index]);
+      record = JSON.parse(lines[index]!); // loop-bounded index; noUncheckedIndexedAccess requires the assertion
     } catch {
       refusals.push({ line: index + 1, detail: 'record line is not valid JSON' });
       continue;
