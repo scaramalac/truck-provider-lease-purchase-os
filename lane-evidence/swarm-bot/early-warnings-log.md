@@ -2476,3 +2476,9 @@
 ## 2026-12-25T12:21:02.632Z
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-25T11:59:04.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T12:26:02.620Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-25T12:05:47.000Z; assignment: Merge-train regression watch
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-25T12:05:54.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-25T12:05:35.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
