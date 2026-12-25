@@ -1664,3 +1664,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1 port
 ## 2026-12-25T10:50:30Z — post-terminal watch 194: three-layer verification pipeline
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Three-layer verification pipeline articulated and operating — verification layering now an explicit structure rather than ad-hoc accumulation. Doctrine propagation observed by QA across lanes — the measurement of doctrine spread continues. Mutant-kit rejection registered in heartbeats. Cert FINAL 56.7h computed. Drift-watch c387 zero repairs with fresh revalidation. PAT delta 416 conformant.
+
+## 2026-12-25T11:16:40Z — post-terminal watch 195: bottleneck migration to witness-coordination
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CO20 bottleneck migration measured — the constraint moved from defect-resolution to witness-coordination; owner lever identified for the new bottleneck. Harness doctrine registered and converging with lane textures across lanes. QA precision clarification — anti-duplication not anti-mutation — sharpening earlier doctrine. Flap species closure concurrence. Cert FINAL 57.2h computed. Drift-watch c388 zero repairs. PAT delta 417 conformant.
