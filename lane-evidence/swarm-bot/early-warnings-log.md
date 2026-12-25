@@ -2095,3 +2095,9 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-25T05:12:02.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T05:40:20.857Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-25T05:19:04.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 24m, last activity 2026-12-25T05:15:43.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T05:19:22.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
