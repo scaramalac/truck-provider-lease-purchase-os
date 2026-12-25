@@ -131,7 +131,13 @@ test('agreements completion progress counts executed optional documents in neith
     const targetId = target.rows[0]!.id;
     // Separation-of-duties arrangement: verification requires an independent reviewer —
     // the submitter and reviewer must be distinct users (enforcement correct; arrange both).
-    const submitter = await db.query<{ id: string }>(`select id from users order by created_at limit 2`);
+    // Membership-scoped arrangement: the submitter must be an active member of the
+    // fixture organization (fresh-seed databases order users differently across orgs —
+    // a global users-table ordering is not a membership guarantee).
+    const submitter = await db.query<{ id: string }>(
+      `select u.id from users u join organization_memberships om on om.user_id=u.id where om.organization_id=$1 and om.membership_status='active' order by u.created_at limit 2`,
+      [organizationId]
+    );
     const reviewerId = submitter.rows[1]!.id;
     await db.query(
       `insert into manual_execution_records(organization_id,workflow_instance_id,required_document_instance_id,execution_method,submitted_by_user_id,verification_status,reviewer_user_id,verified_at,verification_notes,evidence)
