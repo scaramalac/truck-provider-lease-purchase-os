@@ -40,6 +40,15 @@ variable "secret_env_bindings" {
   type    = map(string)
   default = {}
 }
+variable "migration_lane_secret_bindings" {
+  # actor-lane runtime credentials injected into the migration (controlled-operations)
+  # task: the provisioning and runtime-privilege verification procedures execute in
+  # the migration plane and must connect as each lane to verify least-privilege
+  # conformance. Never injected here: the app-runtime credential — the migration
+  # plane must not carry serving-plane identity.
+  type    = map(string)
+  default = {}
+}
 variable "db_secret_arn" { type = string }
 variable "migration_secret_arn" {
   type        = string
