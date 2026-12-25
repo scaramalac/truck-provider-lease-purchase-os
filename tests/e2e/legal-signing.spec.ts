@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import '../load-env-helper';
+import { arrangeStepUpEvidenceForUser } from './step-up-arrangement';
 import { systemDb } from '../../lib/db';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { encryptSecret } from '../../lib/crypto';
@@ -26,6 +27,7 @@ async function signIn(page: Page, email: string, destination: RegExp) {
     );
     await db.query(`update users set mfa_enabled=true where email=$1`, [email]);
   });
+  await arrangeStepUpEvidenceForUser(email);
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password());
