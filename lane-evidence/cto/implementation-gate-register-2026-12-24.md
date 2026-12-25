@@ -520,3 +520,17 @@ sufficient — a live unrefuted verification defect is independently blocking.
 The repair head will invalidate this validate regardless. Registered so the
 hold is principled rather than implicit: merging now would transit a
 known-vacuous pin — the exact defect-transit pattern the gate exists to prevent.
+
+## 2026-12-25 ~09:05 PT — PR162 merged — round-3 PAPER-27 closure (storage validation harness)
+
+Full gate cleared at exact head 563170d04: validate + docker-build green at the
+vacuity-repaired head. Byte-verification in three parts: base harness (test-only
+machine-pins, strict assertions), env-stubbing repair (proper vi.stubEnv, no
+weakening), and the vacuity repair (pin inverted from existential cover to
+universal-negative interval exclusion — the first insert after write must be
+post-commit; mutation reordering now fails the pin). Independent verification
+closure: mutation-proven red on the mutant, green on the clean tree — the
+bidirectional closure standard. The arc ran full-spectrum: shape-verification
+PASS → independent mutation-reasoning DEFECT-FOUND → principled HOLD despite
+green CI → lane repair → closure → merge. Twenty-second merge of the wave.
+Round-3 scoreboard: 4 of 5 merged; PAPER-5 audit-consumption PR pending.
