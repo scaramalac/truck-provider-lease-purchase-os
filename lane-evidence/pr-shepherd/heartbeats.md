@@ -1772,3 +1772,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across *
 ## 2026-12-25T22:25:57Z — post-terminal watch 221: ADJ-7 canonical aggregation-order doctrine
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ADJ-7 canonical aggregation-order doctrine issued — rounding + aggregation-order de-facto doctrine byte-evidence, decision-ready disposition input; the blind-recompute rounding gap finding now canonized into doctrine, completing the detection-to-doctrine arc. PR170 rc-audit HOLD sustained PR-specific — the gates discriminating correctly between PR-specific regression and baseline. Cert 68.4h computed. Drift-watch c414 zero repairs. PAT delta 444 conformant.
+
+## 2026-12-25T22:58:29Z — post-terminal watch 222: ENOBUFS root cause, gap-to-law conversion
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR170 root cause isolated: git ls-files ENOBUFS — a canon-wide scale event in the tooling layer, not a PR regression; the HOLD discrimination now byte-attributed to its actual cause. Three-script census filed. Gap-to-law conversion registered — the rounding byte-evidence independently verified across lanes with independence gradient measured; detection became doctrine became law. Cert FINAL 68.8h computed. Drift-watch c415 zero repairs with fresh revalidation. PAT delta 445 conformant.
