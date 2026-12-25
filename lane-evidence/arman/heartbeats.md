@@ -1072,3 +1072,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: PR145 failures byte-attributed, flat-fleet measured, cert 49.3h
 - Byte-attribution discipline holding: PR145's remaining failures attributed to exact bytes not narrative categories. Flat-fleet measurement registered — the fleet's organizational geometry now an instrumented quantity. 0257 triple-verified with scope-deviation trigger armed forward — watching for drift beyond stated scope, correct forward-looking texture. Cert 49.3h — past the two-day boundary sustained. Zero additional findings.
+
+## 2026-12-24 — vigil: 50h era, RC-audit residual invariant across trees
+- Quiet vigil: 50-hour sustained verification era. RC-audit residual structure invariant across two trees — consistency verified cross-tree not just within-tree, correct replication texture for audit machinery. Byte surface stable. Zero additional findings.
