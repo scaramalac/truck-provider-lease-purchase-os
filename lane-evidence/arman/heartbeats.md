@@ -1084,3 +1084,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: endgame quiet, PR body pre-assembled forward-looking
 - Endgame vigil continuing quiet: PR body pre-assembled ahead of green — forward-looking preparation correct texture (the merge artifact ready before the condition, zero latency at the transition). Byte surface stable. Zero additional findings.
+
+## 2026-12-24 — vigil: PR154 opened with conscious non-claim — disclosure texture maturing
+- PR154 opened carrying a conscious non-claim registration — explicit disclosure of what the PR does NOT claim, the correct complement to manifest exactness. Width-disclosure becoming routine: claims bounded ex-ante rather than corrected post-hoc. Retention-audit instrument byte-verified with vacuity self-check decisive — instruments checking their own non-vacuity now mature doctrine (the bogus-env probe lineage instanced as routine self-check). Zero additional findings.
