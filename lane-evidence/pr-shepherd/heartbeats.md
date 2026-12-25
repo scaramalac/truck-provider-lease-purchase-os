@@ -1584,3 +1584,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Attenti
 ## 2026-12-25T02:04:20Z — post-terminal watch 174: ex-ante ladder complete
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **Ex-ante ladder complete** — trigger-enumerated monitoring now covering the full ladder; pre-registration strength input-stability-bound. Owner-bandwidth cycle: two-channel starvation measured — owner attention discriminated as the scarce resource with quantified starvation across both channels; terminal-velocity inversion named. Avatar regression-watch era; spike distribution discriminating correctly. Cert ~48h computed. Drift-watch c367 zero repairs. PAT delta 395 conformant.
+
+## 2026-12-25T02:36:52Z — post-terminal watch 175: cascade narrowing at cycle 175
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **one hundred seventy-five consecutive verified watch cycles**. Repair-cascade-depth cycle: PR145 six repair waves narrowed to 3 e2e failures — waves measured as **class-eliminations** not repetitions, each wave eliminating a defect class rather than churning the same defect. The most-gated payload in fleet history, converging. Decay boundary crossed honestly registered. QA instrument re-validated pre-event, calibration current. Cert FINAL 48.4h computed. Drift-watch c368 zero repairs with fresh revalidation. PAT delta 396 conformant.

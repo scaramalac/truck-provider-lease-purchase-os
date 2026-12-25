@@ -434,3 +434,4 @@
 - 01:05Z quiet — report-input v1.3 delta consolidation window, correction ecology standard, qa cycle-50 milestone. No metric routing. Lane idle-correct.
 - 01:38Z quiet — attention-as-verified-surface doctrine, PR145 red-at-head fixture modernization pending. No metric routing. Lane idle-correct.
 - 02:03Z quiet — ex-ante ladder complete, owner-bandwidth two-channel starvation measured, cert ~48h. No metric routing. Lane idle-correct.
+- 02:32Z quiet — PR145 cascade narrowed to 3 e2e failures (most-gated payload, six waves), owner-bandwidth bottleneck confirmed, cert 48.4h. No metric routing. Lane idle-correct.
