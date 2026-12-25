@@ -37,7 +37,9 @@ export type ObservabilityEventType =
   | 'auth'
   | 'privileged-action'
   | 'migration-execution'
-  | 'storage-retention-commit';
+  | 'storage-retention-commit'
+  | 'secret-access'
+  | 'audit-consumption';
 
 export type ObservabilitySeverity = 'operational' | 'security' | 'financial';
 
@@ -86,7 +88,9 @@ const EVENT_TYPES: ReadonlySet<string> = new Set([
   'auth',
   'privileged-action',
   'migration-execution',
-  'storage-retention-commit'
+  'storage-retention-commit',
+  'secret-access',
+  'audit-consumption'
 ]);
 const SEVERITIES: ReadonlySet<string> = new Set(['operational', 'security', 'financial']);
 const OUTCOMES: ReadonlySet<string> = new Set(['success', 'failure']);
@@ -280,5 +284,62 @@ export function emitAuthEvent(input: {
     organizationId: input.organizationId ?? null,
     entityId: input.entityId ?? null,
     detail: input.detail ?? {}
+  }, sink);
+}
+
+/**
+ * Typed producer: secret-access audit events (PAPER-5 consumption control,
+ * round-3). Ids, names, roles, classifications only — never secret values.
+ * The classification field carries the consumption-control verdict so the
+ * alert surface is machine-filterable downstream.
+ */
+export function emitSecretAccessEvent(input: {
+  secretName: string;
+  readerRole: string;
+  classification: string;
+  outcome: ObservabilityOutcome;
+  escalationLevel?: string;
+  detail?: Record<string, string | number | boolean | null>;
+}, sink?: ObservabilitySink): void {
+  emitObservabilityEvent({
+    eventType: 'secret-access',
+    severity: 'security',
+    action: 'secret-read',
+    outcome: input.outcome,
+    entityId: input.secretName,
+    detail: {
+      readerRole: input.readerRole,
+      classification: input.classification,
+      ...(input.escalationLevel ? { escalationLevel: input.escalationLevel } : {}),
+      ...(input.detail ?? {})
+    }
+  }, sink);
+}
+
+/**
+ * Typed producer: audit-consumption witness events (PAPER-5). Emitted when a
+ * review attestation is recorded or when cadence validation runs, so the
+ * consumption control itself leaves audit evidence — the watcher watches the
+ * watcher. Counts and ids only.
+ */
+export function emitAuditConsumptionEvent(input: {
+  action: 'review-attestation-recorded' | 'cadence-validation-run';
+  outcome: ObservabilityOutcome;
+  reviewerId?: string;
+  violationCount?: number;
+  attestationCount?: number;
+  detail?: Record<string, string | number | boolean | null>;
+}, sink?: ObservabilitySink): void {
+  emitObservabilityEvent({
+    eventType: 'audit-consumption',
+    severity: 'security',
+    action: input.action,
+    outcome: input.outcome,
+    detail: {
+      ...(input.reviewerId ? { reviewerId: input.reviewerId } : {}),
+      ...(input.violationCount !== undefined ? { violationCount: input.violationCount } : {}),
+      ...(input.attestationCount !== undefined ? { attestationCount: input.attestationCount } : {}),
+      ...(input.detail ?? {})
+    }
   }, sink);
 }
