@@ -2711,3 +2711,8 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-25T16:00:46.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T16:26:04.382Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-25T16:02:48.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
