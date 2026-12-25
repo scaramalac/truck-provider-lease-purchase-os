@@ -2237,3 +2237,33 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `pluto` entered idle (was dead), age 1h 18m, last activity 2026-12-25T06:26:21.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `security-reviewer` entered idle (was dead), age 1h 18m, last activity 2026-12-25T06:26:21.000Z; assignment: Security review/verdict relay
+
+## 2026-12-25T07:49:42.660Z
+- CRITICAL: `noe` entered dead (was idle), age 2h 21m, last activity 2026-12-25T05:28:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- CRITICAL: `pluto` entered dead (was idle), age 2h 21m, last activity 2026-12-25T05:28:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 21m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T07:29:23.000Z; assignment: unknown
+
+## 2026-12-25T07:54:54.419Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T07:34:22.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-25T07:34:24.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-25T07:31:10.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T08:00:04.665Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-25T07:37:38.000Z; assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-25T07:37:55.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-25T08:05:17.301Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T07:44:37.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-25T08:10:28.767Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay

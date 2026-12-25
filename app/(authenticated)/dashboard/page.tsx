@@ -29,7 +29,8 @@ const modules = [
 
 const cents = (value: unknown) => Number(value ?? 0);
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const params = await searchParams;
   const context = await requireManagementContext('dashboard.executive.read');
   const sessionTokenHash = await getSessionTokenHash();
   const canReadKpis = context.permissions.has('operations.kpi.read');
@@ -102,6 +103,7 @@ export default async function DashboardPage() {
       description="A business-intelligence command center reading verified rows from the development PostgreSQL database. Missing actual financial measures remain explicit insufficient-data states rather than fabricated trends."
       actions={<><Link className={secondaryButtonClass} href="/profitability">Scenario planning<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/reports">Open reports</Link></>}
     />
+    {params.notification === 'invalid' ? <p role="alert" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">The notification reference was invalid and no record was changed.</p> : null}{params.notification === 'read' ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Notification marked as read.</p> : null}
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Executive financial indicators">
       <MetricCard label="Freight revenue YTD" value={formatCents(cents(data.settlementTotals.ytd_freight))} detail={`${formatCents(cents(data.settlementTotals.month_freight))} current month · posted synthetic settlements`} tone="blue" icon={<ChartSpline className="h-5 w-5" />} />

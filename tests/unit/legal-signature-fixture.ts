@@ -2,7 +2,9 @@ import type { PoolClient } from 'pg';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
+import { buildAcceleratedOwnershipEconomics } from '@/lib/contracts/canonical-artifacts';
 import { systemDb } from '@/lib/db';
+import { createCanonicalFinancingArtifacts } from './canonical-artifact-fixture';
 import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent } from '@/lib/legal-workflow/signature-service';
 
 export function signatureFixturePayload(input: {
@@ -18,7 +20,7 @@ export function signatureFixturePayload(input: {
   tractor: { id: string; unit_number: string; vin: string; model_year: number; make: string; model: string };
   trailer: { id: string; unit_number: string; vin: string; model_year: number; make: string; model: string };
 }): ContractTransactionPayload {
-  return {
+  const base: ContractTransactionPayload = {
     transactionType: 'accelerated_lease_purchase',
     effectiveDate: '2026-04-01',
     commencementDate: '2026-04-01',
@@ -38,26 +40,63 @@ export function signatureFixturePayload(input: {
     lessorIndependenceConfirmed: true,
     financingProviderType: 'independent_financing_provider',
     relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.',
-    financingChargeCents: 2260100,
-    nominalAnnualFinancingRatePercent: 43.5789,
     paymentContinuationIndependentOfCarrier: true,
     tractorUnitId: input.tractor.id,
     tractorUnitNumber: input.tractor.unit_number,
     tractorVin: input.tractor.vin,
     tractorYearMakeModel: `${input.tractor.model_year} ${input.tractor.make} ${input.tractor.model}`,
     tractorOdometerMiles: 325000,
+    tractorEngineHours: 11200,
+    tractorColor: 'White',
+    tractorPlateNumber: 'SYNTHETIC-PLATE-IL-000',
+    tractorLastPmDate: '2026-02-15',
+    tractorLastPmMileage: 318000,
+    tractorKnownDefectsSummary: 'none documented at delivery — see TP-LP-014 condition report',
+    factoryWarrantyStatus: 'expired — no factory warranty remaining',
+    extendedWarrantyCoverage: 'none',
+    mileageLimitationTerms: 'none',
+    firstSafetyComplianceEvidenceDueDate: '2026-06-30',
+    possessionTransferDate: '2026-04-01',
+    possessionTransferTimeOfDay: '09:00',
+    possessionTransferLocation: 'Synthetic Lessor yard, Joliet IL',
+    salesUseTaxAllocation: 'contractor',
+    titleRegistrationFeeAllocation: 'contractor',
+    heavyVehicleUseTaxAllocation: 'contractor',
+    lumperCostAllocation: 'contractor_actual_documented_cost',
+    fuelCostAllocation: 'contractor',
+    iftaCostAllocation: 'contractor_actual_documented_cost',
+    permitsPlatesCostAllocation: 'contractor_actual_documented_cost',
+    ferriesScalesCostAllocation: 'contractor_actual_documented_cost',
+    uccFilingResponsibility: 'Lessor files at Lessor expense; no filing-cost pass-through to Contractor',
+    titleHoldingArrangement: 'title held by Contractor with lien noted in favor of Lessor',
+    pmAInterval: 'every 10,000 miles',
+    pmBInterval: 'every 25,000 miles',
+    pmCInterval: 'every 12 months',
+    brakesServiceInterval: 'inspected every PM-B service',
+    tiresServiceInterval: 'inspected every PM-A service',
+    alignmentServiceInterval: 'every 12 months or on documented tire-wear evidence',
+    aftertreatmentDefServiceInterval: 'inspected every PM-B service',
+    coolingSystemServiceInterval: 'inspected every PM-C service',
+    fifthWheelServiceInterval: 'lubricated and inspected every PM-B service',
+    lightsServiceInterval: 'inspected every PM-A service',
+    mudflapsServiceInterval: 'inspected every PM-A service',
+    maintenanceAccountUsableForSchedule: true,
+    leasePaymentIncludesScheduleServices: false,
+    illinoisTaxClassification: 'motor vehicles required to be registered in Illinois — lease tax generally inapplicable per the structural addendum analysis; semitrailer status documented for the trailer unit',
+    equipmentPaymentMethodElection: 'direct_pay',
+    trailerPaymentMethodElection: 'direct_payment',
+    trailerRentalTermElection: 'week_to_week',
+    trailerSubstitutionProcedure: 'substitute trailer availability is not guaranteed; on documented breakdown the independent trailer owner/lessor and Contractor arrange a documented substitute or repair with interchange receipts at each exchange',
+
     trailerUnitId: input.trailer.id,
     trailerUnitNumber: input.trailer.unit_number,
     trailerVin: input.trailer.vin,
     trailerYearMakeModel: `${input.trailer.model_year} ${input.trailer.make} ${input.trailer.model}`,
-    purchasePriceCents: 4_500_000,
     downPaymentCents: 0,
-    weeklyPaymentCents: 65_000,
+    weeklyPaymentCents: 57_600,
     paymentTermMonths: 24,
     paymentTermWeeks: 104,
     startupDeferralWeeks: 2,
-    purchaseOptionType: 'ownership completion purchase option',
-    residualAmountCents: 100,
     businessConfigurationSnapshot: {
       configVersionId: input.configVersionId,
       configVersion: input.configVersion,
@@ -75,7 +114,10 @@ export function signatureFixturePayload(input: {
     carrierPercent: input.carrierPercent,
     weeklyTrailerRentCents: input.weeklyTrailerRentCents,
     trailerRentalElection: true,
-    insuranceElections: { tractorPhysicalDamage: true, trailerPhysicalDamage: true, occupationalAccident: true, nonTruckingLiability: true },
+    trailerOwnerLessorLegalName: 'Synthetic Independent Trailer Leasing LLC',
+    trailerOwnerLessorAddress: '200 Synthetic Trailer Way, Indianapolis IN',
+    trailerOwnerLessorEmail: 'trailerlessor@example.invalid',
+    insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: false, nonTruckingLiability: false },
     escrowReserveElections: { maintenanceReserve: true, tireReserve: false, securityEscrow: true },
     operationalElections: { fuelCardTollAdvances: false },
     ancillaryServiceElections: [],
@@ -90,6 +132,33 @@ export function signatureFixturePayload(input: {
     ],
     equipmentPurchaseCharacterization: 'counsel_unresolved'
   };
+  // Canonical economics: exact derivation, correct by construction.
+  const cashPriceCents = base.downPaymentCents + base.weeklyPaymentCents * base.paymentTermWeeks;
+  if (cashPriceCents % 5 !== 0) throw new Error('test fixture requires cash price divisible by 5 for exact canonical derivation');
+  const derivedBasisCents = (cashPriceCents * 4) / 5;
+  const economics = buildAcceleratedOwnershipEconomics({
+    documentedVehiclePurchaseCostCents: derivedBasisCents,
+    vehiclePurchaseEvidence: { evidenceType: 'purchase_invoice', evidenceDate: '2026-03-01', evidenceReference: 'SYNTHETIC-PURCHASE-INVOICE-0001', documentObjectId: 'synthetic-evidence-object-0001' },
+    documentedReconditioningCostCents: 0,
+    reconditioningEvidence: { evidenceType: 'reconditioning_invoice', evidenceDate: '2026-03-05', evidenceReference: 'SYNTHETIC-RECON-INVOICE-0001', documentObjectId: 'synthetic-evidence-object-0002' },
+    valuationEvidence: { providerOrSource: 'Synthetic Valuation Service', valuationDate: '2026-03-02', valuationAmountCents: 5_900_000, documentObjectId: 'synthetic-evidence-object-0003' },
+    downPaymentCents: base.downPaymentCents,
+    weeklyPaymentCents: base.weeklyPaymentCents,
+    paymentCount: base.paymentTermWeeks
+  });
+  base.acceleratedOwnershipEconomics = economics;
+  base.documentedVehiclePurchaseCostCents = economics.documentedVehiclePurchaseCostCents;
+  base.documentedReconditioningCostCents = economics.documentedReconditioningCostCents;
+  base.vehiclePurchaseEvidence = economics.vehiclePurchaseEvidence;
+  base.reconditioningEvidence = economics.reconditioningEvidence;
+  base.valuationEvidence = economics.valuationEvidence;
+  base.purchasePriceCents = economics.cashPriceCents;
+  base.residualAmountCents = 0;
+  base.financingChargeCents = 0;
+  base.nominalAnnualFinancingRatePercent = 0;
+  base.purchaseOptionType = 'zero_full_amortization';
+  base.startupDeferralWeeks = economics.startupDeferralWeeks;
+  return base;
 }
 
 export const migrationOwnerFixtureLane: unique symbol = Symbol('migration-owner-fixture-lane');
@@ -143,6 +212,7 @@ async function createGeneratedSignatureFixtureWithClient(db: PoolClient, organiz
     trailer: trailer.rows[0]!
   });
   await saveTransactionInput(db, { organizationId, contractInstanceId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
+  await createCanonicalFinancingArtifacts(db, { organizationId, contractInstanceId, contractorId: contractor.rows[0]!.id, actorUserId: user.rows[0]!.id, structure: 'independent_third_party_financing', providerLegalName: payload.lessorLegalName });
   await generatePopulatedContractPackage(db, { organizationId, contractInstanceId, userId: user.rows[0]!.id });
   const fixture = await db.query<{ workflow_instance_id: string; contractor_id: string; required_document_instance_id: string; generated_document_id: string }>(
     `select wi.id workflow_instance_id,wi.contractor_id,rdi.id required_document_instance_id,cgd.id generated_document_id
