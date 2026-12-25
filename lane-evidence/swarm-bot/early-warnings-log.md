@@ -2171,3 +2171,7 @@
 ## 2026-12-25T06:42:33.423Z
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T06:21:22.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T06:21:33.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T06:47:42.559Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
