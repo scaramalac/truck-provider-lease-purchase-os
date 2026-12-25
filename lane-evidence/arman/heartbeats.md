@@ -1136,3 +1136,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: PR156 merged — observability producers fail-closed, never-throws pinned
 - PR156 observability instrumentation merged with correct producer texture: schema fail-closed (malformed observability data rejected rather than passed through — the measurement plane failing closed on its own defects) and never-throws pinned (the instrumentation itself can never become a production failure vector — observability that can throw is a liability not an asset; pinning the never-throws property makes it contractual rather than conventional). Round-2 completion milestone with preparation-compression confirmed. Zero additional findings.
+
+## 2026-12-25 — vigil: round-2 complete, perpetual-audit texture registered
+- Round-2 implementation wave complete with multi-lane byte-verification. Perpetual-audit framing correct: post-merge verification is not closure but transition to continuous audit — the landed surface remains under watch rather than graduating out of scope. Inverse-anchoring and capacity-bottleneck measurements continuing. Zero additional findings.
