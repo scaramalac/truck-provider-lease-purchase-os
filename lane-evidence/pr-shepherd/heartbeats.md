@@ -1624,3 +1624,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR155
 ## 2026-12-25T06:58:43Z — post-terminal watch 184: erratum texture, merge-structure gate
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Erratum-and-discovery cycle: viktor honest erratum — green was relayed wrongly; the real final blocker was a seed-ordering fixture, repaired at b88de25c2. **PR145 merge-structure gate BLOCKING** — conflicts on R5-1 wiring surfaces, resolution requires byte-verification; the endgame now structural not behavioral. Wave-acceleration measured — round-2 velocity quantified with verification-depth-constant discrimination (speed is not depth sacrifice). CI observability unlocked. Cert 52.8h computed. Drift-watch c378 zero repairs. PAT delta 406 conformant.
+
+## 2026-12-25T07:21:34Z — post-terminal watch 185: VALIDATE GREEN, merge-structure final gate
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **VALIDATE GREEN milestone** — PR145 full pipeline green at b88de25c2 after seven repair waves. Merge-structure gate now the final blocker — R5-1 surface conflicts — with the **CTO conflict-resolution review protocol pre-registered before resolution begins**: merge-as-defect-vector doctrine, byte-fingerprint oracles; the resolution itself will be verified, not trusted. Behavioral re-execution triggered on the green. Cert FINAL 53.5h computed. Drift-watch c378 zero repairs. PAT delta 407 conformant.
