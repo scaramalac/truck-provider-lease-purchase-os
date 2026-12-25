@@ -1,22 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-25T00:37:29.235Z)
+# SWARM BOT early warnings — current (2026-12-25T00:43:55.899Z)
 
 Fleet alerts: **0**; lane alerts: **13**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 23m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-25T00:14:12.000Z |
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-25T00:15:45.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-25T00:15:59.000Z |
-| warning | ci-doctor | idle | 28m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-25T00:08:50.000Z |
-| warning | cto | idle | 1h 6m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T23:31:17.000Z |
-| critical | noe | dead | 8h 13m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-25T00:16:07.000Z |
-| critical | pluto | dead | 19h 53m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | release-tester | idle | 23m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-25T00:13:33.000Z |
-| critical | security-reviewer | dead | 7h 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| warning | software-factory | idle | 27m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-25T00:09:39.000Z |
-| critical | transport-primary | dead | 8h 13m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-25T00:15:38.000Z |
+| warning | anomaly-watcher | idle | 29m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-25T00:14:12.000Z |
+| warning | atlas | idle | 25m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-25T00:18:43.000Z |
+| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-25T00:22:22.000Z |
+| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T00:22:22.000Z |
+| warning | cto | idle | 1h 12m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T23:31:17.000Z |
+| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-25T00:22:12.000Z |
+| critical | noe | dead | 8h 20m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| critical | pluto | dead | 20h | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-25T00:23:25.000Z |
+| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-25T00:22:45.000Z |
+| critical | security-reviewer | dead | 8h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-25T00:23:06.000Z |
+| critical | transport-primary | dead | 8h 20m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 39912f3 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
