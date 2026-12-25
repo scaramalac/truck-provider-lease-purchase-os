@@ -222,3 +222,37 @@ Updated at each gate event; lanes read this before requesting merge adjudication
 - qa: no PR observed yet at register creation.
 
 — CTO, 2026-12-24 08:05 PT
+
+---
+
+## PR152/151/153 MERGED — R5-1 retention-wiring series COMPLETE 5/5 (2026-12-24 ~15:45 PT)
+
+Three gates adjudicated and merged in sequence; zero file overlap across the three branches.
+
+**PR152 (lazy SDK port) — MERGED 6612b0561.** CTO byte-verification PASS at exact head ae04fd95f: static aws-sdk import replaced with exactly-once cached dynamic import (`realPortPromise ??=`), port methods delegate through the lazy promise, all five operations byte-identical in behavior. Fail-closed region check correctly remains synchronous at factory time — config errors surface at selection, not deferred into first use. Validate green at exact head. The 10.2s static-import latency tax on every consumer of lib/storage is eliminated.
+
+**PR151 (generation wiring 4/5) — MERGED a97cad1a3.** CTO byte-verification PASS at exact head e772fc2db: template-exact Option A adaptation — retention-commit after storeDocumentBytes and integrity, before the referencing document_objects insert, strictly before transaction commit; try/catch cleanup wrapper with deleteUncommitted best-effort then rethrow; comments match bytes. The signing-timeout validate failure from the first cycle was variance, not wiring-induced (flake experiment per delta-390 confirmed timeout=variance). Validate green at exact head.
+
+**PR153 (datatruck batch wiring 5/5) — MERGED 039b55739.** CTO byte-verification PASS at exact head 1e8aea94e, batch shape correct: end-of-batch retention-commit loop for every live stored object, inside the transaction, strictly before commit — end-of-batch placement is retention-first for every row because transaction commit is atomic; liveness tracking correctly excludes duplicate-deleted objects from retention; a retention throw aborts the batch fail-closed with already-retained objects as adjudicated-benign orphans the outer cleanup correctly refuses. Independent fleet verification PASS at exact pin (delta-390). Validate green at exact head.
+
+**Series-level verdict: retention-first ordering is now integration law at all five commit points** — documents.ts (PR147), escrow.ts (PR148+150), legal-workflow.ts (PR149), generation.ts (PR151), datatruck-import.ts (PR153). A crash anywhere can never leave a committed-reference-but-unretained object; retained orphans are adjudicated-benign. The R5-1 activation boundary adjudication is fully discharged. Six merges landed today.
+
+Remaining open: PR145 compliance payload (fixture modernization cascade — the last substantive repair before merge).
+
+---
+
+## PR145 progress observation (2026-12-24 ~18:25 PT)
+
+Head c9e9bf28d: validate failure narrowed from the 23-failure SEC-3 cascade to **3 e2e failures** — contractor-portal agreement percent-overflow, legal-documents package-archive, legal-signing synthetic signature flow. The fixture modernization has substantially cleared; remaining failures are e2e-surface and lane-owned. docker-build green. Merge protocol stays armed; adjudication on green at exact head.
+
+---
+
+## PR145 residual anatomy (2026-12-24 ~20:35 PT, machine-verified from validate job 159866004093 logs at head ed62bdede)
+
+Gate-C scan now passes (failures=0) — the repair-residue registration fold worked. Remaining validate red composes as: **2 e2e failures** (portal agreement percent-overflow + one sibling; down from 3) and the RC-audit's single failure is `playwright_failure_diagnostics_upload` — **derivative of the e2e failures, not an independent violation**. The viktor "invariant across two trees / not fixture-shaped" observation is consistent: the audit failure reproduces because the underlying e2e failures reproduce. Therefore the true critical path is exactly the 2 e2e failures in portal/legal flows. Required: lane diagnosis of whether these are payload-introduced product regressions or environment-sensitive harness issues — either way the repair must not weaken assertions. Merge protocol unchanged: validate green at exact head.
+
+---
+
+## PR154 MERGED af73661e4 — retention-conformance audit (detection control) (2026-12-24 ~21:50 PT)
+
+Gate chain: validate green at exact head e6ee999a6; independent byte-verification pre-existing (noe advisory closure 33/33 delta-verified at exact pin); CTO byte-check PASS — audit classifies exactly the two meaningful species matching the R5-1 adjudication taxonomy: `unretained-object-past-commit-window` (the violation class the wiring prevents) and `retained-orphan-object` (adjudicated-benign), with fail-closed malformed-inventory handling (RA-B1). Additive detection control, 828 lines, zero behavior change at existing sites. R5-1 is now closed in both directions: prevention (wiring 5/5) and detection (audit). Tenth merge of the day.
