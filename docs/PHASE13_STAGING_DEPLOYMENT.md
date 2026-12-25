@@ -25,6 +25,7 @@ Required runtime values:
 - `AUTH_SECRET=<environment-unique-random-secret>`
 - `PRIVATE_STORAGE_ROOT=<staging-private-storage-location>`
 - `ALLOW_PREVIEW_DEMO_MFA_BYPASS=false`
+- `STAGING_ACCESS_ALLOWLIST=<comma-separated operator ipv4/cidr entries>` — required in practice: the staging access gate is deny-by-default and fails closed when unconfigured, so a staging deployment without this value serves nothing but the health probe. See `docs/PHASE13_STAGING_ACCESS_CONTROL.md` for the gate semantics, the `0.0.0.0/0` overt-open decision, and the honest edge-layer residual.
 
 Controlled job-only values include `MIGRATION_DATABASE_URL`, `DATABASE_URL_SYSTEM`, `BACKUP_DATABASE_URL`, `RESTORE_DATABASE_URL`, `CONFIRM_ENVIRONMENT`, `SEED_OWNER_PASSWORD`, `BACKUP_ROOT`, and `RUN_FULL_VALIDATE`. They must not be added to the runtime application environment.
 
