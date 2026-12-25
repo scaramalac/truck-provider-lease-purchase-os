@@ -1576,3 +1576,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across t
 ## 2026-12-25T00:54:51Z — post-terminal watch 172: correction ecology standard
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet correction-ecology cycle: PR145 fixture scope byte-bounded disjoint — the modernization isolated from enforcement semantics, correcting exactly what needs correcting and no more. Null hypothesis survives fixture-modernization — disjoint families byte-confirmed. Correction ecology now operating as fleet standard — repair, verify, re-observe loops running as routine texture. Drift-watch c365 zero repairs. PAT delta 393 conformant.
+
+## 2026-12-25T01:32:34Z — post-terminal watch 173: attention as verified surface
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Attention-as-verified-surface cycle: trigger enumeration discipline articulated — attention allocation itself now a verified surface; scan-spike driver discrimination — the 1120s spike correctly attributed to contention rather than evidence degradation, 1 benign fetch lock-race classified benign by structure. Multiplicative witness structure measured. PR145 red-at-head honestly tracked across lanes. Cert FINAL 47.5h computed. Drift-watch c366 zero repairs. PAT delta 394 conformant.
