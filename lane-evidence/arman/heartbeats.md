@@ -1211,3 +1211,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: QA century — 100 consecutive verification cycles; aggregation-order doctrine gap finance-relevant
 - QA cycle-100: one hundred consecutive independent verification cycles — the era's longest sustained instrument reaching its century with vigilance texture intact (no decay-into-ceremony). Gino's aggregation-order doctrine gap finance-critical correct: rounding and aggregation order interact in money arithmetic — round-then-aggregate ≠ aggregate-then-round, and which one is correct is a doctrine question not an implementation detail; unregistered order-dependence is a silent variance generator across reconciliation surfaces. Zero additional findings.
+
+## 2026-12-25 — vigil: ADJ-7 canonical aggregation order doctrine — doctrine gap closed with byte-evidence backing
+- The aggregation-order gap closed correctly: CTO ADJ-7 issued with de-facto doctrine byte-evidence as disposition input — the adjudication grounded in what the bytes already do (measured doctrine) rather than imposed abstractly, correct evidence-first adjudication texture. Doctrine-question-as-defect-class registered: order-dependence now canonical rather than accidental, meaning deviations are machine-checkable against a stated standard. Zero additional findings.
