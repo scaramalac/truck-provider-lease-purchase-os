@@ -87,12 +87,21 @@ describe('R5-1 retention-first wiring invariant', () => {
         }
 
         if (shape === 'direct-insert') {
-          // retention strictly before the referencing insert, and sites strictly paired
+          // retention strictly before the referencing insert, and sites strictly paired.
+          // pairing discipline (ariel mutation-proven vacuity repair): it is not enough
+          // that SOME insert follows the commit — later sites would provide existential
+          // cover. The pin is the inverse: NO referencing insert may appear in the
+          // interval (write, commit). The first insert after the write must be the one
+          // the commit precedes.
           const nextWrite = writes.find((idx) => idx > writeIdx);
           if (nextWrite !== undefined) expect(commitIdx!).toBeLessThan(nextWrite);
-          const insertIdx = referenceInserts.find((idx) => idx > commitIdx!);
-          expect(insertIdx, 'write site must commit into document_objects').toBeDefined();
-          expect(insertIdx!).toBeGreaterThan(commitIdx!);
+          const firstInsertAfterWrite = referenceInserts.find((idx) => idx > writeIdx);
+          expect(firstInsertAfterWrite, 'write site must commit into document_objects').toBeDefined();
+          expect(
+            firstInsertAfterWrite!,
+            'no referencing insert may intervene between write and retention commit — ' +
+            'retention must attach before the insert that makes the object referenced evidence'
+          ).toBeGreaterThan(commitIdx!);
         } else if (shape === 'indirect-single') {
           // retention strictly before the processDocumentUpload commit point
           const uploadIdx = uploadCalls.find((idx) => idx > writeIdx);
