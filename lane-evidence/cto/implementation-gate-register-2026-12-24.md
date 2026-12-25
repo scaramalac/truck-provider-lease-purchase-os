@@ -445,3 +445,23 @@ head e195230e5.
 Post-merge empirical confirmation: terraform validate executed directly against
 canon head post-161-merge — "Success! The configuration is valid." Red-baseline
 closure verified by execution, not inference.
+
+## 2026-12-25 ~08:50 PT — PR157 merged (59efa5d13d) — round-2 reallocated assignment 3 (migration-currency witness) — ROUND-2 COMPLETE 6/6
+
+Full gate cleared at exact head 57155eb69: validate + docker-build green at exact
+head. Byte-verification in two parts: base verification at e195230e5 (exact-match
+semantics via existing compareMigrationManifestEntries primitive — no duplicate
+ledger; all three drift species fail-closed; signing honestly registered as
+provisioning-gated residue) plus delta verification of the ordering repair
+57155eb69 (isolation guard first — the more fundamental invariant's evidence can
+no longer be masked by the witness; witness reads only DATABASE_URL; fail-closed
+on absent credential retained verbatim; no weakening anywhere). The lane's own
+evidence-mask diagnosis was correct and its repair exactly matched the registered
+root cause. Merge-tree clean. Eighteenth merge of the wave.
+
+ROUND-2 COMPLETE: all six assignments discharged — 155 (APP_ENV identity), 156
+(observability producers), 158 (actor-lane credential custody), 159+161
+(backup-custody invariants, non-launderable form), 160 (staging access/noindex),
+157 (migration-currency witness). The phase-13 implementable-locally remainder
+from the security-reviewer's first-deployment-blocker register is now integration
+law end-to-end. Open PRs: only the #41 integration umbrella.
