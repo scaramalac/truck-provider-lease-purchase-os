@@ -3090,3 +3090,12 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T20:24:54.000Z; assignment: unknown
+
+## 2026-12-25T20:51:02.512Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-25T20:27:53.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-25T20:28:10.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-25T20:27:59.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
