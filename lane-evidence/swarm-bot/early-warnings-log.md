@@ -3233,3 +3233,10 @@
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-25T22:15:53.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-25T22:15:54.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-25T22:41:07.523Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-25T22:20:51.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T22:20:36.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-25T22:16:28.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-25T22:19:47.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
