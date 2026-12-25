@@ -2372,3 +2372,19 @@
 ## 2026-12-25T09:43:35.271Z
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-25T09:48:44.484Z
+- WARNING: `cto` entered idle (was active), age 25m, last activity 2026-12-25T09:23:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T09:26:55.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T09:26:48.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T09:53:53.322Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T09:33:42.000Z; assignment: CI-truth corroboration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T09:59:02.194Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-25T09:36:57.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-25T09:38:33.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-25T09:36:04.000Z; assignment: unknown
