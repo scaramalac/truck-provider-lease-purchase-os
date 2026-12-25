@@ -441,3 +441,5 @@
 - 04:21Z quiet — retention-audit advisory closure 33/33 delta-verified PASS-ready, Gate-C cleared, pluto resumed. No metric routing. Lane idle-correct.
 - 04:45Z quiet — PR145 endgame razor-thin residual 2 e2e failures, zero portal ~51h, cert FINAL 50.8h. No metric routing. Lane idle-correct.
 - 05:08Z quiet — endgame vigil, PR body pre-assembled for retention-audit opening, zero portal ~51.3h. No metric routing. Lane idle-correct.
+- 05:35Z PR154 retention-audit OPENED — tip-hash practice pays off, instrument vacuity self-check decisive, MC-29 resolved. cert FINAL 51.8h. No metric routing. Lane idle-correct.
+- 05:58Z PR154 MERGED — R5-1 closed both directions (prevention+detection), retasking round 2, zero portal ~52.2h. No metric routing. Lane idle-correct.
