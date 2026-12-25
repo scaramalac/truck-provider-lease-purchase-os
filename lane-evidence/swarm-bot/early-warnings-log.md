@@ -1890,3 +1890,15 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T02:12:24.000Z; assignment: unknown
+
+## 2026-12-25T02:41:13.204Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-25T02:20:14.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 26m, last activity 2026-12-25T02:15:04.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-25T02:20:13.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-25T02:20:14.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-25T02:20:14.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-25T02:20:14.000Z; assignment: V5 conformance review
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-25T02:20:14.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-25T02:20:14.000Z; assignment: Independent wave verification; note stale heavy-green caveat
