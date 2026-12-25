@@ -287,3 +287,13 @@ When the lane pushes the conflict resolution, the gate requires ALL of:
 4. The resolution commit itself must not introduce unregistered fixture access (repair-residue doctrine, per delta-399).
 
 Pre-registration rationale: resolution review criteria fixed ex-ante cannot be bent post-hoc to admit a convenient resolution.
+
+## PR #145 MERGED — compliance payload v1 landed (merge commit d4a01d78bf, 00:20 PT 2026-12-25)
+
+All four pre-registered conflict-resolution protocol requirements verified:
+1. Validate green at exact head b18bc5b02 — BOTH duplicate-triggered runs completed success (CI-at-exact-head, no lane-local evidence).
+2. All seven controlled surfaces byte-verified verbatim in the resolved tree: retention-first wiring generation/escrow/documents/legal-workflow + datatruck batch shape, both retention-audit species + RA-B1 fail-closed inventory, lazy SDK port, deployment-identity three-context witness, APP_ENV exact injection both task definitions (lines 228/329 identical to canon).
+3. No weakening detected on any controlled surface; resolution direction canon-into-payload, controlled surfaces flow from canon side.
+4. Scan (Gate-C) green at exact head — no unregistered fixture access introduced.
+
+The 23→3→2→1→0 cascade arc is closed end-to-end: SEC-3 fixture modernization, repair-residue registration, seed-ordering fixture repair, then merge-structure resolution under oracle-lattice verification. The compliance payload (C-1 consent-bound applicability derivation + dependents) is now integration law. This is the twelfth merge of the 2026-12-24/25 implementation wave and the last open implementation PR of round 1. Open PRs: only #41 (integration umbrella). Round-2 PRs from compliance/qa-engineer/release-tester/data-analyst/atlas remain in flight.
