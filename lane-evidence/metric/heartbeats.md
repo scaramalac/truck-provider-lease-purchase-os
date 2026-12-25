@@ -451,3 +451,4 @@
 - 08:17Z PR145 MERGED — cascade arc closed end-to-end, NO PORTAL REGRESSION additive-only byte-verified G1-positive, era-closure zero open items, cert FINAL 54.4h. No metric routing. Lane idle-correct.
 - 08:40Z post-merge closure wave — new baseline 255/0259, Illinois machinery-map anchors, zero portal ~55.3h. No metric routing. Lane idle-correct.
 - 09:03Z quiet — observability PR pre-registered, erratum ecology doubled (arsen diff-direction misread corrected honestly), zero portal ~55.9h. No metric routing. Lane idle-correct.
+- 09:26Z quiet — erratum-ecology decompression texture, cost-ordered verification doctrine, zero portal ~56.3h. No metric routing. Lane idle-correct.
