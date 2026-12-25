@@ -59,5 +59,32 @@ jobs:
           if [ -n "$failed" ]; then exit 1; fi
           echo "naming-invariant witnesses green: non-conforming refused, conforming admitted, uniformity 9/9"
 
+      - name: master-password interface negative witness (PAPER-1)
+        run: |
+          # the aws-data module interface must NOT accept master_password --
+          # a variable that does not exist cannot be laundered. Unsupported
+          # arguments are validate-visible arity defects, so this witness is
+          # enforceable at terraform validate. The probe MUST fail validation
+          # with the unsupported-argument error; validate green here would mean
+          # the plaintext-credential interface regressed into existence.
+          set +e
+          (cd infra/terraform/probes/master-password-interface-negative && terraform init -backend=false -input=false -no-color >/dev/null && terraform validate -no-color) > mp-probe.txt 2>&1
+          probe_exit=$?
+          set -e
+          failed=""
+          if [ "$probe_exit" -eq 0 ]; then
+            echo "::error::negative witness inverted — module accepted master_password"; failed=1
+          fi
+          if ! grep -q 'An argument named "master_password" is not expected here' mp-probe.txt; then
+            echo "::error::probe failed but not with the expected unsupported-argument refusal"; failed=1
+          fi
+          # byte-scan: the string must not exist anywhere in the module interface or roots
+          if grep -rn "master_password" infra/terraform/modules/aws-data/ infra/terraform/environments/production/ infra/terraform/environments/staging-aws/ infra/terraform/environments/validation/ 2>/dev/null | grep -v "master_user_secret\|manage_master_user"; then
+            echo "::error::master_password string present in interface or roots"; failed=1
+          fi
+          rm -f mp-probe.txt
+          if [ -n "$failed" ]; then exit 1; fi
+          echo "master-password negative witness green: interface refusal verified, zero plaintext-plumbing bytes"
+
       - name: format check
         run: terraform fmt -check -recursive infra/terraform || echo "::warning::terraform fmt deviations — run terraform fmt -recursive infra/terraform"

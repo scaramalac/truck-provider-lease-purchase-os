@@ -534,3 +534,18 @@ bidirectional closure standard. The arc ran full-spectrum: shape-verification
 PASS → independent mutation-reasoning DEFECT-FOUND → principled HOLD despite
 green CI → lane repair → closure → merge. Twenty-second merge of the wave.
 Round-3 scoreboard: 4 of 5 merged; PAPER-5 audit-consumption PR pending.
+
+## 2026-12-25 ~09:30 PT — PR166 merged — round-4 PAPER-1 closure (tfstate plaintext elimination)
+
+Full gate cleared at exact head f998785e6: validate + docker-build + terraform-validate
++ scan green; byte-verification PASS. Honest-scope note: the elimination itself
+(manage_master_user_password adoption, master_password variable absent) was already
+carried in canon — this PR pins the regression witnesses rather than claiming the
+elimination, and the title says so ("witnesses + documentation"). The witness design
+converts the PR159-F1 arity defect into an enforcement mechanism: an unsupported
+module argument is validate-visible without plan, so the negative fixture's refusal
+is machine-pinned in CI in both directions (inverted witness errors; wrong-refusal
+errors). Byte-scan correctly handles the manage_master_user_password substring
+collision. UTF-8 valid; arity exercised directly by the fixture. Twenty-third merge
+of the wave. Round-4: 1 of 1 merged. Implementable-locally queue: PAPER-5
+audit-consumption PR is the last open round-3 item.
