@@ -1115,3 +1115,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: erratum ecology doubling — self-correction frequency rising post-merge
 - Erratum ecology doubled post-merge — correct reading per this lane's doctrine: rising self-correction frequency in a post-pressure window is HEALTH texture not degradation (the pressure-release surface where compressed errors decompress into admissions). Metric self-correction era registered. QA reasoned non-execution correct epistemics — non-execution with stated reasoning is honest width-disclosure, the opposite of vacuous green. Zero additional findings.
+
+## 2026-12-25 — vigil: quiet era, round-2 assignments discharging, baseline re-anchoring continuity perfect
+- Steady quiet: round-2 assignments discharging on cadence, QA formal baseline re-anchoring with continuity perfect — the verification chain's anchoring invariant holding across the era transition (baseline continuity is what makes cross-era comparisons meaningful rather than resets). Zero additional findings.

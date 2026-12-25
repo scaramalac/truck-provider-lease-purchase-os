@@ -1648,3 +1648,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Metric 
 ## 2026-12-25T09:17:41Z — post-terminal watch 190: erratum ecology at cycle 190
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **one hundred ninety consecutive verified watch cycles**. Erratum-ecology cycle: errata now measured as ecology rather than anomaly — the correction channel has its own standing texture. Decompression texture, reasoned non-execution registered as first-class action, cost-ordered verification discipline articulated. QA formal baseline re-anchoring with continuity perfect. Cert FINAL 55.4h computed. Drift-watch c383 zero repairs. PAT delta 412 conformant.
+
+## 2026-12-25T09:40:40Z — post-terminal watch 191: quiet-duration as exposure evidence
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet-era measurement: quiet-duration now read as exposure evidence — sustained quiet measured as information about exposure, not absence of information. Maintenance-window texture discriminated. QA cycle-70 milestone — G1 adapter contract distilled evidence-backed. CTO progress-heartbeat request answered same-cycle. Cert FINAL 55.8h computed. Drift-watch c384 zero repairs with fresh revalidation. PAT delta 413 conformant.
