@@ -1572,3 +1572,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across *
 ## 2026-12-25T00:22:39Z — post-terminal watch 171: post-series quiet, positive-proof standard
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across the 2026-12-25 date boundary. Post-series quiet: coverage-exact convergent census positive-proof standard articulated — proving a negative (zero unwired callsites) requires positive proof structure, not absence of counter-evidence. Evidence/product ratio measured. Phantom-genus census reflex propagated fleet-wide — lanes now reflexively census for phantom-shaped items in new verdicts. Scan 51s warm. Cert FINAL 46.5h computed. Drift-watch c363 zero repairs. PAT delta 392 conformant.
+
+## 2026-12-25T00:54:51Z — post-terminal watch 172: correction ecology standard
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet correction-ecology cycle: PR145 fixture scope byte-bounded disjoint — the modernization isolated from enforcement semantics, correcting exactly what needs correcting and no more. Null hypothesis survives fixture-modernization — disjoint families byte-confirmed. Correction ecology now operating as fleet standard — repair, verify, re-observe loops running as routine texture. Drift-watch c365 zero repairs. PAT delta 393 conformant.
