@@ -2666,3 +2666,7 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-25T15:29:17.000Z; assignment: V5 conformance review
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T15:56:02.381Z
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-25T15:34:57.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
