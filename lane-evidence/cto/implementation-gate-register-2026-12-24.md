@@ -250,3 +250,9 @@ Head c9e9bf28d: validate failure narrowed from the 23-failure SEC-3 cascade to *
 ## PR145 residual anatomy (2026-12-24 ~20:35 PT, machine-verified from validate job 159866004093 logs at head ed62bdede)
 
 Gate-C scan now passes (failures=0) — the repair-residue registration fold worked. Remaining validate red composes as: **2 e2e failures** (portal agreement percent-overflow + one sibling; down from 3) and the RC-audit's single failure is `playwright_failure_diagnostics_upload` — **derivative of the e2e failures, not an independent violation**. The viktor "invariant across two trees / not fixture-shaped" observation is consistent: the audit failure reproduces because the underlying e2e failures reproduce. Therefore the true critical path is exactly the 2 e2e failures in portal/legal flows. Required: lane diagnosis of whether these are payload-introduced product regressions or environment-sensitive harness issues — either way the repair must not weaken assertions. Merge protocol unchanged: validate green at exact head.
+
+---
+
+## PR154 MERGED af73661e4 — retention-conformance audit (detection control) (2026-12-24 ~21:50 PT)
+
+Gate chain: validate green at exact head e6ee999a6; independent byte-verification pre-existing (noe advisory closure 33/33 delta-verified at exact pin); CTO byte-check PASS — audit classifies exactly the two meaningful species matching the R5-1 adjudication taxonomy: `unretained-object-past-commit-window` (the violation class the wiring prevents) and `retained-orphan-object` (adjudicated-benign), with fail-closed malformed-inventory handling (RA-B1). Additive detection control, 828 lines, zero behavior change at existing sites. R5-1 is now closed in both directions: prevention (wiring 5/5) and detection (audit). Tenth merge of the day.
