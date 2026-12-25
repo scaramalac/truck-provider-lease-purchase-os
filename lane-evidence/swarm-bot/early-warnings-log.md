@@ -3024,3 +3024,8 @@
 - WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-25T19:43:48.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-25T19:44:00.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-25T20:11:03.082Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T19:50:23.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
