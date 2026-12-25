@@ -357,10 +357,16 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
     if (input.paymentTermWeeks !== expectedWeeks) errors.push(`paymentTermWeeks must equal the exact 52-week-year conversion (${expectedWeeks}) for the selected month term`);
   }
   // C2A-R3: a trailer rental/interchange election requires the trailer owner/lessor identity
-  // as pre-signing material facts.
-  if (input.trailerRentalElection) {
+  // as pre-signing material facts. Applicability is program-derived canonically (C-1): the
+  // trailer-interchange lease addendum applies to every transaction in the trailer-program
+  // population (B_STANDARD/C_NEWER/D_INCLUSIVE per the manifest rule) independent of any
+  // management checkbox, so the identity facts are required whenever the program carries the
+  // trailer arrangement — a checkbox can never contract canonical applicability away.
+  const trailerProgramApplies = ['B_STANDARD', 'C_NEWER', 'D_INCLUSIVE'].includes(input.compensationProgramCode);
+  if (input.trailerRentalElection || trailerProgramApplies) {
     if (!input.trailerOwnerLessorLegalName || input.trailerOwnerLessorLegalName.trim() === '') errors.push('trailerOwnerLessorLegalName is required when a trailer rental or interchange arrangement applies');
     if (!input.trailerOwnerLessorAddress || input.trailerOwnerLessorAddress.trim() === '') errors.push('trailerOwnerLessorAddress is required when a trailer rental or interchange arrangement applies');
+    if (!input.trailerOwnerLessorEmail || input.trailerOwnerLessorEmail.trim() === '') errors.push('trailerOwnerLessorEmail is required when a trailer rental or interchange arrangement applies');
   }
   if (!Number.isFinite(input.tractorOdometerMiles) || input.tractorOdometerMiles < 0) errors.push('tractorOdometerMiles must be nonnegative');
   // Batch E operational facts validation — required pre-signing material inputs.

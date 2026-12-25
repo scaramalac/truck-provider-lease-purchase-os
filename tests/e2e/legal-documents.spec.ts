@@ -5,6 +5,7 @@ import '../load-env-helper';
 import { arrangeStepUpEvidenceForUser } from './step-up-arrangement';
 import { systemDb } from '../../lib/db';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { createCanonicalFinancingArtifacts } from '../unit/canonical-artifact-fixture';
 import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 
@@ -118,6 +119,24 @@ test('owner can prepare transaction inputs and generate a populated applicable p
   await page.waitForURL(/\/lease-agreements\/[0-9a-f-]+\/prepare/);
   const contractInstanceId = page.url().match(/\/lease-agreements\/([0-9a-f-]{36})\/prepare/)?.[1];
   if (!contractInstanceId) throw new Error('contract instance id missing from preparation redirect');
+  // H0-R1/R2 artifact arrangement: generation verification fails closed until exactly one
+  // active contractor financing-election artifact and a hash-verified transaction-scoped
+  // TP-LP-048 matrix artifact exist. The fixture arranges the canonical non-blocking pair
+  // exactly as a contractor-signed election plus counsel-approved matrix would present —
+  // structure consistent with the equipment_group_in_house preparation input below.
+  await migrationFixtureDb(async (db) => {
+    const scope = await db.query<{ organization_id: string; contractor_id: string }>(`select organization_id, contractor_id from contract_instances where id=$1`, [contractInstanceId]);
+    const user = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid' limit 1`);
+    if (!scope.rows[0] || !user.rows[0]) throw new Error('artifact arrangement scope missing');
+    await createCanonicalFinancingArtifacts(db, {
+      organizationId: scope.rows[0].organization_id,
+      contractInstanceId,
+      contractorId: scope.rows[0].contractor_id,
+      actorUserId: user.rows[0].id,
+      structure: 'equipment_group_in_house',
+      providerLegalName: 'Equipment Group LLC'
+    });
+  });
   await expect(page.getByRole('heading', { name: 'Guided transaction-specific contract preparation' })).toBeVisible();
   await expect(page.getByText('Structured field dictionary')).toBeVisible();
   await expect(page.getByLabel('Contract generation progress')).toBeVisible();
@@ -177,10 +196,16 @@ test('owner can prepare transaction inputs and generate a populated applicable p
   await page.locator('input[name="valuationAmountDollars"]').fill('59000.00');
   await page.locator('input[name="valuationDocumentObjectId"]').fill('synthetic-evidence-object-0003');
   await page.locator('textarea[name="contractualDeadlines"]').fill(['payment_due|2026-04-15|First regular weekly payment due after startup deferral', 'title_submission_deadline|2028-04-15|Lessor-controlled title submission after cleared final payment', 'escrow_refund_deadline|2028-05-15|Final escrow/refund accounting completion deadline'].join('\n'));
-  // The preparation form carries no trailer owner/lessor capture surface; validation
-  // requires those facts whenever a trailer rental is elected, so this flow exercises
-  // the no-trailer-rental path (the election is never preselected by management).
+  // Trailer-interchange applicability is program-derived canonically (B_STANDARD is a
+  // trailer program): TP-LP-013 applies regardless of any management checkbox, and the
+  // contractor-selected independent trailer owner/lessor identity is pre-signing material.
+  // The flow exercises the interchange-only path: the rental election stays off (the rental
+  // variant would additionally require payment-method, term, and substitution-procedure
+  // facts), but the owner/lessor identity remains required under program-derived applicability.
   await page.locator('input[name="trailerRentalElection"]').uncheck();
+  await page.locator('input[name="trailerOwnerLessorLegalName"]').fill('Independent Trailer Leasing Co LLC');
+  await page.locator('input[name="trailerOwnerLessorAddress"]').fill('4550 Trailer Way, Joliet, IL 60436');
+  await page.locator('input[name="trailerOwnerLessorEmail"]').fill('lessor@independent-trailer.example.com');
   await page.getByRole('button', { name: 'Validate and save transaction input' }).click();
   await expect(page.getByText('Transaction input validated and saved.')).toBeVisible();
   await page.getByRole('button', { name: 'Generate populated applicable package' }).click();

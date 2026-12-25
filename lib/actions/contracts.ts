@@ -224,6 +224,9 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     carrierPercent: Number(contract.gross_pool_percent),
     weeklyTrailerRentCents: Number(contract.weekly_trailer_rent_cents ?? 0),
     trailerRentalElection: booleanField(formData, 'trailerRentalElection'),
+    trailerOwnerLessorLegalName: textField(formData, 'trailerOwnerLessorLegalName'),
+    trailerOwnerLessorAddress: textField(formData, 'trailerOwnerLessorAddress'),
+    trailerOwnerLessorEmail: textField(formData, 'trailerOwnerLessorEmail'),
     // C-1 consent repair: management preparation input never contains insurance, reserve,
     // security-escrow, or fuel elections. Insurance elections and their exact coverage cost
     // facts derive exclusively from signed affirmative contractor election rows joined to
