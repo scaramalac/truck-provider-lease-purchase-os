@@ -7626,6 +7626,24 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     presence: "required",
     adjudicationStatus: "implementation-lane registered to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
   },
+  {
+    id: "scan-403",
+    file: "tests/e2e/step-up-arrangement.ts",
+    line: 12,
+    sqlSha256: "1c3747bc5ad3ded242aad721d99d1e9b32f3461423af1ff320d85faa0a86ef40",
+    wrapper: "migrationFixtureDb",
+    targetTables: [],
+    operation: "fixture-callback",
+    classification: "scan-control",
+    disposition: "integrated-arrangement-lane-pending-adjudication",
+    owner: "product-engineer canon-compliance lane",
+    justification: "E2e fixture arrangement callback for management sign-in helpers: seeds step-up verification evidence for all three action classes required post-P1-SEC-3 for privileged actions exercised in browser-driven flows — runtime lanes hold no evidence-insert authority, so migration-owner arrangement is structurally required; all exercised behavior executes through governed application actions in the running product, and no e2e spec asserts step-up refusal UX.",
+    dataClassification: "nonsecret fixture arrangement of synthetic step-up evidence",
+    removalCondition: "Remove if this exact arrangement no longer requires migration-owner fixture access or security revokes the arrangement registration.",
+    approvalSource: "product-engineer lane execution 2026-12-24 disclosed in canon status; pending integration adjudication",
+    presence: "required",
+    adjudicationStatus: "implementation-lane registered to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
+  },
 ];
 
 export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScanRegistry): void {

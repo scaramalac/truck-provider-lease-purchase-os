@@ -119,11 +119,32 @@ test('agreements completion progress counts executed optional documents in neith
   const organizationId = await migrationFixtureDb(async (db) => (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id);
   const fixture = await migrationFixtureDb(async (db) => createGeneratedSignatureFixture(db, organizationId, { contractorEmail }));
   const counts = await migrationFixtureDb(async (db) => {
+    // Execution-reconciliation-gate fixture modernization: the gate correctly refuses bare
+    // state flips into execution semantics — evidence must exist first. Arrange the valid
+    // manual-execution chain (verified review + executed-document evidence) exactly as a
+    // production wet-signature execution would present, then flip. Enforcement unchanged.
+    const target = await db.query<{ id: string }>(
+      `select rdi.id from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+        where rdi.organization_id=$1 and rdi.workflow_instance_id=$2 and me.required_status <> 'internal_only' and rdi.state not in ('fully_executed','executed_copy_delivered') order by rdi.id limit 1`,
+      [organizationId, fixture.workflow_instance_id]
+    );
+    const targetId = target.rows[0]!.id;
+    const submitter = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+    const reviewerId = submitter.rows[0]!.id;
+    await db.query(
+      `insert into manual_execution_records(organization_id,workflow_instance_id,required_document_instance_id,execution_method,submitted_by_user_id,verification_status,reviewer_user_id,verified_at,verification_notes,evidence)
+       values($1,$2,$3,'wet_signature',$4,'verified',$5,now(),'synthetic e2e arrangement verification','{}'::jsonb)`,
+      [organizationId, fixture.workflow_instance_id, targetId, submitter.rows[0]!.id, reviewerId]
+    );
+    await db.query(
+      `insert into executed_legal_documents(organization_id,workflow_instance_id,required_document_instance_id,execution_method,executed_pdf_sha256,execution_evidence,fully_executed_at,nonbinding_synthetic)
+       values($1,$2,$3,'wet_signature',repeat('c',64),'{}'::jsonb,now(),true)`,
+      [organizationId, fixture.workflow_instance_id, targetId]
+    );
     await db.query(
       `update legal_required_document_instances set requirement_status='optional',state='fully_executed',updated_at=now()
-        where organization_id=$1 and id=(select rdi.id from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
-          where rdi.organization_id=$1 and rdi.workflow_instance_id=$2 and me.required_status <> 'internal_only' and rdi.state not in ('fully_executed','executed_copy_delivered') order by rdi.id limit 1)`,
-      [organizationId, fixture.workflow_instance_id]
+        where organization_id=$1 and id=$2`,
+      [organizationId, targetId]
     );
     const result = await db.query<{ required: string; completed: string }>(
       `select count(*) filter(where rdi.requirement_status='required' and me.required_status <> 'internal_only')::text required,
