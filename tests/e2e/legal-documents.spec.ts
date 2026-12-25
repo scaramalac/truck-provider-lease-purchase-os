@@ -2,8 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import JSZip from 'jszip';
 import '../load-env-helper';
+import { arrangeStepUpEvidenceForUser } from './step-up-arrangement';
 import { systemDb } from '../../lib/db';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { createCanonicalFinancingArtifacts } from '../unit/canonical-artifact-fixture';
 import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 
@@ -23,6 +25,7 @@ async function signInOwner(page: Page) {
     );
     await db.query(`update users set mfa_enabled=true where email=$1`, [ownerEmail]);
   });
+  await arrangeStepUpEvidenceForUser(ownerEmail);
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(ownerEmail);
   await page.locator('input[name="password"]').fill(password);
@@ -116,12 +119,33 @@ test('owner can prepare transaction inputs and generate a populated applicable p
   await page.waitForURL(/\/lease-agreements\/[0-9a-f-]+\/prepare/);
   const contractInstanceId = page.url().match(/\/lease-agreements\/([0-9a-f-]{36})\/prepare/)?.[1];
   if (!contractInstanceId) throw new Error('contract instance id missing from preparation redirect');
+  // H0-R1/R2 artifact arrangement: generation verification fails closed until exactly one
+  // active contractor financing-election artifact and a hash-verified transaction-scoped
+  // TP-LP-048 matrix artifact exist. The fixture arranges the canonical non-blocking pair
+  // exactly as a contractor-signed election plus counsel-approved matrix would present —
+  // structure consistent with the equipment_group_in_house preparation input below.
+  await migrationFixtureDb(async (db) => {
+    const scope = await db.query<{ organization_id: string; contractor_id: string }>(`select organization_id, contractor_id from contract_instances where id=$1`, [contractInstanceId]);
+    const user = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid' limit 1`);
+    if (!scope.rows[0] || !user.rows[0]) throw new Error('artifact arrangement scope missing');
+    await createCanonicalFinancingArtifacts(db, {
+      organizationId: scope.rows[0].organization_id,
+      contractInstanceId,
+      contractorId: scope.rows[0].contractor_id,
+      actorUserId: user.rows[0].id,
+      structure: 'equipment_group_in_house',
+      providerLegalName: 'Equipment Group LLC'
+    });
+  });
   await expect(page.getByRole('heading', { name: 'Guided transaction-specific contract preparation' })).toBeVisible();
   await expect(page.getByText('Structured field dictionary')).toBeVisible();
   await expect(page.getByLabel('Contract generation progress')).toBeVisible();
   await expect(page.getByText('Financing provider type').first()).toBeVisible();
   await expect(page.getByText('Related-party ownership/control summary')).toBeVisible();
-  await expect(page.getByText('Total financing charge dollars')).toBeVisible();
+  // C-2 canonical economics: financing charge is a derived fixed zero, never a management
+  // input — the old 'Total financing charge dollars' input was removed by the compliance
+  // remediation. The positive assertion is the visible canonical-economics derivation note.
+  await expect(page.getByText(/Financing charge, financing rate, residual, and purchase-option amount are exactly zero/)).toBeVisible();
   await expect(page.getByText(/continue equipment payments directly/)).toBeVisible();
   await page.locator('select[name="financingProviderType"]').selectOption('equipment_group_in_house');
   await page.locator('input[name="lessorLegalName"]').fill('Equipment Group LLC');
@@ -130,6 +154,58 @@ test('owner can prepare transaction inputs and generate a populated applicable p
   await page.locator('select[name="trailerEquipmentUnitId"]').selectOption({ index: 1 });
   const contractorEmailFallback = page.locator('input[name="contractorEmail"]');
   if ((await contractorEmailFallback.inputValue()) === '') await contractorEmailFallback.fill('synthetic.contractor@example.invalid');
+  // C2A-R3 / C-2 fixture modernization: the preparation surface now requires the full
+  // evidence-bound pre-signing material facts. Values mirror tests/unit/base-payload.ts.
+  // Canonical arithmetic: weekly 650.00 x 104 weeks = 67,600.00 cash price; documented
+  // acquisition basis 54,080.00 + exactly 25% markup amortizes exactly to zero residual.
+  await page.locator('input[name="tractorEngineHours"]').fill('11200');
+  await page.locator('input[name="tractorColor"]').fill('White');
+  await page.locator('input[name="tractorPlateNumber"]').fill('SYNTHETIC-PLATE-IL-000');
+  await page.locator('input[name="tractorLastPmDate"]').fill('2026-02-15');
+  await page.locator('input[name="tractorLastPmMileage"]').fill('318000');
+  await page.locator('input[name="firstSafetyComplianceEvidenceDueDate"]').fill('2026-06-30');
+  await page.locator('input[name="tractorKnownDefectsSummary"]').fill('none documented at delivery — see TP-LP-014 condition report');
+  await page.locator('input[name="factoryWarrantyStatus"]').fill('expired — no factory warranty remaining');
+  await page.locator('input[name="extendedWarrantyCoverage"]').fill('none');
+  await page.locator('input[name="possessionTransferDate"]').fill('2026-04-01');
+  await page.locator('input[name="possessionTransferTimeOfDay"]').fill('09:00');
+  await page.locator('input[name="possessionTransferLocation"]').fill('Synthetic Lessor yard, Joliet IL');
+  await page.locator('input[name="uccFilingResponsibility"]').fill('Lessor files at Lessor expense; no filing-cost pass-through to Contractor');
+  await page.locator('input[name="titleHoldingArrangement"]').fill('title held by Contractor with lien noted in favor of Lessor');
+  await page.locator('input[name="illinoisTaxClassification"]').fill('motor vehicles required to be registered in Illinois — lease tax generally inapplicable per the structural addendum analysis; semitrailer status documented for the trailer unit');
+  await page.locator('input[name="pmAInterval"]').fill('every 10,000 miles');
+  await page.locator('input[name="pmBInterval"]').fill('every 25,000 miles');
+  await page.locator('input[name="pmCInterval"]').fill('every 12 months');
+  await page.locator('input[name="brakesServiceInterval"]').fill('inspected every PM-B service');
+  await page.locator('input[name="tiresServiceInterval"]').fill('inspected every PM-A service');
+  await page.locator('input[name="alignmentServiceInterval"]').fill('every 12 months or on documented tire-wear evidence');
+  await page.locator('input[name="aftertreatmentDefServiceInterval"]').fill('inspected every PM-B service');
+  await page.locator('input[name="coolingSystemServiceInterval"]').fill('inspected every PM-C service');
+  await page.locator('input[name="fifthWheelServiceInterval"]').fill('lubricated and inspected every PM-B service');
+  await page.locator('input[name="lightsServiceInterval"]').fill('inspected every PM-A service');
+  await page.locator('input[name="mudflapsServiceInterval"]').fill('inspected every PM-A service');
+  await page.locator('input[name="documentedVehiclePurchaseCostDollars"]').fill('54080.00');
+  await page.locator('input[name="vehiclePurchaseEvidenceDate"]').fill('2026-03-01');
+  await page.locator('input[name="vehiclePurchaseEvidenceReference"]').fill('SYNTHETIC-PURCHASE-INVOICE-0001');
+  await page.locator('input[name="vehiclePurchaseEvidenceDocumentObjectId"]').fill('synthetic-evidence-object-0001');
+  await page.locator('input[name="reconditioningEvidenceDate"]').fill('2026-03-05');
+  await page.locator('input[name="reconditioningEvidenceReference"]').fill('SYNTHETIC-RECON-INVOICE-0001');
+  await page.locator('input[name="reconditioningEvidenceDocumentObjectId"]').fill('synthetic-evidence-object-0002');
+  await page.locator('input[name="valuationProviderOrSource"]').fill('Synthetic Valuation Service');
+  await page.locator('input[name="valuationDate"]').fill('2026-03-02');
+  await page.locator('input[name="valuationAmountDollars"]').fill('59000.00');
+  await page.locator('input[name="valuationDocumentObjectId"]').fill('synthetic-evidence-object-0003');
+  await page.locator('textarea[name="contractualDeadlines"]').fill(['payment_due|2026-04-15|First regular weekly payment due after startup deferral', 'title_submission_deadline|2028-04-15|Lessor-controlled title submission after cleared final payment', 'escrow_refund_deadline|2028-05-15|Final escrow/refund accounting completion deadline'].join('\n'));
+  // Trailer-interchange applicability is program-derived canonically (B_STANDARD is a
+  // trailer program): TP-LP-013 applies regardless of any management checkbox, and the
+  // contractor-selected independent trailer owner/lessor identity is pre-signing material.
+  // The flow exercises the interchange-only path: the rental election stays off (the rental
+  // variant would additionally require payment-method, term, and substitution-procedure
+  // facts), but the owner/lessor identity remains required under program-derived applicability.
+  await page.locator('input[name="trailerRentalElection"]').uncheck();
+  await page.locator('input[name="trailerOwnerLessorLegalName"]').fill('Independent Trailer Leasing Co LLC');
+  await page.locator('input[name="trailerOwnerLessorAddress"]').fill('4550 Trailer Way, Joliet, IL 60436');
+  await page.locator('input[name="trailerOwnerLessorEmail"]').fill('lessor@independent-trailer.example.com');
   await page.getByRole('button', { name: 'Validate and save transaction input' }).click();
   await expect(page.getByText('Transaction input validated and saved.')).toBeVisible();
   await page.getByRole('button', { name: 'Generate populated applicable package' }).click();

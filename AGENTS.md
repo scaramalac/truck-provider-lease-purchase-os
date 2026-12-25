@@ -15,3 +15,84 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Lane verification database (product-engineer)
+
+The shared local database `lease_purchase_os` is fleet-shared and its migration chain
+diverges from this lane's tree (other lanes' migrations occupy numbers this lane also uses).
+Sound DB-backed test verification requires the isolated lane database
+`lease_purchase_os_pe_verify`, which is built purely from this tree's migration chain and seeded.
+
+Run DB-backed suites with env overrides pointing every role URL at the isolated database:
+
+```bash
+for v in DATABASE_URL DATABASE_URL_ANONYMOUS DATABASE_URL_MANAGEMENT DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM MIGRATION_DATABASE_URL; do
+  case $v in
+    DATABASE_URL|DATABASE_URL_ANONYMOUS) role=lpos_runtime_anonymous;;
+    DATABASE_URL_MANAGEMENT) role=lpos_runtime_management;;
+    DATABASE_URL_CONTRACTOR) role=lpos_runtime_contractor;;
+    DATABASE_URL_SYSTEM) role=lpos_runtime_system;;
+    MIGRATION_DATABASE_URL) role=lpos;;
+  esac
+  src=$(grep -oE "postgresql://$role:[^@]+@[^/]+/lease_purchase_os" .env.operations .env 2>/dev/null | head -1 | sed 's/^[^:]*://')
+  [ -n "$src" ] && export $v=$(echo "$src" | sed 's|/lease_purchase_os$|/lease_purchase_os_pe_verify|')
+done
+npx vitest run tests/unit/<suite>.test.ts
+```
+
+If the isolated database falls behind the tree's migration tip, apply missing migrations with
+`MIGRATION_DATABASE_URL` overridden and `npm run db:migrate`. Never run lane migrations against
+the fleet-shared database through the migrate tool — its validator correctly refuses divergent chains.
+
+## Verification-process hazard: env overrides do not survive shell reaping
+
+The DB env-override loop exports variables into the shell session. If the shell
+sits idle long enough (observed ~1h), the session can be reaped and recreated
+empty — subsequent commands in the "same" shell silently lose the overrides and
+tests connect to the fleet-shared database instead of the isolated verify DB.
+Signature: seed-fixture failures ("seed user missing") plus constraint violations
+naming objects that do not exist in this tree's migrations (e.g.
+`contract_transaction_inputs_canonical_transaction_shape`, `package_kind`) —
+those belong to other lanes' divergent chain entries in the shared database.
+
+Corrective: never rely on export persistence across commands. Every test
+invocation must carry the env-override loop inline (or use a wrapper script that
+does). Before any batch run, sanity-print the database tail of
+`MIGRATION_DATABASE_URL` and confirm it is `lease_purchase_os_pe_verify`.
+
+## Windows-host verification shims (product-engineer lane)
+
+This host's `python3` is the Microsoft Store execution-alias stub (prints
+"Python was not found", exits nonzero). Fleet deploy scripts correctly invoke
+`python3` (the portable Linux name); on this host the invocation fails silently
+(`2>/dev/null`), causing phase13-environment-validation failures that are pure
+platform artifacts — not product defects.
+
+Corrective: `.tmp-bin/python3` is a bash shim (`exec python "$@"` — real Python
+is `/c/Python314/python`). Prepend it when running suites that spawn deploy
+scripts:
+
+```bash
+export PATH="$(pwd)/.tmp-bin:$PATH"
+```
+
+Never patch the deploy scripts to `python` — that would break Linux correctness
+(modern distributions ship only `python3`). The shim is verification-scope only
+and must not ship in the lane payload.
+
+## Verify database does not auto-start (host restart recovery)
+
+The lane's postgres is a portable pg16 at `C:/Users/scara/lane-work/pgsql16/extracted/pgsql`
+with data dir `C:/Users/scara/lane-work/pgsql16/data`. It does not auto-start — after a host
+restart or interruption it is simply down, and DB-backed tests fail with ECONNREFUSED
+127.0.0.1:5432 / ::1:5432. That signature is infrastructure, never a payload regression.
+
+Corrective:
+
+```bash
+"C:/Users/scara/lane-work/pgsql16/extracted/pgsql/bin/pg_ctl.exe" -D "C:/Users/scara/lane-work/pgsql16/data" -l /tmp/pg.log start
+```
+
+Then wait for crash recovery to finish (watch /tmp/pg.log — fsync sync passes can take
+30-60s) before running tests. Rule: any test failure whose error is ECONNREFUSED is a
+postgres-liveness check first.

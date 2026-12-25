@@ -2,26 +2,86 @@ import { describe, expect, it } from 'vitest';
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { populateTemplateSections, scanUnresolvedContractFields, validateCrossDocumentConsistency } from '@/lib/contracts/rendering';
 import { createSimpleDocx } from '@/lib/contracts/docx-writer';
+import { buildAcceleratedOwnershipEconomics, buildWalkawayLeaseTerms } from '@/lib/contracts/canonical-artifacts';
 
 function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
-  return {
+  const base: ContractTransactionPayload = {
     transactionType: 'accelerated_lease_purchase', effectiveDate: '2026-04-01', commencementDate: '2026-04-01', endDate: '2028-03-31',
     contractorLegalName: 'Synthetic Contractor', contractorEmail: 'c@example.invalid', contractorPhone: '555', contractorStatus: 'active',
     carrierLegalName: 'Truck Provider LLC', carrierAddress: 'Address', carrierEmail: 'synthetic.owner@example.invalid', carrierUsdot: 'USDOT', carrierMc: 'MC',
     lessorLegalName: 'Independent Lessor LLC', lessorAddress: 'Lessor Address', lessorEmail: 'lessor@example.invalid', lessorIndependenceConfirmed: true,
-    financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', financingChargeCents: 2260100, nominalAnnualFinancingRatePercent: 43.5789, paymentContinuationIndependentOfCarrier: true,
+    financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', paymentContinuationIndependentOfCarrier: true,
     tractorUnitId: 'tractor-id', tractorUnitNumber: 'T-1', tractorVin: 'TRACTORVIN1', tractorYearMakeModel: '2021 Tractor', tractorOdometerMiles: 100000,
     trailerUnitId: 'trailer-id', trailerUnitNumber: 'TR-1', trailerVin: 'TRAILERVIN1', trailerYearMakeModel: '2020 Trailer',
-    purchasePriceCents: 4500000, downPaymentCents: 0, weeklyPaymentCents: 65000, paymentTermMonths: 24, paymentTermWeeks: 104, startupDeferralWeeks: 2,
-    purchaseOptionType: 'purchase option', residualAmountCents: 100,
+    downPaymentCents: 0, weeklyPaymentCents: 65000, paymentTermMonths: 24, paymentTermWeeks: 104, startupDeferralWeeks: 2,
     businessConfigurationSnapshot: { configVersionId: 'config-id', configVersion: 'v1', configHash: '0'.repeat(64), programCode: 'B_STANDARD', programLabel: 'Standard', contractorPercent: 77, grossPoolPercent: 23, weeklyTrailerRentCents: 35000, ordinaryTrailerTiresIncluded: true, tractorTiresIncluded: false },
-    compensationProgramCode: 'B_STANDARD', contractorPercent: 77, carrierPercent: 23, weeklyTrailerRentCents: 35000, trailerRentalElection: true,
+    compensationProgramCode: 'B_STANDARD', contractorPercent: 77, carrierPercent: 23, weeklyTrailerRentCents: 35000, trailerRentalElection: true, trailerOwnerLessorLegalName: 'Synthetic Independent Trailer Leasing LLC', trailerOwnerLessorAddress: '200 Synthetic Trailer Way, Indianapolis IN', trailerOwnerLessorEmail: 'trailerlessor@example.invalid',
     insuranceElections: { tractorPhysicalDamage: true, trailerPhysicalDamage: true, occupationalAccident: true, nonTruckingLiability: true },
     escrowReserveElections: { maintenanceReserve: true, tireReserve: false, securityEscrow: true },
     operationalElections: { fuelCardTollAdvances: false }, ancillaryServiceElections: [], applicableFees: [], noAdditionalFeesAttested: true,
     governingLaw: 'Illinois', jurisdiction: 'Illinois', contractualDeadlines: [{ key: 'payment_due', date: '2026-04-15', description: 'payment' },{ key: 'title_submission_deadline', date: '2028-04-15', description: 'title' },{ key: 'escrow_refund_deadline', date: '2028-05-15', description: 'refund' }],
+    tractorColor: 'White',
+    tractorPlateNumber: 'SYNTHETIC-PLATE-IL-000',
+    tractorKnownDefectsSummary: 'none documented at delivery — see TP-LP-014 condition report',
+    factoryWarrantyStatus: 'expired — no factory warranty remaining',
+    extendedWarrantyCoverage: 'none',
+    mileageLimitationTerms: 'none',
+    firstSafetyComplianceEvidenceDueDate: '2026-06-30',
+    possessionTransferDate: '2026-04-01',
+    possessionTransferTimeOfDay: '09:00',
+    possessionTransferLocation: 'Synthetic Lessor yard, Joliet IL',
+    salesUseTaxAllocation: 'contractor',
+    titleRegistrationFeeAllocation: 'contractor',
+    heavyVehicleUseTaxAllocation: 'contractor',
+    lumperCostAllocation: 'contractor_actual_documented_cost',
+    fuelCostAllocation: 'contractor',
+    iftaCostAllocation: 'contractor_actual_documented_cost',
+    permitsPlatesCostAllocation: 'contractor_actual_documented_cost',
+    ferriesScalesCostAllocation: 'contractor_actual_documented_cost',
+    uccFilingResponsibility: 'Lessor files at Lessor expense; no filing-cost pass-through to Contractor',
+    titleHoldingArrangement: 'title held by Contractor with lien noted in favor of Lessor',
+    pmAInterval: 'every 10,000 miles',
+    pmBInterval: 'every 25,000 miles',
+    pmCInterval: 'every 12 months',
+    brakesServiceInterval: 'inspected every PM-B service',
+    tiresServiceInterval: 'inspected every PM-A service',
+    alignmentServiceInterval: 'every 12 months or on documented tire-wear evidence',
+    aftertreatmentDefServiceInterval: 'inspected every PM-B service',
+    coolingSystemServiceInterval: 'inspected every PM-C service',
+    fifthWheelServiceInterval: 'lubricated and inspected every PM-B service',
+    lightsServiceInterval: 'inspected every PM-A service',
+    mudflapsServiceInterval: 'inspected every PM-A service',
+    maintenanceAccountUsableForSchedule: true,
+    leasePaymentIncludesScheduleServices: false,
+    illinoisTaxClassification: 'motor vehicles required to be registered in Illinois — lease tax generally inapplicable per the structural addendum analysis; semitrailer status documented for the trailer unit',
+    equipmentPaymentMethodElection: 'direct_pay',
     equipmentPurchaseCharacterization: 'counsel_unresolved', ...overrides
+
   };
+  if (base.transactionType === 'accelerated_lease_purchase' && !base.acceleratedOwnershipEconomics) {
+    const cashPriceCents = base.downPaymentCents + base.weeklyPaymentCents * base.paymentTermWeeks;
+    if (cashPriceCents % 5 !== 0) throw new Error('test fixture requires cash price divisible by 5 for exact canonical derivation');
+    const basisCents = (cashPriceCents * 4) / 5;
+    const economics = buildAcceleratedOwnershipEconomics({
+      documentedVehiclePurchaseCostCents: basisCents,
+      vehiclePurchaseEvidence: { evidenceType: 'purchase_invoice', evidenceDate: '2026-03-01', evidenceReference: 'SYNTHETIC-PURCHASE-INVOICE-0001', documentObjectId: 'synthetic-evidence-object-0001' },
+      documentedReconditioningCostCents: 0,
+      reconditioningEvidence: { evidenceType: 'reconditioning_invoice', evidenceDate: '2026-03-05', evidenceReference: 'SYNTHETIC-RECON-INVOICE-0001', documentObjectId: 'synthetic-evidence-object-0002' },
+      valuationEvidence: { providerOrSource: 'Synthetic Valuation Service', valuationDate: '2026-03-02', valuationAmountCents: 6_700_000, documentObjectId: 'synthetic-evidence-object-0003' },
+      downPaymentCents: base.downPaymentCents,
+      weeklyPaymentCents: base.weeklyPaymentCents,
+      paymentCount: base.paymentTermWeeks
+    });
+    base.acceleratedOwnershipEconomics = economics;
+    base.purchasePriceCents = economics.cashPriceCents;
+    base.residualAmountCents = 0;
+    base.financingChargeCents = 0;
+    base.nominalAnnualFinancingRatePercent = 0;
+    base.purchaseOptionType = 'zero_full_amortization';
+  } else if (base.transactionType === 'walkaway_lease' && !base.walkawayLeaseTerms) {
+    base.walkawayLeaseTerms = buildWalkawayLeaseTerms({ weeklyWalkawayPaymentCents: base.weeklyPaymentCents, maximumLeaseTermYears: 3, maximumLeaseEndDate: base.endDate, downPaymentCents: base.downPaymentCents });
+  }
+  return base;
 }
 
 describe('structured transaction-specific contract rendering', () => {

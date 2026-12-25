@@ -53,7 +53,7 @@ describe('tamper-evident audit chain', () => {
 
 
   it('requires strict-mode verification to reject any new genesis root after a pre-existing chain', () => {
-    const source = readFileSync('scripts/verify-audit-chain.ts', 'utf8');
+    const source = readFileSync('lib/audit-chain-verify.ts', 'utf8');
     expect(source).toContain('hasPreStrictRows && strictGenesisRows.length > 0');
     expect(source).toContain('!hasPreStrictRows && strictGenesisRows.length > 1');
   });

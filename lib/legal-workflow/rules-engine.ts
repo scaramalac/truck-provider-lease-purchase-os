@@ -151,6 +151,11 @@ function evaluateSpecialRule(rule: LegalApplicabilityRule, facts: LegalTransacti
     case 'security_escrow_required':
       if (facts.securityEscrowRequired === undefined) { missing(missingFacts, 'securityEscrowRequired'); return null; }
       return facts.securityEscrowRequired;
+    case 'security_escrow_reference_not_used':
+      // C1-R8: unconditional reference-only retention of the NOT USED security-escrow form.
+      // Applicable to the covered population independent of the operative securityEscrowRequired
+      // fact, any election, or any management input; never operative or signature-required.
+      return true;
     default:
       return null;
   }

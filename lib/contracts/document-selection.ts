@@ -5,7 +5,7 @@ import type { ContractTransactionPayload } from './field-dictionary';
 export type DocumentApplicability = {
   slug: string;
   reason: string;
-  classification: 'operative_agreement' | 'contractor_disclosure' | 'administrative_form' | 'internal_policy_or_checklist' | 'governance_checklist';
+  classification: 'operative_agreement' | 'contractor_disclosure' | 'administrative_form' | 'internal_policy_or_checklist' | 'governance_checklist' | 'reference_material';
 };
 
 const legalManifest = manifestJson as unknown as LegalManifest;
@@ -25,15 +25,25 @@ function classify(documentType: string, category: string, title: string): Docume
   return 'administrative_form';
 }
 
+/**
+ * Pure payload adapter over the same canonical fact rules used by the authoritative
+ * database deriver (C1-R1). This adapter exists for preview/test rendering only; package
+ * generation consumes the authoritative deriver instead. Canonical corrections:
+ *
+ * - walkawaySelected derives from transactionType, never hard-coded (C1-R4);
+ * - reserve facts are canonical program constants per C1-R2: maintenance reserve true
+ *   (standard program), tire reserve true unconditionally, security escrow never operative.
+ *   Management escrowReserveElections booleans are never evidence;
+ * - optionalServiceSlugs contains only payload-recorded ancillary election service keys.
+ *   Management insurance/operational checkboxes never manufacture slugs (C1-R3); the
+ *   generation path additionally requires signed affirmative election lineage from the
+ *   authoritative database evidence.
+ */
 export function legalFactsFromContractPayload(payload: ContractTransactionPayload): LegalTransactionFacts {
-  const optionalServiceSlugs = [...new Set(payload.ancillaryServiceElections.map((service) => service.serviceKey))];
-  if (payload.operationalElections.fuelCardTollAdvances && !optionalServiceSlugs.includes('fuel_administration')) optionalServiceSlugs.push('fuel_administration');
-  if (payload.insuranceElections.tractorPhysicalDamage && !optionalServiceSlugs.includes('tractor_physical_damage_insurance')) optionalServiceSlugs.push('tractor_physical_damage_insurance');
-  if (payload.insuranceElections.trailerPhysicalDamage && !optionalServiceSlugs.includes('trailer_physical_damage_insurance')) optionalServiceSlugs.push('trailer_physical_damage_insurance');
-  if (payload.insuranceElections.occupationalAccident && !optionalServiceSlugs.includes('occupational_accident_insurance')) optionalServiceSlugs.push('occupational_accident_insurance');
-  if (payload.insuranceElections.nonTruckingLiability && !optionalServiceSlugs.includes('non_trucking_liability_insurance')) optionalServiceSlugs.push('non_trucking_liability_insurance');
+  const optionalServiceSlugs = [...new Set(payload.ancillaryServiceElections.map((service) => service.serviceKey))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
   const accelerated = payload.transactionType === 'accelerated_lease_purchase';
+  const walkaway = payload.transactionType === 'walkaway_lease';
   return {
     contractorType: 'independent_contractor',
     programCode: payload.compensationProgramCode as 'A_OWNER' | 'B_STANDARD' | 'C_NEWER' | 'D_INCLUSIVE',
@@ -42,18 +52,22 @@ export function legalFactsFromContractPayload(payload: ContractTransactionPayloa
     equipmentOwnershipStructure: payload.financingProviderType === 'equipment_group_in_house' ? 'equipment_group_financed_tractor' : 'third_party_financed_tractor',
     equipmentFinancingProviderType: payload.financingProviderType,
     equipmentTransactionType: accelerated ? 'lease_purchase' : 'lease',
-    ownershipPath: accelerated ? 'accelerated_lease_purchase' : 'walkaway_lease',
-    walkawaySelected: true,
-    maintenanceReserveRequired: payload.escrowReserveElections.maintenanceReserve,
-    tireReserveRequired: payload.escrowReserveElections.tireReserve,
-    securityEscrowRequired: payload.escrowReserveElections.securityEscrow,
+    ownershipPath: accelerated ? 'accelerated_lease_purchase' : walkaway ? 'walkaway_lease' : 'none',
+    walkawaySelected: walkaway,
+    maintenanceReserveRequired: true,
+    tireReserveRequired: true,
+    securityEscrowRequired: false,
     optionalServiceSlugs,
     triggerEvents: []
   };
 }
 
-export function selectApplicableContractDocuments(payload: ContractTransactionPayload): DocumentApplicability[] {
-  const facts = legalFactsFromContractPayload(payload);
+/**
+ * Resolve applicable documents from authoritative transaction facts. This is the single
+ * applicability path (C1-R1): generation feeds it authoritative database-derived facts;
+ * the pure payload adapter feeds it the same-shaped fact object for preview/test only.
+ */
+export function selectApplicableDocumentsFromFacts(facts: LegalTransactionFacts): DocumentApplicability[] {
   const resolution = resolveLegalChecklist(legalManifest, facts);
   const unresolved = resolution.documents.filter((item) => item.applicabilityStatus === 'awaiting_information');
   if (unresolved.length > 0) {
@@ -67,10 +81,22 @@ export function selectApplicableContractDocuments(payload: ContractTransactionPa
       if (!document) throw new Error(`manifest item ${item.documentId} is missing document metadata`);
       return {
         slug: item.slug,
-        classification: classify(document.documentType, document.category, document.title),
+        // C1-R8: reference-only artifacts (NOT USED forms retained as regulatory framework
+        // documentation) never carry operative-agreement classification semantics.
+        classification: document.applicabilityRule?.ruleType === 'security_escrow_reference_not_used'
+          ? 'reference_material'
+          : classify(document.documentType, document.category, document.title),
         reason: `${item.documentId}: ${item.applicabilityReason}`
       };
     });
+}
+
+/**
+ * Thin payload adapter for preview/test rendering. Generation must NOT use this path;
+ * it consumes the authoritative database deriver instead (C1-R1).
+ */
+export function selectApplicableContractDocuments(payload: ContractTransactionPayload): DocumentApplicability[] {
+  return selectApplicableDocumentsFromFacts(legalFactsFromContractPayload(payload));
 }
 
 export const INTERNAL_POLICY_OR_CHECKLIST_SLUGS = new Set([

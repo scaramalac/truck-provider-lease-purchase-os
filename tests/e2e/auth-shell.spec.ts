@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
+import { arrangeStepUpEvidenceForUser } from './step-up-arrangement';
 import { systemDb } from '../../lib/db';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { encryptSecret } from '../../lib/crypto';
@@ -37,6 +38,7 @@ async function signInManagementUser(page: Page, email: string, destination: RegE
     secret = capturedTotpSecrets.get(email);
   }
   await migrationFixtureDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
+  await arrangeStepUpEvidenceForUser(email);
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(ownerPassword());

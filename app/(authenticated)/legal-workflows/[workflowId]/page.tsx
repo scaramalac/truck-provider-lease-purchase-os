@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, FileText, LockKeyhole, Scale, ShieldCheck } from 'lucide-react';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { beginManagementCountersignAction, cancelSyntheticPackageAction, prepareSyntheticSigningPackageAction, recalculateLegalWorkflowAction, submitManualExecutionAction, verifyManualExecutionAction } from '@/lib/actions/legal-workflow';
+import { approveDocumentsForPresentationAction, beginManagementCountersignAction, cancelSyntheticPackageAction, prepareSyntheticSigningPackageAction, recalculateLegalWorkflowAction, submitManualExecutionAction, verifyManualExecutionAction } from '@/lib/actions/legal-workflow';
 import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
+import { StepUpForm } from '@/components/step-up-form';
 import { buttonClass, Card, DataTable, inputClass, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 import { isUuid } from '@/lib/uuid';
 
@@ -114,6 +115,7 @@ export default async function LegalWorkflowDetailPage({ params, searchParams }: 
     />
 
     {signingErrorMessage ? <p id="signing-error-feedback" role="alert" aria-live="assertive" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}
+    {query.signing_error === 'privileged-step-up-required' || query.signing_error === 'step-up-invalid' ? <StepUpForm actionClass="legal_execution" returnPath={`/legal-workflows/${workflowId}`} errorParam="signing_error" /> : null}
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-7">
       <MetricCard label="Required" value={data.counts.required} detail="mandatory applicable documents" tone="blue" icon={<FileText className="h-5 w-5" />} />
@@ -126,6 +128,12 @@ export default async function LegalWorkflowDetailPage({ params, searchParams }: 
     </section>
 
     <Card title="Synthetic signature package" subtitle="Creates a nonbinding embedded-signing simulation from generated transaction-specific artifacts. This acknowledgement is not legal approval, not production execution and not provider sandbox evidence.">
+      {canManageSignatures ? <form action={approveDocumentsForPresentationAction} className="mb-4 grid gap-3 rounded-xl border border-border bg-panel/40 p-3">
+        <input type="hidden" name="workflowInstanceId" value={workflow.id} />
+        <p className="text-xs text-muted">Presentation approval is a harness-fidelity control only: it records actor, decision, artifact hashes, template snapshot identity, and the unresolved-field certification for each generated document. It is not independent attorney approval.</p>
+        <label className="flex items-start gap-3 text-sm leading-6"><input name="presentationApprovalDecision" type="checkbox" required className="mt-1 h-4 w-4" />I certify I reviewed the generated artifact hashes and unresolved-field state of each document awaiting approval, and approve them for contractor presentation.</label>
+        <div><button type="submit" className={secondaryButtonClass}>Approve documents for presentation</button></div>
+      </form> : null}
       {canManageSignatures ? <form action={prepareSyntheticSigningPackageAction} className="grid gap-3">
         <input type="hidden" name="workflowInstanceId" value={workflow.id} />
         <label className="flex items-start gap-3 text-sm leading-6"><input name="syntheticReadinessAcknowledgment" type="checkbox" required className="mt-1 h-4 w-4"  aria-invalid={intentInvalid || undefined} aria-describedby={intentInvalid ? errorAssociation : undefined} />I acknowledge this is only synthetic lifecycle validation; it does not approve template language, legal effectiveness, production signing or provider activation.</label>

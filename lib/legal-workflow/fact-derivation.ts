@@ -43,7 +43,7 @@ function lifecycleTrigger(eventType: string): string | null {
   return null;
 }
 
-export async function deriveLegalTransactionFacts(db: Db, organizationId: string, contractorId: string): Promise<DerivedLegalTransactionFacts> {
+export async function deriveLegalTransactionFacts(db: Db, organizationId: string, contractorId: string, contractInstanceId?: string | null): Promise<DerivedLegalTransactionFacts> {
   const provenance: LegalFactProvenance[] = [];
   const missingSources: string[] = [];
   const facts: LegalTransactionFacts = { contractorType: 'independent_contractor' };
@@ -65,14 +65,27 @@ export async function deriveLegalTransactionFacts(db: Db, organizationId: string
   facts.driverStructure = Number(driverCount.rows[0]?.count ?? 0) > 1 ? 'multi_driver' : 'single_driver';
   addFact(provenance, 'driverStructure', facts.driverStructure, 'performance_drivers', null, null, 'derived from active driver count where performance driver records exist');
 
-  const contract = await db.query<{ id: string; created_at: string; transaction_type: string | null; program_code: string | null; payload: Record<string, unknown> | null }>(
-    `select ci.id,ci.created_at::text,ci.transaction_type,po.code program_code,cti.payload
-       from contract_instances ci
-       left join program_options po on po.id=ci.program_option_id and po.organization_id=ci.organization_id
-       left join contract_transaction_inputs cti on cti.contract_instance_id=ci.id and cti.organization_id=ci.organization_id
-      where ci.organization_id=$1 and ci.contractor_id=$2 order by ci.created_at desc limit 1`,
-    [organizationId, contractorId]
-  );
+  // When the caller knows the exact contract instance (package generation, or a checklist sync
+  // scoped to one transaction), derivation must read THAT contract's locked input — never an
+  // arbitrary latest-row ordering, which is nondeterministic under transaction-timestamp ties
+  // and would silently attribute another transaction's facts to this one.
+  const contract = contractInstanceId
+    ? await db.query<{ id: string; created_at: string; transaction_type: string | null; program_code: string | null; payload: Record<string, unknown> | null }>(
+        `select ci.id,ci.created_at::text,ci.transaction_type,po.code program_code,cti.payload
+           from contract_instances ci
+           left join program_options po on po.id=ci.program_option_id and po.organization_id=ci.organization_id
+           left join contract_transaction_inputs cti on cti.contract_instance_id=ci.id and cti.organization_id=ci.organization_id
+          where ci.organization_id=$1 and ci.contractor_id=$2 and ci.id=$3 limit 1`,
+        [organizationId, contractorId, contractInstanceId]
+      )
+    : await db.query<{ id: string; created_at: string; transaction_type: string | null; program_code: string | null; payload: Record<string, unknown> | null }>(
+        `select ci.id,ci.created_at::text,ci.transaction_type,po.code program_code,cti.payload
+           from contract_instances ci
+           left join program_options po on po.id=ci.program_option_id and po.organization_id=ci.organization_id
+           left join contract_transaction_inputs cti on cti.contract_instance_id=ci.id and cti.organization_id=ci.organization_id
+          where ci.organization_id=$1 and ci.contractor_id=$2 order by ci.created_at desc, ci.id desc limit 1`,
+        [organizationId, contractorId]
+      );
   const contractRow = contract.rows[0];
   if (!contractRow) {
     missingSources.push('contract instance/program configuration');
@@ -110,13 +123,21 @@ export async function deriveLegalTransactionFacts(db: Db, organizationId: string
     if (facts.equipmentOwnershipStructure) addFact(provenance, 'equipmentOwnershipStructure', facts.equipmentOwnershipStructure, 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'derived from financingProviderType');
     else if (facts.equipmentTransactionPresent) missingSources.push('equipment financing provider/ownership structure');
 
-    const reserveElections = payload.escrowReserveElections as Record<string, unknown> | undefined;
-    if (reserveElections) {
-      facts.maintenanceReserveRequired = reserveElections.maintenanceReserve === true;
-      facts.tireReserveRequired = reserveElections.tireReserve === true;
-      facts.securityEscrowRequired = reserveElections.securityEscrow === true;
-      for (const fact of ['maintenanceReserveRequired','tireReserveRequired','securityEscrowRequired'] as const) addFact(provenance, fact, facts[fact], 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'derived from escrowReserveElections');
-    } else missingSources.push('escrow/reserve election snapshot');
+    // C1-R2 canonical reserve facts: program constants fixed by canon, never derived from
+    // management escrowReserveElections booleans. A management checkbox is not evidence.
+    // TP-LP-008 maintenance reserve is part of the standard program at $0.12 per total mile;
+    // a future optional variant is permissible only under a versioned counsel-approved program
+    // configuration with signed affirmative TP-LP-036 election evidence. TP-LP-009 tire reserve
+    // is unconditional for covered equipment transactions. TP-LP-010 is NOT USED as an operative
+    // security escrow; any package inclusion is reference-only and cannot alter this fact.
+    if (facts.equipmentTransactionPresent) {
+      facts.maintenanceReserveRequired = true;
+      facts.tireReserveRequired = true;
+      facts.securityEscrowRequired = false;
+      addFact(provenance, 'maintenanceReserveRequired', true, 'canonical_program_rule', null, null, 'canonical constant per TP-LP-008: maintenance reserve is part of the standard program; management escrowReserveElections booleans are never evidence; an optional variant requires versioned counsel-approved program configuration plus signed affirmative TP-LP-036 election');
+      addFact(provenance, 'tireReserveRequired', true, 'canonical_program_rule', null, null, 'canonical constant per TP-LP-009: tire reserve is unconditional for covered equipment transactions; no elective boolean exists');
+      addFact(provenance, 'securityEscrowRequired', false, 'canonical_program_rule', null, null, 'canonical constant per TP-LP-010: NOT USED as operative security escrow; reference-only package inclusion cannot alter operative applicability');
+    } else missingSources.push('equipment transaction for canonical reserve applicability');
 
     const legalJurisdiction = jurisdiction(typeof payload.jurisdiction === 'string' ? payload.jurisdiction : typeof payload.governingLaw === 'string' ? payload.governingLaw : null);
     if (legalJurisdiction) {

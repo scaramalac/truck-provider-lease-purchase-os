@@ -84,21 +84,25 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       'to synthetic actors. The matrix pins the exact adjudicated role set: accounting and ' +
       'financial_controller only. Emails are constructed inside the helper on example.invalid.'
   },
+  // Repinned 2026-12-24 under P1-SEC adjudication: drift is the security wave's removal of the
+  // forgeable record_privileged_step_up arrangement path (dropped in the P1-SEC-1 repair) plus the
+  // SEC-3 fixture modernization restoring evidence arrangement through the owner-lane
+  // recordStepUpFixture helper — arrangement strengthened, never weakened; enforcement unchanged.
   {
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
     functionName: 'createContractFreightFixture',
-    bodySha256: 'bceda6369658da40b148cdbe5474800ce79c44d3aeced75f0596a8d0e0c36309',
+    bodySha256: 'b953932b0dca5c780939fb8deda8879d44f110fac4a8a07e64f6e7de999e48d2',
     approvedCallSites: [
-      { line: 141, enclosingFunction: null },
-      { line: 183, enclosingFunction: null },
-      { line: 234, enclosingFunction: null },
-      { line: 295, enclosingFunction: null },
-      { line: 307, enclosingFunction: null },
-      { line: 329, enclosingFunction: null },
-      { line: 393, enclosingFunction: null },
-      { line: 476, enclosingFunction: null },
-      { line: 499, enclosingFunction: null }
+      { line: 144, enclosingFunction: null },
+      { line: 186, enclosingFunction: null },
+      { line: 237, enclosingFunction: null },
+      { line: 298, enclosingFunction: null },
+      { line: 310, enclosingFunction: null },
+      { line: 332, enclosingFunction: null },
+      { line: 396, enclosingFunction: null },
+      { line: 479, enclosingFunction: null },
+      { line: 502, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
@@ -185,6 +189,10 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     },
     rationale: 'Escrow disbursement-reversal probes. Pre-existing role assignments only (accounting, financial_controller, executive_management).'
   },
+  // Repinned 2026-12-24 under P1-SEC adjudication: drift is the security wave's removal of the
+  // forgeable record_privileged_step_up arrangement path (dropped in the P1-SEC-1 repair) plus the
+  // SEC-3 fixture modernization restoring evidence arrangement through the owner-lane
+  // recordStepUpFixture helper — arrangement strengthened, never weakened; enforcement unchanged.
   {
     helperId: 'escrow-permission-boundary.createSessionUser',
     file: 'tests/unit/escrow-permission-boundary.test.ts',
@@ -197,7 +205,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 131, enclosingFunction: null },
       { line: 132, enclosingFunction: null },
       { line: 133, enclosingFunction: null },
-      { line: 186, enclosingFunction: null }
+      { line: 191, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'executive_management', 'financial_controller'],
@@ -234,7 +242,10 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     approvedCallSites: [
       { line: 74, enclosingFunction: null },
       { line: 122, enclosingFunction: null },
-      { line: 161, enclosingFunction: null }
+      { line: 161, enclosingFunction: null },
+      { line: 232, enclosingFunction: null },
+      { line: 256, enclosingFunction: null },
+      { line: 274, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['company_owner'],
@@ -242,17 +253,21 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     },
     rationale: 'Lifecycle-transition probes. Pre-existing company_owner grants only.'
   },
+  // Repinned 2026-12-24 under P1-SEC adjudication: drift is the security wave's removal of the
+  // forgeable record_privileged_step_up arrangement path (dropped in the P1-SEC-1 repair) plus the
+  // SEC-3 fixture modernization restoring evidence arrangement through the owner-lane
+  // recordStepUpFixture helper — arrangement strengthened, never weakened; enforcement unchanged.
   {
     helperId: 'purchase-credit-rr061.createSessionUser',
     file: 'tests/unit/purchase-credit-rr061.test.ts',
     functionName: 'createSessionUser',
-    bodySha256: '525d20e3609c467d93537cfc13ba062fd8cb75748f04a18704e3c9d8a0949014',
+    bodySha256: '5ddf2277b3f8f6d3f7ff5d340de412ac3d8d5e82a5128e499431196f86091f3d',
     approvedCallSites: [
-      { line: 59, enclosingFunction: null },
-      { line: 60, enclosingFunction: null },
-      { line: 61, enclosingFunction: null },
       { line: 62, enclosingFunction: null },
-      { line: 63, enclosingFunction: null }
+      { line: 63, enclosingFunction: null },
+      { line: 64, enclosingFunction: null },
+      { line: 65, enclosingFunction: null },
+      { line: 66, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'company_owner', 'financial_controller'],
@@ -346,17 +361,21 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     },
     rationale: 'Validation-guards tier 1+2 probes. Static 3-permission grant list.'
   },
+  // Repinned 2026-12-24 under P1-SEC adjudication: drift is the security wave's removal of the
+  // forgeable record_privileged_step_up arrangement path (dropped in the P1-SEC-1 repair) plus the
+  // SEC-3 fixture modernization restoring evidence arrangement through the owner-lane
+  // recordStepUpFixture helper — arrangement strengthened, never weakened; enforcement unchanged.
   {
     helperId: 'settlement-permission-boundary.createSessionUser',
     file: 'tests/unit/settlement-permission-boundary.test.ts',
     functionName: 'createSessionUser',
-    bodySha256: '7166032be1e71f19a4b79a31242110661140fd15c50fec90ced2c3068929c05c',
+    bodySha256: '6e8ba14a9f74211e7ae456ce1976d02885134291fc83b335536002f1e6c8e90f',
     approvedCallSites: [
-      { line: 142, enclosingFunction: null },
-      { line: 143, enclosingFunction: null },
-      { line: 144, enclosingFunction: null },
       { line: 145, enclosingFunction: null },
-      { line: 146, enclosingFunction: null }
+      { line: 146, enclosingFunction: null },
+      { line: 147, enclosingFunction: null },
+      { line: 148, enclosingFunction: null },
+      { line: 149, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'executive_management', 'financial_controller'],
@@ -364,17 +383,21 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     },
     rationale: 'Settlement permission-boundary probes. Pre-existing role assignments only.'
   },
+  // Repinned 2026-12-24 under P1-SEC adjudication: drift is the security wave's removal of the
+  // forgeable record_privileged_step_up arrangement path (dropped in the P1-SEC-1 repair) plus the
+  // SEC-3 fixture modernization restoring evidence arrangement through the owner-lane
+  // recordStepUpFixture helper — arrangement strengthened, never weakened; enforcement unchanged.
   {
     helperId: 'settlement-tractor-payment-linkage.createSessionUser',
     file: 'tests/unit/settlement-tractor-payment-linkage.test.ts',
     functionName: 'createSessionUser',
-    bodySha256: '252fae17d6accf6a82abc47fb71d11e7948a4b67c41782a6eaf3ac6e2eb2aa8d',
+    bodySha256: 'bcd70be8eb72a16bad489952dfea397081a8725f378cb47eb8a73738deae7ae7',
     approvedCallSites: [
-      { line: 59, enclosingFunction: null },
-      { line: 60, enclosingFunction: null },
-      { line: 61, enclosingFunction: null },
       { line: 62, enclosingFunction: null },
-      { line: 63, enclosingFunction: null }
+      { line: 63, enclosingFunction: null },
+      { line: 64, enclosingFunction: null },
+      { line: 65, enclosingFunction: null },
+      { line: 66, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'company_owner', 'financial_controller'],

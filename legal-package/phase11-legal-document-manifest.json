@@ -2,7 +2,7 @@
   "manifestVersion": "1.0.0-phase11-discovery-synthetic",
   "deterministicGeneratedFrom": {
     "inventoryPath": "legal-package/document-inventory.json",
-    "inventorySha256": "50b3acbe2d320c179986703a2686fb4e97483b55fdbd9f543d6244abee3e3919",
+    "inventorySha256": "1b04b7c9b218821d843c4c7b0a7746322b2c41610f1896a519316e913b4f06e8",
     "assessmentPath": "legal-package/legal-document-assessments.json"
   },
   "generationMode": "deterministic; no execution approval inferred",
@@ -1067,10 +1067,10 @@
       "lifecycleStage": "binding_agreement_execution",
       "signingStage": "binding_agreement_execution",
       "deliveryStage": "post_execution_delivery",
-      "requiredStatus": "conditional",
+      "requiredStatus": "mandatory",
       "applicabilityRule": {
         "ruleType": "maintenance_reserve_required",
-        "description": "Applies when the approved transaction includes a maintenance reserve obligation.",
+        "description": "Unconditionally part of the standard program at $0.12 per total mile; not elective under the current canonically approved program configuration.",
         "contractorTypes": [
           "independent_contractor"
         ],
@@ -1165,10 +1165,10 @@
       "lifecycleStage": "binding_agreement_execution",
       "signingStage": "binding_agreement_execution",
       "deliveryStage": "post_execution_delivery",
-      "requiredStatus": "conditional",
+      "requiredStatus": "mandatory",
       "applicabilityRule": {
         "ruleType": "tire_reserve_required",
-        "description": "Applies when the approved transaction includes a tire reserve obligation.",
+        "description": "Always-on at $0.018 per total mile for covered equipment transactions; not elective and may not be waived, substituted, or merged.",
         "contractorTypes": [
           "independent_contractor"
         ],
@@ -1263,10 +1263,10 @@
       "lifecycleStage": "binding_agreement_execution",
       "signingStage": "binding_agreement_execution",
       "deliveryStage": "post_execution_delivery",
-      "requiredStatus": "conditional",
+      "requiredStatus": "informational",
       "applicabilityRule": {
-        "ruleType": "security_escrow_required",
-        "description": "Applies when the approved transaction includes a security escrow obligation.",
+        "ruleType": "security_escrow_reference_not_used",
+        "description": "NOT USED as an operative security escrow — retained as regulatory framework documentation only; inclusion is unconditional reference-only and independent of any election or management input.",
         "contractorTypes": [
           "independent_contractor"
         ],
@@ -1284,7 +1284,7 @@
         "triggerEvent": null
       },
       "applicabilityConfidence": "provisional_operational_hypothesis_pending_licensed_counsel_review",
-      "signatureRequirement": "required",
+      "signatureRequirement": "not_applicable",
       "requiredSignatories": [
         {
           "role": "contractor",
@@ -1304,8 +1304,10 @@
       "requiredInitials": "pending document-specific counsel-approved field mapping",
       "notarizationRequirement": "none currently approved; pending counsel verification",
       "witnessRequirements": "none currently approved; pending counsel verification",
-      "electronicSignatureEligibility": "provisional_eligible_pending_counsel",
-      "electronicSignatureRestrictions": [],
+      "electronicSignatureEligibility": "not_applicable_reference_only",
+      "electronicSignatureRestrictions": [
+        "do not execute electronically until counsel/agency/provider eligibility is approved"
+      ],
       "requiredSupportingDocumentation": [],
       "applicableJurisdictions": [
         "Illinois"
@@ -1319,7 +1321,7 @@
       "expirationRequirement": "not currently specified; pending legal retention/deadline matrix",
       "renewalRequirement": "not currently specified",
       "retentionRequirement": "pending approved legal record-retention schedule; preserve immutable synthetic evidence meanwhile",
-      "executionBlockingEffect": "security_escrow_deduction_authorization",
+      "executionBlockingEffect": "none_not_used_reference_only_no_deduction_authorization",
       "legalAuthority": "pending legal requirements traceability and licensed counsel review",
       "operationalStatus": "blocked_for_execution",
       "dependencies": [],

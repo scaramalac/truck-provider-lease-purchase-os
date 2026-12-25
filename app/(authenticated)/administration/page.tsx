@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { getSessionTokenHash } from '@/lib/auth/session';
+import { StepUpForm } from '@/components/step-up-form';
 import { InviteUserForm } from '@/components/forms/invite-user-form';
 import { ResetRequestForm } from '@/components/forms/reset-request-form';
 import { assignUserRoleAction, revokeUserRoleAction, revokeUserSessionsAction } from '@/lib/actions/admin-users';
@@ -25,7 +26,8 @@ type AdministrationConsoleUserRow = {
   role_rows: AdministrationConsoleRoleRow[];
 };
 
-export default async function AdministrationPage() {
+export default async function AdministrationPage({ searchParams }: { searchParams?: Promise<Record<string, string | undefined>> } = {}) {
+  const query = (await searchParams) ?? {};
   const context = await requireManagementContext('users.manage');
   const roles = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ code: string; name: string }>('select code,name from roles order by name'));
   const privilegedAssignable = context.permissions.has('users.assign_privileged');
@@ -45,6 +47,8 @@ export default async function AdministrationPage() {
   const legalEntities = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ legal_name: string; entity_type: string; status: string; independence_evidence_status: string }>('select legal_name,entity_type,status,independence_evidence_status from legal_entities order by legal_name'));
   return <div className="space-y-6">
     <div><Pill tone="blue">Administrative controls</Pill><h1 className="mt-3 text-3xl font-bold">Administration</h1></div>
+    {query.error === 'privileged-step-up-required' || query.error === 'step-up-invalid' ? <StepUpForm actionClass="administrative_configuration" returnPath="/administration" /> : null}
+    {query.step_up ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Multifactor verification recorded. You may now retry the privileged action.</p> : null}
     <Card title="Invite user"><InviteUserForm roles={assignableRoles} contractors={contractors.rows} idempotencyKey={randomUUID()} /></Card>
     <Card title="Management decision register"><p className="text-sm text-muted">Review and resolve business, legal, financial, and technical decision blockers.</p><a className="mt-3 inline-block text-sm font-semibold text-primary" href="/administration/decisions">Open decision register</a></Card>
     <Card title="Organization and legal entities">

@@ -127,3 +127,35 @@ Deployment alone does not activate the business program. The following require s
 3. Do not automatically reverse financial/audit migrations. Follow `docs/MIGRATION_ROLLBACK.md`.
 4. Restore the prior database/document backup if schema incompatibility or data corruption requires it.
 5. Record incident, approvals, affected records, and verification results.
+
+## Direct database access restrictions (production)
+
+This section is the runbook required by remediation item R-8. It is exact about what is machine-enforced versus procedure-enforced.
+
+### Machine-enforced protections
+
+The following are enforced in code or schema and verified by test machinery:
+
+1. `scripts/reset-db.ts` refuses to run when `APP_ENV=production`, refuses unless `ALLOW_DESTRUCTIVE_RESET=1` is explicitly set, and refuses against any non-localhost database host. This protects script entry points only.
+2. Runtime database roles (`lpos_runtime_*`) are least-privileged: they do not own schema, cannot run migrations, cannot drop tables, and are constrained by row-level security. Append-only evidence tables reject UPDATE/DELETE at the database layer regardless of role.
+3. Migration-owner credentials are scoped to the deployment job and are never present in application runtime environments.
+
+### NOT machine-enforced — honest disclosure
+
+Direct `psql`/`dropdb` access using the migration-owner or database-superuser credentials outside the reset script is **not machine-blocked**. Anyone holding those credentials can destroy the production database regardless of script-level protections. This surface is procedure-enforced only, except where the hosting provider's platform controls apply (see below).
+
+### Credential custody (procedure-enforced)
+
+1. Production migration-owner and superuser credentials are held exclusively in the approved secret manager; they are never stored in the repository, in developer dotenv files, or in CI logs.
+2. Named credential holders: only the deployment automation identity and the designated operations officer hold production database credentials. Access is individual, never shared.
+3. Contractor runtime credentials are distinct per environment and carry no schema ownership.
+
+### Break-glass procedure
+
+1. Direct production database access occurs only under a documented break-glass event: a written incident record opened before access, naming the operator, the reason, and the expected operations.
+2. Every break-glass session is conducted through a logged channel (provider query editor with audit logging, or a session-recording bastion). Interactive unlogged psql access to production is prohibited.
+3. After the event, credentials used are rotated if they were exposed outside the secret manager, and the incident record is closed with the operations performed.
+
+### Provider-level protection (platform-dependent, manual-evidence)
+
+Where the hosting platform permits, production deletion protection must be enabled at the provider level: deletion-protection flags on the database instance, separation of the database-admin credential scope from application deploy credentials, and provider audit logging of administrative actions. Verification of this configuration is a **manual-evidence item**: it is confirmed in deployment configuration review and cannot be machine-verified from this repository, because the repository does not control the provider account. The review evidence is recorded in the compliance evidence chain.

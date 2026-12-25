@@ -215,7 +215,7 @@ export async function syncLegalWorkflowChecklistFromAuthoritativeFacts(db: Db, i
   contractInstanceId?: string | null;
   createdBy?: string | null;
 }) {
-  const derived = await deriveLegalTransactionFacts(db, input.organizationId, input.contractorId);
+  const derived = await deriveLegalTransactionFacts(db, input.organizationId, input.contractorId, input.contractInstanceId ?? null);
   const synced = await syncLegalWorkflowChecklist(db, {
     ...input,
     facts: derived.facts,

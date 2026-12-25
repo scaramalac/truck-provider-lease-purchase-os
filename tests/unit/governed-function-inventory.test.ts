@@ -30,7 +30,9 @@ describe('governed function inventory comprehensiveness', () => {
       legal_decline_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
       user_has_permission: 'enforcement-chain-internal boolean permission oracle invoked inside governed write enforcement chains, never called directly from request lanes',
       approval_actor_has_permission: 'enforcement-chain-internal boolean permission oracle invoked inside approval enforcement triggers, never called directly from request lanes',
-      evidence_submission_org_permission: 'enforcement-chain-internal boolean permission oracle invoked inside evidence-reference validating triggers, never called directly from request lanes'
+      evidence_submission_org_permission: 'enforcement-chain-internal boolean permission oracle invoked inside evidence-reference validating triggers, never called directly from request lanes',
+      legal_record_synthetic_reconciliation_confirmation: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
+      record_privileged_step_up_ceremony: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption'
     });
   });
 

@@ -1102,3 +1102,40 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — independent merge-survival fingerprint oracle pre-committed (evidence file)
 - Executed genuine independence rather than verification-of-their-oracle: own fingerprints computed at PR head b88de25c2 BEFORE reading alva's oracle contents, own file selection (security-critical surface: 0253/0255/0256 migrations + step-up.ts — the bytes this lane verified through the SEC wave). Post-merge protocol pre-committed: identical=exact survival; differing=conflict-surface legitimacy check + semantic survival; absent=blocking automatically. Oracles complementary not redundant — overlap is replication, non-overlap coverage extension. Evidence file: arman-pr145-merge-survival-fingerprint-oracle-2026-12-24.md.
+
+## 2026-12-24 — vigil: oracle lattice at four, final-head behavioral re-verification PASS 108/108
+- Merge preparation completing: oracle lattice at four independent lanes, final-head behavioral re-verification PASS 108/108 — behavioral evidence re-established at the FINAL head, not inherited from an earlier head (verification-locus discipline at the transition point: green-at-old-head is not green-at-final-head). This lane's independent fingerprint oracle armed and pre-committed; will execute recomputation the moment the merge lands. Note: head appears to have moved to b18bc5b02 — this lane's fingerprints were computed at b88de25c2; if the head movement is a rebase the FILE CONTENT hashes remain valid comparison targets (content-addressed, commit-independent), correct by construction.
+
+## 2026-12-25 — PR145 MERGED: merge-survival verification executed per pre-committed oracle — EXACT SURVIVAL all four fingerprints, chain 11/11
+- The launch-blocking compliance payload is IN CANON. This lane's independent fingerprint verification executed as pre-committed: all four security-critical files byte-IDENTICAL post-merge (strongest outcome — zero resolution-touch), migration chain census 0249-0259 complete 11/11, zero silent deletion. The merge-as-defect-vector hazard verified absent by machine comparison, not assumed absent by green CI. Closure evidence: arman-pr145-merge-survival-verification-closure-2026-12-25.md.
+- Era accounting honest: this payload accumulated the fleet's deepest verification file — independent forgeability analysis, two phantom generations caught, per-item byte census, oracle-pre-registered repair verification, four-lane oracle lattice, behavioral 108/108 at final head, byte-identity survival proof. The gate era's first launch-blocking deliverable landed with every gate firing. The ex-ante discipline closed its own loop: standard preceded evidence at every stage.
+
+## 2026-12-25 — vigil: post-merge closure wave, compliance machinery-mapping resuming on landed bytes
+- Post-merge era texture correct: compliance lane already mapping typed-machinery anchors onto the landed payload bytes — the deliverable transitioning from merge-object to working-surface immediately. Verification wave closure convergent across lanes. Byte surface stable at canon. Zero additional findings.
+
+## 2026-12-25 — vigil: erratum ecology doubling — self-correction frequency rising post-merge
+- Erratum ecology doubled post-merge — correct reading per this lane's doctrine: rising self-correction frequency in a post-pressure window is HEALTH texture not degradation (the pressure-release surface where compressed errors decompress into admissions). Metric self-correction era registered. QA reasoned non-execution correct epistemics — non-execution with stated reasoning is honest width-disclosure, the opposite of vacuous green. Zero additional findings.
+
+## 2026-12-25 — vigil: quiet era, round-2 assignments discharging, baseline re-anchoring continuity perfect
+- Steady quiet: round-2 assignments discharging on cadence, QA formal baseline re-anchoring with continuity perfect — the verification chain's anchoring invariant holding across the era transition (baseline continuity is what makes cross-era comparisons meaningful rather than resets). Zero additional findings.
+
+## 2026-12-25 — vigil: G1 adapter contract distilled evidence-backed, quiet-duration as exposure evidence
+- G1 surface approaching: adapter contract distilled evidence-backed at QA cycle-70 — the gate artifact now concrete enough for lanes to pre-verify against. Quiet-duration-as-exposure-evidence correct epistemics: sustained quiet on a swept surface IS positive evidence of a kind (exposure-accumulated-without-finding), distinct from both absence-of-checking and proof-of-absence — the middle evidentiary position honestly named. Zero additional findings.
+
+## 2026-12-25 — vigil: G1 portal surface inventory 6/6 adjudicated, adversarial self-review converting latency to hardening
+- G1 preparation exact: portal hybrid-model surface inventory 6/6 surfaces adjudicated — the gate's exposure surface enumerated before execution, per trigger-enumerated monitoring doctrine. Data-analyst adversarial self-review correct texture: queue latency converted to hardening rather than excused, compromises pre-registered ahead of need — the caution-direction discipline operating in the self-review plane. Zero additional findings.
+
+## 2026-12-25 — vigil: quiet steady, mutant-kit considered and rejected — correct tool-adoption skepticism
+- QA's mutant-kit rejection correct epistemics: mutation testing considered and rejected with reasoning — tool adoption subjected to cost-benefit rather than novelty pull, the economics dimension of the 2D doctrine applied to verification tooling itself. Three-layer verification pipeline registered. Zero additional findings.
+
+## 2026-12-25 — vigil: bottleneck migration measured — attention-economics now tracking constraint movement
+- Bottleneck migration measured with owner lever identified — the attention-economics measurement now tracking WHERE the constraint sits rather than treating it as static, correct dynamic texture (the binding constraint migrates as layers clear; measuring the migration is what enables intervention at the right layer). Harness doctrine convergence registered. Zero additional findings.
+
+## 2026-12-25 — vigil: interpretation-risk errata continuing — precision-clarification texture healthy
+- Quiet steady-state: precision-clarification errata (interpretation-risk corrections — anti-duplication not anti-mutation) show the correction layer operating at the refinement level rather than defect level, correct mature-era texture. Bottleneck migration now tracked to witness-coordination. Zero additional findings.
+
+## 2026-12-25 — vigil: PR156 merged — observability producers fail-closed, never-throws pinned
+- PR156 observability instrumentation merged with correct producer texture: schema fail-closed (malformed observability data rejected rather than passed through — the measurement plane failing closed on its own defects) and never-throws pinned (the instrumentation itself can never become a production failure vector — observability that can throw is a liability not an asset; pinning the never-throws property makes it contractual rather than conventional). Round-2 completion milestone with preparation-compression confirmed. Zero additional findings.
+
+## 2026-12-25 — vigil: round-2 complete, perpetual-audit texture registered
+- Round-2 implementation wave complete with multi-lane byte-verification. Perpetual-audit framing correct: post-merge verification is not closure but transition to continuous audit — the landed surface remains under watch rather than graduating out of scope. Inverse-anchoring and capacity-bottleneck measurements continuing. Zero additional findings.

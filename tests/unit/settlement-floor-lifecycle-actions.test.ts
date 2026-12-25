@@ -72,6 +72,9 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`${tag}-${role}@example.invalid`, `Synthetic ${role}`, ]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      for (const actionClass of ['financial_approval','legal_execution','administrative_configuration']) {
+        await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
+      }
       actorIds.push(user.rows[0]!.id);
     }
     void ownerId;
@@ -751,6 +754,11 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
       [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
+    // triage is financial-approval privileged post-P1-SEC-3: arrange fresh step-up evidence
+    await migrationFixtureDb(async (db) => db.query(
+      `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
+      [organizationId, userId]
+    ));
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
     const state = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null; approved_exception_reason: string | null; approved_exception_at: string | null }>(
       `select status,approved_by,approved_exception_reason,approved_exception_at::text from reconciliation_records where organization_id=$1 and id=$2`,
@@ -777,11 +785,16 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
 
   it('triage refuses rows that are not open', async () => {
     const tag = suffix();
-    const { reconciliationId } = await insertOpenReconciliation(tag);
+    const { organizationId, reconciliationId } = await insertOpenReconciliation(tag);
     const userId = await migrationFixtureDb(async (db) => db.query<{ id: string }>(
       `insert into users(email,full_name,status,mfa_required) values($1,'Synthetic triage actor','active',false) returning id`,
       [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
+    // triage is financial-approval privileged post-P1-SEC-3: arrange fresh step-up evidence
+    await migrationFixtureDb(async (db) => db.query(
+      `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
+      [organizationId, userId]
+    ));
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
     // second triage attempt: the row is now exception, not open — refused.
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?error=reconciliation-not-triagable');

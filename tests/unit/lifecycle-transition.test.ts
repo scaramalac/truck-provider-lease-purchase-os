@@ -146,7 +146,7 @@ describe('createPurchaseScheduleAction', () => {
   });
 
 
-  it('rejects nonzero finance charges from canonical program schedule creation', async () => {
+  it('PURCH-C2-SCHEDULE (negative): rejects nonzero finance charges from canonical program schedule creation', async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
     const seeds = await systemDb(async (db) => {
@@ -173,4 +173,107 @@ describe('createPurchaseScheduleAction', () => {
     const count = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and equipment_unit_id=$3`, [organizationId, seeds.contractInstanceId, seeds.equipmentUnitId]));
     expect(count.rows[0]!.count).toBe('0');
   });
+});
+
+describe('createPurchaseScheduleAction canonical program enforcement (C2-R5)', () => {
+  // Canonical numbers: documented purchase cost 4,160,000 + reconditioning 0 = basis 4,160,000;
+  // markup exactly 25% = 1,040,000; canonical cash price 5,200,000; 104 weeks x 50,000 = 5,200,000 exactly.
+  async function canonicalFixture(tag: string) {
+    const organizationId = await firstOrganization();
+    return systemDb(async (db) => {
+      await db.query(
+        `insert into legal_entities(organization_id,legal_name,entity_type,independence_evidence_status,status)
+         values($1,'Equipment Group LLC','equipment_financing','pending_review','active')
+         on conflict do nothing`,
+        [organizationId]
+      );
+      const contract = await db.query<{ id: string }>(
+        `select id from contract_instances where organization_id=$1 and synthetic=true order by created_at desc limit 1`,
+        [organizationId]
+      );
+      const unit = await db.query<{ id: string }>(
+        `insert into equipment_units(organization_id,unit_type,unit_number,model_year,status,synthetic)
+         values($1,'tractor',$2,2020,'available',true) returning id`,
+        [organizationId, `C2R5-${tag}`]
+      );
+      const valuation = await db.query<{ id: string }>(
+        `insert into equipment_market_valuations(organization_id,equipment_unit_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)
+         values($1,$2,current_date,4160000,'synthetic comparable',250000,'good','synthetic specs','synthetic auction lane data',true) returning id`,
+        [organizationId, unit.rows[0]!.id]
+      );
+      const acquisition = await db.query<{ id: string }>(
+        `insert into equipment_acquisition_records(organization_id,equipment_unit_id,market_valuation_id,acquisition_date,auction_source,fair_market_value_cents,auction_discount_percent,auction_purchase_price_cents,reconditioning_repairs_cents,total_landed_cost_cents,status,synthetic,vehicle_purchase_evidence_reference,vehicle_purchase_evidence_date)
+         values($1,$2,$3,current_date,'synthetic auction',4160000,0,4160000,0,4160000,'ready_for_placement',true,$4,current_date) returning id`,
+        [organizationId, unit.rows[0]!.id, valuation.rows[0]!.id, `INV-${tag}`]
+      );
+      return { organizationId, contractInstanceId: contract.rows[0]!.id, equipmentUnitId: unit.rows[0]!.id, acquisitionRecordId: acquisition.rows[0]!.id };
+    });
+  }
+
+  function canonicalForm(fixture: { contractInstanceId: string; equipmentUnitId: string; acquisitionRecordId: string }, overrides: Record<string, string> = {}) {
+    return form({
+      contractInstanceId: fixture.contractInstanceId,
+      equipmentUnitId: fixture.equipmentUnitId,
+      agreedEquipmentValueCents: '5200000',
+      initialPaymentCents: '0',
+      weeklyPaymentCents: '50000',
+      termWeeks: '104',
+      deferredPaymentWeeks: '2',
+      financingChargeCents: '0',
+      equipmentAcquisitionRecordId: fixture.acquisitionRecordId,
+      inHouseFinancing: 'true',
+      ...overrides
+    });
+  }
+
+  it('PURCH-C2-SCHEDULE: creates a canonical program schedule when economics close exactly against evidence-bound acquisition cost', async () => {
+    const tag = suffix();
+    const fixture = await canonicalFixture(tag);
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'company_owner' }));
+    sessionState.token = manager.token;
+    await expect(createPurchaseScheduleAction(canonicalForm(fixture))).rejects.toThrow('redirect:/ownership-progress');
+    sessionState.token = null;
+    const schedule = await systemDb(async (db) => db.query<{ installments: string; residual: string; purchase_option: string }>(
+      `select (select count(*) from purchase_schedule_installments i where i.purchase_schedule_id=ps.id and i.organization_id=ps.organization_id)::text installments,
+         ps.residual_obligation_cents::text residual, ps.purchase_option_cents::text purchase_option
+       from purchase_schedules ps where ps.organization_id=$1 and ps.equipment_unit_id=$2 order by ps.created_at desc limit 1`,
+      [fixture.organizationId, fixture.equipmentUnitId]
+    ));
+    expect(schedule.rows[0]!.installments).toBe('104');
+    expect(schedule.rows[0]!.residual).toBe('0');
+    expect(schedule.rows[0]!.purchase_option).toBe('0');
+  }, 60_000);
+
+  it.each([
+    ['purchaseOptionCents', { purchaseOptionCents: '1' }, 'purchase option'],
+    ['residualObligationCents', { residualObligationCents: '1' }, 'residual obligation'],
+    ['non-2 deferral', { deferredPaymentWeeks: '0' }, 'two-week startup deferral'],
+    ['non-canonical agreed value', { agreedEquipmentValueCents: '5304000', weeklyPaymentCents: '51000' }, 'canonical cash price'],
+    ['payment stream mismatch', { weeklyPaymentCents: '50001' }, 'inconsistent-schedule']
+  ])('rejects %s', async (_label, overrides, message) => {
+    const tag = suffix();
+    const fixture = await canonicalFixture(tag);
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'company_owner' }));
+    sessionState.token = manager.token;
+    await expect(createPurchaseScheduleAction(canonicalForm(fixture, overrides))).rejects.toThrow(message as string);
+    sessionState.token = null;
+    const count = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from purchase_schedules where organization_id=$1 and equipment_unit_id=$2`,
+      [fixture.organizationId, fixture.equipmentUnitId]
+    ));
+    expect(count.rows[0]!.count).toBe('0');
+  }, 60_000);
+
+  it('PURCH-C2-SCHEDULE (evidence-negative): rejects a canonical schedule whose acquisition record lacks vehicle purchase evidence', async () => {
+    const tag = suffix();
+    const fixture = await canonicalFixture(tag);
+    await systemDb(async (db) => db.query(
+      `update equipment_acquisition_records set vehicle_purchase_evidence_reference=null, vehicle_purchase_evidence_date=null where organization_id=$1 and id=$2`,
+      [fixture.organizationId, fixture.acquisitionRecordId]
+    ));
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'company_owner' }));
+    sessionState.token = manager.token;
+    await expect(createPurchaseScheduleAction(canonicalForm(fixture))).rejects.toThrow('evidence');
+    sessionState.token = null;
+  }, 60_000);
 });

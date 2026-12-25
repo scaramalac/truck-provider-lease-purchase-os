@@ -13,7 +13,7 @@ function hash64(value: string) {
 async function uploadFixture() {
   return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-    const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+    const user = await db.query<{ id: string }>(`select id from users where email='synthetic.owner@example.invalid'`);
     const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organization.rows[0]!.id]);
     return { organizationId: organization.rows[0]!.id, userId: user.rows[0]!.id, contractorId: contractor.rows[0]!.id };
   });
