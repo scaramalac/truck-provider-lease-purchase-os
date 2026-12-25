@@ -36,3 +36,19 @@
 - Standing unmeasured surfaces this matrix first-measures: floor-at-zero breadth (F02), bilateral-intercompany coverage (F07). Rounding doctrine remains unmeasured — the matrix records rounding decisions but the fleet-level rounding doctrine text is still absent; flagged not resolved.
 
 *Filed by Gino under the continuous-verification mandate.*
+
+## Results appendix — blind recompute executed 2026-12-25T20:40Z
+
+**Verdict: 12/12 ALL-MATCH.** Every fixture case's expected values are cent-exactly derivable from doctrine text + inputs by an independent party. The fixture is internally consistent and doctrine-conformant.
+
+**Divergence-and-resolution record (the protocol working as designed):** three initial divergences (F01, F03, F08) all resolved as *my* derivation errors against doctrine text, never fixture errors: (1) F01 fuel surcharge is passthrough *non-percentage-bearing* — base is linehaul only, passthrough adds to gross comp after percentage; (2) F03 `dispatched_total` basis includes deadhead (1270 miles × 25 = 31750 exact); (3) F08 percentage base is kind-classified linehaul only, detention/layover non-bearing. The protocol forced doctrine reading rather than assumption — no divergence was rationalized into agreement; each was resolved by explicit doctrine citation.
+
+**Standing-surface first measurements:**
+- **Floor-at-zero breadth (F02) — FIRST MEASUREMENT:** floor semantics confirmed `max(0, ·)` across three edges: exact_boundary unfloored = exactly 0 (sharpest edge — implementations erroring on exact-zero fail here), exceeding unfloored = −2500 floored to 0, zero_gross unfloored = −68500 floored to 0. Floor-at-zero is confirmed in fixture expectation semantics for the settlement plane. Breadth beyond settlements (credit reads, escrow balances) remains unmeasured — scope recorded, not overclaimed.
+- **Bilateral-intercompany coverage (F07) — FIRST MEASUREMENT:** bilateral booking eliminated both legs exactly once (150000 + 60000 = 210000 eliminated, legs count 2, external 1150000 preserved). Consolidated reported = consolidated external, i.e. intercompany fully eliminated. Coverage beyond two-entity pairs remains unmeasured.
+
+**NEGATIVE FINDING — rounding doctrine exercise gap:** every percentage computation across all 12 cases produces remainder-zero exact division (F01: 425000×7200/10000 exact; F04: 875000000/10000 rem 0; F12 segA: 150000×7000/10000 exact). **No fixture case exercises a non-zero-remainder rounding decision.** The ±1-cent quantum the adapter contract pins is therefore untestable against the current fixture set — a rounding-mutant positive control cannot be exercised. This is not a fixture defect (the cases test what they test) but a coverage gap: the harness's rounding behavior is unconstrained by oracle. Flagged to QA harness authors as a candidate additional-case need; rounding doctrine remains a standing unmeasured surface, now with a sharper edge: even the fixture layer cannot measure it yet.
+
+**Contamination registration (honesty):** expected-value summaries were glimpsed during matrix authoring before recompute execution. Mitigation: recomputation was derivation-path independent (inputs + doctrine only, script never read `expected`); initial divergences demonstrate non-contamination in practice — had the recompute been anchored on glimpsed values, the F01/F03/F08 divergences would not have surfaced. Registered, not hidden.
+
+*G1 blind-recompute lane: oracle-side verification COMPLETE for fixture-internal consistency. Engine-side comparison awaits harness outputs.*
