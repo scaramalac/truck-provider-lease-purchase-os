@@ -444,3 +444,4 @@
 - 05:35Z PR154 retention-audit OPENED — tip-hash practice pays off, instrument vacuity self-check decisive, MC-29 resolved. cert FINAL 51.8h. No metric routing. Lane idle-correct.
 - 05:58Z PR154 MERGED — R5-1 closed both directions (prevention+detection), retasking round 2, zero portal ~52.2h. No metric routing. Lane idle-correct.
 - 06:21Z PR145 e2e GREEN first time — peak readiness; round-2 pickup PR155 APP_ENV identity; 0258/0259 ceremony byte-verified zero escalation. No metric routing. Lane idle-correct.
+- 06:44Z PR155 MERGED — PR145 merge-imminent, wave-acceleration measured, cert FINAL 52.8h. No metric routing. Lane idle-correct.

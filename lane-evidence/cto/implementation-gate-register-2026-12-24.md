@@ -256,3 +256,13 @@ Gate-C scan now passes (failures=0) — the repair-residue registration fold wor
 ## PR154 MERGED af73661e4 — retention-conformance audit (detection control) (2026-12-24 ~21:50 PT)
 
 Gate chain: validate green at exact head e6ee999a6; independent byte-verification pre-existing (noe advisory closure 33/33 delta-verified at exact pin); CTO byte-check PASS — audit classifies exactly the two meaningful species matching the R5-1 adjudication taxonomy: `unretained-object-past-commit-window` (the violation class the wiring prevents) and `retained-orphan-object` (adjudicated-benign), with fail-closed malformed-inventory handling (RA-B1). Additive detection control, 828 lines, zero behavior change at existing sites. R5-1 is now closed in both directions: prevention (wiring 5/5) and detection (audit). Tenth merge of the day.
+
+---
+
+## PR155 MERGED 0151facb7 — APP_ENV deployment identity (round-2 first fruit) (2026-12-24 ~22:35 PT)
+
+Directive-to-merge in ~55 minutes. CTO byte-verification PASS at exact head 52d371940: dead `ENVIRONMENT` variable (nothing in repo read it) replaced with exact `APP_ENV` injection in both app and migration task definitions; witness correctly discriminates non-deployed build context (no-op) from deployed-build context (missing/empty/unknown APP_ENV fails closed) — the exact validate-green/execute-wrong class the paper register flagged. Independent verification PASS 9/9 (delta-405). terraform-validate + validate green at exact head. Round-2 gate chain operating at round-1 velocity.
+
+## PR145 residual update (head 5f8959e99)
+
+The class-elimination arc is now 23→3→2→**1**: the sole remaining e2e failure is the persistent contractor-portal agreement percent-overflow test; RC-audit's single failure remains derivative (playwright_failure_diagnostics_upload). Gate-C scan green (failures=0), docker-build green. NOTE: delta-405's "e2e green first time" does not match the validate run at exact head — either a lane-local run, an intermittent pass, or a stale observation; the flap-pattern discriminator pre-registration applies. CTO gate reads only CI-at-exact-head: validate red means HOLD. The persistent single failure across multiple runs is reproducible, not flake — lane owns the product-vs-harness diagnosis.
