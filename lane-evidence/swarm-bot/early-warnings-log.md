@@ -2828,3 +2828,13 @@
 - WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-25T17:49:39.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-25T17:49:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-25T17:50:45.000Z; assignment: unknown
+
+## 2026-12-25T18:16:59.286Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-25T17:53:46.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-25T17:56:54.000Z; assignment: unknown
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-25T17:56:02.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-25T17:53:54.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-25T17:56:02.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
