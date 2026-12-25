@@ -2339,3 +2339,9 @@
 ## 2026-12-25T09:17:41.165Z
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T08:57:21.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T09:22:50.303Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-25T09:01:08.000Z; assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-25T09:01:12.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-25T09:00:30.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
