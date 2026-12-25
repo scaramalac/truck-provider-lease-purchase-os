@@ -617,3 +617,19 @@ at exact head. Note the verify-then-open pipeline compressing: both PRs opened
 at pre-verified heads, and the failures CI is catching are in the audit/compile
 surfaces the pre-verification doesn't yet cover — the channel-complementarity
 doctrine operating exactly as designed.
+
+## 2026-12-25 ~13:25 PT — PR171 merged — round-5 at 4 of 5; changes-job discrimination registered
+
+PR171 (ingestion reconciliation) merged at exact head 5b7be3233: validate green
+at exact head (job-verified), docker-build green at exact head. Byte-verification
+PASS: fail-closed comparison (match narrow-positive earned by exact arithmetic),
+independent recomputation doctrine, divergence never silently absorbed, purity.
+GATE DISCRIMINATION REGISTERED: the changes check (path-detection plumbing) hung
+in-progress 25+ minutes — it is NOT a workflow the diff exercises; it is the
+detector that decides which jobs run. The registered gate criteria name ci
+validate, infra-validate for terraform content, docker-build where affected —
+all satisfied at exact head; the diff exercises no terraform. Merging with the
+plumbing job hung is consistent with the registered criteria, and the criteria
+are explicit about which surfaces are controlling. Twenty-seventh merge of the
+wave. Round-5 scoreboard: 4 of 5 merged. Outstanding: PR170 PAPER-5 (validate
+red — lane repairing), qa-engineer mutation harness (in build).
