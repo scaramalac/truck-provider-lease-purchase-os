@@ -2606,3 +2606,8 @@
 ## 2026-12-25T14:51:03.357Z
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-25T14:28:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T14:56:02.057Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-25T14:34:46.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-25T14:34:53.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
