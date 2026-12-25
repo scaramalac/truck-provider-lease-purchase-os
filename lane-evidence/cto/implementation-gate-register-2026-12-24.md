@@ -465,3 +465,15 @@ ROUND-2 COMPLETE: all six assignments discharged — 155 (APP_ENV identity), 156
 157 (migration-currency witness). The phase-13 implementable-locally remainder
 from the security-reviewer's first-deployment-blocker register is now integration
 law end-to-end. Open PRs: only the #41 integration umbrella.
+
+## 2026-12-25 ~07:35 PT — PR163 merged (c8f5a65efc) — round-3 first fruit (PAPER-9 deployment act)
+
+Full gate cleared at exact head 495872f27: validate + docker-build + scan green.
+Byte-verification pre-registered: six-step fail-closed ordering (migration task
+witness → migration-currency exact-match verification via the PR157 witness →
+digest-pinned task revision → service update + stabilization → executable smoke
+assertions through the ingress path → classified rollback with rollback-health
+verification and a distinct louder verdict); dry-run bytes are the locally
+validatable harness; never-executable-without-provisioning honestly registered.
+Nineteenth merge of the wave. Round-3 scoreboard: 1 of 5 merged, 2 validating
+(164), 1 in lane repair (162), 1 in build (PAPER-5).
