@@ -1,16 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-24T23:48:43.897Z)
+# SWARM BOT early warnings — current (2026-12-25T00:14:39.633Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T23:27:38.000Z |
-| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-24T23:26:36.000Z |
-| critical | noe | dead | 7h 25m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-24T23:27:49.000Z |
-| critical | pluto | dead | 19h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| critical | security-reviewer | dead | 7h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| critical | transport-primary | dead | 7h 25m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-24T23:52:35.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-24T23:53:31.000Z |
+| warning | cto | idle | 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-24T23:31:17.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-24T23:53:59.000Z |
+| critical | noe | dead | 7h 51m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-24T23:52:42.000Z |
+| critical | pluto | dead | 19h 30m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 7h 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| critical | transport-primary | dead | 7h 51m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-24T23:52:44.000Z |
 
 ## Freeze-window warnings
 - **critical** 39912f3 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
