@@ -2987,3 +2987,14 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-25T19:22:04.000Z; assignment: V5 conformance review
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-25T19:51:03.227Z
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-25T19:28:58.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-25T19:30:32.000Z; assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-25T19:28:41.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-25T19:29:08.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T19:30:49.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-25T19:30:04.000Z; assignment: Traceability union repair plus architecture current-state documentation
