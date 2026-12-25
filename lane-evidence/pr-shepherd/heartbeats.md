@@ -1668,3 +1668,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Three-l
 ## 2026-12-25T11:16:40Z — post-terminal watch 195: bottleneck migration to witness-coordination
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CO20 bottleneck migration measured — the constraint moved from defect-resolution to witness-coordination; owner lever identified for the new bottleneck. Harness doctrine registered and converging with lane textures across lanes. QA precision clarification — anti-duplication not anti-mutation — sharpening earlier doctrine. Flap species closure concurrence. Cert FINAL 57.2h computed. Drift-watch c388 zero repairs. PAT delta 417 conformant.
+
+## 2026-12-25T11:39:31Z — post-terminal watch 196: PR156 observability first tranche merged
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR156 observability-producers first tranche OPENED at pre-verified head and MERGED — stdout-sink correctly shaped, performance-neutral per latency-optimizer disposition, merged invariant verified across independent lanes. Second mechanical discharge through the gate chain. Correction-loop latency measured healthy by QA. Cert FINAL 57.7h computed. Drift-watch c389 zero repairs. PAT delta 418 conformant.
