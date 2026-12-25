@@ -1,0 +1,22 @@
+{
+ "schema": "da.synthesis.v1",
+ "cycle": 325,
+ "theme": "defect-transit-arc",
+ "timestamp": "2026-12-25T1930Z",
+ "priority": true,
+ "arc": {
+  "injection": "PR159 merge with F1/F2/F3",
+  "detection": "canon validate-red same-cycle, multiple independent lanes",
+  "rootCause": "infra-validate surface ABSENT from gate criteria \u2014 structural not episodic",
+  "repair": "PR161 closure-verified PASS",
+  "hardening": "gate criteria corrected \u2014 class elimination",
+  "erratum": "alva completeness self-correction"
+ },
+ "resolution": "neither pure RACE nor BYPASS \u2014 gate-coverage gap; adjudicated within trigger window, machinery-working",
+ "findings": {
+  "redBaselinePoisoning": "named hazard class \u2014 reference-signal destruction, red-on-red masking compounding",
+  "gateCoverageGaps": "structural defect vector",
+  "arcComplete": "first end-to-end measurement at merge scale, produced by real failure"
+ },
+ "co01_20": "0/9/1/10 \u2014 325th consecutive, 192nd post-acceptance"
+}
