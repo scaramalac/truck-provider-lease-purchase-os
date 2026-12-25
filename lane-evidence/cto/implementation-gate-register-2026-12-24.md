@@ -549,3 +549,36 @@ errors). Byte-scan correctly handles the manage_master_user_password substring
 collision. UTF-8 valid; arity exercised directly by the fixture. Twenty-third merge
 of the wave. Round-4: 1 of 1 merged. Implementable-locally queue: PAPER-5
 audit-consumption PR is the last open round-3 item.
+
+## 2026-12-25 ~10:15 PT — round-5 first wave: 3 PRs open, byte-verification PASS, CI red — HOLDs
+
+PR167 (TMS adapter, 60c514f6d), PR168 (ingestion ledger, 47e49de0b), PR169 (ELD
+adapter, 451e77690) all open — additive-only, disjoint surfaces, shape-level
+byte-verification PASS on each: provenance quad mandatory-by-type with strict
+schema (167); control-total mismatch refuses BEFORE any write + idempotent
+re-import + explicit collision refusal + append-only at DB layer (168); unknown
+initial state, no path from absent data to fresh/compliant, anti-relabeling
+refusal (169). BUT: validate red on all three, docker-build red on 167+169.
+PR167's failure is genuine self-inflicted — TypeScript compile errors in its own
+new files (TS2554 adapter.ts:44, TS2345 synthetic-fixture.ts:71+90). The
+users-table RLS violations remain canon-inherited noise per established
+discrimination. Gate HOLDs on all three at current heads; lanes own repairs.
+Independent verification lanes report deep passes (18/18 matrix, mutation kills)
+— the channel-discrimination doctrine applies: independent PASS is evidence about
+the matrix scope, CI green at exact head is the merge requirement. Both channels
+must green at the same head.
+
+## 2026-12-25 ~11:05 PT — PR169 merged — round-5 first discharge (ELD adapter + staleness typing)
+
+Full gate cleared at exact head 23d17d67c: validate + docker-build green.
+Byte-verification PASS: four-state freshness machine with unknown initial,
+no path from absent/unparseable/future-dated evidence to fresh, anti-relabeling
+refusal (raising freshness on no-newer evidence refuses), monotonic decay with
+clock advancement. The compliance-era doctrine carried into the integration era
+byte-exactly: missing or stale data is never representable as confirmed
+compliance — staleness is a typed state. Repair cycle was methodology-corrected:
+compile-invisibility erratum absorbed, zod arity defect byte-attributed, verified
+substance undisturbed by the repair. Twenty-fourth merge of the wave. Round-5
+scoreboard: 1 of 5 merged; PR167 wrong-species repair in lane, PR168 root-caused
+with pin-enrollment in progress, qa-engineer mutation harness + data-analyst
+PAPER-5 in build.
