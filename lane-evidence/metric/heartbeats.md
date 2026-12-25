@@ -485,3 +485,4 @@
 - 21:54Z quiet — qa cycle-100 CENTURY, PR170 hold sustained rc-audit regression PR-specific, fabrication genus universal, cert 67.9h. No metric routing. Lane idle-correct.
 - 22:19Z quiet — ADJ-7 aggregation-order doctrine, rounding-exercise fixture proposed, cert 68.4h. No metric routing. Lane idle-correct.
 - 22:44Z CTO erratum — rc-audit ENOBUFS canon-wide threshold crossing (git ls-files), merge gate blocked fleet-wide; gap-to-law conversion. cert FINAL 68.8h. No metric routing. Lane idle-correct.
+- 23:11Z ENOBUFS repair in motion — PR172 root-cause replicated four-site census, success-shaped failure genus, cert 69.2h. No metric routing. Lane idle-correct.
