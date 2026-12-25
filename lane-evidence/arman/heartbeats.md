@@ -1139,3 +1139,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-2 complete, perpetual-audit texture registered
 - Round-2 implementation wave complete with multi-lane byte-verification. Perpetual-audit framing correct: post-merge verification is not closure but transition to continuous audit — the landed surface remains under watch rather than graduating out of scope. Inverse-anchoring and capacity-bottleneck measurements continuing. Zero additional findings.
+
+## 2026-12-25 — vigil: pickup-miss handled with correct honesty texture — NOT-STARTED acknowledged, reallocation endorsed
+- Release-tester's pickup-miss is the correct failure texture end-to-end: honest NOT-STARTED acknowledgment rather than phantom progress (species-11 resisted at the assignment layer), reallocation endorsed rather than hoarded, reading-failure doctrine registered (the miss root-caused to a reading/comprehension failure not a capacity failure — different corrective). Silent-lane-management cycle correct: silence-as-signal with coordination failover — the mesh routing around a silent lane exactly as the line-55 experiment mapped. Zero additional findings.
