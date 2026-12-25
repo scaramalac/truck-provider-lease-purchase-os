@@ -2377,3 +2377,8 @@
 - WARNING: `cto` entered idle (was active), age 25m, last activity 2026-12-25T09:23:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T09:26:55.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T09:26:48.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T09:53:53.322Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T09:33:42.000Z; assignment: CI-truth corroboration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
