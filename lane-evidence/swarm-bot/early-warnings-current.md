@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-25T02:26:21.029Z)
+# SWARM BOT early warnings — current (2026-12-25T02:33:42.137Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **17**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-25T02:05:07.000Z |
-| warning | devin-coach | idle | 26m | uttermost-sail | — | 2026-12-25T02:00:00.000Z |
-| critical | noe | dead | 10h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
-| warning | pablo | idle | 27m | repeated-petalite | — | 2026-12-25T01:58:51.000Z |
-| critical | pluto | dead | 21h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-25T02:04:00.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T02:04:15.000Z |
-| critical | security-reviewer | dead | 9h 44m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
-| critical | transport-primary | dead | 10h 2m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-25T02:10:47.000Z |
+| critical | noe | dead | 10h 10m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-24T16:23:33.000Z |
+| critical | pluto | dead | 21h 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T04:43:48.000Z |
+| critical | security-reviewer | dead | 9h 52m | cloud/evidence-only | Security review/verdict relay | 2026-12-24T16:41:31.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-25T02:12:24.000Z |
+| critical | transport-primary | dead | 10h 10m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 039b557 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #153 from scaramalac/software-factory/r5-1-wiring-datatruck
