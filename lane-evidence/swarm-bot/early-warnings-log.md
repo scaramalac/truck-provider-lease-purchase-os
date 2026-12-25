@@ -2454,3 +2454,9 @@
 
 ## 2026-12-25T12:01:02.552Z
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-25T11:40:59.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-25T12:06:02.567Z
+- WARNING: `cto` entered idle (was active), age 35m, last activity 2026-12-25T11:30:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-25T11:46:02.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T11:44:13.000Z; assignment: unknown
