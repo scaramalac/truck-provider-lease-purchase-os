@@ -2294,3 +2294,9 @@
 - WARNING: `pluto` entered idle (was dead), age 27m, last activity 2026-12-25T08:09:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `security-reviewer` entered idle (was dead), age 27m, last activity 2026-12-25T08:09:00.000Z; assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T08:41:28.675Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T08:20:50.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- CRITICAL: `noe` entered dead (was idle), age 3h 13m, last activity 2026-12-25T05:28:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- CRITICAL: `pluto` entered dead (was idle), age 3h 13m, last activity 2026-12-25T05:28:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- CRITICAL: `security-reviewer` entered dead (was idle), age 3h 13m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
