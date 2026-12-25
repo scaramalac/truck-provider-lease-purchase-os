@@ -45,7 +45,7 @@ type DocumentRule = {
   requiredStatus: 'mandatory' | 'conditional' | 'optional' | 'informational' | 'internal_only';
   applicabilityRule: ApplicabilityRule;
   signatureRequirement: 'required' | 'conditional' | 'not_applicable' | 'pending_counsel_review';
-  electronicSignatureEligibility: 'provisional_eligible_pending_counsel' | 'restricted_pending_counsel' | 'not_applicable_internal_only';
+  electronicSignatureEligibility: 'provisional_eligible_pending_counsel' | 'restricted_pending_counsel' | 'not_applicable_internal_only' | 'not_applicable_reference_only';
   executionBlockingEffect: string;
 };
 
@@ -102,16 +102,20 @@ const documentRules: Record<string, DocumentRule> = {
     signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'settlement_deduction_authorization_and_activation'
   },
   'TP-LP-008': {
-    signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'conditional', applicabilityRule: rule('maintenance_reserve_required', 'Applies when the approved transaction includes a maintenance reserve obligation.', { equipmentOwnershipStructures: equipmentFinanced }),
+    signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'mandatory', applicabilityRule: rule('maintenance_reserve_required', 'Unconditionally part of the standard program at $0.12 per total mile; not elective under the current canonically approved program configuration.', { equipmentOwnershipStructures: equipmentFinanced }),
     signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'maintenance_reserve_deduction_authorization'
   },
   'TP-LP-009': {
-    signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'conditional', applicabilityRule: rule('tire_reserve_required', 'Applies when the approved transaction includes a tire reserve obligation.', { equipmentOwnershipStructures: equipmentFinanced }),
+    signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'mandatory', applicabilityRule: rule('tire_reserve_required', 'Always-on at $0.018 per total mile for covered equipment transactions; not elective and may not be waived, substituted, or merged.', { equipmentOwnershipStructures: equipmentFinanced }),
     signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'tire_reserve_deduction_authorization'
   },
   'TP-LP-010': {
-    signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'conditional', applicabilityRule: rule('security_escrow_required', 'Applies when the approved transaction includes a security escrow obligation.', { equipmentOwnershipStructures: equipmentFinanced }),
-    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'security_escrow_deduction_authorization'
+    // C1-R8 canonical reference-only retention: no operative security escrow exists in the
+    // program. Inclusion is regulatory framework documentation only — unconditionally
+    // applicable to the covered population independent of any election or management input,
+    // never signature-selected, never deduction-authorizing, never operative.
+    signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'informational', applicabilityRule: rule('security_escrow_reference_not_used', 'NOT USED as an operative security escrow — retained as regulatory framework documentation only; inclusion is unconditional reference-only and independent of any election or management input.', { equipmentOwnershipStructures: equipmentFinanced }),
+    signatureRequirement: 'not_applicable', electronicSignatureEligibility: 'not_applicable_reference_only', executionBlockingEffect: 'none_not_used_reference_only_no_deduction_authorization'
   },
   'TP-LP-011': {
     signingStage: 'insurance_registration_preactivation', deliveryStage: 'pre_activation_records', requiredStatus: 'mandatory', applicabilityRule: rule('insurance_verification_required', 'Insurance elections, certificates and evidence are required before activation to the extent applicable to the transaction.'),

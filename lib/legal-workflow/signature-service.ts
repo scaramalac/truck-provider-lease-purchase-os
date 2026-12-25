@@ -367,6 +367,17 @@ async function finalizeSyntheticEnvelopeIfComplete(db: Db, input: { organization
       where sed.organization_id=$1 and sed.signature_envelope_id=$2`,
     [input.organizationId,input.signatureEnvelopeId]
   );
+  // R-1 reconciliation-gate wiring: the synthetic completion is the simulated provider
+  // confirmation; it must record the matched reconciliation honestly before any document
+  // instance may cross into execution semantics (database trigger enforced).
+  // Lane mediation (0258): signature_reconciliation_runs is system-write-only by design;
+  // the honestly-marked synthetic confirmation is recorded through the security-definer
+  // ceremony so the management countersign lane can complete finalization inside its own
+  // transaction without table-privilege widening.
+  await db.query(
+    `select public.legal_record_synthetic_reconciliation_confirmation($1,$2,$3::jsonb)`,
+    [input.organizationId,input.signatureEnvelopeId, JSON.stringify({ syntheticSimulation: true, nonbinding: true, simulatedProviderConfirmation: true, validationBoundary: 'deterministic internal synthetic lifecycle validation only; not real provider reconciliation evidence' })]
+  );
   const signerEvidence = await db.query<{ id: string; signatory_id: string; recipient_role: string; email: string }>(
     `select id,signatory_id,recipient_role,email from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and status='signed'`,
     [input.organizationId,input.signatureEnvelopeId]

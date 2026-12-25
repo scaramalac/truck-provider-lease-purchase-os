@@ -6,7 +6,7 @@ import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
 import { objectHash } from '@/lib/audit';
-import { firstOrganization, suffix } from './helpers';
+import { firstOrganization, recordStepUpFixture, suffix } from './helpers';
 import { processEscrowRefundAction, processMaintenanceDisbursementAction, reverseEscrowTransactionAction } from '@/lib/actions/escrow';
 
 const sessionState = vi.hoisted(() => ({ token: null as string | null }));
@@ -124,6 +124,13 @@ async function createActors(organizationId: string, tag: string) {
     const poster = await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' });
     const reversalActor = await createSessionUser(db, { organizationId, tag, label: 'reversal', roleCode: 'accounting' });
     const unauthorized = await createSessionUser(db, { organizationId, tag, label: 'unauthorized', roleCode: 'executive_management' });
+    // P1-SEC-3 fixture modernization: actors performing gated financial actions carry
+    // valid step-up evidence in arrangement — the oracle fires exactly as production
+    // requires. The deliberately-unauthorized actor receives none: its denial must
+    // remain permission-level, never evidence-level.
+    for (const actor of [approver, preparer, poster, reversalActor]) {
+      await recordStepUpFixture(db, organizationId, actor.userId, ['financial_approval']);
+    }
     return { approver, preparer, poster, reversalActor, unauthorized };
   });
 }

@@ -1,5 +1,9 @@
 'use server';
 
+import { redirect } from 'next/navigation';
+import { PrivilegedStepUpRequiredError, requirePrivilegedStepUp } from '@/lib/step-up';
+
+
 import { z } from 'zod';
 import bcrypt from 'bcryptjs';
 import { requirePermission } from '@/lib/auth/guard';
@@ -53,10 +57,13 @@ export async function inviteUserAction(_previous: InviteState, formData: FormDat
     if (parsed.roleCode !== 'contractor' && parsed.contractorId) throw new Error('Only contractor invitations may include contractor scope');
 
     const sessionTokenHash = await requiredSessionTokenHash();
-    const issuanceResult = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<GovernedInvitationRow>(
+    const issuanceResult = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return db.query<GovernedInvitationRow>(
       `select * from admin_invite_user($1,$2,$3,$4,$5,$6,$7)`,
       [sessionTokenHash, context.organizationId, parsed.email, parsed.fullName, parsed.roleCode, parsed.contractorId || null, parsed.idempotencyKey]
-    ));
+    );
+    });
     const issuance = issuanceResult.rows[0];
     if (!issuance) return { status: 'error', message: 'Invitation could not be authorized for this organization' };
     if (issuance.status === 'duplicate') {
@@ -77,6 +84,7 @@ export async function inviteUserAction(_previous: InviteState, formData: FormDat
       }
       return { status: 'error', message: 'Invitation conflicts with an existing active or duplicate request. Use the original invitation link or revoke the existing invitation before reissuing.' };
     }
+    if (error instanceof PrivilegedStepUpRequiredError) return { status: 'error', message: 'Privileged step-up verification required before user administration. Complete fresh MFA verification and retry.' };
     return { status: 'error', message: error instanceof Error ? error.message : 'Invitation failed' };
   }
 }
@@ -86,10 +94,19 @@ export async function revokeUserSessionsAction(formData: FormData) {
   const userId = String(formData.get('userId') ?? '');
   if (!userId) return;
   const sessionTokenHash = await requiredSessionTokenHash();
-  const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ admin_revoke_user_sessions: number }>(
-    `select * from admin_revoke_user_sessions($1,$2,$3)`,
-    [sessionTokenHash, context.organizationId, userId]
-  ));
+  let result: { rows: { admin_revoke_user_sessions: number }[] };
+  try {
+    result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return db.query<{ admin_revoke_user_sessions: number }>(
+        `select * from admin_revoke_user_sessions($1,$2,$3)`,
+        [sessionTokenHash, context.organizationId, userId]
+      );
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/administration?error=privileged-step-up-required');
+    throw error;
+  }
   if (!result.rows[0]) throw new Error('Session revocation could not be authorized for this organization');
 }
 
@@ -120,10 +137,19 @@ export async function assignUserRoleAction(formData: FormData) {
   if (roleCode === 'contractor') throw new Error('Use a contractor-scoped invitation to assign contractor access');
   assertCanAssignRole(context, roleCode);
   const sessionTokenHash = await requiredSessionTokenHash();
-  const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ admin_assign_user_role: boolean }>(
-    `select * from admin_assign_user_role($1,$2,$3,$4)`,
-    [sessionTokenHash, context.organizationId, userId, roleCode]
-  ));
+  let result;
+  try {
+    result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return db.query<{ admin_assign_user_role: boolean }>(
+        `select * from admin_assign_user_role($1,$2,$3,$4)`,
+        [sessionTokenHash, context.organizationId, userId, roleCode]
+      );
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/administration?error=privileged-step-up-required');
+    throw error;
+  }
   if (result.rows[0]?.admin_assign_user_role !== true) throw new Error('User is not a member of this organization');
 }
 
@@ -132,10 +158,19 @@ export async function revokeUserRoleAction(formData: FormData) {
   const userRoleId = String(formData.get('userRoleId') ?? '');
   if (!userRoleId) throw new Error('User role is required');
   const sessionTokenHash = await requiredSessionTokenHash();
-  const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ admin_revoke_user_role: boolean }>(
-    `select * from admin_revoke_user_role($1,$2,$3)`,
-    [sessionTokenHash, context.organizationId, userRoleId]
-  ));
+  let result;
+  try {
+    result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return db.query<{ admin_revoke_user_role: boolean }>(
+        `select * from admin_revoke_user_role($1,$2,$3)`,
+        [sessionTokenHash, context.organizationId, userRoleId]
+      );
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/administration?error=privileged-step-up-required');
+    throw error;
+  }
   if (result.rows[0]?.admin_revoke_user_role !== true) throw new Error('User role not found in this organization');
 }
 
@@ -151,13 +186,17 @@ export async function requestPasswordResetAction(_previous: ResetState, formData
   const sessionTokenHash = await requiredSessionTokenHash();
   let issuance;
   try {
-    issuance = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => issuePasswordResetToken(db, {
-      sessionTokenHash,
-      organizationId: context.organizationId,
-      email,
-      idempotencyKey
-    }));
+    issuance = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return issuePasswordResetToken(db, {
+        sessionTokenHash,
+        organizationId: context.organizationId,
+        email,
+        idempotencyKey
+      });
+    });
   } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) return { status: 'error', message: 'Privileged step-up verification required before user administration. Complete fresh MFA verification and retry.' };
     if ((error as { code?: string }).code === '23505') {
       try {
         await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'auth.password_reset_conflict_rejected', entityType: 'password_reset_token', afterReference: { emailSha256: hashToken(email) } });
