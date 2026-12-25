@@ -3,6 +3,7 @@ import {
   recomputeControlTotals,
   reconcileBatch,
   reconcileBatchSeries,
+  reconcileKeyedTotals,
   type ExtractionRecord,
   type BatchReceipt
 } from '@/lib/integrations/reconciliation/control-totals';
@@ -154,5 +155,51 @@ describe('reconcileBatchSeries — gate-consumable aggregation', () => {
     const result = reconcileBatchSeries(batchRecords(), []);
     expect(result.seriesPasses).toBe(false);
     expect(result.vacuous).toBe(true);
+  });
+});
+
+describe('reconcileKeyedTotals — canon-contract-aligned comparison', () => {
+  it('exact agreement across all keys yields match', () => {
+    const result = reconcileKeyedTotals({ amountMinor: 5000, miles: 120 }, { amountMinor: 5000, miles: 120 });
+    expect(result.status).toBe('match');
+  });
+
+  it('value mismatch on any key diverges with the key enumerated', () => {
+    const result = reconcileKeyedTotals({ amountMinor: 5000 }, { amountMinor: 4999 });
+    expect(result.status).toBe('divergence');
+    if (result.status === 'divergence' && result.divergences) {
+      expect(result.divergences[0]).toMatchObject({ key: 'amountMinor', kind: 'value-mismatch', recorded: 5000, recomputed: 4999 });
+    }
+  });
+
+  it('keys missing on either side diverge with direction discriminated', () => {
+    const missingRecomputed = reconcileKeyedTotals({ a: 1, b: 2 }, { a: 1 });
+    expect(missingRecomputed.status).toBe('divergence');
+    if (missingRecomputed.status === 'divergence' && missingRecomputed.divergences) {
+      expect(missingRecomputed.divergences.some((d) => d.kind === 'key-missing-recomputed' && d.key === 'b')).toBe(true);
+    }
+    const missingRecorded = reconcileKeyedTotals({ a: 1 }, { a: 1, b: 2 });
+    if (missingRecorded.status === 'divergence' && missingRecorded.divergences) {
+      expect(missingRecorded.divergences.some((d) => d.kind === 'key-missing-recorded' && d.key === 'b')).toBe(true);
+    }
+  });
+
+  it('float values invalidate the input — exactness enforced at the keyed layer too', () => {
+    expect(reconcileKeyedTotals({ a: 1.5 }, { a: 1.5 }).status).toBe('divergence');
+  });
+
+  it('negative values invalidate the input', () => {
+    expect(reconcileKeyedTotals({ a: -1 }, { a: -1 }).status).toBe('divergence');
+  });
+
+  it('empty-vs-empty is vacuous divergence, not match — no evidence is not evidence of agreement', () => {
+    const result = reconcileKeyedTotals({}, {});
+    expect(result.status).toBe('divergence');
+  });
+
+  it('never throws on garbage input — fail-closed divergence', () => {
+    expect(() => reconcileKeyedTotals(null, undefined)).not.toThrow();
+    expect(reconcileKeyedTotals(null, undefined).status).toBe('divergence');
+    expect(reconcileKeyedTotals([], {}).status).toBe('divergence');
   });
 });

@@ -242,3 +242,82 @@ export function reconcileBatchSeries(
     vacuous
   };
 }
+
+// ---------------------------------------------------------------------------
+// Keyed control-totals reconciliation — aligned to the canon ledger contract
+// (PR168, integration law): control totals are Record<string, number> keyed
+// by measure. The ingestion-time control verifies internal consistency at
+// write time; THIS plane is the independent post-hoc recomputation — the two
+// planes are complementary by design: ingestion-time gates refuse inconsistent
+// batches, post-hoc reconciliation detects drift between what was recorded
+// and what independent recomputation derives.
+// ---------------------------------------------------------------------------
+
+export type KeyedTotals = Record<string, number>;
+
+export type KeyedDivergence = {
+  key: string;
+  recorded: number | null;
+  recomputed: number | null;
+  kind: 'value-mismatch' | 'key-missing-recorded' | 'key-missing-recomputed';
+};
+
+/**
+ * compareKeyedTotals — pure exact-arithmetic comparison of two keyed total
+ * dictionaries. Every key present in either side must agree exactly. Float
+ * values are rejected by the caller-facing validator, not here — this function
+ * assumes pre-validated integer inputs and compares with exact equality.
+ */
+export function compareKeyedTotals(recorded: KeyedTotals, recomputed: KeyedTotals): KeyedDivergence[] {
+  const divergences: KeyedDivergence[] = [];
+  const keys = new Set([...Object.keys(recorded), ...Object.keys(recomputed)]);
+  for (const key of keys) {
+    const hasRecorded = Object.prototype.hasOwnProperty.call(recorded, key);
+    const hasRecomputed = Object.prototype.hasOwnProperty.call(recomputed, key);
+    if (hasRecorded && !hasRecomputed) {
+      divergences.push({ key, recorded: recorded[key] ?? null, recomputed: null, kind: 'key-missing-recomputed' });
+    } else if (!hasRecorded && hasRecomputed) {
+      divergences.push({ key, recorded: null, recomputed: recomputed[key] ?? null, kind: 'key-missing-recorded' });
+    } else if (recorded[key] !== recomputed[key]) {
+      divergences.push({ key, recorded: recorded[key] ?? null, recomputed: recomputed[key] ?? null, kind: 'value-mismatch' });
+    }
+  }
+  return divergences;
+}
+
+function keyedTotalsValid(totals: unknown): totals is KeyedTotals {
+  if (!totals || typeof totals !== 'object' || Array.isArray(totals)) return false;
+  for (const value of Object.values(totals)) {
+    if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) return false;
+  }
+  return true;
+}
+
+/**
+ * reconcileKeyedTotals — the canon-contract-aligned verdict. Fail-closed:
+ * non-integer or negative values anywhere invalidate the input (malformed),
+ * never compare. Empty-vs-empty is vacuous-divergence (consistent with the
+ * series-level doctrine: no evidence is not evidence of no divergence).
+ */
+export function reconcileKeyedTotals(
+  recorded: unknown,
+  recomputed: unknown
+): { status: 'match' } | { status: 'divergence'; divergences: KeyedDivergence[] | null; detail: string } {
+  try {
+    if (!keyedTotalsValid(recorded) || !keyedTotalsValid(recomputed)) {
+      return { status: 'divergence', divergences: null, detail: 'keyed totals fail shape validation — integers required, no floats, no negatives' };
+    }
+    const recordedKeys = Object.keys(recorded).length;
+    const recomputedKeys = Object.keys(recomputed).length;
+    if (recordedKeys === 0 && recomputedKeys === 0) {
+      return { status: 'divergence', divergences: null, detail: 'both sides empty — vacuous comparison is not evidence of agreement' };
+    }
+    const divergences = compareKeyedTotals(recorded, recomputed);
+    if (divergences.length > 0) {
+      return { status: 'divergence', divergences, detail: `${divergences.length} keyed divergence(s)` };
+    }
+    return { status: 'match' };
+  } catch {
+    return { status: 'divergence', divergences: null, detail: 'comparison raised — fail-closed divergence' };
+  }
+}
