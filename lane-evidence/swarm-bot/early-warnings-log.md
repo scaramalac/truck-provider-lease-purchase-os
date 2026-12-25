@@ -2716,3 +2716,27 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-25T16:02:48.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T16:31:34.631Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-25T16:10:31.000Z; assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T16:10:58.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-25T16:36:02.521Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-25T16:13:34.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-25T16:41:02.028Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-25T16:20:25.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-25T16:20:05.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-25T16:46:04.676Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T16:25:15.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-25T16:51:03.272Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-25T16:28:01.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
