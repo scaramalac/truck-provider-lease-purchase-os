@@ -1654,3 +1654,6 @@
 
 ## 2026-12-24T23:59:08.229Z
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+
+## 2026-12-25T00:04:19.516Z
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T23:43:19.000Z; assignment: unknown
