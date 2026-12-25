@@ -633,3 +633,17 @@ plumbing job hung is consistent with the registered criteria, and the criteria
 are explicit about which surfaces are controlling. Twenty-seventh merge of the
 wave. Round-5 scoreboard: 4 of 5 merged. Outstanding: PR170 PAPER-5 (validate
 red — lane repairing), qa-engineer mutation harness (in build).
+
+## 2026-12-25 ~13:55 PT — PR170 HOLD SUSTAINED — rc-audit regression is PR-specific, not canon noise
+
+Failure discrimination byte-established: PR171's green validate ran the same
+release-candidate audit at 37 pass/8 warnings/0 failures; PR170's repaired head
+runs it at 6 pass/10 warnings/3 failures. The delta is PR170-specific — 31 fewer
+passing checks — not canon-inherited baseline drift. The verification lane's
+closure PASS covered the documentation-overclaim repair (ground-truth anchoring),
+which is real but does not discharge the CI surface: byte-outranks-claim cuts
+both ways, and green-at-exact-head remains the binding gate. Probable cascade
+vector (inference, not verified): PR170 modifies lib/observability.ts, which the
+audit surface exercises broadly. HOLD sustained; lane owns the rc-audit repair.
+This is the channel-complementarity doctrine firing again: semantic verification
+closed its scope, CI catches the integration-surface regression.
