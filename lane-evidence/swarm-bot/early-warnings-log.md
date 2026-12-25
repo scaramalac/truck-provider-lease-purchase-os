@@ -1970,3 +1970,11 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T03:45:26.555Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-25T03:25:18.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 25m, last activity 2026-12-25T03:20:05.000Z; assignment: Merge-train regression watch
+- WARNING: `dana` entered idle (was active), age 24m, last activity 2026-12-25T03:21:26.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 24m, last activity 2026-12-25T03:20:39.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-25T03:21:47.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-25T03:23:13.000Z; assignment: Traceability union repair plus architecture current-state documentation
