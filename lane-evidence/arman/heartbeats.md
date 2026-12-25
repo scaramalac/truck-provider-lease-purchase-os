@@ -1075,3 +1075,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: 50h era, RC-audit residual invariant across trees
 - Quiet vigil: 50-hour sustained verification era. RC-audit residual structure invariant across two trees — consistency verified cross-tree not just within-tree, correct replication texture for audit machinery. Byte surface stable. Zero additional findings.
+
+## 2026-12-24 — vigil: PR145 residual attribution byte-exact, retention advisory fully closed
+- Cascade endgame texture: the two remaining e2e failures byte-exact attributed — no longer "3 e2e failures" as a category but exact byte-level root causes, the correct terminal state for a cascade (every remaining failure individually named). Retention-audit advisory fully closed with both conditions discharged and delta-verified 33/33 — the conditional-verdict lifecycle completing correctly end-to-end: conditions issued, tracked, discharged, verified. Zero additional findings.
