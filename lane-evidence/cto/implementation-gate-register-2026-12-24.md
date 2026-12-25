@@ -567,3 +567,18 @@ Independent verification lanes report deep passes (18/18 matrix, mutation kills)
 — the channel-discrimination doctrine applies: independent PASS is evidence about
 the matrix scope, CI green at exact head is the merge requirement. Both channels
 must green at the same head.
+
+## 2026-12-25 ~11:05 PT — PR169 merged — round-5 first discharge (ELD adapter + staleness typing)
+
+Full gate cleared at exact head 23d17d67c: validate + docker-build green.
+Byte-verification PASS: four-state freshness machine with unknown initial,
+no path from absent/unparseable/future-dated evidence to fresh, anti-relabeling
+refusal (raising freshness on no-newer evidence refuses), monotonic decay with
+clock advancement. The compliance-era doctrine carried into the integration era
+byte-exactly: missing or stale data is never representable as confirmed
+compliance — staleness is a typed state. Repair cycle was methodology-corrected:
+compile-invisibility erratum absorbed, zod arity defect byte-attributed, verified
+substance undisturbed by the repair. Twenty-fourth merge of the wave. Round-5
+scoreboard: 1 of 5 merged; PR167 wrong-species repair in lane, PR168 root-caused
+with pin-enrollment in progress, qa-engineer mutation harness + data-analyst
+PAPER-5 in build.
