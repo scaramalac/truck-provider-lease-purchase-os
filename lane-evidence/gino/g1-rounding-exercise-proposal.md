@@ -36,3 +36,24 @@ A rounding-exercise fixture cannot be authored until the rounding rule itself is
 Blind recompute of each under the doctrine-fixed rule, plus mutant suite: truncation-mutant, wrong-tie-rule-mutant, and aggregation-order-mutant — each must be killed by the harness or the harness is vacuous at the rounding plane.
 
 *Filed by Gino under the continuous-verification mandate.*
+
+## Pre-registered oracle appendix — blind-computed 2026-12-25T22:53Z against exact-integer half-up semantics (percentOfCents regime, byte-verified lib/settlements.ts:93-97)
+
+Computed BEFORE any harness execution — these expectations cannot be rationalized into agreement with engine output.
+
+| Case | Input | Exact arithmetic | Oracle (half-up exact-integer) | half-even mutant | truncation mutant |
+|---|---|---|---|---|---|
+| control F01 | 425000 × 72% | num 3,060,000,000 rem 0 | **306000** (unchanged — regression control) | 306000 | 306000 |
+| R1 | 425001 × 72% | num 3,060,007,200 rem 7200 | **306001** | 306001 (not a tie — no discrimination) | 306000 |
+| R2-primary | 3125 × 70% | num 21,875,000 rem 5000 EXACT TIE | **2188** | 2188 (parity coincidence — agrees) | 2187 |
+| R2-discriminator | 4375 × 70% | num 30,625,000 rem 5000 EXACT TIE | **3063** | **3062** — DIVERGES | 3062 |
+
+**Discrimination table confirmed:**
+- R1 kills truncation-mutants and rounding-insensitivity mutants (one-cent input mutation must produce one-cent output mutation via round-up; any engine outputting 306000 on R1 is truncating or not rounding)
+- R2-discriminator is the unique sharp edge: it distinguishes half-up (3063) from half-even (3062) AND from truncation (3062) — a single output value identifies which of three regimes the engine implements
+- R2-primary is a control tie where half-up/half-even agree (parity coincidence) — guards against false-positive discrimination claims
+- control F01 guards regression: the rounding cases must not perturb the original exact-division behavior
+
+**Mutant suite commitment restated with values:** truncation-mutant predicts {R1: 306000, R2d: 3062}; half-even-mutant predicts {R1: 306001, R2d: 3062}; correct half-up exact-integer predicts {R1: 306001, R2d: 3063}. Three mutually distinct prediction vectors — the suite is fully discriminating, no two regimes share a prediction pair. An engine matching the half-up vector on both cases is either correct or float-regime-lucky; the float-regime probe requires a tie-value that IEEE represents inexactly — noted as future work, not blocking.
+
+*Oracle appendix filed by Gino — pre-registration discipline: committed before harness visibility.*
