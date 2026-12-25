@@ -3252,3 +3252,15 @@
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-25T22:25:14.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-25T22:25:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-25T22:22:31.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T22:51:57.989Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-25T22:31:23.000Z; assignment: unknown
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-25T22:30:50.000Z; assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-25T22:28:16.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T22:30:55.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-25T22:30:01.000Z; assignment: Traceability union repair plus architecture current-state documentation
