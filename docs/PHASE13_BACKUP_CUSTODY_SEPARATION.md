@@ -15,7 +15,7 @@ credential plane: different account, different region, different key plane.
 | layer | mechanism | retention | custody plane |
 |---|---|---|---|
 | PITR | RDS automated backups (already configured: `backup_retention_period`, windowed) | >= 35 days | primary (point-in-time operational recovery) |
-| monthly recovery points | AWS Backup plan `monthly-recovery-points`, cron monthly | >= 365 days | custody vault |
+| monthly recovery points | AWS Backup plan `monthly-recovery-points` targeting the primary-plane operational vault, copy action INTO the custody vault (target and destination must differ — copy-into-self is invalid architecture) | >= 365 days both sides | origin: primary operational vault; copy: custody vault |
 | document custody | S3 cross-region replication shape (expressed; activates at provisioning) | continuous | custody account/region |
 | custody invariants | module variable validations + validation-root check block | n/a | machine-asserted |
 

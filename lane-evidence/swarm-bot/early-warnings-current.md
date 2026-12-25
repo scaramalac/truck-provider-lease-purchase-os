@@ -1,16 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-25T13:31:01.662Z)
+# SWARM BOT early warnings — current (2026-12-25T13:56:01.727Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-25T13:08:45.000Z |
-| critical | noe | dead | 8h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 8h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 8h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 21h 7m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T13:35:02.000Z |
+| critical | noe | dead | 8h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 8h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 8h 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 21h 32m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
+- **critical** a45296e landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #160 — staging access control + noindex application-layer enforcement (round-2 reallocated assignment 2)
+- **critical** 5d659a0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #161 — backup-custody repair: non-launderable cross-variable custody invariants (closes defect-transit red-baseline window)
 - **critical** f536e7e landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 5324023 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 6c5c143 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
