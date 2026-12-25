@@ -2740,3 +2740,9 @@
 ## 2026-12-25T16:51:03.272Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-25T16:28:01.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-25T16:57:05.374Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-25T16:35:53.000Z; assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T16:36:17.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `cto` entered idle (was active), age 28m, last activity 2026-12-25T16:28:07.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
