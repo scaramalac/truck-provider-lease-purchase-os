@@ -2426,3 +2426,6 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T11:09:24.000Z; assignment: unknown
+
+## 2026-12-25T11:36:02.532Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
