@@ -2434,3 +2434,23 @@
 - WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-25T11:19:49.000Z; assignment: Merge-train regression watch
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-25T11:19:39.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-25T11:17:49.000Z; assignment: unknown
+
+## 2026-12-25T11:46:04.078Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-25T11:26:00.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T11:26:02.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T11:51:02.557Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-25T11:29:24.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-25T11:29:35.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-25T11:56:02.820Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-25T12:01:02.552Z
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-25T11:40:59.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

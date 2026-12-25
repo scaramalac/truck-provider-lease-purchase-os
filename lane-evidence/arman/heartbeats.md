@@ -1133,3 +1133,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: interpretation-risk errata continuing — precision-clarification texture healthy
 - Quiet steady-state: precision-clarification errata (interpretation-risk corrections — anti-duplication not anti-mutation) show the correction layer operating at the refinement level rather than defect level, correct mature-era texture. Bottleneck migration now tracked to witness-coordination. Zero additional findings.
+
+## 2026-12-25 — vigil: PR156 merged — observability producers fail-closed, never-throws pinned
+- PR156 observability instrumentation merged with correct producer texture: schema fail-closed (malformed observability data rejected rather than passed through — the measurement plane failing closed on its own defects) and never-throws pinned (the instrumentation itself can never become a production failure vector — observability that can throw is a liability not an asset; pinning the never-throws property makes it contractual rather than conventional). Round-2 completion milestone with preparation-compression confirmed. Zero additional findings.
