@@ -2578,3 +2578,8 @@
 
 ## 2026-12-25T14:21:01.880Z
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-25T13:58:16.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-25T14:26:01.775Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T14:04:43.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-25T14:05:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
