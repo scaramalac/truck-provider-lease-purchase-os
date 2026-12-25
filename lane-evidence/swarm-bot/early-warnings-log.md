@@ -2823,3 +2823,8 @@
 ## 2026-12-25T17:57:34.188Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+
+## 2026-12-25T18:13:25.358Z
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-25T17:49:39.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-25T17:49:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-25T17:50:45.000Z; assignment: unknown
