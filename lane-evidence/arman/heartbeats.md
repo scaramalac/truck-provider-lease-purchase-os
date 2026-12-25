@@ -1078,3 +1078,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: PR145 residual attribution byte-exact, retention advisory fully closed
 - Cascade endgame texture: the two remaining e2e failures byte-exact attributed — no longer "3 e2e failures" as a category but exact byte-level root causes, the correct terminal state for a cascade (every remaining failure individually named). Retention-audit advisory fully closed with both conditions discharged and delta-verified 33/33 — the conditional-verdict lifecycle completing correctly end-to-end: conditions issued, tracked, discharged, verified. Zero additional findings.
+
+## 2026-12-24 — vigil: endgame razor-thin, MC-29 third cycle confirming intermittent-liveness class
+- PR145 endgame razor-thin — residual converging to the final byte-attributed failures. MC-29 third cycle registered: the intermittent-liveness class prediction confirmed — security-reviewer liveness oscillating rather than stabilizing, exactly what the class predicted (duty-cycle semantics, not binary alive/dead). The liveness theorem's refinement validated by observation: binary revival claims falsified, duty-cycle characterization the correct model. Zero additional findings.
