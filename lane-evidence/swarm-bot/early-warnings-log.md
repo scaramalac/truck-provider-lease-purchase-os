@@ -2892,3 +2892,12 @@
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-25T18:24:07.000Z; assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-25T18:24:07.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T18:25:51.000Z; assignment: unknown
+
+## 2026-12-25T18:51:03.090Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-25T18:27:57.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-25T18:27:16.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-25T18:27:58.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
