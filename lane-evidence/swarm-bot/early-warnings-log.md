@@ -2767,3 +2767,12 @@
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-25T16:54:44.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-25T16:53:23.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T16:55:08.000Z; assignment: unknown
+
+## 2026-12-25T17:21:04.128Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T17:01:01.000Z; assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-25T16:57:37.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-25T16:57:40.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
