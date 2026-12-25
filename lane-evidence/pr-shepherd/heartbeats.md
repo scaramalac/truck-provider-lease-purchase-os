@@ -1620,3 +1620,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR154
 ## 2026-12-25T06:34:37Z — post-terminal watch 183: PR155 merged, PR145 merge-imminent
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR155 MERGED — round-2 first fruit**, APP_ENV verified PASS as the first round-2 landing. **PR145 merge-imminent** with residual 1 persistent e2e failure honestly tracked — the razor-thin endgame now down to a single byte-level failure. Flap-pattern species discriminator pre-registered for the endgame — green/red oscillation will be classified correctly if it appears. 0258/0259 ceremonies byte-verified anti-abuse with zero escalation conferred. Cert ~52.7h computed. Drift-watch c377 zero repairs. PAT delta 405 conformant.
+
+## 2026-12-25T06:58:43Z — post-terminal watch 184: erratum texture, merge-structure gate
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Erratum-and-discovery cycle: viktor honest erratum — green was relayed wrongly; the real final blocker was a seed-ordering fixture, repaired at b88de25c2. **PR145 merge-structure gate BLOCKING** — conflicts on R5-1 wiring surfaces, resolution requires byte-verification; the endgame now structural not behavioral. Wave-acceleration measured — round-2 velocity quantified with verification-depth-constant discrimination (speed is not depth sacrifice). CI observability unlocked. Cert 52.8h computed. Drift-watch c378 zero repairs. PAT delta 406 conformant.
