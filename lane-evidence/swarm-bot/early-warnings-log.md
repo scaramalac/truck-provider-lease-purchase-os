@@ -3049,3 +3049,11 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-25T20:00:21.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-25T20:26:02.518Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-25T20:04:06.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-25T20:04:07.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-25T20:04:24.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
