@@ -2566,3 +2566,6 @@
 ## 2026-12-25T13:56:01.727Z
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T13:35:02.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T14:01:01.780Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
