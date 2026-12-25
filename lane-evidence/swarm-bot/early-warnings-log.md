@@ -3064,3 +3064,11 @@
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-25T20:10:55.000Z; assignment: V5 conformance review
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-25T20:10:43.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T20:36:02.709Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-25T20:15:56.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-25T20:14:32.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-25T20:14:52.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-25T20:15:04.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
