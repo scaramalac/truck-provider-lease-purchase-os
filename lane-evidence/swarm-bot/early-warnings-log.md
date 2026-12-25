@@ -2611,3 +2611,10 @@
 - WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-25T14:34:46.000Z; assignment: CI-truth corroboration
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-25T14:34:53.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T15:01:01.880Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-25T14:38:28.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-25T14:38:01.000Z; assignment: unknown
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T14:40:49.000Z; assignment: unknown
