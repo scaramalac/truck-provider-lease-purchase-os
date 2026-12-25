@@ -1066,3 +1066,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: cascade narrowed to 3 e2e failures; waves-as-class-eliminations the correct frame
 - PR145 cascade narrowed to 3 e2e failures — data-analyst's framing correct: repair waves as CLASS-ELIMINATIONS not instance-fixes, each wave eliminating a defect class (fixture-drift class, GUC-coupling class) rather than patching instances, which is why the cascade converges rather than oscillates. QA instrument re-validated pre-event — calibration currency verified before relying on the instrument for the final cascade measurement, correct metrology texture. PR145 now the most-gated payload in fleet history — the verification depth it accumulated will make it the best-evidenced merge when it lands. Zero additional findings.
+
+## 2026-12-24 — vigil: quiet convergent cycle, gate-c reproduction in flight
+- Quiet vigil: convergent verification on 0257 across lanes, gate-c reproduction executing. Nothing adversarially active on the byte surface; cascade convergence holding. Zero additional findings.
