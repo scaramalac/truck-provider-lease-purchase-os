@@ -96,3 +96,40 @@ Corrective:
 Then wait for crash recovery to finish (watch /tmp/pg.log — fsync sync passes can take
 30-60s) before running tests. Rule: any test failure whose error is ECONNREFUSED is a
 postgres-liveness check first.
+
+## Verify-DB residue species (accumulated test-run artifacts)
+
+The isolated verify DB is non-transactional across e2e runs — fixtures that insert
+fixed-shape rows accumulate and collide on re-runs. Two documented species:
+
+1. **settlement-statement period collision**: contractor-portal tests insert statements at
+   fixed period 2027-01-04..10; `settlement_statements_no_overlap_per_contractor` excludes
+   overlaps per contractor, so second runs fail. These pass in CI (fresh seed) — never a
+   product defect. Cleanup: null `freight_transactions.settlement_statement_id` referencers,
+   delete `settlement_lines` then the statements (narrowly: `synthetic=true` +
+   `source_reference like 'portal-view-%'`).
+2. **insurance-enrollment cancellation**: auth-shell cancels the only two seeded
+   supplemental enrollments; the cancellation form then has no eligible rows and the submit
+   button stays disabled (timeout). Restore seed state:
+   `update supplemental_insurance_enrollments set status='insurer_counsel_licensing_review_required',
+   cancellation_date=null, cancellation_refund_cents=0 where status='cancelled' and synthetic=true`
+
+Rule: any local-only failure whose mechanism is fixed-shape fixture state is a
+residue-collision candidate — check CI freshness before treating as a species.
+
+## Dependency drift after merging integration branches
+
+Merging the integration branch can add runtime dependencies (e.g. the retention series
+added `@aws-sdk/client-s3`). Symptom: `next build` fails `Module not found` even though
+the tree is correct — node_modules predates the merge. Corrective: `npm ci` after every
+integration merge before building or testing.
+
+## Harness storage backend (post-retention-series merged tree)
+
+The retention series made storage configuration fail-closed in production builds:
+`PRIVATE_OBJECT_STORAGE_BACKEND` unset + NODE_ENV=production throws at first storage
+access. The verification harness runs production builds, so the server environment
+MUST inject `PRIVATE_OBJECT_STORAGE_BACKEND=local_private_development` explicitly
+(explicit-local is legal everywhere; only the silent fallback is forbidden).
+Symptom: document-upload e2e flows hang/timeout with the fail-closed error in the
+server log.
