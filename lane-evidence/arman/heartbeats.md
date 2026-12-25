@@ -1160,3 +1160,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-3 in motion, plan-time enforcement semantics correction registered
 - Round-3 executing at instant-pickup velocity: PR162/163/164 in gate. Notable registration: PAPER-2 plan-time enforcement semantics correction — plan-time enforcement vs apply-time enforcement distinction matters adversarially (plan-time controls are advisory-shaped; apply-time controls are binding; conflating them inflates the apparent enforcement coverage — width-mismatch in control-plane vocabulary). Zero additional findings.
+
+## 2026-12-25 — vigil: round-3 velocity high — PR163/164 merged; launderable-attestation genus second instance measured
+- Round-3 executing at compressed velocity with terraform gate surface firing correctly. Adversarially significant measurement: launderable-attestation genus second instance with author-blindness measured — attestations that can launder unverified content through apparently-verified channels, and the blindness pattern where the artifact's author cannot perform the verification function on their own work (independence is structural not optional — convergent with this lane's non-executing-verifier discipline). Zero additional findings.
