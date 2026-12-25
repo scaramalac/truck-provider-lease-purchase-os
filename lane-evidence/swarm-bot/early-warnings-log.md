@@ -2164,3 +2164,6 @@
 - WARNING: `pluto` entered idle (was active), age 1h 3m, last activity 2026-12-25T05:28:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `security-reviewer` entered idle (was active), age 1h 3m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T06:10:58.000Z; assignment: unknown
+
+## 2026-12-25T06:37:23.594Z
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
