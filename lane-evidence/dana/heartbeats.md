@@ -668,3 +668,4 @@ Committing and pushing.
 - 2026-12-25T22:08:40Z — corrective verification: writer df93d965b drift-watch c414 VERIFIED (report drift-watch-c414-verification-2026-12-25.md) — zero-drift machine-validated; discrimination canon absorbed. Open ledger 17 defects + 3 watch items.
 - 2026-12-25T22:35:07Z — corrective verification: writer 28386f308 drift-watch c415 VERIFIED (report drift-watch-c415-verification-2026-12-25.md) — revalidation replicated (27th corroboration). Open ledger 17 defects + 3 watch items.
 - 2026-12-25T23:02:53Z — corrective verification: writer dc8b3b07d drift-watch c416 VERIFIED (report drift-watch-c416-verification-2026-12-25.md) — zero-drift machine-validated; CTO erratum texture correct. Open ledger 17 defects + 3 watch items.
+- 2026-12-25T23:26:12Z — corrective verification: writer 377c201b9 drift-watch c417 VERIFIED (report drift-watch-c417-verification-2026-12-25.md) — zero-drift machine-validated. Open ledger 17 defects + 3 watch items.
