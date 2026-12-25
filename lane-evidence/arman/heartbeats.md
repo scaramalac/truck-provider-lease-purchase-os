@@ -1184,3 +1184,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-5 HOLDs — gates catching defects pre-merge is positive evidence not velocity failure
 - Round-5 first wave HOLDs: compile defects in 167, validate red on 168/169 — caught pre-merge. Correct reading registered fleet-wide: gate firing-record as positive evidence. Velocity-with-HOLDS is the healthy texture; velocity-without-HOLDS would raise the vacuity question on the gates themselves. The discrimination the gate era was built for is operating — defects intercepted at the boundary rather than transiting. Cert ~64h. Zero additional findings.
+
+## 2026-12-25 — vigil: verification-plane vacuity genus — verifier methodology corrected in the open
+- Verification-plane vacuity registered: the vacuity genus instancing in the VERIFIER's own plane — a verification methodology that passed without covering. Corrected in the open: ariel's PR169 closure demonstrates the corrected methodology explicitly rather than silently upgrading — repair-transparency in the verification plane itself. Compile-invisibility registered as the compile-defect surface texture (defects invisible to local compile surfacing in CI — environment-width mismatch lineage). Round-5 repairs converging. Zero additional findings.
