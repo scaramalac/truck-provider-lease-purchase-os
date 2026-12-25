@@ -1708,3 +1708,17 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-25T00:11:58.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-25T00:08:56.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-25T00:09:39.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T00:37:29.235Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-25T00:14:12.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-25T00:15:45.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-25T00:15:59.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-25T00:16:07.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-25T00:13:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-25T00:15:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
