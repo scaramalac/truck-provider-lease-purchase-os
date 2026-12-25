@@ -2429,3 +2429,8 @@
 
 ## 2026-12-25T11:36:02.532Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T11:41:04.880Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-25T11:19:49.000Z; assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-25T11:19:39.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-25T11:17:49.000Z; assignment: unknown
