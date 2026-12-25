@@ -19,11 +19,46 @@ Verify: account id matches the owner-created account, region is us-east-1.
 
 The tfstate bucket is defined in aws-storage but cannot be created by terraform
 until terraform has somewhere to put state — the bootstrap chicken-egg.
-Resolution: create the state bucket + lockfile mechanism with local state first,
-then migrate state into the bucket it created (standard terraform self-hosting pattern).
+Resolution (phase-0, manual, outside terraform): the state bucket and its KMS key
+are created by direct CLI in the owner session BEFORE any terraform init — they are
+the custody root and must not be described by the state they protect (the circularity
+defect: a bucket created by environment terraform is inside the blast radius of the
+state it stores). These are documentation bytes, executed once by hand, never
+terraform-managed — terraform only ever REFERENCES them in backend configuration.
 
-Exact commands are generated at execution time because they embed the account id.
-Cost: pennies. Verify: `aws s3 ls` shows the bucket; versioning enabled.
+```bash
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+REGION=us-east-1
+BUCKET="lpos-tfstate-${ACCOUNT_ID}"
+
+# phase-0a: dedicated tfstate custody key — separate from every environment key plane
+aws kms create-key --description "lpos terraform state custody — phase-0 manual, outside terraform"   --query KeyMetadata.Arn --output text   # record as TFSTATE_KEY_ARN
+aws kms create-alias --alias-name alias/lpos-tfstate --target-key-id <key-id-from-above>
+aws kms enable-key-rotation --key-id <key-id-from-above>
+
+# phase-0b: state bucket — versioned, encrypted under the custody key, fully private
+aws s3api create-bucket --bucket "$BUCKET" --region "$REGION"   --create-bucket-configuration LocationConstraint="$REGION"
+aws s3api put-bucket-versioning --bucket "$BUCKET"   --versioning-configuration Status=Enabled
+aws s3api put-bucket-encryption --bucket "$BUCKET"   --server-side-encryption-configuration '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"aws:kms","KMSMasterKeyID":"'<key-id-from-above>'"},"BucketKeyEnabled":true}]}'
+aws s3api put-public-access-block --bucket "$BUCKET"   --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+```
+
+tfstate residual honesty: this design eliminates the credential-in-state defect
+class (no plaintext secret values are ever written to state — the master credential
+is provider-managed, application secrets are write-only shells populated outside
+terraform). It does NOT make state sensitivity-free: state still carries resource
+metadata, ARNs including secret ARNs, endpoint identifiers, and the account's
+infrastructure shape. Backend encryption (the custody key above), access control,
+and audit review of state access remain required controls — do not treat the
+credential-class elimination as license to relax state custody.
+
+Verify: `aws s3 ls` shows the bucket; `aws s3api get-bucket-versioning` shows Enabled;
+the key alias exists. Then each environment root's backend block (added at execution
+time, keyed per environment — `staging.tfstate` / `production.tfstate` objects in the
+ONE bucket) points here. Historical note: aws-storage still carries a terraform-
+managed tfstate bucket shape from before this adjudication — it is not part of the
+executed path and its retirement is tracked separately; do not apply it as the state
+backend, the circularity is exactly what this procedure exists to avoid.
 
 ## Step 2 — bootstrap module apply (OIDC + deploy role, $0/mo)
 
@@ -90,6 +125,19 @@ the rotation procedure READS the managed master secret (arn exposed as the data
 module's `master_user_secret_arn` output) to provision per-role credentials, after
 which the application connects using ONLY the app-runtime secret. The managed master
 credential is breakglass-only from first boot.
+
+Rotation posture, stated exactly:
+- AWS-owned: the managed master secret rotates AUTOMATICALLY as part of the
+  managed-password feature — RDS rotates it on its own schedule without operator
+  action, and the rotation cannot be reconfigured while RDS manages the secret.
+  No rotation procedure for the master credential is operator-executable; that is
+  the point of the design — there is no human path that ever sees the value.
+- Operator-owned: (a) the per-role application credentials provisioned FROM the
+  master credential (app-runtime, migration, actor-lane roles) — rotated through
+  the controlled rotation procedure; (b) breakglass read custody of the managed
+  master secret — who may read it, under what incident authority, with what audit
+  review; (c) the secrets-plane CMK policy guarding the managed secret; (d) the
+  phase-0 tfstate custody key above.
 
 **Environment-scoped naming (PAPER-2 repair):** every resource is prefixed
 `lpos-production` / `lpos-staging` mechanically — control-plane and data-plane
