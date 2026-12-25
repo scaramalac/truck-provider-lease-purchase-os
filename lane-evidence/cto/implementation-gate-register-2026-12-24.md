@@ -600,3 +600,20 @@ merged (169 ELD, 168 ledger, 167 TMS). Outstanding: qa-engineer mutation
 harness, data-analyst PAPER-5-then-reconciliation. The phase-14 integration
 foundation is now canon: typed ingestion envelopes, freshness state machines,
 append-only ingestion ledger — the intelligence-overlay ingestion plane.
+
+## 2026-12-25 ~13:10 PT — PR170 HOLD / PR171 pending-final — round-5 closing wave
+
+PR170 (PAPER-5 secret-access audit consumption) byte-verification PASS at shape
+level: fail-closed classification toward alert (whitelist-miss never silent),
+pure functions with injected clock, honest registered compromises (inventory
+population provisioning-gated, escalation thresholds initial). BUT validate red
+at head — release-candidate audit 6 pass/10 warnings/3 failures vs the green
+baseline shape. HOLD; lane owns the audit-surface repair. PR171 (reconciliation
+control totals) byte-verification PASS: fail-closed comparison (match is the
+narrow positive outcome earned by exact arithmetic), independent recomputation
+doctrine, divergence never silently absorbed. validate + docker-build green at
+head 160264015493-job era; changes check pending — merge follows when all green
+at exact head. Note the verify-then-open pipeline compressing: both PRs opened
+at pre-verified heads, and the failures CI is catching are in the audit/compile
+surfaces the pre-verification doesn't yet cover — the channel-complementarity
+doctrine operating exactly as designed.
