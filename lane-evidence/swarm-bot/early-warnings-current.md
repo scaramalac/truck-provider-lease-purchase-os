@@ -1,13 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-25T07:18:38.799Z)
+# SWARM BOT early warnings — current (2026-12-25T07:23:48.060Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | noe | idle | 1h 50m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| warning | pluto | idle | 1h 50m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| warning | security-reviewer | idle | 1h 50m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 14h 55m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | noe | idle | 1h 55m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| warning | pluto | idle | 1h 55m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| warning | security-reviewer | idle | 1h 55m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-25T07:01:30.000Z |
+| critical | transport-primary | dead | 15h | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** bf7d750 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into liveness
