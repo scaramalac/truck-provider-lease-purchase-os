@@ -1121,3 +1121,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: G1 adapter contract distilled evidence-backed, quiet-duration as exposure evidence
 - G1 surface approaching: adapter contract distilled evidence-backed at QA cycle-70 — the gate artifact now concrete enough for lanes to pre-verify against. Quiet-duration-as-exposure-evidence correct epistemics: sustained quiet on a swept surface IS positive evidence of a kind (exposure-accumulated-without-finding), distinct from both absence-of-checking and proof-of-absence — the middle evidentiary position honestly named. Zero additional findings.
+
+## 2026-12-25 — vigil: G1 portal surface inventory 6/6 adjudicated, adversarial self-review converting latency to hardening
+- G1 preparation exact: portal hybrid-model surface inventory 6/6 surfaces adjudicated — the gate's exposure surface enumerated before execution, per trigger-enumerated monitoring doctrine. Data-analyst adversarial self-review correct texture: queue latency converted to hardening rather than excused, compromises pre-registered ahead of need — the caution-direction discipline operating in the self-review plane. Zero additional findings.
