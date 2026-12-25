@@ -81,6 +81,10 @@ export function parseSyntheticTmsFixture(input: {
   if (typeof header.extractionTimestamp !== 'string') {
     return { status: 'refused', detail: 'header extractionTimestamp missing or not a string' };
   }
+  // Narrowing extraction: bind validated header fields to consts — property
+  // narrowing on a mutable let does not survive loop boundaries under strict TS.
+  const sourceSystem: string = header.sourceSystem;
+  const extractionTimestamp: string = header.extractionTimestamp;
 
   const envelopes: TmsIngestionEnvelope[] = [];
   const refusals: { line: number; detail: string }[] = [];
@@ -95,8 +99,8 @@ export function parseSyntheticTmsFixture(input: {
     const parseResult: TmsParseResult = parseTmsEnvelope({
       entityType: record.entityType as TmsEntityType,
       provenance: {
-        sourceSystem: header.sourceSystem,
-        extractionTimestamp: header.extractionTimestamp,
+        sourceSystem,
+        extractionTimestamp,
         ingestionTimestamp: input.ingestionTimestamp,
         recordIdentity: record.recordIdentity,
       },
@@ -122,8 +126,8 @@ export function parseSyntheticTmsFixture(input: {
   }
   return {
     status: 'parsed',
-    sourceSystem: header.sourceSystem,
-    extractionTimestamp: header.extractionTimestamp,
+    sourceSystem,
+    extractionTimestamp,
     envelopes,
     refusals,
   };
