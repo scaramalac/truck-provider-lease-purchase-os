@@ -1756,3 +1756,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Post-in
 ## 2026-12-25T20:35:04Z — post-terminal watch 217: blind-recompute protocol
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Blind-recompute protocol — G1 per-case independent verification matrix registered: verification now blind to claimed results, recomputing independently rather than checking claims. Cert-boundary preflight — ex-ante crossing framework prepared before the cert boundary event, owner-stall measurement instrumented. Reconciliation branch pre-verified PASS. Cert FINAL 66.5h computed. Drift-watch c410 zero repairs with fresh revalidation.
+
+## 2026-12-25T21:00:26Z — post-terminal watch 218: blind recompute 12/12 ALL-MATCH with gap finding
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1 blind recompute 12/12 ALL-MATCH — blind verification converged with claimed results across all twelve cases — plus a genuine rounding-exercise gap finding: the blind protocol both confirming correctness and surfacing a real gap, exactly the two-sided function it was designed for. PR170 (PAPER-5) + PR171 (reconciliation) opened at pre-verified heads — wave forming. QA matrix assessed with spot witnesses cross-verified. Cert FINAL 66.9h computed. Drift-watch c411 zero repairs.
