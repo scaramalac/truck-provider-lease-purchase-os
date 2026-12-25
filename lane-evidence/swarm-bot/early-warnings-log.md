@@ -2372,3 +2372,8 @@
 ## 2026-12-25T09:43:35.271Z
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-25T09:48:44.484Z
+- WARNING: `cto` entered idle (was active), age 25m, last activity 2026-12-25T09:23:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T09:26:55.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T09:26:48.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
