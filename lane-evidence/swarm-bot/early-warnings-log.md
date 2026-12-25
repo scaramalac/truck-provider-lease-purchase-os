@@ -2562,3 +2562,7 @@
 ## 2026-12-25T13:51:01.692Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-25T13:28:28.000Z; assignment: unknown
+
+## 2026-12-25T13:56:01.727Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T13:35:02.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
