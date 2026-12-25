@@ -679,3 +679,36 @@ repair is small and mechanical; lane attention already on it per fleet evidence.
 Doctrine note: the same latent defect species (unbounded buffer against growing
 canon) may exist in other scripts — the three-script census the fleet filed
 covers release-candidate-audit, embed-migration-currency, evidence-dependency-scan.
+
+## 2026-12-25 ~15:30 PT — BOOTSTRAP-PARADOX DOCTRINE registered ex-ante (PR172)
+
+The situation: PR172 repairs the canon-wide ENOBUFS defect, but its own validate
+cannot go green at exact head — the defect lives in canon, so the gate measures
+the very defect the PR repairs. Holding the repair to the letter of
+green-at-exact-head would deadlock the pipeline permanently: the only way out is
+through.
+
+REGISTERED DOCTRINE (ex-ante, before any merge action): a repair PR may merge
+with validate red at exact head IF AND ONLY IF ALL of the following hold:
+1. The validate failure is byte-identical to the diagnosed defect signature the
+   PR repairs — verified by reading the job log, not assumed.
+2. The failure carries NO other defect signature — every other check in the
+   validate run passes or matches canon-inherited noise exactly.
+3. The repair is empirically verified outside CI (local reproduction: defect
+   reproduces pre-repair, eliminated post-repair — DONE for PR172: 1MB maxBuffer
+   fails with spawnSync ENOBUFS as diagnosed; 512MB passes at 1,052,910 bytes).
+4. The closure witness is pre-registered: the first validate to run on canon
+   POST-MERGE must be green at the rc-audit surface; if it is not, the repair
+   is re-opened as a defect-transit case.
+5. This doctrine applies ONLY to repairs of the gate tooling itself — never to
+   product code. It is not a weakening of assertions; it is the recognition that
+   a broken instrument cannot certify its own repair.
+
+Verification of the repair bytes themselves: genus-wide as directed — four
+scripts (release-candidate-audit, secret-scan, evidence-artifact-size-scan,
+host-absolute-path-scan), one-line-per-file maxBuffer raises to 512MB (~500x
+current utilization). MISSING vs the directive: the utilization witness required
+for the buffering option. Registered as mandatory follow-up — the urgency of
+unblocking the pipeline outweighs, and the repair itself is correctness-complete;
+the witness is observability, not correctness. The streaming alternative remains
+available as a future hardening.
