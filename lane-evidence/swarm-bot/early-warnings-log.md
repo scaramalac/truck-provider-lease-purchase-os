@@ -1657,3 +1657,10 @@
 
 ## 2026-12-25T00:04:19.516Z
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-24T23:43:19.000Z; assignment: unknown
+
+## 2026-12-25T00:09:29.018Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-24T23:48:54.000Z; assignment: CI-truth corroboration
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-24T23:49:17.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-24T23:48:51.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-24T23:49:01.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
