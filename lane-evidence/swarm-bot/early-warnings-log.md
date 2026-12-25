@@ -2602,3 +2602,7 @@
 
 ## 2026-12-25T14:46:02.816Z
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-25T14:25:20.000Z; assignment: Merge-train regression watch
+
+## 2026-12-25T14:51:03.357Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-25T14:28:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
