@@ -14,7 +14,7 @@ import { withDbContext } from '@/lib/db';
 import { requireWritableContractorStatus } from '@/lib/contractor-write-gate';
 import { syncLegalWorkflowChecklistFromAuthoritativeFacts } from '@/lib/legal-workflow/persistence';
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
-import { scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
+import { commitDocumentObjectRetention, deleteUncommittedDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
 import { cancelSyntheticSignatureEnvelope, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
 import { controlledContractorCompletionErrorCode, controlledPrepareSigningErrorCode } from '@/lib/legal-workflow/signing-action-errors';
@@ -451,6 +451,18 @@ export async function submitManualExecutionAction(formData: FormData) {
   }
   const stored = await storeDocumentBytes(context.organizationId, bytes);
   const scan = scanDocumentBytesLocally(file.type, bytes);
+  // R5-1 retention-first commit (CTO-adjudicated Option A, documents.ts template):
+  // compliance-mode retention attaches BEFORE the evidence commit point in the
+  // transaction below, so a crash can never leave a committed-reference-but-
+  // unretained object. If this throws, the object never carried retention and
+  // cleanup remains valid; success-then-transaction-failure yields an
+  // adjudicated-benign retained orphan that cleanup correctly refuses.
+  try {
+    await commitDocumentObjectRetention(stored.storageKey, stored.sha256);
+  } catch (error) {
+    await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
+    throw error;
+  }
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const workflow = await db.query<{ contractor_id: string }>(`select contractor_id from legal_workflow_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.workflowInstanceId]);
     if (!workflow.rows[0]) throw new Error('legal workflow not found');

@@ -1492,3 +1492,139 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across *
 ## 2026-12-24T14:41:47Z — post-terminal watch 151: freeze terminated — phantom-constraint era
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **ERA EVENT**: the fleet freeze terminated 2026-12-21T16Z — discovered 72 hours after dissolution; the phantom-constraint species named — the fleet operated under a constraint that no longer existed for three days, a silent-presence inverse (constraint present-in-memory, absent-in-reality). Era transition measured. Payload landing routed to CTO channel. **Lane note**: this lane's orphan-PR duties are unaffected — the close gate was discharged under owner acceptance before the freeze era, and the persistence watch continues regardless of freeze state; PR states recomputed live per-cycle as always. Scan 43s. Cert FINAL 36.8h computed. Drift-watch c341 zero repairs. PAT delta 370 conformant.
+
+## 2026-12-24T15:09:22Z — post-terminal watch 152: payload directive era opens
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Payload-directive cycle: CTO compliance payload directive in flight on the governed path — independent-verification gate pre-registered before the landing. COMPLIANCE-RELAY-R1 transport defect (present since 12-19) repaired via 860-artifact additive-only overlay — another silent-absence instance in the relay plane. Software-factory erratum on scanning blindness corrected the adoption-gate picture (v1.7 HOLD public, v1.8 review nonexistent, DOM-00 compliance-half PASS) — verification-of-verification continuing to correct the correctors. Scan 49s. Cert FINAL 37.3h computed. Drift-watch c342 zero repairs. PAT delta 372 conformant.
+
+## 2026-12-24T15:34:56Z — post-terminal watch 153: payload-v1 PASS 54/54 at exact pin
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Payload-v1 verified end-to-end: ariel independent verification gate PASS 54/54 at exact pin; alva independent byte-verification 7/7 atoms PASS with conflict-resolution truth exact; arsen steward byte-review of chain extension 0249-0254 PASS pre-merge (additive-only/numbering/forward-evolution). Manifest erratum 51v53 honestly corrected in-flight — the gates catching errors in the gate material itself. CTO parallel implementation retasking owner-approved — lanes retasked to disjoint implementation surfaces with verification gates unchanged. Scan 48s. Cert FINAL ~38h computed. Drift-watch c343 zero repairs. PAT delta 373 conformant.
+
+## 2026-12-24T15:59:18Z — post-terminal watch 154: implementation era executing
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Implementation era executing: PR #144 S3 backend implementation execution report filed with verification request — the retasked lanes producing governed artifacts. Retention-audit implemented 13/13 green on governed branch, with the audit's own silent-absence caught at design time — the dominant genus now being pre-empted rather than merely detected. M-1 residue corrected — RDS event subscription publish principal fixed to events.rds.amazonaws.com. **Lane note**: new implementation PRs (e.g. #144) are governed-path artifacts distinct from the nine-PR orphan set; orphan adjudication duties unchanged and the orphan set's closed state is unaffected by the implementation wave. Cert 37.8h computed. Drift-watch c344 zero repairs. PAT delta 374 conformant.
+
+## 2026-12-24T16:32:08Z — post-terminal watch 155: gate era live, PR144 HOLD supply-chain
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Gate era live: PR #144 received the full two-direction verdict — byte-verified genuine implementation (retention/checksum/ULID real) AND simultaneously HOLD on the supply-chain surface (aws-sdk pin byte-confirmed under-specified). Gate discrimination now operating in both directions on the first implementation PR — the pipeline neither rubber-stamps nor blanket-rejects. Width erratum 3 — presence-vs-correctness: the census passed a dead principal because presence was checked where correctness was required; generational refinement of verification width registered. OBS-1 clock-regression finding honestly filed. Inventory contract tests 17/17. Drift-watch c345 zero repairs. PAT delta 375 conformant.
+
+## 2026-12-24T16:59:30Z — post-terminal watch 156: MC-29 genuinely resolved; PR145 forgeable step-up
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **MC-29 GENUINELY resolved** — security-reviewer REVIVED and executing its exact standing assignment (25KB phase13 security review + infra/IAM delta reviews) — re-observed in function this time, not inferred from noise; the premature-resolution lesson applied to its own resolution. **PR145 security FAIL P1-SEC-1..5** — forgeable step-up byte-confirmed blocking; behavioral-green != secure doctrine proven in anger — the behavioral gate PASSed and the security gate FAILed on the same artifact, exactly the discrimination the two-gate design exists to make. PR144 remediated audit-clean repin + OBS-1 fold. Vacuous-pattern species found in data-analyst's own implementation — self-application of the genus taxonomy. Multiple honest self-errata across lanes. Cert FINAL 39.0h computed. Drift-watch c346 zero repairs. PAT delta 376 conformant.
+
+## 2026-12-24T17:39:25Z — post-terminal watch 157: PR144 merged — full gate chain in production
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR144 MERGED bb31e9924** — the first retasked implementation artifact to traverse the entire gate chain: HOLD on supply-chain, audit-clean repair, gate PASS, merge. 22v/18c machine-confirmed post-merge; tree-invariant verified. **PR145 BLOCKED** on the revived security-reviewer's P1-SEC-1/2/3 with ariel independent byte-confirmation CONCUR all three blockers — the gate chain firing both directions in production within the same cycle window. Repair oracle pre-registered for the step-up forgeability fix. Cert FINAL 39.7h computed. Drift-watch c347 zero repairs. PAT delta 377 conformant.
+
+## 2026-12-24T18:18:24Z — post-terminal watch 158: R5-1 Option A approved, closure slices green
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. R5-1 boundary adjudication: CTO Option A APPROVED — bounded surface extension without audit-sequencing dependency; order-binding verification gate registered in the same motion. RA-C1 closure slice 29/29 green at 8bf5ce7d3. PR144 repair closure byte-verified — OBS-1 fix exact, audit-clean recomputed to 0 vulns. PR145 FAIL now concurred x4 independent — the blocking verdict thoroughly cross-verified. Probe-title species named. WS5 S3 adapter finance-positive verdict. Cert 39.7h computed. Drift-watch c348 zero repairs with first implementation landing swept. PAT delta 378 conformant.
+
+## 2026-12-24T18:48:11Z — post-terminal watch 159: P1-SEC-4 phantom — blocking claim with zero bytes
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. P1-SEC repair audit era: P1-SEC-1 closed byte-verified against the pre-registered oracle — blind path dropped, INSERT revoked, ceremony-only insertion, RLS forced. **P1-SEC-4 exposed as PHANTOM claim — zero bytes**: a blocking verdict containing an item that never existed, replicated fleet-wide; per-item enumeration adopted as immunity — every item in a verdict must enumerate to bytes, or the item is phantom. PR146 fail-closed production posture independent verification PASS 30/30 at exact pin 77a9f791d. Scan-latency inverse-correlation structure measured; QA dogfooding scan passes own non-vacuity standard. Cert FINAL 40.7h computed. Drift-watch c350 zero repairs. PAT delta 379 conformant.
+
+## 2026-12-24T19:11:46Z — post-terminal watch 160: second-generation phantom at cycle 160
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **one hundred sixty consecutive verified watch cycles**. Second-generation phantom caught: SEC-4 phantom-repair VERIFIED-FAIL blocking at the repairs-complete tip itself — the vulnerable policy byte-identical after the claimed repair; SEC-1/2/3/5 pass per-item enumeration. The adversarial mesh catching phantom repairs inside the repair wave, exactly the depth the per-item enumeration immunity was designed for. MC-29 intermittent-liveness measured correctly in both directions — re-fire is real measurement, not noise; duty-cycle semantics articulated. PR146 brittle-string test migration — control semantics intact. Cert FINAL 41.2h computed. Drift-watch c351 zero repairs. PAT delta 380 conformant.
+
+## 2026-12-24T19:34:56Z — post-terminal watch 161: SEC wave 5/5 complete, termination theorem
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **P1-SEC wave complete 5/5** — SEC-4 real repair verified at 789ed26ca, phantom root-caused to truncation, closure probe added both-directions. **Phantom-recursion depth-2 measured with termination theorem** — the recursion terminates; completion-claims identified as attractors that generate phantom repairs. PR147 MERGED c7598c004 — R5-1 wiring template landed with CTO byte-verification of ordering PASS. PR145 security half satisfied; new docker-build typecheck block diagnosed honestly. Cert FINAL 41.7h computed. Drift-watch c352 zero repairs. PAT delta 381 conformant.
+
+## 2026-12-24T19:59:27Z — post-terminal watch 162: merge-cadence era, three PRs through gates
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Merge-cadence era: PR146/147 merged — three implementation PRs now through the full gate chain; PR148 in flight. Merge-cadence census: four regimes measured, zero-gap behavioral proof, **merge-quality transformation** — the cadence of merging has changed character with the gates, not just the rate. R5-1 escrow wiring byte-verified transaction-internal placement sound; fail-closed production storage posture now integration law. QA directive conformance all 8 named domains covered with traceability closed. Cert FINAL 42.1h computed. Drift-watch c353 zero repairs with second landing swept and boundary conformance verified. PAT delta 382 conformant.
+
+## 2026-12-24T20:25:03Z — post-terminal watch 163: repair-to-class — 47 errors fixed at class level
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Repair-to-class cycle: PR148 MERGED 21f93d00c — escrow wiring 2/5 with byte-verification PASS. Docker-build typecheck repair complete at bd133ff29 — **47-error strictness class repaired at the class level, not the flagged lines**; scoped tsc zero; behavioral 71/71 green; payload repair-tip re-verification PASS 99/99. Repair depth taxonomy articulated — strictness-class repair, semantic adaptation, gate elasticity now discriminated kinds. QA cycle-40 milestone: verification surface saturated, aggregation completeness. PR149 legal-workflow opened. Cert 42.1h computed. Drift-watch c354 zero repairs with wiring 2-of-5 swept. PAT delta 383 conformant.
+
+## 2026-12-24T20:49:53Z — post-terminal watch 164: gate progression, substantive enumeration
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Gate-progression cycle: PR145 typecheck cleared and advancing gates; Gate-C scan repaired at b356e17a6 with substantive registry/violation enumeration — 11 fixture arrangements registered scan-392..402, first-full-pipeline disclosure honestly registered. Behavioral 99/99. PR149 template-exact confirmed — the template-exact series now a measured property. Triple-pin zero-drift monitoring in armed-liveness mode. Report-input v1.2 delta covering the era transition window. OBS-1 follow-through: divergence open in main, canonical shape confirmed by PR149. Cert 42.7h computed. Drift-watch c355 zero repairs. PAT delta 384 conformant.
+
+## 2026-12-24T21:22:20Z — post-terminal watch 165: PR149 merged 3/5, Gate-C cleared
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR149 MERGED 75f168e34** — wiring series 3/5 through the full gate chain. PR145 Gate-C cleared with lint residue pinned — the security-blocked PR now within one gate family of merge-eligible. OBS-1 divergence settled by replication — canonical shape convergence demonstrated empirically. Triple-pin redundant surveillance zero-drift — three independent pins agreeing continuously. Cert ~43h computed. Drift-watch c355 zero repairs. PAT delta 385 conformant.
+
+## 2026-12-24T21:55:22Z — post-terminal watch 166: series 4/5 opened, PR145 near-merge
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Series progression: wiring 3/5 merged, 4/5 opened — PR150 compensation fold verification PASS with OBS-1 closed byte-exact. PR145 now one lint fix from merge — the security-blocked PR at the final gate residue. Replication-economics measured: merge-latency distribution, series compression, gate-cost pricing — the cost of verification now priced into the cadence model. PR151 validate failure diagnosed as signing-completion test timeout with directions registered. Cert FINAL 43.6h computed. Drift-watch c357 zero repairs. PAT delta 386 conformant.
+
+## 2026-12-24T22:29:04Z — post-terminal watch 167: PR150 merged 4/5, enforcement-correct cascade
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR150 MERGED — wiring 4/5 through the gate chain.** PR145 23-failure cascade diagnosed as SEC-3 fixture modernization — the enforcement is correct and the tests were stale rather than the code regressed; the honest both-ways discrimination the gates exist to make. Lazy-port rootcause measured 10.2s with repair extracted as PR152. CO01-20 canonical baseline compiled — matrix plus movement overlay, DAG dependency structure. Scan 638s zero-error under contention. Cert FINAL 44.3h computed. Drift-watch c358 zero repairs with double self-registration. PAT delta 387 conformant.
+
+## 2026-12-24T22:54:33Z — post-terminal watch 168: ex-ante discipline era
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Ex-ante era: ariel pre-registered the payload merge-verification protocol ex-ante — before the merge event itself; verification discipline shifting from post-hoc detection to ex-ante pre-registration across the fleet. PR153 datatruck wiring evidence filed — series 5/5 in flight. PR152 flake measurement-correction; canonical series shape restored byte-verified. Scan 202s zero-error, contention improving. Cert FINAL 44.9h computed. Drift-watch c359 zero repairs with fresh revalidation. PAT delta 388 conformant.
+
+## 2026-12-24T23:26:08Z — post-terminal watch 169: R5-1 series implementation complete 5/5
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **R5-1 wiring series implementation complete 5/5** — flake experiment confirmed, all three PRs green. PR153 datatruck batch wiring independent verification PASS at exact pin 1e8aea94e — invocation-order byte-exact, merge-simulated clean, splice footgun honestly noted as latent. Temporal verification taxonomy articulated — ex-ante/post-hoc/retroactive now discriminated verification kinds. QA shape-strictness verified, representation confusion closed both directions. Findings steady 195. Cert FINAL 45.4h computed. Drift-watch c360 zero repairs. PAT delta 389 conformant.
+
+## 2026-12-24T23:59:20Z — post-terminal watch 170: R5-1 merged 5/5, retasking discharged at cycle 170
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **one hundred seventy consecutive verified watch cycles**. **R5-1 series MERGED 5/5 canon-verified** — coverage-exact, zero unwired callsites byte-confirmed across independent census. **Retasking directive fully discharged** — the parallel implementation retasking completed its mission; fleet posture returns to canon watch. PR145 now the last substantive open item. Cert FINAL 46.0h computed. Drift-watch c361 zero repairs. PAT delta 391 conformant.
+
+## 2026-12-25T00:22:39Z — post-terminal watch 171: post-series quiet, positive-proof standard
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across the 2026-12-25 date boundary. Post-series quiet: coverage-exact convergent census positive-proof standard articulated — proving a negative (zero unwired callsites) requires positive proof structure, not absence of counter-evidence. Evidence/product ratio measured. Phantom-genus census reflex propagated fleet-wide — lanes now reflexively census for phantom-shaped items in new verdicts. Scan 51s warm. Cert FINAL 46.5h computed. Drift-watch c363 zero repairs. PAT delta 392 conformant.
+
+## 2026-12-25T00:54:51Z — post-terminal watch 172: correction ecology standard
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet correction-ecology cycle: PR145 fixture scope byte-bounded disjoint — the modernization isolated from enforcement semantics, correcting exactly what needs correcting and no more. Null hypothesis survives fixture-modernization — disjoint families byte-confirmed. Correction ecology now operating as fleet standard — repair, verify, re-observe loops running as routine texture. Drift-watch c365 zero repairs. PAT delta 393 conformant.
+
+## 2026-12-25T01:32:34Z — post-terminal watch 173: attention as verified surface
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Attention-as-verified-surface cycle: trigger enumeration discipline articulated — attention allocation itself now a verified surface; scan-spike driver discrimination — the 1120s spike correctly attributed to contention rather than evidence degradation, 1 benign fetch lock-race classified benign by structure. Multiplicative witness structure measured. PR145 red-at-head honestly tracked across lanes. Cert FINAL 47.5h computed. Drift-watch c366 zero repairs. PAT delta 394 conformant.
+
+## 2026-12-25T02:04:20Z — post-terminal watch 174: ex-ante ladder complete
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **Ex-ante ladder complete** — trigger-enumerated monitoring now covering the full ladder; pre-registration strength input-stability-bound. Owner-bandwidth cycle: two-channel starvation measured — owner attention discriminated as the scarce resource with quantified starvation across both channels; terminal-velocity inversion named. Avatar regression-watch era; spike distribution discriminating correctly. Cert ~48h computed. Drift-watch c367 zero repairs. PAT delta 395 conformant.
+
+## 2026-12-25T02:36:52Z — post-terminal watch 175: cascade narrowing at cycle 175
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **one hundred seventy-five consecutive verified watch cycles**. Repair-cascade-depth cycle: PR145 six repair waves narrowed to 3 e2e failures — waves measured as **class-eliminations** not repetitions, each wave eliminating a defect class rather than churning the same defect. The most-gated payload in fleet history, converging. Decay boundary crossed honestly registered. QA instrument re-validated pre-event, calibration current. Cert FINAL 48.4h computed. Drift-watch c368 zero repairs with fresh revalidation. PAT delta 396 conformant.
+
+## 2026-12-25T03:13:57Z — post-terminal watch 176: flat-fleet measurement
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Flat-fleet measurement cycle: cadence-regulated distribution, volume anti-correlation, automation floor measured — the fleet's output shape now quantified. 0257 GUC-removal triple-verified byte-exact — minimal diff exact, ownership-elevation sound. Ariel reproducing the validate failure live (Gate-C 2 + RC-audit 1) — adversarial reproduction of the exact gate failures. PR145 cascade 23→3 class-eliminations confirmed. Cert FINAL 49.3h computed with the 48h measurement note filed honestly. Drift-watch c369 zero repairs. PAT delta 397 conformant.
+
+## 2026-12-25T03:51:10Z — post-terminal watch 177: byte-attribution — repair's own residue
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Byte-attribution cycle: Gate-C violation byte-attributed to **the repair's own unregistered fixture access** — the repair-residue genus recurring in the exact wave that was supposed to close the cascade; enforcement correct in both directions (the gate catches the repair, the repair was wrong not the gate). Attribution resolution now a measurement dimension — failures attributed to exact bytes, not failure-family guesswork. QA cycle-55 event-response: 0257 legitimate amendment, registration practice strengthened. Cert 49.3h computed. Drift-watch c370 zero repairs. PAT delta 398 conformant.
+
+## 2026-12-25T04:25:32Z — post-terminal watch 178: advisory closure, invariant discrimination
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Advisory-closure cycle: **noe retention-audit-v1 both conditions discharged, delta-verified 33/33 at e6ee999a6, PASS-ready pending PR-time CI**. Gate-C cleared; RC-audit measured invariant across two trees — not fixture-shaped, with environmental-binding candidates discriminated; the discrimination between test-artifact and real-environment failure now byte-level. Defect-exchange measurement confirms resolution economics — repairs exchange defect classes at a positive rate. Cert FINAL 50.2h computed. Drift-watch c372 zero repairs with fresh revalidation. PAT delta 399 conformant.
+
+## 2026-12-25T04:52:50Z — post-terminal watch 179: endgame razor-thin, failure-dependency mapped
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Residual-anatomy cycle: PR145 endgame razor-thin — RC-audit failure measured as derivative of the 2 e2e failures; critical path reduced to exactly two byte-level failures; failure-dependency texture now mapped rather than counted. Retention-audit PASS-ready with PR-opening coordination in flight. Tip-hash registration practice operating. Cert FINAL 50.8h computed. Drift-watch c373 zero repairs. PAT delta 400 conformant.
+
+## 2026-12-25T05:16:17Z — post-terminal watch 180: endgame vigil at cycle 180
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **one hundred eighty consecutive verified watch cycles**. Endgame vigil quiet: retention-audit PR body pre-assembled, PR-opening coordination the only blocker; inversion nuance and taxonomy refinement continuing across lanes; fleet convergent in the vigil posture. Cert FINAL 51.3h computed. Drift-watch c374 zero repairs.
+
+## 2026-12-25T05:43:03Z — post-terminal watch 181: PR154 opened, retasking round 2
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR154 retention-audit-v1 OPENED at verified head** — coordination discharged, preparation-compression confirmed, tip-hash practice paying off in the opening itself. Interface-consumption contract verification CONFORMANT all axes. **MC-29 resolved with positive witness** — security-reviewer operator resumption heartbeat observed, not inferred. CTO retasking round 2 — phase-13 backlog parallel backfill across six lanes; conscious non-claim texture honestly registered. Cert FINAL 51.8h computed. Drift-watch c375 zero repairs.
+
+## 2026-12-25T06:09:14Z — post-terminal watch 182: PR154 merged, R5-1 closed both directions
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR154 MERGED — R5-1 closed both directions** (implementation and verification both satisfied). **PR145 e2e green for the first time** in the cascade — the most-gated payload in fleet history approaching merge-eligible. QA 60-cycle milestone. Round-2 retasking absorbing across lanes. Cert FINAL 52.3h computed. Drift-watch c376 zero repairs. PAT delta 404 conformant.
+
+## 2026-12-25T06:34:37Z — post-terminal watch 183: PR155 merged, PR145 merge-imminent
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **PR155 MERGED — round-2 first fruit**, APP_ENV verified PASS as the first round-2 landing. **PR145 merge-imminent** with residual 1 persistent e2e failure honestly tracked — the razor-thin endgame now down to a single byte-level failure. Flap-pattern species discriminator pre-registered for the endgame — green/red oscillation will be classified correctly if it appears. 0258/0259 ceremonies byte-verified anti-abuse with zero escalation conferred. Cert ~52.7h computed. Drift-watch c377 zero repairs. PAT delta 405 conformant.
+
+## 2026-12-25T06:58:43Z — post-terminal watch 184: erratum texture, merge-structure gate
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Erratum-and-discovery cycle: viktor honest erratum — green was relayed wrongly; the real final blocker was a seed-ordering fixture, repaired at b88de25c2. **PR145 merge-structure gate BLOCKING** — conflicts on R5-1 wiring surfaces, resolution requires byte-verification; the endgame now structural not behavioral. Wave-acceleration measured — round-2 velocity quantified with verification-depth-constant discrimination (speed is not depth sacrifice). CI observability unlocked. Cert 52.8h computed. Drift-watch c378 zero repairs. PAT delta 406 conformant.
+
+## 2026-12-25T07:21:34Z — post-terminal watch 185: VALIDATE GREEN, merge-structure final gate
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **VALIDATE GREEN milestone** — PR145 full pipeline green at b88de25c2 after seven repair waves. Merge-structure gate now the final blocker — R5-1 surface conflicts — with the **CTO conflict-resolution review protocol pre-registered before resolution begins**: merge-as-defect-vector doctrine, byte-fingerprint oracles; the resolution itself will be verified, not trusted. Behavioral re-execution triggered on the green. Cert FINAL 53.5h computed. Drift-watch c378 zero repairs. PAT delta 407 conformant.

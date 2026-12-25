@@ -47,7 +47,11 @@ data "aws_iam_policy_document" "alerts_topic_policy" {
     effect = "Allow"
     principals {
       type        = "Service"
-      identifiers = ["rds.amazonaws.com"]
+      # transport-primary FAIL verdict (correct): RDS event notifications publish as
+      # events.rds.amazonaws.com per AWS documentation (USER_Events.GrantingPermissions) —
+      # rds.amazonaws.com is the control-plane principal and cannot publish event
+      # subscription notifications. the original grant was a dead permission path.
+      identifiers = ["events.rds.amazonaws.com"]
     }
     actions   = ["sns:Publish"]
     resources = [aws_sns_topic.alerts.arn]

@@ -91,7 +91,13 @@ describe('request server environment isolation', () => {
 
   it('scrubs spawned Playwright request-server processes and does not reuse unmanaged servers in CI', () => {
     const source = readFileSync('playwright.config.ts', 'utf8');
-    expect(source).toContain('env -u DATABASE_URL_SYSTEM -u MIGRATION_DATABASE_URL npm run start');
+    // Independent contains-checks (durable shape per CTO gate-register diagnosis):
+    // the scrubbing semantics this test pins are the two -u flags and the explicit
+    // storage-backend selection, not the exact byte ordering of one command string.
+    expect(source).toContain('-u DATABASE_URL_SYSTEM');
+    expect(source).toContain('-u MIGRATION_DATABASE_URL');
+    expect(source).toContain('PRIVATE_OBJECT_STORAGE_BACKEND=local_private_development');
+    expect(source).toContain('npm run start');
     expect(source).toContain('reuseExistingServer: !process.env.CI');
   });
 

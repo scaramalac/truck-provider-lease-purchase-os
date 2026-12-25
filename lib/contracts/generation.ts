@@ -9,7 +9,7 @@ import { populateTemplateSections, renderGeneratedArtifacts, scanUnresolvedContr
 import { safeFilename } from '@/lib/legal-document-access';
 import { syncLegalWorkflowChecklistFromAuthoritativeFacts } from '@/lib/legal-workflow/persistence';
 import { verifyTransactionArtifacts } from './artifact-verification';
-import { storeDocumentBytes } from '@/lib/storage';
+import { commitDocumentObjectRetention, deleteUncommittedDocumentObject, storeDocumentBytes } from '@/lib/storage';
 
 export function canonicalJson(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
@@ -295,6 +295,17 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
   const zipBytes = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
   const zipHash = sha256(zipBytes);
   const stored = await storeDocumentBytes(input.organizationId, zipBytes);
+  // R5-1 retention-first commit (CTO-adjudicated Option A, documents.ts template):
+  // compliance-mode retention attaches before the referencing insert below and
+  // strictly before this transaction commits, so a crash can never leave a
+  // committed-reference-but-unretained object. A throw here rolls the transaction
+  // back fail-closed; a later rollback yields an adjudicated-benign retained orphan.
+  try {
+    await commitDocumentObjectRetention(stored.storageKey, stored.sha256);
+  } catch (error) {
+    await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
+    throw error;
+  }
 
   const documentObject = await db.query<{ id: string }>(
     `insert into document_objects(organization_id,contractor_id,contract_instance_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,retention_class,immutable_generated,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
