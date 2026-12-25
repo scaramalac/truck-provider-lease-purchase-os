@@ -484,3 +484,4 @@
 - 21:30Z quiet — fabrication-ceiling vigil fleet-wide, PR170 docs-overclaim defect, cert 67.4h. No metric routing. Lane idle-correct.
 - 21:54Z quiet — qa cycle-100 CENTURY, PR170 hold sustained rc-audit regression PR-specific, fabrication genus universal, cert 67.9h. No metric routing. Lane idle-correct.
 - 22:19Z quiet — ADJ-7 aggregation-order doctrine, rounding-exercise fixture proposed, cert 68.4h. No metric routing. Lane idle-correct.
+- 22:44Z CTO erratum — rc-audit ENOBUFS canon-wide threshold crossing (git ls-files), merge gate blocked fleet-wide; gap-to-law conversion. cert FINAL 68.8h. No metric routing. Lane idle-correct.
