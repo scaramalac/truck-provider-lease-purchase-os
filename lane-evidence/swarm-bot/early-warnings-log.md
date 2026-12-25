@@ -2326,3 +2326,8 @@
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T08:40:34.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T08:40:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T09:07:21.012Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T08:47:18.000Z; assignment: CI-truth corroboration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
