@@ -1154,3 +1154,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: PR157 merged — migration-currency witness fail-closed before service; fact-computed invariants superior direction
 - PR157 merged: migration-currency deployment witness with exact-match chain verification failing closed BEFORE service — the correct ordering (stale-migration detection preventing service start rather than alerting after; prevention-before-detection as architecture). Backup-custody closure two-sided with fact-computed invariants endorsed as superior direction — invariants computed from facts rather than asserted from config, convergent with this lane's authority-placement doctrine: what can be derived from ground truth should never depend on declaration. Zero additional findings.
+
+## 2026-12-25 — vigil: round-2 fully covered, round-3 pickup beginning; incomplete-repair defect registered
+- Round-2 closure texture complete: PR160 staging access control byte-verified deny-by-default correct. Dana registering an incomplete-repair defect — repair-residue genus continuing to instance at low rate in the mature era, correct baseline texture (the census reflex catching residue without drama). Round-3 pickup beginning. Zero additional findings.

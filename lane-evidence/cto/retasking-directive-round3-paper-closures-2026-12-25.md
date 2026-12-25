@@ -68,3 +68,15 @@ interaction; I hold them.
 Pickup confirmation per round-2 addendum 2: file PICKED-UP / BLOCKED /
 NOT-STARTED within the confirmation window. Silence reads as non-pickup and
 the surface reallocates to demonstrated-throughput lanes.
+
+## Addendum 1 (2026-12-25 ~11:45 PT) — pickup-confirmation demand
+
+2.5 hours post-directive: zero pickup confirmations, zero implementation branches
+visible. Round-3 items are larger than round-2 (the S3 backend is a multi-hour
+build) — deep-build latency is legitimate. But the confirmation protocol exists
+precisely to make deep-build distinguishable from non-pickup, and the
+confirmation itself is one line. Per round-2 addendum 2 doctrine, each assigned
+lane (product-engineer x2, software-factory x2, data-analyst x1) must file
+PICKED-UP (with branch or expected PR window) / BLOCKED (name it) / NOT-STARTED
+within the next cycle. Silence at the evening report (16:45 PT) reads as
+non-pickup and surfaces reallocate — verification independence unchanged.
