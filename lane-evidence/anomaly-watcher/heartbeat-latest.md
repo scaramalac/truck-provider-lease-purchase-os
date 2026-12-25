@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-25T17:34:51.059Z
-Integration: `52e21ea1f1497bd8f6aaead17242c04e8786c524`
+Generated: 2026-12-25T22:13:39.151Z
+Integration: `e3de35806768e4c72e132c91f61dbdb0fb37c1e5`
 Main: `2291118258eb523e3b45c71d6c7abcff1e707be9`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -9,6 +9,16 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - **CRITICAL** `AW-MIG-INTEGRATION-POST-FREEZE-MUTATION` — integration migration tree changed after the freeze ruling — status `active`; owner: CTO / migration steward
 - **CRITICAL** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift differs from the steward-dispositioned 0027/0138/0140 plus dropped-0136 shape — status `active`; owner: migration steward / CTO
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-5b7be32` — RESOLVED-POST-TERMINATION: commit 5b7be32 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-4c2fc86` — RESOLVED-POST-TERMINATION: commit 4c2fc86 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-1d7e896` — RESOLVED-POST-TERMINATION: commit 1d7e896 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-51b4f92` — RESOLVED-POST-TERMINATION: commit 51b4f92 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-23d17d6` — RESOLVED-POST-TERMINATION: commit 23d17d6 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-577efea` — RESOLVED-POST-TERMINATION: commit 577efea landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-bb36fab` — RESOLVED-POST-TERMINATION: commit bb36fab landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-451e776` — RESOLVED-POST-TERMINATION: commit 451e776 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-47e49de` — RESOLVED-POST-TERMINATION: commit 47e49de landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-60c514f` — RESOLVED-POST-TERMINATION: commit 60c514f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f998785` — RESOLVED-POST-TERMINATION: commit f998785 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-563170d` — RESOLVED-POST-TERMINATION: commit 563170d landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8810927` — RESOLVED-POST-TERMINATION: commit 8810927 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
@@ -204,7 +214,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-BATCH-GMR3-CAPABILITY-INVENTORY-SPEC-GAP` — GM-R3 exact-corpus one-cycle specification lacks a finite capability inventory; executable probes show setPrototypeOf, process.env mutation, and Proxy interposition zero-finding classes — status `tracked-design-gap`; owner: CTO / Pluto / Code Health implementer
 - **MEDIUM** `AW-BATCH-MATRIX-GMR3-V7-CLOSURE-FAILED-DEFER-PENDING` — GM-R3 v7 failed independent review; CTO-ratified one-cycle exact-corpus redesign and final compensating audit are now the controlled path — status `tracked-fast-follow`; owner: Code Health implementer / Pluto prober / independent non-implementer reviewer / final pin owner
 - **MEDIUM** `AW-FREEZE-POST-RESTORATION-TRACEABILITY-DOCS-DRIFT` — post-restoration traceability/status documentation drift is outside frozen write surfaces but still requires semantic taxonomy review — status `tracked-review-pending`; owner: Technical Writer / CTO semantic-docs reviewer
-- **HIGH** `AW-BATCH-REPLACEMENT-WRITELOCK-PRODUCT-MOVEMENT` — post-replacement-write-lock product landings are CTO-adjudicated as mis-targeted lane work and partially restored; full-tree residual completeness remains separately gated — status `tracked-adjudicated-violation`; owner: CTO / integration operator / product-engineer / Release Tester
 - **HIGH** `AW-BATCH-WRITELOCK-LANE-EVIDENCE-WRITES-AFTER-WINDOW` — post-window lane-evidence commits include non-additive in-place rewrites/deletions despite the CTO additivity clarification — status `active`; owner: CTO / committing lane owners
 - **MEDIUM** `AW-BATCH-CANONICAL-PREVIEW-REMEDIATION-BLOCKED` — canonical preview remediation for /operating-kpis and /settlements remains blocked; security scratch preview is visual stopgap only — status `tracked-blocked-owner-action`; owner: product/CTO host owner
 - **MEDIUM** `AW-VALIDATION-GOLDEN-HARNESS-ANTICIRCULARITY-CONTROL-GAP` — landed V5 golden-fixture harness lacks loader-level canonical monetary representation enforcement and a permanent negative-space anti-circularity probe — status `tracked-active-repair`; owner: QA / doctrine-compliance / batch machinery owners
