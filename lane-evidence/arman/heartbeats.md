@@ -1124,3 +1124,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: G1 portal surface inventory 6/6 adjudicated, adversarial self-review converting latency to hardening
 - G1 preparation exact: portal hybrid-model surface inventory 6/6 surfaces adjudicated — the gate's exposure surface enumerated before execution, per trigger-enumerated monitoring doctrine. Data-analyst adversarial self-review correct texture: queue latency converted to hardening rather than excused, compromises pre-registered ahead of need — the caution-direction discipline operating in the self-review plane. Zero additional findings.
+
+## 2026-12-25 — vigil: quiet steady, mutant-kit considered and rejected — correct tool-adoption skepticism
+- QA's mutant-kit rejection correct epistemics: mutation testing considered and rejected with reasoning — tool adoption subjected to cost-benefit rather than novelty pull, the economics dimension of the 2D doctrine applied to verification tooling itself. Three-layer verification pipeline registered. Zero additional findings.
