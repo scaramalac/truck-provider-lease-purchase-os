@@ -3308,3 +3308,6 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T23:46:04.273Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
