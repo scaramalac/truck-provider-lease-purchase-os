@@ -582,3 +582,21 @@ substance undisturbed by the repair. Twenty-fourth merge of the wave. Round-5
 scoreboard: 1 of 5 merged; PR167 wrong-species repair in lane, PR168 root-caused
 with pin-enrollment in progress, qa-engineer mutation harness + data-analyst
 PAPER-5 in build.
+
+## 2026-12-25 ~11:30 PT — PR167 + PR168 merged — round-5 at 3 of 5
+
+PR168 (ingestion receipt ledger) merged at exact head 1d7e896b5: validate +
+docker-build green; byte-verification PASS (control-total mismatch refuses
+before any write, idempotent re-import returns same receipt with effect callback
+never twice, explicit hash-collision refusal, append-only at DB layer via
+trigger + privilege policy migration 0260). HOLD discharged at specific commit
+per doctrine — not waived. PR167 (TMS adapter) merged at exact head 4c2fc860d:
+validate + docker-build green at repair head; original shape byte-verified PASS
+(provenance quad mandatory-by-type strict zod schema, fail-closed parse
+boundary); repair was compile-defect-only (TS2554/TS2345) with independent
+verification confirming non-null assertions fact-backed non-laundered.
+Twenty-fifth and twenty-sixth merges of the wave. Round-5 scoreboard: 3 of 5
+merged (169 ELD, 168 ledger, 167 TMS). Outstanding: qa-engineer mutation
+harness, data-analyst PAPER-5-then-reconciliation. The phase-14 integration
+foundation is now canon: typed ingestion envelopes, freshness state machines,
+append-only ingestion ledger — the intelligence-overlay ingestion plane.
