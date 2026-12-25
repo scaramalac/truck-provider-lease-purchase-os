@@ -1824,3 +1824,10 @@
 - WARNING: `software-factory` entered idle (was active), age 25m, last activity 2026-12-25T01:11:19.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-25T01:16:19.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-25T01:45:18.572Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `cto` entered idle (was dead), age 1h 51m, last activity 2026-12-24T23:53:22.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-25T01:23:22.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
