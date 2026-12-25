@@ -2280,3 +2280,6 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T08:26:02.812Z
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T08:04:09.000Z; assignment: unknown
