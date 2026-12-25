@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 
 // Interface-level seam lifecycle validation — the local backend harness shape.
 // The adapter-level suites pin S3 conformance; this suite pins the seam contract
@@ -98,26 +98,22 @@ describe('storage seam lifecycle (local backend harness)', () => {
 
   it('fail-closed backend selection: unconfigured production refuses silent local fallback', async () => {
     const seam = await freshHarness();
-    const previousBackend = process.env.PRIVATE_OBJECT_STORAGE_BACKEND;
-    const previousNodeEnv = process.env.NODE_ENV;
-    delete process.env.PRIVATE_OBJECT_STORAGE_BACKEND;
-    process.env.NODE_ENV = 'production';
+    vi.stubEnv('PRIVATE_OBJECT_STORAGE_BACKEND', undefined as unknown as string);
+    vi.stubEnv('NODE_ENV', 'production');
     try {
       expect(() => seam.getPrivateObjectStorageBackend()).toThrow('refusing silent local fallback');
     } finally {
-      process.env.PRIVATE_OBJECT_STORAGE_BACKEND = previousBackend;
-      process.env.NODE_ENV = previousNodeEnv;
+      vi.unstubAllEnvs();
     }
   });
 
   it('fail-closed backend selection: unknown backend identifiers are hard errors', async () => {
     const seam = await freshHarness();
-    const previous = process.env.PRIVATE_OBJECT_STORAGE_BACKEND;
-    process.env.PRIVATE_OBJECT_STORAGE_BACKEND = 's3-ish-typo';
+    vi.stubEnv('PRIVATE_OBJECT_STORAGE_BACKEND', 's3-ish-typo');
     try {
       expect(() => seam.getPrivateObjectStorageBackend()).toThrow();
     } finally {
-      process.env.PRIVATE_OBJECT_STORAGE_BACKEND = previous;
+      vi.unstubAllEnvs();
     }
   });
 });

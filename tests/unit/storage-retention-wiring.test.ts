@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
@@ -130,7 +131,6 @@ describe('R5-1 retention-first wiring invariant', () => {
     // This pins the absence of PutObjectCommand/writeFile document-write paths in
     // application code outside lib/object-storage-s3.ts (the adapter) and
     // lib/storage.ts (the local backend).
-    const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
     const grep = (pattern: string) => {
       try {
         return execFileSync('git', ['grep', '-l', pattern, '--', 'lib/', 'app/'], { encoding: 'utf8' })
