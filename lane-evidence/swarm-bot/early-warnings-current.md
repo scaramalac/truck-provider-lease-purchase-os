@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-25T23:38:05.174Z)
+# SWARM BOT early warnings — current (2026-12-25T23:41:18.179Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 25m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T23:12:40.000Z |
-| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-25T23:15:46.000Z |
-| critical | noe | dead | 18h 9m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 18h 9m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T23:16:12.000Z |
-| critical | security-reviewer | dead | 18h 9m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 31h 20m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-25T23:19:03.000Z |
+| critical | noe | dead | 18h 13m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 18h 13m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 18h 13m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 31h 23m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** e32c1c2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #171 — ingestion reconciliation: independent control-total recomputation + divergence detection (round-5)
