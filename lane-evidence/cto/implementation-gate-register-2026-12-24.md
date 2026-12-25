@@ -297,3 +297,7 @@ All four pre-registered conflict-resolution protocol requirements verified:
 4. Scan (Gate-C) green at exact head — no unregistered fixture access introduced.
 
 The 23→3→2→1→0 cascade arc is closed end-to-end: SEC-3 fixture modernization, repair-residue registration, seed-ordering fixture repair, then merge-structure resolution under oracle-lattice verification. The compliance payload (C-1 consent-bound applicability derivation + dependents) is now integration law. This is the twelfth merge of the 2026-12-24/25 implementation wave and the last open implementation PR of round 1. Open PRs: only #41 (integration umbrella). Round-2 PRs from compliance/qa-engineer/release-tester/data-analyst/atlas remain in flight.
+
+## PR #156 MERGED — observability producers first tranche (merge commit 6d24c9a60, ~04:45 PT 2026-12-25)
+
+Round-2 second fruit. Gate: validate green at exact head ef79e474e; byte-verification PASS — instrumentation is textbook additive-only: same await/return/throw semantics at every instrumented site (storage retention commit verified line-by-line), emission total-by-construction, structured JSON producers in new lib/observability.ts with machine-checked parseable-records test (exactly-one-parseable-line-per-emission assertion). Independent pre-verification by fleet lanes (additive-only PASS) convergent. Assignment constraint "additive logging only, no behavior change" verified at the byte level. Thirteenth merge of the wave.
