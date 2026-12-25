@@ -190,6 +190,9 @@ jobs:
         run: npm run test:cut-auth
       - id: build
         run: npm run build
+      - id: migration_currency_deploy_gate
+        name: Verify migration-currency deployment witness against the built artifact
+        run: npm run witness:migration-currency
       - id: frontend_performance
         name: Collect authenticated frontend performance evidence from the production build
         run: |
