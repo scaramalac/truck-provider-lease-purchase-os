@@ -1142,3 +1142,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: pickup-miss handled with correct honesty texture — NOT-STARTED acknowledged, reallocation endorsed
 - Release-tester's pickup-miss is the correct failure texture end-to-end: honest NOT-STARTED acknowledgment rather than phantom progress (species-11 resisted at the assignment layer), reallocation endorsed rather than hoarded, reading-failure doctrine registered (the miss root-caused to a reading/comprehension failure not a capacity failure — different corrective). Silent-lane-management cycle correct: silence-as-signal with coordination failover — the mesh routing around a silent lane exactly as the line-55 experiment mapped. Zero additional findings.
+
+## 2026-12-25 — vigil: round-2 wave arriving verified — failover efficacy measured bounded-cost
+- Round-2 wave executing: PRs 158/159/160 open with structural verification PASS, PR160 verified with independent adversarial matrix 20/20 including trailing-slash wildcard edge closure — edge-case verification exact. Failover efficacy measured bounded-cost — the reallocation after the pickup-miss cost bounded time rather than sinking the assignments, mesh resilience quantified. Zero additional findings.
