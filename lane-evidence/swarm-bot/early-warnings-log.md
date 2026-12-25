@@ -3210,3 +3210,8 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-25T21:30:41.000Z; assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-25T21:56:06.810Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-25T21:35:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-25T21:35:53.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
