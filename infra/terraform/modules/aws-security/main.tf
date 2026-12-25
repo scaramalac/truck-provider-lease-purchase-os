@@ -100,3 +100,37 @@ resource "aws_secretsmanager_secret" "mfa_custody" {
   kms_key_id  = aws_kms_key.this["mfa-custody"].arn
   tags        = merge(var.labels, { Name = "${var.name_prefix}-mfa-custody" })
 }
+
+# actor-lane runtime credential shells — per migration 0223 role-derived actor identity
+# and lib/db.ts lane expectation. Values are populated ONLY through the controlled
+# rotation/provisioning procedure (docs/PHASE13_ACTOR_LANE_CREDENTIAL_CUSTODY.md),
+# never through terraform state. Shell-first wiring is deliberate: the custody path
+# exists before first deployment so provisioning writes into governed shells rather
+# than ad-hoc secrets.
+resource "aws_secretsmanager_secret" "db_runtime_management" {
+  name        = "${var.name_prefix}/${var.environment}/db/runtime-management"
+  description = "management actor-lane database credential (lpos_runtime_management) — controlled rotation only"
+  kms_key_id  = aws_kms_key.this["secrets"].arn
+  tags        = merge(var.labels, { Name = "${var.name_prefix}-db-runtime-management" })
+}
+
+resource "aws_secretsmanager_secret" "db_runtime_contractor" {
+  name        = "${var.name_prefix}/${var.environment}/db/runtime-contractor"
+  description = "contractor actor-lane database credential (lpos_runtime_contractor) — controlled rotation only"
+  kms_key_id  = aws_kms_key.this["secrets"].arn
+  tags        = merge(var.labels, { Name = "${var.name_prefix}-db-runtime-contractor" })
+}
+
+resource "aws_secretsmanager_secret" "db_runtime_anonymous" {
+  name        = "${var.name_prefix}/${var.environment}/db/runtime-anonymous"
+  description = "anonymous actor-lane database credential (lpos_runtime_anonymous) — controlled rotation only"
+  kms_key_id  = aws_kms_key.this["secrets"].arn
+  tags        = merge(var.labels, { Name = "${var.name_prefix}-db-runtime-anonymous" })
+}
+
+resource "aws_secretsmanager_secret" "db_runtime_system" {
+  name        = "${var.name_prefix}/${var.environment}/db/runtime-system"
+  description = "system actor-lane database credential (lpos_runtime_system) — controlled rotation only"
+  kms_key_id  = aws_kms_key.this["secrets"].arn
+  tags        = merge(var.labels, { Name = "${var.name_prefix}-db-runtime-system" })
+}

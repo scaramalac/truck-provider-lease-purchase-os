@@ -13,8 +13,17 @@ output "all_secret_arns" {
     aws_secretsmanager_secret.session_signing.arn,
     aws_secretsmanager_secret.webhook_signing.arn,
     aws_secretsmanager_secret.mfa_custody.arn,
+    aws_secretsmanager_secret.db_runtime_management.arn,
+    aws_secretsmanager_secret.db_runtime_contractor.arn,
+    aws_secretsmanager_secret.db_runtime_anonymous.arn,
+    aws_secretsmanager_secret.db_runtime_system.arn,
   ]
 }
 output "session_signing_secret_arn" { value = aws_secretsmanager_secret.session_signing.arn }
 output "webhook_signing_secret_arn" { value = aws_secretsmanager_secret.webhook_signing.arn }
 output "mfa_custody_secret_arn" { value = aws_secretsmanager_secret.mfa_custody.arn }
+
+output "db_runtime_management_secret_arn" { value = aws_secretsmanager_secret.db_runtime_management.arn }
+output "db_runtime_contractor_secret_arn" { value = aws_secretsmanager_secret.db_runtime_contractor.arn }
+output "db_runtime_anonymous_secret_arn" { value = aws_secretsmanager_secret.db_runtime_anonymous.arn }
+output "db_runtime_system_secret_arn" { value = aws_secretsmanager_secret.db_runtime_system.arn }
