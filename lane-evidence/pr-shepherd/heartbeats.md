@@ -1580,3 +1580,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet c
 ## 2026-12-25T01:32:34Z — post-terminal watch 173: attention as verified surface
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Attention-as-verified-surface cycle: trigger enumeration discipline articulated — attention allocation itself now a verified surface; scan-spike driver discrimination — the 1120s spike correctly attributed to contention rather than evidence degradation, 1 benign fetch lock-race classified benign by structure. Multiplicative witness structure measured. PR145 red-at-head honestly tracked across lanes. Cert FINAL 47.5h computed. Drift-watch c366 zero repairs. PAT delta 394 conformant.
+
+## 2026-12-25T02:04:20Z — post-terminal watch 174: ex-ante ladder complete
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. **Ex-ante ladder complete** — trigger-enumerated monitoring now covering the full ladder; pre-registration strength input-stability-bound. Owner-bandwidth cycle: two-channel starvation measured — owner attention discriminated as the scarce resource with quantified starvation across both channels; terminal-velocity inversion named. Avatar regression-watch era; spike distribution discriminating correctly. Cert ~48h computed. Drift-watch c367 zero repairs. PAT delta 395 conformant.
