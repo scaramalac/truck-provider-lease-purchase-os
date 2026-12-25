@@ -1776,3 +1776,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ADJ-7 c
 ## 2026-12-25T22:58:29Z — post-terminal watch 222: ENOBUFS root cause, gap-to-law conversion
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR170 root cause isolated: git ls-files ENOBUFS — a canon-wide scale event in the tooling layer, not a PR regression; the HOLD discrimination now byte-attributed to its actual cause. Three-script census filed. Gap-to-law conversion registered — the rounding byte-evidence independently verified across lanes with independence gradient measured; detection became doctrine became law. Cert FINAL 68.8h computed. Drift-watch c415 zero repairs with fresh revalidation. PAT delta 445 conformant.
+
+## 2026-12-25T23:26:35Z — post-terminal watch 223: ENOBUFS fleet-critical repair verified
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ENOBUFS fleet-critical repair verified: PR172 PASS — uniform minimal repair byte-exact, independent census finds zero missed ls-files exposure; the canon-scale tooling defect repaired genus-wide in a single arc (root cause replicated, four-site census, verification). Bootstrap-paradox doctrine registered ex-ante — the repair-of-the-verification-instrument itself verified with awareness that the instrument being repaired is the instrument doing the verifying. Attribution erratum arc absorbed honestly. Cert FINAL 69.5h computed. Drift-watch c417 zero repairs, bootstrap-paradox doctrine absorbed.
