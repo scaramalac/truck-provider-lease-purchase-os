@@ -2784,3 +2784,9 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-25T17:04:21.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-25T17:04:09.000Z; assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T17:31:07.386Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-25T17:11:05.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
