@@ -10,6 +10,23 @@ These instructions prepare staging or a disabled production deployment. They do 
 4. Enable Dependabot alerts or an approved equivalent if available within budget.
 5. Confirm no credentials exist in Git history before production use. If any exposure is found, rotate affected credentials and preserve evidence for assessment.
 
+## 1a. The deployment act (PAPER-9, byte-implemented)
+
+The deployment workflow performs the complete act through `deploy/scripts/deploy-ecs.sh` — no placeholder steps. Ordering contract, fail-closed at every transition:
+
+1. **Rollback witness capture** — the pre-deployment task definition revision is captured before any mutation; deployment without a rollback anchor refuses to start.
+2. **Migration task witness** — the migration task runs to completion and must exit 0 before any serving-plane change. Schema before serving, always.
+3. **Migration-currency gate** — the PR157 witness verifies the database exactly matches the artifact-embedded migration chain (exact-match semantics). Noncurrency aborts before service update; the serving plane is untouched at that point.
+4. **Digest-pinned revision** — the new task definition revision carries the registry-attested immutable image digest, never a mutable tag. Tag-shaped references are refused before any AWS call.
+5. **Service update + stabilization wait** — bounded.
+6. **Executable smoke** — `/api/health` must return 200 through the ingress path within the retry budget. Echo-checks and tautologies are not smoke.
+
+**Failure classification and rollback decision authority**: at pilot, rollback authority is automated policy, not human-in-loop — stabilization failure or smoke failure triggers rollback to the captured prior revision automatically. The rollback itself must stabilize AND pass health verification before the verdict is complete; rollback failure is a distinct louder verdict (`rollback-stabilization-failure` / `rollback-health-failure` — manual incident posture), never silently composited into a deploy failure.
+
+**Scope honesty**: this rollback is the SERVICE-level rollback (serving revision). Schema rollback is deliberately NOT part of the deployment act — migrations are forward-only and the data-layer recovery path is restore-plus-forward per `docs/MIGRATION_ROLLBACK.md`. A deployment that passes the migration gate but fails smoke rolls back serving bytes only; the schema stays forward, which is exactly what forward-only doctrine requires.
+
+**Local validation**: `DEPLOY_DRY_RUN=1 bash deploy/scripts/deploy-ecs.sh ...` prints the exact AWS API call sequence and verdict transitions without executing anything; `tests/unit/deploy-act-ordering.test.ts` machine-pins the ordering, the mutable-tag refusal, and the workflow wiring (15 tests). Never executable without provisioning — the deploy role, cluster, and repositories are owner-approved infrastructure, registered not pretended.
+
 ## 2. Create isolated environments
 
 Create separate staging and production infrastructure. Never share databases, object buckets, secrets, or admin credentials across environments.

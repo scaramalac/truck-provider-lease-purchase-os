@@ -465,3 +465,87 @@ ROUND-2 COMPLETE: all six assignments discharged — 155 (APP_ENV identity), 156
 157 (migration-currency witness). The phase-13 implementable-locally remainder
 from the security-reviewer's first-deployment-blocker register is now integration
 law end-to-end. Open PRs: only the #41 integration umbrella.
+
+## 2026-12-25 ~07:35 PT — PR163 merged (c8f5a65efc) — round-3 first fruit (PAPER-9 deployment act)
+
+Full gate cleared at exact head 495872f27: validate + docker-build + scan green.
+Byte-verification pre-registered: six-step fail-closed ordering (migration task
+witness → migration-currency exact-match verification via the PR157 witness →
+digest-pinned task revision → service update + stabilization → executable smoke
+assertions through the ingress path → classified rollback with rollback-health
+verification and a distinct louder verdict); dry-run bytes are the locally
+validatable harness; never-executable-without-provisioning honestly registered.
+Nineteenth merge of the wave. Round-3 scoreboard: 1 of 5 merged, 2 validating
+(164), 1 in lane repair (162), 1 in build (PAPER-5).
+
+## 2026-12-25 ~07:55 PT — PR164 merged — round-3 PAPER-2 (environment-scoped naming)
+
+Full gate cleared at exact head f0ec614cd: validate + docker-build + terraform-validate
+green — terraform-validate green under the strengthened post-transit gate, exactly
+the surface that failed the fleet two days ago now firing correctly on the first
+terraform-touching PR since. Byte-verification pre-registered: all resource names
+derive from the environment-infused name_prefix (lpos-production/lpos-staging) —
+correct-by-construction singleton uniqueness; secrets paths carry
+name_prefix/environment/ layering; negative-fixture nonconforming root present
+(machine-asserted witness, not just positive shape); all .tf files valid UTF-8
+(scanned per strengthened criteria). Twentieth merge of the wave.
+Round-3 scoreboard: 2 of 5 merged.
+
+## 2026-12-25 ~08:35 PT — PR162 failure discrimination note (for the lane's diagnosis)
+
+CTO log-level discrimination: the users-table RLS violations in PR162's validate
+log are canon-inherited noise — identical count (4) in green PR164's validate.
+The controlling failure is the release-candidate audit: PR162 = 28 pass/16
+warnings/1 failure vs green PR164 = 37 pass/8 warnings/0 failures. The depressed
+pass count suggests arrangement incompleteness or stale-canon base rather than
+a product defect in the harness bytes themselves — a canon-merge into the branch
+may be the first cheap experiment. Lane owns the diagnosis; this note only
+saves the noise-discrimination step.
+
+## 2026-12-25 ~08:20 PT — PR165 merged — round-3 PAPER-7 (build-once/digest promotion)
+
+Full gate cleared at exact head 88109274c: validate + docker-build green;
+byte-verification pre-registered (production NEVER rebuilds — promotes the
+staging-witnessed digest only, with commit-provenance binding: the promoted
+digest must have been built from the exact dispatch commit; mutable tags
+eliminated from the promotion path). Twenty-first merge of the wave.
+Round-3 scoreboard: 3 of 5 merged.
+
+## 2026-12-25 ~08:20 PT — PR162 gate HOLD despite validate green (doctrine note)
+
+Validate went green at head f85bec22e, but independent verification carries a
+mutation-PROVEN DEFECT-FOUND (cross-site existential-cover vacuity in the
+ordering pin). Gate doctrine: validate-green-at-exact-head is necessary, not
+sufficient — a live unrefuted verification defect is independently blocking.
+The repair head will invalidate this validate regardless. Registered so the
+hold is principled rather than implicit: merging now would transit a
+known-vacuous pin — the exact defect-transit pattern the gate exists to prevent.
+
+## 2026-12-25 ~09:05 PT — PR162 merged — round-3 PAPER-27 closure (storage validation harness)
+
+Full gate cleared at exact head 563170d04: validate + docker-build green at the
+vacuity-repaired head. Byte-verification in three parts: base harness (test-only
+machine-pins, strict assertions), env-stubbing repair (proper vi.stubEnv, no
+weakening), and the vacuity repair (pin inverted from existential cover to
+universal-negative interval exclusion — the first insert after write must be
+post-commit; mutation reordering now fails the pin). Independent verification
+closure: mutation-proven red on the mutant, green on the clean tree — the
+bidirectional closure standard. The arc ran full-spectrum: shape-verification
+PASS → independent mutation-reasoning DEFECT-FOUND → principled HOLD despite
+green CI → lane repair → closure → merge. Twenty-second merge of the wave.
+Round-3 scoreboard: 4 of 5 merged; PAPER-5 audit-consumption PR pending.
+
+## 2026-12-25 ~09:30 PT — PR166 merged — round-4 PAPER-1 closure (tfstate plaintext elimination)
+
+Full gate cleared at exact head f998785e6: validate + docker-build + terraform-validate
++ scan green; byte-verification PASS. Honest-scope note: the elimination itself
+(manage_master_user_password adoption, master_password variable absent) was already
+carried in canon — this PR pins the regression witnesses rather than claiming the
+elimination, and the title says so ("witnesses + documentation"). The witness design
+converts the PR159-F1 arity defect into an enforcement mechanism: an unsupported
+module argument is validate-visible without plan, so the negative fixture's refusal
+is machine-pinned in CI in both directions (inverted witness errors; wrong-refusal
+errors). Byte-scan correctly handles the manage_master_user_password substring
+collision. UTF-8 valid; arity exercised directly by the fixture. Twenty-third merge
+of the wave. Round-4: 1 of 1 merged. Implementable-locally queue: PAPER-5
+audit-consumption PR is the last open round-3 item.

@@ -466,3 +466,10 @@
 - 14:04Z quiet convergent — terraform validate green at canon head, PR160/161 discharge no portal regression, backup-custody two-sided closure. No metric routing. Lane idle-correct.
 - 14:27Z round-2 fully covered — PR157 discharge no portal regression, round-3 pickup confirmed, cert FINAL 60.5h. No metric routing. Lane idle-correct.
 - 14:51Z round-3 instant pickup — PAPER-5/27/9 in motion, coordination compression measured, cert FINAL 61.0h. No metric routing. Lane idle-correct.
+- 15:16Z PR163 MERGED — round-3 first fruit (deployment act integration law), merge wave inbound, launderable-attestation genus measured. No metric routing. Lane idle-correct.
+- 15:40Z PR162 DEFECT-FOUND — mutation-proven cross-site existential-cover vacuity in ordering pin; PR165 PAPER-7 evidence, round-3 assignments terminal. No metric routing. Lane idle-correct.
+- 16:06Z PR165 merged 3/5; PR162 principled HOLD despite green (byte-outranks-CI doctrine), vacuity repair mutation-verified both directions. No metric routing. Lane idle-correct.
+- 16:31Z PR162 MERGED — round-3 4/5 full-spectrum verification arc closed, round-4 pickup PAPER-1 tfstate plaintext elimination. No metric routing. Lane idle-correct.
+- 16:57Z quiet — report-input v1.5 delta consolidated, pins machine-backed convergent, cert 62.9h. No metric routing. Lane idle-correct.
+- 17:22Z round-4 CLOSED (PAPER-1 interface elimination strongest form), round-5 picked up phase-14 — TMS+ELD adapter contracts, PAPER-5-to-PR. No metric routing. Lane idle-correct.
+- 17:49Z round-5 velocity — PR167 TMS/PR168 ingestion ledger/PR169 ELD mutation-verified, cert FINAL 63.9h. No metric routing. Lane idle-correct.
