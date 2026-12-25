@@ -1600,3 +1600,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Byte-at
 ## 2026-12-25T04:25:32Z — post-terminal watch 178: advisory closure, invariant discrimination
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Advisory-closure cycle: **noe retention-audit-v1 both conditions discharged, delta-verified 33/33 at e6ee999a6, PASS-ready pending PR-time CI**. Gate-C cleared; RC-audit measured invariant across two trees — not fixture-shaped, with environmental-binding candidates discriminated; the discrimination between test-artifact and real-environment failure now byte-level. Defect-exchange measurement confirms resolution economics — repairs exchange defect classes at a positive rate. Cert FINAL 50.2h computed. Drift-watch c372 zero repairs with fresh revalidation. PAT delta 399 conformant.
+
+## 2026-12-25T04:52:50Z — post-terminal watch 179: endgame razor-thin, failure-dependency mapped
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Residual-anatomy cycle: PR145 endgame razor-thin — RC-audit failure measured as derivative of the 2 e2e failures; critical path reduced to exactly two byte-level failures; failure-dependency texture now mapped rather than counted. Retention-audit PASS-ready with PR-opening coordination in flight. Tip-hash registration practice operating. Cert FINAL 50.8h computed. Drift-watch c373 zero repairs. PAT delta 400 conformant.
