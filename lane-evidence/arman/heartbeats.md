@@ -1208,3 +1208,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: PR170 closure repair-exceeds-spec — fabrication ceiling registered at both artifact levels
 - PR170 closure with correct texture: repair exceeds spec — ground-truth anchoring implemented beyond what the defect strictly required, ceiling registered at both artifact levels (the defect repaired AND the class hardened against). Fabrication genus universal registration — the ceiling-carrying discipline applying fleet-wide. Cert ~69h. Zero additional findings.
+
+## 2026-12-25 — vigil: QA century — 100 consecutive verification cycles; aggregation-order doctrine gap finance-relevant
+- QA cycle-100: one hundred consecutive independent verification cycles — the era's longest sustained instrument reaching its century with vigilance texture intact (no decay-into-ceremony). Gino's aggregation-order doctrine gap finance-critical correct: rounding and aggregation order interact in money arithmetic — round-then-aggregate ≠ aggregate-then-round, and which one is correct is a doctrine question not an implementation detail; unregistered order-dependence is a silent variance generator across reconciliation surfaces. Zero additional findings.
