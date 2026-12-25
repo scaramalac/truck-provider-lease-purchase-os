@@ -2106,3 +2106,8 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-25T05:50:49.596Z
+- WARNING: `noe` entered idle (was active), age 1h 36m, last activity 2026-12-25T04:14:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pluto` entered idle (was active), age 1h 11m, last activity 2026-12-25T04:38:58.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `security-reviewer` entered idle (was active), age 1h 11m, last activity 2026-12-25T04:38:58.000Z; assignment: Security review/verdict relay
