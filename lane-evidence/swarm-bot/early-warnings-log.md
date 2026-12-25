@@ -1917,3 +1917,27 @@
 - INFO: `qa-engineer` entered idle (was active), age 23m, last activity 2026-12-25T02:27:19.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-25T03:00:06.566Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-25T02:37:42.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-25T02:39:18.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-25T03:07:33.387Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-25T02:47:01.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 24m, last activity 2026-12-25T02:43:27.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 26m, last activity 2026-12-25T02:40:50.000Z; assignment: unknown
+
+## 2026-12-25T03:15:49.237Z
+- WARNING: `angel` entered idle (was active), age 24m, last activity 2026-12-25T02:51:44.000Z; assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-25T02:52:35.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
