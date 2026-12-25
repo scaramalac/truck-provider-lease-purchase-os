@@ -1,16 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-25T19:21:08.817Z)
+# SWARM BOT early warnings — current (2026-12-25T19:26:07.497Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **20**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **22**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T19:00:14.000Z |
-| critical | noe | dead | 13h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 13h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 13h 52m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 27h 3m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-25T19:05:53.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-25T19:05:36.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-25T19:03:16.000Z |
+| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-25T19:05:36.000Z |
+| critical | noe | dead | 13h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 13h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 13h 57m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-25T19:05:36.000Z |
+| critical | transport-primary | dead | 27h 8m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
+- **critical** f970d5f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #167 — TMS adapter contract: provenance-by-type ingestion envelopes (round-5)
+- **critical** ddaae19 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #168 — ingestion receipt ledger: control-total refusal, idempotent re-import, append-only receipts (round-5)
 - **critical** 4eb4998 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **warning** db92232 touched validation-surface-touch during active freeze without detected ratification: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** f3f0b27 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent

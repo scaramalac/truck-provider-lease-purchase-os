@@ -2936,3 +2936,11 @@
 ## 2026-12-25T19:21:08.817Z
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T19:00:14.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-25T19:26:07.497Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-25T19:05:53.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-25T19:05:36.000Z; assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-25T19:03:16.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-25T19:05:36.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-25T19:05:36.000Z; assignment: Traceability union repair plus architecture current-state documentation
