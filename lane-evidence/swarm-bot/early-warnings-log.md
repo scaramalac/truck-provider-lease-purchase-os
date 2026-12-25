@@ -2243,3 +2243,9 @@
 - CRITICAL: `pluto` entered dead (was idle), age 2h 21m, last activity 2026-12-25T05:28:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h 21m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T07:29:23.000Z; assignment: unknown
+
+## 2026-12-25T07:54:54.419Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T07:34:22.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-25T07:34:24.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-25T07:31:10.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
