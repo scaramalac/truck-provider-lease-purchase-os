@@ -2231,3 +2231,9 @@
 
 ## 2026-12-25T07:39:22.091Z
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T07:17:40.000Z; assignment: unknown
+
+## 2026-12-25T07:44:32.613Z
+- WARNING: `noe` entered idle (was dead), age 1h 18m, last activity 2026-12-25T06:26:21.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pluto` entered idle (was dead), age 1h 18m, last activity 2026-12-25T06:26:21.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `security-reviewer` entered idle (was dead), age 1h 18m, last activity 2026-12-25T06:26:21.000Z; assignment: Security review/verdict relay
