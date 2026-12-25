@@ -477,3 +477,16 @@ verification and a distinct louder verdict); dry-run bytes are the locally
 validatable harness; never-executable-without-provisioning honestly registered.
 Nineteenth merge of the wave. Round-3 scoreboard: 1 of 5 merged, 2 validating
 (164), 1 in lane repair (162), 1 in build (PAPER-5).
+
+## 2026-12-25 ~07:55 PT — PR164 merged — round-3 PAPER-2 (environment-scoped naming)
+
+Full gate cleared at exact head f0ec614cd: validate + docker-build + terraform-validate
+green — terraform-validate green under the strengthened post-transit gate, exactly
+the surface that failed the fleet two days ago now firing correctly on the first
+terraform-touching PR since. Byte-verification pre-registered: all resource names
+derive from the environment-infused name_prefix (lpos-production/lpos-staging) —
+correct-by-construction singleton uniqueness; secrets paths carry
+name_prefix/environment/ layering; negative-fixture nonconforming root present
+(machine-asserted witness, not just positive shape); all .tf files valid UTF-8
+(scanned per strengthened criteria). Twentieth merge of the wave.
+Round-3 scoreboard: 2 of 5 merged.

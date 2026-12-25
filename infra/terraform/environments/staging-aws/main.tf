@@ -117,6 +117,7 @@ module "monitoring" {
 module "budgets" {
   source      = "../../modules/aws-budgets"
   name_prefix = local.name_prefix
+  environment = local.environment
   alert_email = var.alert_email
 }
 

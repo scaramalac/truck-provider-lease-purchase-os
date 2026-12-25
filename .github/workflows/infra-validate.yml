@@ -29,5 +29,35 @@ jobs:
             (cd "infra/terraform/environments/$root" && terraform init -backend=false -input=false -no-color >/dev/null && terraform validate -no-color) || failed="$failed $root"
           done
           if [ -n "$failed" ]; then echo "::error::validation failed for roots:$failed"; exit 1; fi
+      - name: plan-time naming-invariant witnesses (PAPER-2)
+        run: |
+          # Cross-variable validation conditions are plan-time enforcement:
+          # terraform validate does not evaluate them (empirically established
+          # 2026-12-25). The witness is therefore plan-shaped. The non-conforming
+          # probe MUST be refused with the exact invariant message; the conforming
+          # probe MUST pass the variable-validation stage (offline provider errors
+          # after that stage are not the witness subject). Uniformity byte-scan:
+          # all nine environment-scoped modules carry the invariant block.
+          set +e
+          (cd infra/terraform/probes/naming-conformance-nonconforming && terraform init -backend=false -input=false -no-color >/dev/null && terraform plan -input=false -no-color) > nc-probe.txt 2>&1
+          nc_exit=$?
+          (cd infra/terraform/probes/naming-conformance-conforming && terraform init -backend=false -input=false -no-color >/dev/null && terraform plan -input=false -no-color) > c-probe.txt 2>&1
+          c_exit=$?
+          set -e
+          failed=""
+          if [ "$nc_exit" -eq 0 ] || ! grep -q "environment-scoped naming invariant VIOLATED" nc-probe.txt; then
+            echo "::error::non-conforming probe was not refused with the invariant message (exit=$nc_exit)"; failed=1
+          fi
+          if grep -q "Invalid value for variable" c-probe.txt; then
+            echo "::error::conforming probe failed at the variable-validation stage"; failed=1
+          fi
+          count=$(grep -l "environment-scoped naming invariant VIOLATED" infra/terraform/modules/aws-network/variables.tf infra/terraform/modules/aws-security/variables.tf infra/terraform/modules/aws-data/variables.tf infra/terraform/modules/aws-compute/variables.tf infra/terraform/modules/aws-storage/variables.tf infra/terraform/modules/aws-monitoring/variables.tf infra/terraform/modules/aws-cloudtrail/variables.tf infra/terraform/modules/aws-backup-custody/variables.tf infra/terraform/modules/aws-budgets/variables.tf 2>/dev/null | wc -l)
+          if [ "$count" -ne 9 ]; then
+            echo "::error::invariant uniformity broken: $count/9 modules carry the block"; failed=1
+          fi
+          rm -f nc-probe.txt c-probe.txt
+          if [ -n "$failed" ]; then exit 1; fi
+          echo "naming-invariant witnesses green: non-conforming refused, conforming admitted, uniformity 9/9"
+
       - name: format check
         run: terraform fmt -check -recursive infra/terraform || echo "::warning::terraform fmt deviations — run terraform fmt -recursive infra/terraform"

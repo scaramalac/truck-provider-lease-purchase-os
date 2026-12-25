@@ -466,3 +466,4 @@
 - 14:04Z quiet convergent — terraform validate green at canon head, PR160/161 discharge no portal regression, backup-custody two-sided closure. No metric routing. Lane idle-correct.
 - 14:27Z round-2 fully covered — PR157 discharge no portal regression, round-3 pickup confirmed, cert FINAL 60.5h. No metric routing. Lane idle-correct.
 - 14:51Z round-3 instant pickup — PAPER-5/27/9 in motion, coordination compression measured, cert FINAL 61.0h. No metric routing. Lane idle-correct.
+- 15:16Z PR163 MERGED — round-3 first fruit (deployment act integration law), merge wave inbound, launderable-attestation genus measured. No metric routing. Lane idle-correct.
