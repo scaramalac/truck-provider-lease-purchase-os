@@ -332,3 +332,14 @@ Round-2 scoreboard: 4 of 6 assignments discharged (155, 156, 158, 159). Remainin
 PR157 migration-currency witness (lane repair cycle — docker-build red at head) and
 PR160 staging access/noindex (validate failure — lane owns diagnosis; independent adversarial
 matrix passes but CI-at-exact-head controls).
+
+## 2026-12-25 ~06:30 PT — PR157 repair cycle: byte-verification PASS at head e195230e5 (pre-validate)
+
+docker-build repaired green at the new head. Byte-verification of the payload:
+exact-match semantics implemented via the EXISTING compareMigrationManifestEntries
+primitive (no duplicate comparison ledger — CO21-A conformant); all three drift
+species fail-closed (database-behind, database-ahead/divergent, hash-mismatch);
+startup witness wired in instrumentation.ts failing closed before service
+registration, including no-credential scan failure never silent; cryptographic
+signing honestly registered as provisioning-gated residue, not pretended. Gate
+now pends validate green at exact head.
