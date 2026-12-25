@@ -18,7 +18,7 @@ provider "aws" {
 
 module "network" {
   source      = "../../modules/aws-network"
-  name_prefix = "validate"
+  name_prefix = "validation"
   environment = "validation"
   vpc_cidr    = "10.20.0.0/16"
   azs         = ["us-east-1a", "us-east-1b"]
@@ -26,13 +26,13 @@ module "network" {
 
 module "security" {
   source      = "../../modules/aws-security"
-  name_prefix = "validate"
+  name_prefix = "validation"
   environment = "validation"
 }
 
 module "data" {
   source          = "../../modules/aws-data"
-  name_prefix     = "validate"
+  name_prefix     = "validation"
   environment     = "validation"
   data_subnet_ids = module.network.data_subnet_ids
   db_sg_id        = module.network.db_sg_id
@@ -42,7 +42,7 @@ module "data" {
 
 module "compute" {
   source               = "../../modules/aws-compute"
-  name_prefix          = "validate"
+  name_prefix          = "validation"
   environment          = "validation"
   vpc_id               = module.network.vpc_id
   public_subnet_ids    = module.network.public_subnet_ids
@@ -78,7 +78,7 @@ module "compute" {
 
 module "storage" {
   source                = "../../modules/aws-storage"
-  name_prefix           = "validate"
+  name_prefix           = "validation"
   environment           = "validation"
   documents_kms_key_arn = module.security.documents_key_arn
   tfstate_kms_key_arn   = module.security.tfstate_key_arn
@@ -86,7 +86,7 @@ module "storage" {
 
 module "monitoring" {
   source           = "../../modules/aws-monitoring"
-  name_prefix      = "validate"
+  name_prefix      = "validation"
   environment      = "validation"
   alert_email      = "validation@example.invalid"
   ecs_cluster_name = module.compute.ecs_cluster_name
@@ -99,12 +99,12 @@ module "monitoring" {
 # Backup-custody separation validation instance (round-2 assignment 4): synthetic
 # custody-plane values prove the module shape validates, and the check block
 # machine-asserts every custody invariant readable in the outputs. The variable
-# validations inside the module make false inputs impossible � the check is the
+# validations inside the module make false inputs impossible — the check is the
 # second, independent layer: tampering with the wiring rather than the inputs
 # surfaces here.
 module "backup_custody" {
   source                       = "../../modules/aws-backup-custody"
-  name_prefix                  = "validate"
+  name_prefix                  = "validation"
   environment                  = "validation"
   primary_region               = "us-east-1"
   custody_region               = "us-west-2"
@@ -142,7 +142,8 @@ check "custody_separation_invariants" {
 
 module "budgets" {
   source      = "../../modules/aws-budgets"
-  name_prefix = "validate"
+  name_prefix = "validation"
+  environment = "validation"
   alert_email = "validation@example.invalid"
 }
 
@@ -150,7 +151,7 @@ module "bootstrap" {
   source = "../../modules/aws-bootstrap"
   # SF-1 repair: bootstrap is account-singleton infrastructure applied exactly once with
   # the default prefix — it is never instantiated per-environment. validating it with the
-  # contract-only "validate" prefix verified a composition that can never exist: deploy-role
+  # contract-only harness prefix verified a composition that can never exist: deploy-role
   # patterns expanded to validate-production-cluster, matching nothing real, and the
   # verification bound to patterns rather than instances. the truthful validation uses the
   # real singleton prefix so the enumerated patterns (lpos-production-cluster,
@@ -161,7 +162,7 @@ module "bootstrap" {
 
 module "cloudtrail" {
   source                = "../../modules/aws-cloudtrail"
-  name_prefix           = "validate"
+  name_prefix           = "validation"
   environment           = "validation"
   kms_key_arns_to_watch = values(module.security.kms_key_arns)
   documents_bucket_arn  = module.storage.documents_bucket_arn
