@@ -2408,3 +2408,6 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-25T10:26:45.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-25T10:26:32.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T10:26:58.000Z; assignment: unknown
+
+## 2026-12-25T10:47:51.467Z
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-25T10:27:35.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
