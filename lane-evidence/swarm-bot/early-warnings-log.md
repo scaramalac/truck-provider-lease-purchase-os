@@ -2411,3 +2411,12 @@
 
 ## 2026-12-25T10:47:51.467Z
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-25T10:27:35.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-25T11:26:56.897Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T11:06:20.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-25T11:06:33.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- CRITICAL: `cto` entered dead (was idle), age 2h 3m, last activity 2026-12-25T09:23:40.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
