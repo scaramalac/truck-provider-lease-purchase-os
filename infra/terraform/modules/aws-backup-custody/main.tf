@@ -27,6 +27,12 @@ terraform {
 # AWS Backup vault in the custody plane — the independent-custody container.
 # aws_backup_vault supports vault lock in apply-time configuration; lock
 # enablement is provisioning-gated but expressed in the design doc.
+resource "aws_backup_vault" "primary_operational" {
+  name        = "${var.name_prefix}-${var.environment}-operational-vault"
+  kms_key_arn = var.primary_data_kms_key_arn
+  tags        = merge(var.labels, { Name = "${var.name_prefix}-operational-vault" })
+}
+
 resource "aws_backup_vault" "custody" {
   name        = "${var.name_prefix}-${var.environment}-custody-vault"
   kms_key_arn = var.custody_vault_kms_key_arn
@@ -42,7 +48,7 @@ resource "aws_backup_plan" "custody" {
   # recovery-point layer with copy into the custody vault.
   rule {
     rule_name         = "monthly-recovery-points"
-    target_vault_name = aws_backup_vault.custody.name
+    target_vault_name = aws_backup_vault.primary_operational.name
     schedule          = "cron(0 5 1 * ? *)" # monthly, first day, 05:00 UTC
 
     lifecycle {
