@@ -2879,3 +2879,9 @@
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-25T18:13:32.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-25T18:14:06.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-25T18:41:21.378Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
