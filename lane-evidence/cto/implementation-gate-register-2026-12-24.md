@@ -415,3 +415,29 @@ for terraform content, docker-build where the artifact build is affected. A
 diff touching infra/terraform/** with infra-validate red or absent at exact head
 is an automatic HOLD. This is additive to the interface-arity and UTF-8 checks
 already registered.
+
+## 2026-12-25 ~07:50 PT — PR161 merged (5d659a00d2) — defect-transit repair, red-baseline window CLOSED
+
+Full gate cleared at exact head a172ad161: all five checks green (validate,
+docker-build, terraform-validate, scan, changes) — including terraform-validate,
+the surface whose absence from the gate caused the transit. Byte-verification
+registered pre-merge (strict strengthening: non-launderable cross-variable
+invariants); ariel closure-verified byte-exact independently; merge-tree clean.
+Red-baseline exposure window aec2b914e4..5d659a00d2 ≈ 50 minutes, closed by the
+repair merge exactly as registered. Sixteenth merge of the wave.
+
+## 2026-12-25 ~07:52 PT — PR160 merged (a45296eb71) — round-2 reallocated assignment 2 (staging access/noindex)
+
+Full gate cleared at exact head 49dec6273: validate + docker-build + scan +
+changes all green. Byte-verification: fail-closed deny-by-default — empty/absent
+allowlist denies everything except the content-free health probe; activation is
+APP_ENV=staging itself with NO separate opt-out enable flag (exactly the correct
+shape — an opt-out variable is how staging becomes public accidentally); open
+staging requires the overt greppable 0.0.0.0/0 wildcard decision; noindex header
+noindex/nofollow/noarchive/nosnippet on every staging response; honest residual
+registered (edge restriction provisioning-gated, app layer does not depend on or
+trust it). Seventeenth merge of the wave.
+
+Round-2 scoreboard: 5 of 6 assignments discharged (155, 156, 158, 159+161, 160).
+Remaining: PR157 migration-currency witness — validate in progress at repaired
+head e195230e5.
