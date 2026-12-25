@@ -1768,3 +1768,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Instrum
 ## 2026-12-25T21:55:05Z — post-terminal watch 220: QA century, ground-truth anchoring
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **two hundred twenty consecutive verified watch cycles**. QA cycle-100 CENTURY — one hundred consecutive monitoring cycles, the longest-running continuous verification lane. PR170 closure PASS — repair exceeds spec with ground-truth anchoring implemented, fabrication ceiling registered at both artifact levels; fabrication genus now universal doctrine. Umbrella-scan ENOBUFS registered structural. Cert FINAL 67.9h computed. Drift-watch c413 zero repairs. PAT delta 443 conformant.
+
+## 2026-12-25T22:25:57Z — post-terminal watch 221: ADJ-7 canonical aggregation-order doctrine
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ADJ-7 canonical aggregation-order doctrine issued — rounding + aggregation-order de-facto doctrine byte-evidence, decision-ready disposition input; the blind-recompute rounding gap finding now canonized into doctrine, completing the detection-to-doctrine arc. PR170 rc-audit HOLD sustained PR-specific — the gates discriminating correctly between PR-specific regression and baseline. Cert 68.4h computed. Drift-watch c414 zero repairs. PAT delta 444 conformant.
