@@ -2331,3 +2331,7 @@
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-25T08:47:18.000Z; assignment: CI-truth corroboration
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T09:12:30.582Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T08:50:32.000Z; assignment: unknown
