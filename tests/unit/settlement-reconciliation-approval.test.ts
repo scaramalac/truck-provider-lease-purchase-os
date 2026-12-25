@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { randomUUID } from 'node:crypto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { migrationOwnerDbClient } from '@/scripts/fixture-db';
+import { migrationFixtureDb, migrationOwnerDbClient } from '@/scripts/fixture-db';
 import { approveReconciliationExceptionAction, approveSettlementAction } from '@/lib/actions/settlements';
 import { firstOrganization, firstUser, suffix } from './helpers';
 
@@ -39,6 +39,14 @@ function mockManagementContext(organizationId: string, userId: string) {
 async function createFixture(tag: string, reconciliationStatus: 'open' | 'exception' | 'matched') {
   const organizationId = await firstOrganization();
   const actorUserId = await firstUser();
+  // P1-SEC-1 cascade: arrangement on the migration-owner fixture lane — runtime lanes
+  // hold no evidence-insert authority post-repair.
+  const seedStepUp = migrationFixtureDb(async (fdb) => {
+    for (const actionClass of ['financial_approval', 'legal_execution', 'administrative_configuration']) {
+      await fdb.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, actorUserId, actionClass, 'totp']);
+    }
+  });
+  await seedStepUp;
   return systemDb(async (db) => {
     const contractor = await db.query<{ id: string }>(
       `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,

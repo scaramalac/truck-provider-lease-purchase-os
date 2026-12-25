@@ -289,6 +289,35 @@ export async function createPurchaseScheduleAction(formData: FormData) {
     if (parsed.inHouseFinancing && !equipmentGroup.rows[0]) throw new Error('Equipment Group LLC legal entity is required for in-house financing');
     if (parsed.inHouseFinancing && !parsed.equipmentAcquisitionRecordId) throw new Error('documented equipment acquisition record is required for in-house financing');
     if (parsed.inHouseFinancing && ![52, 78, 104, 130, 156].includes(parsed.termWeeks)) throw new Error('in-house financing term must correspond to 12, 18, 24, 30, or 36 months');
+    let canonicalAcquisition: { total_landed_cost_cents: string } | undefined;
+    if (parsed.inHouseFinancing) {
+      // C2-R5: canonical program schedules derive exclusively from the evidence-bound
+      // acquisition-cost object. Management-entered financing economics (purchase option,
+      // residual, prepayment penalty, non-canonical deferral) are rejected outright, and
+      // the agreed value / payment stream must close exactly against the canonical cash
+      // price: basis = documented vehicle purchase cost + documented reconditioning cost,
+      // markup exactly 25% of basis, cash price = basis + markup, zero residual.
+      if (parsed.purchaseOptionCents !== 0) throw new Error('canonical program schedules must not carry a nonzero purchase option amount');
+      if (parsed.residualObligationCents !== 0) throw new Error('canonical program schedules must not carry a residual obligation');
+      if (parsed.deferredPaymentWeeks !== 2) throw new Error('canonical program schedules require the fixed two-week startup deferral');
+      const acquisitionRows = await db.query<{ equipment_unit_id: string | null; total_landed_cost_cents: string; auction_purchase_price_cents: string; reconditioning_repairs_cents: string; vehicle_purchase_evidence_reference: string | null; vehicle_evidence_date: string | null; reconditioning_evidence_reference: string | null; reconditioning_evidence_date: string | null }>(
+        `select equipment_unit_id,total_landed_cost_cents::text,auction_purchase_price_cents::text,reconditioning_repairs_cents::text,vehicle_purchase_evidence_reference,vehicle_purchase_evidence_date::text vehicle_evidence_date,reconditioning_evidence_reference,reconditioning_evidence_date::text from equipment_acquisition_records where organization_id=$1 and id=$2`,
+        [context.organizationId, parsed.equipmentAcquisitionRecordId]
+      );
+      const acquisition = acquisitionRows.rows[0];
+      if (!acquisition) throw new Error('equipment acquisition record not found in organization');
+      if (acquisition.equipment_unit_id !== parsed.equipmentUnitId) throw new Error('acquisition record does not evidence the same equipment unit as the schedule');
+      if (!acquisition.vehicle_purchase_evidence_reference || !acquisition.vehicle_evidence_date) throw new Error('canonical program schedules require documented vehicle purchase cost evidence retained in the transaction file');
+      const documentedPurchaseCostCents = Number(acquisition.auction_purchase_price_cents);
+      const documentedReconditioningCostCents = Number(acquisition.reconditioning_repairs_cents);
+      if (documentedReconditioningCostCents > 0 && (!acquisition.reconditioning_evidence_reference || !acquisition.reconditioning_evidence_date)) throw new Error('documented reconditioning cost requires reconditioning evidence retained in the transaction file');
+      const acquisitionCostBasisCents = documentedPurchaseCostCents + documentedReconditioningCostCents;
+      if (acquisitionCostBasisCents % 4 !== 0) throw new Error('canonical acquisition-cost basis must be exactly divisible by four for the exact 25 percent markup');
+      const canonicalCashPriceCents = acquisitionCostBasisCents + acquisitionCostBasisCents / 4;
+      if (parsed.agreedEquipmentValueCents !== canonicalCashPriceCents) throw new Error('agreed equipment value must exactly equal the canonical cash price derived from the evidence-bound acquisition-cost basis');
+      if (parsed.initialPaymentCents + parsed.weeklyPaymentCents * parsed.termWeeks !== parsed.agreedEquipmentValueCents) throw new Error('initial payment plus the full payment stream must exactly equal the canonical cash price with zero residual');
+      canonicalAcquisition = { total_landed_cost_cents: acquisition.total_landed_cost_cents };
+    }
     const schedule = await db.query<{ id: string }>(
       `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing)
        values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,0,'draft',$12,'counsel_review_required',$13,$13,'blocked_legal_review',$14,$15,$16,'counsel_review_required',true,true,$17) returning id`,
@@ -296,10 +325,8 @@ export async function createPurchaseScheduleAction(formData: FormData) {
     );
     const scheduleId = schedule.rows[0]!.id;
     if (parsed.inHouseFinancing) {
-      const acquisition = await db.query<{ total_landed_cost_cents: string }>(`select total_landed_cost_cents::text from equipment_acquisition_records where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentAcquisitionRecordId]);
       const contract = await db.query<{ contractor_id: string }>(`select contractor_id from contract_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.contractInstanceId]);
-      if (!acquisition.rows[0]) throw new Error('equipment acquisition record not found in organization');
-      await postEquipmentFinancingOriginationJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, sessionTokenHash, entryDate: new Date().toISOString().slice(0, 10), purchaseScheduleId: scheduleId, contractorId: contract.rows[0]?.contractor_id ?? null, salePriceCents: parsed.agreedEquipmentValueCents, initialPaymentCents: parsed.initialPaymentCents, landedCostCents: Number(acquisition.rows[0]!.total_landed_cost_cents) });
+      await postEquipmentFinancingOriginationJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, sessionTokenHash, entryDate: new Date().toISOString().slice(0, 10), purchaseScheduleId: scheduleId, contractorId: contract.rows[0]?.contractor_id ?? null, salePriceCents: parsed.agreedEquipmentValueCents, initialPaymentCents: parsed.initialPaymentCents, landedCostCents: Number(canonicalAcquisition!.total_landed_cost_cents) });
     }
     const allocation = allocateLevelPayment(parsed);
     for (const row of allocation) {
