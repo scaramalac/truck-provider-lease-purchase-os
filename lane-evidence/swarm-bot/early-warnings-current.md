@@ -1,18 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-25T08:15:43.006Z)
+# SWARM BOT early warnings — current (2026-12-25T11:46:04.078Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-25T07:54:23.000Z |
-| critical | noe | dead | 2h 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 2h 47m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T07:54:28.000Z |
-| critical | security-reviewer | dead | 2h 47m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-25T07:54:41.000Z |
-| critical | transport-primary | dead | 15h 52m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-25T11:26:00.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-25T11:26:02.000Z |
+| critical | noe | dead | 6h 17m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 6h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 6h 17m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 19h 22m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
+- **critical** 6d24c9a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #156 from scaramalac/data-analyst/observability-producers-v1
+- **critical** 9a82205 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** 0f7f674 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** f783480 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 2fb5a68 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** ca75d5f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
@@ -25,5 +27,3 @@ Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **14**.
 - **critical** 034f9cd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** ba07ad2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 6d6c74f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into rt-verify
-- **critical** 6345ed7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
-- **warning** 6bae276 touched validation-surface-touch during active freeze without detected ratification: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work

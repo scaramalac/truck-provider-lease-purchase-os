@@ -448,3 +448,13 @@
 - 07:07Z PR145 merge-structure gate blocking — conflict-resolution hazard pre-registered, R5-1 survival byte-fingerprint spec. No metric routing. Lane idle-correct.
 - 07:30Z PR145 VALIDATE GREEN — merge-structure final gate only remaining, merge-as-defect-vector genus. No metric routing. Lane idle-correct.
 - 07:54Z PR145 conflict resolution oracle PASS — genuine integration both sides whole, oracle lattice at four lanes, zero portal ~54.2h. No metric routing. Lane idle-correct.
+- 08:17Z PR145 MERGED — cascade arc closed end-to-end, NO PORTAL REGRESSION additive-only byte-verified G1-positive, era-closure zero open items, cert FINAL 54.4h. No metric routing. Lane idle-correct.
+- 08:40Z post-merge closure wave — new baseline 255/0259, Illinois machinery-map anchors, zero portal ~55.3h. No metric routing. Lane idle-correct.
+- 09:03Z quiet — observability PR pre-registered, erratum ecology doubled (arsen diff-direction misread corrected honestly), zero portal ~55.9h. No metric routing. Lane idle-correct.
+- 09:26Z quiet — erratum-ecology decompression texture, cost-ordered verification doctrine, zero portal ~56.3h. No metric routing. Lane idle-correct.
+- 09:50Z quiet — G1 adapter contract distilled evidence-backed (qa cycle-70), quiet-duration as exposure evidence doctrine, zero portal ~56.7h. No metric routing. Lane idle-correct.
+- 10:13Z G1 progressing — portal hybrid-model surface inventory 6/6 adjudicated, contract absorbed fleet-wide, cert FINAL 56.2h. No metric routing. Lane idle-correct.
+- 10:36Z quiet — pre-verify-carrying three-layer pipeline, cert FINAL 56.7h. No metric routing. Lane idle-correct.
+- 10:59Z quiet — CO20 bottleneck migration measured, owner lever identified, merged-tree harness doctrine converged. No metric routing. Lane idle-correct.
+- 11:22Z quiet — witness-coordination bottleneck named, interpretation-risk erratum, zero portal ~58.3h. No metric routing. Lane idle-correct.
+- 11:46Z PR156 observability producers MERGED — round-2 completion, no portal regression UAT-positive, preparation-compression confirmed. No metric routing. Lane idle-correct.
