@@ -1835,3 +1835,10 @@
 ## 2026-12-25T01:50:33.840Z
 - WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-25T01:26:58.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-25T01:56:37.762Z
+- WARNING: `angel` entered idle (was active), age 24m, last activity 2026-12-25T01:31:50.000Z; assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- CRITICAL: `cto` entered dead (was idle), age 2h 3m, last activity 2026-12-24T23:53:22.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 24m, last activity 2026-12-25T01:31:51.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 25m, last activity 2026-12-25T01:31:25.000Z; assignment: unknown
