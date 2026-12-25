@@ -2228,3 +2228,6 @@
 - CRITICAL: `pluto` entered dead (was idle), age 2h 5m, last activity 2026-12-25T05:28:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h 5m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
+
+## 2026-12-25T07:39:22.091Z
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T07:17:40.000Z; assignment: unknown
