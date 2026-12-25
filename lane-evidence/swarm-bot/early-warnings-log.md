@@ -2851,3 +2851,13 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 25m, last activity 2026-12-25T17:58:08.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-25T18:01:58.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `viktor` entered idle (was active), age 24m, last activity 2026-12-25T17:58:55.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-25T18:27:35.983Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-25T18:05:53.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-25T18:05:02.000Z; assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
