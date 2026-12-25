@@ -157,11 +157,15 @@ test('synthetic signing wizard completes contractor signature and carrier counte
   await signIn(contractorPage, contractorEmail, /portal/);
   await contractorPage.goto('/portal/agreements');
   if (await contractorPage.getByRole('heading', { name: 'Electronic signature consent' }).isVisible().catch(() => false)) {
-    await contractorPage.locator('input[name="typedLegalName"]').fill('Synthetic Contractor Signer');
-    await contractorPage.locator('input[name="electronicConsent"]').check();
-    await contractorPage.locator('input[name="signatureIntent"]').check();
-    await contractorPage.locator('input[name="identityAssertion"]').check();
-    await contractorPage.getByRole('button', { name: 'Record consent' }).click();
+    // Scope to the consent form explicitly: the page intentionally co-renders per-package
+    // signing forms (each with its own typedLegalName/signatureIntent inputs) alongside the
+    // consent gate — unscoped page-level selectors are ambiguous by design.
+    const consentForm = contractorPage.locator('form:has(input[name="electronicConsent"])');
+    await consentForm.locator('input[name="typedLegalName"]').fill('Synthetic Contractor Signer');
+    await consentForm.locator('input[name="electronicConsent"]').check();
+    await consentForm.locator('input[name="signatureIntent"]').check();
+    await consentForm.locator('input[name="identityAssertion"]').check();
+    await consentForm.getByRole('button', { name: 'Record consent' }).click();
     await expect(contractorPage).toHaveURL(/\/portal\/agreements/);
   }
 
@@ -261,11 +265,15 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
   await signIn(contractorPage, contractorEmail, /portal/);
   await contractorPage.goto('/portal/agreements');
   if (await contractorPage.getByRole('heading', { name: 'Electronic signature consent' }).isVisible().catch(() => false)) {
-    await contractorPage.locator('input[name="typedLegalName"]').fill('Synthetic Contractor Signer');
-    await contractorPage.locator('input[name="electronicConsent"]').check();
-    await contractorPage.locator('input[name="signatureIntent"]').check();
-    await contractorPage.locator('input[name="identityAssertion"]').check();
-    await contractorPage.getByRole('button', { name: 'Record consent' }).click();
+    // Scope to the consent form explicitly: the page intentionally co-renders per-package
+    // signing forms (each with its own typedLegalName/signatureIntent inputs) alongside the
+    // consent gate — unscoped page-level selectors are ambiguous by design.
+    const consentForm = contractorPage.locator('form:has(input[name="electronicConsent"])');
+    await consentForm.locator('input[name="typedLegalName"]').fill('Synthetic Contractor Signer');
+    await consentForm.locator('input[name="electronicConsent"]').check();
+    await consentForm.locator('input[name="signatureIntent"]').check();
+    await consentForm.locator('input[name="identityAssertion"]').check();
+    await consentForm.getByRole('button', { name: 'Record consent' }).click();
   }
   const managementContext = await browser.newContext();
   const managementPage = await managementContext.newPage();

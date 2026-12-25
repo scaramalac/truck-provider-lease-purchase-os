@@ -129,8 +129,10 @@ test('agreements completion progress counts executed optional documents in neith
       [organizationId, fixture.workflow_instance_id]
     );
     const targetId = target.rows[0]!.id;
-    const submitter = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
-    const reviewerId = submitter.rows[0]!.id;
+    // Separation-of-duties arrangement: verification requires an independent reviewer —
+    // the submitter and reviewer must be distinct users (enforcement correct; arrange both).
+    const submitter = await db.query<{ id: string }>(`select id from users order by created_at limit 2`);
+    const reviewerId = submitter.rows[1]!.id;
     await db.query(
       `insert into manual_execution_records(organization_id,workflow_instance_id,required_document_instance_id,execution_method,submitted_by_user_id,verification_status,reviewer_user_id,verified_at,verification_notes,evidence)
        values($1,$2,$3,'wet_signature',$4,'verified',$5,now(),'synthetic e2e arrangement verification','{}'::jsonb)`,
