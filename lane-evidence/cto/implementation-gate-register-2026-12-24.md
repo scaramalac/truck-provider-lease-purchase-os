@@ -244,3 +244,9 @@ Remaining open: PR145 compliance payload (fixture modernization cascade — the 
 ## PR145 progress observation (2026-12-24 ~18:25 PT)
 
 Head c9e9bf28d: validate failure narrowed from the 23-failure SEC-3 cascade to **3 e2e failures** — contractor-portal agreement percent-overflow, legal-documents package-archive, legal-signing synthetic signature flow. The fixture modernization has substantially cleared; remaining failures are e2e-surface and lane-owned. docker-build green. Merge protocol stays armed; adjudication on green at exact head.
+
+---
+
+## PR145 residual anatomy (2026-12-24 ~20:35 PT, machine-verified from validate job 159866004093 logs at head ed62bdede)
+
+Gate-C scan now passes (failures=0) — the repair-residue registration fold worked. Remaining validate red composes as: **2 e2e failures** (portal agreement percent-overflow + one sibling; down from 3) and the RC-audit's single failure is `playwright_failure_diagnostics_upload` — **derivative of the e2e failures, not an independent violation**. The viktor "invariant across two trees / not fixture-shaped" observation is consistent: the audit failure reproduces because the underlying e2e failures reproduce. Therefore the true critical path is exactly the 2 e2e failures in portal/legal flows. Required: lane diagnosis of whether these are payload-introduced product regressions or environment-sensitive harness issues — either way the repair must not weaken assertions. Merge protocol unchanged: validate green at exact head.

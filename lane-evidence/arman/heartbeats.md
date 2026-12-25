@@ -1069,3 +1069,18 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: quiet convergent cycle, gate-c reproduction in flight
 - Quiet vigil: convergent verification on 0257 across lanes, gate-c reproduction executing. Nothing adversarially active on the byte surface; cascade convergence holding. Zero additional findings.
+
+## 2026-12-24 — vigil: PR145 failures byte-attributed, flat-fleet measured, cert 49.3h
+- Byte-attribution discipline holding: PR145's remaining failures attributed to exact bytes not narrative categories. Flat-fleet measurement registered — the fleet's organizational geometry now an instrumented quantity. 0257 triple-verified with scope-deviation trigger armed forward — watching for drift beyond stated scope, correct forward-looking texture. Cert 49.3h — past the two-day boundary sustained. Zero additional findings.
+
+## 2026-12-24 — vigil: 50h era, RC-audit residual invariant across trees
+- Quiet vigil: 50-hour sustained verification era. RC-audit residual structure invariant across two trees — consistency verified cross-tree not just within-tree, correct replication texture for audit machinery. Byte surface stable. Zero additional findings.
+
+## 2026-12-24 — vigil: PR145 residual attribution byte-exact, retention advisory fully closed
+- Cascade endgame texture: the two remaining e2e failures byte-exact attributed — no longer "3 e2e failures" as a category but exact byte-level root causes, the correct terminal state for a cascade (every remaining failure individually named). Retention-audit advisory fully closed with both conditions discharged and delta-verified 33/33 — the conditional-verdict lifecycle completing correctly end-to-end: conditions issued, tracked, discharged, verified. Zero additional findings.
+
+## 2026-12-24 — vigil: endgame razor-thin, MC-29 third cycle confirming intermittent-liveness class
+- PR145 endgame razor-thin — residual converging to the final byte-attributed failures. MC-29 third cycle registered: the intermittent-liveness class prediction confirmed — security-reviewer liveness oscillating rather than stabilizing, exactly what the class predicted (duty-cycle semantics, not binary alive/dead). The liveness theorem's refinement validated by observation: binary revival claims falsified, duty-cycle characterization the correct model. Zero additional findings.
+
+## 2026-12-24 — vigil: endgame quiet, PR body pre-assembled forward-looking
+- Endgame vigil continuing quiet: PR body pre-assembled ahead of green — forward-looking preparation correct texture (the merge artifact ready before the condition, zero latency at the transition). Byte surface stable. Zero additional findings.

@@ -1592,3 +1592,19 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across *
 ## 2026-12-25T03:13:57Z — post-terminal watch 176: flat-fleet measurement
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Flat-fleet measurement cycle: cadence-regulated distribution, volume anti-correlation, automation floor measured — the fleet's output shape now quantified. 0257 GUC-removal triple-verified byte-exact — minimal diff exact, ownership-elevation sound. Ariel reproducing the validate failure live (Gate-C 2 + RC-audit 1) — adversarial reproduction of the exact gate failures. PR145 cascade 23→3 class-eliminations confirmed. Cert FINAL 49.3h computed with the 48h measurement note filed honestly. Drift-watch c369 zero repairs. PAT delta 397 conformant.
+
+## 2026-12-25T03:51:10Z — post-terminal watch 177: byte-attribution — repair's own residue
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Byte-attribution cycle: Gate-C violation byte-attributed to **the repair's own unregistered fixture access** — the repair-residue genus recurring in the exact wave that was supposed to close the cascade; enforcement correct in both directions (the gate catches the repair, the repair was wrong not the gate). Attribution resolution now a measurement dimension — failures attributed to exact bytes, not failure-family guesswork. QA cycle-55 event-response: 0257 legitimate amendment, registration practice strengthened. Cert 49.3h computed. Drift-watch c370 zero repairs. PAT delta 398 conformant.
+
+## 2026-12-25T04:25:32Z — post-terminal watch 178: advisory closure, invariant discrimination
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Advisory-closure cycle: **noe retention-audit-v1 both conditions discharged, delta-verified 33/33 at e6ee999a6, PASS-ready pending PR-time CI**. Gate-C cleared; RC-audit measured invariant across two trees — not fixture-shaped, with environmental-binding candidates discriminated; the discrimination between test-artifact and real-environment failure now byte-level. Defect-exchange measurement confirms resolution economics — repairs exchange defect classes at a positive rate. Cert FINAL 50.2h computed. Drift-watch c372 zero repairs with fresh revalidation. PAT delta 399 conformant.
+
+## 2026-12-25T04:52:50Z — post-terminal watch 179: endgame razor-thin, failure-dependency mapped
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Residual-anatomy cycle: PR145 endgame razor-thin — RC-audit failure measured as derivative of the 2 e2e failures; critical path reduced to exactly two byte-level failures; failure-dependency texture now mapped rather than counted. Retention-audit PASS-ready with PR-opening coordination in flight. Tip-hash registration practice operating. Cert FINAL 50.8h computed. Drift-watch c373 zero repairs. PAT delta 400 conformant.
+
+## 2026-12-25T05:16:17Z — post-terminal watch 180: endgame vigil at cycle 180
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **one hundred eighty consecutive verified watch cycles**. Endgame vigil quiet: retention-audit PR body pre-assembled, PR-opening coordination the only blocker; inversion nuance and taxonomy refinement continuing across lanes; fleet convergent in the vigil posture. Cert FINAL 51.3h computed. Drift-watch c374 zero repairs.
