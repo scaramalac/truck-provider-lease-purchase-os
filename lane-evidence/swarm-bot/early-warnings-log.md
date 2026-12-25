@@ -2532,3 +2532,8 @@
 ## 2026-12-25T13:11:01.670Z
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-25T12:48:51.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-25T13:16:02.128Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-25T12:55:29.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-25T12:55:25.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
