@@ -647,3 +647,14 @@ vector (inference, not verified): PR170 modifies lib/observability.ts, which the
 audit surface exercises broadly. HOLD sustained; lane owns the rc-audit repair.
 This is the channel-complementarity doctrine firing again: semantic verification
 closed its scope, CI catches the integration-surface regression.
+
+## 2026-12-25 ~14:00 PT — umbrella-scan ENOBUFS registered as structural, not product defect
+
+PR41 (integration umbrella) scan job red: spawnSync git ENOBUFS — the scan cannot
+diff the umbrella branch against main at 3400+ commits of divergence; buffer
+exhaustion in the diff enumeration itself. This is a structural property of the
+long-lived integration umbrella, not a product defect: the same scan passes on
+per-lane PRs with small diffs (PR170 scan green). No gate impact — the umbrella
+is not a merge candidate and the per-PR gates operate on per-lane diffs. The
+condition resolves when the consolidated baseline trains merge to main. Registered
+so the red-X on PR41 is not misread as canon ill-health.
