@@ -2261,3 +2261,29 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-25T07:44:37.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-25T08:10:28.767Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+
+## 2026-12-25T08:15:43.006Z
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T07:54:23.000Z; assignment: unknown
+- CRITICAL: `noe` entered dead (was active), age 2h 47m, last activity 2026-12-25T05:28:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- CRITICAL: `pluto` entered dead (was active), age 2h 47m, last activity 2026-12-25T05:28:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T07:54:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `security-reviewer` entered dead (was active), age 2h 47m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T07:54:41.000Z; assignment: unknown
+
+## 2026-12-25T08:20:52.846Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T08:26:02.812Z
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-25T08:04:09.000Z; assignment: unknown
+
+## 2026-12-25T08:31:11.803Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-25T08:11:09.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
