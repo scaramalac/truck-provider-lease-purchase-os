@@ -2434,3 +2434,10 @@
 - WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-25T11:19:49.000Z; assignment: Merge-train regression watch
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-25T11:19:39.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-25T11:17:49.000Z; assignment: unknown
+
+## 2026-12-25T11:46:04.078Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-25T11:26:00.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T11:26:02.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

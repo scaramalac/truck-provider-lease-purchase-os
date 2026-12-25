@@ -1,16 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-25T11:41:04.880Z)
+# SWARM BOT early warnings — current (2026-12-25T11:46:04.078Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-25T11:19:49.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-25T11:19:39.000Z |
-| critical | noe | dead | 6h 12m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 6h 12m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 6h 12m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| warning | space | idle | 23m | vanilla-router | — | 2026-12-25T11:17:49.000Z |
-| critical | transport-primary | dead | 19h 17m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-25T11:26:00.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-25T11:26:02.000Z |
+| critical | noe | dead | 6h 17m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 6h 17m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 6h 17m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 19h 22m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 6d24c9a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #156 from scaramalac/data-analyst/observability-producers-v1
