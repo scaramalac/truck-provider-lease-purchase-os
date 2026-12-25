@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-25T13:06:01.752Z)
+# SWARM BOT early warnings — current (2026-12-25T13:11:01.670Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **13**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-25T12:45:32.000Z |
-| critical | noe | dead | 7h 37m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 7h 37m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 7h 37m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 20h 42m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T12:48:51.000Z |
+| critical | noe | dead | 7h 42m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 7h 42m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 7h 42m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 20h 47m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
+- **critical** aec2b91 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #159 — backup-custody separation implementable design (round-2 reallocated assignment 4)
 - **critical** 5324023 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 6c5c143 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 2fb5a68 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent

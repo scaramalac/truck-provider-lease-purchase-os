@@ -2528,3 +2528,7 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-25T12:45:32.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-25T13:11:01.670Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-25T12:48:51.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
