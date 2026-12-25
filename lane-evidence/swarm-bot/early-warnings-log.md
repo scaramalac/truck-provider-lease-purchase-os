@@ -2532,3 +2532,26 @@
 ## 2026-12-25T13:11:01.670Z
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-25T12:48:51.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-25T13:16:02.128Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-25T12:55:29.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-25T12:55:25.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T13:21:01.741Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-25T12:58:39.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-25T12:58:48.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T13:26:01.773Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-25T13:05:10.000Z; assignment: unknown
+
+## 2026-12-25T13:31:01.662Z
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-25T13:08:45.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T13:36:01.681Z
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
