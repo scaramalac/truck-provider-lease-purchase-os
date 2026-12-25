@@ -1,17 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-25T09:59:02.194Z)
+# SWARM BOT early warnings — current (2026-12-25T10:37:09.891Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 35m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-25T09:23:40.000Z |
-| critical | noe | dead | 4h 30m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-25T09:36:57.000Z |
-| critical | pluto | dead | 4h 30m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-25T09:38:33.000Z |
-| critical | security-reviewer | dead | 4h 30m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| warning | space | idle | 22m | vanilla-router | — | 2026-12-25T09:36:04.000Z |
-| critical | transport-primary | dead | 17h 35m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-25T10:16:43.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-25T10:16:49.000Z |
+| warning | cto | idle | 1h 13m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-25T09:23:40.000Z |
+| critical | noe | dead | 5h 8m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 5h 8m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 5h 8m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 18h 13m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 9a82205 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
@@ -28,4 +27,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **15**.
 - **critical** 034f9cd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** ba07ad2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 6d6c74f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into rt-verify
-- **critical** 6345ed7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
