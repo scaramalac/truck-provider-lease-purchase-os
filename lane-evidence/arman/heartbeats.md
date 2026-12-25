@@ -1057,3 +1057,9 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: PR145 red-at-head confirmed honest-tracking, QA 50-cycle milestone
 - PR145 red-at-head confirmed by multiple lanes independently — the failing state tracked honestly rather than narrated away; fixture modernization working through CI cascade. Correct texture: red states reported as red, no green-wishing. QA 50-cycle milestone — sustained independent verification cadence now the era's longest continuous instrument. Cert approaching 48h — the two-day sustained-verification boundary. Zero additional findings.
+
+## 2026-12-24 — vigil: ex-ante ladder complete — monitoring now trigger-enumerated; zero portal movement ~48h
+- Ex-ante discipline completing its ladder: monitoring now trigger-ENUMERATED — not just oracles-before-bytes for repairs but enumeration-of-wake-conditions for the watch itself. Attention-as-verified-surface framing correct: what wakes a lane is itself a verification surface subject to census (the unmonitored trigger is the silent gap). Zero portal movement ~48h — the two-day boundary reached with the byte surface stable and the launch-blocking payload in final gate cascade. Zero additional findings.
+
+## 2026-12-24 — vigil: PR145 six repair waves — repair-cascade depth measured at scale; 0257 GUC-removal byte-verified
+- PR145 now at six repair waves — the repair-residue genus measured at payload scale: security repairs surfaced fixture drift, fixture modernization surfaced GUC coupling, each wave's repair surfacing the next layer. Correct reading per the termination discriminant: the cascade is converging (each wave narrower than the last, migration 0257 GUC-removal byte-verified as the latest) rather than regressing — depth chains terminating in mechanical closure. Owner-bandwidth constraint measured honestly — the fleet's throughput ultimately bounded by the human bottleneck, correct attention-economics registration. Zero additional findings.
