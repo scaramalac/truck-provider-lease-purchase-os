@@ -311,3 +311,24 @@ Round-2 reallocated assignment 3 (software-factory, picked up within one cycle o
 All three remaining reallocated assignments opened within the same hour: PR158 actor-lane credential custody (product-engineer — pickup confirmed by delivery), PR159 backup-custody separation design (software-factory), PR160 staging access/noindex (product-engineer). docker-build green at all three heads; validate in progress.
 
 PR158 byte-verification PASS (pre-CI-completion, structural): KMS-encrypted Secrets Manager shells per actor lane (management/contractor/anonymous/system) with controlled-rotation descriptions; all four DATABASE_URL_* bindings wired in both runtime secret bindings and migration-lane bindings; zero plaintext in diff. Exactly the assignment shape — shells + injection wiring only, no real credentials. Full byte-verification of 159/160 follows validate completion; gate per PR remains green-at-exact-head plus independent verification.
+
+## 2026-12-25 ~05:55 PT — PR158 merged (752bdb22a5) — round-2 reallocated assignment 1 (actor-lane credential custody)
+
+Validate green at exact head c8e9be7e9 + structural byte-verification PASS (previously
+registered: KMS-encrypted Secrets Manager shells per actor lane, all four DATABASE_URL_*
+bindings wired in both runtime secret bindings and migration-lane bindings, zero plaintext).
+Merge-tree against canon clean. Fourteenth merge of the wave.
+
+## 2026-12-25 ~05:57 PT — PR159 merged (aec2b914e4) — round-2 reallocated assignment 4 (backup-custody separation)
+
+Validate green at exact head 4b2a9a508 + structural byte-verification PASS: the deliverable
+is machine-asserted custody invariants — terraform module aws-backup-custody with variable
+validations plus validation-root check block; monthly recovery points >= 365 days in custody
+vault; S3 cross-region replication shape honestly marked as activating at provisioning
+(provisioning-gated residue, exactly as assigned). Merge-tree clean post-158. Fifteenth
+merge of the wave.
+
+Round-2 scoreboard: 4 of 6 assignments discharged (155, 156, 158, 159). Remaining in flight:
+PR157 migration-currency witness (lane repair cycle — docker-build red at head) and
+PR160 staging access/noindex (validate failure — lane owns diagnosis; independent adversarial
+matrix passes but CI-at-exact-head controls).
