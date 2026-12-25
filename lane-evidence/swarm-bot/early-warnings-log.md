@@ -2267,3 +2267,11 @@
 - RESOLVED: `noe` returned to active (was dead); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `pluto` returned to active (was dead); assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+
+## 2026-12-25T08:15:43.006Z
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-25T07:54:23.000Z; assignment: unknown
+- CRITICAL: `noe` entered dead (was active), age 2h 47m, last activity 2026-12-25T05:28:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- CRITICAL: `pluto` entered dead (was active), age 2h 47m, last activity 2026-12-25T05:28:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-25T07:54:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `security-reviewer` entered dead (was active), age 2h 47m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T07:54:41.000Z; assignment: unknown
