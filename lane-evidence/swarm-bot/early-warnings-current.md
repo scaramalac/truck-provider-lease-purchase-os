@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-25T12:41:02.893Z)
+# SWARM BOT early warnings — current (2026-12-25T12:46:02.659Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 6h 14m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-25T12:18:56.000Z |
-| critical | pluto | dead | 6h 14m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
-| critical | security-reviewer | dead | 6h 14m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
-| critical | transport-primary | dead | 20h 17m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
+| critical | noe | dead | 6h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
+| critical | pluto | dead | 6h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
+| critical | security-reviewer | dead | 6h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
+| critical | transport-primary | dead | 20h 22m | cloud/evidence-only | — | 2026-12-24T16:23:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 3fee934 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon

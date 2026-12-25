@@ -2502,3 +2502,6 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-25T12:18:56.000Z; assignment: unknown
+
+## 2026-12-25T12:46:02.659Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
