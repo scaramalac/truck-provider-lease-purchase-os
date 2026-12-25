@@ -5,6 +5,13 @@ name: deploy
 # this workflow is inert until: (1) bootstrap applied, (2) owner approves provisioning,
 # (3) the deploy role arn exists as a repo/environment secret or variable.
 # workflow_dispatch only at pilot — automatic production deploys are an owner decision.
+#
+# PAPER-9: the deployment act is byte-implemented in deploy/scripts/deploy-ecs.sh —
+# migration witness -> migration-currency gate -> digest-pinned revision ->
+# service update -> stabilization -> executable smoke -> failure classification ->
+# rollback with health verification. This workflow resolves the immutable image
+# digest and invokes that script; the ordering logic lives in the script where it
+# is dry-run validatable locally.
 
 on:
   workflow_dispatch:
@@ -21,7 +28,7 @@ permissions:
 
 env:
   AWS_REGION: us-east-1
-  # repository names are environment-scoped (PAPER-2 mechanical naming): repos are
+  # repository and service names are environment-scoped (PAPER-2 mechanical naming):
   # lpos-<environment>-app / lpos-<environment>-migration in terraform
 
 jobs:
@@ -30,6 +37,20 @@ jobs:
     environment: ${{ inputs.environment }}
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: install witness dependencies
+        run: npm ci --ignore-scripts
+
+      - name: embed migration-currency manifest at exact commit
+        run: npx tsx scripts/embed-migration-currency.ts
+        # the manifest derivation is deterministic over the migrations tree at the
+        # exact commit being deployed — the same bytes the docker build embeds.
+        # embedding here lets the deploy-time witness gate execute the exact
+        # comparison the application repeats at startup.
 
       - name: configure aws credentials via oidc
         uses: aws-actions/configure-aws-credentials@v4
@@ -47,26 +68,44 @@ jobs:
           IMAGE_TAG: ${{ github.sha }}
         run: |
           # runtime image (default target) + migration image (migration target) —
-          # D-1 repair: the migration execution path requires its image in its own
-          # immutable ecr repository; both tags are the exact commit sha.
+          # both tags are the exact commit sha; ecr immutability forbids mutable tags.
           ECR_REPOSITORY="lpos-${{ inputs.environment }}-app"
           ECR_MIGRATION_REPOSITORY="lpos-${{ inputs.environment }}-migration"
           docker build -t "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" .
           docker push "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
           docker build --target migration -t "$ECR_REGISTRY/$ECR_MIGRATION_REPOSITORY:$IMAGE_TAG" .
           docker push "$ECR_REGISTRY/$ECR_MIGRATION_REPOSITORY:$IMAGE_TAG"
-          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
-        id: build
 
-      - name: deploy to ecs — new task definition revision with exact-commit image tag
+      - name: resolve digest-pinned image reference
+        id: digest
         env:
           ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
         run: |
-          # exact-commit sha tags only — mutable tags are forbidden by ecr immutability anyway
-          echo "deployment wiring: ecs update-service with taskdef revision for tag ${{ github.sha }}"
-          echo "FULL WIRING PENDING bootstrap — service names/cluster from terraform outputs"
-          # aws ecs update-service --cluster lpos-cluster --service lpos-app --force-new-deployment
+          # the deployment act consumes digest-pinned references only — never the
+          # mutable tag, even though the tag is sha-shaped. the digest is the
+          # registry-attested immutable identity of the bytes just pushed.
+          ECR_REPOSITORY="lpos-${{ inputs.environment }}-app"
+          DIGEST=$(aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids imageTag="$IMAGE_TAG" --query 'imageDetails[0].imageDigest' --output text)
+          if [ -z "$DIGEST" ] || [ "$DIGEST" = "None" ]; then
+            echo "digest resolution failed for $ECR_REPOSITORY:$IMAGE_TAG — refusing deployment" >&2
+            exit 1
+          fi
+          echo "reference=$ECR_REGISTRY/$ECR_REPOSITORY@$DIGEST" >> "$GITHUB_OUTPUT"
+          echo "deploying immutable reference: $ECR_REGISTRY/$ECR_REPOSITORY@$DIGEST"
 
-      - name: post-deploy smoke verification
+      - name: execute the deployment act
+        env:
+          IMAGE_REFERENCE: ${{ steps.digest.outputs.reference }}
+          ENVIRONMENT_NAME: ${{ inputs.environment }}
+          # controlled-operations credential for the migration-currency witness gate.
+          # provisioning-gated residue: the secret is created by the controlled
+          # credential procedures, never in the runtime application plane. absence
+          # fails closed (witness scan failure, never silent pass).
+          DATABASE_URL_SYSTEM: ${{ secrets.DEPLOY_WITNESS_DATABASE_URL_SYSTEM }}
         run: |
-          echo "smoke checks wire after alb dns + cert exist: /api/health 200, migration version matches, no ERROR spike"
+          bash deploy/scripts/deploy-ecs.sh             "$ENVIRONMENT_NAME"             "$IMAGE_REFERENCE"             "lpos-$ENVIRONMENT_NAME-cluster"             "lpos-$ENVIRONMENT_NAME-app"             "lpos-$ENVIRONMENT_NAME-migration"             "https://${{ vars.DEPLOY_ALB_BASE_HOST }}"
+        # failure classification and rollback with health verification are
+        # internal to deploy-ecs.sh — a nonzero exit here already carries the
+        # classified verdict (stabilization/smoke failure rolled back, or manual
+        # incident posture if the rollback itself failed).
