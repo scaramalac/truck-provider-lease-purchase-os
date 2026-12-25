@@ -2307,3 +2307,11 @@
 - WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-25T08:24:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-25T08:25:33.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-25T08:25:08.000Z; assignment: unknown
+
+## 2026-12-25T08:51:54.073Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-25T08:30:54.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-25T08:30:41.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
