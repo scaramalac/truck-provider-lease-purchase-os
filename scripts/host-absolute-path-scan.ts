@@ -153,7 +153,7 @@ function main() {
     console.error(`host-absolute path scan positive controls failed:\n${controls.failures.join('\n')}`);
     process.exit(1);
   }
-  const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const files = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 }).split('\n').filter(Boolean);
   const findings = hostAbsolutePathFindingsInFiles(files);
   if (findings.length) {
     console.error(`host-absolute path scan failed:\n${findings.map((finding) => `${finding.file}:${finding.line}:${finding.column}: ${finding.kind}: ${finding.path}`).join('\n')}`);

@@ -218,7 +218,7 @@ function main() {
     console.error(`evidence-artifact size scan positive controls failed:\n${controls.failures.join('\n')}`);
     process.exit(1);
   }
-  const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const files = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 }).split('\n').filter(Boolean);
   const entries: EvidenceArtifactEntry[] = [];
   for (const file of files) {
     if (!scannedEvidencePrefixes.some((prefix) => file.startsWith(prefix))) continue;

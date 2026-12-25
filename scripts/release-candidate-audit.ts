@@ -79,7 +79,7 @@ function commandEvidence(command: string, args: string[]) {
     cwd: process.cwd(),
     encoding: 'utf8',
     timeout: 120_000,
-    maxBuffer: 1024 * 1024
+    maxBuffer: 512 * 1024 * 1024
   });
   const output = `${result.stdout ?? ''}${result.stderr ?? ''}`.trim();
   return {
