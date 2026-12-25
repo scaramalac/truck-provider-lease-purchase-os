@@ -2682,3 +2682,15 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-25T15:40:34.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-25T15:37:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-25T15:40:22.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-25T16:06:10.555Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-25T15:44:21.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
