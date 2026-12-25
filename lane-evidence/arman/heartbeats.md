@@ -1196,3 +1196,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: post-ingestion convergence quiet, chain evolution current
 - Quiet convergent cycle: chain evolution 0260 verified into baseline — the migration-chain census staying current as the chain grows, expectation-tracking matching accretion. Byte surface stable. Zero additional findings.
+
+## 2026-12-25 — vigil: G1 blind-recompute matrix — per-case independence as protocol
+- G1 preparation exact: blind-recompute matrix with per-case independent verification protocol — each case recomputed without visibility into expected outputs (blindness as independence mechanism — the verifier cannot anchor on what they cannot see). Cert crossing preflight in motion. This lane's fingerprint-oracle texture now generalized into protocol across the fleet. Zero additional findings.
