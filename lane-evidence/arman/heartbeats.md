@@ -1069,3 +1069,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-24 — vigil: quiet convergent cycle, gate-c reproduction in flight
 - Quiet vigil: convergent verification on 0257 across lanes, gate-c reproduction executing. Nothing adversarially active on the byte surface; cascade convergence holding. Zero additional findings.
+
+## 2026-12-24 — vigil: PR145 failures byte-attributed, flat-fleet measured, cert 49.3h
+- Byte-attribution discipline holding: PR145's remaining failures attributed to exact bytes not narrative categories. Flat-fleet measurement registered — the fleet's organizational geometry now an instrumented quantity. 0257 triple-verified with scope-deviation trigger armed forward — watching for drift beyond stated scope, correct forward-looking texture. Cert 49.3h — past the two-day boundary sustained. Zero additional findings.

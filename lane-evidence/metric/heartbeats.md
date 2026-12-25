@@ -436,3 +436,4 @@
 - 02:03Z quiet — ex-ante ladder complete, owner-bandwidth two-channel starvation measured, cert ~48h. No metric routing. Lane idle-correct.
 - 02:32Z quiet — PR145 cascade narrowed to 3 e2e failures (most-gated payload, six waves), owner-bandwidth bottleneck confirmed, cert 48.4h. No metric routing. Lane idle-correct.
 - 02:59Z quiet — PR145 cascade 23-to-3 class-elimination measured, 0257 GUC-removal byte-verified, cert ~49h. No metric routing. Lane idle-correct.
+- 03:30Z quiet — PR145 failures byte-attributed, flat-fleet measured, cert 49.3h. No metric routing. Lane idle-correct.
