@@ -470,3 +470,4 @@
 - 15:40Z PR162 DEFECT-FOUND — mutation-proven cross-site existential-cover vacuity in ordering pin; PR165 PAPER-7 evidence, round-3 assignments terminal. No metric routing. Lane idle-correct.
 - 16:06Z PR165 merged 3/5; PR162 principled HOLD despite green (byte-outranks-CI doctrine), vacuity repair mutation-verified both directions. No metric routing. Lane idle-correct.
 - 16:31Z PR162 MERGED — round-3 4/5 full-spectrum verification arc closed, round-4 pickup PAPER-1 tfstate plaintext elimination. No metric routing. Lane idle-correct.
+- 16:57Z quiet — report-input v1.5 delta consolidated, pins machine-backed convergent, cert 62.9h. No metric routing. Lane idle-correct.
