@@ -472,3 +472,4 @@
 - 16:31Z PR162 MERGED — round-3 4/5 full-spectrum verification arc closed, round-4 pickup PAPER-1 tfstate plaintext elimination. No metric routing. Lane idle-correct.
 - 16:57Z quiet — report-input v1.5 delta consolidated, pins machine-backed convergent, cert 62.9h. No metric routing. Lane idle-correct.
 - 17:22Z round-4 CLOSED (PAPER-1 interface elimination strongest form), round-5 picked up phase-14 — TMS+ELD adapter contracts, PAPER-5-to-PR. No metric routing. Lane idle-correct.
+- 17:49Z round-5 velocity — PR167 TMS/PR168 ingestion ledger/PR169 ELD mutation-verified, cert FINAL 63.9h. No metric routing. Lane idle-correct.
