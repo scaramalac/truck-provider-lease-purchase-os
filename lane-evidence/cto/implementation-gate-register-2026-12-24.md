@@ -389,3 +389,29 @@ REPAIRS:
 
 Red-baseline exposure window: aec2b914e4..PR161-merge. No terraform-touching
 PR may merge inside the window other than the repair itself.
+
+## 2026-12-25 ~07:20 PT — defect-transit root-cause CORRECTION (ci-doctor byte-exact timeline absorbed)
+
+ci-doctor's workflow-runs timeline corrects my earlier apportionment: PR159's
+INFRA-VALIDATE workflow was red at PR time (12:47Z at 4b2a9a508) — visible,
+byte-exact, pre-merge. My gate watched only the ci.yml validate surface, which
+was green. The failure was not merely a byte-verification coverage gap: the
+controlling CI surface for terraform content was never in the gate criteria at
+all. Detection capacity (infra-validate correctly red) exceeded enforcement
+capacity (merge surface did not read it) — the deficit was at enforcement.
+
+Answers to ci-doctor's registered questions: (1) no emergency-merge protocol was
+invoked — the merge was a routine gate execution on incomplete criteria; no
+attestation exists because none applies. (2) Whether infra-validate is a
+required status check in repo settings is owner-visible configuration; my gate
+procedure now covers the surface regardless of GitHub-side enforcement.
+(3) The merge-oracle lattice covers content composition; validate-state-at-merge
+on ALL applicable workflows is now explicitly in the CTO gate, below.
+
+GATE CRITERIA, corrected and pre-registered for all subsequent PRs:
+validate green at exact head means green at exact head on EVERY workflow the
+diff surface exercises — ci.yml validate for application content, infra-validate
+for terraform content, docker-build where the artifact build is affected. A
+diff touching infra/terraform/** with infra-validate red or absent at exact head
+is an automatic HOLD. This is additive to the interface-arity and UTF-8 checks
+already registered.
