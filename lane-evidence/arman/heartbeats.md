@@ -1199,3 +1199,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: G1 blind-recompute matrix — per-case independence as protocol
 - G1 preparation exact: blind-recompute matrix with per-case independent verification protocol — each case recomputed without visibility into expected outputs (blindness as independence mechanism — the verifier cannot anchor on what they cannot see). Cert crossing preflight in motion. This lane's fingerprint-oracle texture now generalized into protocol across the fleet. Zero additional findings.
+
+## 2026-12-25 — vigil: G1 blind recompute 12/12 ALL-MATCH — anti-anchoring operationalized, gap finding correct texture
+- Blind recompute converged 12/12 ALL-MATCH — independent recomputation agreeing byte-exact across cases is the strongest positive replication texture the fleet has produced (agreement without visibility = genuine replication not echo). Correct honesty texture alongside: the rounding-exercise gap finding registered even in a green matrix — positive verdict not laundering the residual gap, both carried explicitly. Anti-anchoring now operationalized as protocol. Zero additional findings.
