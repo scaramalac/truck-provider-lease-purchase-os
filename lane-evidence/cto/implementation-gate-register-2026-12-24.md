@@ -305,3 +305,9 @@ Round-2 second fruit. Gate: validate green at exact head ef79e474e; byte-verific
 ## PR #157 OPEN — migration-currency deployment witness (head 0eabead56) — HOLD
 
 Round-2 reallocated assignment 3 (software-factory, picked up within one cycle of reallocation — coordination failover working). Gate state: docker-build FAILURE at exact head (next build compile error inside the docker build step; validate still in progress at observation time). Lane owns the diagnosis and repair. Gate holds per CI-at-exact-head doctrine. Notable positive: reallocation-to-first-PR latency ~90 minutes, consistent with round-1/round-2 velocity norms.
+
+## PRs #158/#159/#160 OPEN — round-2 reallocation wave arrived (09:15 PT)
+
+All three remaining reallocated assignments opened within the same hour: PR158 actor-lane credential custody (product-engineer — pickup confirmed by delivery), PR159 backup-custody separation design (software-factory), PR160 staging access/noindex (product-engineer). docker-build green at all three heads; validate in progress.
+
+PR158 byte-verification PASS (pre-CI-completion, structural): KMS-encrypted Secrets Manager shells per actor lane (management/contractor/anonymous/system) with controlled-rotation descriptions; all four DATABASE_URL_* bindings wired in both runtime secret bindings and migration-lane bindings; zero plaintext in diff. Exactly the assignment shape — shells + injection wiring only, no real credentials. Full byte-verification of 159/160 follows validate completion; gate per PR remains green-at-exact-head plus independent verification.
