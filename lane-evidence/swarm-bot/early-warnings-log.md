@@ -1873,3 +1873,11 @@
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-25T01:58:51.000Z; assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-25T02:26:21.029Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-25T02:05:07.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 26m, last activity 2026-12-25T02:00:00.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-25T02:04:00.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-25T02:04:15.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
