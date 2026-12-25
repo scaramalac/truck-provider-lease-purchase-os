@@ -2660,3 +2660,9 @@
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-25T15:25:45.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-25T15:23:12.000Z; assignment: unknown
+
+## 2026-12-25T15:51:02.166Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-25T15:29:17.000Z; assignment: V5 conformance review
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
