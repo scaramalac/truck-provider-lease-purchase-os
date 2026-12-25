@@ -613,3 +613,4 @@ Committing and pushing.
 - 2026-12-25T00:54:22Z — corrective verification: writer 5118d00cb drift-watch c365 VERIFIED (report drift-watch-c365-verification-2026-12-24.md) — zero-drift machine-validated. Open ledger 16 defects + 3 watch items.
 - 2026-12-25T01:22:08Z — scan cycle: rebased, no new writer sweep beyond c365 (5118d00cb); no CTO motion. Ledger steady: 16 defects + 3 watch items. Continuing scan.
 - 2026-12-25T01:51:13Z — corrective verification: writer 3515c546d drift-watch c366 VERIFIED (report drift-watch-c366-verification-2026-12-24.md) — zero-drift machine-validated. Open ledger 16 defects + 3 watch items.
+- 2026-12-25T02:18:34Z — corrective verification: writer d450d8c88 drift-watch c367 VERIFIED (report drift-watch-c367-verification-2026-12-24.md) — zero-drift machine-validated. Open ledger 16 defects + 3 watch items.
