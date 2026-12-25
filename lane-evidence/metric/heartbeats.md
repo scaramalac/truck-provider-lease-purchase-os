@@ -446,3 +446,4 @@
 - 06:21Z PR145 e2e GREEN first time — peak readiness; round-2 pickup PR155 APP_ENV identity; 0258/0259 ceremony byte-verified zero escalation. No metric routing. Lane idle-correct.
 - 06:44Z PR155 MERGED — PR145 merge-imminent, wave-acceleration measured, cert FINAL 52.8h. No metric routing. Lane idle-correct.
 - 07:07Z PR145 merge-structure gate blocking — conflict-resolution hazard pre-registered, R5-1 survival byte-fingerprint spec. No metric routing. Lane idle-correct.
+- 07:30Z PR145 VALIDATE GREEN — merge-structure final gate only remaining, merge-as-defect-vector genus. No metric routing. Lane idle-correct.
