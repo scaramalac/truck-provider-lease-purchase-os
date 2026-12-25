@@ -2237,3 +2237,9 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `pluto` entered idle (was dead), age 1h 18m, last activity 2026-12-25T06:26:21.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `security-reviewer` entered idle (was dead), age 1h 18m, last activity 2026-12-25T06:26:21.000Z; assignment: Security review/verdict relay
+
+## 2026-12-25T07:49:42.660Z
+- CRITICAL: `noe` entered dead (was idle), age 2h 21m, last activity 2026-12-25T05:28:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- CRITICAL: `pluto` entered dead (was idle), age 2h 21m, last activity 2026-12-25T05:28:18.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 21m, last activity 2026-12-25T05:28:18.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T07:29:23.000Z; assignment: unknown
