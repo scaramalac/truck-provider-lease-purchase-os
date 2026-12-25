@@ -441,3 +441,7 @@ trust it). Seventeenth merge of the wave.
 Round-2 scoreboard: 5 of 6 assignments discharged (155, 156, 158, 159+161, 160).
 Remaining: PR157 migration-currency witness — validate in progress at repaired
 head e195230e5.
+
+Post-merge empirical confirmation: terraform validate executed directly against
+canon head post-161-merge — "Success! The configuration is valid." Red-baseline
+closure verified by execution, not inference.
