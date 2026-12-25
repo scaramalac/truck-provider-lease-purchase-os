@@ -480,3 +480,5 @@
 - 19:53Z quiet post-ingestion — contract-alignment two-plane complementarity, laggards PAPER-5+mutation-harness watched, cert FINAL 66.0h. No metric routing. Lane idle-correct.
 - 20:18Z quiet — G1 blind-recompute matrix protocol, cert-boundary preflight ex-ante framework, cert FINAL 66.5h. No metric routing. Lane idle-correct.
 - 20:42Z wave forming — reconciliation+PAPER-5 branches pre-verified paste-ready, anti-anchoring operationalized. No metric routing. Lane idle-correct.
+- 21:05Z PR171 MERGED — round-5 4/5; blind recompute 12/12 ALL-MATCH anti-anchoring operationalized; alva erratum vigil-instrument fabrication honestly corrected. No metric routing. Lane idle-correct.
+- 21:30Z quiet — fabrication-ceiling vigil fleet-wide, PR170 docs-overclaim defect, cert 67.4h. No metric routing. Lane idle-correct.

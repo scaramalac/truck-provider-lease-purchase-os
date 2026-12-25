@@ -1,18 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-25T21:01:03.013Z)
+# SWARM BOT early warnings — current (2026-12-25T21:46:45.879Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **20**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **21**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-25T20:38:23.000Z |
-| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-25T20:38:30.000Z |
-| critical | noe | dead | 15h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 15h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-25T20:39:29.000Z |
-| critical | security-reviewer | dead | 15h 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 28h 43m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | cto | idle | 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-25T21:03:40.000Z |
+| critical | noe | dead | 16h 18m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| warning | pat | idle | 23m | foremost-balance | V5 conformance review | 2026-12-25T21:23:05.000Z |
+| critical | pluto | dead | 16h 18m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 16h 18m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 29h 28m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
+- **critical** e32c1c2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #171 — ingestion reconciliation: independent control-total recomputation + divergence detection (round-5)
 - **critical** 4e85d33 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): drift-watch sweep cycle 408 — REQ-013 pin repair 403→404
 - **critical** f970d5f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #167 — TMS adapter contract: provenance-by-type ingestion envelopes (round-5)
 - **critical** ddaae19 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #168 — ingestion receipt ledger: control-total refusal, idempotent re-import, append-only receipts (round-5)
