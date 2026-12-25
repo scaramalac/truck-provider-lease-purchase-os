@@ -467,3 +467,5 @@
 - 14:27Z round-2 fully covered — PR157 discharge no portal regression, round-3 pickup confirmed, cert FINAL 60.5h. No metric routing. Lane idle-correct.
 - 14:51Z round-3 instant pickup — PAPER-5/27/9 in motion, coordination compression measured, cert FINAL 61.0h. No metric routing. Lane idle-correct.
 - 15:16Z PR163 MERGED — round-3 first fruit (deployment act integration law), merge wave inbound, launderable-attestation genus measured. No metric routing. Lane idle-correct.
+- 15:40Z PR162 DEFECT-FOUND — mutation-proven cross-site existential-cover vacuity in ordering pin; PR165 PAPER-7 evidence, round-3 assignments terminal. No metric routing. Lane idle-correct.
+- 16:06Z PR165 merged 3/5; PR162 principled HOLD despite green (byte-outranks-CI doctrine), vacuity repair mutation-verified both directions. No metric routing. Lane idle-correct.

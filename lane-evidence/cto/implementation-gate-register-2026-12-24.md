@@ -501,3 +501,22 @@ pass count suggests arrangement incompleteness or stale-canon base rather than
 a product defect in the harness bytes themselves — a canon-merge into the branch
 may be the first cheap experiment. Lane owns the diagnosis; this note only
 saves the noise-discrimination step.
+
+## 2026-12-25 ~08:20 PT — PR165 merged — round-3 PAPER-7 (build-once/digest promotion)
+
+Full gate cleared at exact head 88109274c: validate + docker-build green;
+byte-verification pre-registered (production NEVER rebuilds — promotes the
+staging-witnessed digest only, with commit-provenance binding: the promoted
+digest must have been built from the exact dispatch commit; mutable tags
+eliminated from the promotion path). Twenty-first merge of the wave.
+Round-3 scoreboard: 3 of 5 merged.
+
+## 2026-12-25 ~08:20 PT — PR162 gate HOLD despite validate green (doctrine note)
+
+Validate went green at head f85bec22e, but independent verification carries a
+mutation-PROVEN DEFECT-FOUND (cross-site existential-cover vacuity in the
+ordering pin). Gate doctrine: validate-green-at-exact-head is necessary, not
+sufficient — a live unrefuted verification defect is independently blocking.
+The repair head will invalidate this validate regardless. Registered so the
+hold is principled rather than implicit: merging now would transit a
+known-vacuous pin — the exact defect-transit pattern the gate exists to prevent.
