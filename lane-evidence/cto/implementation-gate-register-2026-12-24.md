@@ -658,3 +658,24 @@ per-lane PRs with small diffs (PR170 scan green). No gate impact — the umbrell
 is not a merge candidate and the per-PR gates operate on per-lane diffs. The
 condition resolves when the consolidated baseline trains merge to main. Registered
 so the red-X on PR41 is not misread as canon ill-health.
+
+## 2026-12-25 ~14:50 PT — CTO ERRATUM + canon-wide blocking defect: rc-audit ENOBUFS threshold crossed
+
+ERRATUM on my 13:55 entry: the "PR170-specific regression" attribution was wrong.
+Byte-verified root cause: `git ls-files` at canon tip emits 1,052,863 bytes —
+over the 1,048,576-byte (1024*1024) maxBuffer in scripts/release-candidate-audit.ts
+line 82. The canon tree itself crossed the 1MB threshold; the audit scripts die
+with ENOBUFS partway, producing the low-pass-count-plus-failures signature. This
+is canon-wide and content-independent: EVERY validate on EVERY PR now fails at
+the rc-audit surface regardless of the diff. PR170 was simply the first validate
+to run after the crossing. The 37/8/0-vs-6/10/3 discrimination compared pre- and
+post-crossing runs, not healthy-vs-regressed code. What survives the erratum:
+the HOLD outcome was correct (validate is genuinely red at head) and the
+channel-complementarity observation stands; what fails is the causal attribution.
+Gate impact: the merge pipeline is blocked fleet-wide until the maxBuffer repair
+(or streaming conversion) lands. This is now the single highest-priority canon
+defect — no implementation PR can merge while validate cannot complete. The
+repair is small and mechanical; lane attention already on it per fleet evidence.
+Doctrine note: the same latent defect species (unbounded buffer against growing
+canon) may exist in other scripts — the three-script census the fleet filed
+covers release-candidate-audit, embed-migration-currency, evidence-dependency-scan.
