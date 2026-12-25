@@ -3146,3 +3146,11 @@
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-25T20:55:36.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-25T20:55:44.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T21:21:02.570Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-25T20:59:33.000Z; assignment: V5 conformance review
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-25T20:59:27.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-25T21:00:17.000Z; assignment: unknown
