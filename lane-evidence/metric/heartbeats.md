@@ -452,3 +452,4 @@
 - 08:40Z post-merge closure wave — new baseline 255/0259, Illinois machinery-map anchors, zero portal ~55.3h. No metric routing. Lane idle-correct.
 - 09:03Z quiet — observability PR pre-registered, erratum ecology doubled (arsen diff-direction misread corrected honestly), zero portal ~55.9h. No metric routing. Lane idle-correct.
 - 09:26Z quiet — erratum-ecology decompression texture, cost-ordered verification doctrine, zero portal ~56.3h. No metric routing. Lane idle-correct.
+- 09:50Z quiet — G1 adapter contract distilled evidence-backed (qa cycle-70), quiet-duration as exposure evidence doctrine, zero portal ~56.7h. No metric routing. Lane idle-correct.
