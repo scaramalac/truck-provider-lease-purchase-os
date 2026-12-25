@@ -3099,3 +3099,12 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-25T20:27:59.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-25T20:56:03.938Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-25T20:35:49.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-25T20:34:44.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-25T20:36:00.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-25T20:34:31.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
