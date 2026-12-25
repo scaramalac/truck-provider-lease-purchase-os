@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import '../load-env-helper';
+import { arrangeStepUpEvidenceForUser } from './step-up-arrangement';
 import { systemDb } from '../../lib/db';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { encryptSecret } from '../../lib/crypto';
@@ -19,6 +20,7 @@ async function signInUser(page: import('@playwright/test').Page, ownerEmail: str
     );
     await db.query(`update users set mfa_enabled=true where email=$1`, [ownerEmail]);
   });
+  await arrangeStepUpEvidenceForUser(ownerEmail);
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(ownerEmail);
   await page.locator('input[name="password"]').fill(password);

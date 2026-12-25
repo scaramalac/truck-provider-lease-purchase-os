@@ -5,6 +5,7 @@ import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog } from '@/lib/audit';
 import { approveDatatruckImportBatch, processDatatruckImportBatch, reviewDatatruckImportBatch, uploadDatatruckCsvImport, type DatatruckUploadResult } from '@/lib/integrations/datatruck-import';
+import { PrivilegedStepUpRequiredError, requirePrivilegedStepUp } from '@/lib/step-up';
 
 export async function uploadDatatruckCsvAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
@@ -15,9 +16,10 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
   const text = await file.text();
   let result: DatatruckUploadResult;
   try {
-    result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) =>
-      uploadDatatruckCsvImport(db, { organizationId: context.organizationId, actorUserId: context.session.userId, csvText: text })
-    );
+    result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return uploadDatatruckCsvImport(db, { organizationId: context.organizationId, actorUserId: context.session.userId, csvText: text });
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Malformed CSV';
     if (message.startsWith('Missing required CSV headers: ')) redirect(`/integrations?missingHeaders=${encodeURIComponent(message.slice('Missing required CSV headers: '.length))}`);
@@ -31,27 +33,30 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
 export async function processDatatruckImportAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
   const batchId = String(formData.get('batchId') ?? '');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) =>
-    processDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId })
-  );
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+    return processDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId });
+  });
   redirect('/integrations?processed=1');
 }
 
 export async function reviewDatatruckImportAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
   const batchId = String(formData.get('batchId') ?? '');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) =>
-    reviewDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId })
-  );
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+    return reviewDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId });
+  });
   redirect('/integrations?reviewed=1');
 }
 
 export async function approveDatatruckImportAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
   const batchId = String(formData.get('batchId') ?? '');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) =>
-    approveDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId })
-  );
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+    return approveDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId });
+  });
   redirect('/integrations?approved=1');
 }
 
@@ -73,7 +78,9 @@ export async function configureIntegrationConnectionAction(formData: FormData) {
   if (/(password|secret|token|api[_-]?key)["'\s]*[:=]["'\s]*[^"'\s,}]/i.test(serialized)) redirect(`/integrations?configError=${encodeURIComponent('Configuration must not contain embedded credential values')}`);
   const registered = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string }>(`select id from integration_connections where organization_id=$1 and provider=$2 and environment='development'`, [context.organizationId, provider]));
   if (!registered.rows[0]) redirect(`/integrations?configError=${encodeURIComponent('Development integration connection is not registered')}`);
+  try {
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
     const updated = await db.query<{ id: string }>(
       `update integration_connections
           set credentials_reference=$3,configuration=$4::jsonb,status=case when $3::text is null then 'disabled' else 'configured' end,configuration_updated_by=$5,configuration_updated_at=now(),updated_at=now(),last_error=null
@@ -84,5 +91,9 @@ export async function configureIntegrationConnectionAction(formData: FormData) {
     if (!updated.rows[0]) throw new Error('Development integration connection is not registered');
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'integration.connection_configured', entityType: 'integration_connection', entityId: updated.rows[0]!.id, afterReference: { provider, credentialReferencePresent: Boolean(credentialReference), productionWritebackEnabled: false } }, db);
   });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/integrations?error=privileged-step-up-required');
+    throw error;
+  }
   redirect('/integrations?configured=1');
 }

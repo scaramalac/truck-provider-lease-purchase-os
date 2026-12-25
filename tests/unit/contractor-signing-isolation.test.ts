@@ -20,6 +20,7 @@ const triggerProtectedRegistryTables = [
   'approval_events',
   'audit_events',
   'contract_template_version_snapshots',
+  'contractor_financing_election_artifacts',
   'contractor_lifecycle_events',
   'document_scan_events',
   'electronic_consent_records',
@@ -44,10 +45,11 @@ const triggerProtectedRegistryTables = [
   'settlement_floor_deferrals',
   'signature_events',
   'signature_package_intent_records',
+  'transaction_related_party_matrix_artifacts',
   'workflow_events'
 ];
 
-const legitimateContractorInsertTables = new Set(['audit_events', 'evidence_references', 'performance_access_logs', 'purchase_payment_method_elections']);
+const legitimateContractorInsertTables = new Set(['audit_events', 'contractor_financing_election_artifacts', 'evidence_references', 'performance_access_logs', 'purchase_payment_method_elections']);
 const transitionalLegacyTriggerProtectedTables = new Set(['ancillary_service_catalog', 'ancillary_service_charge_events']);
 const noAccessTriggerProtectedTables = new Set(['purchase_payment_applications', 'settlement_tractor_payment_allocation_intents', 'signature_webhook_intake', 'signature_webhook_processing_events']);
 const expectedTriggerProtectedTables = [

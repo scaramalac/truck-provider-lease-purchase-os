@@ -5,7 +5,7 @@ import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { firstOrganization, suffix } from './helpers';
+import { firstOrganization, recordStepUpFixture, suffix } from './helpers';
 import { processEscrowRefundAction, reverseEscrowTransactionAction } from '@/lib/actions/escrow';
 
 const sessionState = vi.hoisted(() => ({ token: null as string | null }));
@@ -131,6 +131,11 @@ describe('escrow disbursement and reversal permission boundaries', () => {
       const ledgerPoster = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'ledgerpost', roleCode: 'accounting' });
       const ledgerIneligible = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'ledgerineligible', roleCode: 'executive_management' });
       const reversalDenied = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'reversaldenied', roleCode: 'executive_management' });
+      // P1-SEC-3 fixture modernization: the approver exercises validation-negative and positive
+      // gated paths, the accounting actor a positive reversal — both carry step-up evidence in
+      // arrangement. Permission-denied actors need none: requirePermission fires before the oracle.
+      await recordStepUpFixture(db, fixture.organizationId, disbursementApprover.userId, ['financial_approval']);
+      await recordStepUpFixture(db, fixture.organizationId, accountingActor.userId, ['financial_approval']);
       return { accountingActor, disbursementApprover, ledgerPreparer, ledgerPoster, ledgerIneligible, reversalDenied };
     });
 
