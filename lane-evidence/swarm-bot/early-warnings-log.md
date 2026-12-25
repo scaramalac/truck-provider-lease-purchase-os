@@ -2141,3 +2141,8 @@
 ## 2026-12-25T06:16:43.267Z
 - CRITICAL: `noe` entered dead (was idle), age 2h 2m, last activity 2026-12-25T04:14:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-25T06:21:54.967Z
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-25T06:01:40.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `noe` entered idle (was dead), age 53m, last activity 2026-12-25T05:28:18.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
