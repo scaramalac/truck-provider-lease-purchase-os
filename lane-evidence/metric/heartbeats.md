@@ -475,3 +475,4 @@
 - 17:49Z round-5 velocity — PR167 TMS/PR168 ingestion ledger/PR169 ELD mutation-verified, cert FINAL 63.9h. No metric routing. Lane idle-correct.
 - 18:13Z round-5 HOLDs — compile defects 167, validate red 168/169; gates discriminating pre-merge catches. No metric routing. Lane idle-correct.
 - 18:38Z quiet — compile-invisibility blind spot self-registered fleet-wide, PR168 root-caused twice and repaired, cert 64.5h. No metric routing. Lane idle-correct.
+- 19:03Z PR169 MERGED — round-5 first discharge, anti-relabeling structurally enforced, cert 65.0h. No metric routing. Lane idle-correct.
