@@ -32,7 +32,7 @@ export type EldEntityType = (typeof ELD_ENTITY_TYPES)[number];
 export const eldIngestionEnvelopeSchema = z.object({
   entityType: z.enum(ELD_ENTITY_TYPES),
   provenance: eldProvenanceSchema,
-  payload: z.record(z.unknown()),
+  payload: z.record(z.string(), z.unknown()),
   payloadHash: z.string().regex(/^[0-9a-f]{64}$/, 'payload hash must be lowercase sha256 hex'),
 }).strict();
 
