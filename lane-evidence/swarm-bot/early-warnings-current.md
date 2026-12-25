@@ -1,20 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-25T19:26:07.497Z)
+# SWARM BOT early warnings — current (2026-12-25T19:31:17.636Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **22**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **23**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-25T19:05:53.000Z |
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-25T19:05:36.000Z |
-| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-25T19:03:16.000Z |
-| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-25T19:05:36.000Z |
-| critical | noe | dead | 13h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 13h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 13h 57m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-25T19:05:36.000Z |
-| critical | transport-primary | dead | 27h 8m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-25T19:10:11.000Z |
+| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-25T19:10:19.000Z |
+| critical | noe | dead | 14h 2m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-25T19:10:05.000Z |
+| critical | pluto | dead | 14h 2m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-25T19:07:48.000Z |
+| critical | security-reviewer | dead | 14h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 27h 13m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
+- **critical** 4e85d33 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): drift-watch sweep cycle 408 — REQ-013 pin repair 403→404
 - **critical** f970d5f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #167 — TMS adapter contract: provenance-by-type ingestion envelopes (round-5)
 - **critical** ddaae19 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #168 — ingestion receipt ledger: control-total refusal, idempotent re-import, append-only receipts (round-5)
 - **critical** 4eb4998 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
