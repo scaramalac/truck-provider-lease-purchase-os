@@ -35,8 +35,8 @@ export function initialEldFeedMachine(): EldFeedMachine {
 export function deriveEldEvidenceState(input: {
   extractionTimestamp: string | null | undefined;
   nowMs: number;
-  freshWithinMs?: number;
-  agingWithinMs?: number;
+  freshWithinMs?: number | undefined;
+  agingWithinMs?: number | undefined;
 }): EldFeedState {
   if (input.extractionTimestamp === null || input.extractionTimestamp === undefined) return 'unknown';
   const extractionMs = Date.parse(input.extractionTimestamp);
@@ -74,9 +74,19 @@ export function transitionEldFeedMachine(input: {
   machine: EldFeedMachine;
   extractionTimestamp: string | null | undefined;
   nowMs: number;
+  /** Feed-specific decay regime. Defaults to the ELD regime; other feed kinds
+      bind their own thresholds through this parameter rather than duplicating
+      the machine (CO21-A — one freshness engine, parameter-bound per feed). */
+  freshWithinMs?: number | undefined;
+  agingWithinMs?: number | undefined;
 }): EldTransitionVerdict {
   const machine = input.machine;
-  const evidenceState = deriveEldEvidenceState({ extractionTimestamp: input.extractionTimestamp, nowMs: input.nowMs });
+  const evidenceState = deriveEldEvidenceState({
+    extractionTimestamp: input.extractionTimestamp,
+    nowMs: input.nowMs,
+    freshWithinMs: input.freshWithinMs,
+    agingWithinMs: input.agingWithinMs,
+  });
 
   // Case 1: evidence unattributable.
   if (evidenceState === 'unknown') {
