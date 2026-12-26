@@ -66,3 +66,9 @@
 ## 2026-12-26T01:11:12.685Z
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-26T00:50:21.000Z; assignment: Merge-train regression watch
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-26T01:16:03.951Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-26T00:53:19.000Z; assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-26T00:53:07.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-26T00:53:15.000Z; assignment: Independent wave verification; note stale heavy-green caveat
