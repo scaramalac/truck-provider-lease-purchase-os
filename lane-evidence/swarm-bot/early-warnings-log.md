@@ -408,3 +408,17 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T12:21:02.246Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T11:59:30.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-26T11:59:44.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-26T12:26:02.257Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-26T12:05:15.000Z; assignment: CO baseline/provisional report corrections
+
+## 2026-12-26T12:31:02.250Z
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-26T12:10:36.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T12:09:45.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

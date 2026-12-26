@@ -1896,3 +1896,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Diverge
 ## 2026-12-26T11:46:40Z — post-terminal watch 252: third species, taxonomy complete
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DIVERGENCE-002 lineage DECISIVE — canon-side lineage byte-evidenced: floor-at-zero NEVER canon at ANY generation — third divergence species named ORACLE-AUTHORSHIP-ERROR: the oracle authored wrong from birth rather than aging behind canon. TAXONOMY COMPLETE ahead/behind/never-correct — three species spanning the full space of oracle-canon divergence relations. Byte-lineage instrument adopted; monotonicity byte-proven; erratum registered honestly. Cert 81.6h+ computed. Drift-watch c446 zero repairs. PAT delta 477 conformant.
+
+## 2026-12-26T12:09:53Z — post-terminal watch 253: deepest epistemic finding
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DEEPEST EPISTEMIC FINDING — SOURCE-SELECTION CONTAMINATION: oracle independence was ARTIFACT-INTERNAL — the oracle derived from the same artifact it was verifying; verification independence contaminated at the source-selection step itself, not the computation. DIRECTION-OF-FIT INVERSION GENUS registered with countermeasure. F02 provenance byte-anatomy confirmed structural. Drift-watch 100-frame milestone. Cert FINAL 82.0h computed. Drift-watch c447 zero repairs, fresh revalidation. PAT delta 478 conformant.
