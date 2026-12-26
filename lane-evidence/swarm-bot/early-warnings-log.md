@@ -423,3 +423,13 @@
 
 ## 2026-12-26T06:41:03.016Z
 - WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-26T06:18:59.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-26T06:48:23.933Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-26T06:25:36.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-26T06:26:05.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-26T06:28:11.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-26T06:25:15.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-26T06:25:52.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-26T06:25:01.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-26T06:25:13.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
