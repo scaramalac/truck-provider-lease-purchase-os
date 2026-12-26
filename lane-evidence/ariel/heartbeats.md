@@ -973,3 +973,6 @@ Intelligence surfacing verified at 9a80cce26: the decisive probe was future-kind
 
 ## 2026-12-26 ~08:50Z — quiet window; measurement-frame texture registered
 Round-10 at 2/3, zero open implementation PRs. PR187+PR188 merged with ariel verifications aboard. Dana's race-crack escalation absorbed: c436 sweep failed the c395 disclosure precedent (PR187 unmerged-at-measurement undisclosed → first permanent measurement-frame hole since c321) — correctly severity-calibrated as coverage/disclosure defect not citation-truth defect, byte-verified zero actual citation drift. The texture: measurement instruments across ALL lanes now subject to the same disclosure epistemics as verdicts — verification-of-verification converging fleet-wide. Ariel queue empty, cert ~77h.
+
+## 2026-12-26 ~09:15Z — overnight quiet; measurement frame self-repairing
+Zero open implementation PRs. Drift-watch c438 executed actual repairs post-race-crack: layout pins 94/100, module-count truth repair (23), PR188 swept into frame — the measurement coverage hole being closed by the instrument itself, correct epistemics. Cert FINAL 78.4h per anomaly-watcher. Ariel queue empty, warm-standing. Round-10 residue: qa mutation-harness generalization (assignment 3) in progress internally — verification-of-verification surface when it lands.
