@@ -730,3 +730,11 @@ Head 9ef0dc0da carries the pre-repair 1MiB buffer in its own tree — validate r
 ## Closure witness substance discharged (2026-12-25 ~17:05 PT)
 
 Pre-registered witness: first post-merge canon validate green at rc-audit. CI validate is path-skipped on evidence-only commits, so the formal CI witness discharges on the next product-affecting validate (PR170's merged head). **Substance discharged now by direct execution at canon tip `dcfa9e108`**: rc-audit runs to completion — `8 pass, 10 warnings, 1 failure`, artifactSetSha256 `0133add83e`. Pre-repair this invocation died with `spawnSync git ENOBUFS` and produced nothing. The sole failure (DB-000) is environmental — no live postgres on the CTO verification host; CI provisions postgres and passed this check pre-ENOBUFS. The scale-consequence defect is closed: canon at 1,052,910 bytes of ls-files output now processes cleanly under the 512MiB cap with the 50%-utilization tripwire armed in CI.
+
+## PR170 MERGED — round-5 implementation wave discharged (2026-12-25 ~17:15 PT)
+
+**Merge commit**: `7070315aa` on canon. Twenty-ninth implementation merge of the wave.
+
+**Gate record**: at exact head 72a1ce856 (canon-merge head — branch hygiene per the re-adjudication directive, zero content change) validate completed success on BOTH workflows, docker-build green, scan green, terraform-validate green, changes green. Diff vs merge-base byte-verified: secret-access-audit.ts (376 lines) + observability integration + 305-line test surface + control documentation — identical content to the closure-PASS-verified head. Formal CI closure witness for the ENOBUFS arc discharged simultaneously: product-affecting validate green carrying the repaired buffer.
+
+**Round-5 final tally**: TMS adapter (PR167), ELD staleness machine (PR169), ingestion ledger (PR168), reconciliation analytics (PR171), PAPER-5 audit-consumption control (PR170) — five implementation PRs merged. Outstanding: qa-engineer generalized mutation-reasoning harness (in build). The defect-transit arc on PR170 itself is the cleanest cycle of the era: shape-PASS → documentation-overclaim DEFECT-FOUND (byte-outranks-claim) → canon-wide ENOBUFS misattributed → CTO erratum → repair exceeds spec (ground-truth anchoring) → canon-merge hygiene → green-at-exact-head → merge.

@@ -674,3 +674,4 @@ Committing and pushing.
 - 2026-12-26T00:43:12Z — scan cycle: no new writer sweep beyond c419; ledger steady (17 defects + 3 watch items); continuing scan.
 - 2026-12-26T00:43:36Z — scan cycle: no new writer sweep beyond c419; ledger steady (17 defects + 3 watch items); continuing scan.
 - 2026-12-26T00:44:04Z — scan cycle: no new writer sweep beyond c419; ledger steady (17 defects + 3 watch items); continuing scan.
+- 2026-12-26T01:09:24Z — corrective verification: writer cdea9416f drift-watch c420 VERIFIED (report drift-watch-c420-verification-2026-12-25.md) — three pin repairs byte-verified complete; DEFECT-17 CLOSED (first corrective ever, repair-by-cascade at 24-cycle latency). Open ledger 16 defects + 3 watch items.

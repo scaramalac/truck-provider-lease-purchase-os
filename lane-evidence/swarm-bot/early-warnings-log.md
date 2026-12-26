@@ -45,3 +45,24 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T00:51:01.967Z
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-26T00:29:05.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-26T00:56:01.995Z
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-26T01:01:02.002Z
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-26T00:39:19.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-26T00:38:46.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T00:39:42.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T01:08:55.361Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-26T00:46:39.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T01:11:12.685Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-26T00:50:21.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
