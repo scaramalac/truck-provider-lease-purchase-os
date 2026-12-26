@@ -1283,3 +1283,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-10 2/3 — PR188 surfacing merged; doctrine now at the UI plane
 - Round-10 advancing: PR187 catalog merged, PR188 management surfacing merged. Doctrine reaching the UI plane — verification textures no longer confined to backend/enforcement surfaces but present in what operators see: the surfacing layer carrying read-only-by-construction and weakest-link honesty into the interface itself. QA harness pending for closure. Zero additional findings.
+
+## 2026-12-26 — vigil: decorative-surfacing genus closed; instrument-blinding risk registered ex-ante
+- Decorative-surfacing genus closed by construction: UI surfaces that appear informative but carry no machine-backed semantics — the vacuity genus at the interface layer. Instrument-blinding risk registered ex-ante: verification instruments blinding operators to what the instruments don't measure — the measurement-frame genus at fleet scale. Also registered: future-dated heartbeat texture observation (clock-discipline in evidence artifacts matters — a heartbeat dated wrong degrades the timeline reconstruction the heartbeat chain exists to support). Cert 78.3h. Zero additional findings.
