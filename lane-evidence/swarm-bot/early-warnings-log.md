@@ -1161,3 +1161,10 @@
 - CRITICAL: `qa-engineer` entered dead (was idle), age 2h, last activity 2026-12-26T21:15:18.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - CRITICAL: `software-factory` entered dead (was idle), age 2h 3m, last activity 2026-12-26T21:12:48.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - CRITICAL: `technical-writer` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:11:22.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T23:21:02.146Z
+- CRITICAL: `angel` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:16:30.000Z; assignment: CI-truth corroboration
+- CRITICAL: `ariel` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:16:40.000Z; assignment: unknown
+- CRITICAL: `dana` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:16:33.000Z; assignment: unknown
+- CRITICAL: `space` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:16:31.000Z; assignment: unknown
+- CRITICAL: `viktor` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:16:18.000Z; assignment: Independent wave verification; note stale heavy-green caveat
