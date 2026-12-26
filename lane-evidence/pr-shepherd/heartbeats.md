@@ -1948,3 +1948,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Ex-ante
 ## 2026-12-26T16:51:09Z — post-terminal watch 265: propagation three generations
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Doctrine propagation measured at THREE GENERATIONS with propagation-with-extension — lanes adopting doctrine then extending rather than copying; atom-6 anti-circular verification propagated fleet-wide. Latency floor implementation-only honestly scoped. Cert FINAL 87.0h computed. Drift-watch c459 zero repairs, 37th revalidation corroboration. PAT delta 490 conformant.
+
+## 2026-12-26T17:16:13Z — post-terminal watch 266: merge-blocker repaired
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. MERGE-BLOCKER REPAIRED — freezeWindow.commits externalized content-addressed: 500,934→293,060 bytes verified, digest-bound content preservation sha-verified, zero scan errors — the pre-committed oracle pattern delivering measured repair. Waterfall allocator decoded engine-direct, strict-priority structural theorem, static/dynamic convergent. Pickup-collision discipline canonized. Cert 87h+ computed. Drift-watch c460 zero repairs. PAT delta 491 conformant.
