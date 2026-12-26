@@ -634,3 +634,6 @@
 - WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-26T14:53:31.000Z; assignment: Merge-train regression watch
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-26T15:21:01.529Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
