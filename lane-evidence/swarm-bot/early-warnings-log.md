@@ -3343,3 +3343,14 @@
 - WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-25T23:41:45.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-25T23:42:04.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T00:11:03.784Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-25T23:50:07.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-25T23:49:19.000Z; assignment: Traceability union repair plus architecture current-state documentation
