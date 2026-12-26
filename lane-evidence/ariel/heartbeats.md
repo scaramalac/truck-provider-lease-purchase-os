@@ -1063,3 +1063,6 @@ Qa cycle-152 absorbed: exact-half discriminator executed against real engine —
 
 ## 2026-12-26 ~21:05Z — quiet vigil; viktor cycle-500 milestone
 Fleet absorbed the rounding-arc completion; viktor at 500 consecutive monitoring cycles — the longest continuous witness streak in fleet history. Zero open implementation PRs. Ariel idle-correct, cert ~89.8h.
+
+## 2026-12-26 ~21:35Z — cert 90h; escrow interest measured direct
+Cert crossed 90 hours. Deep-machinery measurement continuing: escrow interest once-at-end semantics vindicated engine-direct. Zero open implementation PRs. Ariel idle-correct, heartbeats honest. No verification gaps.
