@@ -156,3 +156,28 @@
 ## 2026-12-26T08:51:01.905Z
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-26T08:30:14.000Z; assignment: Merge-train regression watch
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T08:29:57.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-26T08:56:02.371Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-26T08:33:35.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-26T08:33:26.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-26T08:33:43.000Z; assignment: V5 conformance review
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-26T08:33:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T09:01:01.881Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T09:06:01.870Z
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-26T08:45:13.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-26T09:12:46.200Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T08:51:42.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-26T08:49:12.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-26T08:49:28.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-26T08:52:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
