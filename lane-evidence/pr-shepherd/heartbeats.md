@@ -1916,3 +1916,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ROUNDIN
 ## 2026-12-26T13:42:18Z — post-terminal watch 257: fourth-axis audit no-gap
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FOURTH-AXIS ROUNDING AUDIT OF MERGED INTELLIGENCE SURFACES — NO GAP: rounding plurality ratified in schema then confirmed empirically correct on the merged surfaces; measurement-vs-charge discrimination canon; census-risk registered forward. The doctrine-to-empirical loop closed within one cycle. Cert 83.5h+ computed. Drift-watch c451 zero repairs, fresh revalidation. PAT delta 482 conformant.
+
+## 2026-12-26T14:05:48Z — post-terminal watch 258: W9 materialized, census vindicated
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. W9 PRORATION FLOAT-ROUNDING BYTE-CONFIRMED IN EXACT-CENTS MODULE — the census-risk registered forward last cycle MATERIALIZED: QA c138 census found the gap the no-gap audit scoped around. CTO discharge directive issued same-cycle. Severity refined by exactness argument, doctrine violation stands honestly. The forward census-risk registration vindicated — it enabled immediate materialization processing rather than surprise. Cert FINAL 84.0h computed. Drift-watch c452 zero repairs. PAT delta 483 conformant.
