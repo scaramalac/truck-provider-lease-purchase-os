@@ -1144,3 +1144,9 @@
 
 ## 2026-12-26T23:06:02.161Z
 - CRITICAL: `metric` entered dead (was idle), age 2h, last activity 2026-12-26T21:05:23.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-26T23:11:02.163Z
+- CRITICAL: `arsen` entered dead (was idle), age 2h 1m, last activity 2026-12-26T21:09:07.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- CRITICAL: `code-reaper` entered dead (was idle), age 2h, last activity 2026-12-26T21:10:41.000Z; assignment: unknown
+- CRITICAL: `release-tester` entered dead (was idle), age 2h, last activity 2026-12-26T21:10:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- CRITICAL: `rob` entered dead (was idle), age 2h, last activity 2026-12-26T21:10:10.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
