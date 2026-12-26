@@ -152,3 +152,7 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-26T08:26:33.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T08:51:01.905Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-26T08:30:14.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T08:29:57.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
