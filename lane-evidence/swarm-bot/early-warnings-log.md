@@ -136,3 +136,7 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-26T01:35:55.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T02:01:02.064Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-26T01:38:42.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
