@@ -581,3 +581,12 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-26T14:18:50.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T14:46:01.526Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-26T14:25:38.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-26T14:25:50.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-26T14:24:55.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-26T14:25:58.000Z; assignment: Independent wave verification; note stale heavy-green caveat
