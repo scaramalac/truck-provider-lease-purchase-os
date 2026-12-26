@@ -992,3 +992,13 @@
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-26T19:05:33.000Z; assignment: V5 conformance review
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-26T19:05:10.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-26T19:05:18.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T19:34:17.560Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-26T19:12:09.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
