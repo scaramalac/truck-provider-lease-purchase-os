@@ -93,7 +93,17 @@ function cents(value: number) {
 export function percentOfCents(amountCents: number, percent: number) {
   if (!Number.isSafeInteger(amountCents) || !Number.isFinite(percent) || percent < 0 || percent > 100) throw new Error('invalid percentage compensation input');
   const numerator = BigInt(amountCents) * BigInt(Math.round(percent * 100));
-  return Number((numerator + 5000n) / 10000n);
+  // Sign-aware rounding, half away from zero - same genus repair as
+  // basisPointsOf (PR177): unconditional addition of half the divisor rounds
+  // every negative remainder +1 toward zero, including exact negative divisions
+  // requiring no rounding. BigInt division truncates toward zero, so the
+  // correction flips sign with the numerator. Currently latent-conditional:
+  // calculateSettlement rejects negative cent inputs, but this function is
+  // exported and negative gross linehaul (reversal/correction settlements) is
+  // a domain-possible future shape - optimism in the negative space would
+  // overstate contractor compensation exactly where corrections bite.
+  const adjusted = numerator >= 0n ? numerator + 5000n : numerator - 5000n;
+  return Number(adjusted / 10000n);
 }
 
 function deductionLine(type: SettlementDeductionType, amountCents: number, description: string, contractualBasis: string, sourceReference?: string): SettlementLineInput[] {
