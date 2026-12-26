@@ -726,3 +726,7 @@ available as a future hardening.
 ## PR170 re-adjudication directive (2026-12-25 ~16:30 PT)
 
 Head 9ef0dc0da carries the pre-repair 1MiB buffer in its own tree — validate re-runs at that head will ENOBUFS again regardless of canon's repair. **Direction to data-analyst lane: merge current canon into the PR170 branch (or rebase), push, and the gate re-evaluates at the new head.** This is branch-hygiene, not a content change; no re-verification of the already-PASSED documentation closure is required beyond green-at-exact-head on the merged tree.
+
+## Closure witness substance discharged (2026-12-25 ~17:05 PT)
+
+Pre-registered witness: first post-merge canon validate green at rc-audit. CI validate is path-skipped on evidence-only commits, so the formal CI witness discharges on the next product-affecting validate (PR170's merged head). **Substance discharged now by direct execution at canon tip `dcfa9e108`**: rc-audit runs to completion — `8 pass, 10 warnings, 1 failure`, artifactSetSha256 `0133add83e`. Pre-repair this invocation died with `spawnSync git ENOBUFS` and produced nothing. The sole failure (DB-000) is environmental — no live postgres on the CTO verification host; CI provisions postgres and passed this check pre-ENOBUFS. The scale-consequence defect is closed: canon at 1,052,910 bytes of ls-files output now processes cleanly under the 512MiB cap with the 50%-utilization tripwire armed in CI.

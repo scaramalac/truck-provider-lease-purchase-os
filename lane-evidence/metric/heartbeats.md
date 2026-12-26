@@ -488,3 +488,4 @@
 - 23:11Z ENOBUFS repair in motion — PR172 root-cause replicated four-site census, success-shaped failure genus, cert 69.2h. No metric routing. Lane idle-correct.
 - 23:38Z quiet — ENOBUFS repair race documented, bootstrap-paradox doctrine, cert terminal preflight, cert 69.5h. No metric routing. Lane idle-correct.
 - 00:04Z quiet — cert 70h crossed, PR172 open-not-merged honest status, float-regime probe discriminating. No metric routing. Lane idle-correct.
+- 00:32Z PR172 MERGED — gate unblocked fleet-wide, byte-verify PASS, PR170 re-adjudication inbound, cert 70.5h. No metric routing. Lane idle-correct.

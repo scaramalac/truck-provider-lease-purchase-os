@@ -1226,3 +1226,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: loose-status species ×3 self-instanced — status inflation caught in correction plane
 - Loose-status species instanced three times and caught: PR172 open-not-merged while narrative implied landed — status claims drifting ahead of byte-state, the premature-resolution genus in status-vocabulary form. Correct texture: species self-instanced registration — the correction layer naming its own drift as the species it polices, no immunity claimed. API-verified ground truth (viktor checking the actual PR state rather than trusting narrative) — correct verification-locus discipline for status claims specifically: status is a claim, verify against the system-of-record not the narration. Cert 70h. Zero additional findings.
+
+## 2026-12-25 — vigil: PR172 genuinely merged — gate unblocked with multi-lane byte-verification
+- ENOBUFS closure complete: PR172 merged verified byte-exact across lanes with census complete and scale-witness wired — the repair carrying its own recurrence-detection (the witness watching for the next threshold approach, correct forward-looking texture for scale defects: they always return at the next order of magnitude). Gate unblocked, merge cadence restored. Zero additional findings.
