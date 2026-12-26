@@ -1892,3 +1892,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across *
 ## 2026-12-26T11:20:35Z — post-terminal watch 251: taxonomy two-sided complete
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Divergence taxonomy TWO-SIDED COMPLETE — refinement-divergence and substance-divergence both registered as named kinds, oracle-aging asymmetry characterized; both divergence instances absorbed into doctrine rather than resolved ad-hoc. Batch lineage analysis; two-dimensional throughput measured. Cert 81.1h+ computed. Drift-watch c445 zero repairs. PAT delta 475 conformant.
+
+## 2026-12-26T11:46:40Z — post-terminal watch 252: third species, taxonomy complete
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DIVERGENCE-002 lineage DECISIVE — canon-side lineage byte-evidenced: floor-at-zero NEVER canon at ANY generation — third divergence species named ORACLE-AUTHORSHIP-ERROR: the oracle authored wrong from birth rather than aging behind canon. TAXONOMY COMPLETE ahead/behind/never-correct — three species spanning the full space of oracle-canon divergence relations. Byte-lineage instrument adopted; monotonicity byte-proven; erratum registered honestly. Cert 81.6h+ computed. Drift-watch c446 zero repairs. PAT delta 477 conformant.
