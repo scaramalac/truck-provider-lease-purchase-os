@@ -709,3 +709,9 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-26T15:53:53.000Z; assignment: unknown
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T15:54:18.000Z; assignment: unknown
+
+## 2026-12-26T16:21:01.686Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-26T15:59:17.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

@@ -1,17 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-26T16:16:01.608Z)
+# SWARM BOT early warnings — current (2026-12-26T16:21:01.686Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-26T15:54:03.000Z |
-| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T15:46:46.000Z |
+| warning | cto | idle | 34m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T15:46:46.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-26T15:53:53.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-26T15:59:17.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-26T15:54:18.000Z |
-| critical | transport-primary | dead | 47h 58m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| critical | transport-primary | dead | 2d | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** dd62a0c landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
