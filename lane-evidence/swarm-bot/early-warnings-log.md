@@ -422,3 +422,8 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-26T12:10:36.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T12:09:45.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T12:36:02.268Z
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-26T12:16:01.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
