@@ -1,20 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-25T22:51:57.989Z)
+# SWARM BOT early warnings — current (2026-12-26T02:36:02.170Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **19**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **20**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-25T22:31:23.000Z |
-| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-25T22:30:50.000Z |
-| warning | data-analyst | idle | 23m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-25T22:28:16.000Z |
-| critical | noe | dead | 17h 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-25T22:30:55.000Z |
-| critical | pluto | dead | 17h 23m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 17h 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-25T22:30:01.000Z |
-| critical | transport-primary | dead | 30h 33m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | cto | idle | 34m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T02:02:01.000Z |
+| critical | noe | dead | 21h 7m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 21h 7m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-26T02:15:03.000Z |
+| critical | security-reviewer | dead | 21h 7m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 34h 18m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
+- **critical** b9710f7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** d157c6c landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** 83e22fd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** 3a3da29 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #172 — ENOBUFS genus repair + git-output-scale utilization witness
 - **critical** e32c1c2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #171 — ingestion reconciliation: independent control-total recomputation + divergence detection (round-5)
 - **critical** 4e85d33 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): drift-watch sweep cycle 408 — REQ-013 pin repair 403→404
 - **critical** f970d5f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #167 — TMS adapter contract: provenance-by-type ingestion envelopes (round-5)
@@ -31,6 +32,3 @@ Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **19**.
 - **critical** 6c5c143 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 2fb5a68 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** ca75d5f landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
-- **critical** 039b557 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #153 from scaramalac/software-factory/r5-1-wiring-datatruck
-- **critical** a97cad1 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #151 from scaramalac/software-factory/r5-1-wiring-generation
-- **critical** 6612b05 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #152 from scaramalac/software-factory/lazy-sdk-port

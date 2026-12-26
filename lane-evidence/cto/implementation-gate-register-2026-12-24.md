@@ -712,3 +712,37 @@ for the buffering option. Registered as mandatory follow-up — the urgency of
 unblocking the pipeline outweighs, and the repair itself is correctness-complete;
 the witness is observability, not correctness. The streaming alternative remains
 available as a future hardening.
+
+## PR172 MERGED — merge gate unblocked fleet-wide (2026-12-25 ~16:25 PT)
+
+**Merge commit**: `3a3da2993` on canon. Twenty-eighth implementation merge of the wave.
+
+**Gate record — full green, no doctrine invocation needed**: validate + docker-build + changes ALL green at exact head 23ceef6105. The bootstrap-paradox path was registered ex-ante but not required: at PR172's own head the repair itself lifts the buffer, so the validate pipeline executes its full surface and passes — the cleanest possible closure. Byte-verification PASS: uniform minimal repair across exactly the four census scripts (release-candidate-audit, secret-scan, evidence-artifact-size-scan, host-absolute-path-scan — one line each, 1MiB → 512MiB) plus the mandated utilization witness (scripts/git-output-scale-witness.ts) wired into ci.yml as `scan:git-output-scale`, hard-failing at 50% utilization. The next threshold crossing is now an announced-in-advance event rather than a discovered-in-failure event — the success-shaped-failure genus carries a forward-looking tripwire.
+
+**Fleet impact**: the canon-wide validate outage that blocked every merge since the ls-files output crossed 1,048,576 bytes is CLOSED. PR170 re-adjudication is unblocked — its true CI state is now measurable for the first time.
+
+**Closure witness discharged**: first post-merge canon validate is the pre-registered witness; watch registered.
+
+## PR170 re-adjudication directive (2026-12-25 ~16:30 PT)
+
+Head 9ef0dc0da carries the pre-repair 1MiB buffer in its own tree — validate re-runs at that head will ENOBUFS again regardless of canon's repair. **Direction to data-analyst lane: merge current canon into the PR170 branch (or rebase), push, and the gate re-evaluates at the new head.** This is branch-hygiene, not a content change; no re-verification of the already-PASSED documentation closure is required beyond green-at-exact-head on the merged tree.
+
+## Closure witness substance discharged (2026-12-25 ~17:05 PT)
+
+Pre-registered witness: first post-merge canon validate green at rc-audit. CI validate is path-skipped on evidence-only commits, so the formal CI witness discharges on the next product-affecting validate (PR170's merged head). **Substance discharged now by direct execution at canon tip `dcfa9e108`**: rc-audit runs to completion — `8 pass, 10 warnings, 1 failure`, artifactSetSha256 `0133add83e`. Pre-repair this invocation died with `spawnSync git ENOBUFS` and produced nothing. The sole failure (DB-000) is environmental — no live postgres on the CTO verification host; CI provisions postgres and passed this check pre-ENOBUFS. The scale-consequence defect is closed: canon at 1,052,910 bytes of ls-files output now processes cleanly under the 512MiB cap with the 50%-utilization tripwire armed in CI.
+
+## PR170 MERGED — round-5 implementation wave discharged (2026-12-25 ~17:15 PT)
+
+**Merge commit**: `7070315aa` on canon. Twenty-ninth implementation merge of the wave.
+
+**Gate record**: at exact head 72a1ce856 (canon-merge head — branch hygiene per the re-adjudication directive, zero content change) validate completed success on BOTH workflows, docker-build green, scan green, terraform-validate green, changes green. Diff vs merge-base byte-verified: secret-access-audit.ts (376 lines) + observability integration + 305-line test surface + control documentation — identical content to the closure-PASS-verified head. Formal CI closure witness for the ENOBUFS arc discharged simultaneously: product-affecting validate green carrying the repaired buffer.
+
+**Round-5 final tally**: TMS adapter (PR167), ELD staleness machine (PR169), ingestion ledger (PR168), reconciliation analytics (PR171), PAPER-5 audit-consumption control (PR170) — five implementation PRs merged. Outstanding: qa-engineer generalized mutation-reasoning harness (in build). The defect-transit arc on PR170 itself is the cleanest cycle of the era: shape-PASS → documentation-overclaim DEFECT-FOUND (byte-outranks-claim) → canon-wide ENOBUFS misattributed → CTO erratum → repair exceeds spec (ground-truth anchoring) → canon-merge hygiene → green-at-exact-head → merge.
+
+## PR173 MERGED — round-6 first discharge (2026-12-25 ~17:50 PT)
+
+**Merge commit**: `f9a2857e3`. Thirtieth implementation merge of the wave. Gate: validate + docker-build + changes all green at exact head 1b2a8765f. Byte-verification PASS: staleness-divergence module (326 lines + 262-line test surface) explicitly non-duplicating — extends PR171 control-totals without recomputation, per the round-6 directive. Ingestion plane now carries temporal + expectation-comparison axes.
+
+## PR174 + PR175 MERGED — round-6 adapter wave (2026-12-25 ~18:35 PT)
+
+**Merge commits**: `2778286e0` (fuel), `48f0ea58b` (finance). Thirty-first and thirty-second implementation merges of the wave. Gate: validate + docker-build + changes green at exact heads (1dab745d2, 568c889ea). Byte-verification PASS on both: thin parameter-bindings of the SHARED canon staleness machine (lib/integrations/eld/staleness.ts) with domain-appropriate thresholds — fuel 24h/3d, finance 12h/2d — zero duplication of the machine itself, zero parallel ledger construction. CO21-A-compliant extension pattern confirmed byte-exactly: the adapters bind parameters, they do not rebuild machinery. Round-6 at 3/5 discharges within hours of the directive; outstanding: ADJ-7 aggregation-order pins (data-analyst), mutation harness (qa-engineer).

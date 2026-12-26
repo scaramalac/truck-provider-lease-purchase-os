@@ -70,6 +70,8 @@ jobs:
         run: npm run scan:host-paths
       - id: evidence_artifact_size_scan
         run: npm run scan:evidence-artifacts
+      - id: git_output_scale_witness
+        run: npm run scan:git-output-scale
       - id: ci_concurrency_scan
         run: npm run scan:ci-concurrency
       - id: uat_harness_scan

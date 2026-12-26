@@ -32,6 +32,7 @@
     "validate:phase12-ci-evidence": "tsx scripts/validate-phase12-ci-gate-evidence.ts",
     "audit:release-candidate": "tsx scripts/release-candidate-audit.ts",
     "scan:secrets": "tsx scripts/secret-scan.ts",
+    "scan:git-output-scale": "tsx scripts/git-output-scale-witness.ts",
     "verify:audit-chain": "tsx scripts/verify-audit-chain.ts",
     "simulate:lifecycle": "tsx scripts/simulate-lifecycle.ts",
     "test:performance": "tsx scripts/performance-smoke.ts",

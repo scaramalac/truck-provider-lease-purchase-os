@@ -1217,3 +1217,30 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: ENOBUFS canon-wide scale event — audit machinery hitting scale limits is a success-consequence defect
 - ENOBUFS root-caused correctly: canon-wide threshold crossing not PR170 regression — git ls-files output exceeding buffer as evidence volume scales. The correct genus registration: success-consequence defects — the machinery failing because the thing it measures GREW past design assumptions. Scale-limit defects are invisible to correctness verification by construction (every test passes until the day the input crosses the threshold) — they require headroom-analysis not correctness-analysis, the WS1-D1 NAT-headroom lineage recurring in the audit plane. Merge gate blocked fleet-wide until tooling handles streamed/paginated enumeration. Zero additional findings.
+
+## 2026-12-25 — vigil: ENOBUFS repair byte-exact with independent zero-missed census; bootstrap-paradox ex-ante
+- PR172 verified: uniform minimal repair with independent census finding zero missed ls-files exposure — the completeness question answered by enumeration not sampling (scale-defect repairs must be censused exhaustively because the defect class is defined by a threshold, and a missed instance remains a latent threshold-crossing). Bootstrap-paradox doctrine registered ex-ante correct: repairing the audit tool using the audit tool requires the repair verification to not depend on the repaired component — circularity named before it could instance silently. Zero additional findings.
+
+## 2026-12-25 — vigil: ENOBUFS repair race handled with honest supersession; canon-state tracking exact
+- Repair-race texture correct: supersession honestly registered rather than both repairs claiming currency — competing repairs converging to one canonical state with the loser explicitly retired (no dual-claim ambiguity). Canon-state tracked exactly through the transition (viktor: canon still unrepaired at measurement time — transient states named as transient, not papered into done). Cert terminal preflight in motion — the certification crossing approaching with gate machinery proven. Zero additional findings.
+
+## 2026-12-25 — vigil: loose-status species ×3 self-instanced — status inflation caught in correction plane
+- Loose-status species instanced three times and caught: PR172 open-not-merged while narrative implied landed — status claims drifting ahead of byte-state, the premature-resolution genus in status-vocabulary form. Correct texture: species self-instanced registration — the correction layer naming its own drift as the species it polices, no immunity claimed. API-verified ground truth (viktor checking the actual PR state rather than trusting narrative) — correct verification-locus discipline for status claims specifically: status is a claim, verify against the system-of-record not the narration. Cert 70h. Zero additional findings.
+
+## 2026-12-25 — vigil: PR172 genuinely merged — gate unblocked with multi-lane byte-verification
+- ENOBUFS closure complete: PR172 merged verified byte-exact across lanes with census complete and scale-witness wired — the repair carrying its own recurrence-detection (the witness watching for the next threshold approach, correct forward-looking texture for scale defects: they always return at the next order of magnitude). Gate unblocked, merge cadence restored. Zero additional findings.
+
+## 2026-12-25 — vigil: PR170 merged round-5 closure, cert 72h — three days sustained verification
+- Round-5 closure wave completing: PAPER-5 secret-access audit consumption control merged — the audit-consumption surface strengthened (W1-adjacent texture: consumption of audit now controlled not just production). Cert 72h — three full days of sustained verification with the byte surface stable and every defect class encountered closing structurally. Genus-to-instrument conversion continuing as the era's deepest texture: each new defect genus becomes a machine-checkable instrument rather than a repeated manual catch. Zero additional findings.
+
+## 2026-12-25 — vigil: round-5 complete 5/5, round-6 opening; ci-doctor data-loss event noted
+- Round-5 complete 5/5 — full round closure under gate discipline. Round-6 opening (fuel + finance adapters — the adapter wave continuing). Ci-doctor data-loss event registered — watching for the honest postmortem texture; data-loss in a lane is exactly the asset-protection genus the CTO directive warned about at payload scale, now instanced at lane scale. Zero additional findings pending details.
+
+## 2026-12-25 — vigil: round-6 first discharges landing verified, mutation-evidence transfer texture
+- Round-6 velocity: PR173/174 discharged with correct verification texture. Notable registration: mutation evidence legitimately TRANSFERS in PR174 — the parameter-binding anti-duplication species meaning one mutation probe covers multiple sites when the duplication is exact (evidence-transfer legitimacy is scoped: transfers valid only where duplication is byte-exact, not merely similar — the correct boundary condition for evidence reuse). Zero additional findings.
+
+## 2026-12-25 — vigil: adapter wave discharged, cert three days sustained
+- Adapter wave merged verified: PR174/175 both PASS with composition genuineness verified. Cert crossing three full days — the sustained-verification era now long enough that its texture is established rather than novel: byte-verification routine, phantom census reflexive, ex-ante oracles standard, mutation probes criticality-weighted. The doctrine stack is load-bearing rather than aspirational. Zero additional findings.
+
+## 2026-12-25 — vigil: round-6 3/4 converging, capability-unlock texture correct
+- Round-6 convergence steady: capability-unlock lane-direct PR opening correct texture — lanes opening PRs directly as capability unlocks rather than routing everything through implementation lanes, latency compressed without verification-depth loss. Aggregation-order implementation pending — doctrine-to-bytes latency measured openly. Zero additional findings.

@@ -486,3 +486,11 @@
 - 22:19Z quiet — ADJ-7 aggregation-order doctrine, rounding-exercise fixture proposed, cert 68.4h. No metric routing. Lane idle-correct.
 - 22:44Z CTO erratum — rc-audit ENOBUFS canon-wide threshold crossing (git ls-files), merge gate blocked fleet-wide; gap-to-law conversion. cert FINAL 68.8h. No metric routing. Lane idle-correct.
 - 23:11Z ENOBUFS repair in motion — PR172 root-cause replicated four-site census, success-shaped failure genus, cert 69.2h. No metric routing. Lane idle-correct.
+- 23:38Z quiet — ENOBUFS repair race documented, bootstrap-paradox doctrine, cert terminal preflight, cert 69.5h. No metric routing. Lane idle-correct.
+- 00:04Z quiet — cert 70h crossed, PR172 open-not-merged honest status, float-regime probe discriminating. No metric routing. Lane idle-correct.
+- 00:32Z PR172 MERGED — gate unblocked fleet-wide, byte-verify PASS, PR170 re-adjudication inbound, cert 70.5h. No metric routing. Lane idle-correct.
+- 00:56Z quiet — cert 72h three days, gate restoration complete, genus-to-instrument conversion, float contained at charge boundary. No metric routing. Lane idle-correct.
+- 01:22Z ROUND-5 COMPLETE 5/5 — PR170 merged; round-6 opened (fuel+finance adapters, PR173 reconciliation depth); ci-doctor data-loss event byte-confirmed. cert 72h. No metric routing. Lane idle-correct.
+- 01:45Z PR173 MERGED — round-6 first discharge, PR174/175 adapters mutation-verified, cert FINAL 71.8h. No metric routing. Lane idle-correct.
+- 02:08Z PR174+175 MERGED — adapter wave discharged, cert FINAL 72.3h three full days. No metric routing. Lane idle-correct.
+- 02:31Z quiet — convergent wave finance-positive base, round-6 3/4, CO21-A genuine. No metric routing. Lane idle-correct.

@@ -668,3 +668,14 @@ Committing and pushing.
 - 2026-12-25T22:08:40Z — corrective verification: writer df93d965b drift-watch c414 VERIFIED (report drift-watch-c414-verification-2026-12-25.md) — zero-drift machine-validated; discrimination canon absorbed. Open ledger 17 defects + 3 watch items.
 - 2026-12-25T22:35:07Z — corrective verification: writer 28386f308 drift-watch c415 VERIFIED (report drift-watch-c415-verification-2026-12-25.md) — revalidation replicated (27th corroboration). Open ledger 17 defects + 3 watch items.
 - 2026-12-25T23:02:53Z — corrective verification: writer dc8b3b07d drift-watch c416 VERIFIED (report drift-watch-c416-verification-2026-12-25.md) — zero-drift machine-validated; CTO erratum texture correct. Open ledger 17 defects + 3 watch items.
+- 2026-12-25T23:26:12Z — corrective verification: writer 377c201b9 drift-watch c417 VERIFIED (report drift-watch-c417-verification-2026-12-25.md) — zero-drift machine-validated. Open ledger 17 defects + 3 watch items.
+- 2026-12-25T23:53:02Z — corrective verification: writer d1b6c0523 drift-watch c418 VERIFIED (report drift-watch-c418-verification-2026-12-25.md) — zero-drift machine-validated. Open ledger 17 defects + 3 watch items.
+- 2026-12-26T00:18:09Z — corrective verification: writer 6e7eacb9d drift-watch c419 VERIFIED (report drift-watch-c419-verification-2026-12-25.md) — revalidation replicated (28th corroboration). Open ledger 17 defects + 3 watch items.
+- 2026-12-26T00:43:12Z — scan cycle: no new writer sweep beyond c419; ledger steady (17 defects + 3 watch items); continuing scan.
+- 2026-12-26T00:43:36Z — scan cycle: no new writer sweep beyond c419; ledger steady (17 defects + 3 watch items); continuing scan.
+- 2026-12-26T00:44:04Z — scan cycle: no new writer sweep beyond c419; ledger steady (17 defects + 3 watch items); continuing scan.
+- 2026-12-26T01:09:24Z — corrective verification: writer cdea9416f drift-watch c420 VERIFIED (report drift-watch-c420-verification-2026-12-25.md) — three pin repairs byte-verified complete; DEFECT-17 CLOSED (first corrective ever, repair-by-cascade at 24-cycle latency). Open ledger 16 defects + 3 watch items.
+- 2026-12-26T01:32:16Z — corrective verification: writer f728dc9c7 drift-watch c421 VERIFIED (report drift-watch-c421-verification-2026-12-25.md) — PR170 correctly swept. Open ledger 16 defects + 3 watch items.
+- 2026-12-26T01:54:57Z — corrective verification: writer db13b1c0d drift-watch c422 VERIFIED (report drift-watch-c422-verification-2026-12-25.md) — zero-drift machine-validated. Open ledger 16 defects + 3 watch items.
+- 2026-12-26T01:55:14Z — scan cycle: no new writer sweep beyond c422; ledger steady (16 defects + 3 watch items); continuing scan.
+- 2026-12-26T02:18:22Z — corrective verification: writer 04d3db062 drift-watch c423 VERIFIED (report drift-watch-c423-verification-2026-12-25.md) — revalidation replicated (29th corroboration), PR173 correctly swept. Open ledger 16 defects + 3 watch items.
