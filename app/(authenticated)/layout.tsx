@@ -16,6 +16,7 @@ const navigation: ShellNavSection[] = [
       { label: 'Profitability', href: '/profitability', description: 'Financial scenarios and margin planning' },
       { label: 'Operating KPIs', href: '/operating-kpis', description: 'Operational performance and cohort evidence' },
       { label: 'Performance Intelligence', href: '/performance', description: 'Driver and contractor scorecard command center' },
+      { label: 'Intelligence Plane', href: '/intelligence', description: 'Canon intelligence read-model surfaces — synthetic, read-only' },
       { label: 'Reports', href: '/reports', description: 'Financial and compliance exports' }
     ]
   },
@@ -73,6 +74,7 @@ const permissions: Record<string, string> = {
   '/operating-kpis': 'operations.kpi.read',
   '/operations': 'operations.kpi.read',
   '/performance': 'performance.read',
+  '/intelligence': 'dashboard.executive.read',
   '/compliance': 'launch_gate.read',
   '/disputes': 'dispute.read',
   '/legal-documents': 'documents.read',
