@@ -3319,3 +3319,13 @@
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-25T23:34:50.000Z; assignment: V5 conformance review
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-25T23:34:27.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-25T23:34:54.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T00:01:06.924Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-25T23:38:38.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-25T23:38:51.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-25T23:39:48.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-25T23:38:22.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-25T23:38:33.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
