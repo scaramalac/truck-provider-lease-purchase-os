@@ -156,3 +156,12 @@
 ## 2026-12-26T08:51:01.905Z
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-26T08:30:14.000Z; assignment: Merge-train regression watch
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T08:29:57.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-26T08:56:02.371Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-26T08:33:35.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-26T08:33:26.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-26T08:33:43.000Z; assignment: V5 conformance review
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-26T08:33:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat
