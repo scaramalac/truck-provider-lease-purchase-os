@@ -720,3 +720,11 @@
 - WARNING: `gino` entered idle (was active), age 23m, last activity 2026-12-26T16:02:33.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-26T16:05:18.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-26T16:31:01.579Z
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-26T16:10:43.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-26T16:10:38.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-26T16:10:41.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-26T16:10:38.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
