@@ -918,3 +918,7 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T18:51:01.761Z
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-26T18:30:44.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-26T18:30:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
