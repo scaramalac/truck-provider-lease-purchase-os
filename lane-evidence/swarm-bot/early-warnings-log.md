@@ -356,3 +356,9 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-26T04:49:47.000Z; assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T05:16:01.956Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-26T04:53:20.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
