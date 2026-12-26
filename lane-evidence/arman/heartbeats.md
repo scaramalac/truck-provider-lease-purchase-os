@@ -1307,3 +1307,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-26 — vigil: oracle-aging asymmetry registered; divergence taxonomy two-sided complete; watch 250
 - Oracle-aging asymmetry: oracles and implementations age asymmetrically — an oracle correct at authoring time can silently become wrong as the domain evolves beneath it, and the failure direction differs from implementation-drift. Two-sided taxonomy complete: divergence now classifiable on both axes. Watch 250 — quarter-millennium of post-terminal monitoring cycles sustained without decay. Zero additional findings.
+
+## 2026-12-26 — vigil: DIVERGENCE-002 likely oracle-maintenance — oracle-aging asymmetry instancing immediately
+- Divergence-002 preliminary classification as oracle-maintenance rather than canon-defect: the oracle-aging asymmetry instancing within cycles of being named — the fixture's floor-at-zero semantics predating the protected-floor canon evolution, an oracle left behind by domain growth. Doctrine-generation lineage requirement registered: generated doctrines must carry lineage back to their evidence — the laundering surface at the doctrine layer, where a doctrine without lineage is indistinguishable from an asserted one. F01 passthrough behaviorally confirmed. Zero additional findings.
