@@ -612,3 +612,10 @@
 
 ## 2026-12-26T15:01:01.586Z
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-26T15:06:01.532Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-26T14:44:33.000Z; assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-26T14:44:51.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-26T14:44:34.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-26T14:45:48.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T14:44:38.000Z; assignment: unknown
