@@ -92,7 +92,18 @@ function cents(value: number) {
 
 export function percentOfCents(amountCents: number, percent: number) {
   if (!Number.isSafeInteger(amountCents) || !Number.isFinite(percent) || percent < 0 || percent > 100) throw new Error('invalid percentage compensation input');
-  const numerator = BigInt(amountCents) * BigInt(Math.round(percent * 100));
+  // Input conversion is exact-by-scale (W10 discharge): percent arrives as float64
+  // from a numeric(7,4) schema column, and 4 decimal places scaled by 10^4 is ALWAYS
+  // an exact integer mathematically. The float64 representation error on
+  // percent * 10000 is ~1e-10 relative - five orders of magnitude below the 0.5
+  // flip threshold - so Math.round(percent * 10000) recovers the exact integer
+  // hundredths of basis points for EVERY schema-legal input. No conversion rounding
+  // tie can ever exist: the pre-repair percent * 100 conversion manufactured ties
+  // (1.0050% = exactly 100.5bp) that float-represented below the tie and converted
+  // downward - systematic ~1bp underpayment adverse to the contractor, the protected
+  // party. Scaling by 10000 eliminates the conversion species entirely; ties exist
+  // only in the final BigInt division where the sign-aware doctrine regime governs.
+  const numerator = BigInt(amountCents) * BigInt(Math.round(percent * 10000));
   // Sign-aware rounding, half away from zero - same genus repair as
   // basisPointsOf (PR177): unconditional addition of half the divisor rounds
   // every negative remainder +1 toward zero, including exact negative divisions
@@ -102,8 +113,8 @@ export function percentOfCents(amountCents: number, percent: number) {
   // exported and negative gross linehaul (reversal/correction settlements) is
   // a domain-possible future shape - optimism in the negative space would
   // overstate contractor compensation exactly where corrections bite.
-  const adjusted = numerator >= 0n ? numerator + 5000n : numerator - 5000n;
-  return Number(adjusted / 10000n);
+  const adjusted = numerator >= 0n ? numerator + 500000n : numerator - 500000n;
+  return Number(adjusted / 1000000n);
 }
 
 function deductionLine(type: SettlementDeductionType, amountCents: number, description: string, contractualBasis: string, sourceReference?: string): SettlementLineInput[] {
@@ -337,7 +348,7 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     deferralsCreated,
     recoupments,
     waterfallProof,
-    roundingRule: 'Percentage compensation and protected-floor percentages use exact integer-cent arithmetic, rounding half up to the nearest cent. Recoupment capacity is rounded down so the 25% cap is never exceeded. Temporal proration of contractor charges (weekly/monthly rate-to-period conversion) uses exact integer arithmetic rounding down toward zero in the contractor\'s favor — proration outputs are deduction inputs, and the protected party is the contractor; no float regime exists in proration. Accessorial pass-through is not percentage-reduced.'
+    roundingRule: 'Percentage compensation and protected-floor percentages use exact integer-cent arithmetic, rounding half up to the nearest cent; percent input conversion is exact-by-scale for numeric(7,4) percent inputs (hundredths of basis points) — no conversion rounding species exists, ties exist only in the final sign-aware division. Recoupment capacity is rounded down so the 25% cap is never exceeded. Temporal proration of contractor charges (weekly/monthly rate-to-period conversion) uses exact integer arithmetic rounding down toward zero in the contractor\'s favor — proration outputs are deduction inputs, and the protected party is the contractor; no float regime exists in proration. Accessorial pass-through is not percentage-reduced.'
   };
 }
 
