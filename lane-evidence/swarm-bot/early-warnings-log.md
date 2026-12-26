@@ -416,3 +416,7 @@
 
 ## 2026-12-26T06:26:03.747Z
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T06:04:07.000Z; assignment: unknown
+
+## 2026-12-26T06:31:01.689Z
+- CRITICAL: `security-reviewer` entered no-signal (was dead), age 8d, last activity never observed; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
