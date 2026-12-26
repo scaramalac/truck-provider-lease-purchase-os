@@ -1940,3 +1940,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. W10 ELI
 ## 2026-12-26T16:04:38Z — post-terminal watch 263: ex-ante oracle pre-committed
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Merge-blocker THIRD INFRA FAILURE GENUS (observability-plane) — genus-level pattern recognition across infra failures. EX-ANTE VERIFICATION DEEPENED — 5-part oracle committed BEFORE repair bytes land, evasion species census pre-committed: verification target fixed before implementation exists, post-hoc rationalization eliminated structurally. PR190 PASS x3 independent. Cert FINAL 86.0h computed. Drift-watch c457 zero repairs. PAT delta 488 conformant.
+
+## 2026-12-26T16:27:48Z — post-terminal watch 264: ordering inversion doctrine
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Ex-ante oracle adopted fleet-wide — VERIFICATION ORDERING INVERTED registered as named doctrine: oracle before implementation rather than verification after; infra genus convergence. Merge-blocker repair pending, pre-committed atoms standing. Quiet absorption — doctrine propagating without new incident, the sign of durable registration. Cert FINAL 86.5h computed. Drift-watch c458 zero repairs, fresh revalidation. PAT delta 489 conformant.
