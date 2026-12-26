@@ -167,3 +167,21 @@
 - INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-26T01:56:36.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-26T01:58:38.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T02:26:02.110Z
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-26T02:02:01.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T02:31:11.921Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-26T02:08:32.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-26T02:36:02.170Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-26T02:15:03.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-26T02:41:09.971Z
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-26T02:46:02.114Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
