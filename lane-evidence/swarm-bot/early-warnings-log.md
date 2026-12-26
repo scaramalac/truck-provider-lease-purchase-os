@@ -811,3 +811,11 @@
 ## 2026-12-26T17:36:01.663Z
 - WARNING: `alva` entered idle (was active), age 23m, last activity 2026-12-26T17:12:59.000Z; assignment: CI-truth matrix/pin procedure verification
 - RESOLVED: `arman` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T17:41:01.667Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-26T17:20:50.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-26T17:20:25.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-26T17:20:21.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-26T17:20:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-26T17:20:24.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path

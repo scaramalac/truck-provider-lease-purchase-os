@@ -1,13 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-26T17:36:01.663Z)
+# SWARM BOT early warnings — current (2026-12-26T17:41:01.667Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 23m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-26T17:12:59.000Z |
-| warning | cto | idle | 1h 49m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T15:46:46.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-26T17:20:50.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-26T17:20:25.000Z |
+| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-26T17:20:21.000Z |
+| warning | cto | idle | 1h 54m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T15:46:46.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-26T17:20:33.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-26T17:20:24.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | dead | 2d | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
