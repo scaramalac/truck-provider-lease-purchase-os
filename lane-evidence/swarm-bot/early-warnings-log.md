@@ -69,3 +69,9 @@
 - WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-26T07:30:35.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-26T07:30:17.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-26T07:30:06.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-26T07:56:06.436Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T07:34:16.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
