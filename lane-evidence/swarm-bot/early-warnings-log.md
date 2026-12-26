@@ -326,3 +326,10 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-26T10:56:00.000Z; assignment: unknown
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-26T10:56:03.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-26T10:53:58.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-26T11:21:06.790Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-26T10:59:56.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
