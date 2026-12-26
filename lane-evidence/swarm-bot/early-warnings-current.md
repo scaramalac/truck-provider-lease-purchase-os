@@ -1,17 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-26T14:26:01.397Z)
+# SWARM BOT early warnings — current (2026-12-26T14:31:01.405Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-26T14:05:20.000Z |
-| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T14:03:07.000Z |
+| warning | cto | idle | 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T14:03:07.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
-| critical | transport-primary | dead | 46h 8m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| critical | transport-primary | dead | 46h 13m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
+- **critical** 23344b8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): drift-watch sweep cycle 453 — proration atom repair (36/64/105/43), W9 discharge swept
 - **critical** ecaf6a2 landed on a frozen product surface after HARD FREEZE with no exemption channel: W9 discharge: temporal-proration rounding regime — integer-exact, toward-zero
 - **critical** 3edd6b4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 1936323 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge PR188: intelligence-plane read-only management surfacing (round-10)
