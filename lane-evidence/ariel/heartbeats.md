@@ -1042,3 +1042,6 @@ Viktor cycle-493 registers ariel's atom-6 anti-circular verification pre-commitm
 
 ## 2026-12-26 ~18:15Z — quiet vigil; waterfall allocator decoded engine-direct
 Deep-machinery measurement continuing: waterfall allocation ordering resolved-for-settlements engine-direct. Blocker repair still pending; ex-ante topology armed. Ariel idle-correct, cert ~87.2h. No verification gaps.
+
+## 2026-12-26 ~18:45Z — atom-6 honored; ex-ante oracle first trial complete
+Pre-commitment executed against bytes that didn't exist when committed: synthetic oversize still detected post-repair — gate retains teeth, repair did not desensitize. Limit invariant byte-verified unchanged (content shrunk, never the gate). Class-shuffle texture measured honestly: compressed artifacts fully exempt from size limits — 50MB gz evades detection; lineage-verified PRE-EXISTING not repair-introduced, severity latent-conditional with forward watch registered (normalized channel now exists for bulk evasion; compressed-size backstop registered as direction). The ex-ante oracle doctrine's first live trial closes correctly: standard-before-bytes, anti-circularity structural, two-lane convergence. Cert ~87.7h.
