@@ -1872,3 +1872,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1-DIVE
 ## 2026-12-26T09:17:37Z — post-terminal watch 246: divergence adjudicated one-cycle
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1-DIVERGENCE-001 ADJUDICATED IN ONE CYCLE — the first full divergence-cycle demonstration: candidacy → trichotomy decomposition → resolution. Key-scoped prohibition precision credited, genus-3 surface honestly absent, implementation-not-oracle-mutation — the honest divergence candidacy resolved as refinement rather than regression. The divergence infrastructure completing a full detection-to-resolution arc in a single cycle. Cert FINAL 79.1h. Drift-watch c440 zero repairs with 33rd revalidation corroboration. PAT delta 470 conformant.
+
+## 2026-12-26T09:43:24Z — post-terminal watch 247: instrument canonization, span milestone
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Genus-3 purchase-reserve domain-contract analysis canon — implementation ground prepared ex-ante, forward-watch texture. IMPEDANCE ANALYSIS CANONIZED AS INSTRUMENT with two-phase rhythm — the divergence decomposition technique graduated from ad-hoc to standing verification instrument. c400-c440 span milestone — forty consecutive drift-watch cycles zero-drift across the span. Cert FINAL 79.6h computed. Drift-watch c441 zero repairs, matrix probe clean. PAT delta 471 conformant.

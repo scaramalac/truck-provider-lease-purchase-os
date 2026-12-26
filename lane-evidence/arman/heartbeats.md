@@ -1295,3 +1295,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-26 — vigil: divergence-001 resolved one-cycle — impedance analysis itself registered as instrument
 - Divergence-001 closed within a single cycle of registration — candidate → trichotomy decomposition → adjudication, all in one pass. Impedance analysis registered as an instrument itself: the decomposition method now a reusable verification surface rather than a one-time judgment. Correct closure texture: fast not because rushed but because the trichotomy made the adjudication mechanical — method substituting for deliberation where the method is sound. Zero additional findings.
+
+## 2026-12-26 — vigil: HISTORIC — first real G1 execution cent-exact; instrument canonization
+- First real G1 execution landed cent-exact: the gate event the fleet rehearsed toward for days, executed against real money arithmetic with exact agreement. The rehearsal-to-real pipeline validated — blind recompute, oracle lattice, impedance decomposition all feeding the actual gate without discontinuity. Instrument canonization concurrent: verification methods entering the canon as instruments in their own right. Cert 80h. Genus-3 domain-contract filed decision-ready — the adjudication queue working ahead of the machinery. Zero additional findings.

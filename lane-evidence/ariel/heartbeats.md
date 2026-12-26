@@ -985,3 +985,6 @@ Divergence resolved exactly along gino's trichotomy: prohibition key-scoped (gen
 
 ## 2026-12-26 ~10:30Z — quiet vigil; divergence-001 one-cycle closure registered
 Fleet texture: divergence-to-adjudication-to-closure in a single cycle — the impedance-analysis instrument (qa) plus evidence-trichotomy input (gino) plus owner adjudication converging without drift. Zero open implementation PRs; genus-3 surface not yet in motion. Ariel idle-correct, cert ~79.3h.
+
+## 2026-12-26 ~11:00Z — G1 first real execution cent-exact; erratum-doctrine nativity confirmed
+Qa cycle-128 absorbed: first oracle-vs-engine execution end-to-end, CENT-EXACT zero divergences. The verification-doctrine significance is not the match — it is the scope registration: five honest what-this-is-NOT items including mapping-manufactured withholding, single-case rounding-path-unexercised, and adapter-mediation-unreviewed self-disclosure. This is the PR169-erratum verdict-scoping doctrine operating NATIVELY in another lane's instrument evidence — no longer propagated, but native. Ariel non-claim per duplication economics: qa self-scoped correctly, zero marginal value in re-verification. The remaining blocked-case queue (F01/F02 genus-3, CPM absence) maps the implementation surfaces ahead. Cert ~80.1h.
