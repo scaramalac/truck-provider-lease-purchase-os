@@ -347,3 +347,12 @@
 - WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-26T04:45:37.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-26T04:46:00.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 24m, last activity 2026-12-26T04:42:05.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T05:11:01.412Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-26T04:49:39.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-26T04:50:23.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-26T04:49:47.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
