@@ -82,3 +82,17 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-26T07:40:59.000Z; assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-26T07:38:12.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T08:07:29.243Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-26T07:45:52.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-26T07:46:39.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-26T07:46:29.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-26T07:46:49.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-26T07:42:38.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-26T07:46:35.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 25m, last activity 2026-12-26T07:42:28.000Z; assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-26T07:46:58.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
