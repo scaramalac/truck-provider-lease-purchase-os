@@ -238,3 +238,7 @@
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T09:39:34.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-26T09:39:47.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-26T10:06:01.997Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
