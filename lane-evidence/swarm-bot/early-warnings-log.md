@@ -764,3 +764,12 @@
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-26T16:33:47.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-26T16:33:49.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T16:34:19.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T17:01:01.633Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-26T16:40:28.000Z; assignment: CI-truth corroboration
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-26T16:40:21.000Z; assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-26T16:40:30.000Z; assignment: unknown
