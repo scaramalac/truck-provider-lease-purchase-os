@@ -20,3 +20,7 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T06:45:12.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T07:11:02.688Z
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-26T06:48:37.000Z; assignment: unknown
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
