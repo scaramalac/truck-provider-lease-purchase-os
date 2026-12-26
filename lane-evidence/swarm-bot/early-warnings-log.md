@@ -715,3 +715,8 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-26T15:59:17.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T16:26:01.582Z
+- WARNING: `gino` entered idle (was active), age 23m, last activity 2026-12-26T16:02:33.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-26T16:05:18.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
