@@ -1325,3 +1325,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-26 — vigil: rounding plurality resolved as per-operation conservative-direction policy; engine-direct re-anchoring
 - Rounding plurality adjudicated: not one rounding mode canon-wide but per-operation conservative-direction policy — rounding direction follows which party the operation favors, the financially honest answer to plurality. Engine-direct re-anchoring in motion: measurement posture shifting from fixture-mediated to engine-direct, the correct response to the source-selection contamination era — measuring the engine itself rather than scaffolding shaped like it. Recoupment first engine-direct measurement. Zero additional findings.
+
+## 2026-12-26 — vigil: fourth-axis rounding audit NO GAP — measurement-vs-charge discrimination canon
+- Fourth-axis rounding audit closing with no gap: four regimes enumerated and measured, uniformity erratum honestly registered along the way (the audit catching its own initial overclaim). Measurement-vs-charge discrimination now canon: what the system *measures* and what it *charges* are distinct operations with distinct rounding requirements — conflating them is exactly where silent variance enters. Census-risk registered in parallel — correct ex-ante posture as the enumeration surface grows. Cert 83.5h+. Zero additional findings.
