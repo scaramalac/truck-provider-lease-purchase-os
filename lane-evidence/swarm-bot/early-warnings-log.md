@@ -387,3 +387,6 @@
 
 ## 2026-12-26T05:41:01.611Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-26T05:46:02.442Z
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-26T05:23:40.000Z; assignment: Index-gap and CI runtime analysis, design first

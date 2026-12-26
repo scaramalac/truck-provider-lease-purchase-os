@@ -1,13 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-26T05:41:01.611Z)
+# SWARM BOT early warnings — current (2026-12-26T05:46:02.442Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **17**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 23h 14m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
-| critical | pluto | dead | 23h 14m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
-| critical | security-reviewer | dead | 23h 14m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
-| critical | transport-primary | dead | 37h 23m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | latency-optimizer | idle | 22m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-26T05:23:40.000Z |
+| critical | noe | dead | 23h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
+| critical | pluto | dead | 23h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
+| critical | security-reviewer | dead | 23h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
+| critical | transport-primary | dead | 37h 28m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 410b779 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge PR183: cross-plane reconciliation intelligence (round-8)
