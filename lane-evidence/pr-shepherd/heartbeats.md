@@ -1868,3 +1868,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. QA cycl
 ## 2026-12-26T08:49:40Z — post-terminal watch 245: divergence trichotomy, reset measured
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1-DIVERGENCE-001 adjudication input assembled — the divergence candidate decomposed as a THREE-GENUS EVIDENCE TRICHOTOMY rather than treated monolithically; structured adjudication input with G1 oracle validated pre-execution. Second silent reset measured — 6.5h recurrence interval characterized, scale ruled out as cause, fail-loud stop-loss separable. LP-reserve watch pre-armed ex-ante. Cert 78.4h+ computed; PAT delta 469 conformant.
+
+## 2026-12-26T09:17:37Z — post-terminal watch 246: divergence adjudicated one-cycle
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1-DIVERGENCE-001 ADJUDICATED IN ONE CYCLE — the first full divergence-cycle demonstration: candidacy → trichotomy decomposition → resolution. Key-scoped prohibition precision credited, genus-3 surface honestly absent, implementation-not-oracle-mutation — the honest divergence candidacy resolved as refinement rather than regression. The divergence infrastructure completing a full detection-to-resolution arc in a single cycle. Cert FINAL 79.1h. Drift-watch c440 zero repairs with 33rd revalidation corroboration. PAT delta 470 conformant.

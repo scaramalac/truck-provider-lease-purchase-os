@@ -181,3 +181,35 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-26T08:49:28.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-26T08:52:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T09:17:05.868Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-26T08:55:58.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-26T08:56:17.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-26T08:54:53.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-26T08:55:58.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-26T08:55:07.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T09:21:02.030Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-26T08:58:37.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-26T09:26:03.966Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T09:31:01.901Z
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-26T09:08:13.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-26T09:08:54.000Z; assignment: unknown
+
+## 2026-12-26T09:36:02.245Z
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-26T09:14:39.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-26T09:14:22.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
