@@ -189,3 +189,8 @@
 ## 2026-12-26T02:51:02.139Z
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-26T02:30:59.000Z; assignment: CI-truth corroboration
 - WARNING: `cto` entered idle (was active), age 49m, last activity 2026-12-26T02:02:01.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-26T02:56:02.142Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-26T02:34:33.000Z; assignment: unknown
