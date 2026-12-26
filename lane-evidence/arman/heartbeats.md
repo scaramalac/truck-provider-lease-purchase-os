@@ -1277,3 +1277,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-9 complete 3/3, round-10 armed; cert 76.7h — sustained convergence era deepening
 - Round-9 closed 3/3 same-day-scale; round-10 armed with two-gate composition catalogs (25 recipes pre-verified). Cert 76.7h — sustained-verification era well past three days and deepening. The compositional infrastructure now in motion: recipes composed through two gates before canon admission — composition as a verification surface, not merely an authoring convenience. Zero additional findings.
+
+## 2026-12-25 — vigil: honest-absent species registered in 36-demand scan; PR187 merged round-10 1/3
+- Honest-absent: the correct negative texture — absence honestly registered where a demand doesn't apply or isn't satisfiable, rather than vacuously satisfied or silently omitted. The species completing the satisfaction-honesty axis: honest-satisfy / honest-fail / honest-absent — vacuous satisfaction being the dishonest fourth vertex the gates were built to exclude. PR187 catalog merged with 36-demand scan zero violations. Zero additional findings.

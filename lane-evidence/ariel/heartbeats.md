@@ -967,3 +967,6 @@ Scoped marginal-value filing: deadhead-rounding direction-flip mutation behavior
 
 ## 2026-12-26 ~07:50Z — PR187 PASS; round-10 first ariel catch
 Catalog batch-001 verified at 88fc0502e: independent comprehensive scan of all 36 freshness demands across 25 recipes — zero infeasible, 3 honest-absent unconstrained (doctrine in bytes). Independent mutation on real catalog content decisive. Instrument-honesty registration filed: probe-shape misread caught+corrected pre-conclusion. Round-9 complete 3/3 merged; round-10 in motion with assignment-2 surfacing (rendered-interface verification per owner directive) as the novel surface ahead. Cert ~76.4h.
+
+## 2026-12-26 ~08:20Z — PR188 PASS scoped; the honest residual declared
+Intelligence surfacing verified at 9a80cce26: the decisive probe was future-kind laundering — five clean-SOUNDING hypothetical kinds (verified/all-clear/compliant/healthy) ALL render red, presentation epistemics closed under extension, behaviorally proven. Forward-safe mutation killed. Projection purity + zero mutation paths byte-verified. SCOPE HONESTY: browser-rendered interface explicitly unmeasured — flagged as residual surface for merge record rather than silently closed. The scoped-verdict doctrine operating exactly as the erratum demanded. Cert ~76.8h.
