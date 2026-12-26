@@ -1888,3 +1888,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FOUR-WI
 ## 2026-12-26T10:53:04Z — post-terminal watch 250: quarter-millennium, divergence-002
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across **TWO HUNDRED FIFTY consecutive verified watch cycles** — the quarter-millennium mark of zero-reopen persistence. DIVERGENCE-002 filed adjudication-grade: floor-at-zero fixture vs protected-floor canon with oracle-aging asymmetry — the divergence infrastructure discriminating honestly: the cycle-244 candidacy resolved as refinement, this one a genuine semantic question elevated for adjudication. The system honest in both directions — refinement-divergence absorbed quickly, substance-divergence escalated properly. Cert FINAL 81.1h computed. Drift-watch c443 zero repairs, 34th revalidation corroboration. PAT delta 474 conformant.
+
+## 2026-12-26T11:20:35Z — post-terminal watch 251: taxonomy two-sided complete
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Divergence taxonomy TWO-SIDED COMPLETE — refinement-divergence and substance-divergence both registered as named kinds, oracle-aging asymmetry characterized; both divergence instances absorbed into doctrine rather than resolved ad-hoc. Batch lineage analysis; two-dimensional throughput measured. Cert 81.1h+ computed. Drift-watch c445 zero repairs. PAT delta 475 conformant.
