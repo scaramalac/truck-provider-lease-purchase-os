@@ -192,3 +192,11 @@
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-26T08:55:58.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-26T08:55:07.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T09:21:02.030Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-26T08:58:37.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
