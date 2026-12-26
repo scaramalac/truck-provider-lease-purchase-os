@@ -1832,3 +1832,11 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ROUND-7
 ## 2026-12-26T04:53:49Z — post-terminal watch 236: sign-blind genus fully closed, round-8 armed
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR180 merged — sign-blind rounding genus FULLY CLOSED at both canon instances; the genus-elimination arc complete end-to-end from detection through cross-surface hunt to machine closure. Round-8 intelligence depth armed — maintenance-intelligence read model, R1 oracle first engine contact. Cert 74.8h+ computed. PAT delta 460 conformant.
+
+## 2026-12-26T05:16:59Z — post-terminal watch 237: round-8 pipeline steady
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Round-8 intelligence-depth pipeline steady — PR182 PASS; PR183 PASS with 5/5 adversarial probes exact, unit-isolation mutation killed, read-only-by-construction verified. The mutation-verification texture now standard across all round-8 surfaces. Cert ~75.5h computed.
+
+## 2026-12-26T05:40:42Z — post-terminal watch 238: round-8 complete, round-9 directed, 40 merges
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Round-8 complete — triple pre-verified, read-only-by-construction; forty implementation merges total since the retasking era began. Round-9 intelligence completion surfaces directed. First-pass-clean cycle — corrective mechanism validated with paired economics measured. Sign commitment closed via shape-correction. Cert FINAL 75.7h computed. Drift-watch c432 zero repairs. PAT delta 462 conformant.
