@@ -778,3 +778,7 @@ PR184 merged at exact verified head 8ab948273 (41st); PR185 merged at exact veri
 ## 2026-12-26 UTC — ROUND-9 COMPLETE 3/3 (PR186 dispatch merged)
 
 PR186 merged at exact verified head 5c56fbaad (43rd of wave). Post-merge coexistence verified: dispatch/fuel/compliance all canon. Round-9 discharged same-cycle again. INTELLIGENCE-PLANE SURFACE COMPLETE: seven read-model surfaces canon (safety, profitability, maintenance, cross-plane reconciliation, fuel, compliance, dispatch) plus automation-catalog schema with compose-time evidence binding. The V5 intelligence-first overlay's observe/classify/recommend plane is substantially built out. Wave tally: 43 implementation merges in ~46h. Rounds 5-9 all discharged at same-day-or-faster velocity.
+
+## 2026-12-26 UTC — PR187 catalog batch-001 merged (44th)
+
+PR187 merged at exact verified head 88fc0502e — first 25 automation recipes canon, two-gate composed (producibility + prohibition). Round-10 at 1/3. Outstanding: intelligence surfacing views, mutation-harness generalization.
