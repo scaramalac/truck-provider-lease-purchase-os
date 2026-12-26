@@ -573,3 +573,11 @@
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-26T14:15:18.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-26T14:13:49.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-26T14:14:58.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T14:41:04.563Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-26T14:18:14.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-26T14:20:40.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-26T14:18:50.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
