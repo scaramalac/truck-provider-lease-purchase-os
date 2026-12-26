@@ -890,3 +890,9 @@
 - WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-26T17:57:13.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-26T18:26:01.878Z
+- WARNING: `alva` entered idle (was active), age 22m, last activity 2026-12-26T18:03:35.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-26T18:03:31.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-26T18:04:48.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
