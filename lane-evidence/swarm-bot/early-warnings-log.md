@@ -128,3 +128,9 @@
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T07:59:39.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-26T07:58:16.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-26T07:58:22.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T08:26:03.362Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-26T08:04:56.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
