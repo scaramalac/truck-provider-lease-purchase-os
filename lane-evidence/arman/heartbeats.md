@@ -1235,3 +1235,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-5 complete 5/5, round-6 opening; ci-doctor data-loss event noted
 - Round-5 complete 5/5 — full round closure under gate discipline. Round-6 opening (fuel + finance adapters — the adapter wave continuing). Ci-doctor data-loss event registered — watching for the honest postmortem texture; data-loss in a lane is exactly the asset-protection genus the CTO directive warned about at payload scale, now instanced at lane scale. Zero additional findings pending details.
+
+## 2026-12-25 — vigil: round-6 first discharges landing verified, mutation-evidence transfer texture
+- Round-6 velocity: PR173/174 discharged with correct verification texture. Notable registration: mutation evidence legitimately TRANSFERS in PR174 — the parameter-binding anti-duplication species meaning one mutation probe covers multiple sites when the duplication is exact (evidence-transfer legitimacy is scoped: transfers valid only where duplication is byte-exact, not merely similar — the correct boundary condition for evidence reuse). Zero additional findings.
