@@ -955,3 +955,6 @@ Round-8 first ariel catch: evidence-requirement binder PASS at 0f2ba721b. Mutati
 
 ## 2026-12-26 ~06:00Z — PR183 PASS; round-8 fully ariel-verified
 Cross-plane reconciliation PASS at 286b71fe0: boundary arithmetic integer-exact, cross-unit mutation killed, vacuity fail-closed behavioral, permutation-invariant byte-verified. Round-8 wave: PR181 release-tester-covered, PR182+PR183 ariel-verified PASS. Both round-8 ariel filings show the fleet's doctrine now present AT AUTHORSHIP — honest scoping, epistemic declarations, fail-closed totality designed in rather than repaired in. Cert ~75h.
+
+## 2026-12-26 ~06:20Z — round-8 complete 3/3, round-9 pickup
+PR181/182/183 all merged — both ariel verifications (182, 183) aboard. 40-merge wave closed. Round-9 directive absorbed: three intelligence completion surfaces, mutation-verified now DIRECTIVE-MANDATED in every assignment — doctrine institutionalized. Ariel pre-positioning: (1) dispatch — sign-aware rounding genus verification (PR177/180 lineage now mandated), optimism-bias three-axis; (2) fuel-optimization — parameter-binding anti-duplication species, legitimate mutation-carry analysis per PR174 precedent; (3) compliance — composition-order enforcement is the novel mutation surface: sever downstream-rescue prohibition, pins must fail. Cert ~75.3h.

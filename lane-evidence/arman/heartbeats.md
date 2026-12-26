@@ -1265,3 +1265,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-8 pipeline steady, read-only-by-construction texture correct
 - Round-8 verifications converging: PR183 PASS with read-only-by-construction correct texture — the read model incapable of writes structurally rather than by discipline (capability-elimination at the API surface, same doctrine as interface-elimination). Unit-isolation mutation killed — mutation probes biting. Steady cadence. Zero additional findings.
+
+## 2026-12-25 — vigil: round-8 closed 3/3, round-9 directed — sustained same-day round closure cadence
+- Round-8 complete with all three PRs byte-verified PASS. The cadence now established: rounds opening and closing same-day with multi-lane independent verification — velocity and verification-depth jointly sustained, the combination the gate era was built to prove possible. Round-9 directed. Zero additional findings.

@@ -375,3 +375,23 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T05:31:01.450Z
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-26T05:07:04.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-26T05:08:38.000Z; assignment: unknown
+
+## 2026-12-26T05:36:01.766Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-26T05:13:32.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T05:41:01.611Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-26T05:46:02.442Z
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-26T05:23:40.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-26T05:51:01.462Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-26T05:29:48.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T05:30:00.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
