@@ -133,3 +133,15 @@ MUST inject `PRIVATE_OBJECT_STORAGE_BACKEND=local_private_development` explicitl
 (explicit-local is legal everywhere; only the silent fallback is forbidden).
 Symptom: document-upload e2e flows hang/timeout with the fail-closed error in the
 server log.
+
+## Python TLS on this host (api.github.com cert verification failures)
+
+This host's python 3.14 has no certifi module and its internal CA store does not
+carry the current Let's Encrypt chain roots — python urllib against api.github.com
+fails with "certificate has expired" even though the chain is valid (openssl
+verifies fine; git is unaffected because it uses its own bundle). This onset
+correlates with upstream cert rotation, not network failure.
+
+Corrective: `export SSL_CERT_FILE="C:/Program Files/Git/ucrt64/etc/ssl/certs/ca-bundle.crt"`
+or pass `ssl.create_default_context(cafile=...)` explicitly. Never disable
+certificate verification as a workaround.
