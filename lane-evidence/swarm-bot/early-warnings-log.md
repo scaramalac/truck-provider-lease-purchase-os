@@ -122,3 +122,10 @@
 ## 2026-12-26T01:46:02.018Z
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-26T01:25:18.000Z; assignment: unknown
+
+## 2026-12-26T01:51:02.041Z
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-26T01:28:45.000Z; assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-26T01:28:38.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-26T01:29:10.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-26T01:28:36.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
