@@ -1,16 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-26T20:11:02.728Z)
+# SWARM BOT early warnings — current (2026-12-26T20:16:02.202Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-26T19:50:14.000Z |
-| warning | cto | idle | 1h 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T18:31:17.000Z |
+| info | arsen | idle | 23m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-26T19:52:58.000Z |
+| warning | cto | idle | 1h 44m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T18:31:17.000Z |
+| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-26T19:53:14.000Z |
+| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-26T19:53:02.000Z |
+| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-26T19:53:17.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-26T19:48:41.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-26T19:53:46.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-26T19:53:24.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | space | idle | 22m | vanilla-router | — | 2026-12-26T19:48:56.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-26T19:53:15.000Z |
 | critical | transport-primary | dead | 2d | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
