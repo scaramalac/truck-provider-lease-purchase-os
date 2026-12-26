@@ -341,3 +341,9 @@
 - RESOLVED: `arman` returned to active (was idle); assignment: unknown
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-26T05:06:13.590Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-26T04:43:28.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-26T04:45:37.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-26T04:46:00.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 24m, last activity 2026-12-26T04:42:05.000Z; assignment: Traceability union repair plus architecture current-state documentation
