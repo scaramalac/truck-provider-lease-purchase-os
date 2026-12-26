@@ -701,3 +701,11 @@
 - WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-26T15:46:46.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-26T15:50:43.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-26T16:16:01.608Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-26T15:54:03.000Z; assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-26T15:53:53.000Z; assignment: unknown
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T15:54:18.000Z; assignment: unknown
