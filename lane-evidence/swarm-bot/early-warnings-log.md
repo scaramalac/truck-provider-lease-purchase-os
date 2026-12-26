@@ -335,3 +335,9 @@
 - WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-26T04:33:36.000Z; assignment: unknown
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-26T04:33:58.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-26T05:01:04.888Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
