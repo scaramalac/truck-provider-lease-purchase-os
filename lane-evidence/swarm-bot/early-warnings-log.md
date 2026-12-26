@@ -590,3 +590,41 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-26T14:25:50.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-26T14:24:55.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-26T14:25:58.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T14:51:02.130Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-26T14:29:14.000Z; assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-26T14:29:33.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-26T14:29:34.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-26T14:26:42.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-26T14:28:12.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T14:56:01.499Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-26T14:34:48.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T15:01:01.586Z
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-26T15:06:01.532Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-26T14:44:33.000Z; assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-26T14:44:51.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-26T14:44:34.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-26T14:45:48.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T14:44:38.000Z; assignment: unknown
+
+## 2026-12-26T15:11:10.023Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 24m, last activity 2026-12-26T14:46:23.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-26T14:48:39.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
