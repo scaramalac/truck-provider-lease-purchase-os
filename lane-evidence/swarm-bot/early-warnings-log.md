@@ -652,3 +652,9 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-26T15:10:26.000Z; assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-26T15:36:01.550Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-26T15:14:47.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-26T15:12:35.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-26T15:15:57.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes

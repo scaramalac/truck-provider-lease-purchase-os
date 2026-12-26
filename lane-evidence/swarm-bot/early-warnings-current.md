@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-26T15:31:01.550Z)
+# SWARM BOT early warnings — current (2026-12-26T15:36:01.550Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-26T15:10:26.000Z |
+| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-26T15:14:47.000Z |
+| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T15:12:35.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-26T15:15:57.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
-| critical | transport-primary | dead | 47h 13m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| critical | transport-primary | dead | 47h 18m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 21cb1e8 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): drift-watch sweep cycle 455 — proration atoms re-repaired for W10 (19/26/101/118)
