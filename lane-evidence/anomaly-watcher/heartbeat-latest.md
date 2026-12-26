@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-26T05:26:39.644Z
-Integration: `4d2c210cdb89de7599a3f11b605ab0f622f85217`
+Generated: 2026-12-26T05:56:24.795Z
+Integration: `44261b957255c12b8b34fb326d311c25c7b58b22`
 Main: `2291118258eb523e3b45c71d6c7abcff1e707be9`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -9,6 +9,9 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - **CRITICAL** `AW-MIG-INTEGRATION-POST-FREEZE-MUTATION` — integration migration tree changed after the freeze ruling — status `active`; owner: CTO / migration steward
 - **CRITICAL** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift differs from the steward-dispositioned 0027/0138/0140 plus dropped-0136 shape — status `active`; owner: migration steward / CTO
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-286b71f` — RESOLVED-POST-TERMINATION: commit 286b71f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-0f2ba72` — RESOLVED-POST-TERMINATION: commit 0f2ba72 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-6135a34` — RESOLVED-POST-TERMINATION: commit 6135a34 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-bd760f5` — RESOLVED-POST-TERMINATION: commit bd760f5 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-1a9dc4b` — RESOLVED-POST-TERMINATION: commit 1a9dc4b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-dc16a21` — RESOLVED-POST-TERMINATION: commit dc16a21 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
