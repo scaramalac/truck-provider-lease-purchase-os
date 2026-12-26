@@ -750,3 +750,4 @@ Committing and pushing.
 - 2026-12-26T06:35:20Z — scan cycle: no new writer sweep beyond c434; ledger steady (16 defects + 3 watch items); continuing scan.
 - 2026-12-26T06:36:14Z — scan cycle: no new writer sweep beyond c434; ledger steady (16 defects + 3 watch items); continuing scan.
 - 2026-12-26T07:00:33Z — corrective verification: writer 47dc1983e drift-watch c435 VERIFIED (report drift-watch-c435-verification-2026-12-25.md) — revalidation replicated (32nd corroboration), round-9 completion correctly swept. Open ledger 16 defects + 3 watch items.
+- 2026-12-26T07:25:14Z — corrective verification: writer 45a7ecf07 drift-watch c436 VERIFIED (report drift-watch-c436-verification-2026-12-25.md) — zero-drift machine-validated. Open ledger 16 defects + 3 watch items.
