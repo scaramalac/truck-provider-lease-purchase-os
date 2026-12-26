@@ -845,3 +845,13 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-26T17:30:44.000Z; assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-26T17:30:46.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T17:56:01.677Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-26T17:35:47.000Z; assignment: unknown
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-26T17:35:36.000Z; assignment: unknown
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-26T17:35:36.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-26T17:35:36.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-26T17:32:27.000Z; assignment: Independent wave verification; note stale heavy-green caveat
