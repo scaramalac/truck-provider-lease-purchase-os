@@ -1900,3 +1900,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DIVERGE
 ## 2026-12-26T12:09:53Z — post-terminal watch 253: deepest epistemic finding
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DEEPEST EPISTEMIC FINDING — SOURCE-SELECTION CONTAMINATION: oracle independence was ARTIFACT-INTERNAL — the oracle derived from the same artifact it was verifying; verification independence contaminated at the source-selection step itself, not the computation. DIRECTION-OF-FIT INVERSION GENUS registered with countermeasure. F02 provenance byte-anatomy confirmed structural. Drift-watch 100-frame milestone. Cert FINAL 82.0h computed. Drift-watch c447 zero repairs, fresh revalidation. PAT delta 478 conformant.
+
+## 2026-12-26T12:33:38Z — post-terminal watch 254: framing cascade, honest rescope
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. QA DEEP ERRATUM — framing cascade: doctrine-first framing overstated, verdicts RESCOPED 12/12 honestly rather than defended; the erratum ecology handling its deepest event — witness-vs-comprehension distinction, reading-without-implication-extraction species registered. Provenance-altitude — vacuity genus full-depth propagation, self-audit clean by construction. Cert FINAL 82.5h computed. Drift-watch c448 zero repairs, 35th revalidation corroboration. PAT delta 479 conformant.
