@@ -412,3 +412,8 @@
 ## 2026-12-26T12:21:02.246Z
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T11:59:30.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-26T11:59:44.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-26T12:26:02.257Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-26T12:05:15.000Z; assignment: CO baseline/provisional report corrections
