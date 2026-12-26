@@ -961,3 +961,6 @@ PR181/182/183 all merged — both ariel verifications (182, 183) aboard. 40-merg
 
 ## 2026-12-26 ~06:50Z — PR185 PASS; composition-order surface verified
 Round-9 first ariel catch: compliance read model PASS at 7e59ce4cb. The pre-positioned mutation executed exactly as armed: severed composition-order enforcement produced the prohibited fabrication (10000bp over unattributable upstream), killed by two pins including the doctrine-named rescue-prohibition pin. Boundary arithmetic integer-exact across all five lapse classes. PR184 release-tester-covered; PR186 (dispatch) pending in wave. Cert ~75.7h.
+
+## 2026-12-26 ~07:20Z — PR186 mutation supplement PASS; round-9 fully ariel-touched
+Scoped marginal-value filing: deadhead-rounding direction-flip mutation behaviorally live (3334→3333bp truncation-laundering), killed by 3 pins including the doctrine-named anti-laundering pin. Duplication economics honored — release-tester's full coverage not re-run; ariel contributed the mutation axis only. Honest carry-analysis boundary registered: lane-profitability second rounding site inferred-not-proven (bytes differ). Round-9 wave: 184 release-tester, 185+186 ariel mutation-verified. Cert ~76h.
