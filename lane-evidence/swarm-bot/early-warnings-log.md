@@ -247,3 +247,11 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-26T03:41:02.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-26T03:40:26.000Z; assignment: unknown
+
+## 2026-12-26T04:06:02.284Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-26T03:44:21.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T03:44:59.000Z; assignment: unknown
