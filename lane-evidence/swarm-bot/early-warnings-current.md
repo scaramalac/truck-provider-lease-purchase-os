@@ -1,14 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-26T03:31:02.254Z)
+# SWARM BOT early warnings — current (2026-12-26T03:46:02.250Z)
 
 Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T03:07:12.000Z |
-| critical | noe | dead | 21h 4m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
-| critical | pluto | dead | 21h 4m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
-| critical | security-reviewer | dead | 21h 4m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
-| critical | transport-primary | dead | 35h 13m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | cto | idle | 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T03:07:12.000Z |
+| critical | noe | dead | 21h 19m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
+| critical | pluto | dead | 21h 19m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
+| critical | security-reviewer | dead | 21h 19m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
+| critical | transport-primary | dead | 35h 28m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** c86735f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
