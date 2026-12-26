@@ -185,3 +185,7 @@
 
 ## 2026-12-26T02:46:02.114Z
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-26T02:51:02.139Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-26T02:30:59.000Z; assignment: CI-truth corroboration
+- WARNING: `cto` entered idle (was active), age 49m, last activity 2026-12-26T02:02:01.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
