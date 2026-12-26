@@ -171,3 +171,6 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T09:06:01.870Z
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-26T08:45:13.000Z; assignment: Index-gap and CI runtime analysis, design first
