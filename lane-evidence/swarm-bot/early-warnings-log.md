@@ -510,3 +510,12 @@
 - WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-26T13:28:54.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-26T13:28:42.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T13:56:01.381Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-26T13:35:14.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-26T13:35:51.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-26T13:35:17.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-26T13:35:35.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-26T13:35:20.000Z; assignment: unknown
