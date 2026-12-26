@@ -238,3 +238,6 @@
 ## 2026-12-26T03:46:02.250Z
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T03:56:02.282Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T03:34:09.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
