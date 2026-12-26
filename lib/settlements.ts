@@ -337,7 +337,7 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     deferralsCreated,
     recoupments,
     waterfallProof,
-    roundingRule: 'Percentage compensation and protected-floor percentages use exact integer-cent arithmetic, rounding half up to the nearest cent. Recoupment capacity is rounded down so the 25% cap is never exceeded. Accessorial pass-through is not percentage-reduced. Temporal proration of charges (weekly/monthly rate conversion) uses exact integer-cent arithmetic rounding toward zero, so prorated deduction charges never round up against the contractor.'
+    roundingRule: 'Percentage compensation and protected-floor percentages use exact integer-cent arithmetic, rounding half up to the nearest cent. Recoupment capacity is rounded down so the 25% cap is never exceeded. Temporal proration of contractor charges (weekly/monthly rate-to-period conversion) uses exact integer arithmetic rounding down toward zero in the contractor\'s favor — proration outputs are deduction inputs, and the protected party is the contractor; no float regime exists in proration. Accessorial pass-through is not percentage-reduced.'
   };
 }
 
@@ -354,31 +354,31 @@ export function inclusiveUtcDayCount(startIso: string, endIso: string) {
 }
 
 /**
- * Truncating integer division rounding toward zero. Numerator and denominator are exact
- * integers (cent-day products and small constant divisors). Fractional parts of the true
- * quotient are multiples of 1/denominator, so the float64 quotient can cross an integer
- * boundary only at magnitudes orders of magnitude beyond any monetary value; truncation of
- * the correctly-rounded quotient is exact throughout the monetary domain.
- *
- * Temporal-proration rounding regime (W9 doctrine, fourth-axis): these outputs are charges
- * deducted from contractor compensation, so the protected party is the contractor and the
- * prorated charge must never round up. Positive amounts therefore round DOWN (toward zero).
- * Negative adjustment shapes, if ever introduced, truncate toward zero as well and must be
- * re-adjudicated under fourth-axis doctrine at introduction.
+ * Temporal-proration exact integer arithmetic (W9 discharge repair, fourth-axis
+ * rounding doctrine). Prorated outputs feed settlement CHARGE inputs deducted from
+ * contractor compensation — the protected party is the contractor, so the regime
+ * rounds DOWN (toward zero, in the contractor's favor): exact fractional cents are
+ * never rounded up into an overcharge. BigInt integer arithmetic end-to-end — no
+ * float regime anywhere in the computation. BigInt division truncates toward zero,
+ * which for nonnegative inputs IS floor semantics. Negative rates are not a domain
+ * shape for charges; if adjustment shapes ever need negative rates, truncation
+ * toward zero remains the contractor-favorable direction for charges (magnitude
+ * shrinks toward zero either way) — documented here so a future negative shape is
+ * correct-by-construction rather than silently inherited.
  */
-function divideProrationTowardZero(numerator: number, denominator: number) {
-  const quotient = Math.trunc(numerator / denominator);
-  // Normalize negative zero: a truncated negative fraction must not surface as -0
-  // in settlement arithmetic.
-  return quotient === 0 ? 0 : quotient;
+function proratedExactCents(rateCents: number, dayCount: number, numeratorFactor: bigint, divisor: bigint, label: string): number {
+  if (!Number.isSafeInteger(rateCents) || rateCents < 0) throw new Error(`${label} rate must be nonnegative integer cents`);
+  if (!Number.isSafeInteger(dayCount) || dayCount < 1) throw new Error(`${label} day span must be a positive integer — empty or inverted proration spans are not a domain shape`);
+  const numerator = BigInt(rateCents) * BigInt(dayCount) * numeratorFactor;
+  return Number(numerator / divisor);
 }
 
-/** Prorates a weekly cents rate across the inclusive day span in exact integer arithmetic, rounding toward zero so the contractor is never overcharged. */
+/** Prorates a weekly cents rate across the inclusive day span — exact integer floor, contractor-favorable. */
 export function weekProratedCents(weeklyCents: number, startIso: string, endIso: string) {
-  return divideProrationTowardZero(weeklyCents * inclusiveUtcDayCount(startIso, endIso), 7);
+  return proratedExactCents(weeklyCents, inclusiveUtcDayCount(startIso, endIso), 1n, 7n, 'weekly proration');
 }
 
-/** Prorates a monthly cents rate across the inclusive day span using a 365-day year in exact integer arithmetic, rounding toward zero so the contractor is never overcharged. */
+/** Prorates a monthly cents rate across the inclusive day span using a 365-day year — exact integer floor, contractor-favorable. */
 export function monthProratedCents(monthlyCents: number, startIso: string, endIso: string) {
-  return divideProrationTowardZero(monthlyCents * inclusiveUtcDayCount(startIso, endIso) * 12, 365);
+  return proratedExactCents(monthlyCents, inclusiveUtcDayCount(startIso, endIso), 12n, 365n, 'monthly proration');
 }
