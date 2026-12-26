@@ -481,3 +481,6 @@
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-26T12:55:57.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T13:21:02.309Z
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
