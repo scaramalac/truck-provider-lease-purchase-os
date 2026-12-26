@@ -56,7 +56,15 @@ export function basisPointsOf(numeratorCents: number, denominatorCents: number):
   if (denominatorCents <= 0) return null;
   const numerator = BigInt(numeratorCents) * 10000n;
   const denominator = BigInt(denominatorCents);
-  return Number((numerator + denominator / 2n) / denominator);
+  // Sign-aware rounding, half away from zero: BigInt division truncates toward
+  // zero, so the half-denominator correction must flip sign with the numerator.
+  // Unconditional addition rounds every negative remainder +1 toward zero -
+  // including exact negative divisions requiring no rounding - systematically
+  // understating carrier losses. Symmetry declaration: half away from zero,
+  // matching the round-half-up doctrine for positive amounts exactly.
+  const half = denominator / 2n;
+  const adjusted = numerator >= 0n ? numerator + half : numerator - half;
+  return Number(adjusted / denominator);
 }
 
 /**

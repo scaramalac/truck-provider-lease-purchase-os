@@ -39,10 +39,33 @@ function permutations<T>(items: T[]): T[][] {
   return out;
 }
 
+
+function projectLossProbe() {
+  const result = calculateSettlement(baseInput({ grossLinehaulCents: 100000, contractorPercent: 65 }), 'test:loss');
+  return projectSettlementProfitability(result, 'stl-loss');
+}
+
 describe('basisPointsOf exactness', () => {
   it('computes integer basis points rounded half up', () => {
     expect(basisPointsOf(30000, 100000)).toEqual(3000);
     expect(basisPointsOf(1, 3)).toEqual(3333);
+  });
+  it('rounds negative numerators exactly and symmetrically - sign space covered both regimes', () => {
+    // Exact negative divisions require no rounding at all
+    expect(basisPointsOf(-5, 100)).toEqual(-500);
+    expect(basisPointsOf(-1, 200) ?? 0).toEqual(-50);
+    // Negative rounding boundary: -100/300 = -3333.33 -> -3333 half away from zero
+    expect(basisPointsOf(-100, 300)).toEqual(-3333);
+    // Symmetry witness: sign flip must exactly negate
+    expect(basisPointsOf(-1, 3)).toEqual(-(basisPointsOf(1, 3) ?? 0));
+  });
+  it('never understates a carrier loss - adverse-direction regression pin', () => {
+    const loss = projectLossProbe();
+    expect(loss.marginBasisPoints).toEqual(basisPointsOf(loss.carrierNetMarginCents, loss.grossRevenueCents));
+    if (loss.carrierNetMarginCents < 0) {
+      const exact = (loss.carrierNetMarginCents * 10000) / loss.grossRevenueCents;
+      expect(loss.marginBasisPoints ?? 0).toBeLessThanOrEqual(Math.ceil(exact));
+    }
   });
   it('returns null for zero denominator - never a fabricated zero', () => {
     expect(basisPointsOf(500, 0)).toBeNull();
