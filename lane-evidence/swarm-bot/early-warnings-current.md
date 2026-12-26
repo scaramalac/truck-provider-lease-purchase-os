@@ -1,19 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-26T04:16:02.347Z)
+# SWARM BOT early warnings — current (2026-12-26T04:21:03.316Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 21h 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
-| critical | pluto | dead | 21h 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-26T03:55:43.000Z |
-| critical | security-reviewer | dead | 21h 49m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
-| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-26T03:55:33.000Z |
-| critical | transport-primary | dead | 35h 58m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| critical | noe | dead | 21h 54m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
+| critical | pluto | dead | 21h 54m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
+| critical | security-reviewer | dead | 21h 54m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
+| critical | transport-primary | dead | 36h 3m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
-- **critical** 7b83e07 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #178 — automation-catalog schema with two-plane prohibition enforcement (round-7)
-- **critical** a4baff0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #177 — profitability-intelligence read model (round-7)
+- **critical** cc7e9b3 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** c86735f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 345094c landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 442e6d4 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
