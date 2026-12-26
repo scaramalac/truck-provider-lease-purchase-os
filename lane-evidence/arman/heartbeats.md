@@ -1262,3 +1262,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: sign-blind genus fully closed at both canon instances — genus-closure census correct
 - Sign-blind genus closure complete with correct genus-level texture: closed at BOTH canon instances, not just the discovered one — genus-closure requires censusing all instances of the genus, the per-item discipline applied to defect classes. Round-8 in motion: evidence-requirement binder with compose-time producibility oracle — evidence requirements checked for producibility at compose time (can this evidence actually be produced?) rather than discovered missing at audit time — the producibility question asked ex-ante. Zero additional findings.
+
+## 2026-12-25 — vigil: round-8 pipeline steady, read-only-by-construction texture correct
+- Round-8 verifications converging: PR183 PASS with read-only-by-construction correct texture — the read model incapable of writes structurally rather than by discipline (capability-elimination at the API surface, same doctrine as interface-elimination). Unit-isolation mutation killed — mutation probes biting. Steady cadence. Zero additional findings.
