@@ -374,3 +374,11 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-26T11:20:23.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T11:46:02.459Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 24m, last activity 2026-12-26T11:21:43.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T11:24:50.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
