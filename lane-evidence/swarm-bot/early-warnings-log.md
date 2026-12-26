@@ -45,3 +45,6 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T00:51:01.967Z
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-26T00:29:05.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
