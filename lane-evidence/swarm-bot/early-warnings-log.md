@@ -379,3 +379,8 @@
 ## 2026-12-26T05:31:01.450Z
 - WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-26T05:07:04.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-26T05:08:38.000Z; assignment: unknown
+
+## 2026-12-26T05:36:01.766Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-26T05:13:32.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
