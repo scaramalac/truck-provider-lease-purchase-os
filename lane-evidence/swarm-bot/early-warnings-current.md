@@ -1,22 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-26T05:56:01.593Z)
+# SWARM BOT early warnings — current (2026-12-26T06:01:01.506Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-26T05:35:58.000Z |
-| critical | noe | dead | 23h 29m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-26T05:36:00.000Z |
-| critical | pluto | dead | 23h 29m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
-| critical | security-reviewer | dead | 23h 29m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
-| critical | transport-primary | dead | 37h 38m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-26T05:39:45.000Z |
+| critical | noe | dead | 23h 34m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
+| critical | pluto | dead | 23h 34m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
+| info | product-engineer | idle | 21m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-26T05:40:00.000Z |
+| critical | security-reviewer | dead | 23h 34m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-26T05:39:38.000Z |
+| critical | transport-primary | dead | 37h 43m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
-- **critical** dc3dea5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
-- **critical** 252170c landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
-- **critical** 78ac2e6 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #179 — safety-intelligence read model (round-7 closure)
-- **critical** 7b83e07 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #178 — automation-catalog schema with two-plane prohibition enforcement (round-7)
-- **critical** a4baff0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #177 — profitability-intelligence read model (round-7)
+- **critical** 0f24aae landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
+- **critical** 98bcae2 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
+- **critical** 42d152a landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** c86735f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 345094c landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 442e6d4 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
