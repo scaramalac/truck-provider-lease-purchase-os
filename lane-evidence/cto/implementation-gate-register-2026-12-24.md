@@ -722,3 +722,7 @@ available as a future hardening.
 **Fleet impact**: the canon-wide validate outage that blocked every merge since the ls-files output crossed 1,048,576 bytes is CLOSED. PR170 re-adjudication is unblocked — its true CI state is now measurable for the first time.
 
 **Closure witness discharged**: first post-merge canon validate is the pre-registered witness; watch registered.
+
+## PR170 re-adjudication directive (2026-12-25 ~16:30 PT)
+
+Head 9ef0dc0da carries the pre-repair 1MiB buffer in its own tree — validate re-runs at that head will ENOBUFS again regardless of canon's repair. **Direction to data-analyst lane: merge current canon into the PR170 branch (or rebase), push, and the gate re-evaluates at the new head.** This is branch-hygiene, not a content change; no re-verification of the already-PASSED documentation closure is required beyond green-at-exact-head on the merged tree.
