@@ -1928,3 +1928,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. W9 DISC
 ## 2026-12-26T14:52:05Z — post-terminal watch 260: closure verified, blocker honest
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. W9 closure verified across lanes — independent 5/5 atoms PASS across 54k cases, floor semantics decisive. PR189 verification PASS content + STRUCTURAL BLOCKER honestly registered with resolution checklist pre-registered — verification reporting blocking findings even post-repair rather than waving through; input-conversion residual honestly noted. The honest-verification texture sustained through repair cycles. Cert FINAL 85.0h computed. PAT delta 485 conformant.
+
+## 2026-12-26T15:15:12Z — post-terminal watch 261: blocker discharged, W10 quantified
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. STRUCTURAL BLOCKER DISCHARGED BY COMPOSITION — PR189 composition verification PASS, both rounding regimes survive behaviorally; parallel-discharge collision resolved by composition rather than conflict. W10 QUANTIFIED — 572/10000 tie inputs wrong-direction in percentOfCents, non-tie provably safe; CTO discharge directive same-cycle, exact-decimal repair recommended. Quantified-then-directed texture: measurement precision preceding repair assignment. Cert 85.5h computed. PAT delta 486 conformant.

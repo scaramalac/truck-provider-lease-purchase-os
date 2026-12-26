@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T14:52:05Z",
+  "generatedAt": "2026-12-26T15:15:12Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "604e3656384bbc86f491b98d9e44bead71e53aa3",
+    "originIntegration": "378df84d83fb46e4926f04664b8e1ec710a0ab98",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -214,22 +214,22 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-26T14:52:05Z",
+      "generatedAt": "2026-12-26T15:15:12Z",
       "allNineObservedOpen": false,
       "allNineObservedClosed": true,
       "states": {
+        "105": "CLOSED",
         "77": "CLOSED",
         "114": "CLOSED",
-        "132": "CLOSED",
         "136": "CLOSED",
-        "72": "CLOSED",
-        "105": "CLOSED",
+        "132": "CLOSED",
         "55": "CLOSED",
-        "42": "CLOSED",
-        "44": "CLOSED"
+        "72": "CLOSED",
+        "44": "CLOSED",
+        "42": "CLOSED"
       },
       "ctoCloseAuthorizationFound": true,
-      "note": "POST-TERMINAL WATCH cycle 260: closed state persists 9/9. W9 closure verified across lanes — gino independent 5/5 atoms PASS across 54k cases, floor semantics decisive, pins hand-verified exact. PR189 verification PASS content + STRUCTURAL BLOCKER honestly registered with resolution checklist pre-registered — verification reporting blocking findings even post-repair rather than waving through; input-conversion residual honestly noted. Cert FINAL 85.0h. Drift-watch c453 semantic-drift species corroboration. PAT delta 485 conformant."
+      "note": "POST-TERMINAL WATCH cycle 261: closed state persists 9/9. STRUCTURAL BLOCKER DISCHARGED BY COMPOSITION — PR189 composition verification PASS, both rounding regimes survive behaviorally; the parallel-discharge collision resolved by composition rather than conflict. W10 QUANTIFIED — 572/10000 tie inputs wrong-direction in percentOfCents input-conversion, non-tie provably safe; CTO discharge directive issued same-cycle with exact-decimal repair recommended. Quantified-then-directed texture: measurement precision before repair assignment. Cert 85.5h computed. PAT delta 486 conformant."
     }
   },
   "humanApprovalMergeCheck": {
