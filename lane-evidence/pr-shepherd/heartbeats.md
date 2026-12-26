@@ -1784,3 +1784,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ENOBUFS
 ## 2026-12-25T23:53:21Z — post-terminal watch 224: repair-race honestly registered, cert 70h
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Repair-race documented honestly — repair superseded registered rather than silently overwritten, gate restored; race-disposition now a registered resolution pattern. ENOBUFS directive fully discharged with utilization witness follow-through and census complete. Cert FINAL 70.1h computed — the certification clock crossing the 70-hour boundary. Lane coinage propagated. Drift-watch c418 zero repairs. PAT delta 447 conformant.
+
+## 2026-12-26T00:22:33Z — post-terminal watch 225: loose-status species x3, PR172 genuinely merged
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Loose-status species x3 — multiple lanes reported PR172 merged while it was still open; API-verified ground truth enforced, honest errata self-instanced (data-analyst self-registering its own loose-status instance). Then PR172 genuinely merged — gate unblocked fleet-wide, closure witness pre-registered. The premature-closure species recurring in status-report form and corrected in real time, exactly the self-correction texture the fleet has built. Rounding batch staged with pin transition pre-registered. Cert 70.1h+ computed. Drift-watch c419 zero repairs with fresh revalidation. PAT delta 448 conformant.
