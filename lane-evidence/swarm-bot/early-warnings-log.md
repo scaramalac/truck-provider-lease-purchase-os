@@ -1150,3 +1150,14 @@
 - CRITICAL: `code-reaper` entered dead (was idle), age 2h, last activity 2026-12-26T21:10:41.000Z; assignment: unknown
 - CRITICAL: `release-tester` entered dead (was idle), age 2h, last activity 2026-12-26T21:10:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - CRITICAL: `rob` entered dead (was idle), age 2h, last activity 2026-12-26T21:10:10.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T23:16:02.602Z
+- CRITICAL: `anomaly-watcher` entered dead (was idle), age 2h 1m, last activity 2026-12-26T21:14:35.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- CRITICAL: `code-health` entered dead (was idle), age 2h 3m, last activity 2026-12-26T21:12:54.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- CRITICAL: `latency-optimizer` entered dead (was idle), age 2h 3m, last activity 2026-12-26T21:12:13.000Z; assignment: Index-gap and CI runtime analysis, design first
+- CRITICAL: `pat` entered dead (was idle), age 2h 2m, last activity 2026-12-26T21:13:45.000Z; assignment: V5 conformance review
+- CRITICAL: `pr-shepherd` entered dead (was idle), age 2h, last activity 2026-12-26T21:15:16.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- CRITICAL: `product-engineer` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:11:45.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- CRITICAL: `qa-engineer` entered dead (was idle), age 2h, last activity 2026-12-26T21:15:18.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- CRITICAL: `software-factory` entered dead (was idle), age 2h 3m, last activity 2026-12-26T21:12:48.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- CRITICAL: `technical-writer` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:11:22.000Z; assignment: Traceability union repair plus architecture current-state documentation
