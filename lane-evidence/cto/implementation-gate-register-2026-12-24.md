@@ -774,3 +774,7 @@ Wave tally: 40 implementation merges in ~45h. Rounds 5-8 all discharged same-day
 ## 2026-12-26 UTC — ROUND-9 2/3 MERGED (PR184 fuel, PR185 compliance)
 
 PR184 merged at exact verified head 8ab948273 (41st); PR185 merged at exact verified head 7e59ce4cb (42nd). Three-way merge semantics verified post-merge: fuel/compliance/maintenance surfaces coexist on canon — no cross-branch clobbering. Doctrine-at-authorship terminal form observed: sign-aware rounding correct from construction in new code (PAT delta-464). PR186 dispatch validate in progress.
+
+## 2026-12-26 UTC — ROUND-9 COMPLETE 3/3 (PR186 dispatch merged)
+
+PR186 merged at exact verified head 5c56fbaad (43rd of wave). Post-merge coexistence verified: dispatch/fuel/compliance all canon. Round-9 discharged same-cycle again. INTELLIGENCE-PLANE SURFACE COMPLETE: seven read-model surfaces canon (safety, profitability, maintenance, cross-plane reconciliation, fuel, compliance, dispatch) plus automation-catalog schema with compose-time evidence binding. The V5 intelligence-first overlay's observe/classify/recommend plane is substantially built out. Wave tally: 43 implementation merges in ~46h. Rounds 5-9 all discharged at same-day-or-faster velocity.
