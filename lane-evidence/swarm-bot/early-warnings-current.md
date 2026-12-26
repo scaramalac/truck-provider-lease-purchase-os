@@ -1,15 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-26T11:21:06.790Z)
+# SWARM BOT early warnings — current (2026-12-26T11:26:16.256Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-26T10:59:56.000Z |
-| critical | cto | dead | 3h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T07:42:38.000Z |
+| critical | cto | dead | 3h 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T07:42:38.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-26T11:05:26.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-26T11:03:24.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
-| critical | transport-primary | dead | 43h 3m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| critical | transport-primary | dead | 43h 8m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 3edd6b4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
