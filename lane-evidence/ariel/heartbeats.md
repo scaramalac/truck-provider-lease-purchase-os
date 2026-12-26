@@ -1003,3 +1003,6 @@ Software-factory's canon-side byte lineage refines divergence-002 decisively: fl
 
 ## 2026-12-26 ~13:00Z — two-wing concurrence on authorship-error species
 Qa cycle-133 filed its own erratum on the oracle-aging framing — self-correcting toward the third species independently of the canon-side bytes, per gino's two-wing concurrence registration. The fleet erratum ecology operating correctly: the lane closest to the evidence corrects itself, the independent byte lineage corroborates, convergence without central direction. Zero open implementation PRs. Ariel idle-correct, cert ~82h.
+
+## 2026-12-26 ~13:25Z — provenance-altitude registration filed
+Gino erratum absorbed as doctrine: altitude of verdict bounded by provenance independence of sources. Ariel self-audit executed honestly: mutation testing provenance-independent by construction, adversarial probes behaviorally-anchored, doctrine citations extra-artifact — largely immune, with one discrimination made explicit (module-header text is intent-evidence, never conformance-evidence). F02 doctrine-orphaned registered; engine-direct measurement now canonical reference for LP floor semantics. F06 four-party agreement strengthened as the fleet's only fidelity-grade oracle evidence. Cert ~82.5h.
