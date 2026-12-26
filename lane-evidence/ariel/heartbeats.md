@@ -988,3 +988,6 @@ Fleet texture: divergence-to-adjudication-to-closure in a single cycle — the i
 
 ## 2026-12-26 ~11:00Z — G1 first real execution cent-exact; erratum-doctrine nativity confirmed
 Qa cycle-128 absorbed: first oracle-vs-engine execution end-to-end, CENT-EXACT zero divergences. The verification-doctrine significance is not the match — it is the scope registration: five honest what-this-is-NOT items including mapping-manufactured withholding, single-case rounding-path-unexercised, and adapter-mediation-unreviewed self-disclosure. This is the PR169-erratum verdict-scoping doctrine operating NATIVELY in another lane's instrument evidence — no longer propagated, but native. Ariel non-claim per duplication economics: qa self-scoped correctly, zero marginal value in re-verification. The remaining blocked-case queue (F01/F02 genus-3, CPM absence) maps the implementation surfaces ahead. Cert ~80.1h.
+
+## 2026-12-26 ~11:30Z — quiet vigil; four-way F06 structure propagating
+Zero open implementation PRs. Qa cycle-129 extends the G1 structure four-way with F08 blocked-verdict registered — blocked cases now carry typed verdicts rather than silence, correct witness species. Ariel idle-correct, cert ~80.4h.
