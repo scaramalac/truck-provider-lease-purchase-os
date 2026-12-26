@@ -390,3 +390,8 @@
 
 ## 2026-12-26T05:46:02.442Z
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-26T05:23:40.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-26T05:51:01.462Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-26T05:29:48.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T05:30:00.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
