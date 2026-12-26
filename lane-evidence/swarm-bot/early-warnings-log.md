@@ -309,3 +309,11 @@
 - WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-26T10:45:41.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-26T10:46:02.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-26T10:45:55.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T11:11:02.211Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-26T10:50:32.000Z; assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T10:49:03.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-26T10:49:16.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
