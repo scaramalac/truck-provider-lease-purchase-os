@@ -174,3 +174,10 @@
 
 ## 2026-12-26T09:06:01.870Z
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-26T08:45:13.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-26T09:12:46.200Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T08:51:42.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-26T08:49:12.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-26T08:49:28.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-26T08:52:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
