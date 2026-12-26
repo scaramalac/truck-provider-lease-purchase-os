@@ -420,3 +420,6 @@
 ## 2026-12-26T06:31:01.689Z
 - CRITICAL: `security-reviewer` entered no-signal (was dead), age 8d, last activity never observed; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T06:41:03.016Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-26T06:18:59.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
