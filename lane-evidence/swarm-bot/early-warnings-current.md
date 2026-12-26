@@ -1,17 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-26T13:31:02.354Z)
+# SWARM BOT early warnings — current (2026-12-26T13:36:02.339Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-26T13:08:47.000Z |
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-26T13:09:02.000Z |
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-26T13:09:08.000Z |
-| critical | cto | dead | 5h 48m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T07:42:38.000Z |
+| critical | cto | dead | 5h 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T07:42:38.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
-| critical | transport-primary | dead | 45h 13m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| critical | transport-primary | dead | 45h 18m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 3edd6b4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
@@ -28,4 +25,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **15**.
 - **critical** c225318 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** f625155 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 5c5028e landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** 2582c2b landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
