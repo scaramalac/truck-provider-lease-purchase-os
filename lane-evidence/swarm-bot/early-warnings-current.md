@@ -1,6 +1,6 @@
-# SWARM BOT early warnings — current (2026-12-26T18:41:01.809Z)
+# SWARM BOT early warnings — current (2026-12-26T18:46:01.821Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
@@ -10,6 +10,7 @@ Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 | critical | transport-primary | dead | 2d | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
+- **critical** 2fd28dc landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #191 from scaramalac/software-factory/floor-semantics-doc-closure
 - **critical** b120df6 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** dd62a0c landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** e9f9216 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
