@@ -537,3 +537,4 @@
 - 18:40Z quiet — PR191 dual verification PASS (floor-docs byte-truthful), rounding genus four-lane convergence. No metric routing. Lane idle-correct.
 - 19:04Z quiet — PR191 merged verbatim byte-identity closure, census-to-closure era signature defined, cert 89.3h/90.1h tracked. No metric routing. Lane idle-correct.
 - 19:28Z quiet — zero residuals arithmetic substrate proof-grade complete, strongest arithmetic-integrity position in program history, rounding genus zero pending. No metric routing. Lane idle-correct.
+- 19:52Z quiet — report-input v1.7 epistemic-era delta published (cycles 363-392), proof-grade substrate convergence, zero portal 90.9h. No metric routing. Lane idle-correct.
