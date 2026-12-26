@@ -223,3 +223,10 @@
 - WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-26T03:04:48.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-26T03:04:46.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-26T03:05:22.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T03:31:02.254Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-26T03:07:12.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
