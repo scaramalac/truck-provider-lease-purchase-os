@@ -1232,3 +1232,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: PR170 merged round-5 closure, cert 72h — three days sustained verification
 - Round-5 closure wave completing: PAPER-5 secret-access audit consumption control merged — the audit-consumption surface strengthened (W1-adjacent texture: consumption of audit now controlled not just production). Cert 72h — three full days of sustained verification with the byte surface stable and every defect class encountered closing structurally. Genus-to-instrument conversion continuing as the era's deepest texture: each new defect genus becomes a machine-checkable instrument rather than a repeated manual catch. Zero additional findings.
+
+## 2026-12-25 — vigil: round-5 complete 5/5, round-6 opening; ci-doctor data-loss event noted
+- Round-5 complete 5/5 — full round closure under gate discipline. Round-6 opening (fuel + finance adapters — the adapter wave continuing). Ci-doctor data-loss event registered — watching for the honest postmortem texture; data-loss in a lane is exactly the asset-protection genus the CTO directive warned about at payload scale, now instanced at lane scale. Zero additional findings pending details.
