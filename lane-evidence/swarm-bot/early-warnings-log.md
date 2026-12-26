@@ -205,3 +205,9 @@
 ## 2026-12-26T03:11:02.525Z
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T03:16:02.269Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-26T02:54:09.000Z; assignment: CI-truth corroboration
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-26T02:54:38.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-26T02:54:15.000Z; assignment: unknown
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T02:54:29.000Z; assignment: unknown
