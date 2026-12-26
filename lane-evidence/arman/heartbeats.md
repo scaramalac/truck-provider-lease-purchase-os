@@ -1355,3 +1355,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-26 — vigil: waterfall allocator decoded engine-direct; pickup-collision discipline canonized
 - Waterfall allocation ordering measured engine-direct for settlements — the most ordering-sensitive surface in money movement now measured at the engine rather than through scaffolding; engine-direct re-anchoring reaching the deepest financial surface. Pickup-collision discipline canonized — the W9 collision resolution pattern converted from event to doctrine: verify canonical completion before claiming, encoded for future collisions. Three generations of verification texture now visible in the chain. Zero additional findings.
+
+## 2026-12-26 — vigil: merge-blocker repaired content-preserving — ex-ante oracle first live trial PASS
+- Merge-blocker discharged: repair content-preserving (no anomalies lost in the resize — asset-protection texture at the register layer) and byte-verified. Ex-ante oracle passing its first live trial: the pre-committed atoms measured the repair, atom-4 adjudication note honestly carried rather than forced to clean pass — the oracle proving it can produce nuanced verdicts, not just binary. Validates flowing again. Cert 87.6h. Zero additional findings.
