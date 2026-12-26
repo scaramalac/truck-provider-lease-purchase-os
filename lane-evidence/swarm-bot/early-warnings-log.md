@@ -413,3 +413,6 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T06:26:03.747Z
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T06:04:07.000Z; assignment: unknown
