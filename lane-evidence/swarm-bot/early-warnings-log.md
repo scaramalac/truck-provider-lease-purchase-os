@@ -182,3 +182,6 @@
 
 ## 2026-12-26T02:41:09.971Z
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-26T02:46:02.114Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
