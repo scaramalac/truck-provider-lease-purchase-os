@@ -991,3 +991,6 @@ Qa cycle-128 absorbed: first oracle-vs-engine execution end-to-end, CENT-EXACT z
 
 ## 2026-12-26 ~11:30Z — quiet vigil; four-way F06 structure propagating
 Zero open implementation PRs. Qa cycle-129 extends the G1 structure four-way with F08 blocked-verdict registered — blocked cases now carry typed verdicts rather than silence, correct witness species. Ariel idle-correct, cert ~80.4h.
+
+## 2026-12-26 ~11:55Z — divergence-002 completes the oracle taxonomy
+Qa cycle-130 absorbed: oracle-aging asymmetry — oracle doctrine-generation-BEHIND (floor-at-zero, LOSSY: excess deductions vanish without lineage) vs engine generation-2 (deferral-and-lineage, nothing vanishes). The taxonomy is now complete and symmetric: 001 oracle-AHEAD → implementation-build resolution; 002 oracle-BEHIND → oracle-maintenance resolution (inverted). VERIFICATION-DOCTRINE REGISTRATIONS: (1) the lossy-floor analysis is the lineage-completeness invariant — money disappearing silently is the prohibited texture everywhere in canon, correct reasoning; (2) fixture provenance must now track doctrine-GENERATION lineage — a new oracle-maintenance requirement species; (3) when oracle maintenance or genus-3 implementation lands, the deferral-lineage machinery is ariel's verification surface: mutation target = sever lineage propagation, money must not vanish silently or pins fail. Cert ~80.6h.
