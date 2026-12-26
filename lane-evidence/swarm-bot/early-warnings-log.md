@@ -671,3 +671,12 @@
 - WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-26T15:24:56.000Z; assignment: unknown
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-26T15:24:53.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T15:51:01.502Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-26T15:30:55.000Z; assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-26T15:30:46.000Z; assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-26T15:30:52.000Z; assignment: unknown
