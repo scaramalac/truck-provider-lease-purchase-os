@@ -664,3 +664,10 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-26T15:19:46.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-26T15:46:01.502Z
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-26T15:22:46.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-26T15:24:26.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-26T15:24:56.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-26T15:24:53.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
