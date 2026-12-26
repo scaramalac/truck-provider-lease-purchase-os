@@ -505,3 +505,8 @@
 
 ## 2026-12-26T13:46:02.379Z
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-26T13:25:21.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-26T13:51:02.320Z
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-26T13:28:54.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-26T13:28:42.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
