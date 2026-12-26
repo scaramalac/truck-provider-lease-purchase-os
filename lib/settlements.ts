@@ -225,6 +225,21 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
   addCandidate({ lineType: 'authorized_deduction', waterfallTier: 'chargebacks_and_other_debits', description: 'Other authorized deduction', amountCents: input.authorizedDeductionCents, contractualBasis: input.authorizedDeductionBasis ?? '', sourceReference: `${sourceReference}:authorized-deduction`, reserve: false, deferrable: authorizedDisposition.deferrable });
   addCandidate({ lineType: 'adjustment_debit', waterfallTier: 'chargebacks_and_other_debits', description: 'Documented settlement debit adjustment', amountCents: input.adjustmentDebitCents, contractualBasis: input.adjustmentDebitBasis ?? '', sourceReference: `${sourceReference}:adjustment-debit`, reserve: false, deferrable: adjustmentDebitDisposition.deferrable });
 
+  // CANON NOTE (CTO adjudication 2026-12-26, protection-class floor semantics — documentation closure, zero behavior change):
+  // (a) Floor protection is CLASS-CONDITIONAL BY DESIGN. The protected floor shields the contractor against
+  //     carrier-DISCRETION extraction — market-driven deductions the carrier chooses to impose — which is exactly
+  //     the abuse class the floor exists against. Reserve candidates skip all-or-nothing at the floor; deferrable
+  //     (carrier_controlled_market_driven) candidates partial-collect down to the floor and defer the remainder.
+  // (b) NONDEFERRABLE full collection is deliberate, not accidental. Nondeferrable chargeback-tier deductions
+  //     represent genuine third-party liabilities (claims, fines, pass-through costs the contractor actually
+  //     incurred). They collect in full regardless of floor position — deferring reality is not a protection.
+  // (c) The negative-handling election is the governance control for negative outcomes: negative net is REPORTED
+  //     not prevented here, and approveSettlementAction (lib/actions/settlements.ts) fail-closed refuses approval
+  //     of any negative-net settlement unless the approver makes an explicit negativeHandling election
+  //     (carrier_receivable or deduct_future_settlement). No negative settlement reaches finalized state unelected.
+  // (d) Regulated-lending rationale: deferring genuine third-party liabilities would constitute the carrier
+  //     extending involuntary credit to the contractor, which is itself a regulated-lending hazard in several
+  //     states. Full collection with mandatory human election on negative outcomes is the correct governance shape.
   const waterfallProof: SettlementWaterfallProofRow[] = [];
   const deferralsCreated: SettlementFloorDeferral[] = [];
   let cashBeforeRecoupment = contractorCompensation;
