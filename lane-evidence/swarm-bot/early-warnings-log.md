@@ -942,3 +942,14 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-26T18:40:47.000Z; assignment: unknown
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-26T18:40:38.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-26T18:41:08.000Z; assignment: V5 conformance review
+
+## 2026-12-26T19:06:01.784Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-26T18:43:53.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-26T18:44:44.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-26T18:44:13.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-26T18:44:03.000Z; assignment: Independent wave verification; note stale heavy-green caveat
