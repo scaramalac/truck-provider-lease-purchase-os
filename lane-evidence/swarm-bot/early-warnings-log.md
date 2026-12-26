@@ -147,3 +147,8 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-26T08:16:00.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-26T08:48:49.017Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-26T08:26:33.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
