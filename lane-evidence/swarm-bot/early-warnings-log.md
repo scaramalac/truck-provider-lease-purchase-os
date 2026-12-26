@@ -502,3 +502,6 @@
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-26T13:46:02.379Z
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-26T13:25:21.000Z; assignment: Index-gap and CI runtime analysis, design first
