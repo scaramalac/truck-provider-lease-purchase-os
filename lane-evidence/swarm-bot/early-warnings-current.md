@@ -1,17 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-26T03:16:02.269Z)
+# SWARM BOT early warnings — current (2026-12-26T03:21:02.179Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-26T02:54:09.000Z |
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-26T02:54:38.000Z |
-| critical | noe | dead | 20h 49m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-26T02:54:15.000Z |
-| critical | pluto | dead | 20h 49m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
-| critical | security-reviewer | dead | 20h 49m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-26T02:54:29.000Z |
-| critical | transport-primary | dead | 34h 58m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| critical | noe | dead | 20h 54m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
+| critical | pluto | dead | 20h 54m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
+| critical | security-reviewer | dead | 20h 54m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
+| critical | transport-primary | dead | 35h 3m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** c86735f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
