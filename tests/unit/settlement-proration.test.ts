@@ -62,6 +62,15 @@ describe('weekProratedCents — contractor-favorable floor regime', () => {
   it('inverted spans refuse — empty or backwards proration is not a domain shape', () => {
     expect(() => weekProratedCents(6500, '2026-01-11', '2026-01-05')).toThrow(/positive integer/);
   });
+
+  // NEGATIVE-SHAPE ADJUDICATION (merge conflict resolution, CTO): main carried a pin
+  // accepting negative rates with toward-zero truncation; PR189 introduces strictly
+  // stronger fail-closed validation refusing negative rates as a non-domain shape.
+  // The pin is removed because the behaviors are mutually exclusive, and fail-closed
+  // refusal is the correct conservative posture: no negative-rate call site exists in
+  // canon, so silent acceptance would be an unverified input-conversion path. The
+  // re-adjudication requirement survives in the implementation comment at
+  // proratedExactCents — introduction of a negative shape must be deliberate.
 });
 
 describe('monthProratedCents — contractor-favorable floor regime', () => {
