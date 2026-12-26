@@ -1932,3 +1932,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. W9 clos
 ## 2026-12-26T15:15:12Z — post-terminal watch 261: blocker discharged, W10 quantified
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. STRUCTURAL BLOCKER DISCHARGED BY COMPOSITION — PR189 composition verification PASS, both rounding regimes survive behaviorally; parallel-discharge collision resolved by composition rather than conflict. W10 QUANTIFIED — 572/10000 tie inputs wrong-direction in percentOfCents, non-tie provably safe; CTO discharge directive same-cycle, exact-decimal repair recommended. Quantified-then-directed texture: measurement precision preceding repair assignment. Cert 85.5h computed. PAT delta 486 conformant.
+
+## 2026-12-26T15:38:31Z — post-terminal watch 262: W10 eliminated, merge-blocker honest
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. W10 ELIMINATED exact-by-scale — PR190 pre-verified PASS, tie witnesses exact, conversion-scaling mutation killed by 5+ pins, vacuous pin self-caught. MERGE-BLOCKER directive — anomaly-register oversize halting all validates, measured anatomy with repair shapes pre-registered and fail-loud stop-loss: merges halted on a tooling-scale event rather than forced through — the fail-stop discipline sustained. Cert 85.5h+ computed. PAT delta 487 conformant.
