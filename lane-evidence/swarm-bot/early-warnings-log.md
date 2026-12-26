@@ -72,3 +72,9 @@
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-26T00:53:19.000Z; assignment: V5 conformance review
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-26T00:53:07.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-26T00:53:15.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T01:21:47.954Z
+- WARNING: `compliance` entered idle (was active), age 25m, last activity 2026-12-26T00:56:17.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
