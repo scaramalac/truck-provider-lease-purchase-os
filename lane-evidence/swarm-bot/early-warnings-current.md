@@ -1,20 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-26T02:01:02.064Z)
+# SWARM BOT early warnings — current (2026-12-26T02:21:02.706Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **22**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **20**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-26T01:38:42.000Z |
-| critical | noe | dead | 20h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 20h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 20h 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 33h 43m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| critical | noe | dead | 20h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 20h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| info | product-engineer | idle | 24m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-26T01:56:36.000Z |
+| critical | security-reviewer | dead | 20h 52m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-26T01:58:38.000Z |
+| critical | transport-primary | dead | 34h 3m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
-- **critical** 48f0ea5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #175 — finance/factoring adapter (round-6)
-- **critical** 2778286 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #174 — fuel-card adapter (round-6)
-- **critical** fc28bd4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
-- **critical** 7070315 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #170 — PAPER-5 secret-access audit consumption control (round-5 closure)
+- **critical** b9710f7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** d157c6c landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 83e22fd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 3a3da29 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #172 — ENOBUFS genus repair + git-output-scale utilization witness
 - **critical** e32c1c2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #171 — ingestion reconciliation: independent control-total recomputation + divergence detection (round-5)
