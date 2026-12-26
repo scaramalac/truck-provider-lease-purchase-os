@@ -1,13 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-26T00:56:01.995Z)
+# SWARM BOT early warnings — current (2026-12-26T01:01:02.002Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **18**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **18**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 19h 27m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 19h 27m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| critical | security-reviewer | dead | 19h 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| critical | transport-primary | dead | 32h 38m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-26T00:39:19.000Z |
+| critical | noe | dead | 19h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 19h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-26T00:38:46.000Z |
+| critical | security-reviewer | dead | 19h 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-26T00:39:42.000Z |
+| critical | transport-primary | dead | 32h 43m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 83e22fd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
