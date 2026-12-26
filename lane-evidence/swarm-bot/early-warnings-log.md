@@ -393,3 +393,11 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-26T11:33:56.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-26T12:01:02.229Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-26T11:40:34.000Z; assignment: Merge-train regression watch
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-26T11:39:31.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-26T11:40:35.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T11:39:52.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-26T11:40:02.000Z; assignment: Traceability union repair plus architecture current-state documentation
