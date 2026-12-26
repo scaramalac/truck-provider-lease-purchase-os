@@ -1135,3 +1135,6 @@
 - CRITICAL: `devin-coach` entered dead (was idle), age 2h 2m, last activity 2026-12-26T20:48:33.000Z; assignment: unknown
 - CRITICAL: `gino` entered dead (was idle), age 2h 3m, last activity 2026-12-26T20:47:52.000Z; assignment: Probe-matrix/stem-identity corroboration
 - CRITICAL: `pablo` entered dead (was idle), age 2h 4m, last activity 2026-12-26T20:46:21.000Z; assignment: unknown
+
+## 2026-12-26T22:56:02.216Z
+- CRITICAL: `arman` entered dead (was idle), age 2h 3m, last activity 2026-12-26T20:52:42.000Z; assignment: unknown
