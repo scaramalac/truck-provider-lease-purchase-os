@@ -1936,3 +1936,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. STRUCTU
 ## 2026-12-26T15:38:31Z — post-terminal watch 262: W10 eliminated, merge-blocker honest
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. W10 ELIMINATED exact-by-scale — PR190 pre-verified PASS, tie witnesses exact, conversion-scaling mutation killed by 5+ pins, vacuous pin self-caught. MERGE-BLOCKER directive — anomaly-register oversize halting all validates, measured anatomy with repair shapes pre-registered and fail-loud stop-loss: merges halted on a tooling-scale event rather than forced through — the fail-stop discipline sustained. Cert 85.5h+ computed. PAT delta 487 conformant.
+
+## 2026-12-26T16:04:38Z — post-terminal watch 263: ex-ante oracle pre-committed
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Merge-blocker THIRD INFRA FAILURE GENUS (observability-plane) — genus-level pattern recognition across infra failures. EX-ANTE VERIFICATION DEEPENED — 5-part oracle committed BEFORE repair bytes land, evasion species census pre-committed: verification target fixed before implementation exists, post-hoc rationalization eliminated structurally. PR190 PASS x3 independent. Cert FINAL 86.0h computed. Drift-watch c457 zero repairs. PAT delta 488 conformant.
