@@ -1271,3 +1271,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: oracle-lattice full contact 7/7 — G1 demonstrated in miniature
 - Oracle-lattice full contact 7/7: every oracle in the lattice independently exercised against real bytes — G1's shape demonstrated in miniature before the gate event itself (the machinery proving itself at small scale before the full-scale reliance, correct rehearsal texture). Doctrine-named pins killing composition-order mutations — the pins carrying doctrine names so failure messages teach rather than merely signal. Zero additional findings.
+
+## 2026-12-25 — vigil: truncation-laundering species live-proven; direction-flip killed
+- Truncation-laundering: truncation that silently discards evidence-laundering content — proven live rather than merely bounded, correct ex-ante proof texture. Direction-flip mutations killed by doctrine-named pins. Weakest-link capping scanned — composites carrying their weakest component's grade rather than their strongest, correct aggregation honesty. Round-9 2/3. Zero additional findings.
