@@ -1247,3 +1247,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: ADJ-7 doctrine-to-machine cycle complete — doctrine gap to machine enforcement in one day
 - ADJ-7 arc complete: doctrine gap identified morning, adjudicated midday, machine-enforced by evening — scarce-recoupment permutation defect machine-closed, deviations now machine-detectable rather than audit-discoverable. The doctrine-to-machine latency now measured in hours — the fleet's deepest operational capability: converting epistemic findings into structural enforcement inside a single day. Round-7 opening with intelligence-engine scaffolding. Zero additional findings.
+
+## 2026-12-25 — vigil: sign-blind rounding defect — rounding semantics interact with sign, finance-critical
+- Round-6 completion surfaced a sign-blind rounding defect: rounding behavior differing across zero (positive vs negative amounts rounding asymmetrically or symmetrically-blind) — the aggregation-order doctrine's sibling surface: rounding-mode is doctrine not detail, and sign-interaction is exactly the edge where naive implementations diverge silently (the defect invisible in positive-only test data — test-data sign-completeness now a census question). Round-7 in motion with two-plane enforcement pre-registered. Zero additional findings.
