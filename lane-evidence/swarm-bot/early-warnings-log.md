@@ -401,3 +401,10 @@
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-26T11:40:35.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T11:39:52.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-26T11:40:02.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T12:06:03.365Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
