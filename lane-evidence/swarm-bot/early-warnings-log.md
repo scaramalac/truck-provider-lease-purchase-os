@@ -129,3 +129,10 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-26T01:29:10.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-26T01:28:36.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-26T01:56:02.054Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-26T01:35:55.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
