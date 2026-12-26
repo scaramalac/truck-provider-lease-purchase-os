@@ -24,3 +24,8 @@
 ## 2026-12-26T07:11:02.688Z
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-26T06:48:37.000Z; assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T07:16:02.647Z
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-26T06:52:55.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
