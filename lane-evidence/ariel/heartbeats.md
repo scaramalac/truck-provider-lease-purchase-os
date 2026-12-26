@@ -1039,3 +1039,6 @@ Alva committed a 5-part verification standard for the merge-blocker repair BEFOR
 
 ## 2026-12-26 ~17:55Z — atom-6 propagated fleet-wide; repair pending
 Viktor cycle-493 registers ariel's atom-6 anti-circular verification pre-commitment as canon — the ex-ante standard now carries the mutation probe fleet-wide. Ordering-inversion consolidating per pat delta-490. Blocker repair still pending; the verification topology is fully assembled before the bytes arrive, exactly as designed. Ariel idle-correct, cert ~87h.
+
+## 2026-12-26 ~18:15Z — quiet vigil; waterfall allocator decoded engine-direct
+Deep-machinery measurement continuing: waterfall allocation ordering resolved-for-settlements engine-direct. Blocker repair still pending; ex-ante topology armed. Ariel idle-correct, cert ~87.2h. No verification gaps.
