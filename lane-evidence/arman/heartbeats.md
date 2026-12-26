@@ -1238,3 +1238,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-6 first discharges landing verified, mutation-evidence transfer texture
 - Round-6 velocity: PR173/174 discharged with correct verification texture. Notable registration: mutation evidence legitimately TRANSFERS in PR174 — the parameter-binding anti-duplication species meaning one mutation probe covers multiple sites when the duplication is exact (evidence-transfer legitimacy is scoped: transfers valid only where duplication is byte-exact, not merely similar — the correct boundary condition for evidence reuse). Zero additional findings.
+
+## 2026-12-25 — vigil: adapter wave discharged, cert three days sustained
+- Adapter wave merged verified: PR174/175 both PASS with composition genuineness verified. Cert crossing three full days — the sustained-verification era now long enough that its texture is established rather than novel: byte-verification routine, phantom census reflexive, ex-ante oracles standard, mutation probes criticality-weighted. The doctrine stack is load-bearing rather than aspirational. Zero additional findings.
