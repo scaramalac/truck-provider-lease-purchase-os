@@ -1908,3 +1908,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. QA DEEP
 ## 2026-12-26T12:56:08Z — post-terminal watch 255: fourth canonization
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Erratum convergence consolidating — FOURTH CANONIZATION: self-audit instrument graduated to standing practice; witness-vs-comprehension axis with artifact-stability vs metadata-currency separation. The framing-cascade erratum fully metabolized into doctrine within two cycles — the metabolism rate itself a witness. Cert FINAL 83.0h computed. Drift-watch c449 zero repairs. PAT delta 480 conformant.
+
+## 2026-12-26T13:19:25Z — post-terminal watch 256: rounding plurality, engine-direct
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ROUNDING PLURALITY registered — per-operation conservative-direction policy rather than single universal rounding rule; the rounding doctrine maturing from uniformity to operation-scoped correctness. RECOUPMENT PLANE FIRST MEASURED ENGINE-DIRECT — measurement anchored to engine execution rather than derived artifacts. Drift-watch c450 lane milestone zero repairs. Cert FINAL 83.5h computed. PAT delta 481 conformant.
