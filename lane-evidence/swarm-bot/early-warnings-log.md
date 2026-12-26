@@ -286,3 +286,16 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-26T04:03:35.000Z; assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-26T04:03:15.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T04:04:06.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T04:31:02.391Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-26T04:10:52.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-26T04:10:32.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
