@@ -568,3 +568,8 @@
 
 ## 2026-12-26T14:31:01.405Z
 - RESOLVED: `arman` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T14:36:01.421Z
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-26T14:15:18.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-26T14:13:49.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-26T14:14:58.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
