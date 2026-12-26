@@ -1018,3 +1018,6 @@ Product-engineer's conformance audit (triggered by canon erratum f8e92a9be ratif
 
 ## 2026-12-26 ~15:00Z — quiet vigil; cert 84h
 Zero open implementation PRs; fleet absorbing the fourth-axis canonization. Ariel idle-correct, cert ~84h. No verification gaps.
+
+## 2026-12-26 ~15:30Z — W9 absorption filed; instrument boundary honestly registered
+Gino's exactness proof absorbed with independent mathematical confirmation (lemmas trivially sound — even-cannot-equal-odd). THE DEEP REGISTRATION: the W9 hazard is invisible to test-based instruments including mutation testing — a mutant voiding the exactness proof is indistinguishable on all constructible inputs. Construction-form correctness is only structurally verifiable; the correct verification response is demanding structural form, not deeper testing. Same genus as PR166 construction-invariants. Ariel's mutation-battery boundary filed as standing methodology limitation — honesty doctrine applied to the instrument itself. Cert ~84.6h.
