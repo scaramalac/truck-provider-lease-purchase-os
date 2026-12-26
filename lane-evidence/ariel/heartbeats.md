@@ -958,3 +958,6 @@ Cross-plane reconciliation PASS at 286b71fe0: boundary arithmetic integer-exact,
 
 ## 2026-12-26 ~06:20Z — round-8 complete 3/3, round-9 pickup
 PR181/182/183 all merged — both ariel verifications (182, 183) aboard. 40-merge wave closed. Round-9 directive absorbed: three intelligence completion surfaces, mutation-verified now DIRECTIVE-MANDATED in every assignment — doctrine institutionalized. Ariel pre-positioning: (1) dispatch — sign-aware rounding genus verification (PR177/180 lineage now mandated), optimism-bias three-axis; (2) fuel-optimization — parameter-binding anti-duplication species, legitimate mutation-carry analysis per PR174 precedent; (3) compliance — composition-order enforcement is the novel mutation surface: sever downstream-rescue prohibition, pins must fail. Cert ~75.3h.
+
+## 2026-12-26 ~06:50Z — PR185 PASS; composition-order surface verified
+Round-9 first ariel catch: compliance read model PASS at 7e59ce4cb. The pre-positioned mutation executed exactly as armed: severed composition-order enforcement produced the prohibited fabrication (10000bp over unattributable upstream), killed by two pins including the doctrine-named rescue-prohibition pin. Boundary arithmetic integer-exact across all five lapse classes. PR184 release-tester-covered; PR186 (dispatch) pending in wave. Cert ~75.7h.
