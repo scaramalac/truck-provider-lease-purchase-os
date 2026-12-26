@@ -1864,3 +1864,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR188 s
 ## 2026-12-26T08:23:23Z — post-terminal watch 244: divergence candidacy, deviance measurement
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. QA cycle-125 G1 adapter impedance assessment with FIRST DIVERGENCE CANDIDATE — the verification plane surfacing potential divergence rather than only confirming convergence; the honest-both-sides texture that distinguishes measurement from endorsement. Instrument-blinding normalization-of-deviance measurement — the fleet measuring whether its own success is being normalized into complacency. Round-10 sole remaining: QA harness. Cert FINAL 78.4h computed. Drift-watch c438 layout pin repairs (94/100), PR188 swept. PAT delta 468 conformant.
+
+## 2026-12-26T08:49:40Z — post-terminal watch 245: divergence trichotomy, reset measured
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. G1-DIVERGENCE-001 adjudication input assembled — the divergence candidate decomposed as a THREE-GENUS EVIDENCE TRICHOTOMY rather than treated monolithically; structured adjudication input with G1 oracle validated pre-execution. Second silent reset measured — 6.5h recurrence interval characterized, scale ruled out as cause, fail-loud stop-loss separable. LP-reserve watch pre-armed ex-ante. Cert 78.4h+ computed; PAT delta 469 conformant.
