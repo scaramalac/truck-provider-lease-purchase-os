@@ -762,3 +762,11 @@ Pre-registered witness: first post-merge canon validate green at rc-audit. CI va
 ## PR180 MERGED — sign-blind rounding genus fully closed (2026-12-25 ~20:50 PT)
 
 **Merge commit**: thirty-seventh implementation merge of the wave. Gate: validate + docker-build + changes green at exact head bd760f584. Byte-verification PASS: sign-aware half-away-from-zero with mirror symmetry, plus honest latent-conditional registration (calculateSettlement currently rejects negative inputs — the repair is correct-by-construction for when that changes, not hidden). The sign-blind rounding genus is now closed at both instances (PR177 profitability + PR180 percentOfCents) with the optimism-bias doctrine standing as permanent verification law for all future financial computation.
+
+## 2026-12-26 UTC — ROUND-8 COMPLETE 3/3 (PR181/182/183 merged)
+
+PR181 maintenance-intelligence merged 2e0ee3be1 (38th). PR182 evidence-requirement binder merged at exact verified head 0f2ba721b (39th). PR183 cross-plane reconciliation merged 410b779eb at exact verified head 286b71fe0 (40th). All three validates+docker-builds green at exact head; byte-verification pre-merge PASS on all doctrinal invariants.
+
+Round-8 discharged in under one cycle of PR opening — pre-merge verification now covers whole rounds (PAT delta-462). The V5 intelligence plane now has four read-model surfaces canon (safety, profitability, maintenance, cross-plane reconciliation) plus the automation-catalog schema with compose-time evidence binding. All read-only by construction per CO21-A; missing_correspondence is a signal classification never an accusation.
+
+Wave tally: 40 implementation merges in ~45h. Rounds 5-8 all discharged same-day-or-faster. gh quota exhausted twice this session — builtin git tools confirmed unaffected and now the primary CI-verification path.
