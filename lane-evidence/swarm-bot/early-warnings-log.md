@@ -1124,3 +1124,6 @@
 
 ## 2026-12-26T22:41:02.218Z
 - CRITICAL: `atlas` entered dead (was idle), age 2h, last activity 2026-12-26T20:40:41.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+
+## 2026-12-26T22:46:02.795Z
+- CRITICAL: `ci-doctor` entered dead (was idle), age 2h 3m, last activity 2026-12-26T20:42:46.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
