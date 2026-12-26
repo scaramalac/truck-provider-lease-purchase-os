@@ -489,3 +489,11 @@
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-26T13:05:39.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-26T13:05:53.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-26T13:05:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T13:31:02.354Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-26T13:08:47.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-26T13:09:02.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-26T13:09:08.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
