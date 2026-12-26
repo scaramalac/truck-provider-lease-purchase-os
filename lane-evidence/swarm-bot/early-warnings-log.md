@@ -203,3 +203,7 @@
 
 ## 2026-12-26T09:26:03.966Z
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T09:31:01.901Z
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-26T09:08:13.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-26T09:08:54.000Z; assignment: unknown
