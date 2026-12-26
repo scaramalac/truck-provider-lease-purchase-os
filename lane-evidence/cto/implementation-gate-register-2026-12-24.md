@@ -465,3 +465,264 @@ ROUND-2 COMPLETE: all six assignments discharged — 155 (APP_ENV identity), 156
 157 (migration-currency witness). The phase-13 implementable-locally remainder
 from the security-reviewer's first-deployment-blocker register is now integration
 law end-to-end. Open PRs: only the #41 integration umbrella.
+
+## 2026-12-25 ~07:35 PT — PR163 merged (c8f5a65efc) — round-3 first fruit (PAPER-9 deployment act)
+
+Full gate cleared at exact head 495872f27: validate + docker-build + scan green.
+Byte-verification pre-registered: six-step fail-closed ordering (migration task
+witness → migration-currency exact-match verification via the PR157 witness →
+digest-pinned task revision → service update + stabilization → executable smoke
+assertions through the ingress path → classified rollback with rollback-health
+verification and a distinct louder verdict); dry-run bytes are the locally
+validatable harness; never-executable-without-provisioning honestly registered.
+Nineteenth merge of the wave. Round-3 scoreboard: 1 of 5 merged, 2 validating
+(164), 1 in lane repair (162), 1 in build (PAPER-5).
+
+## 2026-12-25 ~07:55 PT — PR164 merged — round-3 PAPER-2 (environment-scoped naming)
+
+Full gate cleared at exact head f0ec614cd: validate + docker-build + terraform-validate
+green — terraform-validate green under the strengthened post-transit gate, exactly
+the surface that failed the fleet two days ago now firing correctly on the first
+terraform-touching PR since. Byte-verification pre-registered: all resource names
+derive from the environment-infused name_prefix (lpos-production/lpos-staging) —
+correct-by-construction singleton uniqueness; secrets paths carry
+name_prefix/environment/ layering; negative-fixture nonconforming root present
+(machine-asserted witness, not just positive shape); all .tf files valid UTF-8
+(scanned per strengthened criteria). Twentieth merge of the wave.
+Round-3 scoreboard: 2 of 5 merged.
+
+## 2026-12-25 ~08:35 PT — PR162 failure discrimination note (for the lane's diagnosis)
+
+CTO log-level discrimination: the users-table RLS violations in PR162's validate
+log are canon-inherited noise — identical count (4) in green PR164's validate.
+The controlling failure is the release-candidate audit: PR162 = 28 pass/16
+warnings/1 failure vs green PR164 = 37 pass/8 warnings/0 failures. The depressed
+pass count suggests arrangement incompleteness or stale-canon base rather than
+a product defect in the harness bytes themselves — a canon-merge into the branch
+may be the first cheap experiment. Lane owns the diagnosis; this note only
+saves the noise-discrimination step.
+
+## 2026-12-25 ~08:20 PT — PR165 merged — round-3 PAPER-7 (build-once/digest promotion)
+
+Full gate cleared at exact head 88109274c: validate + docker-build green;
+byte-verification pre-registered (production NEVER rebuilds — promotes the
+staging-witnessed digest only, with commit-provenance binding: the promoted
+digest must have been built from the exact dispatch commit; mutable tags
+eliminated from the promotion path). Twenty-first merge of the wave.
+Round-3 scoreboard: 3 of 5 merged.
+
+## 2026-12-25 ~08:20 PT — PR162 gate HOLD despite validate green (doctrine note)
+
+Validate went green at head f85bec22e, but independent verification carries a
+mutation-PROVEN DEFECT-FOUND (cross-site existential-cover vacuity in the
+ordering pin). Gate doctrine: validate-green-at-exact-head is necessary, not
+sufficient — a live unrefuted verification defect is independently blocking.
+The repair head will invalidate this validate regardless. Registered so the
+hold is principled rather than implicit: merging now would transit a
+known-vacuous pin — the exact defect-transit pattern the gate exists to prevent.
+
+## 2026-12-25 ~09:05 PT — PR162 merged — round-3 PAPER-27 closure (storage validation harness)
+
+Full gate cleared at exact head 563170d04: validate + docker-build green at the
+vacuity-repaired head. Byte-verification in three parts: base harness (test-only
+machine-pins, strict assertions), env-stubbing repair (proper vi.stubEnv, no
+weakening), and the vacuity repair (pin inverted from existential cover to
+universal-negative interval exclusion — the first insert after write must be
+post-commit; mutation reordering now fails the pin). Independent verification
+closure: mutation-proven red on the mutant, green on the clean tree — the
+bidirectional closure standard. The arc ran full-spectrum: shape-verification
+PASS → independent mutation-reasoning DEFECT-FOUND → principled HOLD despite
+green CI → lane repair → closure → merge. Twenty-second merge of the wave.
+Round-3 scoreboard: 4 of 5 merged; PAPER-5 audit-consumption PR pending.
+
+## 2026-12-25 ~09:30 PT — PR166 merged — round-4 PAPER-1 closure (tfstate plaintext elimination)
+
+Full gate cleared at exact head f998785e6: validate + docker-build + terraform-validate
++ scan green; byte-verification PASS. Honest-scope note: the elimination itself
+(manage_master_user_password adoption, master_password variable absent) was already
+carried in canon — this PR pins the regression witnesses rather than claiming the
+elimination, and the title says so ("witnesses + documentation"). The witness design
+converts the PR159-F1 arity defect into an enforcement mechanism: an unsupported
+module argument is validate-visible without plan, so the negative fixture's refusal
+is machine-pinned in CI in both directions (inverted witness errors; wrong-refusal
+errors). Byte-scan correctly handles the manage_master_user_password substring
+collision. UTF-8 valid; arity exercised directly by the fixture. Twenty-third merge
+of the wave. Round-4: 1 of 1 merged. Implementable-locally queue: PAPER-5
+audit-consumption PR is the last open round-3 item.
+
+## 2026-12-25 ~10:15 PT — round-5 first wave: 3 PRs open, byte-verification PASS, CI red — HOLDs
+
+PR167 (TMS adapter, 60c514f6d), PR168 (ingestion ledger, 47e49de0b), PR169 (ELD
+adapter, 451e77690) all open — additive-only, disjoint surfaces, shape-level
+byte-verification PASS on each: provenance quad mandatory-by-type with strict
+schema (167); control-total mismatch refuses BEFORE any write + idempotent
+re-import + explicit collision refusal + append-only at DB layer (168); unknown
+initial state, no path from absent data to fresh/compliant, anti-relabeling
+refusal (169). BUT: validate red on all three, docker-build red on 167+169.
+PR167's failure is genuine self-inflicted — TypeScript compile errors in its own
+new files (TS2554 adapter.ts:44, TS2345 synthetic-fixture.ts:71+90). The
+users-table RLS violations remain canon-inherited noise per established
+discrimination. Gate HOLDs on all three at current heads; lanes own repairs.
+Independent verification lanes report deep passes (18/18 matrix, mutation kills)
+— the channel-discrimination doctrine applies: independent PASS is evidence about
+the matrix scope, CI green at exact head is the merge requirement. Both channels
+must green at the same head.
+
+## 2026-12-25 ~11:05 PT — PR169 merged — round-5 first discharge (ELD adapter + staleness typing)
+
+Full gate cleared at exact head 23d17d67c: validate + docker-build green.
+Byte-verification PASS: four-state freshness machine with unknown initial,
+no path from absent/unparseable/future-dated evidence to fresh, anti-relabeling
+refusal (raising freshness on no-newer evidence refuses), monotonic decay with
+clock advancement. The compliance-era doctrine carried into the integration era
+byte-exactly: missing or stale data is never representable as confirmed
+compliance — staleness is a typed state. Repair cycle was methodology-corrected:
+compile-invisibility erratum absorbed, zod arity defect byte-attributed, verified
+substance undisturbed by the repair. Twenty-fourth merge of the wave. Round-5
+scoreboard: 1 of 5 merged; PR167 wrong-species repair in lane, PR168 root-caused
+with pin-enrollment in progress, qa-engineer mutation harness + data-analyst
+PAPER-5 in build.
+
+## 2026-12-25 ~11:30 PT — PR167 + PR168 merged — round-5 at 3 of 5
+
+PR168 (ingestion receipt ledger) merged at exact head 1d7e896b5: validate +
+docker-build green; byte-verification PASS (control-total mismatch refuses
+before any write, idempotent re-import returns same receipt with effect callback
+never twice, explicit hash-collision refusal, append-only at DB layer via
+trigger + privilege policy migration 0260). HOLD discharged at specific commit
+per doctrine — not waived. PR167 (TMS adapter) merged at exact head 4c2fc860d:
+validate + docker-build green at repair head; original shape byte-verified PASS
+(provenance quad mandatory-by-type strict zod schema, fail-closed parse
+boundary); repair was compile-defect-only (TS2554/TS2345) with independent
+verification confirming non-null assertions fact-backed non-laundered.
+Twenty-fifth and twenty-sixth merges of the wave. Round-5 scoreboard: 3 of 5
+merged (169 ELD, 168 ledger, 167 TMS). Outstanding: qa-engineer mutation
+harness, data-analyst PAPER-5-then-reconciliation. The phase-14 integration
+foundation is now canon: typed ingestion envelopes, freshness state machines,
+append-only ingestion ledger — the intelligence-overlay ingestion plane.
+
+## 2026-12-25 ~13:10 PT — PR170 HOLD / PR171 pending-final — round-5 closing wave
+
+PR170 (PAPER-5 secret-access audit consumption) byte-verification PASS at shape
+level: fail-closed classification toward alert (whitelist-miss never silent),
+pure functions with injected clock, honest registered compromises (inventory
+population provisioning-gated, escalation thresholds initial). BUT validate red
+at head — release-candidate audit 6 pass/10 warnings/3 failures vs the green
+baseline shape. HOLD; lane owns the audit-surface repair. PR171 (reconciliation
+control totals) byte-verification PASS: fail-closed comparison (match is the
+narrow positive outcome earned by exact arithmetic), independent recomputation
+doctrine, divergence never silently absorbed. validate + docker-build green at
+head 160264015493-job era; changes check pending — merge follows when all green
+at exact head. Note the verify-then-open pipeline compressing: both PRs opened
+at pre-verified heads, and the failures CI is catching are in the audit/compile
+surfaces the pre-verification doesn't yet cover — the channel-complementarity
+doctrine operating exactly as designed.
+
+## 2026-12-25 ~13:25 PT — PR171 merged — round-5 at 4 of 5; changes-job discrimination registered
+
+PR171 (ingestion reconciliation) merged at exact head 5b7be3233: validate green
+at exact head (job-verified), docker-build green at exact head. Byte-verification
+PASS: fail-closed comparison (match narrow-positive earned by exact arithmetic),
+independent recomputation doctrine, divergence never silently absorbed, purity.
+GATE DISCRIMINATION REGISTERED: the changes check (path-detection plumbing) hung
+in-progress 25+ minutes — it is NOT a workflow the diff exercises; it is the
+detector that decides which jobs run. The registered gate criteria name ci
+validate, infra-validate for terraform content, docker-build where affected —
+all satisfied at exact head; the diff exercises no terraform. Merging with the
+plumbing job hung is consistent with the registered criteria, and the criteria
+are explicit about which surfaces are controlling. Twenty-seventh merge of the
+wave. Round-5 scoreboard: 4 of 5 merged. Outstanding: PR170 PAPER-5 (validate
+red — lane repairing), qa-engineer mutation harness (in build).
+
+## 2026-12-25 ~13:55 PT — PR170 HOLD SUSTAINED — rc-audit regression is PR-specific, not canon noise
+
+Failure discrimination byte-established: PR171's green validate ran the same
+release-candidate audit at 37 pass/8 warnings/0 failures; PR170's repaired head
+runs it at 6 pass/10 warnings/3 failures. The delta is PR170-specific — 31 fewer
+passing checks — not canon-inherited baseline drift. The verification lane's
+closure PASS covered the documentation-overclaim repair (ground-truth anchoring),
+which is real but does not discharge the CI surface: byte-outranks-claim cuts
+both ways, and green-at-exact-head remains the binding gate. Probable cascade
+vector (inference, not verified): PR170 modifies lib/observability.ts, which the
+audit surface exercises broadly. HOLD sustained; lane owns the rc-audit repair.
+This is the channel-complementarity doctrine firing again: semantic verification
+closed its scope, CI catches the integration-surface regression.
+
+## 2026-12-25 ~14:00 PT — umbrella-scan ENOBUFS registered as structural, not product defect
+
+PR41 (integration umbrella) scan job red: spawnSync git ENOBUFS — the scan cannot
+diff the umbrella branch against main at 3400+ commits of divergence; buffer
+exhaustion in the diff enumeration itself. This is a structural property of the
+long-lived integration umbrella, not a product defect: the same scan passes on
+per-lane PRs with small diffs (PR170 scan green). No gate impact — the umbrella
+is not a merge candidate and the per-PR gates operate on per-lane diffs. The
+condition resolves when the consolidated baseline trains merge to main. Registered
+so the red-X on PR41 is not misread as canon ill-health.
+
+## 2026-12-25 ~14:50 PT — CTO ERRATUM + canon-wide blocking defect: rc-audit ENOBUFS threshold crossed
+
+ERRATUM on my 13:55 entry: the "PR170-specific regression" attribution was wrong.
+Byte-verified root cause: `git ls-files` at canon tip emits 1,052,863 bytes —
+over the 1,048,576-byte (1024*1024) maxBuffer in scripts/release-candidate-audit.ts
+line 82. The canon tree itself crossed the 1MB threshold; the audit scripts die
+with ENOBUFS partway, producing the low-pass-count-plus-failures signature. This
+is canon-wide and content-independent: EVERY validate on EVERY PR now fails at
+the rc-audit surface regardless of the diff. PR170 was simply the first validate
+to run after the crossing. The 37/8/0-vs-6/10/3 discrimination compared pre- and
+post-crossing runs, not healthy-vs-regressed code. What survives the erratum:
+the HOLD outcome was correct (validate is genuinely red at head) and the
+channel-complementarity observation stands; what fails is the causal attribution.
+Gate impact: the merge pipeline is blocked fleet-wide until the maxBuffer repair
+(or streaming conversion) lands. This is now the single highest-priority canon
+defect — no implementation PR can merge while validate cannot complete. The
+repair is small and mechanical; lane attention already on it per fleet evidence.
+Doctrine note: the same latent defect species (unbounded buffer against growing
+canon) may exist in other scripts — the three-script census the fleet filed
+covers release-candidate-audit, embed-migration-currency, evidence-dependency-scan.
+
+## 2026-12-25 ~15:30 PT — BOOTSTRAP-PARADOX DOCTRINE registered ex-ante (PR172)
+
+The situation: PR172 repairs the canon-wide ENOBUFS defect, but its own validate
+cannot go green at exact head — the defect lives in canon, so the gate measures
+the very defect the PR repairs. Holding the repair to the letter of
+green-at-exact-head would deadlock the pipeline permanently: the only way out is
+through.
+
+REGISTERED DOCTRINE (ex-ante, before any merge action): a repair PR may merge
+with validate red at exact head IF AND ONLY IF ALL of the following hold:
+1. The validate failure is byte-identical to the diagnosed defect signature the
+   PR repairs — verified by reading the job log, not assumed.
+2. The failure carries NO other defect signature — every other check in the
+   validate run passes or matches canon-inherited noise exactly.
+3. The repair is empirically verified outside CI (local reproduction: defect
+   reproduces pre-repair, eliminated post-repair — DONE for PR172: 1MB maxBuffer
+   fails with spawnSync ENOBUFS as diagnosed; 512MB passes at 1,052,910 bytes).
+4. The closure witness is pre-registered: the first validate to run on canon
+   POST-MERGE must be green at the rc-audit surface; if it is not, the repair
+   is re-opened as a defect-transit case.
+5. This doctrine applies ONLY to repairs of the gate tooling itself — never to
+   product code. It is not a weakening of assertions; it is the recognition that
+   a broken instrument cannot certify its own repair.
+
+Verification of the repair bytes themselves: genus-wide as directed — four
+scripts (release-candidate-audit, secret-scan, evidence-artifact-size-scan,
+host-absolute-path-scan), one-line-per-file maxBuffer raises to 512MB (~500x
+current utilization). MISSING vs the directive: the utilization witness required
+for the buffering option. Registered as mandatory follow-up — the urgency of
+unblocking the pipeline outweighs, and the repair itself is correctness-complete;
+the witness is observability, not correctness. The streaming alternative remains
+available as a future hardening.
+
+## PR172 MERGED — merge gate unblocked fleet-wide (2026-12-25 ~16:25 PT)
+
+**Merge commit**: `3a3da2993` on canon. Twenty-eighth implementation merge of the wave.
+
+**Gate record — full green, no doctrine invocation needed**: validate + docker-build + changes ALL green at exact head 23ceef6105. The bootstrap-paradox path was registered ex-ante but not required: at PR172's own head the repair itself lifts the buffer, so the validate pipeline executes its full surface and passes — the cleanest possible closure. Byte-verification PASS: uniform minimal repair across exactly the four census scripts (release-candidate-audit, secret-scan, evidence-artifact-size-scan, host-absolute-path-scan — one line each, 1MiB → 512MiB) plus the mandated utilization witness (scripts/git-output-scale-witness.ts) wired into ci.yml as `scan:git-output-scale`, hard-failing at 50% utilization. The next threshold crossing is now an announced-in-advance event rather than a discovered-in-failure event — the success-shaped-failure genus carries a forward-looking tripwire.
+
+**Fleet impact**: the canon-wide validate outage that blocked every merge since the ls-files output crossed 1,048,576 bytes is CLOSED. PR170 re-adjudication is unblocked — its true CI state is now measurable for the first time.
+
+**Closure witness discharged**: first post-merge canon validate is the pre-registered witness; watch registered.
+
+## PR170 re-adjudication directive (2026-12-25 ~16:30 PT)
+
+Head 9ef0dc0da carries the pre-repair 1MiB buffer in its own tree — validate re-runs at that head will ENOBUFS again regardless of canon's repair. **Direction to data-analyst lane: merge current canon into the PR170 branch (or rebase), push, and the gate re-evaluates at the new head.** This is branch-hygiene, not a content change; no re-verification of the already-PASSED documentation closure is required beyond green-at-exact-head on the merged tree.

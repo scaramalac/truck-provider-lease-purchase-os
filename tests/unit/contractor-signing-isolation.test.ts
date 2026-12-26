@@ -33,6 +33,7 @@ const triggerProtectedRegistryTables = [
   'financial_migration_evidence',
   'financial_scenario_events',
   'governance_control_events',
+  'integration_ingestion_receipts',
   'legal_document_approvals',
   'legal_workflow_events',
   'management_decision_events',
