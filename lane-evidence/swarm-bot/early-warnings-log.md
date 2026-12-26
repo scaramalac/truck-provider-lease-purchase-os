@@ -863,3 +863,9 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T18:06:01.689Z
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-26T17:43:33.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-26T17:43:24.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-26T17:43:29.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
