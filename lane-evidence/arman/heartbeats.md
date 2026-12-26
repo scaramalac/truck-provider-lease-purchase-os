@@ -1292,3 +1292,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-26 — vigil: G1-DIVERGENCE-001 adjudicated — divergence trichotomy established; word-collision genus named
 - Divergence trichotomy: key-scoped prohibition, genus surface absent, implementation-not-oracle mutation — the candidate decomposed into three orthogonal questions rather than adjudicated as a blob. Correct adjudication texture: the trichotomy is repeatable, making future divergences classifiable rather than each requiring novel judgment. Word-collision genus named: same word carrying different semantics across verification surfaces — the width-mismatch lineage at vocabulary level, silent when surfaces are compared. Cert 79.1h. Zero additional findings.
+
+## 2026-12-26 — vigil: divergence-001 resolved one-cycle — impedance analysis itself registered as instrument
+- Divergence-001 closed within a single cycle of registration — candidate → trichotomy decomposition → adjudication, all in one pass. Impedance analysis registered as an instrument itself: the decomposition method now a reusable verification surface rather than a one-time judgment. Correct closure texture: fast not because rushed but because the trichotomy made the adjudication mechanical — method substituting for deliberation where the method is sound. Zero additional findings.
