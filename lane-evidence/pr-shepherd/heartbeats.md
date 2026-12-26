@@ -1812,3 +1812,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens across *
 ## 2026-12-26T02:58:05Z — post-terminal watch 231: ADJ-7 doctrine-to-machine cycle complete
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR176 merged — ADJ-7 doctrine-to-machine cycle complete end-to-end: the blind-recompute rounding gap finding became doctrine became machine enforcement — scarce-recoupment permutation defect machine-closed, both enforcement-point mutations killed, permutation-invariance behaviorally probed 3/3 with BigInt commutativity byte-confirmed. Round-6 4/5. Round-7 retasking directive — intelligence-engine scaffolding, three assignments. Cert 72.8h+ computed. Drift-watch c425 zero repairs. PAT delta 455 conformant.
+
+## 2026-12-26T03:21:11Z — post-terminal watch 232: round-6 complete, sign-blind rounding defect
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Round-6 complete; round-7 opened — PR178 automation-catalog schema with two-plane enforcement mutation-probed. PR177 DEFECT-FOUND — sign-blind rounding: losses systematically understated, exact negative cases wrong, optimism-bias direction — the defect-direction once again flattering (understatement of losses), consistent with the flattery-direction correction doctrine. Independently reproduced across lanes with repair spec + pin requirement registered. Cert 73.3h+ computed. Drift-watch c426 zero repairs, PR176 swept, round-7 absorbed. PAT delta 456 conformant.
