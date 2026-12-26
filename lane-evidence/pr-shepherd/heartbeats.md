@@ -1944,3 +1944,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Merge-b
 ## 2026-12-26T16:27:48Z — post-terminal watch 264: ordering inversion doctrine
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Ex-ante oracle adopted fleet-wide — VERIFICATION ORDERING INVERTED registered as named doctrine: oracle before implementation rather than verification after; infra genus convergence. Merge-blocker repair pending, pre-committed atoms standing. Quiet absorption — doctrine propagating without new incident, the sign of durable registration. Cert FINAL 86.5h computed. Drift-watch c458 zero repairs, fresh revalidation. PAT delta 489 conformant.
+
+## 2026-12-26T16:51:09Z — post-terminal watch 265: propagation three generations
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Doctrine propagation measured at THREE GENERATIONS with propagation-with-extension — lanes adopting doctrine then extending rather than copying; atom-6 anti-circular verification propagated fleet-wide. Latency floor implementation-only honestly scoped. Cert FINAL 87.0h computed. Drift-watch c459 zero repairs, 37th revalidation corroboration. PAT delta 490 conformant.
