@@ -1184,7 +1184,17 @@ const slimPositives = positiveChecks.map((check) => {
   const detailRef = externalizeDetail({ id: check.id, summary: check.summary, evidence: check.evidence });
   return { id: check.id, observedAt: check.observedAt, detailRef };
 });
-const slimRegister = { ...register, schema: 'anomaly-watcher-register/v2', schemaNote: 'v2 externalizes finding evidence/recommendedAction and positive-check detail into immutable content-addressed objects under evidence-objects/ (ci-doctor anomaly-register-oversize-growth-critical repair; the v1 cumulative shape was exception-ineligible by construction). Detail payloads exclude volatile recurrence fields so identical content dedupes to the same object across scans.', findings: slimFindings, positiveChecks: slimPositives };
+// merge-blocker repair (CTO merge-blocker-directive-anomaly-register-oversize-2026-12-26):
+// freezeWindow.commits is pure evidence bulk (measured 216,862 bytes inline of 500,934 total)
+// with zero downstream consumers — swarm-bot computes its own freeze-window parse. Externalize
+// into the same content-addressed machinery; the register carries count + digest ref only.
+const slimFreezeWindow = freeze && Array.isArray(freeze.commits) ? {
+  ...freeze,
+  commits: undefined,
+  commitCount: freeze.commits.length,
+  commitsRef: externalizeDetail({ window: 'freezeWindow.commits', commits: freeze.commits })
+} : freeze;
+const slimRegister = { ...register, freezeWindow: slimFreezeWindow, schema: 'anomaly-watcher-register/v2', schemaNote: 'v2 externalizes finding evidence/recommendedAction and positive-check detail into immutable content-addressed objects under evidence-objects/ (ci-doctor anomaly-register-oversize-growth-critical repair; the v1 cumulative shape was exception-ineligible by construction). Detail payloads exclude volatile recurrence fields so identical content dedupes to the same object across scans.', findings: slimFindings, positiveChecks: slimPositives };
 console.error('[phase] pre-register-write', ((Date.now()-started)/1000).toFixed(1)+'s');
 console.error('[cost] git spawns: '+gitCostStats.spawns+' totalMs: '+gitCostStats.totalMs+' byCmd: '+JSON.stringify(Array.from(gitCostStats.byCmd.entries()).map(([k,v])=>k+':'+v.n+'/'+Math.round(v.ms/1000)+'s').join(' ')));
 console.error('[cost] readFileAt fastpath:'+rfStats.fastpath+' memHit:'+rfStats.memHit+' diskHit:'+rfStats.diskHit+' reuseHit:'+rfStats.reuseHit+' spawn:'+rfStats.spawn);
