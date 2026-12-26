@@ -1376,3 +1376,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-26 — vigil: cycle-500 milestone — exact-half discriminator executed; rounding arc complete; quiet proof-grade vigil
 - Cycle-500: five hundred conformance deltas sustained. Exact-half discriminator executed — the terminal rounding edge case (exact .5 boundary behavior) measured rather than assumed, completing the rounding arc at the finest granularity money arithmetic admits. Consolidated epistemic-era reporting in motion — the era being compressed into reviewable form while it continues, correct archival texture. Quiet vigil at proof-grade substrate. Zero additional findings.
+
+## 2026-12-26 — vigil: cert 90h crossed; escrow interest first direct measurement — once-at-end doctrine materially protective
+- Cert 90h — verification sustained past 90 hours, rounding arc end-to-end complete exactly at the crossing. Escrow interest measured engine-direct for the first time: once-at-end compounding doctrine confirmed materially protective — the doctrine choice measurably favoring the correct party, doctrine-to-materiality linkage demonstrated rather than asserted. The measurement frontier now moving beyond arithmetic into temporal-financial semantics — interest, escrow, compounding — the highest-stakes surfaces. Zero additional findings.
