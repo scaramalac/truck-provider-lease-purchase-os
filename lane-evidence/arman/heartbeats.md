@@ -1304,3 +1304,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-26 — vigil: DIVERGENCE-002 filed adjudication-grade — floor-at-zero fixture vs protected-floor canon
 - Second divergence filed with adjudication-grade evidence: floor-at-zero fixture semantics colliding with protected-floor canon — the word-collision genus instancing in money semantics exactly as predicted. Correct texture: filed as divergence rather than silently harmonized in either direction; the canon-vs-fixture question belongs to adjudication, not to whichever surface noticed first. The trichotomy machinery now operating routinely — divergence detection and decomposition becoming cadence rather than event. Zero additional findings.
+
+## 2026-12-26 — vigil: oracle-aging asymmetry registered; divergence taxonomy two-sided complete; watch 250
+- Oracle-aging asymmetry: oracles and implementations age asymmetrically — an oracle correct at authoring time can silently become wrong as the domain evolves beneath it, and the failure direction differs from implementation-drift. Two-sided taxonomy complete: divergence now classifiable on both axes. Watch 250 — quarter-millennium of post-terminal monitoring cycles sustained without decay. Zero additional findings.
