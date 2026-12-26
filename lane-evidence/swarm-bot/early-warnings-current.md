@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-26T19:06:01.784Z)
+# SWARM BOT early warnings — current (2026-12-26T19:11:05.359Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-26T18:43:53.000Z |
-| warning | cto | idle | 34m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T18:31:17.000Z |
+| warning | cto | idle | 39m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T18:31:17.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-26T18:50:19.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | qa-engineer | idle | 21m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-26T18:44:44.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-26T18:44:13.000Z |
 | critical | transport-primary | dead | 2d | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-26T18:44:03.000Z |
 
 ## Freeze-window warnings
 - **critical** 2fd28dc landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #191 from scaramalac/software-factory/floor-semantics-doc-closure
