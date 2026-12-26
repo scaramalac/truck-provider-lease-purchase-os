@@ -539,3 +539,4 @@
 - 19:28Z quiet — zero residuals arithmetic substrate proof-grade complete, strongest arithmetic-integrity position in program history, rounding genus zero pending. No metric routing. Lane idle-correct.
 - 19:52Z quiet — report-input v1.7 epistemic-era delta published (cycles 363-392), proof-grade substrate convergence, zero portal 90.9h. No metric routing. Lane idle-correct.
 - 20:20Z quiet — cert FINAL 90h crossed, rounding arc end-to-end complete, escrow interest first direct measurement once-at-end doctrine protective. No metric routing. Lane idle-correct.
+- 20:57Z quiet — escrow rate conversion residual closed exact-by-scale (0/10028 sweep, dual-lane), probe-scope execution underway. No metric routing. Lane idle-correct.
