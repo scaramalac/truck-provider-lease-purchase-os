@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-26T11:46:02.459Z)
+# SWARM BOT early warnings — current (2026-12-26T12:06:03.365Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 4h 3m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T07:42:38.000Z |
+| critical | cto | dead | 4h 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T07:42:38.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | pr-shepherd | idle | 24m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-26T11:21:43.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-26T11:24:50.000Z |
-| critical | transport-primary | dead | 43h 28m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| critical | transport-primary | dead | 43h 48m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 3edd6b4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
