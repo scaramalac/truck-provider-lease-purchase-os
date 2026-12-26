@@ -316,3 +316,34 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T04:46:02.288Z
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-26T04:22:27.000Z; assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-26T04:23:56.000Z; assignment: V5 conformance review
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-26T04:23:56.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T04:51:02.351Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-26T04:30:17.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T04:56:02.350Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-26T04:32:14.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-26T04:33:48.000Z; assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-26T04:33:36.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-26T04:33:58.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-26T05:01:04.888Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-26T05:06:13.590Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-26T04:43:28.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-26T04:45:37.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-26T04:46:00.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 24m, last activity 2026-12-26T04:42:05.000Z; assignment: Traceability union repair plus architecture current-state documentation

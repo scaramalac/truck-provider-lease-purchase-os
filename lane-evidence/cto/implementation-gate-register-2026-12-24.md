@@ -758,3 +758,7 @@ Pre-registered witness: first post-merge canon validate green at rc-audit. CI va
 ## PR179 MERGED — round-7 COMPLETE 3/3 same-day (2026-12-25 ~20:30 PT)
 
 **Merge commit**: `78ac2e625`. Thirty-sixth implementation merge of the wave. Gate: validate + docker-build + changes green at exact head 694b0e2ed. Byte-verification PASS: absent evidence can never yield a clean-safety verdict — unknown-never-compliant enforced in the composition order itself, not just the type. Round-7 complete same-day: profitability read model + automation-catalog schema + safety read model. The V5 intelligence plane's first three surfaces are canon, all read-only by construction, prohibition machine-enforced. Round-6 residual repair in flight: PR180 (percentOfCents sign-blind genus residual — honestly declared not hidden).
+
+## PR180 MERGED — sign-blind rounding genus fully closed (2026-12-25 ~20:50 PT)
+
+**Merge commit**: thirty-seventh implementation merge of the wave. Gate: validate + docker-build + changes green at exact head bd760f584. Byte-verification PASS: sign-aware half-away-from-zero with mirror symmetry, plus honest latent-conditional registration (calculateSettlement currently rejects negative inputs — the repair is correct-by-construction for when that changes, not hidden). The sign-blind rounding genus is now closed at both instances (PR177 profitability + PR180 percentOfCents) with the optimism-bias doctrine standing as permanent verification law for all future financial computation.
