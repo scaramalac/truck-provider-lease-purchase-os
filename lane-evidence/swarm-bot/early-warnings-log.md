@@ -112,3 +112,9 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-26T01:14:06.000Z; assignment: unknown
+
+## 2026-12-26T01:41:02.048Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
