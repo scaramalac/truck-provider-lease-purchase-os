@@ -1932,3 +1932,19 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. W9 clos
 ## 2026-12-26T15:15:12Z — post-terminal watch 261: blocker discharged, W10 quantified
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. STRUCTURAL BLOCKER DISCHARGED BY COMPOSITION — PR189 composition verification PASS, both rounding regimes survive behaviorally; parallel-discharge collision resolved by composition rather than conflict. W10 QUANTIFIED — 572/10000 tie inputs wrong-direction in percentOfCents, non-tie provably safe; CTO discharge directive same-cycle, exact-decimal repair recommended. Quantified-then-directed texture: measurement precision preceding repair assignment. Cert 85.5h computed. PAT delta 486 conformant.
+
+## 2026-12-26T15:38:31Z — post-terminal watch 262: W10 eliminated, merge-blocker honest
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. W10 ELIMINATED exact-by-scale — PR190 pre-verified PASS, tie witnesses exact, conversion-scaling mutation killed by 5+ pins, vacuous pin self-caught. MERGE-BLOCKER directive — anomaly-register oversize halting all validates, measured anatomy with repair shapes pre-registered and fail-loud stop-loss: merges halted on a tooling-scale event rather than forced through — the fail-stop discipline sustained. Cert 85.5h+ computed. PAT delta 487 conformant.
+
+## 2026-12-26T16:04:38Z — post-terminal watch 263: ex-ante oracle pre-committed
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Merge-blocker THIRD INFRA FAILURE GENUS (observability-plane) — genus-level pattern recognition across infra failures. EX-ANTE VERIFICATION DEEPENED — 5-part oracle committed BEFORE repair bytes land, evasion species census pre-committed: verification target fixed before implementation exists, post-hoc rationalization eliminated structurally. PR190 PASS x3 independent. Cert FINAL 86.0h computed. Drift-watch c457 zero repairs. PAT delta 488 conformant.
+
+## 2026-12-26T16:27:48Z — post-terminal watch 264: ordering inversion doctrine
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Ex-ante oracle adopted fleet-wide — VERIFICATION ORDERING INVERTED registered as named doctrine: oracle before implementation rather than verification after; infra genus convergence. Merge-blocker repair pending, pre-committed atoms standing. Quiet absorption — doctrine propagating without new incident, the sign of durable registration. Cert FINAL 86.5h computed. Drift-watch c458 zero repairs, fresh revalidation. PAT delta 489 conformant.
+
+## 2026-12-26T16:51:09Z — post-terminal watch 265: propagation three generations
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Doctrine propagation measured at THREE GENERATIONS with propagation-with-extension — lanes adopting doctrine then extending rather than copying; atom-6 anti-circular verification propagated fleet-wide. Latency floor implementation-only honestly scoped. Cert FINAL 87.0h computed. Drift-watch c459 zero repairs, 37th revalidation corroboration. PAT delta 490 conformant.
