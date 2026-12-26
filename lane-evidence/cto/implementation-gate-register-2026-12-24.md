@@ -712,3 +712,13 @@ for the buffering option. Registered as mandatory follow-up — the urgency of
 unblocking the pipeline outweighs, and the repair itself is correctness-complete;
 the witness is observability, not correctness. The streaming alternative remains
 available as a future hardening.
+
+## PR172 MERGED — merge gate unblocked fleet-wide (2026-12-25 ~16:25 PT)
+
+**Merge commit**: `3a3da2993` on canon. Twenty-eighth implementation merge of the wave.
+
+**Gate record — full green, no doctrine invocation needed**: validate + docker-build + changes ALL green at exact head 23ceef6105. The bootstrap-paradox path was registered ex-ante but not required: at PR172's own head the repair itself lifts the buffer, so the validate pipeline executes its full surface and passes — the cleanest possible closure. Byte-verification PASS: uniform minimal repair across exactly the four census scripts (release-candidate-audit, secret-scan, evidence-artifact-size-scan, host-absolute-path-scan — one line each, 1MiB → 512MiB) plus the mandated utilization witness (scripts/git-output-scale-witness.ts) wired into ci.yml as `scan:git-output-scale`, hard-failing at 50% utilization. The next threshold crossing is now an announced-in-advance event rather than a discovered-in-failure event — the success-shaped-failure genus carries a forward-looking tripwire.
+
+**Fleet impact**: the canon-wide validate outage that blocked every merge since the ls-files output crossed 1,048,576 bytes is CLOSED. PR170 re-adjudication is unblocked — its true CI state is now measurable for the first time.
+
+**Closure witness discharged**: first post-merge canon validate is the pre-registered witness; watch registered.
