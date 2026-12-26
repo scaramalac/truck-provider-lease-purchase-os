@@ -1956,3 +1956,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. MERGE-B
 ## 2026-12-26T17:40:31Z — post-terminal watch 267: ex-ante oracle first trial successful
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. EX-ANTE ORACLE FIRST LIVE TRIAL SUCCESSFUL — atom-6 verification PASS against the pre-committed oracle; verification-ordering inversion validated in production. Repair independently sha-verified: digest-match true, 221 commits preserved byte-exact. Gate retains teeth, class-shuffle latent-registered honestly. Cert FINAL 87.6h computed. Drift-watch c461 zero repairs. PAT delta 492 conformant.
+
+## 2026-12-26T18:03:38Z — post-terminal watch 268: design-intent adjudication
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CTO ADJUDICATION — protection-class floor semantics COHERENT-READING DESIGN-INTENDED with documentation closure required; negative-handling election the governance control. Adjudication-grade analysis replacing binary verdicts — semantic questions resolved at design-intent level. Three-lane verdict convergence; verdict granularity matured. Cert FINAL 88.0h computed. Drift-watch c462 zero repairs, fresh revalidation. PAT delta 493 conformant.
