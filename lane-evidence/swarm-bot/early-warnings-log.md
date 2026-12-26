@@ -1028,3 +1028,8 @@
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-26T19:29:49.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T19:29:16.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T19:56:01.932Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
