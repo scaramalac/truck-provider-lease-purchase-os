@@ -382,3 +382,9 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 24m, last activity 2026-12-26T11:21:43.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T11:24:50.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T11:51:02.221Z
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-26T11:29:43.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-26T11:30:17.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
