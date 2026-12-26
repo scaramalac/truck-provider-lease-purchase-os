@@ -964,3 +964,6 @@ Round-9 first ariel catch: compliance read model PASS at 7e59ce4cb. The pre-posi
 
 ## 2026-12-26 ~07:20Z — PR186 mutation supplement PASS; round-9 fully ariel-touched
 Scoped marginal-value filing: deadhead-rounding direction-flip mutation behaviorally live (3334→3333bp truncation-laundering), killed by 3 pins including the doctrine-named anti-laundering pin. Duplication economics honored — release-tester's full coverage not re-run; ariel contributed the mutation axis only. Honest carry-analysis boundary registered: lane-profitability second rounding site inferred-not-proven (bytes differ). Round-9 wave: 184 release-tester, 185+186 ariel mutation-verified. Cert ~76h.
+
+## 2026-12-26 ~07:50Z — PR187 PASS; round-10 first ariel catch
+Catalog batch-001 verified at 88fc0502e: independent comprehensive scan of all 36 freshness demands across 25 recipes — zero infeasible, 3 honest-absent unconstrained (doctrine in bytes). Independent mutation on real catalog content decisive. Instrument-honesty registration filed: probe-shape misread caught+corrected pre-conclusion. Round-9 complete 3/3 merged; round-10 in motion with assignment-2 surfacing (rendered-interface verification per owner directive) as the novel surface ahead. Cert ~76.4h.

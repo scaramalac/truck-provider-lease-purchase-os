@@ -504,3 +504,4 @@
 - 05:37Z ROUND-8 COMPLETE 3/3 — 40th merge of wave, PRs 181/182/183 landed, round-9 intelligence completion opened. No metric routing. Lane idle-correct.
 - 05:59Z quiet — mutation-mandate era, PR184 sign-aware rounding correct at authorship (doctrine propagation confirmed), cert 76h. No metric routing. Lane idle-correct.
 - 06:25Z round-9 2/3 — PR184/185 merged, oracle lattice 7/7, doctrine-in-authorship terminal, cert 76.2h. No metric routing. Lane idle-correct.
+- 06:51Z ROUND-9 COMPLETE 3/3 — round-10 intelligence surfacing armed (highest readiness), PR187 25-recipe catalog, cert 76.7h. No metric routing. Lane idle-correct.

@@ -1,14 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-26T06:41:03.016Z)
+# SWARM BOT early warnings — current (2026-12-26T07:06:56.729Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-26T06:18:59.000Z |
+| warning | cto | idle | 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T06:33:01.000Z |
 | critical | noe | dead | 8d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
-| critical | transport-primary | dead | 38h 23m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-26T06:45:12.000Z |
+| critical | transport-primary | dead | 38h 48m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 90c9267 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge PR186: dispatch-intelligence read model (round-9)
@@ -24,4 +25,3 @@ Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **14**.
 - **critical** 5c5028e landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 2582c2b landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 3fee934 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** 61447e3 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
