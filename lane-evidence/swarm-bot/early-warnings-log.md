@@ -1127,3 +1127,11 @@
 
 ## 2026-12-26T22:46:02.795Z
 - CRITICAL: `ci-doctor` entered dead (was idle), age 2h 3m, last activity 2026-12-26T20:42:46.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-26T22:51:02.516Z
+- CRITICAL: `alva` entered dead (was idle), age 2h 4m, last activity 2026-12-26T20:46:11.000Z; assignment: CI-truth matrix/pin procedure verification
+- CRITICAL: `avatar` entered dead (was idle), age 2h 2m, last activity 2026-12-26T20:48:41.000Z; assignment: Merge-train regression watch
+- CRITICAL: `compliance` entered dead (was idle), age 2h 4m, last activity 2026-12-26T20:47:00.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- CRITICAL: `devin-coach` entered dead (was idle), age 2h 2m, last activity 2026-12-26T20:48:33.000Z; assignment: unknown
+- CRITICAL: `gino` entered dead (was idle), age 2h 3m, last activity 2026-12-26T20:47:52.000Z; assignment: Probe-matrix/stem-identity corroboration
+- CRITICAL: `pablo` entered dead (was idle), age 2h 4m, last activity 2026-12-26T20:46:21.000Z; assignment: unknown
