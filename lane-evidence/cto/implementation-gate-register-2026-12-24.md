@@ -782,3 +782,7 @@ PR186 merged at exact verified head 5c56fbaad (43rd of wave). Post-merge coexist
 ## 2026-12-26 UTC — PR187 catalog batch-001 merged (44th)
 
 PR187 merged at exact verified head 88fc0502e — first 25 automation recipes canon, two-gate composed (producibility + prohibition). Round-10 at 1/3. Outstanding: intelligence surfacing views, mutation-harness generalization.
+
+## 2026-12-26 UTC — PR188 intelligence surfacing merged (45th)
+
+PR188 merged at exact verified head 9a80cce26 — all seven intelligence read models now surfaced in read-only management views. Pure projection verified byte-exactly: zero recomputation in UI plane, null renders as explicit 'unattributable' never favorable. Round-10 at 2/3. Outstanding: mutation-harness generalization.

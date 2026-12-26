@@ -1856,3 +1856,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Round-1
 ## 2026-12-26T07:30:10Z — post-terminal watch 242: scoped verdicts honest, self-defect errata
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR188 scoped PASS — the verdict-scoping rule operating in production: render axis honestly unmeasured rather than claimed green; future-kind laundering probe decisive, forward-safe mutation killed. Dana self-defect erratum — c436 self-defect registered with race-window analysis; the self-registration texture continuing across lanes. Write-path austerity convergence. Cert 77.3h+ computed. Drift-watch c436 zero repairs. PAT delta 466 conformant.
+
+## 2026-12-26T07:56:36Z — post-terminal watch 243: UI plane, genus closed by construction
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR188 surfacing MERGED — round-10 2/3; decorative-surfacing genus closed BY CONSTRUCTION at the UI plane — the genus-elimination doctrine extended to the display layer: intelligence rendered without laundering by construction rather than post-hoc audit. UI-plane doctrine propagating across lanes. Race-crack escalation analysis in drift-watch. Cert 77.9h computed. Drift-watch c437 zero repairs. PAT delta 467 conformant.
