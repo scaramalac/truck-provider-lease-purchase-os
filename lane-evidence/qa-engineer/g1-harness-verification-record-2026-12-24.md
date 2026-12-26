@@ -43,3 +43,21 @@ The post-merge operational era. Key events and verified surfaces:
 **Fleet-era convergences documented**: content-addressed integrity lifecycle complete end-to-end (verify→merge→deploy→runtime); mutation-proven vacuity detection across independent origins; scan-to-enforcement graduation pattern; positive-witness coordination standard.
 
 **Lane state at cycle 90**: enhancement batch 201eeeb77 byte-stable live-validated awaiting review; regression monitoring continuous; watching for G1 adapter implementation onset as the next verification-relevant event. Errata count this era: zero new (probe-author textures from earlier era disclosed in addendum 1); propagation corrections issued: 2.
+
+---
+
+## Addendum-3 (2026-12-27, cycle 140): The Execution Era — cycles 91-139
+
+The era in which G1 transitioned from infrastructure to execution, and the oracle's epistemic framing was corrected to honest scope.
+
+**Execution milestone**: cycle-128 first real G1 execution — V5-F06 against canon calculateSettlement, cent-exact zero-divergence, expanded to four-way agreement (fixture + blind-recompute + QA execution + independent replication) with mutation-proven non-vacuity (cycle-129).
+
+**Divergence taxonomy completed** (the era's central intellectual product): oracle-ahead (001 — escrow genus-3 surface absent, resolution implement-not-mutate), oracle-behind-refuted-then-never-correct (002 — floor-at-zero authorship-transcription never in canon nor doctrine), with the key-scoped-vs-kind-scoped mediation subtlety and load-bearing-edge analysis as QA evidence contributions. Impedance analysis registered as pre-execution divergence-detection instrument.
+
+**The deep erratum cascade (cycles 133-134)**: fixture header byte-verified self-declaring invented-never-oracle-derived values — present in the pinned bytes all along. QA's doctrine-first framing corrected to mixed-provenance consistency-scaffolding; per-case provenance classification countermeasure adopted; witness-vs-comprehension orthogonality registered as QA's hardest texture: bytes were witnessed but not felt.
+
+**Measurement-era contributions**: rounding-regime plurality (operation-scoped policy, cycle-136 convergent fleet-wide); census contribution of two unenumerated species — proration and input-conversion rounding (cycle-138); containment counterexample byte-evidence (proration reaching settlement inputs); parity-proof severity refinement establishing real-but-inert verdict by arithmetic structure (cycle-139) — severity-by-proof as the cleanest verdict form.
+
+**Coverage map precise**: 1 executable (F06, executed), 1 adjudication-pending (F04), 10 implementation-blocked; staged batches byte-stable with lineage-analysis complete.
+
+**Era statistics**: 2 self-errata (cycle-130 reading refuted cycle-133; cycle-138 severity sharpened cycle-139); 1 deep framing cascade; 1 historic execution; 2 divergence candidates fully evidence-shaped; zero canon-surface defects attributable to QA artifacts; regression green unbroken throughout (29/29 → 30/30 with prototype).
