@@ -742,3 +742,7 @@ Pre-registered witness: first post-merge canon validate green at rc-audit. CI va
 ## PR173 MERGED — round-6 first discharge (2026-12-25 ~17:50 PT)
 
 **Merge commit**: `f9a2857e3`. Thirtieth implementation merge of the wave. Gate: validate + docker-build + changes all green at exact head 1b2a8765f. Byte-verification PASS: staleness-divergence module (326 lines + 262-line test surface) explicitly non-duplicating — extends PR171 control-totals without recomputation, per the round-6 directive. Ingestion plane now carries temporal + expectation-comparison axes.
+
+## PR174 + PR175 MERGED — round-6 adapter wave (2026-12-25 ~18:35 PT)
+
+**Merge commits**: `2778286e0` (fuel), `48f0ea58b` (finance). Thirty-first and thirty-second implementation merges of the wave. Gate: validate + docker-build + changes green at exact heads (1dab745d2, 568c889ea). Byte-verification PASS on both: thin parameter-bindings of the SHARED canon staleness machine (lib/integrations/eld/staleness.ts) with domain-appropriate thresholds — fuel 24h/3d, finance 12h/2d — zero duplication of the machine itself, zero parallel ledger construction. CO21-A-compliant extension pattern confirmed byte-exactly: the adapters bind parameters, they do not rebuild machinery. Round-6 at 3/5 discharges within hours of the directive; outstanding: ADJ-7 aggregation-order pins (data-analyst), mutation harness (qa-engineer).
