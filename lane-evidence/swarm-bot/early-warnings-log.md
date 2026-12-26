@@ -96,3 +96,17 @@
 - WARNING: `pat` entered idle (was active), age 25m, last activity 2026-12-26T07:42:28.000Z; assignment: V5 conformance review
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-26T07:46:58.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T08:13:24.242Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-26T07:53:08.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-26T07:53:11.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-26T07:50:26.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-26T07:50:17.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-26T07:53:12.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 23m, last activity 2026-12-26T07:50:05.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-26T07:50:02.000Z; assignment: unknown
