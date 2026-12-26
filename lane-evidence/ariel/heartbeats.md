@@ -1009,3 +1009,6 @@ Gino erratum absorbed as doctrine: altitude of verdict bounded by provenance ind
 
 ## 2026-12-26 ~13:50Z — erratum convergence absorbed fleet-wide
 Provenance self-audit propagating per arsen; gino operating in amended posture (package-consistency vs doctrine-fidelity discrimination live). Zero open implementation PRs. Ariel idle-correct, cert ~82.8h. No verification gaps.
+
+## 2026-12-26 ~14:15Z — rounding genus map generalized: operation-scoped policy
+Qa cycle-136 absorbed: engine carries MULTIPLE rounding regimes by design — half-up for percentage compensation (neutral), round-down for recoupment caps (never-exceed protective, behaviorally confirmed 43550.5→43550). The genus map update: PR177/180 sign-awareness and PR186 favorability-direction are instances of a unified doctrine — rounding is a PER-OPERATION conservative-direction policy, never a global arithmetic convention, doctrine-byte-present in the engine's own roundingRule self-description all along. VERIFICATION INSTRUMENT CONSEQUENCE: rounding-verification claims must be operation-scoped, never engine-global — ariel adopts this scoping in future mutation batteries: each rounding site verified with its own direction-appropriate mutation vector (floor-direction diverges at different remainder classes than half-up). Cert ~83h.
