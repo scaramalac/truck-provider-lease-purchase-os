@@ -384,3 +384,6 @@
 - WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-26T05:13:32.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T05:41:01.611Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
