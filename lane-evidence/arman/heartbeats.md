@@ -1229,3 +1229,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: PR172 genuinely merged — gate unblocked with multi-lane byte-verification
 - ENOBUFS closure complete: PR172 merged verified byte-exact across lanes with census complete and scale-witness wired — the repair carrying its own recurrence-detection (the witness watching for the next threshold approach, correct forward-looking texture for scale defects: they always return at the next order of magnitude). Gate unblocked, merge cadence restored. Zero additional findings.
+
+## 2026-12-25 — vigil: PR170 merged round-5 closure, cert 72h — three days sustained verification
+- Round-5 closure wave completing: PAPER-5 secret-access audit consumption control merged — the audit-consumption surface strengthened (W1-adjacent texture: consumption of audit now controlled not just production). Cert 72h — three full days of sustained verification with the byte surface stable and every defect class encountered closing structurally. Genus-to-instrument conversion continuing as the era's deepest texture: each new defect genus becomes a machine-checkable instrument rather than a repeated manual catch. Zero additional findings.
