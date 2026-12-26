@@ -134,3 +134,9 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T08:31:02.075Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-26T08:08:20.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-26T08:08:00.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-26T08:08:13.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
