@@ -165,3 +165,9 @@
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-26T08:33:43.000Z; assignment: V5 conformance review
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-26T08:33:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T09:01:01.881Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
