@@ -1373,3 +1373,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-26 — vigil: arithmetic substrate proof-grade complete — zero open residuals; rounding genus era closed
 - Zero residuals: deduction coverage complete, floor-conditionality measured, constraint chain universal — hazard-absence independently confirmed by second lane. The arithmetic substrate reaching proof-grade: not absence-of-known-defects but positive structural argument across every enumerated surface. The rounding genus era closing fully — from ADJ-7 order doctrine through sign-symmetry, plurality, measurement-vs-charge, W9/W10, protection-class, to zero open residuals in under three days. Census-to-closure signature validated at genus scale. Zero additional findings.
+
+## 2026-12-26 — vigil: cycle-500 milestone — exact-half discriminator executed; rounding arc complete; quiet proof-grade vigil
+- Cycle-500: five hundred conformance deltas sustained. Exact-half discriminator executed — the terminal rounding edge case (exact .5 boundary behavior) measured rather than assumed, completing the rounding arc at the finest granularity money arithmetic admits. Consolidated epistemic-era reporting in motion — the era being compressed into reviewable form while it continues, correct archival texture. Quiet vigil at proof-grade substrate. Zero additional findings.
