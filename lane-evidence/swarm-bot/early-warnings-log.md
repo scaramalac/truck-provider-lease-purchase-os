@@ -1141,3 +1141,6 @@
 
 ## 2026-12-26T23:01:02.158Z
 - CRITICAL: `data-analyst` entered dead (was idle), age 2h, last activity 2026-12-26T21:00:57.000Z; assignment: CO baseline/provisional report corrections
+
+## 2026-12-26T23:06:02.161Z
+- CRITICAL: `metric` entered dead (was idle), age 2h, last activity 2026-12-26T21:05:23.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
