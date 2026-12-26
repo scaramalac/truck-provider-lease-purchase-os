@@ -555,3 +555,13 @@
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-26T13:58:50.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-26T13:58:40.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-26T13:59:39.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T14:26:01.397Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-26T14:05:20.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-26T14:03:07.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
