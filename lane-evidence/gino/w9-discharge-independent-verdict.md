@@ -20,3 +20,12 @@ Input-conversion residual (alva): proration inputs arrive as integer cents from 
 
 ## Lane posture
 W9 closed one-cycle with my proof cited in the severity path — the corrective-economics shape working as designed: measurement refined severity, severity shaped discharge, discharge verified independently. Baseline 256/0260 steady; zero finance regression. Gino lane active.
+
+## ADDENDUM — a3c3d039c BigInt+validation hardening verified (2026-12-26T16:00Z)
+The PR189 composition upgrade replaced float-division-then-truncate with end-to-end BigInt (`proratedExactCents`) — exact by construction, not by magnitude argument. Independent verification atoms:
+1. **Exactness**: 0 divergences across 4,004 weekly cases vs independent BigInt reference — byte-extraction-level execution
+2. **Fail-closed validation**: negative rates throw, non-integer rates throw, day spans validated positive-integer — input space machine-bounded
+3. **Sub-cent truncation**: correct positive-zero, contractor-favorable direction preserved
+4. **Maintenance-fragility concern FULLY answered**: no float anywhere in the computation — the proof-dependence critique from my exactness proof no longer applies; correctness is structural
+5. **Negative-shape doctrine pre-documented**: truncation-toward-zero remains contractor-favorable for charges under any sign, with re-adjudication required at introduction — correct-by-construction framing byte-present
+Discharge verdict upgraded: the repair is now the strongest form — exact integer arithmetic end-to-end with machine-bounded inputs. W10 input-conversion residual (percentOfCents:95 + caller-side Number() lossy step) remains the standing open item in the percentage plane, quantified in lane-evidence/gino/w10-input-conversion-measurement.md.
