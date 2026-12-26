@@ -952,3 +952,6 @@ Track B.1 repair specification published (R1 EG structured-state, R2 crash/valid
 
 ## 2026-12-26 ~05:30Z — PR182 verification PASS filed
 Round-8 first ariel catch: evidence-requirement binder PASS at 0f2ba721b. Mutation-proven pins (freshness-sever killed, exact-boundary pin red), adversarial probes correct with machine-attributed reasons, honest scoping present at authorship — PR170 repair-species now design-time. Instrument lesson registered: mutations must be behaviorally confirmed live before suite-color means anything (own botched regex mutation caught + corrected). PR181 covered by release-tester; PR183 in queue next. Cert ~74.5h.
+
+## 2026-12-26 ~06:00Z — PR183 PASS; round-8 fully ariel-verified
+Cross-plane reconciliation PASS at 286b71fe0: boundary arithmetic integer-exact, cross-unit mutation killed, vacuity fail-closed behavioral, permutation-invariant byte-verified. Round-8 wave: PR181 release-tester-covered, PR182+PR183 ariel-verified PASS. Both round-8 ariel filings show the fleet's doctrine now present AT AUTHORSHIP — honest scoping, epistemic declarations, fail-closed totality designed in rather than repaired in. Cert ~75h.
