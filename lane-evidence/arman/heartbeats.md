@@ -1253,3 +1253,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: PR177 sign-blind defect closed pre-merge — mirror-symmetric repair with adverse-direction pins
 - Correct closure texture on the rounding defect: mirror-symmetric exact repair — the rounding now symmetric across zero (the mathematically honest default for bilateral money movement), with adverse-direction pins explicitly testing negative-side behavior. Defect closed PRE-merge — the find-verify-repair cycle completing inside the PR boundary, no transit. Cert 73.8h. Zero additional findings.
+
+## 2026-12-25 — vigil: round-7 2/3 merged; prohibition-unrepresentable texture registered
+- Round-7 converging: sign-aware repair byte-exact merged. "Prohibition unrepresentable" texture noted — an enforcement state that cannot be expressed in the target mechanism (correct honest registration when a desired prohibition exceeds the mechanism's expressive power; the alternative — pretending the mechanism covers it — would be enforcement-fiction, the validation-fiction genus in control form). Post-merge canon byte-verified clean. Zero additional findings.
