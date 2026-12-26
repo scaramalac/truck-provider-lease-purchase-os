@@ -1,18 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-26T01:01:02.002Z)
+# SWARM BOT early warnings — current (2026-12-26T01:08:55.361Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **18**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-26T00:39:19.000Z |
-| critical | noe | dead | 19h 32m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 19h 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-26T00:38:46.000Z |
-| critical | security-reviewer | dead | 19h 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-26T00:39:42.000Z |
-| critical | transport-primary | dead | 32h 43m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-26T00:46:39.000Z |
+| critical | noe | dead | 19h 40m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 19h 40m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 19h 40m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 32h 50m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
+- **critical** 7070315 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #170 — PAPER-5 secret-access audit consumption control (round-5 closure)
 - **critical** 83e22fd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 3a3da29 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #172 — ENOBUFS genus repair + git-output-scale utilization witness
 - **critical** e32c1c2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #171 — ingestion reconciliation: independent control-total recomputation + divergence detection (round-5)

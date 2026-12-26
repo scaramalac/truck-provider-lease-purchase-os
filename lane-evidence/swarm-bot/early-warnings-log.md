@@ -56,3 +56,9 @@
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-26T00:39:19.000Z; assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-26T00:38:46.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T00:39:42.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T01:08:55.361Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-26T00:46:39.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
