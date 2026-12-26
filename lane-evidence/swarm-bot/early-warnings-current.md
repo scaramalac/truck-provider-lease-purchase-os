@@ -1,15 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-26T02:21:02.706Z)
+# SWARM BOT early warnings — current (2026-12-26T02:26:02.110Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **20**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **20**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | noe | dead | 20h 52m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
-| critical | pluto | dead | 20h 52m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
-| info | product-engineer | idle | 24m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-26T01:56:36.000Z |
-| critical | security-reviewer | dead | 20h 52m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-26T01:58:38.000Z |
-| critical | transport-primary | dead | 34h 3m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | cto | idle | 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T02:02:01.000Z |
+| critical | noe | dead | 20h 57m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T05:28:18.000Z |
+| critical | pluto | dead | 20h 57m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T05:28:18.000Z |
+| critical | security-reviewer | dead | 20h 57m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T05:28:18.000Z |
+| critical | transport-primary | dead | 34h 8m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** b9710f7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work

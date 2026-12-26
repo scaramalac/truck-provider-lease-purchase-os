@@ -167,3 +167,8 @@
 - INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-26T01:56:36.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-26T01:58:38.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T02:26:02.110Z
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-26T02:02:01.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
