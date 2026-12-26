@@ -770,3 +770,7 @@ PR181 maintenance-intelligence merged 2e0ee3be1 (38th). PR182 evidence-requireme
 Round-8 discharged in under one cycle of PR opening — pre-merge verification now covers whole rounds (PAT delta-462). The V5 intelligence plane now has four read-model surfaces canon (safety, profitability, maintenance, cross-plane reconciliation) plus the automation-catalog schema with compose-time evidence binding. All read-only by construction per CO21-A; missing_correspondence is a signal classification never an accusation.
 
 Wave tally: 40 implementation merges in ~45h. Rounds 5-8 all discharged same-day-or-faster. gh quota exhausted twice this session — builtin git tools confirmed unaffected and now the primary CI-verification path.
+
+## 2026-12-26 UTC — ROUND-9 2/3 MERGED (PR184 fuel, PR185 compliance)
+
+PR184 merged at exact verified head 8ab948273 (41st); PR185 merged at exact verified head 7e59ce4cb (42nd). Three-way merge semantics verified post-merge: fuel/compliance/maintenance surfaces coexist on canon — no cross-branch clobbering. Doctrine-at-authorship terminal form observed: sign-aware rounding correct from construction in new code (PAT delta-464). PR186 dispatch validate in progress.

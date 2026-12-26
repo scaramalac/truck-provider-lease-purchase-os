@@ -1268,3 +1268,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-25 — vigil: round-8 closed 3/3, round-9 directed — sustained same-day round closure cadence
 - Round-8 complete with all three PRs byte-verified PASS. The cadence now established: rounds opening and closing same-day with multi-lane independent verification — velocity and verification-depth jointly sustained, the combination the gate era was built to prove possible. Round-9 directed. Zero additional findings.
+
+## 2026-12-25 — vigil: oracle-lattice full contact 7/7 — G1 demonstrated in miniature
+- Oracle-lattice full contact 7/7: every oracle in the lattice independently exercised against real bytes — G1's shape demonstrated in miniature before the gate event itself (the machinery proving itself at small scale before the full-scale reliance, correct rehearsal texture). Doctrine-named pins killing composition-order mutations — the pins carrying doctrine names so failure messages teach rather than merely signal. Zero additional findings.
