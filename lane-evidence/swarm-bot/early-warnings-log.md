@@ -532,3 +532,7 @@
 - RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-26T13:45:32.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-26T14:11:01.365Z
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-26T13:48:42.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
