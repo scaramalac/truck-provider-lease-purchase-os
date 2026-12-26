@@ -23,3 +23,6 @@ Negative rates throw (`interest rate cannot be negative`). Zero-rate boundary ac
 
 ## Provenance
 Engine-direct measurement, zero fixture dependency. Cert ~90.5h; baseline 256/0260 steady; zero finance regression.
+
+## ADDENDUM — rate conversion residual CLOSED exact-by-scale (2026-12-26T21:30Z)
+Schema census byte-confirmed: escrow interest rates are `numeric(10,6)` (treasury_rate_percent, applicable_rate_percent) — 6 decimal places. The conversion scale in calculateExactSimpleInterestCents is exactly 10⁶, so rate×10⁶ is mathematically an integer for every schema-legal input — the exact-by-scale shape ALREADY holds, same genus-resolution as the PR190 repair, without any repair needed. Behavioral sweep: 0/10,028 mismatches across dense 6dp rate inputs. The scope-registered residual is closed for schema-fed inputs; only non-schema direct callers passing finer-than-6dp rates would encounter conversion rounding (outside the schema-legal domain, same shape as the W10 post-repair scope). Census completeness note: financing rates elsewhere in schema are numeric(8,4)/numeric(7,4) — coarser, also within exact-by-scale at 10⁶. No conversion-rounding species exists in the escrow rate path for schema-fed inputs.
