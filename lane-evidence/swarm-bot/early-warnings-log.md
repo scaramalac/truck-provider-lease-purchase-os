@@ -271,3 +271,7 @@
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-26T03:55:43.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-26T03:55:33.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-26T04:21:03.316Z
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
