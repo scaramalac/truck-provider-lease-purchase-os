@@ -179,3 +179,25 @@
 ## 2026-12-26T02:36:02.170Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-26T02:15:03.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-26T02:41:09.971Z
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-26T02:46:02.114Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-26T02:51:02.139Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-26T02:30:59.000Z; assignment: CI-truth corroboration
+- WARNING: `cto` entered idle (was active), age 49m, last activity 2026-12-26T02:02:01.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-26T02:56:02.142Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-26T02:34:33.000Z; assignment: unknown
+
+## 2026-12-26T03:01:02.408Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T03:06:02.338Z
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-26T02:44:48.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-26T02:44:51.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

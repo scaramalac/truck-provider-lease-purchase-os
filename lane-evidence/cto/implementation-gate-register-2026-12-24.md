@@ -746,3 +746,7 @@ Pre-registered witness: first post-merge canon validate green at rc-audit. CI va
 ## PR174 + PR175 MERGED — round-6 adapter wave (2026-12-25 ~18:35 PT)
 
 **Merge commits**: `2778286e0` (fuel), `48f0ea58b` (finance). Thirty-first and thirty-second implementation merges of the wave. Gate: validate + docker-build + changes green at exact heads (1dab745d2, 568c889ea). Byte-verification PASS on both: thin parameter-bindings of the SHARED canon staleness machine (lib/integrations/eld/staleness.ts) with domain-appropriate thresholds — fuel 24h/3d, finance 12h/2d — zero duplication of the machine itself, zero parallel ledger construction. CO21-A-compliant extension pattern confirmed byte-exactly: the adapters bind parameters, they do not rebuild machinery. Round-6 at 3/5 discharges within hours of the directive; outstanding: ADJ-7 aggregation-order pins (data-analyst), mutation harness (qa-engineer).
+
+## PR176 MERGED — round-6 at 4/5, doctrine-to-machine cycle complete (2026-12-25 ~19:00 PT)
+
+**Merge commit**: `fe6bbaecc`. Thirty-third implementation merge of the wave. Gate: validate + docker-build + changes green at exact head f0430cabc. Byte-verification PASS: named-order declarations discriminate semantic ordering (temporal cascade — never canonicalize) from non-semantic numerics (permutation-invariant regardless of sort stability); 132-line permutation-invariance test surface. The full ADJ-7 arc closed in one day: blind-recompute gap-found → doctrine adjudicated (ADJ-7) → machine pins merged. Round-6 sole outstanding: mutation harness (qa-engineer).

@@ -167,6 +167,11 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     { lineType: 'contractor_compensation', description: `${input.contractorPercent}% linehaul compensation plus 100% accessorial pass-through`, amountCents: contractorCompensation, contractualBasis: 'Approved compensation program; documented accessorials passed through at 100%', sourceReference: `${sourceReference}:compensation` }
   ];
 
+  // Named-order declaration (ADJ-7): the waterfall candidate sequence below is SEMANTIC
+  // order, not aggregation order. Collection priority across tiers is contractually
+  // meaningful (equipment pass-through precedes fixed deductions, which precede reserves
+  // and chargebacks); the protected-floor outcome of each candidate depends on what
+  // collected before it. This order must never be "canonicalized" away - it IS the canon.
   const candidates: WaterfallCandidate[] = [];
   const addCandidate = (candidate: WaterfallCandidate) => {
     if (candidate.amountCents > 0) candidates.push(candidate);
@@ -177,7 +182,17 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
   addCandidate({ lineType: 'eld_charge', waterfallTier: 'fixed_contract_deductions', description: 'ELD charge', amountCents: input.eldChargeCents, contractualBasis: 'Approved settlement deduction authorization: ELD charge', sourceReference: `${sourceReference}:eld`, reserve: false, deferrable: true });
   addCandidate({ lineType: 'insurance_charge', waterfallTier: 'fixed_contract_deductions', description: 'Contractor-elected insurance charge', amountCents: input.insuranceChargeCents, contractualBasis: input.insuranceBasis ?? '', sourceReference: `${sourceReference}:insurance`, reserve: false, deferrable: true });
   addCandidate({ lineType: 'supplemental_insurance_charge', waterfallTier: 'fixed_contract_deductions', description: 'Optional supplemental insurance charge', amountCents: input.supplementalInsuranceChargeCents, contractualBasis: input.supplementalInsuranceBasis ?? '', sourceReference: `${sourceReference}:supplemental-insurance`, reserve: false, deferrable: true });
-  for (const charge of input.ancillaryServiceCharges ?? []) {
+  // Canonical aggregation order (ADJ-7): ancillary charges enter the waterfall ascending by
+  // stable identity so collection/deferral outcomes are input-permutation-invariant. Order
+  // within the tier is not contractual semantics; the waterfall TIER position is.
+  const ancillaryCanonicalOrder = [...(input.ancillaryServiceCharges ?? [])].sort((a, b) => {
+    const aKey = a.chargeEventId ?? a.sourceReference;
+    const bKey = b.chargeEventId ?? b.sourceReference;
+    if (aKey !== bKey) return aKey < bKey ? -1 : 1;
+    if (a.description !== b.description) return a.description < b.description ? -1 : 1;
+    return a.amountCents - b.amountCents;
+  });
+  for (const charge of ancillaryCanonicalOrder) {
     if (!Number.isSafeInteger(charge.amountCents) || charge.amountCents < 0) throw new Error('ancillary service charges must be nonnegative integer cents');
     if (!charge.contractualBasis.trim()) throw new Error('ancillary service charges require documented contractual authorization');
     addCandidate({ lineType: 'ancillary_service_charge', waterfallTier: 'ancillary_optional_services', description: charge.description, amountCents: charge.amountCents, contractualBasis: charge.contractualBasis, sourceReference: charge.sourceReference, chargeEventId: charge.chargeEventId, reserve: false, deferrable: true });
@@ -254,8 +269,13 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
   const recoupmentCapCents = Math.floor(positiveAboveFloor / 4);
   const recoupments: SettlementFloorRecoupment[] = [];
   let remainingRecoupmentCapacity = recoupmentCapCents;
+  // Canonical aggregation order (ADJ-7): deferrals recoup ascending by stable deferral
+  // identity. Capacity is scarce (25% cap), so input order would otherwise decide WHICH
+  // deferral is paid - a permutation-dependent financial outcome. Ascending-by-stable-
+  // identity makes the allocation canonical and reproducible.
+  const deferralsCanonicalOrder = [...priorDeferrals].sort((a, b) => a.deferralId < b.deferralId ? -1 : a.deferralId > b.deferralId ? 1 : 0);
   if (protectedFloorApplies) {
-    for (const deferral of priorDeferrals) {
+    for (const deferral of deferralsCanonicalOrder) {
       if (remainingRecoupmentCapacity <= 0) break;
       const amount = Math.min(deferral.amountOutstandingCents, remainingRecoupmentCapacity);
       if (amount <= 0) continue;
