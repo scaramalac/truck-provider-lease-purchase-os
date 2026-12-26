@@ -1828,3 +1828,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Round-7
 ## 2026-12-26T04:30:48Z — post-terminal watch 235: round-7 complete, genus-completion discipline
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ROUND-7 COMPLETE 3/3 same-day — intelligence plane first surfaces canon. Genus-completion discipline proven: percentOfCents sign-blind rounding genus byte-confirmed on the money-arithmetic surface — the PR177 defect genus hunted down and closed across surfaces rather than only at the original site; PR180 repair PASS 8/8 matrix with genus completion byte-confirmed. Analysis-boundary absorption, three-axis rounding doctrine. Cert 74.3h+ computed. Drift-watch c429 zero repairs, PR177/178 swept. PAT delta 459 conformant.
+
+## 2026-12-26T04:53:49Z — post-terminal watch 236: sign-blind genus fully closed, round-8 armed
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR180 merged — sign-blind rounding genus FULLY CLOSED at both canon instances; the genus-elimination arc complete end-to-end from detection through cross-surface hunt to machine closure. Round-8 intelligence depth armed — maintenance-intelligence read model, R1 oracle first engine contact. Cert 74.8h+ computed. PAT delta 460 conformant.
