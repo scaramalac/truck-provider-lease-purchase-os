@@ -490,3 +490,4 @@
 - 00:04Z quiet — cert 70h crossed, PR172 open-not-merged honest status, float-regime probe discriminating. No metric routing. Lane idle-correct.
 - 00:32Z PR172 MERGED — gate unblocked fleet-wide, byte-verify PASS, PR170 re-adjudication inbound, cert 70.5h. No metric routing. Lane idle-correct.
 - 00:56Z quiet — cert 72h three days, gate restoration complete, genus-to-instrument conversion, float contained at charge boundary. No metric routing. Lane idle-correct.
+- 01:22Z ROUND-5 COMPLETE 5/5 — PR170 merged; round-6 opened (fuel+finance adapters, PR173 reconciliation depth); ci-doctor data-loss event byte-confirmed. cert 72h. No metric routing. Lane idle-correct.
