@@ -24,6 +24,11 @@ function isLeapYear(year: number) {
 
 export function calculateDailyPrincipalBalances(transactions: EscrowTransactionLike[], periodStart: string, periodEnd: string) {
   if (periodEnd <= periodStart) throw new Error('interest period end must be after period start');
+  // Named-order declaration (ADJ-7): the date sort below canonicalizes processing order,
+  // but all arithmetic is exact integer (BigInt) addition, which commutes - so every
+  // output value is mathematically permutation-invariant in the input regardless of
+  // sort stability or intra-day ordering. Aggregation order here is non-semantic for
+  // numerics; the sort exists for deterministic day-by-day traversal only.
   const sorted = [...transactions].sort((a, b) => isoDate(a.transaction_date).localeCompare(isoDate(b.transaction_date)));
   let principal = sorted.filter((row) => isoDate(row.transaction_date) < periodStart).reduce((sum, row) => sum + BigInt(row.principal_effect_cents), 0n);
   const rows = [];
