@@ -337,7 +337,7 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     deferralsCreated,
     recoupments,
     waterfallProof,
-    roundingRule: 'Percentage compensation and protected-floor percentages use exact integer-cent arithmetic, rounding half up to the nearest cent. Recoupment capacity is rounded down so the 25% cap is never exceeded. Accessorial pass-through is not percentage-reduced.'
+    roundingRule: 'Percentage compensation and protected-floor percentages use exact integer-cent arithmetic, rounding half up to the nearest cent. Recoupment capacity is rounded down so the 25% cap is never exceeded. Accessorial pass-through is not percentage-reduced. Temporal proration of charges (weekly/monthly rate conversion) uses exact integer-cent arithmetic rounding toward zero, so prorated deduction charges never round up against the contractor.'
   };
 }
 
@@ -353,12 +353,32 @@ export function inclusiveUtcDayCount(startIso: string, endIso: string) {
   return Math.round((new Date(`${endIso}T00:00:00Z`).getTime() - new Date(`${startIso}T00:00:00Z`).getTime()) / 86400000) + 1;
 }
 
-/** Prorates a weekly cents rate across the inclusive day span, rounding to whole cents. */
-export function weekProratedCents(weeklyCents: number, startIso: string, endIso: string) {
-  return Math.round(weeklyCents * inclusiveUtcDayCount(startIso, endIso) / 7);
+/**
+ * Truncating integer division rounding toward zero. Numerator and denominator are exact
+ * integers (cent-day products and small constant divisors). Fractional parts of the true
+ * quotient are multiples of 1/denominator, so the float64 quotient can cross an integer
+ * boundary only at magnitudes orders of magnitude beyond any monetary value; truncation of
+ * the correctly-rounded quotient is exact throughout the monetary domain.
+ *
+ * Temporal-proration rounding regime (W9 doctrine, fourth-axis): these outputs are charges
+ * deducted from contractor compensation, so the protected party is the contractor and the
+ * prorated charge must never round up. Positive amounts therefore round DOWN (toward zero).
+ * Negative adjustment shapes, if ever introduced, truncate toward zero as well and must be
+ * re-adjudicated under fourth-axis doctrine at introduction.
+ */
+function divideProrationTowardZero(numerator: number, denominator: number) {
+  const quotient = Math.trunc(numerator / denominator);
+  // Normalize negative zero: a truncated negative fraction must not surface as -0
+  // in settlement arithmetic.
+  return quotient === 0 ? 0 : quotient;
 }
 
-/** Prorates a monthly cents rate across the inclusive day span using a 365-day year, rounding to whole cents. */
+/** Prorates a weekly cents rate across the inclusive day span in exact integer arithmetic, rounding toward zero so the contractor is never overcharged. */
+export function weekProratedCents(weeklyCents: number, startIso: string, endIso: string) {
+  return divideProrationTowardZero(weeklyCents * inclusiveUtcDayCount(startIso, endIso), 7);
+}
+
+/** Prorates a monthly cents rate across the inclusive day span using a 365-day year in exact integer arithmetic, rounding toward zero so the contractor is never overcharged. */
 export function monthProratedCents(monthlyCents: number, startIso: string, endIso: string) {
-  return Math.round(monthlyCents * inclusiveUtcDayCount(startIso, endIso) * 12 / 365);
+  return divideProrationTowardZero(monthlyCents * inclusiveUtcDayCount(startIso, endIso) * 12, 365);
 }
