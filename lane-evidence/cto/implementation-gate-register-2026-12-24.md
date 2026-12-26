@@ -786,3 +786,9 @@ PR187 merged at exact verified head 88fc0502e — first 25 automation recipes ca
 ## 2026-12-26 UTC — PR188 intelligence surfacing merged (45th)
 
 PR188 merged at exact verified head 9a80cce26 — all seven intelligence read models now surfaced in read-only management views. Pure projection verified byte-exactly: zero recomputation in UI plane, null renders as explicit 'unattributable' never favorable. Round-10 at 2/3. Outstanding: mutation-harness generalization.
+
+## 2026-12-26 07:45 PT — W9/W10 discharge arc + PR189 supersession adjudication
+
+W9 discharged one-cycle overnight: directive 06:05 PT → integer-exact repair (ecaf6a21d) → mutation-verified fleet-wide closure. PR189 (BigInt hardening, strictly stronger same-doctrine implementation) content ADOPTED at tip by arsen composition commit a3c3d039c — parallel-discharge collision resolved by adopting the stronger implementation. PR189 closed as superseded-by-composition after byte-verifying adoption equivalence (proratedExactCents identical signature, 5/5 doctrine pins both sides, PAT composition verification PASS). CTO note: my own independent conflict-resolution of PR189 (b66883fb4, pushed 06:52 PT) and arsen's adoption (07:10 PT) were parallel correct reads of the same pre-registered checklist — the pickup-collision pattern registered in PAT delta-484 repeats; process lesson stands.
+
+W10 (input-conversion rounding in percentOfCents) discharged same-cycle: directive 07:15 PT → PR190 repair implementing exact-by-scale conversion (percent x 10000 integer-exact, divisor scaled to 1,000,000) — byte-verified by CTO pre-merge: scaling arithmetic correct, sign-aware PR180 regime preserved. PR190 validate FAILED at first run — investigation in progress before any merge consideration. Merge count unchanged (45) — no merge occurred this window; adoption was lane-direct.

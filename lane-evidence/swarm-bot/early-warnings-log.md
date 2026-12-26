@@ -628,3 +628,46 @@
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-26T14:48:39.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-26T15:16:01.564Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-26T14:53:31.000Z; assignment: Merge-train regression watch
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-26T15:21:01.529Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+
+## 2026-12-26T15:26:01.530Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-26T15:05:04.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-26T15:04:21.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-26T15:04:35.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-26T15:04:45.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-26T15:04:56.000Z; assignment: unknown
+
+## 2026-12-26T15:31:01.550Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-26T15:10:26.000Z; assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-26T15:36:01.550Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-26T15:14:47.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-26T15:12:35.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-26T15:15:57.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-26T15:41:01.585Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-26T15:19:46.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-26T15:46:01.502Z
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-26T15:22:46.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-26T15:24:26.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-26T15:24:56.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-26T15:24:53.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
