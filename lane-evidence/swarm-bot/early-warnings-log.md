@@ -328,3 +328,10 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-26T04:30:17.000Z; assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-26T04:56:02.350Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-26T04:32:14.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-26T04:33:48.000Z; assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-26T04:33:36.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-26T04:33:58.000Z; assignment: Seed/V5 fixture validation complete; await next assignment

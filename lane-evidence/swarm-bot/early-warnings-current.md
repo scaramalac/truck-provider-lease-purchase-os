@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-26T04:51:02.351Z)
+# SWARM BOT early warnings — current (2026-12-26T04:56:02.350Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **14**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-26T04:30:17.000Z |
-| critical | noe | dead | 22h 24m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
-| critical | pluto | dead | 22h 24m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
-| critical | security-reviewer | dead | 22h 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
-| critical | transport-primary | dead | 36h 33m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
+| warning | anomaly-watcher | idle | 23m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-26T04:32:14.000Z |
+| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-26T04:33:48.000Z |
+| warning | code-reaper | idle | 22m | adjoining-fanatic | — | 2026-12-26T04:33:36.000Z |
+| critical | noe | dead | 22h 29m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-25T06:26:21.000Z |
+| critical | pluto | dead | 22h 29m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-25T06:26:21.000Z |
+| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-26T04:33:58.000Z |
+| critical | security-reviewer | dead | 22h 29m | cloud/evidence-only | Security review/verdict relay | 2026-12-25T06:26:21.000Z |
+| critical | transport-primary | dead | 36h 38m | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
 - **critical** 15de8bd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #180 — percentOfCents sign-blind genus residual repair
