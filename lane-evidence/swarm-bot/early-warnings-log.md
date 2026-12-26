@@ -913,3 +913,8 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-26T18:13:19.000Z; assignment: unknown
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-26T18:13:30.000Z; assignment: unknown
+
+## 2026-12-26T18:41:01.809Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
