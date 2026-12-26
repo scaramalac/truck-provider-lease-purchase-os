@@ -75,7 +75,7 @@ describe('v5 golden fixture harness', () => {
     const loaded = loadV5ReferenceFixtures({ fixturePath });
 
     expect(loaded.fixture.cases.map((fixtureCase) => fixtureCase.id)).toEqual(V5_REFERENCE_CASE_IDS);
-    expect(loaded.fixture.cases).toHaveLength(12);
+    expect(loaded.fixture.cases).toHaveLength(14);
     expect(loaded.source).toBe('explicit');
     expect(loaded.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(loaded.byteLength).toBeGreaterThan(100);
@@ -95,12 +95,12 @@ describe('v5 golden fixture harness', () => {
   it('executes handler adapters against canonical expectations with exact positive controls', async () => {
     const results = await runV5GoldenFixtureCases(selfTestFixture(), passingHandlers());
 
-    expect(results.map((result) => result.status)).toEqual(Array(12).fill('passed'));
+    expect(results.map((result) => result.status)).toEqual(Array(14).fill('passed'));
     expect(summarizeV5GoldenFixtureResults(results)).toEqual({
-      total: 12,
-      passed: 12,
+      total: 14,
+      passed: 14,
       failed: 0,
-      byStatus: { passed: 12, failed: 0, 'missing-handler': 0, 'handler-error': 0 }
+      byStatus: { passed: 14, failed: 0, 'missing-handler': 0, 'handler-error': 0 }
     });
   });
 
@@ -108,9 +108,9 @@ describe('v5 golden fixture harness', () => {
     const fixturePath = writeFixture(selfTestFixtureDocument());
     const execution = await executeV5GoldenFixtures(passingHandlers(), { fixturePath });
 
-    expect(execution.loaded.fixture.cases).toHaveLength(12);
+    expect(execution.loaded.fixture.cases).toHaveLength(14);
     expect(execution.results.every((result) => result.status === 'passed')).toBe(true);
-    expect(execution.summary).toMatchObject({ total: 12, passed: 12, failed: 0 });
+    expect(execution.summary).toMatchObject({ total: 14, passed: 14, failed: 0 });
   });
 
   it('fails closed on a wrong domain result without weakening the expected value', async () => {
@@ -120,7 +120,7 @@ describe('v5 golden fixture harness', () => {
     const failed = results.find((result) => result.caseId === 'V5-F03');
 
     expect(failed).toMatchObject({ status: 'failed', expected: { doubled: 6 }, actual: { doubled: -1 } });
-    expect(summarizeV5GoldenFixtureResults(results)).toMatchObject({ total: 12, passed: 11, failed: 1 });
+    expect(summarizeV5GoldenFixtureResults(results)).toMatchObject({ total: 14, passed: 13, failed: 1 });
   });
 
   it('treats missing handlers and handler errors as failures rather than skipped coverage', async () => {
@@ -131,7 +131,7 @@ describe('v5 golden fixture harness', () => {
 
     expect(results.find((result) => result.caseId === 'V5-F04')).toMatchObject({ status: 'missing-handler' });
     expect(results.find((result) => result.caseId === 'V5-F05')).toMatchObject({ status: 'handler-error', error: 'synthetic adapter failure' });
-    expect(summarizeV5GoldenFixtureResults(results)).toMatchObject({ total: 12, passed: 10, failed: 2 });
+    expect(summarizeV5GoldenFixtureResults(results)).toMatchObject({ total: 14, passed: 12, failed: 2 });
   });
 
   it('canonicalizes top-level expected_* keys and rejects ambiguous duplicate expectations', () => {

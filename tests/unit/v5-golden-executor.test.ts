@@ -48,14 +48,14 @@ describe('v5 golden executor machinery', () => {
     expect(record.provenanceClass).toBe('SYNTHETIC-SCAFFOLD');
     expect(record.supportedVerdicts).not.toContain('DOCTRINE-TRUTH');
     expect(record.fixtureSha256).toMatch(/^[0-9a-f]{64}$/);
-    expect(record.summary.total).toBe(12);
+    expect(record.summary.total).toBe(14);
     const implemented = ['V5-F01', 'V5-F02', 'V5-F07', 'V5-F09'];
     for (const caseId of implemented) {
       const execution = record.cases.find((c) => c.caseId === caseId);
       expect(execution?.status).toBe('executed');
     }
     const unimplemented = record.cases.filter((c) => c.status === 'adapter-unimplemented');
-    expect(unimplemented.length).toBe(12 - implemented.length);
+    expect(unimplemented.length).toBe(14 - implemented.length);
   });
 
   it('self-test adapter outputs match scaffold expectations for implemented cases', async () => {
