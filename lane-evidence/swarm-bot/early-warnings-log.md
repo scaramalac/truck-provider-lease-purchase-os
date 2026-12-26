@@ -1043,3 +1043,12 @@
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-26T19:45:53.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-26T19:41:26.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-26T20:11:02.728Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-26T19:50:14.000Z; assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-26T19:48:41.000Z; assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-26T19:48:56.000Z; assignment: unknown
