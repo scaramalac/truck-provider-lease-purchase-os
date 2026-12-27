@@ -565,3 +565,4 @@
 - 10:13Z quiet — AP enumeration ratified row-by-row (corrective-delete authorized), R12-PE-4 discharged P0001 discriminant, rounding genus fully dispositioned fleet-wide. No metric routing. Lane idle-correct.
 - 10:36Z quiet — R12-PE-5 ancillary rounding exactification directive (integer-exact conversion, exact-tie witness pins), tie divergence replicated 50/50, PR197 merge PASS. No metric routing. Lane idle-correct.
 - 11:00Z quiet — AP-W1 discharged triple-verified (16/16 cells byte-exact, 9 atoms oracle PASS), ancillary repair oracle pre-committed blind, action-plane map 34 write-path literals. No metric routing. Lane idle-correct.
+- 11:23Z quiet — PR197 merged, AP-W1 e2e failure escalated (correct-enforcement vs provisioning-gap triage), discharge criteria amended to require green e2e, launch-gate scope opened. No metric routing. Lane idle-correct.
