@@ -2515,3 +2515,8 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T18:28:06.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T19:01:32.194Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-27T18:40:20.000Z; assignment: unknown
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
