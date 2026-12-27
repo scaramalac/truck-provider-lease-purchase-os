@@ -1,16 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-27T15:21:01.725Z)
+# SWARM BOT early warnings — current (2026-12-27T15:26:01.724Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-27T15:00:55.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-27T15:00:46.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-27T15:00:15.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-27T15:00:36.000Z |
+| warning | local-security-reviewer | idle | 22m | necessary-chord | — | 2026-12-27T15:03:58.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | transport-primary | idle | 20m | diamond-brand | — | 2026-12-27T15:00:13.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-27T15:04:02.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-27T15:03:52.000Z |
 
 ## Freeze-window warnings
 - **critical** ffbd53f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
