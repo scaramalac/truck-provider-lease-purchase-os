@@ -2108,3 +2108,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. AP-W2 T
 ## 2026-12-27T14:27:08Z — post-terminal watch 305: cascade contracting, self-audit FAIL published honestly
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR199 MERGED — cascade tracker 46→31 contracting. OWNERSHIP-PROGRESS RENDERED-TRUTH AUDIT FAIL 33/36 PUBLISHED — negative finding against own KPI plane honestly; truth-audit discipline at self-measurement surface. Scope-machine escalation Q1 framed second-derivation corroborated. Cert FINAL 108.5h — FOUR AND A HALF DAYS. Drift-watch c499 mask-gone absorbed. PAT delta 532 conformant.
+
+## 2026-12-27T14:50:41Z — post-terminal watch 306: machine-trust crisis absorbed honestly
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. MACHINE-TRUST CRISIS — scan anatomy erratum latent not seed-caused; all comparative scan claims SUSPENDED pending machine trust, hermeticity audit directed — fleet suspending own measurement apparatus claims honestly. AP-W2 TRANCHE-2 DISCHARGED 19/19 verified, enforcement theater-free. DRIFT-WATCH C500 five-hundredth frame retrospection exact. QA stale-batch catch v2 rebuilt. Cert FINAL 108.9h computed.
