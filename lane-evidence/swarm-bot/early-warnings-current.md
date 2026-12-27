@@ -1,13 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-27T04:21:01.956Z)
+# SWARM BOT early warnings — current (2026-12-27T04:26:02.176Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 6h 13m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
+| critical | cto | dead | 6h 18m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-27T04:04:13.000Z |
+| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-27T04:04:35.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 24m | repeated-petalite | — | 2026-12-27T03:56:43.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-27T04:05:42.000Z |
 
 ## Freeze-window warnings
 - **critical** f58a373 landed on a frozen product surface after HARD FREEZE with no exemption channel: F02 gen-2 scaffold coupling repair — canon-red atomic-coupling restoration
@@ -21,4 +23,3 @@ Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **12**.
 - **critical** c6cbe2a landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 0f24aae landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 98bcae2 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** 42d152a landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
