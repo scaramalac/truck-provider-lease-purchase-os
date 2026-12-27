@@ -1,15 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-27T08:26:19.283Z)
+# SWARM BOT early warnings — current (2026-12-27T08:31:01.907Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 44m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T07:42:03.000Z |
-| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-27T08:04:52.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pat | idle | 24m | foremost-balance | V5 conformance review | 2026-12-27T08:02:07.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-27T08:08:30.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-27T08:05:07.000Z |
+| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-27T08:08:42.000Z |
 
 ## Freeze-window warnings
 - **critical** 7fec9df landed on a frozen product surface after HARD FREEZE with no exemption channel: test(auth): GC-POST erratum repair — genuine-lane evidence read, avoidable arrangement removed (#195)
