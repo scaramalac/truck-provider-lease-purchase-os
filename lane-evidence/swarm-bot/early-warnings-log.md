@@ -2470,3 +2470,12 @@
 - WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-27T17:44:22.000Z; assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T18:11:02.423Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-27T17:49:30.000Z; assignment: Traceability union repair plus architecture current-state documentation
