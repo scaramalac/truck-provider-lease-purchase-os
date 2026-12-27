@@ -316,7 +316,7 @@ test('owner can issue and use a password reset token', async ({ page }) => {
       [resetEmail, ownerEmail]
     );
     await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
-    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'dispatcher','organization',$1)`, [organizationId, user.rows[0]!.id]);
   });
   await page.goto('/administration');
   await page.getByTestId('password-reset-request-form').locator('input[name="email"]').fill(resetEmail);
@@ -332,17 +332,13 @@ test('owner can issue and use a password reset token', async ({ page }) => {
 });
 
 test('legal approver can record evidence-backed approval without unlocking missing domains', async ({ page }) => {
-  await signInOwner(page);
+  // Enumeration-coherent arrangement (ratified documents.write=LC+CP+DI): counsel uploads
+  // counsel's own evidence document — the masked-era shape arranged the upload through the
+  // owner session, which is dead authority post-canon (/forbidden byte-confirmed in CI).
   const unique = Date.now().toString();
   const filename = `gate-evidence-${unique}.pdf`;
-  await page.goto('/legal-documents');
-  await page.locator('input[name="file"]').setInputFiles({ name: filename, mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n gate evidence\n%%EOF') });
-  await page.getByRole('button', { name: 'Upload private document' }).click();
-  await page.waitForURL(/legal-documents\?uploaded=1/);
-  const evidence = await systemDb(async (db) => db.query<{ id: string; sha256: string; organization_id: string }>('select id,sha256,organization_id from document_objects where original_filename=$1 order by created_at desc limit 1', [filename]));
-  expect(evidence.rows[0]).toBeTruthy();
-  const organizationId = evidence.rows[0]!.organization_id;
   const legalEmail = `legal-${unique}@example.invalid`;
+  const organizationId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id);
   await migrationFixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required)
@@ -353,7 +349,6 @@ test('legal approver can record evidence-backed approval without unlocking missi
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'legal_counsel','organization',$1)`, [organizationId, user.rows[0]!.id]);
   });
 
-  await page.context().clearCookies();
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(legalEmail);
   await page.locator('input[name="password"]').fill(ownerPassword());
@@ -361,6 +356,13 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await page.waitForURL(/mfa-setup/);
   await completePasswordVerifiedMfaSetup(page, ownerPassword());
   await page.waitForURL(/lease-agreements/);
+  await page.goto('/legal-documents');
+  await page.locator('input[name="file"]').setInputFiles({ name: filename, mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n gate evidence\n%%EOF') });
+  await page.getByRole('button', { name: 'Upload private document' }).click();
+  await page.waitForURL(/legal-documents\?uploaded=1/);
+  const evidence = await systemDb(async (db) => db.query<{ id: string; sha256: string; organization_id: string }>('select id,sha256,organization_id from document_objects where original_filename=$1 order by created_at desc limit 1', [filename]));
+  expect(evidence.rows[0]).toBeTruthy();
+
   await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/lease-agreements');
   await expect(page.locator('aside a').first()).toHaveAttribute('href', '/lease-agreements');
 
@@ -425,6 +427,19 @@ test('contractor portal requires MFA verification when MFA becomes required mid-
 
 test('administration identity forms persist one-time reset idempotency keys', async ({ page }) => {
   await signInOwner(page);
+  // non-privileged reset target (dispatcher): post-canon privileged-role resets require
+  // users.assign_privileged=EX-only; owner resetting operational staff is the genuine owner-operable flow
+  const resetTargetEmail = `reset-target-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Reset Target',password_hash,'active',false from users where email=$2 returning id`,
+      [resetTargetEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'dispatcher','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
   await page.goto('/administration');
   await expect(page.getByRole('heading', { name: 'Administration' })).toBeVisible();
   const inviteKey = await page.locator('form[data-testid="invite-user-form"] input[name="idempotencyKey"]').inputValue();
@@ -434,7 +449,7 @@ test('administration identity forms persist one-time reset idempotency keys', as
   expect(resetKey).not.toBe(inviteKey);
 
   const resetForm = page.locator('form[data-testid="password-reset-request-form"]');
-  await resetForm.locator('input[name="email"]').fill(ownerEmail);
+  await resetForm.locator('input[name="email"]').fill(resetTargetEmail);
   await resetForm.getByRole('button', { name: 'Request reset' }).click();
   await expect(page.getByText('Development reset link ready')).toBeVisible();
   const resetUrlField = resetForm.locator('textarea');
@@ -442,7 +457,7 @@ test('administration identity forms persist one-time reset idempotency keys', as
   const firstResetUrl = await resetUrlField.inputValue();
   expect(firstResetUrl).toContain('/reset-password?token=');
   expect(await resetForm.locator('input[name="idempotencyKey"]').inputValue()).toBe(resetKey);
-  await resetForm.locator('input[name="email"]').fill(ownerEmail);
+  await resetForm.locator('input[name="email"]').fill(resetTargetEmail);
   await resetForm.getByRole('button', { name: 'Request reset' }).click();
   await expect(resetForm.getByText('Duplicate reset request already processed. Use the original reset link; no second reset token was created.')).toBeVisible();
   await expect(resetForm.locator('textarea')).toHaveCount(0);
@@ -452,6 +467,6 @@ test('administration identity forms persist one-time reset idempotency keys', as
   await page.waitForURL(/login\?reset=complete/);
   await migrationFixtureDb(async (db) => db.query(
     `delete from password_reset_tokens prt using users u where prt.user_id=u.id and u.email=$1 and prt.idempotency_key=$2`,
-    [ownerEmail, resetKey]
+    [resetTargetEmail, resetKey]
   ));
 });
