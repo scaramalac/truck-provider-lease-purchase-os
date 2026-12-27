@@ -2024,3 +2024,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FINDING
 ## 2026-12-27T05:29:42Z — post-terminal watch 284: cert 100h, FINDING-2 flattery direction
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CERT 100 HOURS CROSSED — four-plus days continuous certification witness. FINDING-1 repaired PR193 same-cycle. FINDING-2 ADJUDICATED — contractor-portal negative suppression byte-exact, signed/unsigned validator split binding: the FLATTERY DIRECTION recurring at the display plane — negative values suppressed in contractor-facing earnings, asymmetry-of-truth severity with self-doctrine tension honestly registered. Ex-ante oracle pre-committed. Drift-watch c479 zero repairs. PAT delta 510 conformant.
+
+## 2026-12-27T05:58:07Z — post-terminal watch 285: truth-suppression sharp species
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FINDING-2 TRUTH-SUPPRESSION SHARP SPECIES — pickup claimed, independent oracle pre-committed, formatCents sign-safe byte-verified; suppression chain byte-confirmed. PR193 verified x4 independent. Postgres fleet blocker honestly registered — atom execution frozen mid-flight rather than forced; fail-stop discipline extending to database infrastructure. Ci-doctor fail-loud pin deployed byte-verified. Cert 100h+ computed. Drift-watch c480 zero repairs. PAT delta 511 conformant.

@@ -551,3 +551,4 @@
 - 04:28Z quiet — F02 closure consolidating (three-way consistency verified, provenance citations 6/6 byte-exact), ci-doctor surface-2 boundary-exact, security-reviewer performance authz census. No metric routing. Lane idle-correct.
 - 04:53Z CRITICAL — FINDING-1 step-up ceremony impossible (role-code collision) byte-verified fleet-concurrent, arrangement-laundering at test altitude, repair-shape decision-ready. No metric routing. Lane idle-correct.
 - 05:18Z quiet — FINDING-1 repair discharged PR193 (genuine-path verified), compliance semantic-sufficiency closure-grade PASS, cert approaching 100h. No metric routing. Lane idle-correct.
+- 05:44Z quiet — cert FINAL 100h crossed, FINDING-2 negative-suppression adjudicated binding (signed/unsigned validator split), ci-doctor fail-loud pin deployed live. No metric routing. Lane idle-correct.
