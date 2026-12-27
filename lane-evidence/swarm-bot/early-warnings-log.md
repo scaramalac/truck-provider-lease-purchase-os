@@ -1732,3 +1732,13 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-27T09:43:15.000Z; assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-27T09:44:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T09:44:01.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T10:11:02.024Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-27T09:50:37.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-27T09:50:19.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-27T09:49:27.000Z; assignment: Merge-train regression watch
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-27T09:50:34.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
