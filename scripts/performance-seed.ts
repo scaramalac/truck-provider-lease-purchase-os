@@ -826,13 +826,17 @@ async function postPerformanceSettlementJournals(db: PoolClient, organizationId:
     [organizationId, legalEntityId]
   );
   const actors = await db.query<{ email: string; id: string }>(
-    `select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`,
+    `select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid','synthetic.accounting.preparer@example.invalid')`,
     []
   );
+  // Enumeration-coherent actors per AP-W2 D2 (CTO evidence-note-pr199-seed-actor-incoherence):
+  // preparer = accounting persona distinct from poster (ledger.prepare AC), approver =
+  // financial_controller (ledger.approve FC), poster = accounting (ledger.post AC).
   const controllerId = actors.rows.find((row) => row.email === 'synthetic.controller@example.invalid')?.id;
   const posterId = actors.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')?.id;
-  if (!controllerId || !posterId) throw new Error('synthetic performance settlement journal actors missing');
-  if (new Set([controllerId, posterId, ownerId]).size !== 3) throw new Error('synthetic performance settlement journal actors must be distinct');
+  const preparerId = actors.rows.find((row) => row.email === 'synthetic.accounting.preparer@example.invalid')?.id;
+  if (!controllerId || !posterId || !preparerId) throw new Error('synthetic performance settlement journal actors missing');
+  if (new Set([preparerId, posterId, controllerId]).size !== 3) throw new Error('synthetic performance settlement journal actors must be distinct');
 
   const accountIds = new Map<string, string>();
   for (const code of ['1100', '2000', '2200', '5000']) {
@@ -902,7 +906,7 @@ async function postPerformanceSettlementJournals(db: PoolClient, organizationId:
       const batchId = batchRows[0]?.batch_id ?? (await db.query<{ id: string }>(
         `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic,synthetic_actor_assignment,synthetic_actor_assignment_reason)
          values($1,$2,'settlement',$3,'approved',$4,$5,true,true,$6) returning id`,
-        [organizationId, legalEntityId, batchSourceReference, controllerId, ownerId, performanceSettlementSyntheticActorAssignmentReason]
+        [organizationId, legalEntityId, batchSourceReference, preparerId, controllerId, performanceSettlementSyntheticActorAssignmentReason]
       )).rows[0]!.id;
       const period = await db.query<{ id: string }>(
         `select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3::date and period_end>=$3::date and status='open' limit 1`,
