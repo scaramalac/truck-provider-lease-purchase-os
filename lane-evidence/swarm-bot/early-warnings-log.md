@@ -1497,3 +1497,6 @@
 
 ## 2026-12-27T06:22:08.963Z
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-27T06:36:04.271Z
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T06:14:18.000Z; assignment: unknown
