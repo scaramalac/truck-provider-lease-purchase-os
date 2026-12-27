@@ -131,8 +131,23 @@ test('unauthenticated protected page redirects to login', async ({ page }) => {
 });
 
 
-test('owner can upload/download a private document and validate/approve a synthetic Datatruck CSV', async ({ page }) => {
-  await signInOwner(page);
+test('compliance officer can upload/download a private document and owner can validate/approve a synthetic Datatruck CSV', async ({ page }) => {
+  // monolith split per CTO adjudication 2026-12-27 A4 — post-canon no single persona spans
+  // these planes: documents.write=LC+CP+DI (owner deliberately excluded) while
+  // integrations.manage=CO+SA — owner IS the legitimate import-plane operator. compliance
+  // officer carries the document segment; owner resumes at the integrations boundary.
+  const complianceEmail = `shell-compliance-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Shell Compliance Officer',password_hash,'active',true from users where email='synthetic.owner@example.invalid' returning id`,
+      [complianceEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance_officer','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
+  await signInManagementUser(page, complianceEmail);
   await page.goto('/legal-documents');
   await page.locator('input[name="file"]').setInputFiles({ name: 'evidence.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n synthetic test pdf\n%%EOF') });
   await page.getByRole('button', { name: 'Upload private document' }).click();
@@ -162,6 +177,10 @@ test('owner can upload/download a private document and validate/approve a synthe
   const quarantinedIssue = await page.request.get(`/api/documents/${quarantinedDocument.rows[0]!.id}/download`, { maxRedirects: 0 });
   expect(quarantinedIssue.status()).toBe(403);
 
+  // plane boundary: the document segment ends here — owner (integrations.manage=CO+SA)
+  // takes over for the import lifecycle.
+  await page.context().clearCookies();
+  await signInOwner(page);
   await page.goto('/integrations');
   await expect(page.getByText('bank_statement').first()).toBeVisible();
   await expect(page.getByText('monitoring').first()).toBeVisible();
