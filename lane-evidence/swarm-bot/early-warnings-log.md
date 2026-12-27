@@ -2398,3 +2398,6 @@
 ## 2026-12-27T16:46:02.078Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T16:51:01.991Z
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-27T16:30:35.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
