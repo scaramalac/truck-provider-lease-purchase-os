@@ -1225,3 +1225,7 @@
 
 ## 2026-12-27T02:21:01.935Z
 - WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-27T01:59:37.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+
+## 2026-12-27T02:26:09.222Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
