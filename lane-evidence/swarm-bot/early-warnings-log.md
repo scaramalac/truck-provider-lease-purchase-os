@@ -2627,3 +2627,7 @@
 - WARNING: `cto` entered idle (was active), age 40m, last activity 2026-12-27T20:15:10.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T20:33:42.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T21:01:32.154Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
