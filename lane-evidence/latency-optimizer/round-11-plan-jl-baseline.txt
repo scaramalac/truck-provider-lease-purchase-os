@@ -1,0 +1,9 @@
+BEGIN
+1109cf31-7e46-41ae-bf6d-47f942201c62
+9f2fbe51-c18e-470f-84d4-fdde6655cb57
+
+Aggregate  (cost=801.19..801.20 rows=1 width=8)
+  ->  Index Only Scan using journal_lines_account_idx on journal_lines  (cost=0.15..798.65 rows=1015 width=0)
+        Index Cond: (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid)
+        Filter: ((app_actor_type() <> 'contractor'::text) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))
+ROLLBACK

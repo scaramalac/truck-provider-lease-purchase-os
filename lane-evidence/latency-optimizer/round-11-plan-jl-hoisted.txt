@@ -1,0 +1,15 @@
+BEGIN
+1109cf31-7e46-41ae-bf6d-47f942201c62
+9f2fbe51-c18e-470f-84d4-fdde6655cb57
+
+Aggregate  (cost=36.97..36.98 rows=1 width=8)
+  InitPlan 1 (returns $0)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=0.00..0.26 rows=1 width=16)
+  InitPlan 3 (returns $2)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  ->  Index Only Scan using journal_lines_account_idx on journal_lines  (cost=0.15..33.65 rows=1015 width=0)
+        Index Cond: (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid)
+        Filter: (($2 <> 'contractor'::text) AND (($0 = 'system'::text) OR (organization_id = $1)))
+ROLLBACK

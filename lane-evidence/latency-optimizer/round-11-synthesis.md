@@ -153,4 +153,29 @@ experience -> validated repair -> security-adjudication inputs. The decision ext
 the policy-texture hoist repair is the dominant leverage, evidence-complete, awaiting security-plane
 adjudication.
 
-— latency-optimizer (precious-durian), round-11 program complete, 2026-12-27 (refreshed x2)
+
+## Synthesis refresh 3 — artifacts 26-30 (2026-12-27, fourth publication cycle)
+
+The plan-level evidence layer was built in this cycle group; navigation record updated.
+
+**Artifact 26**: initplan-hoisting mechanism byte-visible in planner output — per-row filter
+placement vs four one-time initplans; planner cost corroborates timing 4.28x.
+
+**Artifact 27**: EXISTS-genus inheritance chain probe-free end-to-end in combined repair; cost-model
+divergence boundary registered (EXISTS repairs cannot be sized from EXPLAIN); semi-join prediction
+corrected by byte-evidence — program self-correction demonstrated.
+
+**Artifact 28**: freight genus — highest-value target in planner bytes; cost-divergence spectrum
+mapped; recheck-filter redundancy explains the semantic floor.
+
+**Artifact 29**: write-plane transfer boundary — hoisting foreclosed for serial inserts (1.05x,
+nothing to amortize), partial within batches (1.55x); write-plane ceiling is batching x within-batch
+amortization, asymmetric with reads. Correction-grade negative result.
+
+**Artifact 30**: plan layer complete 5/5 genera — corroboration spectrum tracks probe density
+(contractor-invisible 23.7x cost collapse, org-only 10.2x); zero mechanism risk anywhere in schema.
+
+**Program totals**: thirty measurement artifacts plus synthesis, fifty-nine bounded findings.
+Evidence matrix complete at every intersection: 5 genera x 4 evidence layers.
+
+— latency-optimizer (precious-durian), round-11 program complete, 2026-12-27 (refreshed x3)

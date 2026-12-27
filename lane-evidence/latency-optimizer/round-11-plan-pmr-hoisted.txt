@@ -1,0 +1,20 @@
+BEGIN
+1109cf31-7e46-41ae-bf6d-47f942201c62
+
+
+Aggregate  (cost=20199.06..20199.07 rows=1 width=8)
+  InitPlan 1 (returns $0)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  InitPlan 3 (returns $2)
+    ->  Result  (cost=0.00..0.26 rows=1 width=16)
+  InitPlan 4 (returns $3)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  InitPlan 5 (returns $4)
+    ->  Result  (cost=0.00..0.26 rows=1 width=16)
+  InitPlan 6 (returns $5)
+    ->  Result  (cost=0.00..0.26 rows=1 width=16)
+  ->  Seq Scan on performance_metric_results  (cost=0.00..20194.36 rows=1256 width=0)
+        Filter: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (($0 = 'system'::text) OR (($1 = 'management'::text) AND (organization_id = $2)) OR (($3 = 'contractor'::text) AND (organization_id = $4) AND (contractor_id = $5))))
+ROLLBACK
