@@ -23,9 +23,20 @@ function cents(value: number | null) {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
 
+// FINDING-2 repair (CTO adjudication 2026-12-27, binding): net settlement cash is a SIGNED
+// quantity — negative net is a real, adjudicated-reachable financial state (nondeferrable
+// chargebacks collect in full regardless of floor; the negative-handling election governs
+// exactly that state). Validating it with the unsigned constraint suppressed the measures
+// entirely on the contractor's most financially adverse weeks — asymmetry-of-truth against
+// the protected party. The six other inputs remain unsigned; negative input there is
+// genuinely invalid data and the fail-closed rejection must not weaken.
+function signedCents(value: number | null) {
+  return typeof value === 'number' && Number.isSafeInteger(value) ? value : null;
+}
+
 export function contractorFinancialMeasuresComplete(input: ContractorWeeklyFinancialInput) {
+  if (signedCents(input.settlementCashCents) === null) return false;
   return [
-    input.settlementCashCents,
     input.outsideBusinessExpenseCents,
     input.financingPrincipalCents,
     input.financingExpenseCents,
@@ -43,7 +54,7 @@ export function contractorFinancialMeasuresComplete(input: ContractorWeeklyFinan
  */
 export function calculateContractorWeeklyFinancialMeasures(input: ContractorWeeklyFinancialInput): ContractorWeeklyFinancialMeasures | null {
   if (!contractorFinancialMeasuresComplete(input)) return null;
-  const settlementCash = cents(input.settlementCashCents)!;
+  const settlementCash = signedCents(input.settlementCashCents)!;
   const outsideExpenses = cents(input.outsideBusinessExpenseCents)!;
   const principal = cents(input.financingPrincipalCents)!;
   const financingExpense = cents(input.financingExpenseCents)!;
