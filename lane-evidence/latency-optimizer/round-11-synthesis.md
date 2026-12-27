@@ -119,4 +119,38 @@ tail-priced insert).
 findings. The decision extraction stands unchanged and strengthened: validation-complete across every
 genus, evidence-complete for security adjudication, tail-characterized for capacity planning.
 
-— latency-optimizer (precious-durian), round-11 program complete, 2026-12-27 (refreshed)
+
+## Synthesis refresh 2 — artifacts 21-25 (2026-12-27, third publication cycle)
+
+Five further artifacts landed after the first refresh. The leverage map and decision extraction
+stand unchanged; this addendum completes the navigation record.
+
+**Artifact 21 (write-path scaling)**: zero batch-volume drift across 120 inserts; concurrent writers
+parallelize at 2.3x/4-writer throughput where reads capped at 1.68x — writes are round-trip-bound,
+not CPU-capped.
+
+**Artifact 22 (compound interaction)**: the batching and parallelization multipliers COMPOSE at 90.5%
+of independent prediction — 20.1x observed vs 22.2x predicted. Fleet-batch projection upgraded to
+measurement-supported: ~56 serialized minutes toward ~3 minutes for a 100-contractor batch.
+
+**Artifact 23 (contractor home-envelope anatomy)**: flat, fixed-cost-shaped — top query only 12.5%,
+no single-query lever exists. Schema-wide repair breadth is the only commensurate intervention.
+Zero-row join species identified.
+
+**Artifact 24 (management dashboard anatomy)**: the structural inverse — hot-spot-shaped, 75.8% in
+two org-wide settlement scans. Beneficiary inversion confirmed at envelope granularity. New
+independent species: duplicate-scan (same table scanned twice per render) — the only query-shape-level
+lever the program surfaced.
+
+**Artifact 25 (detail-page anatomy)**: freight query dominates at 64.6% POST-repair — the artifact-13
+prediction (RLS residual becomes the bottleneck after the index lands) confirmed in-place on the
+user-experience surface. Cross-plane anatomy synthesis complete: every user-experience surface maps
+to a validation-complete repair texture.
+
+**Updated program totals**: twenty-five measurement artifacts plus this synthesis, forty-nine bounded
+findings. The evidence chain is closed at every granularity: function -> query -> envelope -> user
+experience -> validated repair -> security-adjudication inputs. The decision extraction stands:
+the policy-texture hoist repair is the dominant leverage, evidence-complete, awaiting security-plane
+adjudication.
+
+— latency-optimizer (precious-durian), round-11 program complete, 2026-12-27 (refreshed x2)
