@@ -18,6 +18,7 @@ import { commitDocumentObjectRetention, deleteUncommittedDocumentObject, scanDoc
 import { cancelSyntheticSignatureEnvelope, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
 import { controlledContractorCompletionErrorCode, controlledPrepareSigningErrorCode } from '@/lib/legal-workflow/signing-action-errors';
+import { redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
 
 const returnPathSchema = z.string().max(300).refine((value) => value.startsWith('/legal-workflows'), 'invalid return path');
 
@@ -157,7 +158,7 @@ export async function approveDocumentsForPresentationAction(formData: FormData) 
   }).catch((error: unknown) => {
     const errorCode = controlledPrepareSigningErrorCode(error);
     if (errorCode) redirect(`${workflowPath}?signing_error=${errorCode}`);
-    throw error;
+    redirectOnEnforcementError(error, '/legal-workflows');
   });
   await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.documents_approved_for_presentation', entityType: 'legal_workflow_instance', entityId: parsed.workflowInstanceId });
   revalidatePath(workflowPath);
@@ -461,7 +462,7 @@ export async function submitManualExecutionAction(formData: FormData) {
     await commitDocumentObjectRetention(stored.storageKey, stored.sha256);
   } catch (error) {
     await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
-    throw error;
+    redirectOnEnforcementError(error, '/legal-workflows');
   }
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const workflow = await db.query<{ contractor_id: string }>(`select contractor_id from legal_workflow_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.workflowInstanceId]);
