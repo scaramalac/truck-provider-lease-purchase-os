@@ -40,10 +40,11 @@ describe('enforcementUserMessage composition', () => {
 
 describe('genuine mutation probe — exact observed repro at the error-interface plane', () => {
   it('preparer posting own batch raises a genuine P0001 the conversion discriminates', async () => {
-    await migrationFixtureDb(async (c) => {
-      // Drive the real post_journal_entry against a real batch whose preparer IS the poster.
-      // Fixture arrangement honestly declared: batch rows constructed; the enforcement error
-      // itself is raised by the real control in the real function — the exact observed repro.
+    // Three separate fixture invocations: the intentional enforcement error aborts the
+    // transaction it fires in, so probe execution must not share a transaction with setup
+    // or cleanup. Setup/cleanup are arrangement honestly declared; the enforcement error
+    // itself is raised by the real control in the real function — the exact observed repro.
+    const fixture = await migrationFixtureDb(async (c) => {
       // reuse a fully-seeded org — the probe needs real chart-of-accounts texture the seed
       // already provisions; constructing it would be arrangement deeper than the probe target
       const org = (await c.query(`select organization_id id from ledger_accounts limit 1`)).rows[0];
@@ -70,14 +71,19 @@ describe('genuine mutation probe — exact observed repro at the error-interface
          values($1,$2,'probe',concat('pe4-repro-',gen_random_uuid()::text),'approved',$3,$4,true) returning id`,
         [org.id, le.id, probeUser.id, approverUser.id]
       )).rows[0];
-      let caught: unknown = null;
+      return { orgId: org.id, leId: le.id, batchId: batch.id, periodId: period.id, lines, posterId: probeUser.id };
+    });
+    let caught: unknown = null;
+    await migrationFixtureDb(async (c) => {
       try {
         await c.query(`select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null)`, [
-          org.id, le.id, batch.id, period.id, '2027-02-15', 'pe4 repro', lines, probeUser.id
+          fixture.orgId, fixture.leId, fixture.batchId, fixture.periodId, '2027-02-15', 'pe4 repro', fixture.lines, fixture.posterId
         ]);
       } catch (error) {
         caught = error;
       }
+    });
+    {
       // The control fired — enforcement intact, not weakened
       expect(caught).toBeTruthy();
       expect((caught as { message?: string }).message).toContain('separation of duties violation');
@@ -85,9 +91,11 @@ describe('genuine mutation probe — exact observed repro at the error-interface
       // is what previously crashed to the boundary raw
       expect(isDbEnforcementError(caught)).toBe(true);
       expect((caught as { code?: string }).code).toBe('P0001');
-      // cleanup probe fixture
-      await c.query(`delete from posting_batches where id=$1`, [batch.id]);
-      await c.query(`delete from accounting_periods where id=$1`, [period.id]);
+    }
+    // cleanup probe fixture (best-effort; fixtures are collision-free by construction)
+    await migrationFixtureDb(async (c) => {
+      await c.query(`delete from posting_batches where id=$1`, [fixture.batchId]);
+      await c.query(`delete from accounting_periods where id=$1`, [fixture.periodId]);
     });
   }, 30000);
 });
