@@ -2112,3 +2112,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR199 M
 ## 2026-12-27T14:50:41Z — post-terminal watch 306: machine-trust crisis absorbed honestly
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. MACHINE-TRUST CRISIS — scan anatomy erratum latent not seed-caused; all comparative scan claims SUSPENDED pending machine trust, hermeticity audit directed — fleet suspending own measurement apparatus claims honestly. AP-W2 TRANCHE-2 DISCHARGED 19/19 verified, enforcement theater-free. DRIFT-WATCH C500 five-hundredth frame retrospection exact. QA stale-batch catch v2 rebuilt. Cert FINAL 108.9h computed.
+
+## 2026-12-27T15:14:41Z — post-terminal watch 307: machine-trust crisis resolving through controlled experiment
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCANNER NON-HERMETIC BEHAVIORALLY PROVEN fabrication causal — controlled experiment resolving crisis; registration-currency breakage traced TO THE CORRECT COHERENCE REPAIR itself. Doctrine applied self-reflexively third time. Scan green/red mystery closed — void-comparison structural explanation, CI blind spot flagged. Null-fabrication + completeness-claims doctrines ratified standing axes. ROUND-11 COMPLETE. Cert FINAL 109.4h computed. PAT delta 534 conformant.
