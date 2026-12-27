@@ -288,10 +288,17 @@ describe('ancillary database controls', () => {
 
     const holdActors = await migrationFixtureDb(async (db) => {
       const ids: string[] = [];
-      for (const role of ['hold-reviewer', 'hold-approver']) {
+      // Enumeration-coherent repair (fixture-coherence sweep, class-(a)): the ratified AP
+      // enumeration (adjudication-ap-enumeration-ratification-2026-12-27 — financial.approval.*
+      // three-way split) assigns prepare to accounting, review to financial_controller, approve
+      // to executive_management. The masked-era arrangement (reviewer=accounting, approver=
+      // financial_controller, prepared events attributed to the owner) collides with live
+      // lifecycle-permission enforcement; the chain actors are recomposed to the ratified texture.
+      for (const role of ['hold-preparer', 'hold-reviewer', 'hold-approver']) {
         const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.${role}.${tag}@example.invalid`, `Synthetic ${role} ${tag}`]);
         await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
-        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, role === 'hold-reviewer' ? 'accounting' : 'financial_controller']);
+        const roleCode = role === 'hold-preparer' ? 'accounting' : role === 'hold-reviewer' ? 'financial_controller' : 'executive_management';
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, roleCode]);
         ids.push(user.rows[0]!.id);
       }
       return ids;
@@ -320,15 +327,15 @@ describe('ancillary database controls', () => {
     const contractorScopedApprover = await migrationFixtureDb(async (db) => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.contractor-scoped-approver.${tag}@example.invalid`, `Synthetic contractor scoped approver ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
-      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'financial_controller','contractor',$3) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, contractorId]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','contractor',$3) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, contractorId]);
       return user.rows[0]!.id;
     });
     await expect(systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: contractorScopedApprover, idempotencyKey: `hold-contractor-scoped-${tag}-${randomUUID()}`.slice(0, 128) }))).rejects.toThrow(/lacks the required lifecycle permission/);
 
-    const stalePrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `stale-hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
-    const staleReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: stalePrepared.status !== 'conflict' ? stalePrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold reviewed' }));
-    const staleApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'approved', actorUserId: holdActors[1]!, priorEventId: staleReviewed.status !== 'conflict' ? staleReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approved' }));
-    const staleCorrected = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'corrected', actorUserId: holdActors[1]!, priorEventId: staleApproved.status !== 'conflict' ? staleApproved.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-cor-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approval corrected' }));
+    const stalePrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'prepared', actorUserId: holdActors[0]!, idempotencyKey: `stale-hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
+    const staleReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'reviewed', actorUserId: holdActors[1]!, priorEventId: stalePrepared.status !== 'conflict' ? stalePrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold reviewed' }));
+    const staleApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'approved', actorUserId: holdActors[2]!, priorEventId: staleReviewed.status !== 'conflict' ? staleReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approved' }));
+    const staleCorrected = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'corrected', actorUserId: holdActors[2]!, priorEventId: staleApproved.status !== 'conflict' ? staleApproved.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-cor-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approval corrected' }));
     expect(staleCorrected.status).toBe('created');
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic,approval_event_id)
@@ -336,9 +343,9 @@ describe('ancillary database controls', () => {
       [setup.organizationId, staleChargeId, setup.entityId, staleApproved.status !== 'conflict' ? staleApproved.id : '']
     ))).rejects.toThrow(/current approved charge financial decision/);
 
-    const holdPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
-    const holdReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: holdPrepared.status !== 'conflict' ? holdPrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold reviewed' }));
-    const holdApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'approved', actorUserId: holdActors[1]!, priorEventId: holdReviewed.status !== 'conflict' ? holdReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold adjudicated for restoration' }));
+    const holdPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: holdActors[0]!, idempotencyKey: `hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
+    const holdReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'reviewed', actorUserId: holdActors[1]!, priorEventId: holdPrepared.status !== 'conflict' ? holdPrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold reviewed' }));
+    const holdApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'approved', actorUserId: holdActors[2]!, priorEventId: holdReviewed.status !== 'conflict' ? holdReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold adjudicated for restoration' }));
     expect([holdPrepared.status, holdReviewed.status, holdApproved.status]).toEqual(['created','created','created']);
     await systemDb(async (db) => db.query(
       `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic,approval_event_id)
@@ -410,6 +417,15 @@ describe('ancillary database controls', () => {
         limit 1`,
       [setup.organizationId, ownerId]
     ));
+    // Enumeration-coherent repair (fixture-coherence sweep, class-(a)): ledger.prepare/post are
+    // accounting-only under the ratified AP enumeration; the masked-era arrangement used the owner
+    // as batch preparer and journal poster, which live permission enforcement now correctly refuses.
+    const ledgerActor = await migrationFixtureDb(async (db) => {
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.closed-reversal-ledger.${tag}@example.invalid`, `Synthetic closed reversal ledger ${tag}`]);
+      await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
+      return user.rows[0]!.id;
+    });
     await systemDb(async (db) => {
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=current_date and period_end>=current_date and status='open' limit 1`, [setup.organizationId, setup.entityId]);
       let accountingPeriodId = period.rows[0]?.id;
@@ -417,13 +433,13 @@ describe('ancillary database controls', () => {
         accountingPeriodId = (await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status) values($1,$2,current_date,current_date,'open') returning id`, [setup.organizationId, setup.entityId])).rows[0]!.id;
       }
       if (!approver.rows[0]) throw new Error('ledger approval fixture requires an active distinct approver');
-      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'test_reversal',$3,'approved',$4,$5,true) returning id`, [setup.organizationId, setup.entityId, `closed-reversal-${tag}`, ownerId, approver.rows[0]!.user_id]);
+      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'test_reversal',$3,'approved',$4,$5,true) returning id`, [setup.organizationId, setup.entityId, `closed-reversal-${tag}`, ledgerActor, approver.rows[0]!.user_id]);
       const accounts = await db.query<{ id: string }>(`select id from ledger_accounts where organization_id=$1 and legal_entity_id=$2 order by created_at limit 2`, [setup.organizationId, setup.entityId]);
       if (accounts.rows.length < 2) throw new Error('two synthetic ledger accounts required');
       const insertPostedEntry = async (memo: string, reversalOfId: string | null, inverse = false) => {
         const entry = await db.query<{ id: string }>(`insert into journal_entries(organization_id,legal_entity_id,posting_batch_id,accounting_period_id,entry_date,status,memo,reversal_of_id) values($1,$2,$3,$4,current_date,'draft',$5,$6) returning id`, [setup.organizationId, setup.entityId, batch.rows[0]!.id, accountingPeriodId, memo, reversalOfId]);
         await db.query(`insert into journal_lines(organization_id,journal_entry_id,ledger_account_id,debit_cents,credit_cents) values($1,$2,$3,1000,0),($1,$2,$4,0,1000)`, [setup.organizationId, entry.rows[0]!.id, inverse ? accounts.rows[1]!.id : accounts.rows[0]!.id, inverse ? accounts.rows[0]!.id : accounts.rows[1]!.id]);
-        await db.query(`update journal_entries set status='posted',posted_at=now(),posted_by=$3 where organization_id=$1 and id=$2`, [setup.organizationId, entry.rows[0]!.id, ownerId]);
+        await db.query(`update journal_entries set status='posted',posted_at=now(),posted_by=$3 where organization_id=$1 and id=$2`, [setup.organizationId, entry.rows[0]!.id, ledgerActor]);
         return entry.rows[0]!.id;
       };
       const originalId = await insertPostedEntry('closed-election original recognition', null);
