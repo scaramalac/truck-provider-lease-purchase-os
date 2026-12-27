@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-27T13:46:01.753Z)
+# SWARM BOT early warnings — current (2026-12-27T13:51:01.523Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-27T13:23:56.000Z |
-| warning | dana | idle | 23m | silk-field | — | 2026-12-27T13:22:26.000Z |
+| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-27T13:29:29.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-27T13:30:10.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-27T13:24:15.000Z |
+| warning | security-reviewer | idle | 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T13:27:07.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-27T13:30:42.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-27T13:30:54.000Z |
 
 ## Freeze-window warnings
 - **critical** a1bfb10 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #198 from scaramalac/devin/ap-w1-authority-provisioning

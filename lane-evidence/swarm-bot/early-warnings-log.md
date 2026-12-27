@@ -2121,3 +2121,13 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `dana` entered idle (was active), age 23m, last activity 2026-12-27T13:22:26.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-27T13:24:15.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T13:51:01.523Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-27T13:29:29.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-27T13:30:10.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T13:27:07.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T13:30:42.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-27T13:30:54.000Z; assignment: Independent wave verification; note stale heavy-green caveat
