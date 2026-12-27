@@ -1,0 +1,360 @@
+{
+  "environment": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Core(TM) i7-1065G7 CPU @ 1.30GHz",
+    "cpuCount": 8,
+    "capturedAt": "2026-12-27T03:36:19.013Z"
+  },
+  "estateScale": {
+    "settlement_statements": 338,
+    "settlement_lines": 10617,
+    "freight_transactions": 3867,
+    "contractors": 35,
+    "synthetic_statements": 338
+  },
+  "migrationCount": 256,
+  "partA": {
+    "methodology": "exact input ensemble reconstruction: deduction scalars regenerated with verbatim deterministic key functions of scripts/performance-seed.ts; gross/accessorial magnitudes taken from persisted estate rows; reconstruction proven exact by recomputed deduction+net totals matching persisted totals",
+    "ensembleSize": 338,
+    "exactReconstructionFailures": 0,
+    "warmupRounds": 100,
+    "measurementRounds": 50,
+    "timerOverhead": {
+      "iterations": 2000,
+      "minUs": 0.1,
+      "p50Us": 0.2,
+      "p95Us": 0.5,
+      "p99Us": 0.6,
+      "maxUs": 91.4,
+      "meanUs": 0.31
+    },
+    "perInvocation": {
+      "iterations": 16900,
+      "minUs": 7.5,
+      "p50Us": 14.6,
+      "p95Us": 23.7,
+      "p99Us": 54.9,
+      "maxUs": 2734.6,
+      "meanUs": 17.05
+    },
+    "perStatementMedianDistribution": {
+      "iterations": 338,
+      "minUs": 13.5,
+      "p50Us": 14.5,
+      "p95Us": 15.2,
+      "p99Us": 15.4,
+      "maxUs": 15.6,
+      "meanUs": 14.55
+    },
+    "fullEstateBatchMs": 9.811,
+    "throughputStatementsPerSecond": 34453
+  },
+  "partB": {
+    "methodology": "exact portal SQL byte-copied from app/portal/page.tsx line 31 and app/portal/settlements/[id]/page.tsx; executed through the contractor runtime role with transaction-local RLS GUCs (app.organization_id/app.contractor_id) identical to lib/db.ts withDbContext lines 51-53; each measurement in its own rolled-back transaction",
+    "queryIterations": 10,
+    "contractorsSampled": 29,
+    "detailStatementsSampled": 120,
+    "queries": {
+      "portal_list_settlements": {
+        "iterations": 290,
+        "minMs": 1.62,
+        "p50Ms": 7.369,
+        "p95Ms": 12.097,
+        "p99Ms": 16.042,
+        "maxMs": 20.775,
+        "meanMs": 7.563,
+        "rows": 12
+      },
+      "portal_detail_statement": {
+        "iterations": 1200,
+        "minMs": 2.382,
+        "p50Ms": 4.215,
+        "p95Ms": 8.45,
+        "p99Ms": 11.236,
+        "maxMs": 47.903,
+        "meanMs": 4.692,
+        "rows": 1
+      },
+      "portal_detail_lines": {
+        "iterations": 1200,
+        "minMs": 6.146,
+        "p50Ms": 21.781,
+        "p95Ms": 35.441,
+        "p99Ms": 49.145,
+        "maxMs": 119.625,
+        "meanMs": 22.209,
+        "rows": 31
+      },
+      "portal_detail_freight": {
+        "iterations": 1200,
+        "minMs": 2.592,
+        "p50Ms": 6.585,
+        "p95Ms": 12.164,
+        "p99Ms": 16.622,
+        "maxMs": 39.615,
+        "meanMs": 7.143,
+        "rows": 12
+      },
+      "portal_detail_originated_floor_deferrals": {
+        "iterations": 1200,
+        "minMs": 2.763,
+        "p50Ms": 5.682,
+        "p95Ms": 11.202,
+        "p99Ms": 18.055,
+        "maxMs": 36.603,
+        "meanMs": 6.389,
+        "rows": 0
+      },
+      "portal_detail_floor_recoupments": {
+        "iterations": 1200,
+        "minMs": 1.342,
+        "p50Ms": 2.676,
+        "p95Ms": 5.368,
+        "p99Ms": 7.849,
+        "maxMs": 13.798,
+        "meanMs": 2.922,
+        "rows": 0
+      },
+      "home_contractor": {
+        "iterations": 145,
+        "minMs": 1.154,
+        "p50Ms": 1.946,
+        "p95Ms": 4.183,
+        "p99Ms": 10.299,
+        "maxMs": 10.451,
+        "meanMs": 2.297,
+        "rows": 1
+      },
+      "home_assignments": {
+        "iterations": 145,
+        "minMs": 4.675,
+        "p50Ms": 9.387,
+        "p95Ms": 26.672,
+        "p99Ms": 37.657,
+        "maxMs": 40.104,
+        "meanMs": 11.488,
+        "rows": 2
+      },
+      "home_contracts": {
+        "iterations": 145,
+        "minMs": 1.069,
+        "p50Ms": 1.859,
+        "p95Ms": 6.479,
+        "p99Ms": 12.388,
+        "maxMs": 17.45,
+        "meanMs": 2.542,
+        "rows": 0
+      },
+      "home_settlements": {
+        "iterations": 145,
+        "minMs": 2.798,
+        "p50Ms": 8.978,
+        "p95Ms": 21.964,
+        "p99Ms": 31.116,
+        "maxMs": 37.053,
+        "meanMs": 10.597,
+        "rows": 12
+      },
+      "home_weekly_financials": {
+        "iterations": 145,
+        "minMs": 0.948,
+        "p50Ms": 1.431,
+        "p95Ms": 4.063,
+        "p99Ms": 13.223,
+        "maxMs": 15.524,
+        "meanMs": 1.974,
+        "rows": 0
+      },
+      "home_escrow_accounts": {
+        "iterations": 145,
+        "minMs": 0.771,
+        "p50Ms": 1.136,
+        "p95Ms": 3.689,
+        "p99Ms": 6.999,
+        "maxMs": 7.19,
+        "meanMs": 1.429,
+        "rows": 0
+      },
+      "home_escrow_balances": {
+        "iterations": 145,
+        "minMs": 3.541,
+        "p50Ms": 7.687,
+        "p95Ms": 16.218,
+        "p99Ms": 25.867,
+        "maxMs": 39.994,
+        "meanMs": 8.703,
+        "rows": 0
+      },
+      "home_purchase_schedules": {
+        "iterations": 145,
+        "minMs": 3.758,
+        "p50Ms": 7.988,
+        "p95Ms": 17.507,
+        "p99Ms": 22.399,
+        "maxMs": 32.881,
+        "meanMs": 8.958,
+        "rows": 0
+      },
+      "home_purchase_payment_totals": {
+        "iterations": 145,
+        "minMs": 4.934,
+        "p50Ms": 10.517,
+        "p95Ms": 24.615,
+        "p99Ms": 43.147,
+        "maxMs": 50.309,
+        "meanMs": 12.135,
+        "rows": 0
+      },
+      "home_purchase_installment_adjustments": {
+        "iterations": 145,
+        "minMs": 4.978,
+        "p50Ms": 9.569,
+        "p95Ms": 23.713,
+        "p99Ms": 32.25,
+        "maxMs": 34.759,
+        "meanMs": 11.493,
+        "rows": 0
+      },
+      "home_compliance": {
+        "iterations": 145,
+        "minMs": 1.014,
+        "p50Ms": 1.542,
+        "p95Ms": 5.141,
+        "p99Ms": 7.912,
+        "maxMs": 8.856,
+        "meanMs": 1.932,
+        "rows": 0
+      },
+      "home_documents": {
+        "iterations": 145,
+        "minMs": 0.924,
+        "p50Ms": 1.382,
+        "p95Ms": 3.938,
+        "p99Ms": 7.47,
+        "maxMs": 11.354,
+        "meanMs": 1.733,
+        "rows": 0
+      },
+      "home_disputes": {
+        "iterations": 145,
+        "minMs": 0.712,
+        "p50Ms": 1.183,
+        "p95Ms": 2.185,
+        "p99Ms": 6.187,
+        "maxMs": 8.22,
+        "meanMs": 1.378,
+        "rows": 0
+      },
+      "home_notices": {
+        "iterations": 145,
+        "minMs": 0.642,
+        "p50Ms": 1.159,
+        "p95Ms": 2.18,
+        "p99Ms": 3.593,
+        "maxMs": 4.586,
+        "meanMs": 1.302,
+        "rows": 0
+      },
+      "home_ifta": {
+        "iterations": 145,
+        "minMs": 0.749,
+        "p50Ms": 1.24,
+        "p95Ms": 1.878,
+        "p99Ms": 3.036,
+        "maxMs": 3.149,
+        "meanMs": 1.29,
+        "rows": 0
+      },
+      "home_insurance": {
+        "iterations": 145,
+        "minMs": 0.714,
+        "p50Ms": 1.249,
+        "p95Ms": 2.579,
+        "p99Ms": 4.507,
+        "maxMs": 4.959,
+        "meanMs": 1.432,
+        "rows": 0
+      },
+      "home_ifta_events": {
+        "iterations": 145,
+        "minMs": 0.706,
+        "p50Ms": 1.288,
+        "p95Ms": 2.204,
+        "p99Ms": 4.106,
+        "maxMs": 4.548,
+        "meanMs": 1.393,
+        "rows": 0
+      },
+      "home_service_catalog": {
+        "iterations": 145,
+        "minMs": 1.616,
+        "p50Ms": 2.872,
+        "p95Ms": 7.897,
+        "p99Ms": 12.95,
+        "maxMs": 14.529,
+        "meanMs": 3.612,
+        "rows": 0
+      },
+      "home_service_elections": {
+        "iterations": 145,
+        "minMs": 1.2,
+        "p50Ms": 1.952,
+        "p95Ms": 6.095,
+        "p99Ms": 16.53,
+        "maxMs": 19.502,
+        "meanMs": 2.651,
+        "rows": 0
+      },
+      "home2_ancillary_charges": {
+        "iterations": 145,
+        "minMs": 1.053,
+        "p50Ms": 1.793,
+        "p95Ms": 4.107,
+        "p99Ms": 9.697,
+        "maxMs": 14.004,
+        "meanMs": 2.139,
+        "rows": 0
+      },
+      "home2_rentals": {
+        "iterations": 145,
+        "minMs": 0.76,
+        "p50Ms": 1.263,
+        "p95Ms": 2.881,
+        "p99Ms": 4.961,
+        "maxMs": 8.672,
+        "meanMs": 1.456,
+        "rows": 0
+      },
+      "home2_maintenance": {
+        "iterations": 145,
+        "minMs": 0.682,
+        "p50Ms": 1.163,
+        "p95Ms": 2.429,
+        "p99Ms": 3.877,
+        "maxMs": 5.574,
+        "meanMs": 1.336,
+        "rows": 0
+      },
+      "portal_home_envelope_total": {
+        "iterations": 145,
+        "minMs": 53.767,
+        "p50Ms": 85.062,
+        "p95Ms": 154.14,
+        "p99Ms": 209.345,
+        "maxMs": 246.804,
+        "meanMs": 93.648,
+        "rows": 0
+      }
+    },
+    "explainAnalyze": {
+      "portal_list_settlements": "Limit  (cost=41.44..41.45 rows=4 width=183) (actual time=5.913..5.918 rows=12 loops=1)\n  Buffers: shared hit=38\n  ->  Sort  (cost=41.44..41.45 rows=4 width=183) (actual time=5.910..5.913 rows=12 loops=1)\n        Sort Key: ((period_end)::text) DESC\n        Sort Method: quicksort  Memory: 28kB\n        Buffers: shared hit=38\n        ->  Index Scan using settlement_statements_contractor_period_idx on settlement_statements  (cost=0.27..41.40 rows=4 width=183) (actual time=1.011..5.846 rows=12 loops=1)\n              Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (contractor_id = '0f1b43b1-3323-4d99-9972-03de47d6c711'::uuid))\n              Filter: (contractor_visible(contractor_id) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))\n              Buffers: shared hit=38\nPlanning Time: 0.514 ms\nExecution Time: 5.981 ms",
+      "portal_detail_statement": "Nested Loop  (cost=0.42..18.02 rows=1 width=2138) (actual time=1.676..1.682 rows=1 loops=1)\n  Buffers: shared hit=9\n  ->  Index Scan using settlement_statements_id_organization_id_key on settlement_statements ss  (cost=0.27..9.05 rows=1 width=1850) (actual time=0.640..0.642 rows=1 loops=1)\n        Index Cond: ((id = '5ec02979-3684-42b2-9c39-740a5d42d930'::uuid) AND (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid))\n        Filter: ((contractor_id = '0f1b43b1-3323-4d99-9972-03de47d6c711'::uuid) AND contractor_visible(contractor_id) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))\n        Buffers: shared hit=5\n  ->  Index Scan using contractors_org_id_idx on contractors c  (cost=0.15..8.92 rows=1 width=64) (actual time=1.025..1.028 rows=1 loops=1)\n        Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (id = '0f1b43b1-3323-4d99-9972-03de47d6c711'::uuid))\n        Filter: (contractor_visible(id) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))\n        Buffers: shared hit=4\nPlanning Time: 0.619 ms\nExecution Time: 1.747 ms",
+      "portal_detail_lines": "Index Scan using settlement_lines_statement_idx on settlement_lines  (cost=0.29..398.13 rows=33 width=238) (actual time=6.778..9.325 rows=33 loops=1)\n  Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (settlement_statement_id = '5ec02979-3684-42b2-9c39-740a5d42d930'::uuid))\n  Filter: (((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND ((app_actor_type() <> 'contractor'::text) OR (hashed SubPlan 2)))\n  Buffers: shared hit=113\n  SubPlan 2\n    ->  Index Scan using settlement_statements_contractor_period_idx on settlement_statements ss  (cost=0.52..67.99 rows=4 width=32) (actual time=0.789..5.815 rows=12 loops=1)\n          Index Cond: (contractor_id = app_current_contractor_id())\n          Filter: (contractor_visible(contractor_id) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))\n          Buffers: shared hit=42\nPlanning:\n  Buffers: shared hit=1\nPlanning Time: 1.341 ms\nExecution Time: 9.919 ms",
+      "portal_detail_freight": "Seq Scan on freight_transactions  (cost=0.00..4191.84 rows=11 width=137) (actual time=1.421..2.504 rows=10 loops=1)\n  Filter: ((settlement_statement_id = '5ec02979-3684-42b2-9c39-740a5d42d930'::uuid) AND (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND ((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id())))))\n  Rows Removed by Filter: 3857\n  Buffers: shared hit=248\nPlanning Time: 0.419 ms\nExecution Time: 2.546 ms",
+      "portal_detail_originated_floor_deferrals": "Sort  (cost=87.45..87.45 rows=1 width=336) (actual time=0.047..0.050 rows=0 loops=1)\n  Sort Key: ((d.created_at)::text), d.id\n  Sort Method: quicksort  Memory: 25kB\n  Buffers: shared hit=2\n  InitPlan 1 (returns $0)\n    ->  Seq Scan on runtime_actor_role_policy mapping  (cost=0.00..16.15 rows=1 width=32) (never executed)\n          Filter: (enabled AND (role_name = SESSION_USER))\n  InitPlan 2 (returns $1)\n    ->  Seq Scan on runtime_actor_role_policy mapping_1  (cost=0.00..16.15 rows=1 width=32) (never executed)\n          Filter: (enabled AND (role_name = SESSION_USER))\n  InitPlan 3 (returns $2)\n    ->  Seq Scan on runtime_actor_role_policy mapping_2  (cost=0.00..16.15 rows=1 width=32) (never executed)\n          Filter: (enabled AND (role_name = SESSION_USER))\n  ->  Nested Loop Left Join  (cost=19.83..38.99 rows=1 width=336) (actual time=0.029..0.031 rows=0 loops=1)\n        Buffers: shared hit=2\n        ->  Nested Loop Left Join  (cost=10.11..29.22 rows=1 width=240) (actual time=0.029..0.030 rows=0 loops=1)\n              Buffers: shared hit=2\n              ->  Nested Loop  (cost=0.42..19.51 rows=1 width=208) (actual time=0.028..0.029 rows=0 loops=1)\n                    Buffers: shared hit=2\n                    ->  Index Scan using settlement_floor_deferrals_origin_statement_idx on settlement_floor_deferrals d  (cost=0.14..10.44 rows=1 width=224) (actual time=0.027..0.027 rows=0 loops=1)\n                          Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (origin_settlement_statement_id = '5ec02979-3684-42b2-9c39-740a5d42d930'::uuid))\n                          Filter: (((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id()))) AND ((COALESCE($0, 'anonymous'::text) = 'system'::text) OR ((COALESCE($1, 'anonymous'::text) = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((COALESCE($2, 'anonymous'::text) = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id()))))\n                          Buffers: shared hit=2\n                    ->  Index Scan using settlement_statements_id_organization_id_key on settlement_statements origin_activation  (cost=0.27..9.05 rows=1 width=32) (never executed)\n                          Index Cond: ((id = '5ec02979-3684-42b2-9c39-740a5d42d930'::uuid) AND (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid))\n                          Filter: ((status = 'posted'::text) AND contractor_visible(contractor_id) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))\n              ->  Limit  (cost=9.69..9.70 rows=1 width=40) (never executed)\n                    ->  Sort  (cost=9.69..9.70 rows=1 width=40) (never executed)\n                          Sort Key: ev.event_seq DESC\n                          ->  Index Scan using settlement_floor_deferral_dispute_events_deferral_idx on settlement_floor_deferral_dispute_events ev  (cost=0.15..9.68 rows=1 width=40) (never executed)\n                                Index Cond: ((organization_id = d.organization_id) AND (settlement_floor_deferral_id = d.id))\n                                Filter: ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id())))\n        ->  Aggregate  (cost=9.72..9.73 rows=1 width=96) (never executed)\n              ->  Index Scan using settlement_floor_deferral_events_deferral_idx on settlement_floor_deferral_events event_row  (cost=0.15..9.68 rows=1 width=40) (never executed)\n                    Index Cond: ((organization_id = d.organization_id) AND (settlement_floor_deferral_id = d.id))\n                    Filter: ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id())))\nPlanning:\n  Buffers: shared hit=15\nPlanning Time: 8.544 ms\nExecution Time: 0.457 ms",
+      "portal_detail_floor_recoupments": "Sort  (cost=19.37..19.37 rows=1 width=184) (actual time=0.017..0.018 rows=0 loops=1)\n  Sort Key: event_row.created_at, event_row.id\n  Sort Method: quicksort  Memory: 25kB\n  Buffers: shared hit=2\n  ->  Nested Loop  (cost=0.27..19.36 rows=1 width=184) (actual time=0.010..0.010 rows=0 loops=1)\n        Join Filter: (d.id = event_row.settlement_floor_deferral_id)\n        Buffers: shared hit=2\n        ->  Index Scan using settlement_floor_deferral_events_statement_idx on settlement_floor_deferral_events event_row  (cost=0.12..9.66 rows=1 width=96) (actual time=0.009..0.009 rows=0 loops=1)\n              Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (settlement_statement_id = '5ec02979-3684-42b2-9c39-740a5d42d930'::uuid))\n              Filter: ((event_type = 'recoupment'::text) AND ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id()))))\n              Buffers: shared hit=2\n        ->  Index Scan using settlement_floor_deferrals_origin_statement_idx on settlement_floor_deferrals d  (cost=0.14..9.68 rows=1 width=112) (never executed)\n              Index Cond: (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid)\n              Filter: ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id())))\nPlanning:\n  Buffers: shared hit=11\nPlanning Time: 0.831 ms\nExecution Time: 0.075 ms"
+    }
+  }
+}
