@@ -2131,3 +2131,14 @@
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T13:27:07.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T13:30:42.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-27T13:30:54.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T13:56:01.590Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-27T13:32:49.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-27T13:35:40.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-27T13:32:37.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-27T13:32:09.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-27T13:35:40.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
