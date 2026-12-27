@@ -1656,3 +1656,8 @@
 ## 2026-12-27T08:51:01.591Z
 - WARNING: `security-reviewer` entered idle (was active), age 29m, last activity 2026-12-27T08:21:10.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-27T08:29:41.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T08:56:12.470Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-27T08:36:03.000Z; assignment: CI-truth corroboration
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first

@@ -1,13 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-27T08:51:01.591Z)
+# SWARM BOT early warnings — current (2026-12-27T08:56:12.470Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-27T08:36:03.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 29m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T08:21:10.000Z |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-27T08:29:41.000Z |
 
 ## Freeze-window warnings
 - **critical** 7fec9df landed on a frozen product surface after HARD FREEZE with no exemption channel: test(auth): GC-POST erratum repair — genuine-lane evidence read, avoidable arrangement removed (#195)
