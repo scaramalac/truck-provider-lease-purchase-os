@@ -2150,3 +2150,12 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-27T13:39:11.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-27T14:06:01.679Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-27T13:42:42.000Z; assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-27T13:43:40.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-27T13:44:15.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-27T13:44:19.000Z; assignment: Merge-train regression watch
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-27T13:43:48.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
