@@ -43,7 +43,7 @@ async function signIn(page: Page, email: string) {
   await page.locator('input[name="password"]').fill(password());
   await page.locator('input[name="otp"]').fill(generateTotpCode(secret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.waitForURL(/dashboard/);
+  await page.waitForURL(/\/(dashboard|contractors|equipment|lease-agreements|ownership-progress|profitability|settlements|escrow-reserves|operating-kpis|compliance|disputes|legal-documents|reports|integrations|administration|portal)(\?|$)/);
 }
 
 async function signInContractor(page: Page, email: string) {
@@ -159,14 +159,20 @@ test('synthetic settlement posts through three-person separation and escrow work
   const contractorName = `Settlement Workflow ${tag} LLC`;
   const contract = await createSyntheticContract(contractorName);
   const ancillaryCharges = await createAncillarySettlementCharges(contract.contractorId, tag);
+  // Personas follow the ratified AP-W1 enumeration: freight/draft/escrow-verification are
+  // accounting-plane (settlement.import/draft AC-only; escrow.verify_interest/reconcile AC+FC),
+  // approval/correction are financial_controller. Owner-omnipotence arrangement is dead
+  // authority — the test's three-person separation now matches canon rather than masking it.
+  const drafterEmail = `settlement-drafter-${tag}@example.invalid`;
   const approverEmail = `settlement-approver-${tag}@example.invalid`;
   const posterEmail = `settlement-poster-${tag}@example.invalid`;
   const correctorEmail = `settlement-corrector-${tag}@example.invalid`;
-  await createPrivilegedUser(approverEmail);
-  await createPrivilegedUser(posterEmail);
-  await createPrivilegedUser(correctorEmail);
+  await createPrivilegedUser(drafterEmail, 'accounting');
+  await createPrivilegedUser(approverEmail, 'financial_controller');
+  await createPrivilegedUser(posterEmail, 'accounting');
+  await createPrivilegedUser(correctorEmail, 'financial_controller');
 
-  await signIn(page, ownerEmail);
+  await signIn(page, drafterEmail);
   await page.goto('/settlements');
   await expect(page.getByRole('heading', { name: 'Settlements' })).toBeVisible();
   const freightForm = page.locator('form:has(input[name="externalRecordId"])');
@@ -298,61 +304,72 @@ test('synthetic settlement posts through three-person separation and escrow work
   const correctedEscrow = await systemDb(async (db) => db.query<{ principal: string }>(`select coalesce(sum(et.principal_effect_cents),0)::text principal from escrow_transactions et join escrow_accounts ea on ea.id=et.escrow_account_id and ea.organization_id=et.organization_id where ea.contractor_id=$1 and ea.account_type='maintenance_reserve'`, [contract.contractorId]));
   expect(correctedEscrow.rows[0]!.principal).toBe('100000');
 
-  await page.goto('/escrow-reserves');
-  await expect(page.getByRole('heading', { name: 'Escrow and Reserves' })).toBeVisible();
-  const calculationForm = page.locator('form:has(input[name="periodEnd"])').first();
+  // seed-inherited arrangement pending AP-W2 ledger-chain redesign — does not represent production-shape operational authority.
+  // (Verbatim per CTO adjudication-ledger-chain-
+  // disposition-2026-12-27 D4.2.) The calculation/execution surfaces are performed by the
+  // FC persona — the only principal for whom the current clicker-as-approver chain can ever
+  // pass: escrow.post_draft interim-amended to {AC,FC} and ledger.approve is FC-held.
+  // Preparer/posting actors are distinct users: corrector (FC, ledger.prepare) prepares,
+  // poster (AC, ledger.post) posts — never the session user.
+  const escrowContext = await browser.newContext();
+  const escrowPage = await escrowContext.newPage();
+  await signIn(escrowPage, approverEmail);
+  await escrowPage.goto('/escrow-reserves');
+  await expect(escrowPage.getByRole('heading', { name: 'Escrow and Reserves' })).toBeVisible();
+  const calculationForm = escrowPage.locator('form:has(input[name="periodEnd"])').first();
   await calculationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — maintenance_reserve` });
   await calculationForm.locator('select[name="treasuryRateRecordId"]').selectOption({ index: 0 });
-  await calculationForm.locator('select[name="preparedByUserId"]').selectOption({ label: `Synthetic privileged ${approverEmail}` });
+  await calculationForm.locator('select[name="preparedByUserId"]').selectOption({ label: `Synthetic privileged ${correctorEmail}` });
   await calculationForm.locator('select[name="postingUserId"]').selectOption({ label: `Synthetic privileged ${posterEmail}` });
   await calculationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await calculationForm.locator('input[name="periodEnd"]').fill('2026-04-01');
   await calculationForm.getByRole('button', { name: 'Calculate interest' }).click();
-  await page.waitForURL(/interest=calculated/);
-  await expect(page.locator('tr', { hasText: contractorName }).filter({ hasText: 'maintenance_reserve' }).first()).toBeVisible();
-  await expect(page.getByText('provisional').first()).toBeVisible();
-  await page.waitForLoadState('networkidle');
-  const reconciliationForm = page.locator('form:has-text("Reconcile principal")');
+  await escrowPage.waitForURL(/interest=calculated/);
+  await expect(escrowPage.locator('tr', { hasText: contractorName }).filter({ hasText: 'maintenance_reserve' }).first()).toBeVisible();
+  await expect(escrowPage.getByText('provisional').first()).toBeVisible();
+  await escrowPage.waitForLoadState('networkidle');
+  const reconciliationForm = escrowPage.locator('form:has-text("Reconcile principal")');
   await reconciliationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await reconciliationForm.locator('input[name="periodEnd"]').fill('2026-12-31');
   await reconciliationForm.getByRole('button', { name: 'Reconcile principal and interest' }).click();
-  await page.waitForURL(/reconciliation=recorded/);
-  await expect(page.getByText('escrow_principal_control').first()).toBeVisible();
-  await expect(page.getByText('escrow_interest_control').first()).toBeVisible();
-  await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(1000);
+  await escrowPage.waitForURL(/reconciliation=recorded/);
+  await expect(escrowPage.getByText('escrow_principal_control').first()).toBeVisible();
+  await expect(escrowPage.getByText('escrow_interest_control').first()).toBeVisible();
+  await escrowPage.waitForLoadState('networkidle');
+  await escrowPage.waitForTimeout(1000);
 
-  const reserveRow = page.locator('tr', { hasText: contractorName }).filter({ hasText: 'maintenance_reserve' }).first();
-  const closeForm = page.locator(`form[data-action="close"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
+  const reserveRow = escrowPage.locator('tr', { hasText: contractorName }).filter({ hasText: 'maintenance_reserve' }).first();
+  const closeForm = escrowPage.locator(`form[data-action="close"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
   await closeForm.locator('input[aria-label="Termination date"]').fill('2026-01-15');
   await closeForm.getByRole('button', { name: 'Start termination refund' }).click();
-  await page.waitForURL(/closing=started/);
+  await escrowPage.waitForURL(/closing=started/);
   await expect(reserveRow).toContainText('closing');
-  const interestForm = page.locator(`form[data-action="pay-interest"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
-  await interestForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${approverEmail}` });
+  const interestForm = escrowPage.locator(`form[data-action="pay-interest"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
+  await interestForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${correctorEmail}` });
   await interestForm.locator('select[aria-label="Posting user"]').selectOption({ label: `Synthetic privileged ${posterEmail}` });
   await interestForm.locator('input[aria-label="Interest payment cents"]').fill('1233');
   await interestForm.locator('input[aria-label="Interest payment date"]').fill('2026-01-20');
   await interestForm.getByRole('button', { name: 'Pay interest' }).click();
-  await page.waitForURL(/interest=paid/);
-  await expect(page.getByText('Synthetic interest payment recorded; no real funds moved.')).toBeVisible();
-  const refundForm = page.locator(`form[data-action="refund"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
-  await refundForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${approverEmail}` });
+  await escrowPage.waitForURL(/interest=paid/);
+  await expect(escrowPage.getByText('Synthetic interest payment recorded; no real funds moved.')).toBeVisible();
+  const refundForm = escrowPage.locator(`form[data-action="refund"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
+  await refundForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${correctorEmail}` });
   await refundForm.locator('select[aria-label="Posting user"]').selectOption({ label: `Synthetic privileged ${posterEmail}` });
   await refundForm.locator('input[aria-label="Refund cents"]').fill('100000');
   await refundForm.locator('input[aria-label="Refund date"]').fill('2026-01-20');
   await refundForm.getByRole('button', { name: 'Record refund' }).click();
-  await page.waitForURL(/refund=recorded/);
-  await expect(page.getByText('Synthetic escrow refund recorded; no real funds moved.')).toBeVisible();
+  await escrowPage.waitForURL(/refund=recorded/);
+  await expect(escrowPage.getByText('Synthetic escrow refund recorded; no real funds moved.')).toBeVisible();
   await expect(reserveRow).toContainText('closed');
-  await page.waitForLoadState('networkidle');
+  await escrowPage.waitForLoadState('networkidle');
   await reconciliationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — maintenance_reserve` });
   await reconciliationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await reconciliationForm.locator('input[name="periodEnd"]').fill('2026-12-31');
   await reconciliationForm.getByRole('button', { name: 'Reconcile principal and interest' }).click();
-  await page.waitForURL(/reconciliation=recorded/);
-  await expect(page.locator('tr', { hasText: 'escrow_account_principal_control' }).first()).toContainText('matched');
-  await expect(page.locator('tr', { hasText: 'escrow_account_interest_control' }).first()).toContainText('matched');
+  await escrowPage.waitForURL(/reconciliation=recorded/);
+  await expect(escrowPage.locator('tr', { hasText: 'escrow_account_principal_control' }).first()).toContainText('matched');
+  await expect(escrowPage.locator('tr', { hasText: 'escrow_account_interest_control' }).first()).toContainText('matched');
   const finalDocument = await systemDb(async (db) => db.query<{ final_accounting_document_id: string | null }>(`select final_accounting_document_id from escrow_accounts where contractor_id=$1 and account_type='maintenance_reserve'`, [contract.contractorId]));
   expect(finalDocument.rows[0]!.final_accounting_document_id).toBeTruthy();
+  await escrowContext.close();
 });
