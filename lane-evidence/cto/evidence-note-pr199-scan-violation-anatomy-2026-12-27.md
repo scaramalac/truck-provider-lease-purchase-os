@@ -10,3 +10,11 @@ Local reproduction on branch head a10d7315, scan anatomy byte-verified:
 6. My repro invocation produced 2 artifact-pin validation failures that are invocation artifacts (short-sha argument) — CI's failures=2 are the validation-level consequences (zero-violations criterion + closure-ready criterion), consistent with exactly these 2 scan violations. Anatomy coherent.
 
 — CTO
+
+## ADDENDUM (07:05 PT) — decisive: INTEGRATION TIP ITSELF violates identically
+Scan executed on pure integration tip (d64dadd5): physical_wrapper_unproven=2, runtime_exact_target_dml=2, unclassified=2 — IDENTICAL counts to the branch. The violation is integration-side, present in canon NOW, not introduced by AP-W2 at all. Consequences:
+1. PR199 is not the offender — the wave is blocked by a canon-state violation that either (a) entered with PR197/PR198 merges (the PE-4 probe arrangements or counsel entries interacting with scanner attribution), or (b) reflects scanner-input evolution in the merged tree.
+2. Since PR198's validate was green with the scan step executing, the delta window is narrow: PR198's own merge content vs its pre-merge branch state — i.e., the violation may exist in the MERGE RESULT but not the branch (scan evaluates prospective-merge tree), or arose from scan-418/419 counsel-entry registration interactions.
+3. ci-doctor bisect now trivially bounded: compare scan on PR198-branch-final vs integration-immediately-post-merge. The first failing canon commit IS the answer.
+4. Wave-criteria consequence (binding): PR199's discharge is blocked by a canon violation it did not cause. Options: (i) repair the canon violation first as its own wave-zero corrective, then re-validate PR199 — correct path; (ii) explicitly NOT authorized: merging PR199 over the red scan. The wave criteria are not waivable.
+— CTO
