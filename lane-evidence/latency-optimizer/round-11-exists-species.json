@@ -1,0 +1,74 @@
+{
+  "capturedAt": "2026-12-27T09:13:54.446Z",
+  "existsSpeciesDecomposition": {
+    "methodology": "same isolation method as artifact 8, applied to settlement_lines. variants: p1 org-only (ceiling); p2 EXISTS kept but actor-probe species removed (isolates correlated-subquery cost); p3 org + actor-only probe without any row-dependent clause (isolates actor cost in the absence of row-dependent work). queries: detail indexed (~30 rows) and org-wide count scan (~10.6k rows). 12 iterations after 2 warmup, contractor role byte-identical GUCs.",
+    "arrangementDisposition": "original policy restored, structural verification: true",
+    "iterations": 12,
+    "results": {
+      "p0_baseline_original": {
+        "detail_indexed_30rows": {
+          "rows": 30,
+          "n": 12,
+          "p50ms": 4.107,
+          "p95ms": 4.436,
+          "meanMs": 4.074
+        },
+        "orgwide_count_scan_10k": {
+          "rows": 1,
+          "n": 12,
+          "p50ms": 334.863,
+          "p95ms": 401.087,
+          "meanMs": 346.25
+        }
+      },
+      "p1_org_only": {
+        "detail_indexed_30rows": {
+          "rows": 30,
+          "n": 12,
+          "p50ms": 0.511,
+          "p95ms": 0.756,
+          "meanMs": 0.523
+        },
+        "orgwide_count_scan_10k": {
+          "rows": 1,
+          "n": 12,
+          "p50ms": 1.794,
+          "p95ms": 2.293,
+          "meanMs": 1.76
+        }
+      },
+      "p2_org_plus_exists_no_actorprobe": {
+        "detail_indexed_30rows": {
+          "rows": 30,
+          "n": 12,
+          "p50ms": 2.85,
+          "p95ms": 3.69,
+          "meanMs": 3.088
+        },
+        "orgwide_count_scan_10k": {
+          "rows": 1,
+          "n": 12,
+          "p50ms": 5.47,
+          "p95ms": 6.991,
+          "meanMs": 5.772
+        }
+      },
+      "p3_org_only_plus_actor_fn": {
+        "detail_indexed_30rows": {
+          "rows": 0,
+          "n": 12,
+          "p50ms": 0.955,
+          "p95ms": 1.238,
+          "meanMs": 0.967
+        },
+        "orgwide_count_scan_10k": {
+          "rows": 1,
+          "n": 12,
+          "p50ms": 124.919,
+          "p95ms": 148.864,
+          "meanMs": 128.661
+        }
+      }
+    }
+  }
+}
