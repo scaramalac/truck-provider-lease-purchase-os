@@ -2374,3 +2374,6 @@
 
 ## 2026-12-27T16:21:01.967Z
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-27T16:26:01.920Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-27T16:03:26.000Z; assignment: CI-truth corroboration
