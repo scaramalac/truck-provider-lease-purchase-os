@@ -2257,3 +2257,11 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-27T14:38:41.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T14:40:34.000Z; assignment: unknown
+
+## 2026-12-27T15:06:01.631Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-27T14:43:10.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-27T14:45:19.000Z; assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-27T14:42:25.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
