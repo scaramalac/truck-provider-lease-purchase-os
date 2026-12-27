@@ -1996,3 +1996,11 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T12:20:43.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-27T12:20:49.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T12:46:01.429Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-27T12:23:15.000Z; assignment: CI-truth corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-27T12:25:32.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-27T12:24:38.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-27T12:25:35.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
