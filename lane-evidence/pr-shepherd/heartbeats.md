@@ -2124,3 +2124,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCAN CR
 ## 2026-12-27T16:03:57Z — post-terminal watch 309: escrow redesign implementing, double-blind lattice
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ESCROW REDESIGN IMPLEMENTING — triple oracle armed, ledger-redesign blind oracle 9 atom-classes before construction bytes — double-blind lattice. FIXTURE SWEEP ROUND-1 CLEAN — dual-role arrangement verified honest defense-in-depth NOT laundering: laundering discrimination correct in negative case. W1 zero gate-signature drift — provisioning-only discipline proven retroactively. Second rendered-truth FAIL audit contractors-lifecycle 25/27 — negative-reporting reflex continued. Cert FINAL 110.3h computed. PAT delta 536 conformant.
+
+## 2026-12-27T16:27:20Z — post-terminal watch 310: dispose-then-enumerate inversion binding
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DISPOSE-THEN-ENUMERATE ADOPTED SD1-SD4 — retirement-free inversion: enumerate only after disposal decision, consumption census 6/8 dormant honest, evidence sole enumeration survivor. Sweep parallelization directed — enforcement never repair target. PR199 tranche-2 PASS 19/19 MB-4 closed sweep-integrity clean. Finance-suite oracle baseline 12 suites byte-pinned pre-sweep — sweep under oracle discipline. Cert 110.3h+. Drift-watch c504 zero repairs. PAT delta 537 conformant.
