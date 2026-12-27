@@ -2649,3 +2649,13 @@
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-27T20:55:34.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-27T20:54:12.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-27T20:55:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T21:21:12.502Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-27T20:58:24.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-27T20:58:27.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-27T20:57:59.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
