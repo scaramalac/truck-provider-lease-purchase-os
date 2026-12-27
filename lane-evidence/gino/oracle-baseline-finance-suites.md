@@ -81,3 +81,24 @@ L629: expect(reversal).toMatchObject({ status: 'created', amountCents: 5850000 }
 L631: expect(restored.rows[0]!.open).toBe('5850000');
 L642: expect(repost).toMatchObject({ status: 'created', amountCents: 5850000 });
 L659: expect(completionProjection.rows[0]).toEqual({ applied: '5850000', forfeited: '0' });
+
+---
+
+# ADDENDUM — round-2 follow-on suites (pinned before transport-primary repair diffs land)
+
+CTO round-2 distribution assigns these settlement suites to transport-primary follow-on; both pinned pre-repair. purchase-credit-rr061 was already in the primary census.
+
+## tests/unit/settlement-floor-lifecycle-actions.test.ts — sha256:476bceb174fb2e95 — 2 oracle lines
+L689: expect(determined.rows[0]?.amount_outstanding_cents).toBe('5000');
+L723: expect(cancellation.rows[0]?.total).toBe('5000');
+
+## tests/unit/settlement-tractor-payment-linkage.test.ts — sha256:d07e4e854748dd5f — 9 oracle lines
+L397: expect(carrierAccounts.get('2310')?.credit).toBe(fixture.weeklyPaymentCents);
+L408: expect(equipmentAccounts.get('1200')?.debit).toBe(fixture.weeklyPaymentCents);
+L409: expect(equipmentAccounts.get('1000')?.debit ?? 0).toBe(0);
+L410: expect(equipmentAccounts.get('2320')?.credit).toBe(Number(facts.payment_principal));
+L411: expect(equipmentAccounts.get('4310')?.credit).toBe(Number(facts.payment_interest) + Number(facts.payment_fee));
+L531: expect(reversalAccounts.get('1200')?.credit).toBe(Number(payments.rows[1]!.amount_cents));
+L532: expect(reversalAccounts.get('2320')?.debit).toBe(Number(payments.rows[1]!.principal_cents));
+L533: expect(reversalAccounts.get('4310')?.debit).toBe(Number(payments.rows[1]!.interest_cents) + Number(payments.rows[1]!.fee_cents));
+L775: expect(carrierAccounts.get('2310')?.credit).toBe(fixture.weeklyPaymentCents);
