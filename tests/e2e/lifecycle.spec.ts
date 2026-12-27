@@ -15,6 +15,38 @@ function password() {
 
 const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
+async function createStaffUser(email: string, roleCode: string) {
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Lifecycle Staff',password_hash,'active',true from users where email=$2 returning id`,
+      [email, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id, roleCode]);
+  });
+}
+
+async function signInUser(page: Page, email: string, destination: RegExp) {
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [email, encryptSecret(knownTestTotpSecret)]
+    );
+    await db.query(`update users set mfa_enabled=true where email=$1`, [email]);
+  });
+  await page.context().clearCookies();
+  await page.goto('/login');
+  await page.locator('input[name="email"]').fill(email);
+  await page.locator('input[name="password"]').fill(password());
+  await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(destination);
+}
+
 async function signInOwner(page: Page) {
   await migrationFixtureDb(async (db) => {
     await db.query(
@@ -35,8 +67,17 @@ async function signInOwner(page: Page) {
 
 test.setTimeout(90_000);
 
-test('owner can manage synthetic contractor application, equipment history, and ownership progress', async ({ page }) => {
-  await signInOwner(page);
+test('staff personas can manage synthetic contractor application, equipment history, and ownership progress', async ({ page }) => {
+  // segment-level persona splitting per CTO adjudication A4 (2026-12-27): the masked-era owner
+  // monolith spans three planes no single ratified role covers — application decisions are
+  // contractor.onboarding.manage (CP+EX), equipment events equipment.write (CO+equipment_management),
+  // ownership payments purchase.manage (FC+EX). executive + equipment_management staff personas
+  // cover the flow with zero owner-plane texture. measurements byte-unchanged.
+  const execEmail = `lifecycle-exec-${Date.now()}@example.invalid`;
+  const equipmentEmail = `lifecycle-equipment-${Date.now()}@example.invalid`;
+  await createStaffUser(execEmail, 'executive_management');
+  await createStaffUser(equipmentEmail, 'equipment_management');
+  await signInUser(page, execEmail, /dashboard/);
   await page.goto('/contractors');
   await expect(page.getByRole('heading', { name: 'Contractor lifecycle management' })).toBeVisible();
   const undecidedName = `Undecided Program ${Date.now()} LLC`;
@@ -87,6 +128,7 @@ test('owner can manage synthetic contractor application, equipment history, and 
     return { label: `${legalName} — ${equipment.rows[0]!.unit_number}` };
   });
 
+  await signInUser(page, equipmentEmail, /contractors/);
   await page.goto('/equipment');
   await expect(page.getByRole('heading', { name: 'Equipment management' })).toBeVisible();
   await expect(page.getByText('Newer-model trailer eligibility rule')).toBeVisible();
@@ -99,6 +141,7 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await expect(page.getByText('Equipment history event recorded.')).toBeVisible();
   await expect(page.getByText(inspectionNote).first()).toBeVisible();
 
+  await signInUser(page, execEmail, /dashboard/);
   await page.goto('/ownership-progress');
   await expect(page.getByRole('heading', { name: 'Ownership and purchase balance management' })).toBeVisible();
   await expect(page.getByText('Synthetic Contractor 1 LLC / TR-SYN-1').first()).toBeVisible();
