@@ -2824,3 +2824,39 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-27T22:56:01.460Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-27T22:34:01.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T23:01:01.460Z
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-27T22:37:42.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-27T22:41:00.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-27T22:40:45.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-27T22:37:15.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-27T22:37:45.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-27T22:38:17.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T23:06:01.541Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-27T22:44:50.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T22:44:47.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-27T22:45:07.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T23:11:01.614Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-27T22:49:06.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-27T22:48:20.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-27T22:48:36.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-27T22:49:16.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-27T22:48:30.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

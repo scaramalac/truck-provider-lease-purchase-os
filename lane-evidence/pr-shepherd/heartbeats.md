@@ -2180,3 +2180,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ERRATUM
 ## 2026-12-27T22:38:25Z — post-terminal watch 323: vacuum adjudicated, enforcement-operability species
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ENUMERATION VACUUM W1-W4 ADJUDICATED — 11 literals one wave; W-wave atoms ex-ante pinned. REVERSAL R1-R4 — two-principal floor honest SoD; GENUINE-PATH DISCOVERY — enforcement correct but CRASHES UX-plane: correct enforcement making operation impossible is itself defect species — operability dimension. Escalation discipline operating — uncompletable chain escalated class-(c) not forced. Round-11 30/30 cells exact full genus coverage. Cert FINAL 116.6h computed. Drift-watch c518 zero repairs. PAT delta 551 conformant.
+
+## 2026-12-27T23:05:28Z — post-terminal watch 324: fourth impossibility, birth-not-repair framing
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. LEDGER TRIAD IMPOSSIBLE-BY-CONSTRUCTION — zero migration provisioning byte-verified: FOURTH IMPOSSIBILITY; W2 recontextualized FIRST-EVER PROVISIONING — birth-not-repair honest reframing. Reversal collision enumeration-completeness — EVERY permissioned principal structurally excluded, operability-fatal to totality. W5 wave-completion directive retro-adjudication requirement. Round-11 specimen atomic deployment 103ms reversibility verified 52x live. Cert FINAL 117.1h computed. Drift-watch c519 zero repairs. PAT delta 552 conformant.
