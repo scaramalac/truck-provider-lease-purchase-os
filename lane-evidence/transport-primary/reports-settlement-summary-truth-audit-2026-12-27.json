@@ -1,0 +1,1071 @@
+{
+  "verdict": "PASS",
+  "generatedAt": "2026-12-27T07:56:16.802Z",
+  "base": "http://localhost:3010",
+  "browser": "headless chromium",
+  "isolation": "controlled mutations only in private copied database lease_purchase_os_tp_verify; restored after verification",
+  "target": "/reports settlement financial summary",
+  "artifacts": {
+    "baselineTruth": [
+      {
+        "status": "posted",
+        "statements": "338",
+        "linehaul": "699753721",
+        "compensation": "581654082",
+        "deductions": "55909799",
+        "net": "525744283"
+      }
+    ],
+    "baselineRendered": {
+      "rows": [
+        [
+          "posted",
+          "338",
+          "$6,997,537.21",
+          "$5,816,540.82",
+          "$559,097.99",
+          "$5,257,442.83"
+        ]
+      ],
+      "text": "Settlement financial summary Status Statements Linehaul table STATUS STATEMENTS LINEHAUL COMPENSATION DEDUCTIONS/RESERVES NET posted 338 $6,997,537.21 $5,816,540.82 $559,097.99 $5,257,442.83",
+      "url": "http://localhost:3010/reports"
+    },
+    "controlledFixture": [
+      {
+        "status": "draft",
+        "start": "2030-01-01",
+        "end": "2030-01-07",
+        "linehaul": 100001,
+        "comp": 70001,
+        "ded": 20001,
+        "net": 50001
+      },
+      {
+        "status": "pending_review",
+        "start": "2030-01-08",
+        "end": "2030-01-14",
+        "linehaul": 200002,
+        "comp": 100002,
+        "ded": 300002,
+        "net": -200000
+      },
+      {
+        "status": "approved",
+        "start": "2030-01-15",
+        "end": "2030-01-21",
+        "linehaul": 300003,
+        "comp": 210003,
+        "ded": 60003,
+        "net": 150003
+      },
+      {
+        "status": "posted",
+        "start": "2030-01-22",
+        "end": "2030-01-28",
+        "linehaul": 400004,
+        "comp": 280004,
+        "ded": 80004,
+        "net": 200004
+      },
+      {
+        "status": "corrected",
+        "start": "2030-01-29",
+        "end": "2030-02-04",
+        "linehaul": 500005,
+        "comp": 350005,
+        "ded": 100005,
+        "net": 250005
+      },
+      {
+        "status": "void",
+        "start": "2030-01-29",
+        "end": "2030-02-04",
+        "linehaul": 600006,
+        "comp": 420006,
+        "ded": 120006,
+        "net": 300006
+      }
+    ],
+    "controlledTruth": [
+      {
+        "status": "approved",
+        "statements": "1",
+        "linehaul": "300003",
+        "compensation": "210003",
+        "deductions": "60003",
+        "net": "150003"
+      },
+      {
+        "status": "corrected",
+        "statements": "1",
+        "linehaul": "500005",
+        "compensation": "350005",
+        "deductions": "100005",
+        "net": "250005"
+      },
+      {
+        "status": "draft",
+        "statements": "1",
+        "linehaul": "100001",
+        "compensation": "70001",
+        "deductions": "20001",
+        "net": "50001"
+      },
+      {
+        "status": "pending_review",
+        "statements": "1",
+        "linehaul": "200002",
+        "compensation": "100002",
+        "deductions": "300002",
+        "net": "-200000"
+      },
+      {
+        "status": "posted",
+        "statements": "339",
+        "linehaul": "700153725",
+        "compensation": "581934086",
+        "deductions": "55989803",
+        "net": "525944287"
+      },
+      {
+        "status": "void",
+        "statements": "1",
+        "linehaul": "600006",
+        "compensation": "420006",
+        "deductions": "120006",
+        "net": "300006"
+      }
+    ],
+    "controlledRendered": {
+      "rows": [
+        [
+          "approved",
+          "1",
+          "$3,000.03",
+          "$2,100.03",
+          "$600.03",
+          "$1,500.03"
+        ],
+        [
+          "corrected",
+          "1",
+          "$5,000.05",
+          "$3,500.05",
+          "$1,000.05",
+          "$2,500.05"
+        ],
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ],
+        [
+          "pending_review",
+          "1",
+          "$2,000.02",
+          "$1,000.02",
+          "$3,000.02",
+          "$-2,000.00"
+        ],
+        [
+          "posted",
+          "339",
+          "$7,001,537.25",
+          "$5,819,340.86",
+          "$559,898.03",
+          "$5,259,442.87"
+        ],
+        [
+          "void",
+          "1",
+          "$6,000.06",
+          "$4,200.06",
+          "$1,200.06",
+          "$3,000.06"
+        ]
+      ],
+      "text": "Settlement financial summary Choose column filter All columns Status Statements Linehaul Compensation Deductions/reserves Net Column filter text Sort column Original order Sort: Status Sort: Statements Sort: Linehaul Sort: Compensation Sort: Deductions/reserves Sort: Net Columns Reset Status Statements Linehaul table STATUS STATEMENTS LINEHAUL COMPENSATION DEDUCTIONS/RESERVES NET approved 1 $3,000.03 $2,100.03 $600.03 $1,500.03 corrected 1 $5,000.05 $3,500.05 $1,000.05 $2,500.05 draft 1 $1,000.01 $700.01 $200.01 $500.01 pending_review 1 $2,000.02 $1,000.02 $3,000.02 $-2,000.00 posted 339 $7,001,537.25 $5,819,340.86 $559,898.03 $5,259,442.87 void 1 $6,000.06 $4,200.06 $1,200.06 $3,000.06 6 of 6 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+      "url": "http://localhost:3010/reports?controlledProbe=1"
+    },
+    "midRange": {
+      "truth": [
+        {
+          "status": "approved",
+          "statements": "1",
+          "linehaul": "300003",
+          "compensation": "210003",
+          "deductions": "60003",
+          "net": "150003"
+        },
+        {
+          "status": "pending_review",
+          "statements": "1",
+          "linehaul": "200002",
+          "compensation": "100002",
+          "deductions": "300002",
+          "net": "-200000"
+        }
+      ],
+      "rendered": {
+        "rows": [
+          [
+            "approved",
+            "1",
+            "$3,000.03",
+            "$2,100.03",
+            "$600.03",
+            "$1,500.03"
+          ],
+          [
+            "pending_review",
+            "1",
+            "$2,000.02",
+            "$1,000.02",
+            "$3,000.02",
+            "$-2,000.00"
+          ]
+        ],
+        "text": "Settlement financial summary Status Statements Linehaul table STATUS STATEMENTS LINEHAUL COMPENSATION DEDUCTIONS/RESERVES NET approved 1 $3,000.03 $2,100.03 $600.03 $1,500.03 pending_review 1 $2,000.02 $1,000.02 $3,000.02 $-2,000.00",
+        "url": "http://localhost:3010/reports?dateFrom=2030-01-08&dateTo=2030-01-21"
+      }
+    },
+    "boundaryForm": {
+      "truth": [
+        {
+          "status": "draft",
+          "statements": "1",
+          "linehaul": "100001",
+          "compensation": "70001",
+          "deductions": "20001",
+          "net": "50001"
+        }
+      ],
+      "rows": [
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ]
+      ],
+      "url": "http://localhost:3010/reports?action=&entityType=&dateFrom=2030-01-01&dateTo=2030-01-01"
+    },
+    "emptyRendered": {
+      "rows": [
+        [
+          "No settlements in selected period",
+          "—",
+          "—",
+          "—",
+          "—",
+          "—"
+        ]
+      ],
+      "text": "Settlement financial summary Status Statements Linehaul table STATUS STATEMENTS LINEHAUL COMPENSATION DEDUCTIONS/RESERVES NET No settlements in selected period — — — — —",
+      "url": "http://localhost:3010/reports?dateFrom=2031-01-01&dateTo=2031-01-31"
+    },
+    "invalidDateProbe": {
+      "rows": [
+        [
+          "approved",
+          "1",
+          "$3,000.03",
+          "$2,100.03",
+          "$600.03",
+          "$1,500.03"
+        ],
+        [
+          "corrected",
+          "1",
+          "$5,000.05",
+          "$3,500.05",
+          "$1,000.05",
+          "$2,500.05"
+        ],
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ],
+        [
+          "pending_review",
+          "1",
+          "$2,000.02",
+          "$1,000.02",
+          "$3,000.02",
+          "$-2,000.00"
+        ],
+        [
+          "posted",
+          "339",
+          "$7,001,537.25",
+          "$5,819,340.86",
+          "$559,898.03",
+          "$5,259,442.87"
+        ],
+        [
+          "void",
+          "1",
+          "$6,000.06",
+          "$4,200.06",
+          "$1,200.06",
+          "$3,000.06"
+        ]
+      ],
+      "matchesUnfiltered": true
+    },
+    "crossTenantFixture": {
+      "organizationId": "92a6575f-b8f2-426c-a809-7b89e5f3397b",
+      "contractorId": "0e4b680d-69ba-4580-8605-8519c7038d9b",
+      "statementId": "47006c3c-0ac4-4b31-9a94-b8f706f9a2e7"
+    },
+    "crossTenantProbe": {
+      "ownerTruthAfterCross": [
+        {
+          "status": "approved",
+          "statements": "1",
+          "linehaul": "300003",
+          "compensation": "210003",
+          "deductions": "60003",
+          "net": "150003"
+        },
+        {
+          "status": "corrected",
+          "statements": "1",
+          "linehaul": "500005",
+          "compensation": "350005",
+          "deductions": "100005",
+          "net": "250005"
+        },
+        {
+          "status": "draft",
+          "statements": "1",
+          "linehaul": "100001",
+          "compensation": "70001",
+          "deductions": "20001",
+          "net": "50001"
+        },
+        {
+          "status": "pending_review",
+          "statements": "1",
+          "linehaul": "200002",
+          "compensation": "100002",
+          "deductions": "300002",
+          "net": "-200000"
+        },
+        {
+          "status": "posted",
+          "statements": "339",
+          "linehaul": "700153725",
+          "compensation": "581934086",
+          "deductions": "55989803",
+          "net": "525944287"
+        },
+        {
+          "status": "void",
+          "statements": "1",
+          "linehaul": "600006",
+          "compensation": "420006",
+          "deductions": "120006",
+          "net": "300006"
+        }
+      ],
+      "rendered": {
+        "rows": [
+          [
+            "approved",
+            "1",
+            "$3,000.03",
+            "$2,100.03",
+            "$600.03",
+            "$1,500.03"
+          ],
+          [
+            "corrected",
+            "1",
+            "$5,000.05",
+            "$3,500.05",
+            "$1,000.05",
+            "$2,500.05"
+          ],
+          [
+            "draft",
+            "1",
+            "$1,000.01",
+            "$700.01",
+            "$200.01",
+            "$500.01"
+          ],
+          [
+            "pending_review",
+            "1",
+            "$2,000.02",
+            "$1,000.02",
+            "$3,000.02",
+            "$-2,000.00"
+          ],
+          [
+            "posted",
+            "339",
+            "$7,001,537.25",
+            "$5,819,340.86",
+            "$559,898.03",
+            "$5,259,442.87"
+          ],
+          [
+            "void",
+            "1",
+            "$6,000.06",
+            "$4,200.06",
+            "$1,200.06",
+            "$3,000.06"
+          ]
+        ],
+        "text": "Settlement financial summary Choose column filter All columns Status Statements Linehaul Compensation Deductions/reserves Net Column filter text Sort column Original order Sort: Status Sort: Statements Sort: Linehaul Sort: Compensation Sort: Deductions/reserves Sort: Net Columns Reset Status Statements Linehaul table STATUS STATEMENTS LINEHAUL COMPENSATION DEDUCTIONS/RESERVES NET approved 1 $3,000.03 $2,100.03 $600.03 $1,500.03 corrected 1 $5,000.05 $3,500.05 $1,000.05 $2,500.05 draft 1 $1,000.01 $700.01 $200.01 $500.01 pending_review 1 $2,000.02 $1,000.02 $3,000.02 $-2,000.00 posted 339 $7,001,537.25 $5,819,340.86 $559,898.03 $5,259,442.87 void 1 $6,000.06 $4,200.06 $1,200.06 $3,000.06 6 of 6 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+        "url": "http://localhost:3010/reports?crossTenantProbe=1"
+      }
+    },
+    "cleanupResidue": {
+      "statements": "0",
+      "contractors": "0",
+      "organizations": "0"
+    }
+  },
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip 0261",
+      "pass": true,
+      "expected": "257 migrations through 0261",
+      "actual": {
+        "count": "257",
+        "latest": "0261_step_up_ceremony_role_axis_repair.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline settlement summary truth is one posted status group",
+      "pass": true,
+      "expected": "one posted group with 338 statements",
+      "actual": [
+        {
+          "status": "posted",
+          "statements": "338",
+          "linehaul": "699753721",
+          "compensation": "581654082",
+          "deductions": "55909799",
+          "net": "525744283"
+        }
+      ]
+    },
+    {
+      "name": "unauthenticated reports surface is login-gated or denied",
+      "pass": true,
+      "expected": "redirect/401/403",
+      "actual": 307
+    },
+    {
+      "name": "baseline unfiltered: settlement summary rows exactly match independent SQL aggregation",
+      "pass": true,
+      "expected": [
+        [
+          "posted",
+          "338",
+          "$6,997,537.21",
+          "$5,816,540.82",
+          "$559,097.99",
+          "$5,257,442.83"
+        ]
+      ],
+      "actual": [
+        [
+          "posted",
+          "338",
+          "$6,997,537.21",
+          "$5,816,540.82",
+          "$559,097.99",
+          "$5,257,442.83"
+        ]
+      ]
+    },
+    {
+      "name": "report filter note discloses which summaries date filters affect",
+      "pass": true,
+      "expected": "explicit filter-scope note present",
+      "actual": "present"
+    },
+    {
+      "name": "controlled heterogeneous-status settlement fixture inserted in private database",
+      "pass": true,
+      "expected": "six controlled statements across all statuses",
+      "actual": {
+        "controlledCount": "6",
+        "statuses": [
+          "draft",
+          "pending_review",
+          "approved",
+          "posted",
+          "corrected",
+          "void"
+        ]
+      }
+    },
+    {
+      "name": "controlled heterogeneous unfiltered: settlement summary rows exactly match independent SQL aggregation",
+      "pass": true,
+      "expected": [
+        [
+          "approved",
+          "1",
+          "$3,000.03",
+          "$2,100.03",
+          "$600.03",
+          "$1,500.03"
+        ],
+        [
+          "corrected",
+          "1",
+          "$5,000.05",
+          "$3,500.05",
+          "$1,000.05",
+          "$2,500.05"
+        ],
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ],
+        [
+          "pending_review",
+          "1",
+          "$2,000.02",
+          "$1,000.02",
+          "$3,000.02",
+          "$-2,000.00"
+        ],
+        [
+          "posted",
+          "339",
+          "$7,001,537.25",
+          "$5,819,340.86",
+          "$559,898.03",
+          "$5,259,442.87"
+        ],
+        [
+          "void",
+          "1",
+          "$6,000.06",
+          "$4,200.06",
+          "$1,200.06",
+          "$3,000.06"
+        ]
+      ],
+      "actual": [
+        [
+          "approved",
+          "1",
+          "$3,000.03",
+          "$2,100.03",
+          "$600.03",
+          "$1,500.03"
+        ],
+        [
+          "corrected",
+          "1",
+          "$5,000.05",
+          "$3,500.05",
+          "$1,000.05",
+          "$2,500.05"
+        ],
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ],
+        [
+          "pending_review",
+          "1",
+          "$2,000.02",
+          "$1,000.02",
+          "$3,000.02",
+          "$-2,000.00"
+        ],
+        [
+          "posted",
+          "339",
+          "$7,001,537.25",
+          "$5,819,340.86",
+          "$559,898.03",
+          "$5,259,442.87"
+        ],
+        [
+          "void",
+          "1",
+          "$6,000.06",
+          "$4,200.06",
+          "$1,200.06",
+          "$3,000.06"
+        ]
+      ]
+    },
+    {
+      "name": "controlled fixture produces all six settlement status groups in SQL",
+      "pass": true,
+      "expected": [
+        "approved",
+        "corrected",
+        "draft",
+        "pending_review",
+        "posted",
+        "void"
+      ],
+      "actual": [
+        "approved",
+        "corrected",
+        "draft",
+        "pending_review",
+        "posted",
+        "void"
+      ]
+    },
+    {
+      "name": "rendered status ordering exactly follows server truth ordering",
+      "pass": true,
+      "expected": [
+        "approved",
+        "corrected",
+        "draft",
+        "pending_review",
+        "posted",
+        "void"
+      ],
+      "actual": [
+        "approved",
+        "corrected",
+        "draft",
+        "pending_review",
+        "posted",
+        "void"
+      ]
+    },
+    {
+      "name": "money formatting for controlled aggregates uses exact cents-to-dollars rendering",
+      "pass": true,
+      "expected": "all aggregate cells formatted as exact signed dollar strings",
+      "actual": [
+        [
+          "approved",
+          "1",
+          "$3,000.03",
+          "$2,100.03",
+          "$600.03",
+          "$1,500.03"
+        ],
+        [
+          "corrected",
+          "1",
+          "$5,000.05",
+          "$3,500.05",
+          "$1,000.05",
+          "$2,500.05"
+        ],
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ],
+        [
+          "pending_review",
+          "1",
+          "$2,000.02",
+          "$1,000.02",
+          "$3,000.02",
+          "$-2,000.00"
+        ],
+        [
+          "posted",
+          "339",
+          "$7,001,537.25",
+          "$5,819,340.86",
+          "$559,898.03",
+          "$5,259,442.87"
+        ],
+        [
+          "void",
+          "1",
+          "$6,000.06",
+          "$4,200.06",
+          "$1,200.06",
+          "$3,000.06"
+        ]
+      ]
+    },
+    {
+      "name": "schema-valid negative controlled settlement net is signed and unsuppressed in rendered aggregate",
+      "pass": true,
+      "expected": "$-2,000.00",
+      "actual": [
+        "pending_review",
+        "1",
+        "$2,000.02",
+        "$1,000.02",
+        "$3,000.02",
+        "$-2,000.00"
+      ]
+    },
+    {
+      "name": "mid-range date filter: settlement summary rows exactly match independent SQL aggregation",
+      "pass": true,
+      "expected": [
+        [
+          "approved",
+          "1",
+          "$3,000.03",
+          "$2,100.03",
+          "$600.03",
+          "$1,500.03"
+        ],
+        [
+          "pending_review",
+          "1",
+          "$2,000.02",
+          "$1,000.02",
+          "$3,000.02",
+          "$-2,000.00"
+        ]
+      ],
+      "actual": [
+        [
+          "approved",
+          "1",
+          "$3,000.03",
+          "$2,100.03",
+          "$600.03",
+          "$1,500.03"
+        ],
+        [
+          "pending_review",
+          "1",
+          "$2,000.02",
+          "$1,000.02",
+          "$3,000.02",
+          "$-2,000.00"
+        ]
+      ]
+    },
+    {
+      "name": "mid-range date filter includes exactly pending_review and approved controlled starts",
+      "pass": true,
+      "expected": [
+        "approved",
+        "pending_review"
+      ],
+      "actual": [
+        "approved",
+        "pending_review"
+      ]
+    },
+    {
+      "name": "genuine form boundary date filter: settlement summary rows exactly match independent SQL aggregation",
+      "pass": true,
+      "expected": [
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ]
+      ],
+      "actual": [
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ]
+      ]
+    },
+    {
+      "name": "genuine form boundary filter is inclusive of exact period_start date",
+      "pass": true,
+      "expected": "draft only for 2030-01-01 through 2030-01-01",
+      "actual": [
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ]
+      ]
+    },
+    {
+      "name": "no-match settlement period renders explicit empty state rather than fabricated zeroes",
+      "pass": true,
+      "expected": "single explicit empty row with dash placeholders",
+      "actual": [
+        [
+          "No settlements in selected period",
+          "—",
+          "—",
+          "—",
+          "—",
+          "—"
+        ]
+      ]
+    },
+    {
+      "name": "invalid date inputs are not represented as active filters in rendered results",
+      "pass": true,
+      "expected": "invalid input falls back to unfiltered result and empty date fields",
+      "actual": {
+        "matchesUnfiltered": true,
+        "renderedUrl": "http://localhost:3010/reports?dateFrom=not-a-date&dateTo=also-not-a-date"
+      }
+    },
+    {
+      "name": "cross-tenant isolation probe: settlement summary rows exactly match independent SQL aggregation",
+      "pass": true,
+      "expected": [
+        [
+          "approved",
+          "1",
+          "$3,000.03",
+          "$2,100.03",
+          "$600.03",
+          "$1,500.03"
+        ],
+        [
+          "corrected",
+          "1",
+          "$5,000.05",
+          "$3,500.05",
+          "$1,000.05",
+          "$2,500.05"
+        ],
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ],
+        [
+          "pending_review",
+          "1",
+          "$2,000.02",
+          "$1,000.02",
+          "$3,000.02",
+          "$-2,000.00"
+        ],
+        [
+          "posted",
+          "339",
+          "$7,001,537.25",
+          "$5,819,340.86",
+          "$559,898.03",
+          "$5,259,442.87"
+        ],
+        [
+          "void",
+          "1",
+          "$6,000.06",
+          "$4,200.06",
+          "$1,200.06",
+          "$3,000.06"
+        ]
+      ],
+      "actual": [
+        [
+          "approved",
+          "1",
+          "$3,000.03",
+          "$2,100.03",
+          "$600.03",
+          "$1,500.03"
+        ],
+        [
+          "corrected",
+          "1",
+          "$5,000.05",
+          "$3,500.05",
+          "$1,000.05",
+          "$2,500.05"
+        ],
+        [
+          "draft",
+          "1",
+          "$1,000.01",
+          "$700.01",
+          "$200.01",
+          "$500.01"
+        ],
+        [
+          "pending_review",
+          "1",
+          "$2,000.02",
+          "$1,000.02",
+          "$3,000.02",
+          "$-2,000.00"
+        ],
+        [
+          "posted",
+          "339",
+          "$7,001,537.25",
+          "$5,819,340.86",
+          "$559,898.03",
+          "$5,259,442.87"
+        ],
+        [
+          "void",
+          "1",
+          "$6,000.06",
+          "$4,200.06",
+          "$1,200.06",
+          "$3,000.06"
+        ]
+      ]
+    },
+    {
+      "name": "cross-tenant posted settlement does not alter owner-visible settlement summary",
+      "pass": true,
+      "expected": "owner summary unchanged after second-tenant insert",
+      "actual": {
+        "before": [
+          [
+            "approved",
+            "1",
+            "$3,000.03",
+            "$2,100.03",
+            "$600.03",
+            "$1,500.03"
+          ],
+          [
+            "corrected",
+            "1",
+            "$5,000.05",
+            "$3,500.05",
+            "$1,000.05",
+            "$2,500.05"
+          ],
+          [
+            "draft",
+            "1",
+            "$1,000.01",
+            "$700.01",
+            "$200.01",
+            "$500.01"
+          ],
+          [
+            "pending_review",
+            "1",
+            "$2,000.02",
+            "$1,000.02",
+            "$3,000.02",
+            "$-2,000.00"
+          ],
+          [
+            "posted",
+            "339",
+            "$7,001,537.25",
+            "$5,819,340.86",
+            "$559,898.03",
+            "$5,259,442.87"
+          ],
+          [
+            "void",
+            "1",
+            "$6,000.06",
+            "$4,200.06",
+            "$1,200.06",
+            "$3,000.06"
+          ]
+        ],
+        "after": [
+          [
+            "approved",
+            "1",
+            "$3,000.03",
+            "$2,100.03",
+            "$600.03",
+            "$1,500.03"
+          ],
+          [
+            "corrected",
+            "1",
+            "$5,000.05",
+            "$3,500.05",
+            "$1,000.05",
+            "$2,500.05"
+          ],
+          [
+            "draft",
+            "1",
+            "$1,000.01",
+            "$700.01",
+            "$200.01",
+            "$500.01"
+          ],
+          [
+            "pending_review",
+            "1",
+            "$2,000.02",
+            "$1,000.02",
+            "$3,000.02",
+            "$-2,000.00"
+          ],
+          [
+            "posted",
+            "339",
+            "$7,001,537.25",
+            "$5,819,340.86",
+            "$559,898.03",
+            "$5,259,442.87"
+          ],
+          [
+            "void",
+            "1",
+            "$6,000.06",
+            "$4,200.06",
+            "$1,200.06",
+            "$3,000.06"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "contractor session cannot read management reports surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    }
+  ],
+  "failedCheckNames": []
+}

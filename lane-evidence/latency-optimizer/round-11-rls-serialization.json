@@ -1,0 +1,125 @@
+{
+  "capturedAt": "2026-12-27T07:31:50.870Z",
+  "experimentA_rlsCostIsolation": {
+    "methodology": "identical SQL through lpos_runtime_contractor with transaction-local RLS GUCs (byte-identical to lib/db.ts) vs postgres superuser (rolbypassrls=true — zero predicate evaluation). 15 measured iterations after 3 warmup, interleaved per-treatment per-iteration to share cache state. FORCE ROW LEVEL SECURITY confirmed on all target tables, so superuser is the only zero-RLS execution shape.",
+    "results": {
+      "a_detail_lines_indexed_31rows": {
+        "rows": 30,
+        "rls": {
+          "n": 15,
+          "p50ms": 24.127,
+          "p95ms": 97.033,
+          "p99ms": 97.033,
+          "minMs": 14.723,
+          "maxMs": 97.033,
+          "meanMs": 37.163
+        },
+        "bypassRls": {
+          "n": 15,
+          "p50ms": 1.938,
+          "p95ms": 4.408,
+          "p99ms": 4.408,
+          "minMs": 1.506,
+          "maxMs": 4.408,
+          "meanMs": 2.06
+        }
+      },
+      "a_list_statements_indexed": {
+        "rows": 12,
+        "rls": {
+          "n": 15,
+          "p50ms": 12.887,
+          "p95ms": 17.235,
+          "p99ms": 17.235,
+          "minMs": 8.678,
+          "maxMs": 17.235,
+          "meanMs": 12.588
+        },
+        "bypassRls": {
+          "n": 15,
+          "p50ms": 1.651,
+          "p95ms": 2.167,
+          "p99ms": 2.167,
+          "minMs": 1.407,
+          "maxMs": 2.167,
+          "meanMs": 1.734
+        }
+      },
+      "a_orgwide_lines_scan_10k": {
+        "rows": 1,
+        "rls": {
+          "n": 15,
+          "p50ms": 2065.169,
+          "p95ms": 7919.176,
+          "p99ms": 7919.176,
+          "minMs": 1392.017,
+          "maxMs": 7919.176,
+          "meanMs": 3027.79
+        },
+        "bypassRls": {
+          "n": 15,
+          "p50ms": 4.644,
+          "p95ms": 8.439,
+          "p99ms": 8.439,
+          "minMs": 3.709,
+          "maxMs": 8.439,
+          "meanMs": 5.109
+        }
+      },
+      "a_orgwide_freight_scan_153k": {
+        "rows": 1,
+        "rls": {
+          "n": 15,
+          "p50ms": 23685.571,
+          "p95ms": 50063.89,
+          "p99ms": 50063.89,
+          "minMs": 16331.489,
+          "maxMs": 50063.89,
+          "meanMs": 24517.636
+        },
+        "bypassRls": {
+          "n": 15,
+          "p50ms": 350.97,
+          "p95ms": 1326.89,
+          "p99ms": 1326.89,
+          "minMs": 200.195,
+          "maxMs": 1326.89,
+          "meanMs": 440.255
+        }
+      }
+    }
+  },
+  "experimentB_serializationCeiling": {
+    "methodology": "22 queries byte-copied from app/portal/page.tsx render order. serialized: single connection, strict await order (production shape). parallel22: all 22 on independent pool connections concurrently. bounded4: batches of 4 concurrent connections. each query in its own rolled-back transaction with byte-identical GUCs. 8 iterations x 8 contractors, shapes interleaved within iteration to share cache state. Parallel envelopes include transaction setup (begin/3x set_config/rollback) per query — the honest cost of independent-connection parallelism.",
+    "iterations": 8,
+    "contractorsSampled": 8,
+    "queryCount": 22,
+    "serialEnvelope": {
+      "n": 64,
+      "p50ms": 224.227,
+      "p95ms": 486.358,
+      "p99ms": 786.225,
+      "minMs": 105.872,
+      "maxMs": 786.225,
+      "meanMs": 272.855
+    },
+    "parallelEnvelope22way": {
+      "n": 64,
+      "p50ms": 133.757,
+      "p95ms": 314.292,
+      "p99ms": 1082.242,
+      "minMs": 48.691,
+      "maxMs": 1082.242,
+      "meanMs": 169.48
+    },
+    "bounded4Envelope": {
+      "n": 64,
+      "p50ms": 237.468,
+      "p95ms": 438.978,
+      "p99ms": 625.009,
+      "minMs": 89.176,
+      "maxMs": 625.009,
+      "meanMs": 254.792
+    }
+  }
+}

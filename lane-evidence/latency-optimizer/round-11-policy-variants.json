@@ -1,0 +1,74 @@
+{
+  "capturedAt": "2026-12-27T08:47:38.335Z",
+  "policyVariantDecomposition": {
+    "methodology": "scratch-isolated policy variants on settlement_statements (lane scratch DB only). each variant: drop+create policy, then measure org-wide count scan (per-row slope) and 12-row indexed list (fixed+small-row cost) through contractor role with byte-identical GUCs, 12 measured iterations after 2 warmup. original policy restored byte-exact after measurement and verified via pg_get_expr text equality. variants isolate cost species: p1 org-only (no contractor clause at all); p2 contractor equality via app_current_contractor_id() function — drops the actor-type subquery probe but keeps function invocation; p3 raw current_setting inlined — no function calls at all.",
+    "arrangementDisposition": "original policy verified restored: true",
+    "iterations": 12,
+    "results": {
+      "p0_baseline_original": {
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 12,
+          "p50ms": 65.063,
+          "p95ms": 76.96,
+          "meanMs": 65.641
+        },
+        "list_indexed_12rows": {
+          "rows": 12,
+          "n": 12,
+          "p50ms": 4.116,
+          "p95ms": 4.473,
+          "meanMs": 4.092
+        }
+      },
+      "p1_org_only": {
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 12,
+          "p50ms": 0.84,
+          "p95ms": 0.921,
+          "meanMs": 0.84
+        },
+        "list_indexed_12rows": {
+          "rows": 12,
+          "n": 12,
+          "p50ms": 0.969,
+          "p95ms": 1.155,
+          "meanMs": 0.965
+        }
+      },
+      "p2_org_plus_contractor_fn_no_actorprobe": {
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 12,
+          "p50ms": 0.867,
+          "p95ms": 0.981,
+          "meanMs": 0.876
+        },
+        "list_indexed_12rows": {
+          "rows": 12,
+          "n": 12,
+          "p50ms": 0.964,
+          "p95ms": 1.454,
+          "meanMs": 1.03
+        }
+      },
+      "p3_org_plus_contractor_raw_guc_no_functions": {
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 12,
+          "p50ms": 0.739,
+          "p95ms": 0.83,
+          "meanMs": 0.747
+        },
+        "list_indexed_12rows": {
+          "rows": 12,
+          "n": 12,
+          "p50ms": 0.855,
+          "p95ms": 1.007,
+          "meanMs": 0.846
+        }
+      }
+    }
+  }
+}

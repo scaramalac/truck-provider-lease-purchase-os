@@ -612,6 +612,23 @@ function buildWarningsMarkdown(report) {
   }
   return `${md.join('\n')}\n`;
 }
+function readExistingWarningLog() {
+  const path = `${OUT_PREFIX}/early-warnings-log.md`;
+  const content = gitShow(path);
+  if (content !== null) return content;
+  // null is legitimate only when the file does not exist at the ref (first-run bootstrap).
+  // Any other cause is a read failure and MUST fail loud: the previous silent fallback
+  // here caused two data-loss resets on 2026-12-26 (370,897B and 42,595B logs destroyed).
+  let listing;
+  try { listing = git(['ls-tree', REF, '--', path]); }
+  catch (e) {
+    throw new Error(`early-warnings-log read failure: existence check itself failed at ${REF} - refusing silent reset (git error: ${String(e?.message ?? e).slice(0, 300)})`);
+  }
+  if (listing.trim()) {
+    throw new Error(`early-warnings-log read failure: file exists at ${REF} per ls-tree but git show returned null - refusing silent reset (transient git-read failure genus; content recoverable from git objects)`);
+  }
+  return '# SWARM BOT early-warning transition log\n';
+}
 function appendWarningLog(existing, report, transitions) {
   if (!transitions.length) return existing.endsWith('\n') ? existing : `${existing}\n`;
   const md = [existing.trimEnd() || '# SWARM BOT early-warning transition log'];
@@ -804,8 +821,12 @@ function scanAndPublish(state) {
   outputs.set(`${OUT_PREFIX}/lane-health.json`, `${JSON.stringify(report, null, 2)}\n`);
   outputs.set(`${OUT_PREFIX}/lane-health-latest.md`, buildMarkdown(report));
   outputs.set(`${OUT_PREFIX}/early-warnings-current.md`, buildWarningsMarkdown(report));
-  const existingLog = gitShow(`${OUT_PREFIX}/early-warnings-log.md`) ?? '# SWARM BOT early-warning transition log\n';
-  outputs.set(`${OUT_PREFIX}/early-warnings-log.md`, appendWarningLog(existingLog, report, transitions));
+  const existingLog = readExistingWarningLog();
+  const nextLog = appendWarningLog(existingLog, report, transitions);
+  if (nextLog.length < existingLog.length) {
+    throw new Error(`early-warnings-log monotonicity violation: output ${nextLog.length}B < input ${existingLog.length}B absent a rotation - refusing to publish regression (fail-loud stop-loss invariant: the log is append-only between rotations)`);
+  }
+  outputs.set(`${OUT_PREFIX}/early-warnings-log.md`, nextLog);
   outputs.set(`${OUT_PREFIX}/monitor-state.json`, `${JSON.stringify({ generatedAt: report.generatedAt, lanes: state.lanes, publish: state.publish ?? {}, freezeAttentionKeys, thresholds: report.thresholds, cadence: report.cadence }, null, 2)}\n`);
   try { outputs.set(`${OUT_PREFIX}/monitor.mjs`, readFileSync(fileURLToPath(import.meta.url), 'utf8')); } catch {}
   writeStageOutputs(outputs);
