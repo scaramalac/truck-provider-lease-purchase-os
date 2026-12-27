@@ -71,7 +71,7 @@ describe('recordContractorLifecycleTransitionAction', () => {
   it('voluntary termination flips status, timestamps, and ends active equipment assignments', async () => {
     const tag = suffix();
     const fixture = await createFixture(tag);
-    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'company_owner' }));
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'executive_management' }));
 
     sessionState.token = manager.token;
     await expect(recordContractorLifecycleTransitionAction(form({
@@ -119,7 +119,7 @@ describe('createPurchaseScheduleAction', () => {
       );
       return { contractInstanceId: contract.rows[0]!.id, equipmentUnitId: unit.rows[0]!.id };
     });
-    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, roleCode: 'company_owner' }));
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, roleCode: 'executive_management' }));
 
     sessionState.token = manager.token;
     await expect(createPurchaseScheduleAction(form({
@@ -158,7 +158,7 @@ describe('createPurchaseScheduleAction', () => {
       );
       return { contractInstanceId: contract.rows[0]!.id, equipmentUnitId: unit.rows[0]!.id };
     });
-    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, roleCode: 'company_owner' }));
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, roleCode: 'executive_management' }));
     sessionState.token = manager.token;
     await expect(createPurchaseScheduleAction(form({
       contractInstanceId: seeds.contractInstanceId,
@@ -229,7 +229,7 @@ describe('createPurchaseScheduleAction canonical program enforcement (C2-R5)', (
   it('PURCH-C2-SCHEDULE: creates a canonical program schedule when economics close exactly against evidence-bound acquisition cost', async () => {
     const tag = suffix();
     const fixture = await canonicalFixture(tag);
-    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'company_owner' }));
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'executive_management' }));
     sessionState.token = manager.token;
     await expect(createPurchaseScheduleAction(canonicalForm(fixture))).rejects.toThrow('redirect:/ownership-progress');
     sessionState.token = null;
@@ -253,7 +253,7 @@ describe('createPurchaseScheduleAction canonical program enforcement (C2-R5)', (
   ])('rejects %s', async (_label, overrides, message) => {
     const tag = suffix();
     const fixture = await canonicalFixture(tag);
-    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'company_owner' }));
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'executive_management' }));
     sessionState.token = manager.token;
     await expect(createPurchaseScheduleAction(canonicalForm(fixture, overrides))).rejects.toThrow(message as string);
     sessionState.token = null;
@@ -271,7 +271,7 @@ describe('createPurchaseScheduleAction canonical program enforcement (C2-R5)', (
       `update equipment_acquisition_records set vehicle_purchase_evidence_reference=null, vehicle_purchase_evidence_date=null where organization_id=$1 and id=$2`,
       [fixture.organizationId, fixture.acquisitionRecordId]
     ));
-    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'company_owner' }));
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'executive_management' }));
     sessionState.token = manager.token;
     await expect(createPurchaseScheduleAction(canonicalForm(fixture))).rejects.toThrow('evidence');
     sessionState.token = null;

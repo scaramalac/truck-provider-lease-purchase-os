@@ -138,9 +138,19 @@ async function createActors(db: PoolClient, organizationId: string, tag: string)
   const noPermission = await createSessionUser(db, { organizationId, tag, label: 'denied', roleCode: 'dispatcher' });
   const prepareOnly = await createSessionUser(db, { organizationId, tag, label: 'prepareonly', roleCode: prepareOnlyRole });
   const accounting = await createSessionUser(db, { organizationId, tag, label: 'accounting', roleCode: 'accounting' });
-  const preparer = await createSessionUser(db, { organizationId, tag, label: 'preparer', roleCode: 'company_owner' });
-  const reviewer = await createSessionUser(db, { organizationId, tag, label: 'reviewer', roleCode: 'company_owner' });
-  const approver = await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'company_owner' });
+  // Ratified financial.approval split (0268 corrective-delete): prepare=accounting,
+  // review=financial_controller, approve=executive_management — the positive-path actors now
+  // match the canon roles exactly, genuine three-role separation rather than owner omnipotence.
+  const preparer = await createSessionUser(db, { organizationId, tag, label: 'preparer', roleCode: 'accounting' });
+  const reviewer = await createSessionUser(db, { organizationId, tag, label: 'reviewer', roleCode: 'financial_controller' });
+  const approver = await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'executive_management' });
+  // Defense-in-depth arrangement (same genus as database-foundation): the self-review SoD probe
+  // measures the reviewer-distinct-from-preparer control, but prepare=AC/review=FC means no
+  // single-role user can reach it — the permission layer fires first. Dual-roleing the preparer
+  // (grantable production texture) keeps the inner control genuinely measured. The 0024 MFA
+  // trigger correctly resets session verification on the grant; arrangement models post-MFA-login.
+  await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'financial_controller') on conflict do nothing`, [organizationId, preparer.userId]);
+  await db.query(`update auth_sessions set mfa_verified=true where user_id=$1 and revoked_at is null`, [preparer.userId]);
   return { noPermission, prepareOnly, accounting, preparer, reviewer, approver };
 }
 

@@ -51,12 +51,13 @@ describe('genuine mutation probe — exact observed repro at the error-interface
       if (!org) throw new Error('seeded org with ledger accounts required');
       const probeUser = (await c.query(`insert into users(email,full_name,status) values('pe4probe@probe.test','PE4 Probe','active') on conflict(email) do update set email=excluded.email returning id`)).rows[0];
       const approverUser = (await c.query(`insert into users(email,full_name,status) values('pe4approver@probe.test','PE4 Approver','active') on conflict(email) do update set email=excluded.email returning id`)).rows[0];
-      // financial_controller holds ledger.prepare/approve in the seeded canon grant matrix —
-      // the batch insert itself enforces preparer permission, a layering texture this probe
-      // surfaces honestly: the enforcement plane is deep, not single-point
+      // Ratified enumeration (AP-W2 D2): ledger.prepare/post = accounting, ledger.approve =
+      // financial_controller. The probe measures the preparer-cannot-post control inside
+      // post_journal_entry, so the poster must pass the permission layer first: probeUser is
+      // accounting (holds prepare+post coherently), approverUser financial_controller.
       await c.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [org.id, probeUser.id]);
       await c.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [org.id, approverUser.id]);
-      await c.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'financial_controller') on conflict do nothing`, [org.id, probeUser.id]);
+      await c.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [org.id, probeUser.id]);
       await c.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'financial_controller') on conflict do nothing`, [org.id, approverUser.id]);
       const le = (await c.query(`select id from legal_entities where organization_id=$1 limit 1`, [org.id])).rows[0];
       const period = (await c.query(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status) values($1,$2,'2027-02-01','2027-02-28','open') returning id`, [org.id, le.id])).rows[0];
