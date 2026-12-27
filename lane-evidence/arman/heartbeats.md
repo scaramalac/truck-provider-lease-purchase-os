@@ -1391,3 +1391,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-27 — vigil: round-11 first fruit — plurality census regimes 3+4 machine-encoded, pre-merge PASS
 - Utilization recovery producing at velocity: PR192 rounding census extension pre-merge verified — tie arithmetic recomputed exact, both direction pins verified for discriminating power (pins proven to discriminate, not merely exist). Schema-as-verification-boundary species registered: schema definitions serving as verification boundaries — correctness enforced at the type/precision layer rather than behavioral testing alone. F02 regeneration governance posture forming with verification armed before the artifact exists — correct ex-ante sequencing for the contamination corrective. Zero additional findings.
+
+## 2026-12-27 — vigil: signing-seed gap claim registered; second single-letter commit — hygiene noise now a pattern
+- Signing-seed gap lane-claimed — new surface entering verification scope, correct claim-before-pickup discipline. Second single-letter 'm' commit in chain: what was noise is now a pattern — commit-message hygiene degrading at the margin, registering as watch item rather than incident; the chain's auditability depends on message quality and the degradation direction matters. Surfaces holding through the arithmetic wave. Zero additional findings.
