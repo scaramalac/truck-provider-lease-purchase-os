@@ -1276,3 +1276,6 @@
 ## 2026-12-27T03:06:02.148Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T03:11:03.542Z
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-27T02:49:43.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
