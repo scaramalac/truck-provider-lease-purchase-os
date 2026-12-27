@@ -1,0 +1,2684 @@
+{
+  "verdict": "FAIL",
+  "generatedAt": "2026-12-27T11:39:28.083Z",
+  "base": "http://localhost:3010",
+  "browser": "headless chromium",
+  "isolation": "controlled mutations only in private copied database lease_purchase_os_tp_verify; restored after verification",
+  "target": "/escrow-reserves aggregate truth, account rows, transaction/Treasury corpus truncation, and access boundaries",
+  "artifacts": {
+    "baselineTruth": {
+      "accounts": [
+        {
+          "id": "cee21e56-b172-455d-9bb3-3927ce928a86",
+          "contractor_id": "e94011c5-a917-4da4-b2a2-ce249cefade1",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "account_type": "maintenance_reserve",
+          "status": "open",
+          "refund_status": "not_applicable",
+          "termination_date": null,
+          "internal_refund_due_date": null,
+          "legal_refund_due_date": null,
+          "synthetic": true,
+          "principal_cents": "1000000",
+          "interest_payable_cents": "0",
+          "interest_paid_cents": "10000"
+        }
+      ],
+      "totals": {
+        "principal": 1000000,
+        "interestPayable": 0,
+        "interestPaid": 10000,
+        "pendingRefunds": 0,
+        "overdueRefunds": 0
+      },
+      "transactionCount": 3,
+      "transactionsTop200": [
+        {
+          "id": "8ac58254-edaf-4ff9-affe-2410c748ce8b",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "account_type": "maintenance_reserve",
+          "transaction_date": "2026-04-05",
+          "transaction_type": "interest_payment",
+          "amount_cents": "10000",
+          "principal_effect_cents": "0",
+          "interest_effect_cents": "-10000",
+          "description": "Canonical synthetic interest payment leaving zero interest payable"
+        },
+        {
+          "id": "102b6e6f-1ee1-4d2c-8574-294ff1034f7c",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "account_type": "maintenance_reserve",
+          "transaction_date": "2026-03-31",
+          "transaction_type": "interest_accrual",
+          "amount_cents": "10000",
+          "principal_effect_cents": "0",
+          "interest_effect_cents": "10000",
+          "description": "Canonical synthetic accrued interest payable"
+        },
+        {
+          "id": "72791fb1-d5d6-4d64-b7e5-f4158668c961",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "account_type": "maintenance_reserve",
+          "transaction_date": "2026-01-01",
+          "transaction_type": "deposit",
+          "amount_cents": "1000000",
+          "principal_effect_cents": "1000000",
+          "interest_effect_cents": "0",
+          "description": "Canonical synthetic opening reserve principal"
+        }
+      ],
+      "rateCount": 1,
+      "ratesTop50": [
+        {
+          "id": "d446beea-9217-4c6b-bae8-230f827f8a60",
+          "auction_date": "2026-12-01",
+          "security_term": "13-week Treasury bill",
+          "yield_percent": "5.000000",
+          "source_record_identifier": "SYNTHETIC-TREASURY-13W-2026-12-01",
+          "retrieval_date": "2026-12-26"
+        }
+      ],
+      "periodCount": 0,
+      "reconciliationCount": 0
+    },
+    "baselineBodyPrefix": "Skip to main content Truck Provider OS Truck Provider LLC development synthetic data RECENT Executive Dashboard EXECUTIVE INTELLIGENCE Executive Dashboard Profitability Operating KPIs Performance Intelligence Intelligence Plane Reports CONTRACTORS AND OPERATIONS Contractors Operations Readiness Equipment Ownership Progress Lease Agreements Disputes FINANCIAL MANAGEMENT Settlements Escrow and Reserves Equipment Financing Ancillary Revenue LEGAL AND COMPLIANCE Legal Documents Legal Workflows Compliance Management Decisions PLATFORM ADMINISTRATION Integrations Administration Management UAT Collapse Home escrow reserves Escrow and Reserves Search workspace ⌘K Light Dark System Notifications 1 unread Vlad Ursu Real escrow contributions and disbursements disabled Escrow and Reserves Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology. Escrow principal $10,000.00 synthetic contractor liability Interest payable $0.00 separate from principal Interest paid $100.00 synthetic payment history Funding status funded no negative principal fabricated Pending refunds 0 termination workflows Overdue refunds 0 legal deadlines never extended Record official Treasury rate evidence Auction date Security term Yield percent Source record identifier Official source URL Retrieval date Record rate Calculate provisional Treasury-based interest Escrow account Synthetic Contractor 1 LLC — maintenance_reserve Treasury rate 13-week Treasury bill 5.000000% (2026-12-01) Journal preparer Synthetic Financial Controller Vlad Ursu Synthetic Accounting Poster Journal poster Synthetic Financial Controller Vlad Ursu Synthetic Accounting Poster Period start Peri",
+    "baselineMetrics": {
+      "principal": "$10,000.00",
+      "interestPayable": "$0.00",
+      "interestPaid": "$100.00",
+      "fundingStatus": "funded",
+      "pendingRefunds": "0",
+      "overdueRefunds": "0"
+    },
+    "baselineAccounts": {
+      "rendered": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "open synthetic",
+          "$10,000.00",
+          "$0.00",
+          "$100.00",
+          "internal — legal — not_applicable",
+          "Use account actions below"
+        ]
+      ],
+      "expected": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "open synthetic",
+          "$10,000.00",
+          "$0.00",
+          "$100.00",
+          "internal — legal — not_applicable",
+          "Use account actions below"
+        ]
+      ]
+    },
+    "baselineTransactions": {
+      "rendered": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-04-05",
+          "interest_payment",
+          "$100.00",
+          "$0.00",
+          "$-100.00",
+          "Canonical synthetic interest payment leaving zero interest payable",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-03-31",
+          "interest_accrual",
+          "$100.00",
+          "$0.00",
+          "$100.00",
+          "Canonical synthetic accrued interest payable",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-01-01",
+          "deposit",
+          "$10,000.00",
+          "$10,000.00",
+          "$0.00",
+          "Canonical synthetic opening reserve principal",
+          "Reverse"
+        ]
+      ],
+      "expected": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-04-05",
+          "interest_payment",
+          "$100.00",
+          "$0.00",
+          "$-100.00",
+          "Canonical synthetic interest payment leaving zero interest payable",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-03-31",
+          "interest_accrual",
+          "$100.00",
+          "$0.00",
+          "$100.00",
+          "Canonical synthetic accrued interest payable",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-01-01",
+          "deposit",
+          "$10,000.00",
+          "$10,000.00",
+          "$0.00",
+          "Canonical synthetic opening reserve principal",
+          "Reverse"
+        ]
+      ],
+      "footer": "3 of 3 records · page 1 of 1"
+    },
+    "baselineRates": {
+      "rendered": [
+        [
+          "2026-12-01",
+          "13-week Treasury bill",
+          "5.000000%",
+          "SYNTHETIC-TREASURY-13W-2026-12-01",
+          "2026-12-26"
+        ]
+      ],
+      "expected": [
+        [
+          "2026-12-01",
+          "13-week Treasury bill",
+          "5.000000%",
+          "SYNTHETIC-TREASURY-13W-2026-12-01",
+          "2026-12-26"
+        ]
+      ]
+    },
+    "refundMutation": {
+      "truthTotals": {
+        "principal": 1000000,
+        "interestPayable": 0,
+        "interestPaid": 10000,
+        "pendingRefunds": 1,
+        "overdueRefunds": 1
+      },
+      "renderedMetrics": {
+        "pendingRefunds": "1",
+        "overdueRefunds": "1"
+      },
+      "renderedAccount": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "closing synthetic",
+          "$10,000.00",
+          "$0.00",
+          "$100.00",
+          "internal 2026-12-10 legal 2026-12-20 pending",
+          "Use account actions below"
+        ]
+      ],
+      "expectedAccount": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "closing synthetic",
+          "$10,000.00",
+          "$0.00",
+          "$100.00",
+          "internal 2026-12-10 legal 2026-12-20 pending",
+          "Use account actions below"
+        ]
+      ]
+    },
+    "expandedTransactions": {
+      "truthCount": 201,
+      "footer": "200 of 200 records · page 1 of 4",
+      "renderedCount": 50,
+      "firstRows": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-18",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 198",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-17",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 197",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-16",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 196",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-15",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 195",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-14",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 194",
+          "Reverse"
+        ]
+      ],
+      "expectedFirstRows": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-18",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 198",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-17",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 197",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-16",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 196",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-15",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 195",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-14",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 194",
+          "Reverse"
+        ]
+      ],
+      "disclosure": {
+        "disclosed": false,
+        "explicitCount": false,
+        "explicitLimit": false
+      },
+      "principalMetric": "$10,198.00"
+    },
+    "transactionSearch": {
+      "needle": "Canonical synthetic opening reserve principal",
+      "found": false,
+      "footer": "0 of 200 records · page 1 of 1",
+      "text": "nt Sort: Date Sort: Type Sort: Amount Sort: Principal effect Sort: Interest effect Sort: Description Sort: Correction Columns Reset DATE FROM DATE THROUGH Escrow account transaction history CONTRACTOR ACCOUNT DATE TYPE AMOUNT PRINCIPAL EFFECT INTEREST EFFECT DESCRIPTION CORRECTION No escrow transactions match the current view. Source records are never fabricated. 0 of 200 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next"
+    },
+    "expandedRates": {
+      "truthCount": 51,
+      "footer": "50 of 50 records · page 1 of 1",
+      "renderedCount": 50,
+      "firstRows": [
+        [
+          "2030-02-20",
+          "controlled Treasury term",
+          "4.550000%",
+          "CONTROLLED-TREASURY-50",
+          "2030-02-21"
+        ],
+        [
+          "2030-02-19",
+          "controlled Treasury term",
+          "4.549000%",
+          "CONTROLLED-TREASURY-49",
+          "2030-02-20"
+        ],
+        [
+          "2030-02-18",
+          "controlled Treasury term",
+          "4.548000%",
+          "CONTROLLED-TREASURY-48",
+          "2030-02-19"
+        ],
+        [
+          "2030-02-17",
+          "controlled Treasury term",
+          "4.547000%",
+          "CONTROLLED-TREASURY-47",
+          "2030-02-18"
+        ]
+      ],
+      "expectedFirstRows": [
+        [
+          "2030-02-20",
+          "controlled Treasury term",
+          "4.550000%",
+          "CONTROLLED-TREASURY-50",
+          "2030-02-21"
+        ],
+        [
+          "2030-02-19",
+          "controlled Treasury term",
+          "4.549000%",
+          "CONTROLLED-TREASURY-49",
+          "2030-02-20"
+        ],
+        [
+          "2030-02-18",
+          "controlled Treasury term",
+          "4.548000%",
+          "CONTROLLED-TREASURY-48",
+          "2030-02-19"
+        ],
+        [
+          "2030-02-17",
+          "controlled Treasury term",
+          "4.547000%",
+          "CONTROLLED-TREASURY-47",
+          "2030-02-18"
+        ]
+      ],
+      "disclosure": {
+        "disclosed": false,
+        "explicitCount": false,
+        "explicitLimit": false
+      }
+    },
+    "rateSearch": {
+      "needle": "SYNTHETIC-TREASURY-13W-2026-12-01",
+      "found": false,
+      "footer": "0 of 50 records · page 1 of 1",
+      "text": "e column filter All columns Auction Term Yield Source record Retrieved Column filter text Sort column Original order Sort: Auction Sort: Term Sort: Yield Sort: Source record Sort: Retrieved Columns Reset DATE FROM DATE THROUGH Auction Term Yield table AUCTION TERM YIELD SOURCE RECORD RETRIEVED No records match the current view. Source records are never fabricated. 0 of 50 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next"
+    },
+    "crossTenantProbe": {
+      "principal": "$10,000.00",
+      "needlePresent": false
+    },
+    "cleanupResidue": {
+      "transactions": "0",
+      "rates": "0",
+      "contractors": "0",
+      "organizations": "0",
+      "accounts": "0"
+    }
+  },
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip",
+      "pass": true,
+      "expected": "259 migrations through 0263_reports_export_scoped_provisioning.sql",
+      "actual": {
+        "count": "259",
+        "latest": "0263_reports_export_scoped_provisioning.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline escrow corpus reconstructs small complete fixture",
+      "pass": true,
+      "expected": "1 account/3 transactions/1 rate/0 periods/0 reconciliations",
+      "actual": {
+        "accounts": 1,
+        "transactions": 3,
+        "rates": 1,
+        "periods": 0,
+        "reconciliations": 0
+      }
+    },
+    {
+      "name": "anonymous access to escrow-reserves is gated",
+      "pass": true,
+      "expected": "login redirect or 401/403",
+      "actual": "200 http://localhost:3010/login"
+    },
+    {
+      "name": "escrow surface renders contractor-liability and disabled-real-funds boundary disclosures",
+      "pass": true,
+      "expected": "real-funds-disabled and contractor-liability disclosures",
+      "actual": "Skip to main content Truck Provider OS Truck Provider LLC development synthetic data RECENT Executive Dashboard EXECUTIVE INTELLIGENCE Executive Dashboard Profitability Operating KPIs Performance Intelligence Intelligence Plane Reports CONTRACTORS AND OPERATIONS Contractors Operations Readiness Equipment Ownership Progress Lease Agreements Disputes FINANCIAL MANAGEMENT Settlements Escrow and Reserves Equipment Financing Ancillary Revenue LEGAL AND COMPLIANCE Legal Documents Legal Workflows Compl"
+    },
+    {
+      "name": "escrow principal metric exactly matches independent transaction-sum truth",
+      "pass": true,
+      "expected": "$10,000.00",
+      "actual": "$10,000.00"
+    },
+    {
+      "name": "interest payable metric exactly matches independent transaction-sum truth",
+      "pass": true,
+      "expected": "$0.00",
+      "actual": "$0.00"
+    },
+    {
+      "name": "interest paid metric exactly matches independent payment-history truth",
+      "pass": true,
+      "expected": "$100.00",
+      "actual": "$100.00"
+    },
+    {
+      "name": "funding/pending/overdue summary metrics exactly match independent account truth",
+      "pass": true,
+      "expected": {
+        "funding": "funded",
+        "pending": 0,
+        "overdue": 0
+      },
+      "actual": {
+        "principal": "$10,000.00",
+        "interestPayable": "$0.00",
+        "interestPaid": "$100.00",
+        "fundingStatus": "funded",
+        "pendingRefunds": "0",
+        "overdueRefunds": "0"
+      }
+    },
+    {
+      "name": "individual escrow account row exactly matches independent balance truth",
+      "pass": true,
+      "expected": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "open synthetic",
+          "$10,000.00",
+          "$0.00",
+          "$100.00",
+          "internal — legal — not_applicable",
+          "Use account actions below"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "open synthetic",
+          "$10,000.00",
+          "$0.00",
+          "$100.00",
+          "internal — legal — not_applicable",
+          "Use account actions below"
+        ]
+      ]
+    },
+    {
+      "name": "baseline transaction history footer represents complete organizational corpus",
+      "pass": true,
+      "expected": "3 of 3",
+      "actual": "3 of 3 records · page 1 of 1"
+    },
+    {
+      "name": "baseline transaction rows exactly match independent escrow ledger truth and ordering",
+      "pass": true,
+      "expected": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-04-05",
+          "interest_payment",
+          "$100.00",
+          "$0.00",
+          "$-100.00",
+          "Canonical synthetic interest payment leaving zero interest payable",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-03-31",
+          "interest_accrual",
+          "$100.00",
+          "$0.00",
+          "$100.00",
+          "Canonical synthetic accrued interest payable",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-01-01",
+          "deposit",
+          "$10,000.00",
+          "$10,000.00",
+          "$0.00",
+          "Canonical synthetic opening reserve principal",
+          "Reverse"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-04-05",
+          "interest_payment",
+          "$100.00",
+          "$0.00",
+          "$-100.00",
+          "Canonical synthetic interest payment leaving zero interest payable",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-03-31",
+          "interest_accrual",
+          "$100.00",
+          "$0.00",
+          "$100.00",
+          "Canonical synthetic accrued interest payable",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2026-01-01",
+          "deposit",
+          "$10,000.00",
+          "$10,000.00",
+          "$0.00",
+          "Canonical synthetic opening reserve principal",
+          "Reverse"
+        ]
+      ]
+    },
+    {
+      "name": "baseline Treasury source row exactly matches independent source-record truth",
+      "pass": true,
+      "expected": [
+        [
+          "2026-12-01",
+          "13-week Treasury bill",
+          "5.000000%",
+          "SYNTHETIC-TREASURY-13W-2026-12-01",
+          "2026-12-26"
+        ]
+      ],
+      "actual": [
+        [
+          "2026-12-01",
+          "13-week Treasury bill",
+          "5.000000%",
+          "SYNTHETIC-TREASURY-13W-2026-12-01",
+          "2026-12-26"
+        ]
+      ]
+    },
+    {
+      "name": "zero interest periods and reconciliations render honest empty states",
+      "pass": true,
+      "expected": "explicit empty states",
+      "actual": {
+        "periods": [
+          [
+            "—",
+            "No interest periods yet",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ],
+        "reconciliations": [
+          [
+            "—",
+            "No escrow reconciliation records yet",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "controlled pending past-due refund mutation propagates exactly to summary counts",
+      "pass": true,
+      "expected": "1 pending / 1 overdue",
+      "actual": {
+        "pendingRefunds": "1",
+        "overdueRefunds": "1"
+      }
+    },
+    {
+      "name": "controlled refund workflow row exactly matches independent deadline/status truth",
+      "pass": true,
+      "expected": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "closing synthetic",
+          "$10,000.00",
+          "$0.00",
+          "$100.00",
+          "internal 2026-12-10 legal 2026-12-20 pending",
+          "Use account actions below"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "closing synthetic",
+          "$10,000.00",
+          "$0.00",
+          "$100.00",
+          "internal 2026-12-10 legal 2026-12-20 pending",
+          "Use account actions below"
+        ]
+      ]
+    },
+    {
+      "name": "controlled escrow expansion produces deterministic over-cap organizational corpus",
+      "pass": true,
+      "expected": "baseline+198 and >200",
+      "actual": {
+        "baseline": 3,
+        "expanded": 201
+      }
+    },
+    {
+      "name": "controlled escrow expansion changes independent principal truth exactly",
+      "pass": true,
+      "expected": 1019800,
+      "actual": 1019800
+    },
+    {
+      "name": "expanded transaction history represents complete corpus or discloses server cap",
+      "pass": false,
+      "expected": "footer suppliedRecords=201 or explicit cap disclosure",
+      "actual": {
+        "footer": "200 of 200 records · page 1 of 4",
+        "suppliedRecords": 200,
+        "truthCount": 201,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "expanded transaction rows reaching browser exactly match deterministic SQL ordering",
+      "pass": true,
+      "expected": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-18",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 198",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-17",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 197",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-16",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 196",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-15",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 195",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-14",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 194",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-13",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 193",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-12",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 192",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-11",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 191",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-10",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 190",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-09",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 189",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-08",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 188",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-07",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 187",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-06",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 186",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-05",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 185",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-04",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 184",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-03",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 183",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-02",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 182",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-01",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 181",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-30",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 180",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-29",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 179",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-28",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 178",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-27",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 177",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-26",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 176",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-25",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 175",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-24",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 174",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-23",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 173",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-22",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 172",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-21",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 171",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-20",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 170",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-19",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 169",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-18",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 168",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-17",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 167",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-16",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 166",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-15",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 165",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-14",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 164",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-13",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 163",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-12",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 162",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-11",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 161",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-10",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 160",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-09",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 159",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-08",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 158",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-07",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 157",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-06",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 156",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-05",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 155",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-04",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 154",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-03",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 153",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-02",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 152",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-01",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 151",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-05-31",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 150",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-05-30",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 149",
+          "Reverse"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-18",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 198",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-17",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 197",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-16",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 196",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-15",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 195",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-14",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 194",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-13",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 193",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-12",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 192",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-11",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 191",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-10",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 190",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-09",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 189",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-08",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 188",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-07",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 187",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-06",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 186",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-05",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 185",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-04",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 184",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-03",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 183",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-02",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 182",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-07-01",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 181",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-30",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 180",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-29",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 179",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-28",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 178",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-27",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 177",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-26",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 176",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-25",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 175",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-24",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 174",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-23",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 173",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-22",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 172",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-21",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 171",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-20",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 170",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-19",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 169",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-18",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 168",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-17",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 167",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-16",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 166",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-15",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 165",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-14",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 164",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-13",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 163",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-12",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 162",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-11",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 161",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-10",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 160",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-09",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 159",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-08",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 158",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-07",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 157",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-06",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 156",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-05",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 155",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-04",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 154",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-03",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 153",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-02",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 152",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-06-01",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 151",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-05-31",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 150",
+          "Reverse"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "maintenance_reserve",
+          "2030-05-30",
+          "deposit",
+          "$1.00",
+          "$1.00",
+          "$0.00",
+          "CONTROLLED ESCROW TX 149",
+          "Reverse"
+        ]
+      ]
+    },
+    {
+      "name": "controlled principal expansion exactly propagates to aggregate and account metrics",
+      "pass": true,
+      "expected": "$10,198.00",
+      "actual": "$10,198.00"
+    },
+    {
+      "name": "interactive transaction search can reach rank-201 organizational truth or discloses bounded universe",
+      "pass": false,
+      "expected": "rank-201 opening deposit found, or explicit bounded-universe disclosure",
+      "actual": {
+        "found": false,
+        "footerAfterSearch": "0 of 200 records · page 1 of 1",
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "controlled transaction fixture restored after truncation probe",
+      "pass": true,
+      "expected": {
+        "count": 3,
+        "principal": 1000000
+      },
+      "actual": {
+        "count": 3,
+        "principal": 1000000
+      }
+    },
+    {
+      "name": "controlled Treasury expansion produces deterministic over-cap source corpus",
+      "pass": true,
+      "expected": "baseline+50 and >50",
+      "actual": {
+        "baseline": 1,
+        "expanded": 51
+      }
+    },
+    {
+      "name": "expanded Treasury table represents complete corpus or discloses server cap",
+      "pass": false,
+      "expected": "footer suppliedRecords=51 or explicit cap disclosure",
+      "actual": {
+        "footer": "50 of 50 records · page 1 of 1",
+        "suppliedRecords": 50,
+        "truthCount": 51,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "expanded Treasury rows reaching browser exactly match deterministic SQL ordering",
+      "pass": true,
+      "expected": [
+        [
+          "2030-02-20",
+          "controlled Treasury term",
+          "4.550000%",
+          "CONTROLLED-TREASURY-50",
+          "2030-02-21"
+        ],
+        [
+          "2030-02-19",
+          "controlled Treasury term",
+          "4.549000%",
+          "CONTROLLED-TREASURY-49",
+          "2030-02-20"
+        ],
+        [
+          "2030-02-18",
+          "controlled Treasury term",
+          "4.548000%",
+          "CONTROLLED-TREASURY-48",
+          "2030-02-19"
+        ],
+        [
+          "2030-02-17",
+          "controlled Treasury term",
+          "4.547000%",
+          "CONTROLLED-TREASURY-47",
+          "2030-02-18"
+        ],
+        [
+          "2030-02-16",
+          "controlled Treasury term",
+          "4.546000%",
+          "CONTROLLED-TREASURY-46",
+          "2030-02-17"
+        ],
+        [
+          "2030-02-15",
+          "controlled Treasury term",
+          "4.545000%",
+          "CONTROLLED-TREASURY-45",
+          "2030-02-16"
+        ],
+        [
+          "2030-02-14",
+          "controlled Treasury term",
+          "4.544000%",
+          "CONTROLLED-TREASURY-44",
+          "2030-02-15"
+        ],
+        [
+          "2030-02-13",
+          "controlled Treasury term",
+          "4.543000%",
+          "CONTROLLED-TREASURY-43",
+          "2030-02-14"
+        ],
+        [
+          "2030-02-12",
+          "controlled Treasury term",
+          "4.542000%",
+          "CONTROLLED-TREASURY-42",
+          "2030-02-13"
+        ],
+        [
+          "2030-02-11",
+          "controlled Treasury term",
+          "4.541000%",
+          "CONTROLLED-TREASURY-41",
+          "2030-02-12"
+        ],
+        [
+          "2030-02-10",
+          "controlled Treasury term",
+          "4.540000%",
+          "CONTROLLED-TREASURY-40",
+          "2030-02-11"
+        ],
+        [
+          "2030-02-09",
+          "controlled Treasury term",
+          "4.539000%",
+          "CONTROLLED-TREASURY-39",
+          "2030-02-10"
+        ],
+        [
+          "2030-02-08",
+          "controlled Treasury term",
+          "4.538000%",
+          "CONTROLLED-TREASURY-38",
+          "2030-02-09"
+        ],
+        [
+          "2030-02-07",
+          "controlled Treasury term",
+          "4.537000%",
+          "CONTROLLED-TREASURY-37",
+          "2030-02-08"
+        ],
+        [
+          "2030-02-06",
+          "controlled Treasury term",
+          "4.536000%",
+          "CONTROLLED-TREASURY-36",
+          "2030-02-07"
+        ],
+        [
+          "2030-02-05",
+          "controlled Treasury term",
+          "4.535000%",
+          "CONTROLLED-TREASURY-35",
+          "2030-02-06"
+        ],
+        [
+          "2030-02-04",
+          "controlled Treasury term",
+          "4.534000%",
+          "CONTROLLED-TREASURY-34",
+          "2030-02-05"
+        ],
+        [
+          "2030-02-03",
+          "controlled Treasury term",
+          "4.533000%",
+          "CONTROLLED-TREASURY-33",
+          "2030-02-04"
+        ],
+        [
+          "2030-02-02",
+          "controlled Treasury term",
+          "4.532000%",
+          "CONTROLLED-TREASURY-32",
+          "2030-02-03"
+        ],
+        [
+          "2030-02-01",
+          "controlled Treasury term",
+          "4.531000%",
+          "CONTROLLED-TREASURY-31",
+          "2030-02-02"
+        ],
+        [
+          "2030-01-31",
+          "controlled Treasury term",
+          "4.530000%",
+          "CONTROLLED-TREASURY-30",
+          "2030-02-01"
+        ],
+        [
+          "2030-01-30",
+          "controlled Treasury term",
+          "4.529000%",
+          "CONTROLLED-TREASURY-29",
+          "2030-01-31"
+        ],
+        [
+          "2030-01-29",
+          "controlled Treasury term",
+          "4.528000%",
+          "CONTROLLED-TREASURY-28",
+          "2030-01-30"
+        ],
+        [
+          "2030-01-28",
+          "controlled Treasury term",
+          "4.527000%",
+          "CONTROLLED-TREASURY-27",
+          "2030-01-29"
+        ],
+        [
+          "2030-01-27",
+          "controlled Treasury term",
+          "4.526000%",
+          "CONTROLLED-TREASURY-26",
+          "2030-01-28"
+        ],
+        [
+          "2030-01-26",
+          "controlled Treasury term",
+          "4.525000%",
+          "CONTROLLED-TREASURY-25",
+          "2030-01-27"
+        ],
+        [
+          "2030-01-25",
+          "controlled Treasury term",
+          "4.524000%",
+          "CONTROLLED-TREASURY-24",
+          "2030-01-26"
+        ],
+        [
+          "2030-01-24",
+          "controlled Treasury term",
+          "4.523000%",
+          "CONTROLLED-TREASURY-23",
+          "2030-01-25"
+        ],
+        [
+          "2030-01-23",
+          "controlled Treasury term",
+          "4.522000%",
+          "CONTROLLED-TREASURY-22",
+          "2030-01-24"
+        ],
+        [
+          "2030-01-22",
+          "controlled Treasury term",
+          "4.521000%",
+          "CONTROLLED-TREASURY-21",
+          "2030-01-23"
+        ],
+        [
+          "2030-01-21",
+          "controlled Treasury term",
+          "4.520000%",
+          "CONTROLLED-TREASURY-20",
+          "2030-01-22"
+        ],
+        [
+          "2030-01-20",
+          "controlled Treasury term",
+          "4.519000%",
+          "CONTROLLED-TREASURY-19",
+          "2030-01-21"
+        ],
+        [
+          "2030-01-19",
+          "controlled Treasury term",
+          "4.518000%",
+          "CONTROLLED-TREASURY-18",
+          "2030-01-20"
+        ],
+        [
+          "2030-01-18",
+          "controlled Treasury term",
+          "4.517000%",
+          "CONTROLLED-TREASURY-17",
+          "2030-01-19"
+        ],
+        [
+          "2030-01-17",
+          "controlled Treasury term",
+          "4.516000%",
+          "CONTROLLED-TREASURY-16",
+          "2030-01-18"
+        ],
+        [
+          "2030-01-16",
+          "controlled Treasury term",
+          "4.515000%",
+          "CONTROLLED-TREASURY-15",
+          "2030-01-17"
+        ],
+        [
+          "2030-01-15",
+          "controlled Treasury term",
+          "4.514000%",
+          "CONTROLLED-TREASURY-14",
+          "2030-01-16"
+        ],
+        [
+          "2030-01-14",
+          "controlled Treasury term",
+          "4.513000%",
+          "CONTROLLED-TREASURY-13",
+          "2030-01-15"
+        ],
+        [
+          "2030-01-13",
+          "controlled Treasury term",
+          "4.512000%",
+          "CONTROLLED-TREASURY-12",
+          "2030-01-14"
+        ],
+        [
+          "2030-01-12",
+          "controlled Treasury term",
+          "4.511000%",
+          "CONTROLLED-TREASURY-11",
+          "2030-01-13"
+        ],
+        [
+          "2030-01-11",
+          "controlled Treasury term",
+          "4.510000%",
+          "CONTROLLED-TREASURY-10",
+          "2030-01-12"
+        ],
+        [
+          "2030-01-10",
+          "controlled Treasury term",
+          "4.509000%",
+          "CONTROLLED-TREASURY-9",
+          "2030-01-11"
+        ],
+        [
+          "2030-01-09",
+          "controlled Treasury term",
+          "4.508000%",
+          "CONTROLLED-TREASURY-8",
+          "2030-01-10"
+        ],
+        [
+          "2030-01-08",
+          "controlled Treasury term",
+          "4.507000%",
+          "CONTROLLED-TREASURY-7",
+          "2030-01-09"
+        ],
+        [
+          "2030-01-07",
+          "controlled Treasury term",
+          "4.506000%",
+          "CONTROLLED-TREASURY-6",
+          "2030-01-08"
+        ],
+        [
+          "2030-01-06",
+          "controlled Treasury term",
+          "4.505000%",
+          "CONTROLLED-TREASURY-5",
+          "2030-01-07"
+        ],
+        [
+          "2030-01-05",
+          "controlled Treasury term",
+          "4.504000%",
+          "CONTROLLED-TREASURY-4",
+          "2030-01-06"
+        ],
+        [
+          "2030-01-04",
+          "controlled Treasury term",
+          "4.503000%",
+          "CONTROLLED-TREASURY-3",
+          "2030-01-05"
+        ],
+        [
+          "2030-01-03",
+          "controlled Treasury term",
+          "4.502000%",
+          "CONTROLLED-TREASURY-2",
+          "2030-01-04"
+        ],
+        [
+          "2030-01-02",
+          "controlled Treasury term",
+          "4.501000%",
+          "CONTROLLED-TREASURY-1",
+          "2030-01-03"
+        ]
+      ],
+      "actual": [
+        [
+          "2030-02-20",
+          "controlled Treasury term",
+          "4.550000%",
+          "CONTROLLED-TREASURY-50",
+          "2030-02-21"
+        ],
+        [
+          "2030-02-19",
+          "controlled Treasury term",
+          "4.549000%",
+          "CONTROLLED-TREASURY-49",
+          "2030-02-20"
+        ],
+        [
+          "2030-02-18",
+          "controlled Treasury term",
+          "4.548000%",
+          "CONTROLLED-TREASURY-48",
+          "2030-02-19"
+        ],
+        [
+          "2030-02-17",
+          "controlled Treasury term",
+          "4.547000%",
+          "CONTROLLED-TREASURY-47",
+          "2030-02-18"
+        ],
+        [
+          "2030-02-16",
+          "controlled Treasury term",
+          "4.546000%",
+          "CONTROLLED-TREASURY-46",
+          "2030-02-17"
+        ],
+        [
+          "2030-02-15",
+          "controlled Treasury term",
+          "4.545000%",
+          "CONTROLLED-TREASURY-45",
+          "2030-02-16"
+        ],
+        [
+          "2030-02-14",
+          "controlled Treasury term",
+          "4.544000%",
+          "CONTROLLED-TREASURY-44",
+          "2030-02-15"
+        ],
+        [
+          "2030-02-13",
+          "controlled Treasury term",
+          "4.543000%",
+          "CONTROLLED-TREASURY-43",
+          "2030-02-14"
+        ],
+        [
+          "2030-02-12",
+          "controlled Treasury term",
+          "4.542000%",
+          "CONTROLLED-TREASURY-42",
+          "2030-02-13"
+        ],
+        [
+          "2030-02-11",
+          "controlled Treasury term",
+          "4.541000%",
+          "CONTROLLED-TREASURY-41",
+          "2030-02-12"
+        ],
+        [
+          "2030-02-10",
+          "controlled Treasury term",
+          "4.540000%",
+          "CONTROLLED-TREASURY-40",
+          "2030-02-11"
+        ],
+        [
+          "2030-02-09",
+          "controlled Treasury term",
+          "4.539000%",
+          "CONTROLLED-TREASURY-39",
+          "2030-02-10"
+        ],
+        [
+          "2030-02-08",
+          "controlled Treasury term",
+          "4.538000%",
+          "CONTROLLED-TREASURY-38",
+          "2030-02-09"
+        ],
+        [
+          "2030-02-07",
+          "controlled Treasury term",
+          "4.537000%",
+          "CONTROLLED-TREASURY-37",
+          "2030-02-08"
+        ],
+        [
+          "2030-02-06",
+          "controlled Treasury term",
+          "4.536000%",
+          "CONTROLLED-TREASURY-36",
+          "2030-02-07"
+        ],
+        [
+          "2030-02-05",
+          "controlled Treasury term",
+          "4.535000%",
+          "CONTROLLED-TREASURY-35",
+          "2030-02-06"
+        ],
+        [
+          "2030-02-04",
+          "controlled Treasury term",
+          "4.534000%",
+          "CONTROLLED-TREASURY-34",
+          "2030-02-05"
+        ],
+        [
+          "2030-02-03",
+          "controlled Treasury term",
+          "4.533000%",
+          "CONTROLLED-TREASURY-33",
+          "2030-02-04"
+        ],
+        [
+          "2030-02-02",
+          "controlled Treasury term",
+          "4.532000%",
+          "CONTROLLED-TREASURY-32",
+          "2030-02-03"
+        ],
+        [
+          "2030-02-01",
+          "controlled Treasury term",
+          "4.531000%",
+          "CONTROLLED-TREASURY-31",
+          "2030-02-02"
+        ],
+        [
+          "2030-01-31",
+          "controlled Treasury term",
+          "4.530000%",
+          "CONTROLLED-TREASURY-30",
+          "2030-02-01"
+        ],
+        [
+          "2030-01-30",
+          "controlled Treasury term",
+          "4.529000%",
+          "CONTROLLED-TREASURY-29",
+          "2030-01-31"
+        ],
+        [
+          "2030-01-29",
+          "controlled Treasury term",
+          "4.528000%",
+          "CONTROLLED-TREASURY-28",
+          "2030-01-30"
+        ],
+        [
+          "2030-01-28",
+          "controlled Treasury term",
+          "4.527000%",
+          "CONTROLLED-TREASURY-27",
+          "2030-01-29"
+        ],
+        [
+          "2030-01-27",
+          "controlled Treasury term",
+          "4.526000%",
+          "CONTROLLED-TREASURY-26",
+          "2030-01-28"
+        ],
+        [
+          "2030-01-26",
+          "controlled Treasury term",
+          "4.525000%",
+          "CONTROLLED-TREASURY-25",
+          "2030-01-27"
+        ],
+        [
+          "2030-01-25",
+          "controlled Treasury term",
+          "4.524000%",
+          "CONTROLLED-TREASURY-24",
+          "2030-01-26"
+        ],
+        [
+          "2030-01-24",
+          "controlled Treasury term",
+          "4.523000%",
+          "CONTROLLED-TREASURY-23",
+          "2030-01-25"
+        ],
+        [
+          "2030-01-23",
+          "controlled Treasury term",
+          "4.522000%",
+          "CONTROLLED-TREASURY-22",
+          "2030-01-24"
+        ],
+        [
+          "2030-01-22",
+          "controlled Treasury term",
+          "4.521000%",
+          "CONTROLLED-TREASURY-21",
+          "2030-01-23"
+        ],
+        [
+          "2030-01-21",
+          "controlled Treasury term",
+          "4.520000%",
+          "CONTROLLED-TREASURY-20",
+          "2030-01-22"
+        ],
+        [
+          "2030-01-20",
+          "controlled Treasury term",
+          "4.519000%",
+          "CONTROLLED-TREASURY-19",
+          "2030-01-21"
+        ],
+        [
+          "2030-01-19",
+          "controlled Treasury term",
+          "4.518000%",
+          "CONTROLLED-TREASURY-18",
+          "2030-01-20"
+        ],
+        [
+          "2030-01-18",
+          "controlled Treasury term",
+          "4.517000%",
+          "CONTROLLED-TREASURY-17",
+          "2030-01-19"
+        ],
+        [
+          "2030-01-17",
+          "controlled Treasury term",
+          "4.516000%",
+          "CONTROLLED-TREASURY-16",
+          "2030-01-18"
+        ],
+        [
+          "2030-01-16",
+          "controlled Treasury term",
+          "4.515000%",
+          "CONTROLLED-TREASURY-15",
+          "2030-01-17"
+        ],
+        [
+          "2030-01-15",
+          "controlled Treasury term",
+          "4.514000%",
+          "CONTROLLED-TREASURY-14",
+          "2030-01-16"
+        ],
+        [
+          "2030-01-14",
+          "controlled Treasury term",
+          "4.513000%",
+          "CONTROLLED-TREASURY-13",
+          "2030-01-15"
+        ],
+        [
+          "2030-01-13",
+          "controlled Treasury term",
+          "4.512000%",
+          "CONTROLLED-TREASURY-12",
+          "2030-01-14"
+        ],
+        [
+          "2030-01-12",
+          "controlled Treasury term",
+          "4.511000%",
+          "CONTROLLED-TREASURY-11",
+          "2030-01-13"
+        ],
+        [
+          "2030-01-11",
+          "controlled Treasury term",
+          "4.510000%",
+          "CONTROLLED-TREASURY-10",
+          "2030-01-12"
+        ],
+        [
+          "2030-01-10",
+          "controlled Treasury term",
+          "4.509000%",
+          "CONTROLLED-TREASURY-9",
+          "2030-01-11"
+        ],
+        [
+          "2030-01-09",
+          "controlled Treasury term",
+          "4.508000%",
+          "CONTROLLED-TREASURY-8",
+          "2030-01-10"
+        ],
+        [
+          "2030-01-08",
+          "controlled Treasury term",
+          "4.507000%",
+          "CONTROLLED-TREASURY-7",
+          "2030-01-09"
+        ],
+        [
+          "2030-01-07",
+          "controlled Treasury term",
+          "4.506000%",
+          "CONTROLLED-TREASURY-6",
+          "2030-01-08"
+        ],
+        [
+          "2030-01-06",
+          "controlled Treasury term",
+          "4.505000%",
+          "CONTROLLED-TREASURY-5",
+          "2030-01-07"
+        ],
+        [
+          "2030-01-05",
+          "controlled Treasury term",
+          "4.504000%",
+          "CONTROLLED-TREASURY-4",
+          "2030-01-06"
+        ],
+        [
+          "2030-01-04",
+          "controlled Treasury term",
+          "4.503000%",
+          "CONTROLLED-TREASURY-3",
+          "2030-01-05"
+        ],
+        [
+          "2030-01-03",
+          "controlled Treasury term",
+          "4.502000%",
+          "CONTROLLED-TREASURY-2",
+          "2030-01-04"
+        ],
+        [
+          "2030-01-02",
+          "controlled Treasury term",
+          "4.501000%",
+          "CONTROLLED-TREASURY-1",
+          "2030-01-03"
+        ]
+      ]
+    },
+    {
+      "name": "interactive Treasury search can reach rank-51 organizational truth or discloses bounded universe",
+      "pass": false,
+      "expected": "rank-51 canonical source record found, or explicit bounded-universe disclosure",
+      "actual": {
+        "found": false,
+        "footerAfterSearch": "0 of 50 records · page 1 of 1",
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "controlled Treasury fixture restored after truncation probe",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "cross-tenant escrow transaction does not alter or appear in owner escrow truth",
+      "pass": true,
+      "expected": {
+        "principal": "$10,000.00",
+        "needleAbsent": true
+      },
+      "actual": {
+        "principal": "$10,000.00",
+        "needlePresent": false
+      }
+    },
+    {
+      "name": "contractor session cannot read management escrow-reserves surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    }
+  ],
+  "failedCheckNames": [
+    "expanded transaction history represents complete corpus or discloses server cap",
+    "interactive transaction search can reach rank-201 organizational truth or discloses bounded universe",
+    "expanded Treasury table represents complete corpus or discloses server cap",
+    "interactive Treasury search can reach rank-51 organizational truth or discloses bounded universe"
+  ]
+}

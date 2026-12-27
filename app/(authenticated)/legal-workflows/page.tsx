@@ -23,7 +23,8 @@ function matrixCell(status: string) {
   return ['N/A', 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'] as const;
 }
 
-export default async function LegalWorkflowCommandCenterPage() {
+export default async function LegalWorkflowCommandCenterPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const params = await searchParams;
   const context = await requirePermission('legal.workflow.read');
   const { manifest } = loadLegalManifest();
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -80,6 +81,7 @@ export default async function LegalWorkflowCommandCenterPage() {
   }
 
   return <main className="space-y-6">
+    {params.error ? <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{params.error}</p> : null}
     <PageHeader
       eyebrow={<><Pill tone="blue">Phase 11 legal lifecycle</Pill><Pill tone="amber">synthetic / execution blocked</Pill></>}
       title="Legal Command Center"

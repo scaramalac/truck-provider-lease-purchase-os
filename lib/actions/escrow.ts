@@ -13,6 +13,7 @@ import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } fr
 import { isFiniteNumericString, isIsoDateString, isUuidString } from '@/lib/validation-guards';
 import { optionalString, requiredPositiveIntegerCents, requiredString } from '@/lib/form-data-validation';
 import type { PoolClient } from 'pg';
+import { redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
 
 function escrowDateField(formData: FormData, key: string) {
   const value = requiredString(formData, key);
@@ -157,7 +158,7 @@ export async function recordTreasuryRateAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/escrow-reserves?error=duplicate-rate-record');
-    throw error;
+    redirectOnEnforcementError(error, '/escrow-reserves');
   }
   redirect('/escrow-reserves?rate=recorded');
 }
@@ -222,7 +223,7 @@ export async function calculateEscrowInterestAction(formData: FormData) {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (message.includes('overlapping escrow interest period')) redirect('/escrow-reserves?error=overlapping-interest-period');
-    throw error;
+    redirectOnEnforcementError(error, '/escrow-reserves');
   }
   revalidatePath('/escrow-reserves');
   redirect('/escrow-reserves?interest=calculated');
@@ -305,7 +306,7 @@ export async function payEscrowInterestAction(formData: FormData) {
     // a raw 23505 must never surface.
     const pgError = error as { code?: string; constraint?: string };
     if (pgError.code === '23505' && pgError.constraint === 'posting_batches_source_unique') redirect('/escrow-reserves?error=interest-payment-idempotency-conflict');
-    throw error;
+    redirectOnEnforcementError(error, '/escrow-reserves');
   }
   revalidatePath('/escrow-reserves');
   redirect('/escrow-reserves?interest=paid');
@@ -492,7 +493,7 @@ export async function processEscrowRefundAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/escrow-reserves?error=privileged-step-up-required');
-    throw error;
+    redirectOnEnforcementError(error, '/escrow-reserves');
   }
   revalidatePath('/escrow-reserves');
   redirect('/escrow-reserves?refund=recorded');
@@ -564,7 +565,7 @@ export async function processMaintenanceDisbursementAction(formData: FormData) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/escrow-reserves?error=privileged-step-up-required');
     const pgError = error as { code?: string; constraint?: string };
     if (pgError.code === '23505' && pgError.constraint === 'posting_batches_source_unique') redirect('/escrow-reserves?error=maintenance-disbursement-idempotency-conflict');
-    throw error;
+    redirectOnEnforcementError(error, '/escrow-reserves');
   }
   revalidatePath('/escrow-reserves');
   redirect('/escrow-reserves?maintenance-disbursement=recorded');

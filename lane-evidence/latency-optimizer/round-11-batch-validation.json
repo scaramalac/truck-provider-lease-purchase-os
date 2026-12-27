@@ -1,0 +1,48 @@
+{
+  "capturedAt": "2026-12-27T10:34:35.708Z",
+  "batchValidation": {
+    "methodology": "31 lines inserted into the same parent statement per iteration, every iteration rolled back — zero fixture mutation. serial shape: 31 one-row INSERTs awaited sequentially (production loop texture, byte-shape of lib/actions/settlements.ts:262). batch shape: single 31-row INSERT, same columns. both shapes through lpos_runtime_management with byte-identical GUCs, plus superuser bypass control. interleaved per iteration. note: batch semantics are not production-equivalent (the production loop interleaves ancillary side effects per line and collects per-line returned ids) — this measurement bounds the texture upside only.",
+    "results": {
+      "management_rls_enforced": {
+        "serial31": {
+          "n": 12,
+          "p50ms": 28.463,
+          "p95ms": 36.181,
+          "meanMs": 28.982
+        },
+        "batch31singleStatement": {
+          "n": 12,
+          "p50ms": 3.953,
+          "p95ms": 4.923,
+          "meanMs": 4.026
+        },
+        "batchPerRowAmortized": {
+          "n": 12,
+          "p50ms": 0.128,
+          "p95ms": 0.159,
+          "meanMs": 0.13
+        }
+      },
+      "superuser_bypass": {
+        "serial31": {
+          "n": 12,
+          "p50ms": 10.331,
+          "p95ms": 12.027,
+          "meanMs": 10.547
+        },
+        "batch31singleStatement": {
+          "n": 12,
+          "p50ms": 2.314,
+          "p95ms": 2.872,
+          "meanMs": 2.416
+        },
+        "batchPerRowAmortized": {
+          "n": 12,
+          "p50ms": 0.075,
+          "p95ms": 0.093,
+          "meanMs": 0.078
+        }
+      }
+    }
+  }
+}

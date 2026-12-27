@@ -25,4 +25,5 @@ jobs:
       - run: npm run scan:host-paths
       - run: npm run scan:evidence-artifacts
       - run: npm run scan:ci-concurrency
+      - run: npm run scan:anomaly-register-health
       - run: npm run scan:uat-harness

@@ -1,0 +1,69 @@
+{
+  "capturedAt": "2026-12-27T11:31:30.059Z",
+  "managementTexture": {
+    "methodology": "management-plane org-wide query shapes through lpos_runtime_management with byte-identical transaction-local GUCs vs superuser bypass. 12 measured iterations after 3 warmup, interleaved. management queries are inherently org-wide: no contractor equality exists that could become index-visible even under the artifact-8 repair texture — this is the exposure floor for fleet-scale management surfaces.",
+    "iterations": 12,
+    "results": {
+      "mgmt_statements_fleet_list": {
+        "rows": 100,
+        "management_rls": {
+          "n": 12,
+          "p50ms": 25.409,
+          "p95ms": 27.645,
+          "meanMs": 25.653
+        },
+        "bypass": {
+          "n": 12,
+          "p50ms": 0.875,
+          "p95ms": 1.105,
+          "meanMs": 0.916
+        }
+      },
+      "mgmt_lines_orgwide_count": {
+        "rows": 1,
+        "management_rls": {
+          "n": 12,
+          "p50ms": 203.342,
+          "p95ms": 276.756,
+          "meanMs": 218.482
+        },
+        "bypass": {
+          "n": 12,
+          "p50ms": 1.035,
+          "p95ms": 1.968,
+          "meanMs": 1.192
+        }
+      },
+      "mgmt_freight_orgwide_count": {
+        "rows": 1,
+        "management_rls": {
+          "n": 12,
+          "p50ms": 3087.045,
+          "p95ms": 3981.555,
+          "meanMs": 3327.355
+        },
+        "bypass": {
+          "n": 12,
+          "p50ms": 62.877,
+          "p95ms": 65.56,
+          "meanMs": 62.468
+        }
+      },
+      "mgmt_freight_recent_window": {
+        "rows": 200,
+        "management_rls": {
+          "n": 12,
+          "p50ms": 2054.399,
+          "p95ms": 2388.467,
+          "meanMs": 2080.005
+        },
+        "bypass": {
+          "n": 12,
+          "p50ms": 83.799,
+          "p95ms": 89.548,
+          "meanMs": 84.659
+        }
+      }
+    }
+  }
+}
