@@ -2553,3 +2553,10 @@
 - WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-27T19:27:58.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-27T19:27:33.000Z; assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T19:56:05.481Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T19:36:03.000Z; assignment: unknown
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T19:35:20.000Z; assignment: unknown
