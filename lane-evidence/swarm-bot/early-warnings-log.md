@@ -2750,3 +2750,9 @@
 - WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-27T21:44:25.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-27T21:43:33.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-27T21:44:28.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T22:11:09.786Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-27T21:47:09.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
