@@ -134,10 +134,22 @@ describe('ancillary charge settlement ledger cycles', () => {
       }
 
       const actorIds: string[] = [];
-      for (const role of ['prepare', 'approve', 'post']) {
+      // Enumeration-coherent repair (fixture-coherence sweep, class-(a)): the ratified AP
+      // enumeration (adjudication-ap-enumeration-ratification-2026-12-27) assigns settlement.draft/
+      // post + ledger.prepare/post to accounting, settlement.approve + financial.approval.review
+      // to financial_controller, and financial.approval.approve to executive_management. The
+      // masked-era arrangement roled every actor company_owner; owner omnipotence is terminated,
+      // so the actors are recomposed to the ratified texture with a dedicated executive approver.
+      const cycleActorRoles: Array<{ key: string; roleCode: string }> = [
+        { key: 'prepare', roleCode: 'accounting' },
+        { key: 'approve', roleCode: 'financial_controller' },
+        { key: 'post', roleCode: 'accounting' },
+        { key: 'financial-approve', roleCode: 'executive_management' }
+      ];
+      for (const { key: role, roleCode } of cycleActorRoles) {
         const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`synthetic.cycle.${role}.${tag}@example.invalid`, `Synthetic cycle ${role} ${tag}`]);
         await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
-        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`, [organizationId, user.rows[0]!.id, roleCode]);
         for (const actionClass of ['financial_approval','legal_execution','administrative_configuration']) {
           await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
         }
@@ -146,7 +158,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       return { contractInstanceId, contractorId, serviceId: service.rows[0]!.id, chargeId: charge.rows[0]!.id, passThroughChargeId: passThroughCharge.rows[0]!.id, actorIds };
     });
 
-    const [preparer, approver, poster] = setup.actorIds;
+    const [preparer, approver, poster, financialApprover] = setup.actorIds;
     const draftInput = {
       contractorId: setup.contractorId,
       contractInstanceId: setup.contractInstanceId,
@@ -224,7 +236,7 @@ describe('ancillary charge settlement ledger cycles', () => {
     const correctionInput = { chargeEventId: setup.passThroughChargeId, cycleNumber: '1', settlementStatementId: firstSettlementId };
     await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-prepare-first-${tag}` }), preparer!, '/settlements?correctionApproval=recorded');
     await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-review-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction reviewed' }), approver!, '/settlements?correctionApproval=recorded');
-    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-approve-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction approved' }), poster!, '/settlements?correctionApproval=recorded');
+    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-approve-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction approved' }), financialApprover!, '/settlements?correctionApproval=recorded');
     const approvedArtifact = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from ancillary_charge_correction_artifacts where organization_id=$1 and charge_event_id=$2 and artifact_type='pass_through_reopening' and cycle_number=1`,
       [organizationId, setup.passThroughChargeId]
@@ -323,7 +335,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       settlementStatementId: secondSettlementId,
       preparedBy: preparer!,
       reviewedBy: approver!,
-      approvedBy: poster!,
+      approvedBy: financialApprover!,
       tag: `second-${tag}`
     }));
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: secondSettlementId, reversalReason: 'synthetic reissue reversal validation' }), poster!, '/settlements?reversed=1');
@@ -372,10 +384,19 @@ describe('ancillary charge settlement ledger cycles', () => {
       const line = await db.query<{ id: string }>(`insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,ancillary_service_charge_event_id,waterfall_tier) values($1,$2,'ancillary_service_charge','synthetic inferred legacy pass-through line',-700,'synthetic inferred legacy authorization',$3,'ancillary_optional_services') returning id`, [organizationId, statement.rows[0]!.id, charge.rows[0]!.id]);
       await db.query(`insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',1,$3,true)`, [organizationId, charge.rows[0]!.id, line.rows[0]!.id]);
       const actorIds: string[] = [];
-      for (const role of ['prepare', 'approve', 'post']) {
+      // Enumeration-coherent repair (fixture-coherence sweep, class-(a)): same ratified-enumeration
+      // recomposition as the settlement-cycle fixture — correction-chain prepare/review/approve map
+      // to accounting/financial_controller/executive_management respectively.
+      const legacyActorRoles: Array<{ key: string; roleCode: string }> = [
+        { key: 'prepare', roleCode: 'accounting' },
+        { key: 'approve', roleCode: 'financial_controller' },
+        { key: 'post', roleCode: 'accounting' },
+        { key: 'financial-approve', roleCode: 'executive_management' }
+      ];
+      for (const { key: role, roleCode } of legacyActorRoles) {
         const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`synthetic.legacy.${role}.${tag}@example.invalid`, `Synthetic legacy ${role} ${tag}`]);
         await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
-        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`, [organizationId, user.rows[0]!.id, roleCode]);
         actorIds.push(user.rows[0]!.id);
       }
       return { chargeId: charge.rows[0]!.id, contractorId, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, settlementId: statement.rows[0]!.id, settlementLineId: line.rows[0]!.id, actorIds };
@@ -398,7 +419,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       [organizationId, fixture.contractorId, fixture.serviceId, fixture.versionId, mismatchedConsent.evidenceReferenceId, mismatchedConsent.termsHash, JSON.stringify(mismatchedPayload), mismatchedConsent.termsCanonical, mismatchedConsent.requestKey]
     ))).rejects.toThrow(/not bound to the current revenue classification/);
 
-    const [preparer, approver, poster] = fixture.actorIds;
+    const [preparer, approver, poster, financialApprover] = fixture.actorIds;
     const correctionApproval = await systemDb(async (db) => createPassThroughCorrectionApprovalFixture(db, {
       organizationId,
       chargeEventId: fixture.chargeId,
@@ -406,7 +427,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       settlementStatementId: fixture.settlementId,
       preparedBy: preparer!,
       reviewedBy: approver!,
-      approvedBy: poster!,
+      approvedBy: financialApprover!,
       tag: `legacy-reopen-${tag}`
     }));
     const attestation = {
@@ -426,7 +447,7 @@ describe('ancillary charge settlement ledger cycles', () => {
     const confirmationInput = { chargeEventId: fixture.chargeId };
     await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-prepare-${tag}` }), preparer!, '/settlements?classificationConfirmation=recorded');
     await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptcc-review-${tag}`, correctionDecisionReason: 'legacy classification reviewed' }), approver!, '/settlements?classificationConfirmation=recorded');
-    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-approve-${tag}`, correctionDecisionReason: 'legacy classification confirmed' }), poster!, '/settlements?classificationConfirmation=recorded');
+    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-approve-${tag}`, correctionDecisionReason: 'legacy classification confirmed' }), financialApprover!, '/settlements?classificationConfirmation=recorded');
     await systemDb(async (db) => db.query(
       `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
        values($1,$2,1,'pass_through_reopening','government_pass_through',$3::jsonb,'synthetic confirmed legacy correction',$4,$5,true)`,
