@@ -94,3 +94,32 @@ diagnosis.
    surgical shape per compliance sd3-retirement-byte-verification and security-reviewer
    dormant-approval-scope-no-consumer-trace inputs; ariel SR-1..SR-4 atoms ex-ante).
    Construction in progress on devin/ap-w2-authority-provisioning.
+
+## 2026-12-27T17:45Z — dormant approval-scope retirement LANDED (TP-2 disposition executed end-to-end)
+
+CTO adjudication-test-plane-consumer-trace-2026-12-27 absorbed and executed in exact TP-2
+sequencing on devin/ap-w2-authority-provisioning:
+
+1. `8a1d5ac23` — test re-arrangement FIRST: the four dormant-scope probe vehicles in
+   evidence-approval-primitives.test.ts re-vehicled to live scopes. Generic chain machinery
+   probes now run on the evidence scope (compliance preparer, dual-roled compliance+FC reviewer
+   so self-approval negatives measure distinctness not permission-absence, EX approver);
+   high-impact typed-evidence and scope-relevance probes re-vehicled to the financial scope
+   where both semantics survive post-retirement, arranged per the ratified three-way split.
+   Sibling-consumption probe re-pointed to a dedicated permission-holding sibling reviewer so
+   it reaches the consumption machinery rather than the permission layer.
+2. `849bc92e2` — migration 0277 dormant approval-scope retirement committed: 35 permission
+   rows + 84 grants deleted, dormant branches stripped from approval_required_permission /
+   validate_approval_evidence_relevance / validate_approval_event, scope check constraint
+   shrunk to (evidence, financial), shared chain machinery byte-identical throughout.
+
+End-to-end validation at post-retirement bytes in the isolated lane database (TP-2 required
+green before merge): **66/66 across all four approval-machinery suites** —
+evidence-approval-primitives 8/8, ancillary-database-controls 13/13, ancillary-settlement-cycle
+3/3, database-foundation 42/42. SR-1 byte-absence exact; negative probe fail-closed exact;
+positive controls byte-identical survivors; SR-2 dangling-reference scan zero; SR-4 survivor
+non-regression confirmed by the ancillary consent chain suites passing unchanged.
+
+Compliance's arrangement-plane liveness doctrine bonus realized: the chain-machinery tests are
+genuinely production-representative for the first time. ariel's ex-ante atoms SR-1..SR-4 are
+now executable against canon bytes — the closure verification handoff is registered here.

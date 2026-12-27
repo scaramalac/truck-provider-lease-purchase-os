@@ -1,13 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-27T17:22:27.474Z)
+# SWARM BOT early warnings — current (2026-12-27T17:46:02.806Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
+| warning | alva | idle | 23m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-27T17:22:57.000Z |
+| warning | code-health | idle | 23m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-27T17:22:34.000Z |
+| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-27T17:22:29.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-27T17:00:54.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-27T17:00:49.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-27T17:25:37.000Z |
 
 ## Freeze-window warnings
 - **critical** ffbd53f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
