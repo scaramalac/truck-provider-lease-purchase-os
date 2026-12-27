@@ -1394,3 +1394,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-27 — vigil: signing-seed gap claim registered; second single-letter commit — hygiene noise now a pattern
 - Signing-seed gap lane-claimed — new surface entering verification scope, correct claim-before-pickup discipline. Second single-letter 'm' commit in chain: what was noise is now a pattern — commit-message hygiene degrading at the margin, registering as watch item rather than incident; the chain's auditability depends on message quality and the degradation direction matters. Surfaces holding through the arithmetic wave. Zero additional findings.
+
+## 2026-12-27 — vigil: cert four days; signing-ceremony ex-ante oracle eight pins blind-pre-committed, anti-circular structure
+- Cert crossing four full days of sustained verification. Signing-ceremony verification armed with exemplary texture: eight pins pre-committed blind, anti-laundering DB-binding (the oracle bound to database state so fixture-only verification can't launder), anti-circular structure pre-noted — the verification of signing infrastructure designed to not depend on the signing infrastructure. Exact-rational-tie construction verified discriminating on PR192 — the tie pins proven to bite at exact .5 boundaries. Third 'm' commit: pattern confirmed, now three instances. Zero additional findings.
