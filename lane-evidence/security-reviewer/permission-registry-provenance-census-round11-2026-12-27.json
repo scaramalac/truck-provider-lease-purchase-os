@@ -1,0 +1,1504 @@
+{
+  "application_reference_permission_count": 56,
+  "application_reference_status_counts": {
+    "migration_defined_and_granted": 15,
+    "seed_only_no_migration_registry_entry": 41
+  },
+  "census_permission_count": 90,
+  "census_pin": "2aecdba6f40f2a43e2b13e886066f41a81a8aeeb",
+  "drift_check": "git diff 382b0cc593b8a82b4f70ddbbcbddb4746714d4e3..HEAD -- scripts/seed.ts db/migrations app lib produced zero paths; census inputs unchanged at updated pin",
+  "permissions": {
+    "ancillary.consent.approve": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0189_consent_verification_scope_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "ancillary.consent.correct": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0189_consent_verification_scope_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "financial_controller"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "financial_controller"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "ancillary.consent.prepare": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0189_consent_verification_scope_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "ancillary.consent.reconcile": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0189_consent_verification_scope_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "ancillary.consent.review": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0189_consent_verification_scope_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "ancillary.consent.verify": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0189_consent_verification_scope_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "independent_auditor"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "independent_auditor"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "ancillary.elect_self": {
+      "application_reference_count": 1,
+      "application_references": [
+        "lib/actions/ancillary.ts:412"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0128_contractor_self_service_and_weekly_rls.sql"
+      ],
+      "migration_granted_roles": [
+        "contractor"
+      ],
+      "seed_granted_roles": [
+        "contractor"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "ancillary.manage": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "compliance",
+        "equipment_management"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "ancillary.read": {
+      "application_reference_count": 3,
+      "application_references": [
+        "app/(authenticated)/ancillary-revenue/page.tsx:20",
+        "app/(authenticated)/contractors/[id]/page.tsx:34",
+        "app/api/reports/ancillary/route.ts:13"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0193_independent_auditor_ancillary_read.sql"
+      ],
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "compliance",
+        "equipment_management",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "audit.read_scoped": {
+      "application_reference_count": 2,
+      "application_references": [
+        "app/(authenticated)/reports/page.tsx:16",
+        "app/api/audit/export/route.ts:19"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "config.approve": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "config.propose": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "config.read": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contractor.financial_sensitive.read": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/contractors/[id]/page.tsx:26"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contractor.onboarding.manage": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/contractors/[id]/page.tsx:35"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contractor.read": {
+      "application_reference_count": 2,
+      "application_references": [
+        "app/(authenticated)/contractors/page.tsx:14",
+        "app/(authenticated)/contractors/[id]/page.tsx:25"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "compliance",
+        "contractor",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contractor.write": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contracts.business_approve": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/legal-documents/[templateId]/page.tsx:75"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contracts.counsel_approve": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/legal-documents/[templateId]/page.tsx:75"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contracts.draft": {
+      "application_reference_count": 4,
+      "application_references": [
+        "app/(authenticated)/lease-agreements/page.tsx:31",
+        "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:31",
+        "lib/actions/contracts.ts:383",
+        "lib/actions/contracts.ts:411"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contracts.execute": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contracts.generate": {
+      "application_reference_count": 3,
+      "application_references": [
+        "app/(authenticated)/lease-agreements/page.tsx:32",
+        "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:73",
+        "lib/actions/contracts.ts:429"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "contracts.read": {
+      "application_reference_count": 2,
+      "application_references": [
+        "app/(authenticated)/contractors/[id]/page.tsx:31",
+        "app/(authenticated)/lease-agreements/page.tsx:9"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "independent_auditor",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "dashboard.executive.read": {
+      "application_reference_count": 11,
+      "application_references": [
+        "app/(authenticated)/layout.tsx:98",
+        "app/(authenticated)/dashboard/page.tsx:34",
+        "app/(authenticated)/intelligence/page.tsx:27",
+        "app/(authenticated)/intelligence/compliance/page.tsx:15",
+        "app/(authenticated)/intelligence/dispatch/page.tsx:9",
+        "app/(authenticated)/intelligence/fuel/page.tsx:9",
+        "app/(authenticated)/intelligence/maintenance/page.tsx:9",
+        "app/(authenticated)/intelligence/profitability/page.tsx:33",
+        "app/(authenticated)/intelligence/reconciliation/page.tsx:14",
+        "app/(authenticated)/intelligence/safety/page.tsx:9",
+        "app/(authenticated)/uat/page.tsx:13"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "decisions.legal_resolve": {
+      "application_reference_count": 1,
+      "application_references": [
+        "lib/actions/decisions.ts:25"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "decisions.manage": {
+      "application_reference_count": 2,
+      "application_references": [
+        "app/(authenticated)/administration/decisions/page.tsx:9",
+        "lib/actions/decisions.ts:16"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "dispute.create_self": {
+      "application_reference_count": 1,
+      "application_references": [
+        "lib/actions/lifecycle.ts:484"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "contractor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "dispute.manage": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "dispute.read": {
+      "application_reference_count": 3,
+      "application_references": [
+        "app/(authenticated)/contractors/page.tsx:28",
+        "app/(authenticated)/contractors/[id]/page.tsx:33",
+        "app/(authenticated)/disputes/page.tsx:8"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "documents.download": {
+      "application_reference_count": 7,
+      "application_references": [
+        "app/(authenticated)/legal-documents/page.tsx:38",
+        "app/(authenticated)/legal-documents/page.tsx:49",
+        "app/(authenticated)/legal-documents/page.tsx:59",
+        "app/api/legal-documents/package-zip/route.ts:11",
+        "app/api/legal-documents/version/[versionId]/docx/route.ts:9",
+        "app/api/legal-documents/version/[versionId]/pdf/route.ts:9",
+        "lib/documents/access.ts:52"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "contractor",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "documents.read": {
+      "application_reference_count": 4,
+      "application_references": [
+        "app/(authenticated)/contractors/[id]/page.tsx:32",
+        "app/(authenticated)/legal-documents/page.tsx:11",
+        "app/(authenticated)/legal-documents/[templateId]/page.tsx:17",
+        "app/api/legal-documents/template/[templateId]/redline/route.ts:12"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "compliance",
+        "contractor",
+        "equipment_management",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "documents.write": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "equipment.assign": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "equipment_management"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "equipment.maintenance.write": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "maintenance_personnel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "equipment.read": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/equipment/page.tsx:13"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "independent_auditor",
+        "maintenance_personnel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "equipment.write": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "equipment_management"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "escrow.approve_disbursement": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/escrow-reserves/page.tsx:148"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "escrow.post_draft": {
+      "application_reference_count": 3,
+      "application_references": [
+        "app/(authenticated)/escrow-reserves/page.tsx:88",
+        "app/(authenticated)/escrow-reserves/page.tsx:115",
+        "app/(authenticated)/escrow-reserves/page.tsx:153"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "escrow.read": {
+      "application_reference_count": 2,
+      "application_references": [
+        "app/(authenticated)/contractors/[id]/page.tsx:28",
+        "app/(authenticated)/escrow-reserves/page.tsx:16"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "contractor",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "escrow.reconcile": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/escrow-reserves/page.tsx:129"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "escrow.verify_interest": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/escrow-reserves/page.tsx:104"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "finance.profitability.read": {
+      "application_reference_count": 2,
+      "application_references": [
+        "app/(authenticated)/profitability/page.tsx:19",
+        "app/api/finance/profitability-pdf/route.ts:11"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0079_readonly_financial_auditor.sql"
+      ],
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "finance.scenario.approve": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0077_financial_scenario_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "finance.scenario.archive": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0077_financial_scenario_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "finance.scenario.create": {
+      "application_reference_count": 1,
+      "application_references": [
+        "lib/actions/financial-scenarios.ts:10"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0077_financial_scenario_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "finance.scenario.delete": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0077_financial_scenario_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner"
+      ],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "finance.scenario.update": {
+      "application_reference_count": 1,
+      "application_references": [
+        "lib/finance/scenario-store.ts:30"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0077_financial_scenario_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "financial.approval.approve": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/settlements/page.tsx:147"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0205_current_financial_hold_approval.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "financial.approval.prepare": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/settlements/page.tsx:147"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0205_current_financial_hold_approval.sql"
+      ],
+      "migration_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "financial.approval.review": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/settlements/page.tsx:147"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0205_current_financial_hold_approval.sql"
+      ],
+      "migration_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "governance.manage": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "governance.read": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/contractors/[id]/page.tsx:35"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "integrations.manage": {
+      "application_reference_count": 2,
+      "application_references": [
+        "app/(authenticated)/integrations/page.tsx:8",
+        "app/(authenticated)/legal-documents/[templateId]/page.tsx:75"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "system_administrator"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "launch_gate.approve_business": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "launch_gate.approve_financial": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "launch_gate.approve_legal": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "launch_gate.approve_technical": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "system_administrator"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "launch_gate.read": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/compliance/page.tsx:21"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "compliance",
+        "equipment_management",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor",
+        "legal_counsel",
+        "system_administrator"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "ledger.approve": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "ledger.post": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "ledger.prepare": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "legal.evidence.read": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/api/legal-workflows/[report]/[format]/route.ts:17"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "independent_auditor",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "legal.signature.manage": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/legal-workflows/[workflowId]/page.tsx:33"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "legal.workflow.manage": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/legal-workflows/[workflowId]/page.tsx:32"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "legal.workflow.read": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/contractors/[id]/page.tsx:36"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "independent_auditor",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "legal.workflow.read_self": {
+      "application_reference_count": 6,
+      "application_references": [
+        "app/portal/agreements/page.tsx:28",
+        "app/portal/agreements/sign/[sessionId]/page.tsx:17",
+        "lib/actions/legal-workflow.ts:70",
+        "lib/actions/legal-workflow.ts:278",
+        "lib/actions/legal-workflow.ts:300",
+        "lib/actions/legal-workflow.ts:399"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "contractor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "litigation_hold.manage": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "legal_counsel"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "operations.kpi.manage": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "operations.kpi.read": {
+      "application_reference_count": 3,
+      "application_references": [
+        "app/(authenticated)/dashboard/page.tsx:36",
+        "app/(authenticated)/operating-kpis/page.tsx:22",
+        "app/(authenticated)/operations/page.tsx:11"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "performance.analytics.read": {
+      "application_reference_count": 4,
+      "application_references": [
+        "app/(authenticated)/performance/analytics/page.tsx:25",
+        "app/api/reports/performance.csv/route.ts:10",
+        "app/api/reports/performance.pdf/route.ts:9",
+        "app/api/reports/performance.xlsx/route.ts:10"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0104_performance_alerting.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "performance.coach": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx:17"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0102_performance_ui_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "performance.dispute.review": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx:18"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0102_performance_ui_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "performance.manage": {
+      "application_reference_count": 5,
+      "application_references": [
+        "app/(authenticated)/performance/analytics/page.tsx:26",
+        "app/(authenticated)/performance/operations/page.tsx:25",
+        "app/(authenticated)/performance/policy/page.tsx:31",
+        "lib/actions/performance-analytics.ts:14",
+        "lib/actions/performance-analytics.ts:40"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0102_performance_ui_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "performance.read": {
+      "application_reference_count": 4,
+      "application_references": [
+        "app/(authenticated)/performance/page.tsx:95",
+        "app/(authenticated)/performance/design-system/page.tsx:14",
+        "app/(authenticated)/performance/operations/page.tsx:24",
+        "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx:16"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0102_performance_ui_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "performance.read_self": {
+      "application_reference_count": 3,
+      "application_references": [
+        "app/api/portal/performance-report.pdf/route.ts:9",
+        "app/portal/performance/page.tsx:15",
+        "lib/actions/performance.ts:96"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0102_performance_ui_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "contractor"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "contractor"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "performance.screening.review": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/performance/screening/page.tsx:9"
+      ],
+      "migration_defined": true,
+      "migration_definition_files": [
+        "db/migrations/0103_performance_screening_permissions.sql"
+      ],
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "status": "migration_defined_and_granted"
+    },
+    "purchase.manage": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "purchase.read": {
+      "application_reference_count": 3,
+      "application_references": [
+        "app/(authenticated)/contractors/[id]/page.tsx:29",
+        "app/(authenticated)/equipment-financing/page.tsx:18",
+        "app/(authenticated)/ownership-progress/page.tsx:11"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "contractor",
+        "equipment_management",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "reports.export_scoped": {
+      "application_reference_count": 9,
+      "application_references": [
+        "app/(authenticated)/performance/analytics/page.tsx:27",
+        "app/api/audit/export/route.ts:19",
+        "app/api/finance/general-ledger.csv/route.ts:9",
+        "app/api/finance/profitability-pdf/route.ts:12",
+        "app/api/legal-workflows/[report]/[format]/route.ts:18",
+        "app/api/reports/ancillary/route.ts:13",
+        "app/api/reports/performance.csv/route.ts:11",
+        "app/api/reports/performance.pdf/route.ts:10",
+        "app/api/reports/performance.xlsx/route.ts:11"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "risk.manage": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "settlement.approve": {
+      "application_reference_count": 3,
+      "application_references": [
+        "app/(authenticated)/settlements/page.tsx:86",
+        "app/(authenticated)/settlements/page.tsx:192",
+        "app/(authenticated)/settlements/page.tsx:196"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "settlement.correct": {
+      "application_reference_count": 2,
+      "application_references": [
+        "app/(authenticated)/settlements/page.tsx:88",
+        "app/(authenticated)/settlements/page.tsx:89"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "settlement.draft": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/settlements/page.tsx:112"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "settlement.import": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/settlements/page.tsx:97"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "settlement.post": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/settlements/page.tsx:87"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "settlement.read": {
+      "application_reference_count": 5,
+      "application_references": [
+        "app/(authenticated)/contractors/[id]/page.tsx:27",
+        "app/(authenticated)/settlements/page.tsx:16",
+        "app/(authenticated)/settlements/[id]/page.tsx:9",
+        "app/portal/settlements/[id]/page.tsx:9",
+        "app/portal/statement.csv/route.ts:8"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "accounting",
+        "company_owner",
+        "contractor",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "title.manage": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "equipment_management"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "title.read": {
+      "application_reference_count": 0,
+      "application_references": [],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "equipment_management",
+        "executive_management"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "users.assign_privileged": {
+      "application_reference_count": 2,
+      "application_references": [
+        "app/(authenticated)/administration/page.tsx:33",
+        "lib/actions/admin-users.ts:22"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    },
+    "users.manage": {
+      "application_reference_count": 1,
+      "application_references": [
+        "app/(authenticated)/administration/page.tsx:31"
+      ],
+      "migration_defined": false,
+      "migration_definition_files": [],
+      "migration_granted_roles": [],
+      "seed_granted_roles": [
+        "company_owner",
+        "system_administrator"
+      ],
+      "status": "seed_only_no_migration_registry_entry"
+    }
+  },
+  "scope": "union of seed-declared permissions, seed role-granted permissions, and statically extracted app/lib permission references",
+  "seed_declared_permission_count": 89,
+  "seed_role_grant_permission_count": 90,
+  "status_counts": {
+    "migration_defined_and_granted": 24,
+    "migration_defined_no_migration_grant": 0,
+    "no_seed_or_migration_registry_entry": 0,
+    "seed_only_no_migration_registry_entry": 66
+  }
+}

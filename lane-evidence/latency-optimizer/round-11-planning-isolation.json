@@ -1,0 +1,97 @@
+{
+  "capturedAt": "2026-12-27T08:12:46.368Z",
+  "planningCostIsolation": {
+    "methodology": "three-way decomposition per query per role. explain_only: EXPLAIN without ANALYZE times parse+rewrite+plan with zero execution. simple_protocol: unnamed-statement execution (server plans every execution). prepared_execute: named statement primed 6x per session before measurement (plan cached; EXECUTE-only cost). contractor role inside transaction-local RLS GUCs byte-identical to lib/db.ts; superuser control rolbypassrls. 20 measured iterations after 3 warmup, all treatments interleaved per iteration. caveat: prepared statements inside rolled-back transactions survive session-wide because pg caches plans per-session not per-transaction — verified consistent behavior across iterations.",
+    "iterations": 20,
+    "results": {
+      "detail_lines_indexed": {
+        "explain_only": {
+          "rls": {
+            "n": 20,
+            "p50ms": 1.918,
+            "p95ms": 2.212,
+            "meanMs": 1.901
+          },
+          "bypass": {
+            "n": 20,
+            "p50ms": 1.024,
+            "p95ms": 1.184,
+            "meanMs": 1.009
+          }
+        },
+        "simple_protocol_execute": {
+          "rls": {
+            "n": 20,
+            "p50ms": 8.7,
+            "p95ms": 9.398,
+            "meanMs": 8.468
+          },
+          "bypass": {
+            "n": 20,
+            "p50ms": 1.017,
+            "p95ms": 1.224,
+            "meanMs": 1.04
+          }
+        },
+        "prepared_execute": {
+          "rls": {
+            "n": 20,
+            "p50ms": 7.979,
+            "p95ms": 9.864,
+            "meanMs": 8.123
+          },
+          "bypass": {
+            "n": 20,
+            "p50ms": 0.666,
+            "p95ms": 0.875,
+            "meanMs": 0.683
+          }
+        }
+      },
+      "list_statements_indexed": {
+        "explain_only": {
+          "rls": {
+            "n": 20,
+            "p50ms": 1.134,
+            "p95ms": 1.377,
+            "meanMs": 1.118
+          },
+          "bypass": {
+            "n": 20,
+            "p50ms": 1.051,
+            "p95ms": 1.299,
+            "meanMs": 1.062
+          }
+        },
+        "simple_protocol_execute": {
+          "rls": {
+            "n": 20,
+            "p50ms": 4.955,
+            "p95ms": 5.807,
+            "meanMs": 4.719
+          },
+          "bypass": {
+            "n": 20,
+            "p50ms": 1.003,
+            "p95ms": 1.383,
+            "meanMs": 1.049
+          }
+        },
+        "prepared_execute": {
+          "rls": {
+            "n": 20,
+            "p50ms": 4.382,
+            "p95ms": 5.524,
+            "meanMs": 4.564
+          },
+          "bypass": {
+            "n": 20,
+            "p50ms": 0.594,
+            "p95ms": 0.821,
+            "meanMs": 0.592
+          }
+        }
+      }
+    }
+  }
+}
