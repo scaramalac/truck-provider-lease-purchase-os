@@ -104,6 +104,43 @@ def revoked_credentials_invariant():
     """V5-F12 control atoms: execution forbidden on changed payload/revoked credentials; zero billable."""
     return dict(execution_permitted=False, billable_actions=0)
 
+
+def effective_dated_split():
+    """v4 item 10 invariant encoding: old completed load retains old rate; new load uses new signed
+    version; duplicate imports yield no duplicate income; corrections are reversals with lineage,
+    never backdated edits. Encoded as relational invariants the implementation must satisfy."""
+    return dict(
+        rate_resolution='by_completion_date_vs_effective_date',
+        duplicate_import_income_multiplier=1,   # importing twice must yield 1x income, never 2x
+        correction_form='reversal_with_lineage',
+        backdated_edit_permitted=False,
+        duplicate_deduction_permitted=False)
+
+def lp_escrow_reserve_invariant():
+    """v4 item 11: LP escrow/reserve is restricted LIABILITY — never profit, never equipment capital.
+    No unapproved payment/activation. Employee earned pay never withheld through LP reserve rules."""
+    return dict(
+        accounting_classification='restricted_liability',
+        profit_recognition_permitted=False,
+        equipment_capital_permitted=False,
+        unapproved_disbursement_permitted=False,
+        earned_pay_withholding_permitted=False)
+
+def cross_engine_consistency_invariant():
+    """v4 item 12: all engine outputs match canonical metric service across exports/dashboard/AI;
+    actual vs modeled vs observed vs attributable clearly distinguished; unverified opportunity
+    never labeled realized."""
+    return dict(
+        single_source_of_truth='canonical_metric_service',
+        divergence_tolerance=0,
+        epistemic_labels_required=['actual', 'modeled', 'observed', 'attributable'],
+        unverified_labeled_realized_permitted=False)
+
+def lp_regression_rates_invariant():
+    """v4 item 1: LP program rates 77/70 are the correct texture; 85/90 belong to the managed-OO
+    verification anchors — substituting managed-OO anchors into LP verification is a named mutant."""
+    return dict(lp_program_rates=[77, 70], forbidden_substitution=[85, 90])
+
 EXPECTED = {
   'F11': dict(owner_gross=F(8750), carrier_retention=F(1250), carrier_contribution=F(750), contractor_residual=F(6000)),
   'F09': dict(gross_wages=F(3000), labor_cost=F(3450), modeled_profit=F(2050)),
@@ -138,6 +175,12 @@ def self_check():
     assert f07['net_contribution'] == F(700) and f07['distinct_benefit'] == 1, f07
     assert provider_timeout_invariant()['blind_retry'] is False
     assert revoked_credentials_invariant()['execution_permitted'] is False
+    # v4 invariant planes
+    assert effective_dated_split()['duplicate_import_income_multiplier'] == 1
+    assert lp_escrow_reserve_invariant()['profit_recognition_permitted'] is False
+    assert lp_escrow_reserve_invariant()['earned_pay_withholding_permitted'] is False
+    assert cross_engine_consistency_invariant()['divergence_tolerance'] == 0
+    assert lp_regression_rates_invariant()['lp_program_rates'] == [77, 70]
     return 'SELF-CHECK PASS — all doctrine cases reproduce at exact rational arithmetic'
 
 if __name__ == '__main__':
