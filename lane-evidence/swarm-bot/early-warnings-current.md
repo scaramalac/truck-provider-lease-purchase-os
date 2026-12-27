@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-27T11:46:04.653Z)
+# SWARM BOT early warnings — current (2026-12-27T11:51:01.366Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-27T11:24:49.000Z |
-| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-27T11:23:28.000Z |
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-27T11:24:02.000Z |
-| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-27T11:24:22.000Z |
-| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-27T11:22:07.000Z |
-| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T11:23:40.000Z |
-| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-27T11:23:55.000Z |
+| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-27T11:30:40.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-27T11:30:55.000Z |
+| warning | cto | idle | 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T11:23:40.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-27T11:30:29.000Z |
 
 ## Freeze-window warnings
 - **critical** 54edf54 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #197 from scaramalac/devin/r12-pe4-enforcement-errors
