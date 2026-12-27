@@ -33,7 +33,7 @@ async function signInOwner(page: Page) {
   await page.locator('input[name="password"]').fill(password);
   await page.locator('input[name="otp"]').fill(generateTotpCode(ownerTotpSecret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.waitForURL(/dashboard/);
+  await page.waitForURL(/\/(dashboard|contractors|equipment|lease-agreements|ownership-progress|profitability|settlements|escrow-reserves|operating-kpis|compliance|disputes|legal-documents|reports|integrations|administration|portal)(\?|$)/);
 }
 
 // AP-W1 ratified enumeration: contracts.draft and contracts.generate are legal_counsel-plane
@@ -64,7 +64,7 @@ async function signInCounsel(page: Page, email: string, secret: string) {
   await page.locator('input[name="password"]').fill(passwordValue);
   await page.locator('input[name="otp"]').fill(generateTotpCode(secret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.waitForURL(/dashboard/);
+  await page.waitForURL(/\/(dashboard|contractors|equipment|lease-agreements|ownership-progress|profitability|settlements|escrow-reserves|operating-kpis|compliance|disputes|legal-documents|reports|integrations|administration|portal)(\?|$)/);
 }
 
 test('owner can search, preview, download, assemble, and inspect legal decision register', async ({ page }) => {

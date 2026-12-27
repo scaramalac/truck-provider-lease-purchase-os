@@ -43,7 +43,7 @@ async function signIn(page: Page, email: string) {
   await page.locator('input[name="password"]').fill(password());
   await page.locator('input[name="otp"]').fill(generateTotpCode(secret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.waitForURL(/dashboard/);
+  await page.waitForURL(/\/(dashboard|contractors|equipment|lease-agreements|ownership-progress|profitability|settlements|escrow-reserves|operating-kpis|compliance|disputes|legal-documents|reports|integrations|administration|portal)(\?|$)/);
 }
 
 async function signInContractor(page: Page, email: string) {
