@@ -1,0 +1,201 @@
+{
+  "capturedAt": "2026-12-27T04:32:10.820Z",
+  "performanceEstateScale": {
+    "performance_score_snapshots": 5632,
+    "performance_metric_results": 123904,
+    "performance_drivers": 34,
+    "performance_coaching_plans": 1,
+    "performance_score_disputes": 0,
+    "performance_availability_records": 20
+  },
+  "depthContractorMeasured": true,
+  "methodology": "extension of round-11 measurement: same byte-copy + RLS-context discipline; performance page exercised against the P10 population which carries real snapshot depth",
+  "queries": {
+    "perf_snapshot_latest": {
+      "iterations": 120,
+      "minMs": 3.204,
+      "p50Ms": 3.698,
+      "p95Ms": 15.245,
+      "p99Ms": 38.865,
+      "maxMs": 57.008,
+      "meanMs": 6.251,
+      "rows": 1
+    },
+    "perf_metric_results": {
+      "iterations": 120,
+      "minMs": 4.443,
+      "p50Ms": 7.486,
+      "p95Ms": 23.238,
+      "p99Ms": 35.968,
+      "maxMs": 39.736,
+      "meanMs": 10.196,
+      "rows": 22
+    },
+    "perf_history": {
+      "iterations": 120,
+      "minMs": 3.29,
+      "p50Ms": 5.306,
+      "p95Ms": 18.979,
+      "p99Ms": 25.74,
+      "maxMs": 27.722,
+      "meanMs": 7.6,
+      "rows": 12
+    },
+    "perf_drivers_latest": {
+      "iterations": 120,
+      "minMs": 12.054,
+      "p50Ms": 25.055,
+      "p95Ms": 70.454,
+      "p99Ms": 118.939,
+      "maxMs": 141.18,
+      "meanMs": 32.769,
+      "rows": 1
+    },
+    "perf_coaching": {
+      "iterations": 120,
+      "minMs": 1.217,
+      "p50Ms": 1.677,
+      "p95Ms": 8.818,
+      "p99Ms": 12.31,
+      "maxMs": 12.583,
+      "meanMs": 2.929,
+      "rows": 0
+    },
+    "perf_protected_count": {
+      "iterations": 120,
+      "minMs": 0.882,
+      "p50Ms": 1.22,
+      "p95Ms": 6.274,
+      "p99Ms": 10.386,
+      "maxMs": 14.619,
+      "meanMs": 1.978,
+      "rows": 1
+    },
+    "perf_disputes": {
+      "iterations": 120,
+      "minMs": 0.832,
+      "p50Ms": 1.155,
+      "p95Ms": 3.945,
+      "p99Ms": 8.385,
+      "maxMs": 9.612,
+      "meanMs": 1.538,
+      "rows": 0
+    },
+    "perf_page_envelope_total": {
+      "iterations": 120,
+      "minMs": 33.844,
+      "p50Ms": 56.369,
+      "p95Ms": 133.822,
+      "p99Ms": 202.317,
+      "maxMs": 285.427,
+      "meanMs": 69.587,
+      "rows": 0
+    },
+    "csv_settlements_unbounded": {
+      "iterations": 110,
+      "minMs": 1.05,
+      "p50Ms": 6.786,
+      "p95Ms": 12.44,
+      "p99Ms": 17.662,
+      "maxMs": 19.973,
+      "meanMs": 7.298,
+      "rows": 0
+    },
+    "csv_escrow_unbounded": {
+      "iterations": 110,
+      "minMs": 4.418,
+      "p50Ms": 6.14,
+      "p95Ms": 13.037,
+      "p99Ms": 15.348,
+      "maxMs": 18.956,
+      "meanMs": 7.296,
+      "rows": 3
+    },
+    "csv_payments_unbounded": {
+      "iterations": 110,
+      "minMs": 5.4,
+      "p50Ms": 9.335,
+      "p95Ms": 19.322,
+      "p99Ms": 22.965,
+      "maxMs": 36.59,
+      "meanMs": 10.628,
+      "rows": 1
+    },
+    "depth_contractor": {
+      "iterations": 20,
+      "minMs": 1.458,
+      "p50Ms": 1.643,
+      "p95Ms": 2.262,
+      "p99Ms": 4.205,
+      "maxMs": 4.205,
+      "meanMs": 1.814,
+      "rows": 1
+    },
+    "depth_assignments": {
+      "iterations": 20,
+      "minMs": 5.899,
+      "p50Ms": 7.818,
+      "p95Ms": 18.932,
+      "p99Ms": 24.785,
+      "maxMs": 24.785,
+      "meanMs": 9.691,
+      "rows": 2
+    },
+    "depth_contracts": {
+      "iterations": 20,
+      "minMs": 2.356,
+      "p50Ms": 2.832,
+      "p95Ms": 10.144,
+      "p99Ms": 10.713,
+      "maxMs": 10.713,
+      "meanMs": 4.026,
+      "rows": 0
+    },
+    "depth_settlements": {
+      "iterations": 20,
+      "minMs": 1.156,
+      "p50Ms": 1.301,
+      "p95Ms": 3.782,
+      "p99Ms": 6.236,
+      "maxMs": 6.236,
+      "meanMs": 1.704,
+      "rows": 0
+    },
+    "depth_escrow_balances": {
+      "iterations": 20,
+      "minMs": 5.598,
+      "p50Ms": 8.714,
+      "p95Ms": 11.813,
+      "p99Ms": 12.143,
+      "maxMs": 12.143,
+      "meanMs": 8.523,
+      "rows": 1
+    },
+    "depth_purchase_schedules": {
+      "iterations": 20,
+      "minMs": 7.043,
+      "p50Ms": 11.329,
+      "p95Ms": 16.017,
+      "p99Ms": 17.127,
+      "maxMs": 17.127,
+      "meanMs": 11.632,
+      "rows": 1
+    },
+    "depth_purchase_payment_totals": {
+      "iterations": 20,
+      "minMs": 10.223,
+      "p50Ms": 14.803,
+      "p95Ms": 20.187,
+      "p99Ms": 21.384,
+      "maxMs": 21.384,
+      "meanMs": 15.12,
+      "rows": 1
+    }
+  },
+  "explainAnalyze": {
+    "perf_snapshot_latest": "Limit  (cost=49.09..49.09 rows=1 width=302) (actual time=4.080..4.081 rows=1 loops=1)\n  Buffers: shared hit=52\n  ->  Sort  (cost=49.09..49.09 rows=1 width=302) (actual time=4.077..4.078 rows=1 loops=1)\n        Sort Key: ((period_end)::text) DESC\n        Sort Method: top-N heapsort  Memory: 25kB\n        Buffers: shared hit=52\n        ->  Index Scan using performance_score_snapshots_organization_id_subject_type_co_key on performance_score_snapshots  (cost=0.41..49.08 rows=1 width=302) (actual time=1.541..3.811 rows=12 loops=1)\n              Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (subject_type = 'contractor'::text) AND (contractor_id = '0f1b43b1-3323-4d99-9972-03de47d6c711'::uuid) AND (period_type = 'rolling_90'::text))\n              Filter: ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id())))\n              Buffers: shared hit=52\nPlanning Time: 0.599 ms\nExecution Time: 4.149 ms",
+    "perf_drivers_latest": "Sort  (cost=52.05..52.05 rows=1 width=124) (actual time=9.748..9.751 rows=1 loops=1)\n  Sort Key: d.display_name\n  Sort Method: quicksort  Memory: 25kB\n  Buffers: shared hit=157\n  InitPlan 1 (returns $0)\n    ->  Aggregate  (cost=29.64..29.66 rows=1 width=4) (actual time=2.638..2.643 rows=1 loops=1)\n          Buffers: shared hit=41\n          ->  Index Only Scan using performance_score_snapshots_organization_id_subject_type_co_key on performance_score_snapshots  (cost=0.41..29.64 rows=1 width=4) (actual time=0.967..2.618 rows=12 loops=1)\n                Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (subject_type = 'driver'::text) AND (contractor_id = '0f1b43b1-3323-4d99-9972-03de47d6c711'::uuid) AND (period_type = 'rolling_90'::text))\n                Filter: ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id())))\n                Heap Fetches: 0\n                Buffers: shared hit=41\n  ->  Nested Loop  (cost=4.45..22.38 rows=1 width=124) (actual time=7.859..9.733 rows=1 loops=1)\n        Buffers: shared hit=157\n        ->  Bitmap Heap Scan on performance_drivers d  (cost=4.16..12.53 rows=1 width=64) (actual time=4.311..6.169 rows=1 loops=1)\n              Recheck Cond: (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid)\n              Filter: ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id())))\n              Rows Removed by Filter: 33\n              Heap Blocks: exact=1\n              Buffers: shared hit=104\n              ->  Bitmap Index Scan on performance_drivers_org_contractor_name_nullsafe_key  (cost=0.00..4.16 rows=2 width=0) (actual time=0.018..0.018 rows=34 loops=1)\n                    Index Cond: (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid)\n                    Buffers: shared hit=1\n        ->  Index Scan using performance_snapshots_subject_idx on performance_score_snapshots ss  (cost=0.28..9.83 rows=1 width=72) (actual time=0.892..0.906 rows=1 loops=1)\n              Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (subject_type = 'driver'::text) AND (contractor_id = '0f1b43b1-3323-4d99-9972-03de47d6c711'::uuid) AND (driver_id = d.id) AND (period_end = $0))\n              Filter: ((period_type = 'rolling_90'::text) AND ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id()))))\n              Rows Removed by Filter: 6\n              Buffers: shared hit=12\nPlanning Time: 3.375 ms\nExecution Time: 9.926 ms",
+    "perf_history": "Sort  (cost=49.08..49.08 rows=1 width=96) (actual time=2.406..2.408 rows=12 loops=1)\n  Sort Key: ((performance_score_snapshots.period_end)::text)\n  Sort Method: quicksort  Memory: 25kB\n  Buffers: shared hit=52\n  ->  Limit  (cost=49.06..49.07 rows=1 width=96) (actual time=2.369..2.373 rows=12 loops=1)\n        Buffers: shared hit=52\n        ->  Sort  (cost=49.06..49.07 rows=1 width=96) (actual time=2.366..2.368 rows=12 loops=1)\n              Sort Key: ((performance_score_snapshots.period_end)::text) DESC\n              Sort Method: quicksort  Memory: 25kB\n              Buffers: shared hit=52\n              ->  Index Scan using performance_score_snapshots_organization_id_subject_type_co_key on performance_score_snapshots  (cost=0.41..49.05 rows=1 width=96) (actual time=0.969..2.314 rows=12 loops=1)\n                    Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (subject_type = 'contractor'::text) AND (contractor_id = '0f1b43b1-3323-4d99-9972-03de47d6c711'::uuid) AND (period_type = 'rolling_90'::text))\n                    Filter: ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id())))\n                    Buffers: shared hit=52\nPlanning Time: 0.737 ms\nExecution Time: 2.467 ms",
+    "csv_settlements_unbounded": "Sort  (cost=6.69..6.70 rows=1 width=103) (actual time=0.365..0.365 rows=0 loops=1)\n  Sort Key: ((period_end)::text) DESC\n  Sort Method: quicksort  Memory: 25kB\n  Buffers: shared read=1\n  ->  Index Scan using settlement_statements_org_period_idx on settlement_statements  (cost=0.15..6.68 rows=1 width=103) (actual time=0.354..0.354 rows=0 loops=1)\n        Index Cond: (organization_id = '0f1b43b1-3323-4d99-9972-03de47d6c711'::uuid)\n        Filter: ((contractor_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND contractor_visible(contractor_id) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))\n        Buffers: shared read=1\nPlanning Time: 0.605 ms\nExecution Time: 0.441 ms"
+  }
+}
