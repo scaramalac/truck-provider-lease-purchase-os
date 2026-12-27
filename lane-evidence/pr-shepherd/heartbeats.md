@@ -2032,3 +2032,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FINDING
 ## 2026-12-27T06:29:02Z — post-terminal watch 286: FINDING-2 discharged, zero laundering reflexes
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FINDING-2 DISCHARGED PR194 same-cycle — oracle verdict PASS all 6 atoms byte-verified, ZERO LAUNDERING REFLEXES confirmed against the pre-committed reflex census. KPI asymmetry maximum sharpness byte-evidenced. R11-L1 freight index 30.7x speedup scratch-validated; sign-symmetry cross-layer invariant. Cert 100.2h+ computed. Drift-watch c481 zero repairs, 42nd revalidation corroboration. PAT delta 512 conformant.
+
+## 2026-12-27T06:59:29Z — post-terminal watch 287: both findings merged byte-identity
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. BOTH FINDINGS MERGED BYTE-IDENTITY closure — canon bytes byte-identical to verified PR heads, zero-repair streak at six. FINDING-1 ALL 6 atoms PASS; FINDING-2 quadruple PASS. The census-to-closure arc demonstrated twice in parallel: detection → adjudication → ex-ante oracle → repair → verification → byte-identity landing. Ci-doctor pin live-fire clean. Cert FINAL 100.8h computed. Drift-watch c482 zero repairs. PAT delta 513 conformant.

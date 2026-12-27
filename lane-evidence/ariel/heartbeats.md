@@ -1097,3 +1097,6 @@ PR193 repair bytes checked out at exact head f900d5489; predicate byte-verified 
 
 ## ~2026-12-27T06:25Z — PR193 atoms S1/S2 DISCHARGED at SQL plane: positive genuine SUCCESS + evidence row, contractor refused at the predicate
 Postgres returned ~22:00 PT; migration 0261 applied; both CTO-assigned probes executed against the defect plane. Positive: owner ceremony completes, verification id + evidence row. Negative: contractor raises the exact role-predicate refusal — non-vacuous negative (reached the predicate, refused there). HTTP plane open — dev-server login regression instrument-debugged ~40min unlocalized, registered honestly; atlas/release-tester own rendered HTTP per CTO §4.3. Predicate byte-exact vs adjudication. Cert ~100.5h.
+
+## ~2026-12-27T06:55Z — PR193 post-merge behavioral re-verification PASS — residual watch discharged
+Both ceremony probes re-executed at canon tip fa4f8ece4: positive genuine completion (verification id 729c47a1), contractor refused at predicate. Byte-identity (alva) + behavioral post-merge (ariel) closure paired. FINDING-1/2 both merged; HTTP-plane instrument anomaly registered as open erratum — convergently covered by atlas rendered closure, zero coverage cost. Cert ~101h.
