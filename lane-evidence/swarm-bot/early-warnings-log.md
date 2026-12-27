@@ -1419,3 +1419,10 @@
 - WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-27T04:19:29.000Z; assignment: Merge-train regression watch
 - WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T04:20:44.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-27T04:18:47.000Z; assignment: unknown
+
+## 2026-12-27T04:46:17.044Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-27T04:25:28.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- INFO: `qa-engineer` entered idle (was active), age 25m, last activity 2026-12-27T04:21:17.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
