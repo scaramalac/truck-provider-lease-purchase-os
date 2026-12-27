@@ -24,6 +24,24 @@ describe('ownership and lifecycle calculations', () => {
     expect(rows.reduce((sum, row) => sum + row.scheduledAmountCents, 0)).toBe(5_200_000);
   });
 
+  it('distributes the financing-charge remainder to the earliest installments — direction pin (mutant-probe target: back-loaded flip)', () => {
+    // 200,000 / 52 = 3846 remainder 8: the integer partition is base 3846 with 8 remainder cents.
+    // Direction doctrine: the module's ratified allocationMethod is actuarial — financing income
+    // accrues weekly on outstanding (declining) principal, so the income concentration is
+    // earliest-heavy by construction. Distributing remainder cents to the earliest installments
+    // is the actuarially-coherent direction; a back-loaded flip inverts the income-concentration
+    // shape the allocation doctrine describes. Canonical-program severity note: canonical
+    // schedules carry zero financing charge (remainder zero — regime inert); this regime lives
+    // in the counsel-gated modeling surface.
+    const rows = allocateLevelPayment(schedule);
+    const base = Math.floor(200_000 / 52);
+    const remainder = 200_000 - base * 52;
+    expect(remainder).toBe(8);
+    rows.forEach((row, index) => {
+      expect(row.financingChargeCents).toBe(index < remainder ? base + 1 : base);
+    });
+  });
+
   it('rejects internally inconsistent level payment schedules', () => {
     expect(() => allocateLevelPayment({ ...schedule, weeklyPaymentCents: 90_000 })).toThrow(/inconsistent/);
   });

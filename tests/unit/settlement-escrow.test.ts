@@ -85,6 +85,20 @@ describe('settlement and escrow exact calculations', () => {
     expect(year.length).toBe(365);
   });
 
+  it('rounds half up once at the final cent — exact-tie direction pin (mutant-probe target: half-down)', () => {
+    // Constructed exact tie: principal-day-cents 3650 in a non-leap year at rate 5.000000
+    // yields numerator/denominator exactly 0.5 cents before the single final rounding:
+    //   numerator = 3650 x 5,000,000 x 366 = 6,679,500,000,000
+    //   commonDenominator = 100,000,000 x 365 x 366 = 13,359,000,000,000 — ratio exactly 1/2.
+    // The ratified roundingRule ('rounded half up once at final cent calculation') resolves
+    // the tie UPWARD to 1 cent; a half-down mutant resolves it to 0. Interest accrues to the
+    // contractor, so half-up is the protective-direction resolution at exact ties.
+    const daily = calculateDailyPrincipalBalances([{ transaction_date: '2024-12-31', principal_effect_cents: 3_650 }], '2025-01-01', '2025-01-02');
+    expect(daily).toHaveLength(1);
+    const interest = calculateExactSimpleInterestCents(daily, '5.000000');
+    expect(Number(interest.interestCents)).toBe(1);
+  });
+
   it('uses transaction-effective daily closing principal', () => {
     const daily = calculateDailyPrincipalBalances([
       { transaction_date: '2026-01-01', principal_effect_cents: 100_000 },
