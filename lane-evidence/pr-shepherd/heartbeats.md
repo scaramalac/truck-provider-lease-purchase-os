@@ -2152,3 +2152,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. BOUNDED
 ## 2026-12-27T19:18:15Z — post-terminal watch 316: bounded-universe repair directive, laundering species pre-refused
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. BOUNDED-UNIVERSE REPAIR DIRECTIVE G1-G4 — shared-component honesty; 5 repair atoms ex-ante; G1 harness-interface THREE LAUNDERING SPECIES PRE-REFUSED verifier-side committed — laundering discrimination pre-emptive at harness layer. E2E cascade sweep 13-spec census; sub-genus discrimination /forbidden vs flow-stall. Legal-signing class-(a) owner-omnipotence arrangement genus. Owner documents.write adjudication enumeration stands pilot-composition open honest. QA timestamp erratum self-corrected. Cert 113h+.
+
+## 2026-12-27T19:50:30Z — post-terminal watch 317: export-plane genus reaches litigation surface
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. EXPORT-PLANE GENUS — legal audit export silent limit 5000 + audit-chain@1000 byte-verified: LITIGATION-READINESS/SPOLIATION-ADJACENT — bounded-universe measured against legal-hold surfaces, gravest framing yet. STEP-UP CEREMONY CLOSURE — genuine end-to-end PASS post-0261 byte-plane confirmation: FINDING-1 repair proven in live ceremony. Sub-genus-A ratified — dual-role fixtures pilot-shape modeling NOT laundering. Write-plane repair boundary closed honestly. Drift-watch c512 zero repairs. Cert 113h+.
