@@ -1,0 +1,433 @@
+{
+  "verdict": "FAIL",
+  "generatedAt": "2026-12-27T07:11:31.308Z",
+  "verificationBaseCommit": "06b8778450855848cbe8c77082b925132f71ea75",
+  "canonicalTipAtPublicationPreparation": "c6dffd15d2b19e2fe8ffb8ddee6bd55f3ac224cf (lane-evidence-only movement; zero product-byte diff under app/, db/, lib/, package files)",
+  "base": "http://localhost:3010",
+  "browser": "headless chromium",
+  "isolation": "read-only verification against private copied database lease_purchase_os_tp_verify at migration 0261",
+  "target": "/performance/operations transport operational evidence tables",
+  "truth": {
+    "violations": {
+      "count": 105,
+      "cap": 80,
+      "caption": "Roadside violation management"
+    },
+    "telematics": {
+      "count": 150,
+      "cap": 80,
+      "caption": "Telematics events"
+    },
+    "loads": {
+      "count": 4045,
+      "cap": 100,
+      "caption": "Load commitment workflow"
+    },
+    "compliance": {
+      "count": 1400,
+      "cap": 100,
+      "caption": "Compliance verification workflow"
+    },
+    "obligations": {
+      "count": 1440,
+      "cap": 100,
+      "caption": "Financial obligation evidence"
+    }
+  },
+  "controlTruth": {
+    "equipmentIncidents": 2,
+    "complaints": 16
+  },
+  "loadWitnesses": {
+    "top": {
+      "id": "8bca1bec-ea32-4314-85fa-bf91993b348b",
+      "external_load_reference": "SYN-P10-LOAD-1-2026-11-8",
+      "offered_at": "2026-11-27 02:53:00-08",
+      "legal_name": "Synthetic Performance Contractor 01 LLC",
+      "driver_name": "Synthetic Performance Driver 01-1",
+      "freight_rate_cents": "269737",
+      "loaded_miles": "782.00",
+      "commodity": "construction materials",
+      "response_status": "accepted",
+      "outcome_status": "completed",
+      "responsibility_type": "contractor"
+    },
+    "rank101": {
+      "id": "9ebbcd96-2782-42a5-8b56-88679738976a",
+      "external_load_reference": "SYN-P10-LOAD-7-2026-11-12",
+      "offered_at": "2026-11-19 22:09:00-08",
+      "rn": "101"
+    },
+    "expectedTopCells": [
+      "SYN-P10-LOAD-1-2026-11-8 2026-11-27 · construction materials",
+      "Synthetic Performance Contractor 01 LLC Synthetic Performance Driver 01-1",
+      "$2,697.37 · 782.00 mi",
+      "accepted",
+      "completed / contractor"
+    ],
+    "actualTopCells": [
+      "SYN-P10-LOAD-1-2026-11-8 2026-11-27 · construction materials",
+      "Synthetic Performance Contractor 01 LLC Synthetic Performance Driver 01-1",
+      "$2,697.37 · 782.00 mi",
+      "accepted",
+      "completed / contractor"
+    ]
+  },
+  "implementationCitations": {
+    "violationsLimit": "app/(authenticated)/performance/operations/page.tsx:30-36 — limit 80",
+    "telematicsLimit": "app/(authenticated)/performance/operations/page.tsx:38-42 — limit 80",
+    "loadOffersLimit": "app/(authenticated)/performance/operations/page.tsx:43-47 — limit 100",
+    "complianceLimit": "app/(authenticated)/performance/operations/page.tsx:61-65 — limit 100",
+    "financialObligationsLimit": "app/(authenticated)/performance/operations/page.tsx:66-70 — limit 100",
+    "roadsideTable": "app/(authenticated)/performance/operations/page.tsx:178-180",
+    "telematicsTable": "app/(authenticated)/performance/operations/page.tsx:182-191",
+    "loadTable": "app/(authenticated)/performance/operations/page.tsx:198-200",
+    "complianceTable": "app/(authenticated)/performance/operations/page.tsx:210-212",
+    "financialTable": "app/(authenticated)/performance/operations/page.tsx:215-223",
+    "interactiveRowsProp": "components/ui/primitives.tsx:48-67",
+    "interactiveFilterUniverse": "components/ui/interactive-table.tsx:77-100",
+    "interactiveFooterDenominator": "components/ui/interactive-table.tsx:137-140"
+  },
+  "rendered": {
+    "violations": {
+      "caption": "Roadside violation management",
+      "text": "Choose column filter All columns Inspection Driver / contractor Violation Severity Disposition / responsibility DataQs Review action Column filter text Sort column Original order Sort: Inspection Sort: Driver / contractor Sort: Violation Sort: Severity Sort: Disposition / responsibility Sort: DataQs Sort: Review action Columns Reset DATE FROM DATE THROUGH Roadside violation management INSPECTION DRIVER / CONTRACTOR VIOLATION SEVERITY DISPOSITION / RESPONSIBILITY DATAQS REVIEW ACTION SYN-P10-INSP-02-2026-11 2026-11-30 · Level Level II · IL Synthetic Performance Driver 02-1 Synthetic Performance Contractor 02 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-02-2026-11 49 CFR synthetic speeding violation · unsafe_driving serious · weight 6.0000 roadside violation / driver not filed not filed filed under review upheld corrected dismissed roadside violation traffic citation adjudicated conviction dismissed corrected Review SYN-P10-INSP-16-2026-11 2026-11-30 · Level Level II · IL Synthetic Performance Driver 16-1 Synthetic Performance Contractor 16 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-16-2026-11 49 CFR synthetic speeding violation · unsafe_driving serious · weight 6.0000 roadside violation / driver not filed not filed filed under review upheld corrected dismissed roadside violation traffic citation adjudicated conviction dismissed corrected Review SYN-P10-INSP-16-2026-10 2026-10-31 · Level Level II · IL Synthetic Performance Driver 16-1 Synthetic Performance Contractor 16 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-16-2026-10 49 CFR synthetic speeding violation · unsafe_driving serious · weight 6.0000 roadside violation / driver not filed not filed filed under review upheld corrected dismissed roadside violation traffic citation adjudicated conviction dismissed corrected Review SYN-P10-INSP-02-2026-10 2026-10-31 · Level Level II · IL Synthetic Performance Driver 02-1 Synthetic Performance Contractor 02 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-02-2026-10 49 CFR synthetic speeding violation · unsafe_driving serious · weight 6.0000 roadside violation / driver not filed not filed filed under review upheld corrected dismissed roadside violation traffic citation adjudicated conviction dismissed corrected Review SYN-P10-INSP-02-2026-09 2026-09-30 · Level Level II · IL Synthetic Performance Driver 02-1 Synthetic Performance Contractor 02 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-02-2026-09 49 CFR synthetic speeding violation · unsafe_driving serious · weight 6.0000 roadside violation / driver not filed not filed filed under review upheld corrected dismissed roadside violation traffic citation adjudicated conviction dismissed corrected Review SYN-P10-INSP-16-2026-09 2026-09-30 · Level Level II · IL Synthetic Performance Driver 16-1 Synthetic Performance Contractor 16 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-16-2026-09 49 CFR synthetic speeding violation · unsafe_driving serious · weight 6.0000 roadside violation / driver not filed not filed filed under review upheld corrected dismissed roadside violation traffic citation adjudicated conviction dismissed corrected Review SYN-P10-INSP-02-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 02-1 Synthetic Performance Contractor 02 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-02-2026-08 49 CFR synthetic speeding violation · unsafe_driving serious · weight 6.0000 roadside violation / driver not filed not filed filed under review upheld corrected dismissed roadside violation traffic citation adjudicated conviction dismissed corrected Review SYN-P10-INSP-17-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 17-1 Synthetic Performance Contractor 17 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-17-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed not filed filed under review upheld corrected dismissed roadside violation traffic citation adjudicated conviction dismissed corrected Review SYN-P10-INSP-13-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 13-1 Synthetic Performance Contractor 13 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-13-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-14-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 14-1 Synthetic Performance Contractor 14 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-14-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-15-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 15-1 Synthetic Performance Contractor 15 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-15-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-16-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 16-1 Synthetic Performance Contractor 16 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-16-2026-08 49 CFR synthetic speeding violation · unsafe_driving serious · weight 6.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-20-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 20-1 Synthetic Performance Contractor 20 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-20-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-10-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 10-1 Synthetic Performance Contractor 10 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-10-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-19-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 19-1 Synthetic Performance Contractor 19 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-19-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-11-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 11-1 Synthetic Performance Contractor 11 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-11-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-18-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 18-1 Synthetic Performance Contractor 18 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-18-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-12-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 12-1 Synthetic Performance Contractor 12 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-12-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-26-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 26-1 Synthetic Performance Contractor 26 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-26-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-30-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 30-1 Synthetic Performance Contractor 30 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-30-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-03-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 03-1 Synthetic Performance Contractor 03 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-03-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-25-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 25-1 Synthetic Performance Contractor 25 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-25-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-29-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 29-1 Synthetic Performance Contractor 29 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-29-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-05-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 05-1 Synthetic Performance Contractor 05 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-05-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered SYN-P10-INSP-24-2026-08 2026-08-31 · Level Level II · IL Synthetic Performance Driver 24-1 Synthetic Performance Contractor 24 LLC 392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-24-2026-08 49 CFR synthetic speeding violation · unsafe_driving minor · weight 1.0000 roadside violation / driver not filed No action entered 80 of 80 records · page 1 of 4 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+      "footer": "80 of 80 records",
+      "filteredRecords": 80,
+      "suppliedRecords": 80,
+      "visibleRows": 25,
+      "firstCells": [
+        "SYN-P10-INSP-02-2026-11 2026-11-30 · Level Level II · IL",
+        "Synthetic Performance Driver 02-1 Synthetic Performance Contractor 02 LLC",
+        "392.2SYN synthetic moving violation SYN-VIO-SYN-P10-INSP-02-2026-11 49 CFR synthetic speeding violation · unsafe_driving",
+        "serious · weight 6.0000",
+        "roadside violation / driver",
+        "not filed",
+        "not filed filed under review upheld corrected dismissed roadside violation traffic citation adjudicated conviction dismissed corrected Review"
+      ]
+    },
+    "telematics": {
+      "caption": "Telematics events",
+      "text": "Choose column filter All columns Occurred Event Severity Speed evidence Quality Subject Column filter text Sort column Original order Sort: Occurred Sort: Event Sort: Severity Sort: Speed evidence Sort: Quality Sort: Subject Columns Reset DATE FROM DATE THROUGH Telematics events OCCURRED EVENT SEVERITY SPEED EVIDENCE QUALITY SUBJECT 2026-11-01 07:30 speeding · synthetic-telematics serious 74.40/65.00 mph complete speed-limit confidence verified Synthetic Performance Driver 16-1 · Synthetic Performance Contractor 16 LLC 2026-11-01 07:30 speeding · synthetic-telematics serious 74.50/65.00 mph complete speed-limit confidence verified Synthetic Performance Driver 02-1 · Synthetic Performance Contractor 02 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 10-1 · Synthetic Performance Contractor 10 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 01-1 · Synthetic Performance Contractor 01 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 04-1 · Synthetic Performance Contractor 04 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 22-1 · Synthetic Performance Contractor 22 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics serious not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 16-1 · Synthetic Performance Contractor 16 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 19-1 · Synthetic Performance Contractor 19 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 28-1 · Synthetic Performance Contractor 28 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 13-1 · Synthetic Performance Contractor 13 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 07-1 · Synthetic Performance Contractor 07 LLC 2026-11-01 03:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 25-1 · Synthetic Performance Contractor 25 LLC 2026-10-01 08:30 speeding · synthetic-telematics serious 74.50/65.00 mph complete speed-limit confidence verified Synthetic Performance Driver 02-1 · Synthetic Performance Contractor 02 LLC 2026-10-01 08:30 speeding · synthetic-telematics serious 74.04/65.00 mph complete speed-limit confidence verified Synthetic Performance Driver 16-1 · Synthetic Performance Contractor 16 LLC 2026-10-01 08:30 speeding · synthetic-telematics moderate 70.10/65.00 mph complete speed-limit confidence verified Synthetic Performance Driver 01-1 · Synthetic Performance Contractor 01 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 14-1 · Synthetic Performance Contractor 14 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 29-1 · Synthetic Performance Contractor 29 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 26-1 · Synthetic Performance Contractor 26 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 23-1 · Synthetic Performance Contractor 23 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 20-1 · Synthetic Performance Contractor 20 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics serious not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 02-1 · Synthetic Performance Contractor 02 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 17-1 · Synthetic Performance Contractor 17 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 05-1 · Synthetic Performance Contractor 05 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 08-1 · Synthetic Performance Contractor 08 LLC 2026-10-01 04:20 harsh braking · synthetic-telematics minor not speed-related complete speed-limit confidence unverified Synthetic Performance Driver 11-1 · Synthetic Performance Contractor 11 LLC 80 of 80 records · page 1 of 4 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+      "footer": "80 of 80 records",
+      "filteredRecords": 80,
+      "suppliedRecords": 80,
+      "visibleRows": 25,
+      "firstCells": [
+        "2026-11-01 07:30",
+        "speeding · synthetic-telematics",
+        "serious",
+        "74.40/65.00 mph",
+        "complete speed-limit confidence verified",
+        "Synthetic Performance Driver 16-1 · Synthetic Performance Contractor 16 LLC"
+      ]
+    },
+    "loads": {
+      "caption": "Load commitment workflow",
+      "text": "Choose column filter All columns Load Contractor Economics Response Outcome / responsibility Review action Column filter text Sort column Original order Sort: Load Sort: Contractor Sort: Economics Sort: Response Sort: Outcome / responsibility Sort: Review action Columns Reset DATE FROM DATE THROUGH Load commitment workflow LOAD CONTRACTOR ECONOMICS RESPONSE OUTCOME / RESPONSIBILITY REVIEW ACTION SYN-P10-LOAD-1-2026-11-8 2026-11-27 · construction materials Synthetic Performance Contractor 01 LLC Synthetic Performance Driver 01-1 $2,697.37 · 782.00 mi accepted completed / contractor pending completed failed attributable failed not attributable cancelled excluded driver contractor truck provider equipment group gfs broker customer other unresolved not applicable Review SYN-P10-LOAD-18-2026-11-2 2026-11-27 · agricultural equipment Synthetic Performance Contractor 18 LLC Synthetic Performance Driver 18-1 $1,292.87 · 398.00 mi accepted completed / contractor pending completed failed attributable failed not attributable cancelled excluded driver contractor truck provider equipment group gfs broker customer other unresolved not applicable Review SYN-P10-LOAD-21-2026-11-4 2026-11-27 · agricultural equipment Synthetic Performance Contractor 21 LLC Synthetic Performance Driver 21-1 $1,308.66 · 421.00 mi accepted completed / contractor pending completed failed attributable failed not attributable cancelled excluded driver contractor truck provider equipment group gfs broker customer other unresolved not applicable Review SYN-P10-LOAD-19-2026-11-1 2026-11-27 · agricultural equipment Synthetic Performance Contractor 19 LLC Synthetic Performance Driver 19-1 $1,841.71 · 576.00 mi accepted completed / contractor pending completed failed attributable failed not attributable cancelled excluded driver contractor truck provider equipment group gfs broker customer other unresolved not applicable Review SYN-P10-LOAD-2-2026-11-12 2026-11-27 · machinery Synthetic Performance Contractor 02 LLC Synthetic Performance Driver 02-1 $1,479.43 · 426.00 mi accepted completed / contractor pending completed failed attributable failed not attributable cancelled excluded driver contractor truck provider equipment group gfs broker customer other unresolved not applicable Review SYN-P10-LOAD-6-2026-11-3 2026-11-27 · aluminum sheets Synthetic Performance Contractor 06 LLC Synthetic Performance Driver 06-1 $1,550.51 · 536.00 mi accepted completed / contractor pending completed failed attributable failed not attributable cancelled excluded driver contractor truck provider equipment group gfs broker customer other unresolved not applicable Review SYN-P10-LOAD-20-2026-11-9 2026-11-27 · steel coils Synthetic Performance Contractor 20 LLC Synthetic Performance Driver 20-1 $1,483.42 · 515.00 mi accepted completed / contractor pending completed failed attributable failed not attributable cancelled excluded driver contractor truck provider equipment group gfs broker customer other unresolved not applicable Review SYN-P10-LOAD-8-2026-11-9 2026-11-27 · machinery Synthetic Performance Contractor 08 LLC Synthetic Performance Driver 08-1 $2,192.67 · 784.00 mi accepted completed / contractor pending completed failed attributable failed not attributable cancelled excluded driver contractor truck provider equipment group gfs broker customer other unresolved not applicable Review SYN-P10-LOAD-7-2026-11-4 2026-11-27 · aluminum sheets Synthetic Performance Contractor 07 LLC Synthetic Performance Driver 07-1 $2,628.62 · 844.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-3-2026-11-1 2026-11-27 · agricultural equipment Synthetic Performance Contractor 03 LLC Synthetic Performance Driver 03-1 $1,197.60 · 574.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-22-2026-11-6 2026-11-27 · aluminum sheets Synthetic Performance Contractor 22 LLC Synthetic Performance Driver 22-1 $2,263.78 · 776.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-9-2026-11-3 2026-11-27 · agricultural equipment Synthetic Performance Contractor 09 LLC Synthetic Performance Driver 09-1 $1,997.35 · 644.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-15-2026-11-12 2026-11-26 · steel pipe Synthetic Performance Contractor 15 LLC Synthetic Performance Driver 15-1 $1,508.70 · 467.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-3-2026-11-11 2026-11-26 · construction materials Synthetic Performance Contractor 03 LLC Synthetic Performance Driver 03-1 $811.18 · 377.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-2-2026-11-7 2026-11-26 · construction materials Synthetic Performance Contractor 02 LLC Synthetic Performance Driver 02-1 $3,018.77 · 897.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-27-2026-11-12 2026-11-26 · machinery Synthetic Performance Contractor 27 LLC Synthetic Performance Driver 27-1 $2,313.09 · 753.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-19-2026-11-3 2026-11-26 · construction materials Synthetic Performance Contractor 19 LLC Synthetic Performance Driver 19-1 $1,899.71 · 643.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-3-2026-11-3 2026-11-26 · lumber Synthetic Performance Contractor 03 LLC Synthetic Performance Driver 03-1 $1,365.25 · 666.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-16-2026-11-1 2026-11-26 · aluminum sheets Synthetic Performance Contractor 16 LLC Synthetic Performance Driver 16-1 $1,290.88 · 403.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-23-2026-11-7 2026-11-26 · lumber Synthetic Performance Contractor 23 LLC Synthetic Performance Driver 23-1 $1,512.67 · 470.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-21-2026-11-5 2026-11-26 · agricultural equipment Synthetic Performance Contractor 21 LLC Synthetic Performance Driver 21-1 $2,111.93 · 690.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-22-2026-11-2 2026-11-26 · steel pipe Synthetic Performance Contractor 22 LLC Synthetic Performance Driver 22-1 $2,250.45 · 740.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-25-2026-11-11 2026-11-25 · agricultural equipment Synthetic Performance Contractor 25 LLC Synthetic Performance Driver 25-1 $1,243.83 · 429.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-18-2026-11-10 2026-11-25 · lumber Synthetic Performance Contractor 18 LLC Synthetic Performance Driver 18-1 $2,577.88 · 801.00 mi accepted completed / contractor No outcome note SYN-P10-LOAD-19-2026-11-12 2026-11-25 · agricultural equipment Synthetic Performance Contractor 19 LLC Synthetic Performance Driver 19-1 $1,465.00 · 514.00 mi accepted completed / contractor No outcome note 100 of 100 records · page 1 of 4 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+      "footer": "100 of 100 records",
+      "filteredRecords": 100,
+      "suppliedRecords": 100,
+      "visibleRows": 25,
+      "firstCells": [
+        "SYN-P10-LOAD-1-2026-11-8 2026-11-27 · construction materials",
+        "Synthetic Performance Contractor 01 LLC Synthetic Performance Driver 01-1",
+        "$2,697.37 · 782.00 mi",
+        "accepted",
+        "completed / contractor",
+        "pending completed failed attributable failed not attributable cancelled excluded driver contractor truck provider equipment group gfs broker customer other unresolved not applicable Review"
+      ]
+    },
+    "compliance": {
+      "caption": "Compliance verification workflow",
+      "text": "Choose column filter All columns Requirement Subject Due / complete Status Verification action Column filter text Sort column Original order Sort: Requirement Sort: Subject Sort: Due / complete Sort: Status Sort: Verification action Columns Reset DATE FROM DATE THROUGH Compliance verification workflow REQUIREMENT SUBJECT DUE / COMPLETE STATUS VERIFICATION ACTION Cargo securement verification cargo securement Synthetic Performance Contractor 20 LLC Synthetic Performance Driver 20-1 2026-11-30 / 2026-11-30 completed on time verified · available pending completed on time completed late missed exempt system outage not applicable under review unverified verified rejected corrected Verify Required load documentation shipment documentation Synthetic Performance Contractor 11 LLC Synthetic Performance Driver 11-1 2026-11-30 / 2026-11-30 completed on time verified · available pending completed on time completed late missed exempt system outage not applicable under review unverified verified rejected corrected Verify Cargo securement verification cargo securement Synthetic Performance Contractor 08 LLC Synthetic Performance Driver 08-1 2026-11-30 / 2026-11-30 completed on time verified · available pending completed on time completed late missed exempt system outage not applicable under review unverified verified rejected corrected Verify Cargo securement verification cargo securement Synthetic Performance Contractor 21 LLC Synthetic Performance Driver 21-1 2026-11-30 / 2026-11-30 completed on time verified · available pending completed on time completed late missed exempt system outage not applicable under review unverified verified rejected corrected Verify Cargo securement verification cargo securement Synthetic Performance Contractor 28 LLC Synthetic Performance Driver 28-1 2026-11-30 / 2026-11-30 completed on time verified · available pending completed on time completed late missed exempt system outage not applicable under review unverified verified rejected corrected Verify Required load documentation shipment documentation Synthetic Performance Contractor 07 LLC Synthetic Performance Driver 07-1 2026-11-30 / 2026-11-30 completed on time verified · available pending completed on time completed late missed exempt system outage not applicable under review unverified verified rejected corrected Verify Daily trailer inspection trailer inspection Synthetic Performance Contractor 30 LLC Synthetic Performance Driver 30-1 2026-11-30 / 2026-11-30 completed on time verified · available pending completed on time completed late missed exempt system outage not applicable under review unverified verified rejected corrected Verify Cargo securement verification cargo securement Synthetic Performance Contractor 03 LLC Synthetic Performance Driver 03-1 2026-11-30 / 2026-11-30 completed on time verified · available pending completed on time completed late missed exempt system outage not applicable under review unverified verified rejected corrected Verify Cargo securement verification cargo securement Synthetic Performance Contractor 09 LLC Synthetic Performance Driver 09-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 22 LLC Synthetic Performance Driver 22-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 24 LLC Synthetic Performance Driver 24-1 2026-11-30 / 2026-11-30 completed late verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 29 LLC Synthetic Performance Driver 29-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Required load documentation shipment documentation Synthetic Performance Contractor 05 LLC Synthetic Performance Driver 05-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Required load documentation shipment documentation Synthetic Performance Contractor 08 LLC Synthetic Performance Driver 08-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Daily trailer inspection trailer inspection Synthetic Performance Contractor 20 LLC Synthetic Performance Driver 20-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Daily trailer inspection trailer inspection Synthetic Performance Contractor 25 LLC Synthetic Performance Driver 25-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 02 LLC Synthetic Performance Driver 02-1 2026-11-30 / 2026-11-30 completed late verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 04 LLC Synthetic Performance Driver 04-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 07 LLC Synthetic Performance Driver 07-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 10 LLC Synthetic Performance Driver 10-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 16 LLC Synthetic Performance Driver 16-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 17 LLC Synthetic Performance Driver 17-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Daily trailer inspection trailer inspection Synthetic Performance Contractor 05 LLC Synthetic Performance Driver 05-1 2026-11-30 / 2026-11-30 completed late verified · available synthetic verified evidence Daily trailer inspection trailer inspection Synthetic Performance Contractor 22 LLC Synthetic Performance Driver 22-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence Cargo securement verification cargo securement Synthetic Performance Contractor 26 LLC Synthetic Performance Driver 26-1 2026-11-30 / 2026-11-30 completed on time verified · available synthetic verified evidence 100 of 100 records · page 1 of 4 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+      "footer": "100 of 100 records",
+      "filteredRecords": 100,
+      "suppliedRecords": 100,
+      "visibleRows": 25,
+      "firstCells": [
+        "Cargo securement verification cargo securement",
+        "Synthetic Performance Contractor 20 LLC Synthetic Performance Driver 20-1",
+        "2026-11-30 / 2026-11-30",
+        "completed on time verified · available",
+        "pending completed on time completed late missed exempt system outage not applicable under review unverified verified rejected corrected Verify"
+      ]
+    },
+    "obligations": {
+      "caption": "Financial obligation evidence",
+      "text": "Choose column filter All columns Contractor Obligation Due Amount due / paid Status Scoring treatment Column filter text Sort column Original order Sort: Contractor Sort: Obligation Sort: Due Sort: Amount due / paid Sort: Status Sort: Scoring treatment Columns Reset DATE FROM DATE THROUGH Financial obligation evidence CONTRACTOR OBLIGATION DUE AMOUNT DUE / PAID STATUS SCORING TREATMENT Synthetic Performance Contractor 28 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 23 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 20 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 29 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 30 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 18 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 14 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 11 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 10 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 06 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 17 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 25 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 16 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 26 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 12 LLC equipment installment 2026-11-28 $650.00 / $0.00 deferred approved excluded: approved synthetic deferral excluded Synthetic Performance Contractor 15 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 04 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 19 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 27 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 02 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 21 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 07 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 24 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 05 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable Synthetic Performance Contractor 01 LLC equipment installment 2026-11-28 $650.00 / $650.00 paid on time eligible when verified attributable 100 of 100 records · page 1 of 4 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+      "footer": "100 of 100 records",
+      "filteredRecords": 100,
+      "suppliedRecords": 100,
+      "visibleRows": 25,
+      "firstCells": [
+        "Synthetic Performance Contractor 28 LLC",
+        "equipment installment",
+        "2026-11-28",
+        "$650.00 / $650.00",
+        "paid on time",
+        "eligible when verified attributable"
+      ]
+    },
+    "equipment": {
+      "caption": "Equipment incident adjudication",
+      "text": "Equipment incident adjudication EQUIPMENT INCIDENT SUBJECT COST EVIDENCE INVESTIGATION RESPONSIBILITY / SEVERITY ADJUDICATION TL-P10-11 · tires/brakes 2026-06-20 · normal wear Synthetic Performance Contractor 11 LLC Synthetic Performance Driver 11-1 $450.00 est / — final closed unresolved · excluded unresolved · minor weight 1.0000 open verified attributable verified partially attributable not attributable non preventable disputed dismissed closed unresolved preventable partially preventable non preventable not applicable driver contractor truck provider equipment group gfs broker customer other unresolved excluded Adjudicate TL-P10-10 · side rail 2026-06-15 · preventable impact damage Synthetic Performance Contractor 10 LLC Synthetic Performance Driver 10-1 $1,800.00 est / — final verified attributable preventable · potentially score-relevant contractor · moderate weight 3.0000 open verified attributable verified partially attributable not attributable non preventable disputed dismissed closed unresolved preventable partially preventable non preventable not applicable driver contractor truck provider equipment group gfs broker customer other unresolved excluded Adjudicate",
+      "footer": null,
+      "filteredRecords": null,
+      "suppliedRecords": null,
+      "visibleRows": 2,
+      "firstCells": [
+        "TL-P10-11 · tires/brakes 2026-06-20 · normal wear",
+        "Synthetic Performance Contractor 11 LLC Synthetic Performance Driver 11-1",
+        "$450.00 est / — final",
+        "closed unresolved · excluded",
+        "unresolved · minor weight 1.0000",
+        "open verified attributable verified partially attributable not attributable non preventable disputed dismissed closed unresolved preventable partially preventable non preventable not applicable driver contractor truck provider equipment group gfs broker customer other unresolved excluded Adjudicate"
+      ]
+    },
+    "complaints": {
+      "caption": "Complaint investigation workflow",
+      "text": "Choose column filter All columns Complaint Subject Date / source Status Review action Column filter text Sort column Original order Sort: Complaint Sort: Subject Sort: Date / source Sort: Status Sort: Review action Columns Reset DATE FROM DATE THROUGH Complaint investigation workflow COMPLAINT SUBJECT DATE / SOURCE STATUS REVIEW ACTION communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 16 LLC Synthetic Performance Driver 16-1 · against contractor 2026-09-30 · synthetic broker disputed minor · not scoring open substantiated partially substantiated unsubstantiated disputed dismissed resolved minor moderate serious critical driver contractor truck provider equipment group gfs broker customer other unresolved not applicable score Review protected payment dispute synthetic contractor complaint about settlement deduction evidence Synthetic Performance Contractor 09 LLC Synthetic Performance Driver 09-1 · by contractor 2026-09-30 · contractor open minor · not scoring open substantiated partially substantiated unsubstantiated disputed dismissed resolved minor moderate serious critical driver contractor truck provider equipment group gfs broker customer other unresolved not applicable score Review communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 02 LLC Synthetic Performance Driver 02-1 · against contractor 2026-09-30 · synthetic broker substantiated moderate · score-included open substantiated partially substantiated unsubstantiated disputed dismissed resolved minor moderate serious critical driver contractor truck provider equipment group gfs broker customer other unresolved not applicable score Review communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 15 LLC Synthetic Performance Driver 15-1 · against contractor 2026-09-30 · synthetic broker disputed minor · not scoring open substantiated partially substantiated unsubstantiated disputed dismissed resolved minor moderate serious critical driver contractor truck provider equipment group gfs broker customer other unresolved not applicable score Review communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 02 LLC Synthetic Performance Driver 02-1 · against contractor 2026-06-30 · synthetic broker substantiated moderate · score-included open substantiated partially substantiated unsubstantiated disputed dismissed resolved minor moderate serious critical driver contractor truck provider equipment group gfs broker customer other unresolved not applicable score Review communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 15 LLC Synthetic Performance Driver 15-1 · against contractor 2026-06-30 · synthetic broker disputed minor · not scoring open substantiated partially substantiated unsubstantiated disputed dismissed resolved minor moderate serious critical driver contractor truck provider equipment group gfs broker customer other unresolved not applicable score Review protected payment dispute synthetic contractor complaint about settlement deduction evidence Synthetic Performance Contractor 09 LLC Synthetic Performance Driver 09-1 · by contractor 2026-06-30 · contractor open minor · not scoring open substantiated partially substantiated unsubstantiated disputed dismissed resolved minor moderate serious critical driver contractor truck provider equipment group gfs broker customer other unresolved not applicable score Review communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 16 LLC Synthetic Performance Driver 16-1 · against contractor 2026-06-30 · synthetic broker disputed minor · not scoring open substantiated partially substantiated unsubstantiated disputed dismissed resolved minor moderate serious critical driver contractor truck provider equipment group gfs broker customer other unresolved not applicable score Review communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 16 LLC Synthetic Performance Driver 16-1 · against contractor 2026-03-31 · synthetic broker disputed minor · not scoring No resolution entered communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 02 LLC Synthetic Performance Driver 02-1 · against contractor 2026-03-31 · synthetic broker substantiated moderate · score-included No resolution entered communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 15 LLC Synthetic Performance Driver 15-1 · against contractor 2026-03-31 · synthetic broker disputed minor · not scoring No resolution entered protected payment dispute synthetic contractor complaint about settlement deduction evidence Synthetic Performance Contractor 09 LLC Synthetic Performance Driver 09-1 · by contractor 2026-03-31 · contractor open minor · not scoring No resolution entered communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 15 LLC Synthetic Performance Driver 15-1 · against contractor 2025-12-31 · synthetic broker disputed minor · not scoring No resolution entered protected payment dispute synthetic contractor complaint about settlement deduction evidence Synthetic Performance Contractor 09 LLC Synthetic Performance Driver 09-1 · by contractor 2025-12-31 · contractor open minor · not scoring No resolution entered communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 16 LLC Synthetic Performance Driver 16-1 · against contractor 2025-12-31 · synthetic broker disputed minor · not scoring No resolution entered communication synthetic service communication allegation requiring investigation Synthetic Performance Contractor 02 LLC Synthetic Performance Driver 02-1 · against contractor 2025-12-31 · synthetic broker substantiated moderate · score-included No resolution entered 16 of 16 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+      "footer": "16 of 16 records",
+      "filteredRecords": 16,
+      "suppliedRecords": 16,
+      "visibleRows": 16,
+      "firstCells": [
+        "communication synthetic service communication allegation requiring investigation",
+        "Synthetic Performance Contractor 16 LLC Synthetic Performance Driver 16-1 · against contractor",
+        "2026-09-30 · synthetic broker",
+        "disputed minor · not scoring",
+        "open substantiated partially substantiated unsubstantiated disputed dismissed resolved minor moderate serious critical driver contractor truck provider equipment group gfs broker customer other unresolved not applicable score Review"
+      ]
+    }
+  },
+  "probes": {
+    "afterSearch": {
+      "caption": "Load commitment workflow",
+      "text": "Choose column filter All columns Load Contractor Economics Response Outcome / responsibility Review action Column filter text Sort column Original order Sort: Load Sort: Contractor Sort: Economics Sort: Response Sort: Outcome / responsibility Sort: Review action Columns Reset DATE FROM DATE THROUGH Load commitment workflow LOAD CONTRACTOR ECONOMICS RESPONSE OUTCOME / RESPONSIBILITY REVIEW ACTION No records match the current view. Source records are never fabricated. 0 of 100 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+      "footer": "0 of 100 records",
+      "filteredRecords": 0,
+      "suppliedRecords": 100,
+      "visibleRows": 1,
+      "firstCells": [
+        "No records match the current view. Source records are never fabricated."
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip 0261",
+      "pass": true,
+      "expected": "257 migrations through 0261",
+      "actual": {
+        "count": "257",
+        "latest": "0261_step_up_ceremony_role_axis_repair.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "unauthenticated performance operations surface is login-gated or denied",
+      "pass": true,
+      "expected": "redirect/401/403",
+      "actual": 307
+    },
+    {
+      "name": "Roadside violation management: organizational SQL corpus exceeds server query cap",
+      "pass": true,
+      "expected": "truth > 80",
+      "actual": {
+        "truth": 105,
+        "cap": 80
+      }
+    },
+    {
+      "name": "Roadside violation management: interface represents complete corpus or explicitly discloses truncation",
+      "pass": false,
+      "expected": "footer suppliedRecords=105 or explicit truncation disclosure",
+      "actual": {
+        "footer": "80 of 80 records",
+        "suppliedRecords": 80,
+        "truthCount": 105,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "Telematics events: organizational SQL corpus exceeds server query cap",
+      "pass": true,
+      "expected": "truth > 80",
+      "actual": {
+        "truth": 150,
+        "cap": 80
+      }
+    },
+    {
+      "name": "Telematics events: interface represents complete corpus or explicitly discloses truncation",
+      "pass": false,
+      "expected": "footer suppliedRecords=150 or explicit truncation disclosure",
+      "actual": {
+        "footer": "80 of 80 records",
+        "suppliedRecords": 80,
+        "truthCount": 150,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "Load commitment workflow: organizational SQL corpus exceeds server query cap",
+      "pass": true,
+      "expected": "truth > 100",
+      "actual": {
+        "truth": 4045,
+        "cap": 100
+      }
+    },
+    {
+      "name": "Load commitment workflow: interface represents complete corpus or explicitly discloses truncation",
+      "pass": false,
+      "expected": "footer suppliedRecords=4045 or explicit truncation disclosure",
+      "actual": {
+        "footer": "100 of 100 records",
+        "suppliedRecords": 100,
+        "truthCount": 4045,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "Compliance verification workflow: organizational SQL corpus exceeds server query cap",
+      "pass": true,
+      "expected": "truth > 100",
+      "actual": {
+        "truth": 1400,
+        "cap": 100
+      }
+    },
+    {
+      "name": "Compliance verification workflow: interface represents complete corpus or explicitly discloses truncation",
+      "pass": false,
+      "expected": "footer suppliedRecords=1400 or explicit truncation disclosure",
+      "actual": {
+        "footer": "100 of 100 records",
+        "suppliedRecords": 100,
+        "truthCount": 1400,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "Financial obligation evidence: organizational SQL corpus exceeds server query cap",
+      "pass": true,
+      "expected": "truth > 100",
+      "actual": {
+        "truth": 1440,
+        "cap": 100
+      }
+    },
+    {
+      "name": "Financial obligation evidence: interface represents complete corpus or explicitly discloses truncation",
+      "pass": false,
+      "expected": "footer suppliedRecords=1440 or explicit truncation disclosure",
+      "actual": {
+        "footer": "100 of 100 records",
+        "suppliedRecords": 100,
+        "truthCount": 1440,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "latest load-offer row content exactly matches SQL truth in rendered order",
+      "pass": true,
+      "expected": [
+        "SYN-P10-LOAD-1-2026-11-8 2026-11-27 · construction materials",
+        "Synthetic Performance Contractor 01 LLC Synthetic Performance Driver 01-1",
+        "$2,697.37 · 782.00 mi",
+        "accepted",
+        "completed / contractor"
+      ],
+      "actual": [
+        "SYN-P10-LOAD-1-2026-11-8 2026-11-27 · construction materials",
+        "Synthetic Performance Contractor 01 LLC Synthetic Performance Driver 01-1",
+        "$2,697.37 · 782.00 mi",
+        "accepted",
+        "completed / contractor"
+      ]
+    },
+    {
+      "name": "rank-101 load probe is outside the first-page server universe by construction",
+      "pass": true,
+      "expected": "rank-101 row absent from SQL top-100",
+      "actual": {
+        "probe": {
+          "id": "9ebbcd96-2782-42a5-8b56-88679738976a",
+          "external_load_reference": "SYN-P10-LOAD-7-2026-11-12",
+          "offered_at": "2026-11-19 22:09:00-08",
+          "rn": "101"
+        },
+        "presentInTop100": false
+      }
+    },
+    {
+      "name": "interactive search can reach rank-101 organizational load truth or interface discloses bounded search universe",
+      "pass": false,
+      "expected": "rank-101 row found, or explicit bounded-universe disclosure",
+      "actual": {
+        "probeReference": "SYN-P10-LOAD-7-2026-11-12",
+        "footerAfterSearch": "0 of 100 records",
+        "emptyRendered": true,
+        "searchDisclosure": false
+      }
+    },
+    {
+      "name": "small control table equipment incidents is not truncated",
+      "pass": true,
+      "expected": "all 2 rows visible in static small-table rendering",
+      "actual": {
+        "visibleRows": 2,
+        "truthCount": 2,
+        "footer": null
+      }
+    },
+    {
+      "name": "small control table complaints is not truncated",
+      "pass": true,
+      "expected": "16 of 16 records",
+      "actual": "16 of 16 records"
+    },
+    {
+      "name": "contractor session cannot read management performance operations surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    }
+  ],
+  "failedCheckNames": [
+    "Roadside violation management: interface represents complete corpus or explicitly discloses truncation",
+    "Telematics events: interface represents complete corpus or explicitly discloses truncation",
+    "Load commitment workflow: interface represents complete corpus or explicitly discloses truncation",
+    "Compliance verification workflow: interface represents complete corpus or explicitly discloses truncation",
+    "Financial obligation evidence: interface represents complete corpus or explicitly discloses truncation",
+    "interactive search can reach rank-101 organizational load truth or interface discloses bounded search universe"
+  ]
+}
