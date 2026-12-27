@@ -1,17 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-27T09:26:02.482Z)
+# SWARM BOT early warnings — current (2026-12-27T10:16:02.864Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | data-analyst | idle | 23m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-27T09:02:30.000Z |
+| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-27T09:55:36.000Z |
+| warning | local-security-reviewer | idle | 22m | necessary-chord | — | 2026-12-27T09:53:06.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-27T09:00:57.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-27T08:59:00.000Z |
+| warning | security-reviewer | idle | 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T09:52:43.000Z |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-27T09:54:29.000Z |
 
 ## Freeze-window warnings
-- **critical** 220cd4b landed on a frozen product surface after HARD FREEZE with no exemption channel: R12-PE-1+PE-2: export_scoped canon provisioning + freight composite index (#196)
+- **critical** 58e06db landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
+- **critical** ebd63b2 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: anomaly-register health scan — CI-layer fail-loud pin (scan errors / oversize / corrupt register fail validate), positive-control self-verifying, mutation-verified 5/5
 - **critical** 4f3a579 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** ce14f64 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 306e18f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon

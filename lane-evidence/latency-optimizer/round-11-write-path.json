@@ -1,0 +1,48 @@
+{
+  "capturedAt": "2026-12-27T10:09:59.327Z",
+  "writePathMeasurement": {
+    "methodology": "exact INSERT shapes byte-copied from lib/actions/settlements.ts:253 (statement) and :262 (line). measurement role lpos_runtime_management with transaction-local GUCs byte-identical to lib/db.ts withDbContext (management actor); superuser bypass control. every iteration rolled back — zero fixture mutation. envelope = 1 statement insert + 31 serialized line inserts (median lines-per-statement in the seeded estate), strictly serialized as the production loop requires (each insert awaited). line latency measured per-insert; envelope includes statement insert + select-by-source-reference probe.",
+    "results": {
+      "management_rls_enforced": {
+        "perStatementInsert": {
+          "n": 12,
+          "p50ms": 1.095,
+          "p95ms": 1.323,
+          "meanMs": 1.049
+        },
+        "perLineInsert": {
+          "n": 372,
+          "p50ms": 0.946,
+          "p95ms": 1.893,
+          "meanMs": 1.089
+        },
+        "fullEnvelope1plus31": {
+          "n": 12,
+          "p50ms": 33.744,
+          "p95ms": 47.817,
+          "meanMs": 35.494
+        }
+      },
+      "superuser_bypass": {
+        "perStatementInsert": {
+          "n": 12,
+          "p50ms": 0.475,
+          "p95ms": 0.86,
+          "meanMs": 0.583
+        },
+        "perLineInsert": {
+          "n": 372,
+          "p50ms": 0.322,
+          "p95ms": 0.561,
+          "meanMs": 0.356
+        },
+        "fullEnvelope1plus31": {
+          "n": 12,
+          "p50ms": 11.686,
+          "p95ms": 14.631,
+          "meanMs": 11.983
+        }
+      }
+    }
+  }
+}

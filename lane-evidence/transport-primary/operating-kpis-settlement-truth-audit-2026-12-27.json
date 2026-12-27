@@ -1,0 +1,1322 @@
+{
+  "verdict": "FAIL",
+  "generatedAt": "2026-12-27T09:17:21.766Z",
+  "base": "http://localhost:3010",
+  "browser": "headless chromium",
+  "isolation": "controlled mutations only in private copied database lease_purchase_os_tp_verify; restored after verification",
+  "target": "/operating-kpis settlement KPI truth and drill-down truncation",
+  "artifacts": {
+    "baselineTruth": {
+      "defaults": {
+        "start": "2026-10-01",
+        "end": "2026-12-31"
+      },
+      "settlementTruthCount": 338,
+      "disputeTruthCount": 0,
+      "escrowRefundTruthCount": 0,
+      "definitionCount": 15,
+      "baselineNegative": {
+        "denominator": 58,
+        "numerator": 0,
+        "value": 0,
+        "valueText": "0.0%"
+      }
+    },
+    "baselineRendered": {
+      "settlement": {
+        "rows": [
+          [
+            "Synthetic Performance Contractor 10 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$18683.84",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 11 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$19475.75",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 07 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$19701.03",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 09 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$14927.88",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 06 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$14514.35",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 03 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$10976.13",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 01 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$16476.64",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 04 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$2567.62",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 05 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$13774.06",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 08 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$12664.54",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 02 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$20136.18",
+            "posted"
+          ],
+          [
+            "Synthetic Performance Contractor 12 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$11971.29",
+            "posted"
+          ]
+        ],
+        "text": "Settlement drill-down Choose column filter All columns Contractor Period Net Status Column filter text Sort column Original order Sort: Contractor Sort: Period Sort: Net Sort: Status Columns Reset DATE FROM DATE THROUGH Contractor Period Net table CONTRACTOR PERIOD NET STATUS Synthetic Performance Contractor 10 LLC 2026-11-01 – 2026-11-30 $18683.84 posted Synthetic Performance Contractor 11 LLC 2026-11-01 – 2026-11-30 $19475.75 posted Synthetic Performance Contractor 07 LLC 2026-11-01 – 2026-11-30 $19701.03 posted Synthetic Performance Contractor 09 LLC 2026-11-01 – 2026-11-30 $14927.88 posted Synthetic Performance Contractor 06 LLC 2026-11-01 – 2026-11-30 $14514.35 posted Synthetic Performance Contractor 03 LLC 2026-11-01 – 2026-11-30 $10976.13 posted Synthetic Performance Contractor 01 LLC 2026-11-01 – 2026-11-30 $16476.64 posted Synthetic Performance Contractor 04 LLC 2026-11-01 – 2026-11-30 $2567.62 posted Synthetic Performance Contractor 05 LLC 2026-11-01 – 2026-11-30 $13774.06 posted Synthetic Performance Contractor 08 LLC 2026-11-01 – 2026-11-30 $12664.54 posted Synthetic Performance Contractor 02 LLC 2026-11-01 – 2026-11-30 $20136.18 posted Synthetic Performance Contractor 12 LLC 2026-11-01 – 2026-11-30 $11971.29 posted 12 of 12 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+        "footer": "12 of 12 records",
+        "filteredRecords": 12,
+        "suppliedRecords": 12
+      },
+      "dispute": {
+        "rows": [
+          [
+            "No disputes",
+            "insufficient data",
+            "—",
+            "—"
+          ]
+        ],
+        "text": "Dispute drill-down Contractor Subject Status table CONTRACTOR SUBJECT STATUS NON-RETALIATION No disputes insufficient data — —",
+        "footer": null,
+        "filteredRecords": null,
+        "suppliedRecords": null
+      },
+      "escrow": {
+        "rows": [
+          [
+            "No refund-tracked accounts",
+            "insufficient data",
+            "—",
+            "—"
+          ]
+        ],
+        "text": "Escrow refund drill-down Contractor Status Termination table CONTRACTOR STATUS TERMINATION DEADLINES No refund-tracked accounts insufficient data — —",
+        "footer": null,
+        "filteredRecords": null,
+        "suppliedRecords": null
+      },
+      "scorecard": {
+        "rows": [
+          [
+            "IFTA deadline compliance",
+            "No overdue synthetic compliance deadlines",
+            "0.0%",
+            "partial_synthetic",
+            "synthetic measurement"
+          ],
+          [
+            "Insurance evidence currency",
+            "No expired required insurance evidence",
+            "100.0%",
+            "partial_synthetic",
+            "synthetic measurement"
+          ],
+          [
+            "Median weekly contractor operating earnings",
+            "$2,000+ before income tax at 2,400–2,700 miles",
+            "insufficient complete mileage-qualified earnings data",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Post-title retention at twelve months",
+            "Track at twelve months",
+            "insufficient mature 12-month post-title cohort data",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Post-title retention at six months",
+            "Track at six months",
+            "insufficient mature 6-month post-title cohort data",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Dispute closure time",
+            "Under seven days",
+            "insufficient closed dispute data",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Maintenance reserve sufficiency",
+            "Adequate for projected obligations",
+            "insufficient reserve balance or projected obligation data",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Escrow refund cycle",
+            "Internal 30-day target and applicable legal deadline",
+            "insufficient completed final refund data",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Negative settlement frequency",
+            "Below 3%",
+            "0.0%",
+            "complete_synthetic",
+            "synthetic measurement"
+          ],
+          [
+            "Average deadhead",
+            "Ideally below 10%, target maximum 12%",
+            "insufficient validated mileage data",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Load decline rate",
+            "Track without punishment",
+            "insufficient valid freight offer data",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Early exits",
+            "Investigate above 40%",
+            "0.0%",
+            "partial_synthetic",
+            "synthetic measurement"
+          ],
+          [
+            "Lease completion rate",
+            "Above 60% for mature cohorts",
+            "insufficient mature cohort data",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Time to ownership",
+            "Lease commencement to completed title transfer",
+            "insufficient verified title-transfer outcomes",
+            "insufficient_data",
+            "insufficient data"
+          ],
+          [
+            "Title administration time",
+            "Ten business days after cleared final payment, subject to counsel confirmation",
+            "insufficient completed title-transfer outcomes",
+            "insufficient_data",
+            "insufficient data"
+          ]
+        ],
+        "text": "KPI scorecard Choose column filter All columns KPI Target/trigger Current value Data quality Status Column filter text Sort column Original order Sort: KPI Sort: Target/trigger Sort: Current value Sort: Data quality Sort: Status Columns Reset KPI Target/trigger Current value table KPI TARGET/TRIGGER CURRENT VALUE DATA QUALITY STATUS IFTA deadline compliance No overdue synthetic compliance deadlines 0.0% partial_synthetic synthetic measurement Insurance evidence currency No expired required insurance evidence 100.0% partial_synthetic synthetic measurement Median weekly contractor operating earnings $2,000+ before income tax at 2,400–2,700 miles insufficient complete mileage-qualified earnings data insufficient_data insufficient data Post-title retention at twelve months Track at twelve months insufficient mature 12-month post-title cohort data insufficient_data insufficient data Post-title retention at six months Track at six months insufficient mature 6-month post-title cohort data insufficient_data insufficient data Dispute closure time Under seven days insufficient closed dispute data insufficient_data insufficient data Maintenance reserve sufficiency Adequate for projected obligations insufficient reserve balance or projected obligation data insufficient_data insufficient data Escrow refund cycle Internal 30-day target and applicable legal deadline insufficient completed final refund data insufficient_data insufficient data Negative settlement frequency Below 3% 0.0% complete_synthetic synthetic measurement Average deadhead Ideally below 10%, target maximum 12% insufficient validated mileage data insufficient_data insufficient data Load decline rate Track without punishment insufficient valid freight offer data insufficient_data insufficient data Early exits Investigate above 40% 0.0% partial_synthetic synthetic measurement Lease completion rate Above 60% for mature cohorts insufficient mature cohort data insufficient_data insufficient data Time to ownership Lease commencement to completed title transfer insufficient verified title-transfer outcomes insufficient_data insufficient data Title administration time Ten business days after cleared final payment, subject to counsel confirmation insufficient completed title-transfer outcomes insufficient_data insufficient data 15 of 15 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+        "footer": "15 of 15 records",
+        "filteredRecords": 15,
+        "suppliedRecords": 15
+      }
+    },
+    "baselineRowValidation": [
+      {
+        "row": [
+          "Synthetic Performance Contractor 10 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$18683.84",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 11 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$19475.75",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 07 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$19701.03",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 09 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$14927.88",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 06 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$14514.35",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 03 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$10976.13",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 01 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$16476.64",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 04 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$2567.62",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 05 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$13774.06",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 08 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$12664.54",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 02 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$20136.18",
+          "posted"
+        ],
+        "matched": true
+      },
+      {
+        "row": [
+          "Synthetic Performance Contractor 12 LLC",
+          "2026-11-01 – 2026-11-30",
+          "$11971.29",
+          "posted"
+        ],
+        "matched": true
+      }
+    ],
+    "controlledDrilldown": {
+      "rows": [
+        {
+          "start": "2030-01-01",
+          "end": "2030-01-07",
+          "net": 50000
+        },
+        {
+          "start": "2030-01-08",
+          "end": "2030-01-14",
+          "net": 50100
+        },
+        {
+          "start": "2030-01-15",
+          "end": "2030-01-21",
+          "net": 50200
+        },
+        {
+          "start": "2030-01-22",
+          "end": "2030-01-28",
+          "net": 50300
+        },
+        {
+          "start": "2030-01-29",
+          "end": "2030-02-04",
+          "net": 50400
+        },
+        {
+          "start": "2030-02-05",
+          "end": "2030-02-11",
+          "net": 50500
+        },
+        {
+          "start": "2030-02-12",
+          "end": "2030-02-18",
+          "net": 50600
+        },
+        {
+          "start": "2030-02-19",
+          "end": "2030-02-25",
+          "net": 50700
+        },
+        {
+          "start": "2030-02-26",
+          "end": "2030-03-04",
+          "net": 50800
+        },
+        {
+          "start": "2030-03-05",
+          "end": "2030-03-11",
+          "net": 50900
+        },
+        {
+          "start": "2030-03-12",
+          "end": "2030-03-18",
+          "net": 51000
+        },
+        {
+          "start": "2030-03-19",
+          "end": "2030-03-25",
+          "net": 51100
+        },
+        {
+          "start": "2030-03-26",
+          "end": "2030-04-01",
+          "net": 51200
+        }
+      ],
+      "rendered": {
+        "rows": [
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-26 – 2030-04-01",
+            "$512.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-19 – 2030-03-25",
+            "$511.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-12 – 2030-03-18",
+            "$510.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-05 – 2030-03-11",
+            "$509.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-02-26 – 2030-03-04",
+            "$508.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-02-19 – 2030-02-25",
+            "$507.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-02-12 – 2030-02-18",
+            "$506.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-02-05 – 2030-02-11",
+            "$505.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-01-29 – 2030-02-04",
+            "$504.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-01-22 – 2030-01-28",
+            "$503.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-01-15 – 2030-01-21",
+            "$502.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-01-08 – 2030-01-14",
+            "$501.00",
+            "posted"
+          ]
+        ],
+        "text": "Settlement drill-down Choose column filter All columns Contractor Period Net Status Column filter text Sort column Original order Sort: Contractor Sort: Period Sort: Net Sort: Status Columns Reset DATE FROM DATE THROUGH Contractor Period Net table CONTRACTOR PERIOD NET STATUS CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-03-26 – 2030-04-01 $512.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-03-19 – 2030-03-25 $511.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-03-12 – 2030-03-18 $510.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-03-05 – 2030-03-11 $509.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-02-26 – 2030-03-04 $508.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-02-19 – 2030-02-25 $507.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-02-12 – 2030-02-18 $506.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-02-05 – 2030-02-11 $505.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-01-29 – 2030-02-04 $504.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-01-22 – 2030-01-28 $503.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-01-15 – 2030-01-21 $502.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-01-08 – 2030-01-14 $501.00 posted 12 of 12 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+        "footer": "12 of 12 records",
+        "filteredRecords": 12,
+        "suppliedRecords": 12
+      },
+      "truthCount": 351,
+      "disclosure": {
+        "disclosed": false,
+        "explicitCount": false,
+        "explicitLimit": false
+      }
+    },
+    "afterSearch": {
+      "rows": [
+        [
+          "No records match the current view. Source records are never fabricated."
+        ]
+      ],
+      "text": "Settlement drill-down Choose column filter All columns Contractor Period Net Status Column filter text Sort column Original order Sort: Contractor Sort: Period Sort: Net Sort: Status Columns Reset DATE FROM DATE THROUGH Contractor Period Net table CONTRACTOR PERIOD NET STATUS No records match the current view. Source records are never fabricated. 0 of 12 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+      "footer": "0 of 12 records",
+      "filteredRecords": 0,
+      "suppliedRecords": 12
+    },
+    "crossTenantProbe": {
+      "fixture": {
+        "organizationId": "39dac387-a92d-41af-a6d4-28b5c69b56c2",
+        "contractorId": "24dd1de7-d3ff-48d0-be29-11aea743ea8d",
+        "statementId": "a4479f4b-1053-44a4-9dd9-b42ebe1be373"
+      },
+      "rendered": {
+        "rows": [
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-26 – 2030-04-01",
+            "$512.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-19 – 2030-03-25",
+            "$511.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-12 – 2030-03-18",
+            "$510.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-05 – 2030-03-11",
+            "$509.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-02-26 – 2030-03-04",
+            "$508.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-02-19 – 2030-02-25",
+            "$507.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-02-12 – 2030-02-18",
+            "$506.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-02-05 – 2030-02-11",
+            "$505.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-01-29 – 2030-02-04",
+            "$504.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-01-22 – 2030-01-28",
+            "$503.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-01-15 – 2030-01-21",
+            "$502.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-01-08 – 2030-01-14",
+            "$501.00",
+            "posted"
+          ]
+        ],
+        "text": "Settlement drill-down Choose column filter All columns Contractor Period Net Status Column filter text Sort column Original order Sort: Contractor Sort: Period Sort: Net Sort: Status Columns Reset DATE FROM DATE THROUGH Contractor Period Net table CONTRACTOR PERIOD NET STATUS CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-03-26 – 2030-04-01 $512.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-03-19 – 2030-03-25 $511.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-03-12 – 2030-03-18 $510.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-03-05 – 2030-03-11 $509.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-02-26 – 2030-03-04 $508.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-02-19 – 2030-02-25 $507.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-02-12 – 2030-02-18 $506.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-02-05 – 2030-02-11 $505.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-01-29 – 2030-02-04 $504.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-01-22 – 2030-01-28 $503.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-01-15 – 2030-01-21 $502.00 posted CONTROLLED KPI DRILLDOWN CONTRACTOR 2030-01-08 – 2030-01-14 $501.00 posted 12 of 12 records · page 1 of 1 · layout saved locally; filters retained only in this tab session 10/page 25/page 50/page Previous Next",
+        "footer": "12 of 12 records",
+        "filteredRecords": 12,
+        "suppliedRecords": 12
+      }
+    },
+    "negativeMutation": {
+      "target": {
+        "id": "62019f47-af34-4587-bb9c-eda86e0ff630",
+        "organization_id": "e71748a9-cd90-4876-812b-6730cf1e257f",
+        "net_settlement_cents": "1681232",
+        "total_deductions_cents": "72225",
+        "negative_handling": null
+      },
+      "increase": 1682232,
+      "mutatedNegative": {
+        "denominator": 58,
+        "numerator": 1,
+        "value": 1.7241379310344827,
+        "valueText": "1.7%"
+      }
+    },
+    "mutatedScorecardNegativeRow": [
+      "Negative settlement frequency",
+      "Below 3%",
+      "1.7%",
+      "complete_synthetic",
+      "synthetic measurement"
+    ],
+    "cleanupResidue": {
+      "statements": "0",
+      "lines": "0",
+      "contractors": "0",
+      "organizations": "0"
+    }
+  },
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip 0261",
+      "pass": true,
+      "expected": "257 migrations through 0261",
+      "actual": {
+        "count": "257",
+        "latest": "0261_step_up_ceremony_role_axis_repair.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline settlement drill-down corpus exceeds server query cap",
+      "pass": true,
+      "expected": "truth > 12",
+      "actual": {
+        "truth": 338,
+        "cap": 12
+      }
+    },
+    {
+      "name": "baseline negative-settlement KPI truth is computable",
+      "pass": true,
+      "expected": "58 denominator, 0 numerator, 0.0%",
+      "actual": {
+        "denominator": 58,
+        "numerator": 0,
+        "value": 0,
+        "valueText": "0.0%"
+      }
+    },
+    {
+      "name": "unauthenticated operating-KPI surface is login-gated or denied",
+      "pass": true,
+      "expected": "redirect/401/403",
+      "actual": 307
+    },
+    {
+      "name": "settlement drill-down represents complete corpus or explicitly discloses truncation",
+      "pass": false,
+      "expected": "footer suppliedRecords=338 or explicit truncation disclosure",
+      "actual": {
+        "footer": "12 of 12 records",
+        "suppliedRecords": 12,
+        "truthCount": 338,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "settlement drill-down rows present in interface are truthful database rows",
+      "pass": true,
+      "expected": "every rendered row matches organization-scoped contractor/period/net/status SQL truth",
+      "actual": [
+        {
+          "row": [
+            "Synthetic Performance Contractor 10 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$18683.84",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 11 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$19475.75",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 07 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$19701.03",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 09 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$14927.88",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 06 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$14514.35",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 03 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$10976.13",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 01 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$16476.64",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 04 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$2567.62",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 05 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$13774.06",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 08 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$12664.54",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 02 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$20136.18",
+            "posted"
+          ],
+          "matched": true
+        },
+        {
+          "row": [
+            "Synthetic Performance Contractor 12 LLC",
+            "2026-11-01 – 2026-11-30",
+            "$11971.29",
+            "posted"
+          ],
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "dispute drill-down honest empty state matches zero-row SQL truth",
+      "pass": true,
+      "expected": "No disputes empty state",
+      "actual": {
+        "truth": 0,
+        "rows": [
+          [
+            "No disputes",
+            "insufficient data",
+            "—",
+            "—"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "escrow refund drill-down honest empty state matches zero-row SQL truth",
+      "pass": true,
+      "expected": "No refund-tracked accounts empty state",
+      "actual": {
+        "truth": 0,
+        "rows": [
+          [
+            "No refund-tracked accounts",
+            "insufficient data",
+            "—",
+            "—"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "KPI scorecard renders complete metric-definition corpus",
+      "pass": true,
+      "expected": "15 of 15 records",
+      "actual": "15 of 15 records"
+    },
+    {
+      "name": "negative-settlement frequency rendered value exactly matches independent SQL truth",
+      "pass": true,
+      "expected": "0.0%",
+      "actual": [
+        "Negative settlement frequency",
+        "Below 3%",
+        "0.0%",
+        "complete_synthetic",
+        "synthetic measurement"
+      ]
+    },
+    {
+      "name": "negative-settlement frequency rendered data quality matches denominator truth",
+      "pass": true,
+      "expected": "complete_synthetic for denominator 58",
+      "actual": [
+        "Negative settlement frequency",
+        "Below 3%",
+        "0.0%",
+        "complete_synthetic",
+        "synthetic measurement"
+      ]
+    },
+    {
+      "name": "median weekly earnings honestly renders insufficient data when weekly operating records are absent",
+      "pass": true,
+      "expected": "insufficient value and quality",
+      "actual": [
+        "Median weekly contractor operating earnings",
+        "$2,000+ before income tax at 2,400–2,700 miles",
+        "insufficient complete mileage-qualified earnings data",
+        "insufficient_data",
+        "insufficient data"
+      ]
+    },
+    {
+      "name": "negative-settlement methodology/source disclosure is present and non-fabricating",
+      "pass": true,
+      "expected": "methodology JSON discloses authoritative settlement-week source/exclusions",
+      "actual": [
+        "Negative settlement frequency",
+        "Posted settlements with negative net divided by posted settlements",
+        "{\"reportingMode\":\"quarterly\",\"activityStart\":\"2026-10-01\",\"pointInTimeAsOf\":\"2026-12-31\",\"futureEventsExcluded\":true,\"source\":\"unique contractor settlement weeks; corrected and void statements excluded; replacement statements selected once\"}"
+      ]
+    },
+    {
+      "name": "controlled drill-down probe fixture inserted with deterministic future ordering",
+      "pass": true,
+      "expected": "13 controlled rows; organizational corpus baseline+13",
+      "actual": {
+        "inserted": 13,
+        "truthCount": 351
+      }
+    },
+    {
+      "name": "controlled SQL top-twelve witness is exactly the deterministic controlled fixture construction",
+      "pass": true,
+      "expected": [
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-26 – 2030-04-01",
+          "$512.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-19 – 2030-03-25",
+          "$511.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-12 – 2030-03-18",
+          "$510.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-05 – 2030-03-11",
+          "$509.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-26 – 2030-03-04",
+          "$508.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-19 – 2030-02-25",
+          "$507.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-12 – 2030-02-18",
+          "$506.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-05 – 2030-02-11",
+          "$505.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-29 – 2030-02-04",
+          "$504.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-22 – 2030-01-28",
+          "$503.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-15 – 2030-01-21",
+          "$502.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-08 – 2030-01-14",
+          "$501.00",
+          "posted"
+        ]
+      ],
+      "actual": [
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-26 – 2030-04-01",
+          "$512.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-19 – 2030-03-25",
+          "$511.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-12 – 2030-03-18",
+          "$510.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-05 – 2030-03-11",
+          "$509.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-26 – 2030-03-04",
+          "$508.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-19 – 2030-02-25",
+          "$507.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-12 – 2030-02-18",
+          "$506.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-05 – 2030-02-11",
+          "$505.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-29 – 2030-02-04",
+          "$504.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-22 – 2030-01-28",
+          "$503.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-15 – 2030-01-21",
+          "$502.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-08 – 2030-01-14",
+          "$501.00",
+          "posted"
+        ]
+      ]
+    },
+    {
+      "name": "controlled drill-down top rows exactly match deterministic SQL truth ordering",
+      "pass": true,
+      "expected": [
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-26 – 2030-04-01",
+          "$512.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-19 – 2030-03-25",
+          "$511.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-12 – 2030-03-18",
+          "$510.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-05 – 2030-03-11",
+          "$509.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-26 – 2030-03-04",
+          "$508.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-19 – 2030-02-25",
+          "$507.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-12 – 2030-02-18",
+          "$506.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-05 – 2030-02-11",
+          "$505.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-29 – 2030-02-04",
+          "$504.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-22 – 2030-01-28",
+          "$503.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-15 – 2030-01-21",
+          "$502.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-08 – 2030-01-14",
+          "$501.00",
+          "posted"
+        ]
+      ],
+      "actual": [
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-26 – 2030-04-01",
+          "$512.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-19 – 2030-03-25",
+          "$511.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-12 – 2030-03-18",
+          "$510.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-03-05 – 2030-03-11",
+          "$509.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-26 – 2030-03-04",
+          "$508.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-19 – 2030-02-25",
+          "$507.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-12 – 2030-02-18",
+          "$506.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-02-05 – 2030-02-11",
+          "$505.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-29 – 2030-02-04",
+          "$504.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-22 – 2030-01-28",
+          "$503.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-15 – 2030-01-21",
+          "$502.00",
+          "posted"
+        ],
+        [
+          "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+          "2030-01-08 – 2030-01-14",
+          "$501.00",
+          "posted"
+        ]
+      ]
+    },
+    {
+      "name": "controlled drill-down still represents complete corpus or discloses cap",
+      "pass": false,
+      "expected": "footer suppliedRecords=351 or explicit truncation disclosure",
+      "actual": {
+        "footer": "12 of 12 records",
+        "suppliedRecords": 12,
+        "truthCount": 351,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "interactive settlement drill-down search can reach rank-13 organizational truth or discloses bounded universe",
+      "pass": false,
+      "expected": "rank-13 controlled row found, or explicit bounded-universe disclosure",
+      "actual": {
+        "probe": "2030-01-01",
+        "footerAfterSearch": "0 of 12 records",
+        "emptyRendered": true,
+        "disclosure": {
+          "disclosed": false,
+          "explicitCount": false,
+          "explicitLimit": false
+        }
+      }
+    },
+    {
+      "name": "cross-tenant later-dated posted settlement does not enter owner drill-down universe",
+      "pass": true,
+      "expected": "cross-tenant needles absent",
+      "actual": {
+        "textNeedlesAbsent": true,
+        "firstRows": [
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-26 – 2030-04-01",
+            "$512.00",
+            "posted"
+          ],
+          [
+            "CONTROLLED KPI DRILLDOWN CONTRACTOR",
+            "2030-03-19 – 2030-03-25",
+            "$511.00",
+            "posted"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "controlled negative-settlement mutation changes KPI numerator exactly",
+      "pass": true,
+      "expected": {
+        "denominator": 58,
+        "numerator": 1
+      },
+      "actual": {
+        "denominator": 58,
+        "numerator": 1,
+        "value": 1.7241379310344827,
+        "valueText": "1.7%"
+      }
+    },
+    {
+      "name": "rendered negative-settlement frequency exactly propagates controlled mutation",
+      "pass": true,
+      "expected": "1.7%",
+      "actual": [
+        "Negative settlement frequency",
+        "Below 3%",
+        "1.7%",
+        "complete_synthetic",
+        "synthetic measurement"
+      ]
+    },
+    {
+      "name": "controlled negative-settlement fixture restored after KPI probe",
+      "pass": true,
+      "expected": {
+        "denominator": 58,
+        "numerator": 0,
+        "value": 0,
+        "valueText": "0.0%"
+      },
+      "actual": {
+        "denominator": 58,
+        "numerator": 0,
+        "value": 0,
+        "valueText": "0.0%"
+      }
+    },
+    {
+      "name": "invalid monthly KPI period renders explicit validation failure",
+      "pass": true,
+      "expected": "explicit monthly-mode validation error",
+      "actual": "KPI validation failed: monthly KPI mode requires one complete calendar month Calculate synthetic KPI snapshot Reporting "
+    },
+    {
+      "name": "contractor session cannot read management operating-KPI surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    }
+  ],
+  "failedCheckNames": [
+    "settlement drill-down represents complete corpus or explicitly discloses truncation",
+    "controlled drill-down still represents complete corpus or discloses cap",
+    "interactive settlement drill-down search can reach rank-13 organizational truth or discloses bounded universe"
+  ]
+}
