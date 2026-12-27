@@ -17,6 +17,16 @@ import type { ArrangementHelperMatrixEntry } from './gate-c-parameter-matrix-sca
 // lane-evidence/code-health/tools/emit-matrix-observations.ts (committed output in
 // lane-evidence/code-health/parameter-matrix-ground-truth-2026-12-17.txt).
 
+// Repinned 2026-12-27 under the 2026-12-22 CTO ratification pattern (inventory maintenance, not
+// detection-machinery change): all six drifted entries are byte-explained by the fixture-coherence
+// sweep's enumeration re-principaling — security-reviewer round-1/2 spot-verified CLEAN, alva
+// byte-verified with coverage-complement atoms. Zero hand-computed pins: every replacement value is
+// the scanner's own observeArrangementHelper extraction against the measured tree. Drift species:
+// company_owner dead-vocabulary eviction (lifecycle, rr061, tractor — narrowing), ratified
+// three-role corrective-delete split personas (correction-action), coherent batchPreparer/compliance
+// actor call-surface additions (escrow suites), and the settlement-floor helper-body role
+// parameterization (sha rebind disclosed in-entry). Full provenance:
+// lane-evidence/product-engineer/gatec-matrix-repin-sweep-disclosure-2026-12-27.md
 export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
   {
     helperId: 'admin-optimistic-concurrency.createSessionUser',
@@ -69,9 +79,9 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     bodySha256: '9ffffc4eadadfb386bc39d53f528555b6456d5d7b783e25ea8ea4644ba715db0',
     approvedCallSites: [
       { line: 104, enclosingFunction: null },
-      { line: 105, enclosingFunction: null },
-      { line: 106, enclosingFunction: null },
-      { line: 107, enclosingFunction: null }
+      { line: 108, enclosingFunction: null },
+      { line: 109, enclosingFunction: null },
+      { line: 110, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'financial_controller'],
@@ -95,26 +105,29 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
     functionName: 'createContractFreightFixture',
-    bodySha256: 'b953932b0dca5c780939fb8deda8879d44f110fac4a8a07e64f6e7de999e48d2',
+    bodySha256: 'fa40af73c57609049fc7695b74938d0de3fc46c5c9877e0dd0cdccc0829953ff',
     approvedCallSites: [
-      { line: 144, enclosingFunction: null },
-      { line: 186, enclosingFunction: null },
-      { line: 237, enclosingFunction: null },
-      { line: 298, enclosingFunction: null },
-      { line: 310, enclosingFunction: null },
-      { line: 332, enclosingFunction: null },
-      { line: 396, enclosingFunction: null },
-      { line: 484, enclosingFunction: null },
-      { line: 507, enclosingFunction: null }
+      { line: 152, enclosingFunction: null },
+      { line: 194, enclosingFunction: null },
+      { line: 245, enclosingFunction: null },
+      { line: 306, enclosingFunction: null },
+      { line: 318, enclosingFunction: null },
+      { line: 340, enclosingFunction: null },
+      { line: 404, enclosingFunction: null },
+      { line: 492, enclosingFunction: null },
+      { line: 515, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
     },
     rationale:
       'Shared settlement-lifecycle fixture arranging prepare/approve/correct actors (scan-350..354). ' +
-      'The company_owner role grant is hardcoded inside the SQL text and therefore hash-bound; ' +
-      'the matrix additionally pins the call surface and the example.invalid identity domain so ' +
-      'arrangement expansion or realistic-identity drift fails closed.'
+      'Repinned 2026-12-27 for the fixture-coherence sweep: the masked-era hardcoded company_owner grant ' +
+      'was replaced by enumeration-coherent per-plane role parameterization (preparer=accounting, ' +
+      'approver=financial_controller per the ratified enumeration; corrector dual-roled AC+FC with ' +
+      'disclosed arrangement-of-necessity comments) — security-reviewer round-2 CLEAN and alva ' +
+      'byte-verified. The body-sha pin now binds the coherent arrangement exactly; the matrix ' +
+      'additionally pins the call surface and the example.invalid identity domain.'
   },
   {
     helperId: 'general-ledger-export.createBaseFixture',
@@ -161,12 +174,12 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 138, enclosingFunction: 'createActors' },
       { line: 139, enclosingFunction: 'createActors' },
       { line: 140, enclosingFunction: 'createActors' },
-      { line: 141, enclosingFunction: 'createActors' },
-      { line: 142, enclosingFunction: 'createActors' },
-      { line: 143, enclosingFunction: 'createActors' }
+      { line: 144, enclosingFunction: 'createActors' },
+      { line: 145, enclosingFunction: 'createActors' },
+      { line: 146, enclosingFunction: 'createActors' }
     ],
     securityParameters: {
-      roleLiterals: ['accounting', 'company_owner', 'dispatcher'],
+      roleLiterals: ['accounting', 'dispatcher', 'executive_management', 'financial_controller'],
       emailDomains: ['example.invalid']
     },
     approvedDynamicArguments: [
@@ -251,7 +264,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 274, enclosingFunction: null }
     ],
     securityParameters: {
-      roleLiterals: ['company_owner'],
+      roleLiterals: ['executive_management'],
       emailDomains: ['example.invalid']
     },
     rationale: 'Lifecycle-transition probes. Pre-existing company_owner grants only.'
@@ -273,7 +286,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 66, enclosingFunction: null }
     ],
     securityParameters: {
-      roleLiterals: ['accounting', 'company_owner', 'financial_controller'],
+      roleLiterals: ['accounting', 'financial_controller'],
       emailDomains: ['example.invalid']
     },
     rationale: 'Purchase-credit RR061 probes. Pre-existing role assignments including company_owner.'
@@ -285,10 +298,11 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     bodySha256: '6c100f129960677fd55cd424d51e0ae0b42f6485ebc7706ca9919e970ef86bc0',
     approvedCallSites: [
       { line: 90, enclosingFunction: null },
-      { line: 91, enclosingFunction: null },
-      { line: 92, enclosingFunction: null },
-      { line: 93, enclosingFunction: null },
-      { line: 94, enclosingFunction: null }
+      { line: 94, enclosingFunction: null },
+      { line: 95, enclosingFunction: null },
+      { line: 96, enclosingFunction: null },
+      { line: 97, enclosingFunction: null },
+      { line: 100, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'financial_controller'],
@@ -403,7 +417,7 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 66, enclosingFunction: null }
     ],
     securityParameters: {
-      roleLiterals: ['accounting', 'company_owner', 'financial_controller'],
+      roleLiterals: ['accounting', 'financial_controller'],
       emailDomains: ['example.invalid']
     },
     rationale: 'Settlement tractor-payment linkage probes. Pre-existing role assignments including company_owner.'
