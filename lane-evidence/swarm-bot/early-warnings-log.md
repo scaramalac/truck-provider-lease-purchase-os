@@ -2905,3 +2905,9 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h 4m, last activity 2026-12-27T21:36:53.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T23:46:02.812Z
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-27T23:25:49.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-27T23:25:32.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
