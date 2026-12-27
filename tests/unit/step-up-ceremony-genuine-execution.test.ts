@@ -7,9 +7,10 @@ import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstOrganization } from './helpers';
 
 
-// the genuine production invocation path: the ceremony executes on the management lane
-async function managementDb<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
-  return withDbContext({ actorType: 'management' }, work);
+// the genuine production invocation path: the ceremony executes on the management lane,
+// with the organization context the action layer carries in production
+async function managementDb<T>(work: (client: PoolClient) => Promise<T>, organizationId?: string): Promise<T> {
+  return withDbContext({ actorType: 'management', organizationId: organizationId ?? null }, work);
 }
 
 // FINDING-1 executability pin — lane-evidence/cto/adjudication-finding1-stepup-ceremony-role-axis-2026-12-27.md
@@ -70,11 +71,14 @@ describe('FINDING-1: genuine step-up ceremony execution (anti-arrangement pin)',
         return result.rows[0]!.record_privileged_step_up_ceremony;
       });
       expect(evidenceId).toBeTruthy();
-      // evidence rows are write-only on runtime lanes by design (0256 RLS matrix);
-      // the assertion reads through the migration-owner fixture lane
-      const evidence = await migrationFixtureDb(async (db) =>
-        db.query<{ action_class: string }>('select action_class from privileged_step_up_verifications where id=$1', [evidenceId])
-      );
+      // the assertion itself executes on the genuine management runtime lane with org
+      // context — management lanes hold SELECT on evidence rows for their organization
+      // (0253 grant), so the read is behavioral evidence, not migration-owner arrangement
+      // (GC-POST-2 erratum repair: the prior write-only claim was a false premise caused
+      // by omitting the organization context the production lane carries)
+      const evidence = await managementDb(async (db) =>
+        db.query<{ action_class: string }>('select action_class from privileged_step_up_verifications where id=$1 and organization_id=$2', [evidenceId, orgId])
+      , orgId);
       expect(evidence.rows[0]!.action_class).toBe('financial_approval');
     }
   });
@@ -115,14 +119,13 @@ describe('FINDING-1: genuine step-up ceremony execution (anti-arrangement pin)',
   });
 
   it('F1-REPLAY: a consumed otp step can never be reused', async () => {
-    const { orgId, tokenHash } = await fixtureActor('replay', ['company_owner']);
+    const { orgId, userId, tokenHash } = await fixtureActor('replay', ['company_owner']);
     const step = genuineStep();
     await managementDb(async (db) => {
       await db.query('select record_privileged_step_up_ceremony($1,$2,$3,$4,$5)', [tokenHash, orgId, 'financial_approval', step, 'totp']);
     });
     const { tokenHash: secondSession } = await migrationFixtureDb(async (db) => {
       const second = createHash('sha256').update(`f1-replay-second-${Date.now()}`).digest('hex');
-      const userId = (await db.query('select user_id from auth_sessions where session_token_hash=$1', [tokenHash])).rows[0]!.user_id as string;
       await db.query(
         `insert into auth_sessions(user_id, session_token_hash, expires_at, selected_organization_id) values($1,$2, now() + interval '1 hour', $3)`,
         [userId, second, orgId]
