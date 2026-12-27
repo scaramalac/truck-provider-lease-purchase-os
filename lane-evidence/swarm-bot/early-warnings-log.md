@@ -2324,3 +2324,9 @@
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-27T15:15:58.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-27T15:41:02.106Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-27T15:19:54.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-27T15:20:10.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
