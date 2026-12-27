@@ -2479,3 +2479,10 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-27T17:49:30.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-27T18:16:02.561Z
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-27T17:54:34.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-27T17:52:57.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-27T17:53:56.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-27T17:53:51.000Z; assignment: Independent wave verification; note stale heavy-green caveat
