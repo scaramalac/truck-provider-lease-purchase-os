@@ -2008,3 +2008,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DEFECT-
 ## 2026-12-27T03:50:06Z — post-terminal watch 280: round-11 discharges at velocity
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ROUND-11 DISCHARGES LANDING — F02 regenerated PROVENANCE-CORRECT-by-construction outside artifact boundary; contractor-probe PASS fail-closed all 8 routes zero leak real-login; latency measurement evidence-grade with exact reconstruction proof and freight index gap finding; AUTH-C3 six-part oracle pre-committed ex-ante. Cert FINAL 97.9h computed. Drift-watch c475 zero repairs. PAT delta 506 conformant.
+
+## 2026-12-27T04:15:44Z — post-terminal watch 281: F02 ten-day arc closed
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. F02 TEN-DAY ARC CLOSED — contamination discovery → canon-red catch+repair → provenance-correct regeneration: provenance-citation 6/6 byte-exact outside-boundary temporally prior, allocation-equivalence proof. Canon-red caught AND repaired within the same arc — detection velocity matching implementation velocity. G1 APC DS4 adjudication closure-grade PASS. Cert FINAL 98.4h computed. Drift-watch c476 zero repairs. PAT delta 507 conformant.
