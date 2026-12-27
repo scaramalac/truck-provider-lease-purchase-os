@@ -1239,3 +1239,8 @@
 - RESOLVED: `ariel` returned to active (was idle); assignment: unknown
 - WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-27T02:12:07.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-27T02:41:01.820Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-27T02:19:03.000Z; assignment: unknown
