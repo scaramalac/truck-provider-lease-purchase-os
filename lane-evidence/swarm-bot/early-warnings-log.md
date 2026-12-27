@@ -1762,3 +1762,6 @@
 
 ## 2026-12-27T10:26:02.411Z
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T10:31:02.296Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-27T10:09:51.000Z; assignment: CI-truth corroboration
