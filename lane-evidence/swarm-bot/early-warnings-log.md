@@ -1458,3 +1458,10 @@
 - INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-27T04:43:48.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-27T04:42:39.000Z; assignment: unknown
+
+## 2026-12-27T05:11:03.222Z
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-27T04:49:34.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T04:50:44.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T04:50:34.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
