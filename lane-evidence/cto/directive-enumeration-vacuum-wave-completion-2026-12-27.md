@@ -24,3 +24,10 @@ requirement stands for 0279 itself — no landing without published adjudication
 
 0278's push cancelled the in-flight round-4 validate measurement; the fresh run measures
 round-4 + 0278 together — no information lost, sequencing accepted.
+
+## W5-d. Fourth-impossibility byte-verified at adoption (CTO, 2026-12-27)
+
+PAT delta-553's negative claim verified before adoption: canon carries ledger.prepare only in
+0023 (enforcement references); 0269_ledger_permission_provisioning.sql exists only on ap-w2 —
+first actual provisioning in repo history. Claim byte-confirmed. Adoption-time verification
+rule executed as designed.
