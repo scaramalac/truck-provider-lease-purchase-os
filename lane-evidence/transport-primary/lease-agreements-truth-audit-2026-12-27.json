@@ -1,0 +1,147 @@
+{
+  "surface": "/lease-agreements",
+  "verdict": "FAIL",
+  "passed": 16,
+  "total": 23,
+  "checks": [
+    {
+      "name": "fabricated-success: ?created=bogus renders creation banner",
+      "pass": false,
+      "expected": "no banner for never-produced param",
+      "actual": "BANNER RENDERED"
+    },
+    {
+      "name": "fabricated-success: ?assembled=bogus renders assembly banner",
+      "pass": false,
+      "expected": "no banner",
+      "actual": "BANNER RENDERED"
+    },
+    {
+      "name": "fabricated-count: operator-controlled documents=999 interpolates into banner",
+      "pass": false,
+      "expected": "no fabricated count",
+      "actual": "FABRICATED COUNT RENDERED"
+    },
+    {
+      "name": "fabricated-error: ?error=bogus renders error banner",
+      "pass": false,
+      "expected": "no banner for never-produced error key",
+      "actual": "BANNER RENDERED"
+    },
+    {
+      "name": "program options row count exact",
+      "pass": true,
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "name": "program options cell-for-cell exact",
+      "pass": true,
+      "expected": "all cells exact",
+      "actual": "exact"
+    },
+    {
+      "name": "execution blockers metric exact",
+      "pass": true,
+      "expected": "200",
+      "actual": "EXECUTION BLOCKERS 200 unresolved decision-register items"
+    },
+    {
+      "name": "contract instances metric exact at baseline",
+      "pass": true,
+      "expected": 2,
+      "actual": "CONTRACT INSTANCES 2 synthetic drafts and lifecycle records"
+    },
+    {
+      "name": "package assemblies metric exact at baseline",
+      "pass": true,
+      "expected": 0,
+      "actual": "PACKAGE ASSEMBLIES 0 hash-manifest ZIP assemblies"
+    },
+    {
+      "name": "contract lifecycle rows count exact",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "contract row shows true contractor+status",
+      "pass": true,
+      "expected": "Synthetic Contractor 2 LLC/draft",
+      "actual": "Synthetic Contractor 2 LLC draft synthetic counsel_unresolved 1.1.0-substantive-review-pending-couns"
+    },
+    {
+      "name": "honest empty state: no packages assembled",
+      "pass": true,
+      "expected": "honest empty state",
+      "actual": "— No packages assembled — — — —"
+    },
+    {
+      "name": "bounded-universe: assemblies metric reflects true organizational total",
+      "pass": false,
+      "expected": 30,
+      "actual": "PACKAGE ASSEMBLIES 25 hash-manifest ZIP assemblies"
+    },
+    {
+      "name": "bounded-universe: assembly table renders all truth rows",
+      "pass": false,
+      "expected": ">= 30",
+      "actual": 25
+    },
+    {
+      "name": "bounded-universe: oldest probe row visible when corpus exceeds cap",
+      "pass": false,
+      "expected": "visible",
+      "actual": "CAPPED OUT"
+    },
+    {
+      "name": "draft form visible to owner (contracts.draft)",
+      "pass": true,
+      "expected": "visible",
+      "actual": "visible"
+    },
+    {
+      "name": "write-path: draft creation increments contract_instances",
+      "pass": true,
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "write-path: genuine creation redirects to prepare workflow",
+      "pass": true,
+      "expected": "prepare redirect",
+      "actual": "ost:3010/lease-agreements/068f8e86-b56b-4584-b945-f306bb16c850/prepare"
+    },
+    {
+      "name": "dead-param witness: genuine flow never produces ?created key",
+      "pass": true,
+      "expected": "key absent from genuine redirect",
+      "actual": "ost:3010/lease-agreements/068f8e86-b56b-4584-b945-f306bb16c850/prepare"
+    },
+    {
+      "name": "access boundary: contractor denied management lease-agreements",
+      "pass": true,
+      "expected": "denied/redirected",
+      "actual": "url=http://localhost:3010/portal workspace=0"
+    },
+    {
+      "name": "positive-enforcement witness: contract chain append-only FK-enforced (snapshots immutable)",
+      "pass": true,
+      "expected": "enforced",
+      "actual": "enforced — residue is permanent private-scratch-only, disclosed"
+    },
+    {
+      "name": "restoration: assemblies corpus byte-exact",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "no client-side page errors",
+      "pass": true,
+      "expected": "zero",
+      "actual": "zero"
+    }
+  ],
+  "timestamp": "2026-12-27T23:21:49.799Z"
+}
