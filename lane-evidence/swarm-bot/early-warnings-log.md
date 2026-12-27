@@ -2061,3 +2061,10 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T13:21:01.569Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-27T12:58:38.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-27T12:59:41.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-27T13:00:25.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-27T12:59:21.000Z; assignment: Security review/verdict relay
