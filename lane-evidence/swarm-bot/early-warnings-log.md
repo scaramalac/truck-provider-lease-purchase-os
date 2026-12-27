@@ -2425,3 +2425,8 @@
 ## 2026-12-27T17:16:02.037Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-27T16:53:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T17:22:27.474Z
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-27T17:00:54.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-27T17:00:49.000Z; assignment: unknown
