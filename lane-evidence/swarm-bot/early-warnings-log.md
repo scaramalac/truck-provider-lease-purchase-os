@@ -2911,3 +2911,8 @@
 - RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
 - RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-27T23:25:32.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T23:51:01.541Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-27T23:29:01.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
