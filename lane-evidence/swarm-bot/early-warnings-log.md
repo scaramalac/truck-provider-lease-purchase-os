@@ -2761,3 +2761,14 @@
 - WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-27T21:54:41.000Z; assignment: CI-truth corroboration
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T21:54:41.000Z; assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T22:21:01.987Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-27T21:59:49.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-27T21:58:53.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-27T21:59:53.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-27T22:00:35.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-27T21:58:24.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-27T21:59:34.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-27T21:58:34.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
