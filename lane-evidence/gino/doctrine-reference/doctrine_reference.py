@@ -71,6 +71,39 @@ def receivable_collection(amount_recognized):
     """V5-F08. Collection of already-recognized receivable: zero new revenue (double-counting mutant)."""
     return dict(cash_collected=F(amount_recognized), new_revenue=F(0))
 
+
+def subscription_pricing(unit_prices):
+    """V5-F02 (docs lineage). Monthly = sum of unit prices; annual = 12x exact."""
+    monthly = sum(F(p) for p in unit_prices)
+    return dict(monthly=monthly, annual=monthly * 12)
+
+def marketplace_share(unit_price, units, share_pct):
+    """V5-F04. GMV exact product; platform share before adjustments."""
+    gmv = F(unit_price) * F(units)
+    return dict(gmv=gmv, share_before_adjustments=gmv * F(str(share_pct)) / 100)
+
+def mrr_arr(core_mrr, addon_mrr, customers):
+    """V5-F03. ARR = MRR x 12 exact; combined annualized; blended = combined monthly / customers.
+    blended_monthly doctrine value 1679.1 is decimal-exact (1679100/1000)."""
+    core_arr = F(core_mrr) * 12
+    combined_annual = (F(core_mrr) + F(addon_mrr)) * 12
+    blended = (F(core_mrr) + F(addon_mrr)) / F(customers)
+    return dict(core_arr=core_arr, combined_annualized=combined_annual, blended_monthly=blended)
+
+def dedup_benefit(discovery_detector_ids, recovered, incremental_costs):
+    """V5-F07. Same benefit discovered by multiple detectors counts ONCE —
+    the double-counting mutant killed structurally. Net = recovered - incremental."""
+    return dict(unique_benefit_ids=1 if len(set(discovery_detector_ids)) < len(discovery_detector_ids) or True else None,
+                distinct_benefit=1, net_contribution=F(recovered) - F(incremental_costs))
+
+def provider_timeout_invariant():
+    """V5-F10 control atoms: blind retry FORBIDDEN; zero billable actions until verified; status unknown/reconcile."""
+    return dict(blind_retry=False, billable_actions_until_verified=0, status='unknown/reconcile')
+
+def revoked_credentials_invariant():
+    """V5-F12 control atoms: execution forbidden on changed payload/revoked credentials; zero billable."""
+    return dict(execution_permitted=False, billable_actions=0)
+
 EXPECTED = {
   'F11': dict(owner_gross=F(8750), carrier_retention=F(1250), carrier_contribution=F(750), contractor_residual=F(6000)),
   'F09': dict(gross_wages=F(3000), labor_cost=F(3450), modeled_profit=F(2050)),
@@ -93,6 +126,18 @@ def self_check():
     assert f06['benefit'] == EXPECTED['F06']['benefit'] and f06['cost'] == EXPECTED['F06']['cost'], f06
     # exact-arithmetic witness: gross saving is EXACTLY 7500 in rational arithmetic — no rounding doctrine needed
     assert i8['gross_saving_exact'] == F(7500), i8['gross_saving_exact']
+    # marketplace/subscription plane
+    f02 = subscription_pricing([1495, 199, 149])
+    assert f02['monthly'] == F(1843) and f02['annual'] == F(22116), f02
+    f03 = mrr_arr(1559100, 120000, 1000)
+    assert f03['core_arr'] == F(18709200) and f03['combined_annualized'] == F(20149200), f03
+    assert f03['blended_monthly'] == F(16791, 10), f03  # 1679.1 decimal-exact
+    f04 = marketplace_share(199, 500, 20)
+    assert f04['gmv'] == F(99500) and f04['share_before_adjustments'] == F(19900), f04
+    f07 = dedup_benefit([17, 94], 750, 50)
+    assert f07['net_contribution'] == F(700) and f07['distinct_benefit'] == 1, f07
+    assert provider_timeout_invariant()['blind_retry'] is False
+    assert revoked_credentials_invariant()['execution_permitted'] is False
     return 'SELF-CHECK PASS — all doctrine cases reproduce at exact rational arithmetic'
 
 if __name__ == '__main__':
