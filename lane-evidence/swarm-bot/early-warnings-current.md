@@ -1,12 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-27T02:41:01.820Z)
+# SWARM BOT early warnings — current (2026-12-27T02:46:03.003Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 4h 33m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-27T02:23:37.000Z |
+| critical | cto | dead | 4h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-27T02:19:03.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | dead | 2d | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
@@ -23,4 +23,3 @@ Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
 - **critical** 98bcae2 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 42d152a landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** c86735f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** 345094c landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
