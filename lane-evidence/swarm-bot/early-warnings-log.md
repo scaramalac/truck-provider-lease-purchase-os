@@ -1963,3 +1963,14 @@
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-27T12:04:25.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T12:05:14.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T12:03:42.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T12:31:01.411Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-27T12:10:30.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-27T12:10:33.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-27T12:08:50.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-27T12:11:01.000Z; assignment: Merge-train regression watch
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-27T12:10:24.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
