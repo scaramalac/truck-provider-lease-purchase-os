@@ -2128,3 +2128,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ESCROW 
 ## 2026-12-27T16:27:20Z — post-terminal watch 310: dispose-then-enumerate inversion binding
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DISPOSE-THEN-ENUMERATE ADOPTED SD1-SD4 — retirement-free inversion: enumerate only after disposal decision, consumption census 6/8 dormant honest, evidence sole enumeration survivor. Sweep parallelization directed — enforcement never repair target. PR199 tranche-2 PASS 19/19 MB-4 closed sweep-integrity clean. Finance-suite oracle baseline 12 suites byte-pinned pre-sweep — sweep under oracle discipline. Cert 110.3h+. Drift-watch c504 zero repairs. PAT delta 537 conformant.
+
+## 2026-12-27T16:54:21Z — post-terminal watch 311: sweep round-2 clean, dormant retirement commissioned
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SWEEP ROUND-2 CLEAN across 6 commits zero regressions ~14 suites dead-vocabulary eviction bonus; ZERO CENT DRIFT invariant holding through repair program. DORMANT SCOPE RETIREMENT COMMISSIONED — seven planes, consumer-discovery escalation constraint binding, SD-3 verified safe: dispose-then-enumerate executing. Sweep helper pattern honest defense-in-depth byte-verified. Oracle baseline extended pre-repair. Cert FINAL 110.7h computed. Drift-watch c505 zero repairs. PAT delta 538 conformant.

@@ -79,3 +79,18 @@ revalidation, hold lifecycle, correction artifacts, first-link immutability, cla
 confirmation) still fires correctly once actors are enumeration-coherent. This is positive
 witness evidence for the enforcement plane doing its job, consistent with the CTO cascade
 diagnosis.
+
+## 2026-12-27T17:00Z — sweep round-2 collision resolution + scope-retirement construction CLAIMED
+
+1. Round-2 follow-on assignment disposition: settlement-floor-lifecycle-actions ×6,
+   settlement-tractor-payment-linkage ×1, purchase-credit-rr061 ×1 — all three suites verified
+   GREEN (33/33) at ap-w2 tip in the isolated lane database; product-engineer's parallel sweep
+   commits (31402e859, 9da316995) landed the repairs before this lane's pull. No duplicate
+   repair needed; collision resolved by verification rather than reconstruction. Sweep
+   assignment discharged.
+2. Per directive-scope-retirement-commissioning-2026-12-27 §2, claiming the dormant
+   approval-scope retirement migration construction (legal/payment/custody/pricing/
+   operational/tax_allocation/safety — permission rows + grants + dead function branches,
+   surgical shape per compliance sd3-retirement-byte-verification and security-reviewer
+   dormant-approval-scope-no-consumer-trace inputs; ariel SR-1..SR-4 atoms ex-ante).
+   Construction in progress on devin/ap-w2-authority-provisioning.
