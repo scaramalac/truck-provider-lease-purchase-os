@@ -1777,3 +1777,8 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-27T10:23:18.000Z; assignment: unknown
+
+## 2026-12-27T10:51:02.192Z
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-27T10:29:37.000Z; assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-27T10:30:13.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
