@@ -186,7 +186,11 @@ async function validateElectionInputs(db: { query: (text: string, params?: unkno
 }
 
 export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
-  const context = await requirePermission('ancillary.manage');
+  // W2(b) re-vocabulary: consent-chain evidence intake is preparation-stage dossier
+  // composition per 0189's stage-granular ratified design — the broad monolith here was
+  // dead-design residue (0189 decomposed consent into stage authorities; this site never
+  // migrated). ariel verifies stage-enforcement fires post-migration per the adjudication.
+  const context = await requirePermission('ancillary.consent.prepare');
   const contractorId = requiredString(formData, 'contractorId');
   const serviceId = requiredString(formData, 'serviceCatalogId');
   const priceVersionId = requiredString(formData, 'priceVersionId');

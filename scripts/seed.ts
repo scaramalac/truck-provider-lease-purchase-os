@@ -43,9 +43,13 @@ const rolePermissionMap: Record<string, string[]> = {
   // E1): owner is EXCLUDED from the equipment write/assign/maintenance plane consistent with
   // the staff-plane separation doctrine — read-plane visibility preserved. without this
   // excision the synthetic estate would contradict the migration-plane enumeration the
-  // e2e plane measures against. pilot owner-operator staff-hat question rides the phase-40
-  // open item — neither expansion nor contraction by silent assumption.
-  company_owner: permissions.filter((code) => !['equipment.write','equipment.assign','equipment.maintenance.write'].includes(code)),
+  // e2e plane measures against. 0279 wave completion extends the excision to the vacuum
+  // families' staff-authority write planes (kpi.manage, governance.manage, decisions.manage,
+  // ancillary.manage); integrations.manage owner-inclusion is adjudication-proposed as
+  // owner-operational texture and deliberately NOT excised pending that adjudication.
+  // pilot owner-operator staff-hat question rides the phase-40 open item — neither
+  // expansion nor contraction by silent assumption.
+  company_owner: permissions.filter((code) => !['equipment.write','equipment.assign','equipment.maintenance.write','operations.kpi.manage','governance.manage','decisions.manage','ancillary.manage'].includes(code)),
   executive_management: ['decisions.manage','ancillary.read','ancillary.consent.approve','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','config.read','equipment.read','title.read','governance.read','launch_gate.read'],
   financial_controller: ['performance.analytics.read','ancillary.read','ancillary.consent.approve','ancillary.consent.correct','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','config.read','launch_gate.read','launch_gate.approve_financial'],
   accounting: ['ancillary.read','ancillary.manage','launch_gate.read'],

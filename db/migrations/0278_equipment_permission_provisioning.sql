@@ -21,6 +21,13 @@
 --     owner-operator staff-hat question rides the same phase-40 open item as
 --     documents.write — neither expansion nor contraction by silent assumption.
 
+-- maintenance_personnel is seed-born only (0102 births dispatcher/equipment_management
+-- migration-plane but not this role) — the FK role_permissions_role_code_fkey correctly
+-- refused the grants on a bare chain. role birth precedes grants, same genus as 0102.
+insert into roles(code,name) values
+  ('maintenance_personnel','Maintenance personnel')
+on conflict(code) do nothing;
+
 insert into permissions(code,description) values
   ('equipment.read','read equipment fleet identity and operational records'),
   ('equipment.write','administer equipment acquisition and lifecycle details'),
