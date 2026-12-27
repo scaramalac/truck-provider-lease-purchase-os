@@ -1,0 +1,383 @@
+{
+ "accounting_periods": {
+  "pageSqlReads": 0,
+  "pageRefs": 0,
+  "apiSqlReads": 0,
+  "actionSqlReads": 2,
+  "libSqlReads": 1,
+  "libRefs": 1,
+  "samplePages": [],
+  "sampleLibSql": [
+   "lib/finance/equipment-group-accounting.ts"
+  ],
+  "sampleLibRef": [
+   "lib/finance/equipment-group-accounting.ts"
+  ],
+  "totalRefs": 3
+ },
+ "business_config_versions": {
+  "pageSqlReads": 3,
+  "pageRefs": 3,
+  "apiSqlReads": 0,
+  "actionSqlReads": 1,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx",
+   "app/(authenticated)/dashboard/page.tsx",
+   "app/(authenticated)/lease-agreements/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 4
+ },
+ "business_relocation_tasks": {
+  "pageSqlReads": 2,
+  "pageRefs": 2,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx",
+   "app/(authenticated)/reports/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 3
+ },
+ "company_location_records": {
+  "pageSqlReads": 1,
+  "pageRefs": 1,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 1
+ },
+ "conflict_of_interest_register": {
+  "pageSqlReads": 1,
+  "pageRefs": 1,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 2
+ },
+ "entity_jurisdiction_records": {
+  "pageSqlReads": 1,
+  "pageRefs": 1,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 1
+ },
+ "governance_controls": {
+  "pageSqlReads": 1,
+  "pageRefs": 1,
+  "apiSqlReads": 0,
+  "actionSqlReads": 1,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 2
+ },
+ "ifta_service_enrollments": {
+  "pageSqlReads": 2,
+  "pageRefs": 2,
+  "apiSqlReads": 0,
+  "actionSqlReads": 1,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx",
+   "app/portal/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 3
+ },
+ "integration_connections": {
+  "pageSqlReads": 2,
+  "pageRefs": 2,
+  "apiSqlReads": 0,
+  "actionSqlReads": 1,
+  "libSqlReads": 1,
+  "libRefs": 1,
+  "samplePages": [
+   "app/(authenticated)/dashboard/page.tsx",
+   "app/(authenticated)/integrations/page.tsx"
+  ],
+  "sampleLibSql": [
+   "lib/integrations/datatruck-import.ts"
+  ],
+  "sampleLibRef": [
+   "lib/integrations/datatruck-import.ts"
+  ],
+  "totalRefs": 4
+ },
+ "launch_gates": {
+  "pageSqlReads": 2,
+  "pageRefs": 2,
+  "apiSqlReads": 0,
+  "actionSqlReads": 1,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx",
+   "app/(authenticated)/dashboard/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 3
+ },
+ "legal_entities": {
+  "pageSqlReads": 5,
+  "pageRefs": 5,
+  "apiSqlReads": 2,
+  "actionSqlReads": 4,
+  "libSqlReads": 1,
+  "libRefs": 1,
+  "samplePages": [
+   "app/(authenticated)/administration/page.tsx",
+   "app/(authenticated)/ancillary-revenue/page.tsx",
+   "app/(authenticated)/compliance/page.tsx"
+  ],
+  "sampleLibSql": [
+   "lib/finance/equipment-group-accounting.ts"
+  ],
+  "sampleLibRef": [
+   "lib/finance/equipment-group-accounting.ts"
+  ],
+  "totalRefs": 12
+ },
+ "organizations": {
+  "pageSqlReads": 0,
+  "pageRefs": 0,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 2,
+  "samplePages": [],
+  "sampleLibSql": [],
+  "sampleLibRef": [
+   "lib/cut-call-path-inventory.ts",
+   "lib/rc-g24-uat-rollup.ts"
+  ],
+  "totalRefs": 2
+ },
+ "performance_alert_events": {
+  "pageSqlReads": 2,
+  "pageRefs": 2,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/performance/analytics/page.tsx",
+   "app/(authenticated)/uat/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 3
+ },
+ "performance_canonical_events": {
+  "pageSqlReads": 3,
+  "pageRefs": 3,
+  "apiSqlReads": 0,
+  "actionSqlReads": 1,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/performance/operations/page.tsx",
+   "app/(authenticated)/performance/page.tsx",
+   "app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 4
+ },
+ "performance_driver_contractor_assignments": {
+  "pageSqlReads": 0,
+  "pageRefs": 0,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 0
+ },
+ "performance_drivers": {
+  "pageSqlReads": 5,
+  "pageRefs": 5,
+  "apiSqlReads": 0,
+  "actionSqlReads": 2,
+  "libSqlReads": 2,
+  "libRefs": 2,
+  "samplePages": [
+   "app/(authenticated)/performance/operations/page.tsx",
+   "app/(authenticated)/performance/page.tsx",
+   "app/(authenticated)/performance/screening/page.tsx"
+  ],
+  "sampleLibSql": [
+   "lib/legal-workflow/fact-derivation.ts",
+   "lib/performance/calculation-service.ts"
+  ],
+  "sampleLibRef": [
+   "lib/legal-workflow/fact-derivation.ts",
+   "lib/performance/calculation-service.ts"
+  ],
+  "totalRefs": 9
+ },
+ "performance_equipment_incidents": {
+  "pageSqlReads": 2,
+  "pageRefs": 2,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 1,
+  "libRefs": 1,
+  "samplePages": [
+   "app/(authenticated)/performance/operations/page.tsx",
+   "app/(authenticated)/performance/page.tsx"
+  ],
+  "sampleLibSql": [
+   "lib/performance/financial-correlation.ts"
+  ],
+  "sampleLibRef": [
+   "lib/performance/financial-correlation.ts"
+  ],
+  "totalRefs": 4
+ },
+ "performance_ingestion_runs": {
+  "pageSqlReads": 1,
+  "pageRefs": 1,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/performance/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 1
+ },
+ "performance_scorecard_policies": {
+  "pageSqlReads": 1,
+  "pageRefs": 1,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/performance/policy/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 1
+ },
+ "program_options": {
+  "pageSqlReads": 6,
+  "pageRefs": 6,
+  "apiSqlReads": 0,
+  "actionSqlReads": 2,
+  "libSqlReads": 1,
+  "libRefs": 1,
+  "samplePages": [
+   "app/(authenticated)/contractors/[id]/page.tsx",
+   "app/(authenticated)/lease-agreements/page.tsx",
+   "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx"
+  ],
+  "sampleLibSql": [
+   "lib/legal-workflow/fact-derivation.ts"
+  ],
+  "sampleLibRef": [
+   "lib/legal-workflow/fact-derivation.ts"
+  ],
+  "totalRefs": 9
+ },
+ "regulatory_change_register": {
+  "pageSqlReads": 1,
+  "pageRefs": 1,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 1
+ },
+ "risk_register": {
+  "pageSqlReads": 1,
+  "pageRefs": 1,
+  "apiSqlReads": 0,
+  "actionSqlReads": 0,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 1
+ },
+ "supplemental_insurance_enrollments": {
+  "pageSqlReads": 3,
+  "pageRefs": 3,
+  "apiSqlReads": 0,
+  "actionSqlReads": 1,
+  "libSqlReads": 0,
+  "libRefs": 0,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx",
+   "app/(authenticated)/reports/page.tsx",
+   "app/portal/page.tsx"
+  ],
+  "sampleLibSql": [],
+  "sampleLibRef": [],
+  "totalRefs": 4
+ },
+ "workflow_definitions": {
+  "pageSqlReads": 1,
+  "pageRefs": 1,
+  "apiSqlReads": 0,
+  "actionSqlReads": 2,
+  "libSqlReads": 1,
+  "libRefs": 1,
+  "samplePages": [
+   "app/(authenticated)/compliance/page.tsx"
+  ],
+  "sampleLibSql": [
+   "lib/integrations/datatruck-import.ts"
+  ],
+  "sampleLibRef": [
+   "lib/integrations/datatruck-import.ts"
+  ],
+  "totalRefs": 4
+ }
+}
