@@ -111,7 +111,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('preserves reversal lineage through repeated fixture settlement reseeding', async () => {
     const organizationId = await firstOrganization();
     const ownerId = await firstUser();
-    const actors = await migrationFixtureDb(async (db) => db.query<{ email: string; id: string }>(`select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`, []));
+    const actors = await migrationFixtureDb(async (db) => db.query<{ email: string; id: string }>(`select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid','synthetic.accounting.preparer@example.invalid')`, []));
     await migrationOwnerDbClient(async (client) => {
       try {
         await client.query('begin');
@@ -132,11 +132,12 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         if (!target) throw new Error('posted journaled performance fixture settlement missing');
         const controllerId = actors.rows.find((row) => row.email === 'synthetic.controller@example.invalid')?.id;
         const posterId = actors.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')?.id;
-        if (!controllerId || !posterId) throw new Error('synthetic reversal actors missing');
+        const preparerId = actors.rows.find((row) => row.email === 'synthetic.accounting.preparer@example.invalid')?.id;
+        if (!controllerId || !posterId || !preparerId) throw new Error('synthetic reversal actors missing');
         const batch = await client.query<{ id: string }>(
           `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
            values($1,$2,'settlement_reversal',$3,'approved',$4,$5,true) returning id`,
-          [organizationId, target.legal_entity_id, `test-reversal-${target.id}`, controllerId, ownerId]
+          [organizationId, target.legal_entity_id, `test-reversal-${target.id}`, preparerId, controllerId]
         );
         const sourceLines = await client.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(
           `select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where journal_entry_id=$1 and organization_id=$2`,

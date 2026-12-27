@@ -30,8 +30,11 @@ async function buildPermissionFixture(tag: string) {
     return {
       organizationId,
       legalEntityId: legalEntity.rows[0]!.id,
-      authorizedUserId: await mkUser('authorized', 'company_owner'),
-      approverUserId: await mkUser('approver', 'company_owner'),
+      // Ratified enumeration (D2): the authorized actor exercises ledger.prepare/post=accounting;
+      // the batch approver must hold ledger.approve=financial_controller. company_owner holds
+      // neither post-canon — resolver truthfulness is unchanged, the personas were masked-era.
+      authorizedUserId: await mkUser('authorized', 'accounting'),
+      approverUserId: await mkUser('approver', 'financial_controller'),
       deniedUserId: await mkUser('denied', null)
     };
   });
