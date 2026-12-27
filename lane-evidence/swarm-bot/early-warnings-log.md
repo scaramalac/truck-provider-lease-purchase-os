@@ -2737,3 +2737,11 @@
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-27T21:35:04.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-27T21:36:00.000Z; assignment: V5 conformance review
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-27T21:35:02.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-27T22:01:41.022Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-27T21:36:53.000Z; assignment: Security review/verdict relay
