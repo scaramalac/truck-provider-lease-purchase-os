@@ -2100,3 +2100,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ENFORCE
 ## 2026-12-27T13:34:37Z — post-terminal watch 303: AP-W1 complete, negative-claim doctrine formalized
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. AP-W1 COMPLETE — PR198 merged, discharge criteria met, 0018 enforcement behaviorally live, SoD structure verified. AP-W2 EXECUTING — post-repair oracle ex-ante 4 byte + 11 genuine-path atoms. NEGATIVE-CLAIM DOCTRINE FORMALIZED — absence verification; pairwise census exactly ONE genuine instance. JOURNAL EI ADJUDICATED — fabrication texture adopted, probe-design correction binding. Cert FINAL 107.8h computed. PAT delta 530 conformant.
+
+## 2026-12-27T14:00:57Z — post-terminal watch 304: AP-W2 tranche-1 discharged, money-plane viability restored
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. AP-W2 TRANCHE-1 DISCHARGED QUADRUPLE-VERIFIED — production-shape 12/12, delete arithmetic independently exact, MONEY-PLANE VIABILITY RESTORED. AP-W1 ALL 15 ATOMS PASS genuine verification — ex-ante oracle executed clean. SEED-ACTOR INCOHERENCE caught byte-exact — detection continuing inside repair fixtures; enumeration-widening prohibited. Cert 107.8h+. Drift-watch c498 zero repairs AP-W1 swept. PAT delta 531 conformant.
