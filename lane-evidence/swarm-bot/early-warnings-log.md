@@ -2520,3 +2520,7 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-27T18:40:20.000Z; assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T19:06:19.314Z
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-27T18:43:18.000Z; assignment: unknown
