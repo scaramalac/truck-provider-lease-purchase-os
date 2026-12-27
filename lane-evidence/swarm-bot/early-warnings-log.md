@@ -2860,3 +2860,42 @@
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-27T22:48:36.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-27T22:49:16.000Z; assignment: V5 conformance review
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-27T22:48:30.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-27T23:16:01.455Z
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-27T23:21:01.415Z
+- WARNING: `arman` entered idle (was active), age 23m, last activity 2026-12-27T22:57:54.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-27T22:57:30.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-27T22:58:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T23:26:01.475Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-27T23:05:46.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-27T23:05:40.000Z; assignment: unknown
+- WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T23:02:05.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-27T23:05:34.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-27T23:05:04.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T23:31:01.490Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-27T23:08:09.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T23:09:43.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-27T23:10:01.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T23:36:01.561Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-27T23:15:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-27T23:15:07.000Z; assignment: unknown
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T23:15:07.000Z; assignment: unknown

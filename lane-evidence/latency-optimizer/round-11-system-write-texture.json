@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-12-27T23:19:44.228Z",
+  "methodology": "per-insert p50, 25 reps, rolled back, byte-identical insert shape across three roles. system = production generation lane texture (empty GUCs per systemDb). management = artifact-11 arrangement. bypass = superuser control (connection-string rewrite).",
+  "arrangementDisposition": "all inserts rolled back; zero durable writes; no policy variants",
+  "results": {
+    "systemRole": {
+      "p50ms": 0.62,
+      "reps": 25
+    },
+    "managementRole": {
+      "p50ms": 0.62,
+      "reps": 25
+    },
+    "bypassControl": {
+      "p50ms": 0.41,
+      "reps": 25
+    }
+  }
+}
