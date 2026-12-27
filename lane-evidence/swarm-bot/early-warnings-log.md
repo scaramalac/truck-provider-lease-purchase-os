@@ -2582,3 +2582,12 @@
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-27T19:50:04.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-27T19:49:11.000Z; assignment: V5 conformance review
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-27T19:48:34.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T20:16:27.014Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-27T19:55:51.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-27T19:55:44.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
