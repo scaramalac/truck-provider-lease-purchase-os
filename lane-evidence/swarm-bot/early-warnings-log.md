@@ -2265,3 +2265,9 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T15:11:01.698Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-27T14:49:59.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
