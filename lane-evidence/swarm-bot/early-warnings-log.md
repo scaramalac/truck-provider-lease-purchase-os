@@ -2787,3 +2787,10 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-27T22:09:18.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-27T22:08:58.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T22:36:02.546Z
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-27T22:12:27.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-27T22:13:44.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-27T22:12:38.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
