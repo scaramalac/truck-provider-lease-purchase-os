@@ -1,14 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-27T12:06:01.554Z)
+# SWARM BOT early warnings — current (2026-12-27T12:11:01.450Z)
 
 Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-27T11:44:54.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-27T11:44:24.000Z |
-| warning | gino | idle | 24m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-27T11:41:53.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-27T11:50:15.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-27T11:50:24.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-27T11:50:20.000Z |
 
 ## Freeze-window warnings
 - **critical** 54edf54 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #197 from scaramalac/devin/r12-pe4-enforcement-errors

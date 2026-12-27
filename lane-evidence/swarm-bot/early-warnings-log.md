@@ -1925,3 +1925,11 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T12:11:01.450Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-27T11:50:15.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-27T11:50:24.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-27T11:50:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
