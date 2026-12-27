@@ -275,8 +275,23 @@ test('contractor portal is scoped and contractor-only users cannot enter managem
   await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();
 });
 
-test('owner can invite an auditor who accepts, enrolls MFA, and is denied administration', async ({ page }) => {
-  await signInOwner(page);
+test('executive management can invite an auditor who accepts, enrolls MFA, and is denied administration', async ({ page }) => {
+  // re-principaled owner -> executive_management per the ratified enumeration: independent_auditor is
+  // privileged-plane (0225 v_privileged), and users.assign_privileged is EX-only by deliberate anti-fraud
+  // separation — owner manages users but cannot grant privileged authority, including via invitation.
+  // The invite form byte-confirms the design: privileged role options are hidden from non-EX inviters.
+  const execEmail = `exec-inviter-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Executive Inviter',password_hash,'active',true from users where email=$2 returning id`,
+      [execEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
+  await signInManagementUser(page, execEmail, /dashboard/);
   const unique = Date.now().toString();
   const email = `auditor-${unique}@example.invalid`;
   const password = `Synthetic-${unique}-Pass!`;

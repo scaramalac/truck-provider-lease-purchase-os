@@ -38,6 +38,33 @@ async function signInOwner(page: Page) {
   await page.waitForURL(/dashboard/);
 }
 
+async function signInCounsel(page: Page) {
+  const counselEmail = `counsel-phase12-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Phase12 Counsel',password_hash,'active',true from users where email=$2 returning id`,
+      [counselEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'legal_counsel','organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id]);
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [counselEmail, encryptSecret(knownTestTotpSecret)]
+    );
+    await db.query(`update users set mfa_enabled=true where email=$1`, [counselEmail]);
+  });
+  await page.goto('/login');
+  await page.locator('input[name="email"]').fill(counselEmail);
+  await page.locator('input[name="password"]').fill(password());
+  await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(/lease-agreements/);
+}
+
 async function signInContractor(page: Page) {
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(contractorEmail);
@@ -85,7 +112,9 @@ test('legal workflow detail rejects malformed or unknown identifiers and remains
 });
 
 test('management signing session route rejects malformed or unknown session identifiers', async ({ page }) => {
-  await signInOwner(page);
+  // counsel probe: legal.signature.manage (CP+LC ratified) gates the surface — owner is forbidden
+  // before the not-found measurement can execute; counsel is the genuine operator persona
+  await signInCounsel(page);
   await expectNotFoundPage(page, '/legal-workflows/sign/not-a-valid-session-id');
   await expectNotFoundPage(page, `/legal-workflows/sign/${randomUUID()}`);
 });
