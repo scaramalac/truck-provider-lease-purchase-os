@@ -2377,3 +2377,8 @@
 
 ## 2026-12-27T16:26:01.920Z
 - WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-27T16:03:26.000Z; assignment: CI-truth corroboration
+
+## 2026-12-27T16:31:02.114Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-27T16:10:21.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-27T16:10:16.000Z; assignment: unknown
