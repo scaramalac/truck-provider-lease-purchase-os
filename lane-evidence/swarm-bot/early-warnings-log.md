@@ -2543,3 +2543,7 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T19:18:10.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T19:46:02.308Z
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-27T19:23:34.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
