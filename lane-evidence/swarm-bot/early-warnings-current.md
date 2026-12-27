@@ -1,18 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-27T14:11:01.597Z)
+# SWARM BOT early warnings — current (2026-12-27T14:16:01.630Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-27T13:49:53.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-27T13:50:35.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-27T13:50:30.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-27T13:50:29.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-27T13:49:17.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-27T13:50:01.000Z |
+| warning | alva | idle | 20m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-27T13:55:27.000Z |
+| warning | data-analyst | idle | 23m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-27T13:52:06.000Z |
+| warning | gino | idle | 22m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-27T13:53:24.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-27T13:51:01.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-27T13:53:50.000Z |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-27T13:53:59.000Z |
 
 ## Freeze-window warnings
 - **critical** a1bfb10 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #198 from scaramalac/devin/ap-w1-authority-provisioning
