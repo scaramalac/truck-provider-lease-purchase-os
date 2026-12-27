@@ -1752,3 +1752,10 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T09:52:43.000Z; assignment: Security review/verdict relay
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-27T09:54:29.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-27T10:21:02.536Z
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T10:00:10.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
