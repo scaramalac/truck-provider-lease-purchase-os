@@ -1,5 +1,7 @@
 # AP-Program 39-Permission Enumeration Proposal — Security-Reviewer Input
 
+**ERRATA SUPERSEDED IN PART**: the contractor (CT) grants in this table are corrected by `ap-enumeration-joint-reconciliation-2026-12-27.md` — byte verification showed only `settlement.read` is genuinely dual-use; the other five CT grants were seed-echo of dead authority with no portal consumer. The reconciliation artifact is the authoritative joint position.
+
 Date: 2026-12-27
 Lane: security-reviewer
 Canon pin at authoring: `99c687976839e1e9ac053260f11780be019f39d0`
