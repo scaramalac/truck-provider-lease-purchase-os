@@ -2052,3 +2052,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CENSUS 
 ## 2026-12-27T08:47:10Z — post-terminal watch 291: round-12 opened at velocity
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ROUND-12 OPENED — R12-PE-1 export-grant census first finding: ZERO-PRESENCE WORSE THAN MISSING GRANT, ambiguity escalation honest; census byte-confirmation self-corrected (8 files/10 sites not 6) — correction-as-strengthening. Oracle atoms pre-committed ex-ante same-cycle; round-11 completion flowing directly into round-12 pickup zero idle gap. Cert FINAL 102.9h computed. Drift-watch c486 zero repairs. PAT delta 517 conformant.
+
+## 2026-12-27T09:09:54Z — post-terminal watch 292: round-12 discharging at velocity
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ROUND-12 DISCHARGING — R12-PE-1 discharged genuine-path; export-grant cascade census species generalizes 39/52, seed-masking totality 39/39 independent-replication CONFIRMED — environmental false-presence genus. PR196 repair atoms PASS mutation-verified causal-binding least-privilege-behavioral planner-confirmed. Cert FINAL 103.4h computed. Drift-watch zero repairs. PAT delta 518 conformant.
