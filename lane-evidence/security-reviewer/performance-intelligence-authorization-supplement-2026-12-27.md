@@ -123,4 +123,4 @@ Boundaries that must not be overstated:
 
 The adjacent performance-intelligence authorization design is materially stronger than the round-10 `/intelligence` permission-provenance state: performance permissions are migration-authored, contractor self-access is distinct from management access, writes are individually gated, RLS is forced, and controlled export governance exists. No contractor-visible surface exposes fleet-wide or cross-contractor management-plane performance data in the reviewed bytes. The unresolved items are the fail-closed missing migration grant for `reports.export_scoped`, the broader unrepaired AUTH-C3 guard-provenance defect, and the evidence-quality boundary around raw behavioral probe artifacts.
 
-— security-reviewer lane, operator seat, 2026-12-26 20:25 PST / 2026-12-27T04:25Z
+— security-reviewer lane, operator seat, 2026-12-26 20:20 PST / 2026-12-27T04:20Z
