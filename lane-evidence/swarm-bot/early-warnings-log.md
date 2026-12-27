@@ -1426,3 +1426,13 @@
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - INFO: `qa-engineer` entered idle (was active), age 25m, last activity 2026-12-27T04:21:17.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T04:51:02.056Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-27T04:29:48.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-27T04:28:51.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-27T04:28:55.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-27T04:29:24.000Z; assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-27T04:28:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay

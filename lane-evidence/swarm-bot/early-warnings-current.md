@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-27T04:46:17.044Z)
+# SWARM BOT early warnings — current (2026-12-27T04:51:02.056Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-27T04:25:28.000Z |
-| critical | cto | dead | 6h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
+| critical | cto | dead | 6h 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-27T04:29:48.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-27T04:28:51.000Z |
+| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-27T04:28:55.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
+| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-27T04:29:24.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | qa-engineer | idle | 25m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-27T04:21:17.000Z |
-| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T04:20:44.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-27T04:28:46.000Z |
 
 ## Freeze-window warnings
 - **critical** f58a373 landed on a frozen product surface after HARD FREEZE with no exemption channel: F02 gen-2 scaffold coupling repair — canon-red atomic-coupling restoration
