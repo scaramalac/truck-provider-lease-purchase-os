@@ -2446,3 +2446,7 @@
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-27T17:07:13.000Z; assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-27T17:07:54.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T17:36:03.411Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
