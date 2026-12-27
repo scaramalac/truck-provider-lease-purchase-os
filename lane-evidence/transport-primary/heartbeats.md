@@ -42,3 +42,40 @@ Cycle 12 complete. Verdict FAIL — 25/27 on management `/contractors`:
 2. Compliance register silent server cap — corpus expanded to 104 truth rows, footer affirmatively claims `100 of 100 records` (limit 100 page.tsx:24) — bounded-universe genus, sixth surface. Master register on same page is uncapped and honest (35 of 35) — correct pattern coexists.
 Positive: metrics exact incl. 45-day expiration arithmetic; row-sets exact; genuine application write-path end-to-end; access boundaries; residue zero.
 Evidence: lane-evidence/transport-primary/contractors-lifecycle-truth-audit-2026-12-27.{md,json} (JSON SHA-256 b885ac91460ac4e6d92ac423a2b10e975f41bc1aefd4f223be6efccf32642173). Canon absorbed through 974b8145e, zero product-byte movement. Harness corrections disclosed.
+
+## 2026-12-27T16:35Z — CTO directive-sweep-parallelization assignment COMPLETE (transport-primary)
+
+Binding assignment absorbed from lane-evidence/cto/directive-sweep-parallelization-2026-12-27.md:
+ancillary-database-controls (2 failures) + ancillary-settlement-cycle (2 failures) fixture-coherence
+repairs on devin/ap-w2-authority-provisioning.
+
+Outcome: both suites fully green, pushed in small per-suite commits — branch advanced
+f9754853c..d7e11845a (commits 8af357a05 database-controls, d7e11845a settlement-cycle).
+
+Byte-classification: all four failures class-(a) — fixture arrangement enumeration-incoherent.
+Zero class-(b) oracle re-pins required; zero class-(c) genuine product regressions found;
+zero enforcement bytes moved (constraint honored — no trigger/permission/constraint byte touched).
+
+Mechanism census (all four share one genus): masked-era fixtures arranged actors through
+owner-omnipotence or mis-tiered role texture; the ratified AP enumeration
+(adjudication-ap-enumeration-ratification-2026-12-27 — financial.approval.* three-way split
+AC-prepare/FC-review/EX-approve; ledger.prepare/post AC; settlement.draft/post AC-only) is now
+live at the database layer, and enforcement correctly refused the incoherent arrangements.
+Repairs: hold-approval chain recomposed with dedicated preparer/reviewer/approver at correct
+tiers; contractor-scoped negative probe re-pointed to the correct-permission role so it keeps
+measuring scope-binding rather than the wrong-permission layer (still negative); owner-as-
+preparer/poster ledger fixtures replaced with coherent accounting actors; settlement-cycle
+actors recomposed with a dedicated executive_management approver for correction-chain final
+approvals rather than dual-roling the poster — preserving the ratified three-way split texture.
+
+Verification posture: isolated lane database lease_purchase_os_apw2_test built purely from the
+ap-w2 tree migration chain (272 migrations through 0276) plus seed — no fleet-shared database
+bytes touched. database-controls 13/13 green; settlement-cycle 3/3 green. Work conducted in
+isolated worktree transport-primary-apw2; integration-branch checkout undisturbed.
+
+Notable observation for security-reviewer spot-verification: the failure cascade in these
+suites was entirely fixture-side — every enforcement probe measured (consent lineage, activation
+revalidation, hold lifecycle, correction artifacts, first-link immutability, classification
+confirmation) still fires correctly once actors are enumeration-coherent. This is positive
+witness evidence for the enforcement plane doing its job, consistent with the CTO cascade
+diagnosis.
