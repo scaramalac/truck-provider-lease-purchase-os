@@ -1,0 +1,184 @@
+{
+  "verdict": "20/22",
+  "passed": 20,
+  "total": 22,
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip",
+      "pass": true,
+      "expected": "tip 0267",
+      "actual": {
+        "latest": "0267_escrow_post_draft_interim_amendment.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline dispute corpus is empty (post-cleanup canonical state)",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "name": "anonymous access to disputes is gated",
+      "pass": true,
+      "expected": "login redirect or 401/403",
+      "actual": "200 http://localhost:3010/login"
+    },
+    {
+      "name": "contractor session cannot read management disputes surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/dashboard/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    },
+    {
+      "name": "baseline register renders zero data rows",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "baseline empty state is honest (no fabricated rows, no fabricated zero-count metrics)",
+      "pass": true,
+      "expected": "honest empty disclosure",
+      "actual": "0 of 0 records · page 1 of 1 · layout saved locally; filters retained only in this tab session"
+    },
+    {
+      "name": "six-row corpus footer discloses complete corpus (6 of 6)",
+      "pass": true,
+      "expected": "6 of 6 records",
+      "actual": "6 of 6 records · page 1 of 1 · layout saved locally; filters retained only in this tab session"
+    },
+    {
+      "name": "register renders exactly six rows for six-row corpus",
+      "pass": true,
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "name": "all six rows render row-for-row exact across all seven data columns in created_at-desc order",
+      "pass": true,
+      "expected": "zero mismatches",
+      "actual": []
+    },
+    {
+      "name": "null resolution_summary renders honest em-dash (no fabricated content)",
+      "pass": true,
+      "expected": "all unresolved rows show exactly —",
+      "actual": [
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    },
+    {
+      "name": "write-path status transition persisted exactly (resolved + resolution summary)",
+      "pass": true,
+      "expected": "resolved with exact summary",
+      "actual": {
+        "status": "resolved",
+        "resolution_summary": "Linehaul variance traced to accessorial misclassification; corrected in next statement.",
+        "has_resolved": true,
+        "assigned": "3d9cd18c-42bd-41f6-9958-c24754afd119"
+      }
+    },
+    {
+      "name": "write-path terminal status sets resolved_at and attributes actor",
+      "pass": true,
+      "expected": "resolved_at set + assigned_to owner",
+      "actual": {
+        "has_resolved": true,
+        "assigned": "3d9cd18c-42bd-41f6-9958-c24754afd119",
+        "ownerId": "3d9cd18c-42bd-41f6-9958-c24754afd119"
+      }
+    },
+    {
+      "name": "page-copy audit claim verified: status change writes dispute_status_changed lifecycle event",
+      "pass": true,
+      "expected": "exactly one new event with exact payload + actor",
+      "actual": {
+        "eventsAfter": "13",
+        "baselineEvents": "12",
+        "auditPayload": {
+          "status": "resolved",
+          "disputeId": "43a837f9-f563-44bb-9107-1625e5128963"
+        }
+      }
+    },
+    {
+      "name": "post-write re-render shows exact resolution summary and resolved status",
+      "pass": true,
+      "expected": "exact summary rendered",
+      "actual": "Linehaul variance traced to accessorial misclassification; corrected in next statement. open under_review resolution_proposed resolved closed withdrawn Save 6 of 6 records "
+    },
+    {
+      "name": "summary-less status update preserves prior resolution text (coalesce semantics honest)",
+      "pass": true,
+      "expected": "withdrawn + original summary preserved",
+      "actual": {
+        "status": "withdrawn",
+        "resolution_summary": "Escrow release schedule corrected and confirmed with contractor."
+      }
+    },
+    {
+      "name": "expansion corpus reconstructs in SQL truth (206 rows)",
+      "pass": true,
+      "expected": "206",
+      "actual": "206"
+    },
+    {
+      "name": "bounded-universe probe: footer does NOT falsely claim complete corpus at >200 truth rows",
+      "pass": false,
+      "expected": "footer must not claim 200 of 200 when truth is 206",
+      "actual": {
+        "footerExpanded": "200 of 200 records · page 1 of 8 · layout saved locally; filters retained only in this tab session",
+        "truthCount": "206"
+      }
+    },
+    {
+      "name": "bounded search probe: exact search for truth-existing deep-corpus row returns the row",
+      "pass": false,
+      "expected": "exact row found (truth: row exists at depth ~206)",
+      "actual": {
+        "searchRows": 0,
+        "footerSearch": "0 of 200 records · page 1 of 1 · layout saved locally; filters retained only in this tab session"
+      }
+    },
+    {
+      "name": "cross-tenant dispute invisible in owner register",
+      "pass": true,
+      "expected": "foreign marker absent",
+      "actual": "absent"
+    },
+    {
+      "name": "enforcement witness: contractor_lifecycle_events are append-only even for privileged cleanup",
+      "pass": true,
+      "expected": "delete refused as append-only/immutable",
+      "actual": "refused"
+    },
+    {
+      "name": "controlled residue zero after cleanup (dispute rows)",
+      "pass": true,
+      "expected": "0",
+      "actual": {
+        "residue": "0"
+      }
+    }
+  ],
+  "artifacts": {
+    "baselineCount": "0",
+    "baselineFooter": "0 of 0 records · page 1 of 1 · layout saved locally; filters retained only in this tab session",
+    "footer6": "6 of 6 records · page 1 of 1 · layout saved locally; filters retained only in this tab session",
+    "rows6count": 6,
+    "truthCountAfterExpansion": "206",
+    "footerExpanded": "200 of 200 records · page 1 of 8 · layout saved locally; filters retained only in this tab session",
+    "expandedRowsRendered": 200,
+    "footerSearch": "0 of 200 records · page 1 of 1 · layout saved locally; filters retained only in this tab session",
+    "searchRowCount": 0
+  }
+}

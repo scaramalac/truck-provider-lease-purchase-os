@@ -123,3 +123,16 @@ non-regression confirmed by the ancillary consent chain suites passing unchanged
 Compliance's arrangement-plane liveness doctrine bonus realized: the chain-machinery tests are
 genuinely production-representative for the first time. ariel's ex-ante atoms SR-1..SR-4 are
 now executable against canon bytes — the closure verification handoff is registered here.
+
+## 2026-12-27T18:20Z — disputes register truth audit FAIL 20/22 published
+
+Management /disputes (confidential protected-party workflow): two genuine failures, both
+bounded-universe genus — SEVENTH surface instance, first on a protected-party plane.
+(1) corpus expanded to 206 truth rows renders footer '200 of 200 records' (limit 200 page.tsx:10);
+(2) exact search for truth-existing deep-corpus row returns zero rows with '0 of 200 records' —
+fabricated nonexistence on the surface whose entire purpose is finding specific disputes.
+20 positives: six-status textured corpus row-for-row exact; genuine write-path end-to-end exact;
+page-copy audit claim VERIFIED (dispute_status_changed lifecycle event exact payload+actor);
+append-only enforcement witness — lifecycle events undeletable even for superuser cleanup;
+coalesce semantics honest; cross-tenant isolation; access boundaries; residue zero.
+Artifacts: disputes-truth-audit-2026-12-27.{md,json}.
