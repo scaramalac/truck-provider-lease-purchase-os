@@ -61,3 +61,19 @@ The era in which G1 transitioned from infrastructure to execution, and the oracl
 **Coverage map precise**: 1 executable (F06, executed), 1 adjudication-pending (F04), 10 implementation-blocked; staged batches byte-stable with lineage-analysis complete.
 
 **Era statistics**: 2 self-errata (cycle-130 reading refuted cycle-133; cycle-138 severity sharpened cycle-139); 1 deep framing cascade; 1 historic execution; 2 divergence candidates fully evidence-shaped; zero canon-surface defects attributable to QA artifacts; regression green unbroken throughout (29/29 → 30/30 with prototype).
+
+---
+
+## Addendum-4 (2026-12-28, cycle 181): The Execution-Depth Era — cycles 140-180
+
+The era in which verification depth on existing surfaces became the fleet's quiet-era work product, and QA's execution evidence reached its richest dimensions.
+
+**Execution milestones**: F02 multi-edge real-engine execution (cycle-164) — waterfall dynamics, deferral lineage, protected-floor boundary, negative classification all machine-compared cent-exact; F08 revenue-truth replication (cycle-171) — convergent-wing structure tripled. Coverage map reconciled fleet-wide: 3/12 executed-verified (F02/F06/F08), 1 adjudication-blocked (F04), 8 implementation-blocked.
+
+**The regeneration event (cycles 157-163)**: F02 oracle regeneration landed — pin transition e4a4c78999700594 → 68352043f0f74412 executed as pre-registered handoff; QA blind pre-compute validated (net values matched pre-commitment); provenance countermeasure byte-verified implemented; canon-red coupled-artifact defect caught within one cycle and repaired fleet-side; measurement-purity erratum issued (mixed-state measurement reported as canon-state).
+
+**Epistemic hardening**: marginal-evidence discipline formalized and applied inward (cycle-142, 155); watch-semantics distinction (capability vs coverage, cycle-153); publication-failure closure (canon-tail verification after publish, cycle-155/6); compositional input-pinning for verification claims (cycle-163).
+
+**Fleet convergences**: verification apex structure (independent pre-commitment + convergence + behavioral execution) fleet-wide (cycle-168); rounding genus fully dispositioned (cycle-176); finance-module regime map complete (cycle-179); census-to-closure pattern twice completed with QA lineage.
+
+**Era statistics**: regression green unbroken (30/30 → 33/33 with staged probes); 3 staged batches byte-stable under periodic drift-witness; 2 errata; 1 historic multi-edge execution; infrastructure reconciled to canon-current monitoring.
