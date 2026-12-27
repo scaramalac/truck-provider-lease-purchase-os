@@ -1,0 +1,19 @@
+BEGIN
+1109cf31-7e46-41ae-bf6d-47f942201c62
+9f2fbe51-c18e-470f-84d4-fdde6655cb57
+
+Aggregate  (cost=4519.80..4519.81 rows=1 width=8)
+  InitPlan 1 (returns $0)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=0.00..0.26 rows=1 width=16)
+  InitPlan 3 (returns $2)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  InitPlan 4 (returns $3)
+    ->  Result  (cost=0.00..0.26 rows=1 width=16)
+  ->  Bitmap Heap Scan on freight_transactions  (cost=87.92..4505.29 rows=5389 width=0)
+        Recheck Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (contractor_id = '9f2fbe51-c18e-470f-84d4-fdde6655cb57'::uuid))
+        Filter: (($0 = 'system'::text) OR ((organization_id = $1) AND (($2 <> 'contractor'::text) OR (contractor_id = $3))))
+        ->  Bitmap Index Scan on freight_transactions_settlement_window  (cost=0.00..86.57 rows=5415 width=0)
+              Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (contractor_id = '9f2fbe51-c18e-470f-84d4-fdde6655cb57'::uuid))
+ROLLBACK

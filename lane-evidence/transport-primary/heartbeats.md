@@ -136,3 +136,20 @@ page-copy audit claim VERIFIED (dispute_status_changed lifecycle event exact pay
 append-only enforcement witness — lifecycle events undeletable even for superuser cleanup;
 coalesce semantics honest; cross-tenant isolation; access boundaries; residue zero.
 Artifacts: disputes-truth-audit-2026-12-27.{md,json}.
+
+## 2026-12-27T19:15Z — e2e cascade sweep parallel slice CLAIMED: legal-signing x4 + legal-workflows x1
+
+Per directive-e2e-cascade-sweep-2026-12-27 ("PE lead, transport-primary parallel where
+divisible"), claiming the legal cluster: legal-signing.spec.ts x4 (controlled prerequisite
+failures 54, synthetic signing wizard completion 140, contractor decline terminal outcome 255,
+wet-signature review-before-completion 309) + legal-workflows.spec.ts x1 (command center
+blocked checklists 34). security-reviewer's pre-classification (class-(a) owner-omnipotence
+arrangement genus, retirement hypothesis survives first byte-contact) absorbed — expected
+repair shape is pure actor re-principaling to legal_counsel/compliance per the ratified
+enumeration, with per-step byte-classification for genuine read-only steps (owner retains
+legal.workflow.read). scan-registration same-commit discipline registered. Execution in the
+ap-w2 worktree against the isolated lane database.
+
+Also absorbed: directive-bounded-universe-genus-repair-2026-12-27 — this lane's disputes
+finding precipitated the genus repair program; standing re-audit assignment (disputes
+post-repair, protected-party verification plane) registered for when the repair lands.
