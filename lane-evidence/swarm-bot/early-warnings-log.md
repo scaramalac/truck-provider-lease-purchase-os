@@ -2250,3 +2250,10 @@
 ## 2026-12-27T14:56:01.740Z
 - WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T14:32:07.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-27T14:33:40.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T15:01:01.832Z
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-27T14:39:03.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-27T14:38:41.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T14:40:34.000Z; assignment: unknown
