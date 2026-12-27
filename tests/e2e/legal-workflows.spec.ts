@@ -52,7 +52,7 @@ test('management legal command center and workflow detail render deterministic b
   // read+evidence chain — page-render assertions byte-unchanged.
   const counselEmail = `workflow-counsel-${Date.now()}@example.invalid`;
   await createCounselUser(counselEmail);
-  await signIn(page, counselEmail, /lease-agreements/);
+  await signIn(page, counselEmail, /\/contractors/);
   await page.goto('/legal-workflows');
   await expect(page.getByRole('heading', { name: 'Legal Command Center' })).toBeVisible();
   await expect(page.getByText('Mandatory missing workflow documents')).toBeVisible();

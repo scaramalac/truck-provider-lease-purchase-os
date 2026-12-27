@@ -81,7 +81,7 @@ test('controlled signing prerequisite failures render operator errors without cr
 
   const managementContext = await browser.newContext();
   const managementPage = await managementContext.newPage();
-  await signIn(managementPage, counselEmail, /lease-agreements/);
+  await signIn(managementPage, counselEmail, /\/contractors/);
   await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
   await managementPage.getByRole('button', { name: 'Prepare synthetic signing package' }).click();
@@ -186,7 +186,7 @@ test('synthetic signing wizard completes contractor signature and carrier counte
 
   const managementContext = await browser.newContext();
   const managementPage = await managementContext.newPage();
-  await signIn(managementPage, counselEmail, /lease-agreements/);
+  await signIn(managementPage, counselEmail, /\/contractors/);
   await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await expect(managementPage.getByRole('heading', { name: 'Synthetic signature package' })).toBeVisible();
   await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
@@ -293,7 +293,7 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
   }
   const managementContext = await browser.newContext();
   const managementPage = await managementContext.newPage();
-  await signIn(managementPage, counselEmail, /lease-agreements/);
+  await signIn(managementPage, counselEmail, /\/contractors/);
   await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
   await managementPage.getByRole('button', { name: 'Prepare synthetic signing package' }).click();
@@ -332,7 +332,7 @@ test('manual wet-signature evidence requires review before lifecycle completion 
   });
   const context = await browser.newContext();
   const page = await context.newPage();
-  await signIn(page, counselEmail, /lease-agreements/);
+  await signIn(page, counselEmail, /\/contractors/);
   await page.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await expect(page.getByRole('heading', { name: 'Manual, wet-signature and notarization fallback' })).toBeVisible();
   await page.locator('select[name="requiredDocumentInstanceId"]').selectOption(fixture.required_document_instance_id);
@@ -362,7 +362,7 @@ test('manual wet-signature evidence requires review before lifecycle completion 
   });
   const reviewerContext = await browser.newContext();
   const reviewerPage = await reviewerContext.newPage();
-  await signIn(reviewerPage, reviewerEmail, /lease-agreements/);
+  await signIn(reviewerPage, reviewerEmail, /\/contractors/);
   await reviewerPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await reviewerPage.locator('input[name="verificationNotes"]').fill('Rendered synthetic hash and scan evidence verified.');
   await reviewerPage.getByRole('button', { name: 'Verify manual execution' }).click();

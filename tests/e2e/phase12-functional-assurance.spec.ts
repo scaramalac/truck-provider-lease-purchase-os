@@ -62,7 +62,7 @@ async function signInCounsel(page: Page) {
   await page.locator('input[name="password"]').fill(password());
   await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.waitForURL(/lease-agreements/);
+  await page.waitForURL(/\/contractors/);
 }
 
 async function signInContractor(page: Page) {
