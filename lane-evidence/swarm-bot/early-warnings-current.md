@@ -1,20 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-27T07:11:04.074Z)
+# SWARM BOT early warnings — current (2026-12-27T07:16:03.722Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 20m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-27T06:50:36.000Z |
-| warning | avatar | idle | 22m | young-peace | Merge-train regression watch | 2026-12-27T06:48:10.000Z |
-| warning | cto | idle | 1h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T05:32:19.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-27T06:49:11.000Z |
+| warning | cto | idle | 1h 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T05:32:19.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-27T06:55:31.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-27T06:55:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-27T06:48:26.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-27T06:48:06.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-27T06:50:56.000Z |
-| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-27T06:48:56.000Z |
-| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-27T06:48:34.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-27T06:54:53.000Z |
 
 ## Freeze-window warnings
 - **critical** b342b5d landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(portal): FINDING-2 negative-suppression repair — signed settlement-cash validation split (#194)
