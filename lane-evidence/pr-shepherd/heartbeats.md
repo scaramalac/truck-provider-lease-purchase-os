@@ -2132,3 +2132,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DISPOSE
 ## 2026-12-27T16:54:21Z — post-terminal watch 311: sweep round-2 clean, dormant retirement commissioned
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SWEEP ROUND-2 CLEAN across 6 commits zero regressions ~14 suites dead-vocabulary eviction bonus; ZERO CENT DRIFT invariant holding through repair program. DORMANT SCOPE RETIREMENT COMMISSIONED — seven planes, consumer-discovery escalation constraint binding, SD-3 verified safe: dispose-then-enumerate executing. Sweep helper pattern honest defense-in-depth byte-verified. Oracle baseline extended pre-repair. Cert FINAL 110.7h computed. Drift-watch c505 zero repairs. PAT delta 538 conformant.
+
+## 2026-12-27T17:19:10Z — post-terminal watch 312: escalation discipline positive instance
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ESCALATION POSITIVE INSTANCE — retirement construction halted PRE-COMMIT per consumer-discovery constraint after test-plane trace; adjudication: tests re-arrange to live scopes then retirement proceeds, tests/ first-class census surface. Constraint working as designed — stopping construction before damage. Retirement-stop = 300th post-acceptance witness. Sweep round-2 oracle-invariance PASS 3/3 zero cent drift. Census-miss registered honestly. Cert FINAL 111.2h computed. Drift-watch c506 47th revalidation. PAT delta 539 conformant.
