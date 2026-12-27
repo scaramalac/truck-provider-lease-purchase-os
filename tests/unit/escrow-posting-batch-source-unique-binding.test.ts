@@ -106,7 +106,10 @@ async function createFixture(tag: string) {
 async function createActors(organizationId: string, tag: string) {
   return migrationFixtureDb(async (db) => {
     const approver = await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
-    const approver2 = await createSessionUser(db, { organizationId, tag, label: 'approver2', roleCode: 'financial_controller' });
+    // Ratified enumeration texture: this actor is passed as preparedByUserId throughout — the
+    // preparation role in the ratified enumeration (ledger.prepare=accounting, D2). FC canonically
+    // cannot prepare; the pre-canon seed granted FC prepare+approve jointly, masking the genus.
+    const approver2 = await createSessionUser(db, { organizationId, tag, label: 'approver2', roleCode: 'accounting' });
     const calculator = await createSessionUser(db, { organizationId, tag, label: 'calculator', roleCode: ['accounting', 'financial_controller'] });
     const poster = await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' });
     // P1-SEC-3 fixture modernization: valid step-up evidence in arrangement for actors

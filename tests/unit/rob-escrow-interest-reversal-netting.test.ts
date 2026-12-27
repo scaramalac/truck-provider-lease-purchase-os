@@ -88,16 +88,22 @@ async function createFixture(tag: string) {
 async function createActors(organizationId: string, tag: string) {
   return migrationFixtureDb(async (db) => {
     const approver = await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
-    const approver2 = await createSessionUser(db, { organizationId, tag, label: 'approver2', roleCode: 'financial_controller' });
+    // Ratified enumeration texture: this actor is passed as preparedByUserId throughout — the
+    // preparation role in the ratified enumeration (ledger.prepare=accounting, D2). FC canonically
+    // cannot prepare; the pre-canon seed granted FC prepare+approve jointly, masking the genus.
+    const approver2 = await createSessionUser(db, { organizationId, tag, label: 'approver2', roleCode: 'accounting' });
     const calculator = await createSessionUser(db, { organizationId, tag, label: 'calculator', roleCode: ['accounting', 'financial_controller'] });
     const reversalActor = await createSessionUser(db, { organizationId, tag, label: 'reversal', roleCode: 'accounting' });
     const poster = await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' });
+    // Dedicated preparation principal: ledger.prepare=accounting ratified (D2); distinct user from
+    // poster per SoD. Neither approver (FC) nor approver2-as-session can coherently prepare.
+    const batchPreparer = await createSessionUser(db, { organizationId, tag, label: 'batchpreparer', roleCode: 'accounting' });
     // P1-SEC-3 fixture modernization: valid step-up evidence in arrangement for actors
     // performing gated financial actions — enforcement unchanged, exactly as production.
-    for (const actor of [approver, approver2, calculator, reversalActor, poster]) {
+    for (const actor of [approver, approver2, calculator, reversalActor, poster, batchPreparer]) {
       await recordStepUpFixture(db, organizationId, actor.userId, ['financial_approval']);
     }
-    return { approver, approver2, calculator, reversalActor, poster };
+    return { approver, approver2, calculator, reversalActor, poster, batchPreparer };
   });
 }
 
@@ -129,7 +135,7 @@ describe('escrow interest payment reversal netting', () => {
       treasuryRateRecordId: fixture.rateRecordId,
       periodStart: '2026-01-01',
       periodEnd: '2026-04-11',
-      preparedByUserId: actors.approver.userId,
+      preparedByUserId: actors.batchPreparer.userId,
       postingUserId: actors.poster.userId
     }))).rejects.toThrow('redirect:/escrow-reserves?interest=calculated');
 
@@ -148,7 +154,7 @@ describe('escrow interest payment reversal netting', () => {
       amountCents,
       paymentDate: '2026-04-11',
       escrowInterestPeriodId: periodId,
-      preparedByUserId: actors.approver2.userId,
+      preparedByUserId: actors.batchPreparer.userId,
       postingUserId: actors.poster.userId,
       idempotencyKey: randomUUID()
     });
@@ -186,7 +192,7 @@ describe('escrow interest payment reversal netting', () => {
       treasuryRateRecordId: fixture.rateRecordId,
       periodStart: '2026-01-01',
       periodEnd: '2026-04-11',
-      preparedByUserId: actors.approver.userId,
+      preparedByUserId: actors.batchPreparer.userId,
       postingUserId: actors.poster.userId
     }))).rejects.toThrow('redirect:/escrow-reserves?interest=calculated');
     const period = await systemDb(async (db) => db.query<{ id: string }>(
@@ -200,7 +206,7 @@ describe('escrow interest payment reversal netting', () => {
       amountCents: '2000',
       paymentDate: '2026-04-11',
       escrowInterestPeriodId: periodId,
-      preparedByUserId: actors.approver2.userId,
+      preparedByUserId: actors.batchPreparer.userId,
       postingUserId: actors.poster.userId,
       idempotencyKey: randomUUID()
     };
