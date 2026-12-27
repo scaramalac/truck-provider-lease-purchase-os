@@ -544,3 +544,4 @@
 - 01:28Z quiet — round-11 first fruit: rendered-verification census 15/16 verified, plurality regimes 3+4 machine-encoded, cert 95.6h. No metric routing. Lane idle-correct.
 - 01:59Z quiet — PR192 plurality census pre-merge PASS, utilization recovery at velocity, PAT delta-502. No metric routing. Lane idle-correct.
 - 02:26Z quiet — PR192 merged direction-discriminating pins regimes 3+4, vacuity live-fired, cert FINAL four days elapsed. No metric routing. Lane idle-correct.
+- 02:49Z quiet — signing-ceremony ex-ante oracle (eight pins pre-committed blind, anti-laundering DB-binding), PR192 triple-verified, census convergent. No metric routing. Lane idle-correct.
