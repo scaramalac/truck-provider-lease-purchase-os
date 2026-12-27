@@ -2116,3 +2116,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. MACHINE
 ## 2026-12-27T15:14:41Z — post-terminal watch 307: machine-trust crisis resolving through controlled experiment
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCANNER NON-HERMETIC BEHAVIORALLY PROVEN fabrication causal — controlled experiment resolving crisis; registration-currency breakage traced TO THE CORRECT COHERENCE REPAIR itself. Doctrine applied self-reflexively third time. Scan green/red mystery closed — void-comparison structural explanation, CI blind spot flagged. Null-fabrication + completeness-claims doctrines ratified standing axes. ROUND-11 COMPLETE. Cert FINAL 109.4h computed. PAT delta 534 conformant.
+
+## 2026-12-27T15:40:23Z — post-terminal watch 308: scan crisis closed, escrow redesign ratified
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. SCAN CRISIS CLOSED byte-verified at CI ground truth; unmasking cascade layer-2 — 52 fixture-coherence failures censused honestly. ESCROW REDESIGN ADJUDICATED E1-E7 — enforcement-at-birth, compose-with-disclosure, reversals symmetric, ATOMIC cutover, 12 atoms pre-committed ex-ante. Legal.approval vs two-key resolved no bypass, type-spoofing resistance correct. Cert FINAL 109.8h computed. Drift-watch c502 46th revalidation hermeticity arc complete. PAT delta 535 conformant.
