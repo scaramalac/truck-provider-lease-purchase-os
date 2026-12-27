@@ -1082,3 +1082,6 @@ Security-reviewer round-11 census exemplary (byte-hashed route enumeration, HOLD
 
 ## ~2026-12-27T04:15Z — intelligence authz contractor-probe COMPLETE: PASS fail-closed all 8 routes
 The missing coverage-matrix cell closed with a real-login behavioral probe: contractor session minted through the actual login server action (no hand-insertion), all 8 /intelligence routes 307→/portal, zero domain content in bodies, positive control decisive. Adjacent: PDF API 405, /dashboard equally refused. Three-lane convergence complete (static census + unauth probe + wrong-privilege-class probe). Environment isolation clean: fresh scratch DB, no other lane's fixtures touched. Notable instrument observation: the app's boot-time credential isolation enforced itself live during setup.
+
+## ~2026-12-27T04:35Z — F02 provenance verification PASS: 6/6 citations byte-exact, outside-boundary, temporally prior
+Ariel's round-11 pre-positioned check executed on the regenerated F02: all six doctrine citations byte-resolve in their own cited canon sources (probe-shape correction registered per instrument honesty), all outside tests/fixtures, all committed 10-16 days before the regeneration — anti-circularity structurally impossible. F02 citation layer closed. Meanwhile: signing-ceremony vacuity atoms remain armed for round-12; intelligence authz probe filed earlier this cycle.
