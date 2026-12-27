@@ -2574,3 +2574,11 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-27T19:42:13.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T20:11:06.315Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-27T19:48:26.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-27T19:48:36.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-27T19:50:04.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-27T19:49:11.000Z; assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-27T19:48:34.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
