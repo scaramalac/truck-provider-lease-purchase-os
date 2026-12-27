@@ -2022,3 +2022,16 @@
 - WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T12:32:37.000Z; assignment: unknown
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-27T12:33:46.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T12:32:24.000Z; assignment: Security review/verdict relay
+
+## 2026-12-27T13:01:01.595Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-27T12:38:52.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-27T12:40:24.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-27T12:40:28.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-27T12:40:18.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
