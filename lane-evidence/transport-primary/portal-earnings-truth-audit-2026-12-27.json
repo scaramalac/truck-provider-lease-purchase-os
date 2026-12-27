@@ -1,0 +1,400 @@
+{
+  "verdict": "FAIL",
+  "generatedAt": "2026-12-27T05:07:49.807Z",
+  "base": "http://localhost:3010",
+  "browser": "headless chromium",
+  "isolation": "private copied database lease_purchase_os_tp_verify; three controlled weekly rows inserted and deleted only in that copy",
+  "target": "contractor portal /portal#earnings weekly financial measures",
+  "inputs": {
+    "positiveInput": {
+      "settlementCashCents": 250000,
+      "outsideBusinessExpenseCents": 40000,
+      "financingPrincipalCents": 30000,
+      "financingExpenseCents": 5000,
+      "refundableReserveContributionCents": 10000,
+      "depreciationExpenseCents": 7000,
+      "otherCurrentPaymentObligationCents": 2000
+    },
+    "negativeInput": {
+      "settlementCashCents": -50000,
+      "outsideBusinessExpenseCents": 40000,
+      "financingPrincipalCents": 30000,
+      "financingExpenseCents": 5000,
+      "refundableReserveContributionCents": 10000,
+      "depreciationExpenseCents": 7000,
+      "otherCurrentPaymentObligationCents": 2000
+    },
+    "rowIds": [
+      "d0f00000-0000-4000-8000-000000000001",
+      "d0f00000-0000-4000-8000-000000000002",
+      "d0f00000-0000-4000-8000-000000000003"
+    ]
+  },
+  "productHelperObservations": {
+    "positive": {
+      "netSettlementCashCents": 250000,
+      "expensesPaidOutsideSettlementCents": 40000,
+      "operatingIncomeBeforeIncomeTaxCents": 198000,
+      "financingPrincipalReductionCents": 30000,
+      "financingExpenseCents": 5000,
+      "refundableEscrowReserveContributionCents": 10000,
+      "cashAvailableAfterCurrentPaymentObligationsCents": 163000,
+      "equipmentOwnershipEconomicsCents": 23000
+    },
+    "negative": null
+  },
+  "renderedRows": [
+    [
+      "2026-12-21",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data"
+    ],
+    [
+      "2026-12-14",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data"
+    ],
+    [
+      "2026-12-07",
+      "$2,500.00",
+      "$400.00",
+      "$1,980.00",
+      "$300.00",
+      "$50.00",
+      "$100.00",
+      "$1,630.00",
+      "$230.00"
+    ]
+  ],
+  "expectedRenderedRows": [
+    [
+      "2026-12-21",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data",
+      "missing data"
+    ],
+    [
+      "2026-12-14",
+      "$-500.00",
+      "$400.00",
+      "$-1,020.00",
+      "$300.00",
+      "$50.00",
+      "$100.00",
+      "$-1,370.00",
+      "$230.00"
+    ],
+    [
+      "2026-12-07",
+      "$2,500.00",
+      "$400.00",
+      "$1,980.00",
+      "$300.00",
+      "$50.00",
+      "$100.00",
+      "$1,630.00",
+      "$230.00"
+    ]
+  ],
+  "checks": [
+    {
+      "name": "controlled weekly-financial mutation rows are present exactly as arranged",
+      "pass": true,
+      "expected": {
+        "beforeCount": 0,
+        "arranged": 3
+      },
+      "actual": {
+        "beforeCount": 0,
+        "arrangedRows": [
+          {
+            "id": "d0f00000-0000-4000-8000-000000000001",
+            "week_start": "2026-12-07",
+            "settlement_cash_cents": "250000",
+            "outside_business_expense_cents": "40000",
+            "financing_principal_cents": "30000",
+            "financing_expense_cents": "5000",
+            "refundable_reserve_contribution_cents": "10000",
+            "depreciation_expense_cents": "7000",
+            "other_current_payment_obligation_cents": "2000",
+            "expense_record_complete": true
+          },
+          {
+            "id": "d0f00000-0000-4000-8000-000000000002",
+            "week_start": "2026-12-14",
+            "settlement_cash_cents": "-50000",
+            "outside_business_expense_cents": "40000",
+            "financing_principal_cents": "30000",
+            "financing_expense_cents": "5000",
+            "refundable_reserve_contribution_cents": "10000",
+            "depreciation_expense_cents": "7000",
+            "other_current_payment_obligation_cents": "2000",
+            "expense_record_complete": true
+          },
+          {
+            "id": "d0f00000-0000-4000-8000-000000000003",
+            "week_start": "2026-12-21",
+            "settlement_cash_cents": null,
+            "outside_business_expense_cents": null,
+            "financing_principal_cents": "0",
+            "financing_expense_cents": null,
+            "refundable_reserve_contribution_cents": "0",
+            "depreciation_expense_cents": null,
+            "other_current_payment_obligation_cents": null,
+            "expense_record_complete": false
+          }
+        ]
+      },
+      "note": "private copied database only"
+    },
+    {
+      "name": "positive control calculation is mathematically exact in product helper",
+      "pass": true,
+      "expected": {
+        "netSettlementCashCents": 250000,
+        "expensesPaidOutsideSettlementCents": 40000,
+        "operatingIncomeBeforeIncomeTaxCents": 198000,
+        "financingPrincipalReductionCents": 30000,
+        "financingExpenseCents": 5000,
+        "refundableEscrowReserveContributionCents": 10000,
+        "cashAvailableAfterCurrentPaymentObligationsCents": 163000,
+        "equipmentOwnershipEconomicsCents": 23000
+      },
+      "actual": {
+        "netSettlementCashCents": 250000,
+        "expensesPaidOutsideSettlementCents": 40000,
+        "operatingIncomeBeforeIncomeTaxCents": 198000,
+        "financingPrincipalReductionCents": 30000,
+        "financingExpenseCents": 5000,
+        "refundableEscrowReserveContributionCents": 10000,
+        "cashAvailableAfterCurrentPaymentObligationsCents": 163000,
+        "equipmentOwnershipEconomicsCents": 23000
+      }
+    },
+    {
+      "name": "negative settlement cash remains calculable rather than misclassified as missing",
+      "pass": false,
+      "expected": {
+        "netSettlementCashCents": -50000,
+        "expensesPaidOutsideSettlementCents": 40000,
+        "operatingIncomeBeforeIncomeTaxCents": -102000,
+        "financingPrincipalReductionCents": 30000,
+        "financingExpenseCents": 5000,
+        "refundableEscrowReserveContributionCents": 10000,
+        "cashAvailableAfterCurrentPaymentObligationsCents": -137000,
+        "equipmentOwnershipEconomicsCents": 23000
+      },
+      "actual": null
+    },
+    {
+      "name": "unauthenticated contractor portal is login-gated or denied",
+      "pass": true,
+      "expected": "redirect/401/403",
+      "actual": 307
+    },
+    {
+      "name": "earnings table exposes the expected domain columns",
+      "pass": true,
+      "expected": "Week Net settlement cash Outside expenses Operating income before tax Principal reduction Financing expense Refundable reserves Cash after current obligations Ownership economics",
+      "actual": "WEEK NET SETTLEMENT CASH OUTSIDE EXPENSES OPERATING INCOME BEFORE TAX PRINCIPAL REDUCTION FINANCING EXPENSE REFUNDABLE RESERVES CASH AFTER CURRENT OBLIGATIONS OWNERSHIP ECONOMICS"
+    },
+    {
+      "name": "earnings table row ordering is week-start descending",
+      "pass": true,
+      "expected": "2026-12-21|2026-12-14|2026-12-07",
+      "actual": "2026-12-21|2026-12-14|2026-12-07"
+    },
+    {
+      "name": "positive complete week renders exact independent arithmetic",
+      "pass": true,
+      "expected": [
+        "2026-12-07",
+        "$2,500.00",
+        "$400.00",
+        "$1,980.00",
+        "$300.00",
+        "$50.00",
+        "$100.00",
+        "$1,630.00",
+        "$230.00"
+      ],
+      "actual": [
+        "2026-12-07",
+        "$2,500.00",
+        "$400.00",
+        "$1,980.00",
+        "$300.00",
+        "$50.00",
+        "$100.00",
+        "$1,630.00",
+        "$230.00"
+      ]
+    },
+    {
+      "name": "negative settlement-cash week renders exact negative arithmetic rather than missing data",
+      "pass": false,
+      "expected": [
+        "2026-12-14",
+        "$-500.00",
+        "$400.00",
+        "$-1,020.00",
+        "$300.00",
+        "$50.00",
+        "$100.00",
+        "$-1,370.00",
+        "$230.00"
+      ],
+      "actual": [
+        "2026-12-14",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data"
+      ]
+    },
+    {
+      "name": "incomplete control week honestly renders missing data",
+      "pass": true,
+      "expected": [
+        "2026-12-21",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data"
+      ],
+      "actual": [
+        "2026-12-21",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data",
+        "missing data"
+      ]
+    },
+    {
+      "name": "full rendered earnings table exactly matches independent domain arithmetic",
+      "pass": false,
+      "expected": {
+        "sha256": "bb69a1af11c24eaeaa5c15deff7c0a1d79a43250e85bcc20a0bceed9eea8376e",
+        "rows": [
+          [
+            "2026-12-21",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data"
+          ],
+          [
+            "2026-12-14",
+            "$-500.00",
+            "$400.00",
+            "$-1,020.00",
+            "$300.00",
+            "$50.00",
+            "$100.00",
+            "$-1,370.00",
+            "$230.00"
+          ],
+          [
+            "2026-12-07",
+            "$2,500.00",
+            "$400.00",
+            "$1,980.00",
+            "$300.00",
+            "$50.00",
+            "$100.00",
+            "$1,630.00",
+            "$230.00"
+          ]
+        ]
+      },
+      "actual": {
+        "sha256": "14deff7026939d244ab54f65a9cf1ae0dd1a14a22bda55dff30bd8b8f3e436f4",
+        "rows": [
+          [
+            "2026-12-21",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data"
+          ],
+          [
+            "2026-12-14",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data",
+            "missing data"
+          ],
+          [
+            "2026-12-07",
+            "$2,500.00",
+            "$400.00",
+            "$1,980.00",
+            "$300.00",
+            "$50.00",
+            "$100.00",
+            "$1,630.00",
+            "$230.00"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "performance-contractor weekly rows do not leak into another contractor portal",
+      "pass": true,
+      "expected": "no performance week dates in control portal",
+      "actual": "control empty-state present"
+    },
+    {
+      "name": "controlled mutation rows are cleaned from private copy",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    }
+  ],
+  "failedCheckNames": [
+    "negative settlement cash remains calculable rather than misclassified as missing",
+    "negative settlement-cash week renders exact negative arithmetic rather than missing data",
+    "full rendered earnings table exactly matches independent domain arithmetic"
+  ]
+}
