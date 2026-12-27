@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-27T14:21:01.873Z)
+# SWARM BOT early warnings — current (2026-12-27T14:26:01.621Z)
 
 Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T13:58:50.000Z |
+| warning | local-security-reviewer | idle | 22m | necessary-chord | — | 2026-12-27T14:03:45.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-27T13:59:57.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-27T14:00:48.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-27T14:00:35.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-27T14:05:06.000Z |
+| warning | security-reviewer | idle | 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T14:05:06.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-27T14:05:08.000Z |
 
 ## Freeze-window warnings
 - **critical** a1bfb10 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #198 from scaramalac/devin/ap-w1-authority-provisioning
