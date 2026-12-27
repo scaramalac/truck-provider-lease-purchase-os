@@ -1345,3 +1345,10 @@
 
 ## 2026-12-27T03:56:42.593Z
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T04:01:05.302Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-27T03:40:22.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T03:39:49.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-27T03:39:40.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-27T03:40:20.000Z; assignment: V5 conformance review
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-27T03:39:56.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
