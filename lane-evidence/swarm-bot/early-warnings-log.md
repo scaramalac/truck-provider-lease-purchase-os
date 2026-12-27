@@ -1500,3 +1500,7 @@
 
 ## 2026-12-27T06:36:04.271Z
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T06:14:18.000Z; assignment: unknown
+
+## 2026-12-27T06:41:04.182Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-27T06:20:54.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
