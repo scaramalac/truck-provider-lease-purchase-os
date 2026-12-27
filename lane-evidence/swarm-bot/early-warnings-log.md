@@ -1661,3 +1661,18 @@
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-27T08:36:03.000Z; assignment: CI-truth corroboration
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T09:01:01.767Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+
+## 2026-12-27T09:11:01.598Z
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T08:50:17.000Z; assignment: unknown
+
+## 2026-12-27T09:16:02.409Z
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T09:21:05.781Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-27T08:59:27.000Z; assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-27T09:00:29.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-27T09:00:57.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-27T08:59:00.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
