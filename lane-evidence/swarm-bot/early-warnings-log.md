@@ -1413,3 +1413,9 @@
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T04:41:02.011Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-27T04:19:15.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-27T04:19:29.000Z; assignment: Merge-train regression watch
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T04:20:44.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-27T04:18:47.000Z; assignment: unknown
