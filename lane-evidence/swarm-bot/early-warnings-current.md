@@ -1,11 +1,10 @@
-# SWARM BOT early warnings — current (2026-12-27T09:21:05.781Z)
+# SWARM BOT early warnings — current (2026-12-27T09:26:02.482Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-27T08:59:27.000Z |
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-27T09:00:29.000Z |
+| warning | data-analyst | idle | 23m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-27T09:02:30.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 | info | product-engineer | idle | 20m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-27T09:00:57.000Z |
