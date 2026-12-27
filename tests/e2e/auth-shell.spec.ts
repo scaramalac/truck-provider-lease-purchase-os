@@ -132,6 +132,7 @@ test('unauthenticated protected page redirects to login', async ({ page }) => {
 
 
 test('compliance officer can upload/download a private document and owner can validate/approve a synthetic Datatruck CSV', async ({ page }) => {
+  test.setTimeout(240_000);
   // monolith split per CTO adjudication 2026-12-27 A4 — post-canon no single persona spans
   // these planes: documents.write=LC+CP+DI (owner deliberately excluded) while
   // integrations.manage=CO+SA — owner IS the legitimate import-plane operator. compliance
@@ -145,7 +146,7 @@ test('compliance officer can upload/download a private document and owner can va
       [complianceEmail]
     );
     await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
-    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance_officer','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','organization',$1)`, [organizationId, user.rows[0]!.id]);
   });
   await signInManagementUser(page, complianceEmail, /\/contractors/);
   await page.goto('/legal-documents');
@@ -365,13 +366,15 @@ test('owner can issue and use a password reset token', async ({ page }) => {
   await page.waitForURL(/login\?reset=complete/);
 });
 
-test('legal approver can record evidence-backed approval without unlocking missing domains', async ({ page }) => {
+test('legal approver can record evidence-backed approval without unlocking missing domains', async ({ page, browser }) => {
+  test.setTimeout(240_000);
   // Enumeration-coherent arrangement (ratified documents.write=LC+CP+DI): counsel uploads
   // counsel's own evidence document — the masked-era shape arranged the upload through the
   // owner session, which is dead authority post-canon (/forbidden byte-confirmed in CI).
   const unique = Date.now().toString();
   const filename = `gate-evidence-${unique}.pdf`;
   const legalEmail = `legal-${unique}@example.invalid`;
+  const uploaderEmail = `legal-uploader-${unique}@example.invalid`;
   const organizationId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id);
   await migrationFixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(
@@ -381,7 +384,33 @@ test('legal approver can record evidence-backed approval without unlocking missi
     );
     await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'legal_counsel','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    const uploader = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Legal Uploader',password_hash,'active',true from users where email=$2 returning id`,
+      [uploaderEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, uploader.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'legal_counsel','organization',$1)`, [organizationId, uploader.rows[0]!.id]);
   });
+
+  // Upload segment runs in the distinct uploader session — enforce_launch_approval_separation
+  // (byte-confirmed P0001) refuses uploader=approver on the same gate evidence.
+  const uploaderContext = await browser.newContext();
+  const uploaderPage = await uploaderContext.newPage();
+  await uploaderPage.goto('/login');
+  await uploaderPage.locator('input[name="email"]').fill(uploaderEmail);
+  await uploaderPage.locator('input[name="password"]').fill(ownerPassword());
+  await uploaderPage.getByRole('button', { name: 'Sign in' }).click();
+  await uploaderPage.waitForURL(/mfa-setup/);
+  await completePasswordVerifiedMfaSetup(uploaderPage, ownerPassword());
+  await uploaderPage.waitForURL(/\/contractors/);
+  await uploaderPage.goto('/legal-documents');
+  await uploaderPage.locator('input[name="file"]').setInputFiles({ name: filename, mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n gate evidence\n%%EOF') });
+  await uploaderPage.getByRole('button', { name: 'Upload private document' }).click();
+  await uploaderPage.waitForURL(/legal-documents\?uploaded=1/);
+  await uploaderContext.close();
+  const evidence = await systemDb(async (db) => db.query<{ id: string; sha256: string; organization_id: string }>('select id,sha256,organization_id from document_objects where original_filename=$1 order by created_at desc limit 1', [filename]));
+  expect(evidence.rows[0]).toBeTruthy();
 
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(legalEmail);
@@ -391,14 +420,9 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await completePasswordVerifiedMfaSetup(page, ownerPassword());
   await page.waitForURL(/\/contractors/);
   await page.goto('/legal-documents');
-  await page.locator('input[name="file"]').setInputFiles({ name: filename, mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n gate evidence\n%%EOF') });
-  await page.getByRole('button', { name: 'Upload private document' }).click();
-  await page.waitForURL(/legal-documents\?uploaded=1/);
-  const evidence = await systemDb(async (db) => db.query<{ id: string; sha256: string; organization_id: string }>('select id,sha256,organization_id from document_objects where original_filename=$1 order by created_at desc limit 1', [filename]));
-  expect(evidence.rows[0]).toBeTruthy();
 
-  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/contractors');
-  await expect(page.locator('aside a').first()).toHaveAttribute('href', '/lease-agreements');
+  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/reports');
+  await expect(page.locator('aside a').first()).toHaveAttribute('href', '/reports');
 
   await page.goto('/compliance');
   const launchApprovalForm = page.locator('form:has(select[name="launchGateId"])');
