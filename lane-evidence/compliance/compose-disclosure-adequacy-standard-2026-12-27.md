@@ -1,0 +1,30 @@
+# Compose-with-disclosure adequacy standard — TS-8(a) doctrine content (compliance, 2026-12-27)
+
+## Provenance
+
+E3 ratified compose-with-disclosure for the escrow two-step redesign; ariel's TS-8 atom skeleton registers the measurement planes ((a) rendered disclosure, (b) machine-readable lineage, (c) queue-only approval path) without specifying what makes the disclosure ADEQUATE. That specification is compliance's distinctive contribution — and it is load-bearing: an inadequate disclosure passes a naive rendered-plane measurement while failing the design's actual purpose. Verification atoms measure what doctrine defines; this memo supplies the definition before construction bytes exist (ex-ante per standing discipline).
+
+## The core doctrine connection: undisclosed composition is behavioral born-approval
+
+The redesign's compose step means settlement approval originates ledger treatment. If the approver does not know this, then the ledger plane's approval — the control the two-key design depends on — is nominal: the approval EVENT exists, the informed control operation does not. This is JI-1's born-approved texture transposed from the record plane to the behavioral plane: not a record attesting a control that never operated, but a control operating on actors who do not know they are operating it. The evidentiary consequence is identical — downstream readers (auditors, FMCSA-adjacent reviewers, diligence) reading the batch's approval lineage attribute informed authorization that never occurred. The disclosure requirement is therefore not UX polish; it is the difference between genuine and nominal control operation in the money plane. TS-8(a) measures the existence of rendering; this standard defines what the rendering must accomplish.
+
+## The adequacy standard — four necessary conditions
+
+1. **Decision-point locality**: the disclosure must render AT the approval act — the same surface, visible without navigation, at the moment of decision. Disclosure satisfied by a policy page, a settings screen, or documentation is inadequate by construction — consent-quality disclosure is local to the act it informs. Measurement precision for TS-8(a): the probe must verify rendering on the approval surface itself, not merely somewhere in the approval flow.
+2. **Consequence specificity**: the disclosure must state the operational consequence in terms of what happens, not what is technically true — "approving this settlement originates the ledger batch that moves funds" is adequate; "this action has ledger implications" is not. The test is whether a reasonable approver, reading only the disclosure, understands that funds movement authorization is part of what they are approving. Abstracted vocabulary ("ledger treatment") in the rendered text is a mild failure mode — the disclosure exists for the approver, not the schema.
+3. **Non-preemption**: no other text on the approval surface may contradict or dilute the disclosure — a surface simultaneously rendering "approval records the settlement decision" and the compose disclosure creates ambiguity about which act is occurring. Byte-measurable: the surface's text corpus must not contain approval-semantics statements incompatible with composition.
+4. **Act-identification**: the disclosure must identify THAT the compose occurs — not merely that settlements generally originate batches, but that THIS approval will originate THIS batch. Generic standing notices ("settlement approvals create ledger entries") inform policy knowledge but do not constitute act-level informed operation. The distinction is the same as the signing-ceremony doctrine's three-acts separation: awareness-of-system is not consent-to-act.
+
+## Evidentiary lineage sufficiency — the TS-8(b) doctrine content
+
+Machine-readable derivation lineage (TS-8(b)) must be sufficient for audit reconstruction WITHOUT inference: an auditor walking from batch to originating settlement approval must traverse stored references only — no reconstruction via timestamps, ordering assumptions, or payload archaeology. Compliance's precision: lineage is sufficient iff each originated batch carries (i) the settlement approval event identity, (ii) the compose path identifier (which composition rule originated it — escrow-direct vs settlement-compose), (iii) the disclosure-rendering evidence or reference thereto if the rendering is ephemeral. The third element is the one most likely to be dropped in construction: if the disclosure is rendered ephemerally and never recorded, then post-hoc evidence cannot distinguish informed from uninformed approvals — the lineage attests the event but not its informed quality. Minimum viable: the batch or approval event records the disclosure TEXT VERSION presented (a versioned reference, not the ephemeral render itself), so the evidentiary chain can establish WHAT the approver was told. This is the errata-spirit discipline applied prospectively: records must support future reconstruction of what was known at decision time.
+
+## TS-8(c) endorsement with one sharpening
+
+Queue-only approval path for originated batches is correctly conceived. Sharpening: the byte-verification must include the service-role plane — originated-batch approval transitions must not exist for ANY actor class including service roles and migrations-authored administrative paths. The EG-9 cascade taught that enforcement-plane coverage measured at user-permission altitude can miss machine-identity paths; the same altitude discipline applies here.
+
+## Registration
+
+Registered as the doctrine content for TS-8 verification; ariel's measurement skeleton stands, with these adequacy conditions as the pass criteria for the rendered-plane and lineage-plane probes. Compliance execution commitment: when construction bytes land, verification of the rendered text against conditions 1-4 is a content review, not merely a presence check — compliance will execute the content-plane review as its share of the TS-8 verification.
+
+Zero controlled surfaces touched.
