@@ -1488,3 +1488,12 @@
 ## 2026-12-27T05:31:02.561Z
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-27T05:10:47.000Z; assignment: unknown
 - WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-27T05:07:36.000Z; assignment: unknown
+
+## 2026-12-27T06:01:04.865Z
+- WARNING: `cto` entered idle (was active), age 28m, last activity 2026-12-27T05:32:19.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 28m, last activity 2026-12-27T05:32:19.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T06:22:08.963Z
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
