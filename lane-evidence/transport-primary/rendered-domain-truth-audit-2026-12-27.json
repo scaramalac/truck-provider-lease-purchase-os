@@ -1,0 +1,436 @@
+{
+  "verdict": "FAIL",
+  "base": "http://localhost:3010",
+  "browser": "headless chromium",
+  "generatedAt": "2026-12-27T03:32:37.788Z",
+  "isolation": "private copied database lease_purchase_os_tp_verify; shared lane databases not mutated",
+  "truth": {
+    "database": "lease_purchase_os_tp_verify",
+    "isolatedCopyOf": "lease_purchase_os_rt_census",
+    "statementId": "7ba4f1a3-99b8-4e6a-9291-ae9ca5faa6b6",
+    "orgId": "e71748a9-cd90-4876-812b-6730cf1e257f",
+    "contractorId": "7ee8d47c-3f25-4390-8ced-0be8f3df6667",
+    "counts": {
+      "settlements": 338,
+      "freight": 3867,
+      "settlement_lines": 10617,
+      "contractor_settlements": 12
+    },
+    "statement": {
+      "legal_name": "Synthetic Performance Contractor 01 LLC",
+      "period_start": "2026-09-01",
+      "period_end": "2026-09-30",
+      "status": "posted",
+      "gross_linehaul": "$23,956.60",
+      "accessorial": "$812.52",
+      "compensation": "$19,977.80",
+      "deductions": "$1,705.82",
+      "net": "$18,271.98",
+      "floor": "$2,395.66",
+      "cash_before_recoupment": "$18,271.98",
+      "recoupment_cap": "$3,969.08"
+    },
+    "sums": {
+      "positiveLines": 4474692,
+      "linehaulRevenue": 2395660,
+      "accessorialPassThrough": 81252,
+      "contractorCompensation": 1997780,
+      "negativeLines": -170582,
+      "freightLinehaul": 2395660,
+      "freightAccessorial": 81252,
+      "waterfallOriginal": 170582,
+      "waterfallCollected": 170582,
+      "waterfallDeferred": 0,
+      "waterfallSkipped": 0
+    },
+    "rowCounts": {
+      "lines": 33,
+      "positiveLines": 27,
+      "deductionLines": 6,
+      "waterfallProof": 6,
+      "freight": 11,
+      "managementFilteredSettlements": 12,
+      "portalSettlements": 12
+    },
+    "expectedRowsSha256": {
+      "managementSettlements": "6f647d6e5c1d5f1f681ecc68705c6a17643483e34c373bd623b9d793d02df892",
+      "portalSettlements": "e4db05ed6295fd0bbd1a78c2ac2f4f47d441a5626a8fff18e3e174527a22f6d9",
+      "compensationLines": "36f68786317df85c0a2d2f2c12b91e1bf523e35f9a375fd796147a0c3326164f",
+      "deductionLines": "b26bf68ccd567425d832723727a94e06b40a20f9c801eea086a5c45d378d2e96",
+      "waterfall": "0ca402b5d1a16b8df06d6acb1d324c0c0bdc4554950bea35b47ecf7c00cb7879",
+      "freight": "2868c87edeb1e904920fc27d341e4da5c3c53f683b83174c8d09710e74f95172"
+    }
+  },
+  "checks": [
+    {
+      "name": "unauthenticated management settlements route is login-gated",
+      "pass": true,
+      "expected": "http://localhost:3010/login…",
+      "actual": "http://localhost:3010/login"
+    },
+    {
+      "name": "owner MFA sign-in reaches management dashboard",
+      "pass": true,
+      "expected": "/dashboard",
+      "actual": "http://localhost:3010/dashboard"
+    },
+    {
+      "name": "management settlement search returns exact SQL-filtered contractor rows",
+      "pass": true,
+      "expected": {
+        "rowCount": 12,
+        "sha256": "6f647d6e5c1d5f1f681ecc68705c6a17643483e34c373bd623b9d793d02df892"
+      },
+      "actual": {
+        "rowCount": 12,
+        "sha256": "c6d27036004666d740f9df38bee40b9d10fb0a7268a538f2e3bc1b1c795d98b7",
+        "firstRows": [
+          [
+            "Synthetic Performance Contractor 01 LLC",
+            "2026-10-01 – 2026-10-31",
+            "posted synthetic",
+            "$23,284.42",
+            "$587.87",
+            "$19,215.41",
+            "$2,328.44",
+            "$2,055.02",
+            "$17,160.39",
+            "—",
+            "—",
+            "posted balanced entry"
+          ],
+          [
+            "Synthetic Performance Contractor 01 LLC",
+            "2026-09-01 – 2026-09-30",
+            "posted synthetic",
+            "$23,956.60",
+            "$812.52",
+            "$19,977.80",
+            "$2,395.66",
+            "$1,705.82",
+            "$18,271.98",
+            "—",
+            "—",
+            "posted balanced entry"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "management settlement table discloses full organizational corpus",
+      "pass": false,
+      "expected": "338 org rows",
+      "actual": "12 of 100 records",
+      "note": "FAIL means the table silently presents the server LIMIT 100 subset as if it were the whole record set"
+    },
+    {
+      "name": "management freight table discloses full organizational corpus",
+      "pass": false,
+      "expected": "3867 org rows",
+      "actual": "100 of 100 records",
+      "note": "FAIL means the table silently presents the server LIMIT 100 subset as if it were the whole record set"
+    },
+    {
+      "name": "candidate statement is discoverable through management workflow",
+      "pass": true,
+      "expected": "one row for 2026-09-01",
+      "actual": 1
+    },
+    {
+      "name": "management statement compensation rows exactly match DB positive-line multiset",
+      "pass": true,
+      "expected": {
+        "count": 27,
+        "sha256": "36f68786317df85c0a2d2f2c12b91e1bf523e35f9a375fd796147a0c3326164f"
+      },
+      "actual": {
+        "count": 27,
+        "sha256": "5b2d68fff50c1f252fdb4d49dc2639ebd38b34a76e67ebc7a737a6d3e4d9c584"
+      }
+    },
+    {
+      "name": "management statement deduction rows exactly match DB negative-line multiset",
+      "pass": true,
+      "expected": {
+        "count": 6,
+        "sha256": "b26bf68ccd567425d832723727a94e06b40a20f9c801eea086a5c45d378d2e96"
+      },
+      "actual": {
+        "count": 6,
+        "sha256": "83b3e5ddf90f83b29693c6a930bae22650175686e80e920493e112e108fc3468"
+      }
+    },
+    {
+      "name": "management protected-floor waterfall rows exactly match DB proof",
+      "pass": true,
+      "expected": {
+        "count": 6,
+        "sha256": "0ca402b5d1a16b8df06d6acb1d324c0c0bdc4554950bea35b47ecf7c00cb7879"
+      },
+      "actual": {
+        "count": 6,
+        "sha256": "96f45c2d01c7a1d5639aa1716a75beab1e0c4884d55deb2b85ba4674f0bbaf8f"
+      }
+    },
+    {
+      "name": "management freight control rows exactly match DB freight multiset",
+      "pass": true,
+      "expected": {
+        "count": 11,
+        "sha256": "2868c87edeb1e904920fc27d341e4da5c3c53f683b83174c8d09710e74f95172"
+      },
+      "actual": {
+        "count": 11,
+        "sha256": "acffc8056be544d4cd6f0b65c2cd22cf85fc80904f0d0f4e94ce1f28daec8966"
+      }
+    },
+    {
+      "name": "management renders exact contractor legal name",
+      "pass": true,
+      "expected": "Synthetic Performance Contractor 01 LLC",
+      "actual": "present"
+    },
+    {
+      "name": "management renders exact settlement period",
+      "pass": true,
+      "expected": "2026-09-01 – 2026-09-30",
+      "actual": "present"
+    },
+    {
+      "name": "management renders exact gross linehaul",
+      "pass": true,
+      "expected": "Gross linehaul: $23,956.60",
+      "actual": "present"
+    },
+    {
+      "name": "management renders exact accessorial pass-through",
+      "pass": true,
+      "expected": "Accessorial pass-through: $812.52",
+      "actual": "present"
+    },
+    {
+      "name": "management renders exact contractor compensation",
+      "pass": true,
+      "expected": "Contractor compensation: $19,977.80",
+      "actual": "present"
+    },
+    {
+      "name": "management renders exact total deductions/reserves",
+      "pass": true,
+      "expected": "Total deductions/reserves: $1,705.82",
+      "actual": "present"
+    },
+    {
+      "name": "management renders exact net settlement",
+      "pass": true,
+      "expected": "Net settlement: $18,271.98",
+      "actual": "present"
+    },
+    {
+      "name": "management renders exact cash before recoupment",
+      "pass": true,
+      "expected": "Cash before recoupment: $18,271.98",
+      "actual": "present"
+    },
+    {
+      "name": "management renders exact weekly recoupment cap",
+      "pass": true,
+      "expected": "Weekly recoupment cap: $3,969.08",
+      "actual": "present"
+    },
+    {
+      "name": "management shows no fabricated deferral/recoupment rows",
+      "pass": true,
+      "expected": "both empty-state facts",
+      "actual": "both present"
+    },
+    {
+      "name": "contractor sign-in reaches portal",
+      "pass": true,
+      "expected": "/portal",
+      "actual": "http://localhost:3010/portal"
+    },
+    {
+      "name": "contractor portal settlement rows exactly match SQL-scoped rows",
+      "pass": true,
+      "expected": {
+        "rowCount": 12,
+        "sha256": "e4db05ed6295fd0bbd1a78c2ac2f4f47d441a5626a8fff18e3e174527a22f6d9"
+      },
+      "actual": {
+        "rowCount": 12,
+        "sha256": "4f03aed206922f434cd5c42d847e719f831001c9686c4ee22921217d95319cac",
+        "firstRows": [
+          [
+            "2026-11-01 – 2026-11-30",
+            "posted",
+            "$22,805.09",
+            "$18,509.49",
+            "$2,032.85",
+            "$16,476.64"
+          ],
+          [
+            "2026-10-01 – 2026-10-31",
+            "posted",
+            "$23,284.42",
+            "$19,215.41",
+            "$2,055.02",
+            "$17,160.39"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "contractor portal settlement table covers full contractor-scoped corpus",
+      "pass": true,
+      "expected": "12 contractor rows",
+      "actual": "12 of 12 records"
+    },
+    {
+      "name": "candidate statement is discoverable through contractor workflow",
+      "pass": true,
+      "expected": "one row for 2026-09-01",
+      "actual": 1
+    },
+    {
+      "name": "contractor portal statement compensation rows exactly match DB positive-line multiset",
+      "pass": true,
+      "expected": {
+        "count": 27,
+        "sha256": "36f68786317df85c0a2d2f2c12b91e1bf523e35f9a375fd796147a0c3326164f"
+      },
+      "actual": {
+        "count": 27,
+        "sha256": "5b2d68fff50c1f252fdb4d49dc2639ebd38b34a76e67ebc7a737a6d3e4d9c584"
+      }
+    },
+    {
+      "name": "contractor portal statement deduction rows exactly match DB negative-line multiset",
+      "pass": true,
+      "expected": {
+        "count": 6,
+        "sha256": "b26bf68ccd567425d832723727a94e06b40a20f9c801eea086a5c45d378d2e96"
+      },
+      "actual": {
+        "count": 6,
+        "sha256": "83b3e5ddf90f83b29693c6a930bae22650175686e80e920493e112e108fc3468"
+      }
+    },
+    {
+      "name": "contractor portal protected-floor waterfall rows exactly match DB proof",
+      "pass": true,
+      "expected": {
+        "count": 6,
+        "sha256": "0ca402b5d1a16b8df06d6acb1d324c0c0bdc4554950bea35b47ecf7c00cb7879"
+      },
+      "actual": {
+        "count": 6,
+        "sha256": "96f45c2d01c7a1d5639aa1716a75beab1e0c4884d55deb2b85ba4674f0bbaf8f"
+      }
+    },
+    {
+      "name": "contractor portal freight control rows exactly match DB freight multiset",
+      "pass": true,
+      "expected": {
+        "count": 11,
+        "sha256": "2868c87edeb1e904920fc27d341e4da5c3c53f683b83174c8d09710e74f95172"
+      },
+      "actual": {
+        "count": 11,
+        "sha256": "acffc8056be544d4cd6f0b65c2cd22cf85fc80904f0d0f4e94ce1f28daec8966"
+      }
+    },
+    {
+      "name": "contractor portal renders exact contractor legal name",
+      "pass": true,
+      "expected": "Synthetic Performance Contractor 01 LLC",
+      "actual": "present"
+    },
+    {
+      "name": "contractor portal renders exact settlement period",
+      "pass": true,
+      "expected": "2026-09-01 – 2026-09-30",
+      "actual": "present"
+    },
+    {
+      "name": "contractor portal renders exact gross linehaul",
+      "pass": true,
+      "expected": "Gross linehaul: $23,956.60",
+      "actual": "present"
+    },
+    {
+      "name": "contractor portal renders exact accessorial pass-through",
+      "pass": true,
+      "expected": "Accessorial pass-through: $812.52",
+      "actual": "present"
+    },
+    {
+      "name": "contractor portal renders exact contractor compensation",
+      "pass": true,
+      "expected": "Contractor compensation: $19,977.80",
+      "actual": "present"
+    },
+    {
+      "name": "contractor portal renders exact total deductions/reserves",
+      "pass": true,
+      "expected": "Total deductions/reserves: $1,705.82",
+      "actual": "present"
+    },
+    {
+      "name": "contractor portal renders exact net settlement",
+      "pass": true,
+      "expected": "Net settlement: $18,271.98",
+      "actual": "present"
+    },
+    {
+      "name": "contractor portal renders exact cash before recoupment",
+      "pass": true,
+      "expected": "Cash before recoupment: $18,271.98",
+      "actual": "present"
+    },
+    {
+      "name": "contractor portal renders exact weekly recoupment cap",
+      "pass": true,
+      "expected": "Weekly recoupment cap: $3,969.08",
+      "actual": "present"
+    },
+    {
+      "name": "contractor portal shows no fabricated deferral/recoupment rows",
+      "pass": true,
+      "expected": "both empty-state facts",
+      "actual": "both present"
+    },
+    {
+      "name": "management and contractor statement documents render equivalent financial facts",
+      "pass": true,
+      "expected": "same compensation/deduction table rows",
+      "actual": "see detail checks"
+    },
+    {
+      "name": "contractor cannot use management settlements surface",
+      "pass": true,
+      "expected": "redirect or explicit denial",
+      "actual": "http://localhost:3010/portal"
+    },
+    {
+      "name": "statement Compensation section separates carrier gross revenue from contractor compensation",
+      "pass": false,
+      "expected": "positive rows in a compensation-only section sum to contractor compensation $19,977.80",
+      "actual": "positive rows sum $44,746.92 because raw linehaul/accessorial source rows are intermixed; delta $24,769.12",
+      "note": "Rows themselves match DB truth, but the section label does not separate carrier gross revenue from contractor compensation; treated as semantic interface-truth failure for this audit"
+    },
+    {
+      "name": "performance fixture payment-due truth conforms to settlement SOP",
+      "pass": false,
+      "expected": "posted statement with delivery_documents_submitted_at=2026-09-30 has payment_due_date=2026-10-15 (latest delivery documents + 15 days)",
+      "actual": "candidate and 338/338 posted synthetic_performance_fixture rows have payment_due_date null; rendered browser needle: \"Payment due: not yet determined\"",
+      "note": "Rendered interface faithfully exposes the null; the failure is fixture/domain truth generated by scripts/performance-seed.ts omitting payment_due_date, not a display formatting mismatch"
+    }
+  ],
+  "failedCheckNames": [
+    "management settlement table discloses full organizational corpus",
+    "management freight table discloses full organizational corpus",
+    "statement Compensation section separates carrier gross revenue from contractor compensation",
+    "performance fixture payment-due truth conforms to settlement SOP"
+  ]
+}
