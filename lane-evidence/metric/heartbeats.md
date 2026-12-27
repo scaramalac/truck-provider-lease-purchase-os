@@ -544,3 +544,10 @@
 - 01:28Z quiet — round-11 first fruit: rendered-verification census 15/16 verified, plurality regimes 3+4 machine-encoded, cert 95.6h. No metric routing. Lane idle-correct.
 - 01:59Z quiet — PR192 plurality census pre-merge PASS, utilization recovery at velocity, PAT delta-502. No metric routing. Lane idle-correct.
 - 02:26Z quiet — PR192 merged direction-discriminating pins regimes 3+4, vacuity live-fired, cert FINAL four days elapsed. No metric routing. Lane idle-correct.
+- 02:49Z quiet — signing-ceremony ex-ante oracle (eight pins pre-committed blind, anti-laundering DB-binding), PR192 triple-verified, census convergent. No metric routing. Lane idle-correct.
+- 03:13Z quiet — oracle propagation reaches mission plane, ex-ante lattice at maximum depth, DEFECT-18 measurement miss honestly registered, ADJ-7 permutation invariance confirmed. No metric routing. Lane idle-correct.
+- 03:39Z quiet — round-11 discharges landing: ci-doctor stop-loss mutation-verified, 1bp adjudication two-plane analysis, AUTH-C3 six-part oracle, F02 gen2 blind precompute. No metric routing. Lane idle-correct.
+- 04:04Z quiet — F02 regeneration verdict PASS (ten-day arc closed, exact-match all edges), canon-red atomic-coupling detected+repaired in-cycle, authz contractor-probe fail-closed 8/8. No metric routing. Lane idle-correct.
+- 04:28Z quiet — F02 closure consolidating (three-way consistency verified, provenance citations 6/6 byte-exact), ci-doctor surface-2 boundary-exact, security-reviewer performance authz census. No metric routing. Lane idle-correct.
+- 04:53Z CRITICAL — FINDING-1 step-up ceremony impossible (role-code collision) byte-verified fleet-concurrent, arrangement-laundering at test altitude, repair-shape decision-ready. No metric routing. Lane idle-correct.
+- 05:18Z quiet — FINDING-1 repair discharged PR193 (genuine-path verified), compliance semantic-sufficiency closure-grade PASS, cert approaching 100h. No metric routing. Lane idle-correct.

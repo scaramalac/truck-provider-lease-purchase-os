@@ -1,0 +1,75 @@
+{
+  "capturedAt": "2026-12-27T04:59:17.198Z",
+  "methodology": "scaling-slope measurement: freight detail query (R11-L1 seq scan) vs settlement-lines index-covered control, measured at escalating freight_transactions volumes in the lane scratch fixture. Scaling rows are transparently-arranged synthetic rows spread across estate statements; arrangement only, zero product bytes.",
+  "tiers": [
+    {
+      "tier": "baseline-1x",
+      "freightTableRows": 3867,
+      "freightDetail": {
+        "iterations": 200,
+        "minMs": 2.738,
+        "p50Ms": 4.397,
+        "p95Ms": 12.215,
+        "p99Ms": 20.905,
+        "maxMs": 31.837,
+        "meanMs": 5.638
+      },
+      "linesDetailControl": {
+        "iterations": 200,
+        "minMs": 7.512,
+        "p50Ms": 17.109,
+        "p95Ms": 48.683,
+        "p99Ms": 59.164,
+        "maxMs": 70.395,
+        "meanMs": 21.971
+      },
+      "explainAnalyze": "Seq Scan on freight_transactions  (cost=0.00..4191.84 rows=11 width=137) (actual time=0.826..2.659 rows=11 loops=1)\n  Filter: ((settlement_statement_id = '6d59fdf9-2033-4fcb-950a-c22a92e1fe59'::uuid) AND (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND ((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id())))))\n  Rows Removed by Filter: 3856\n  Buffers: shared hit=250\nPlanning Time: 0.468 ms\nExecution Time: 2.700 ms"
+    },
+    {
+      "tier": "scale-10x",
+      "freightTableRows": 38000,
+      "freightDetail": {
+        "iterations": 200,
+        "minMs": 8.721,
+        "p50Ms": 11.829,
+        "p95Ms": 15.601,
+        "p99Ms": 17.785,
+        "maxMs": 28.594,
+        "meanMs": 12.176
+      },
+      "linesDetailControl": {
+        "iterations": 200,
+        "minMs": 4.138,
+        "p50Ms": 5.429,
+        "p95Ms": 7.335,
+        "p99Ms": 8.235,
+        "maxMs": 9.564,
+        "meanMs": 5.617
+      },
+      "explainAnalyze": "Seq Scan on freight_transactions  (cost=0.00..18605.82 rows=48 width=137) (actual time=0.342..9.333 rows=111 loops=1)\n  Filter: ((settlement_statement_id = '6d59fdf9-2033-4fcb-950a-c22a92e1fe59'::uuid) AND (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND ((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id())))))\n  Rows Removed by Filter: 37889\n  Buffers: shared hit=1234\nPlanning Time: 0.237 ms\nExecution Time: 9.367 ms"
+    },
+    {
+      "tier": "scale-40x",
+      "freightTableRows": 154000,
+      "freightDetail": {
+        "iterations": 200,
+        "minMs": 34.466,
+        "p50Ms": 49.746,
+        "p95Ms": 69.24,
+        "p99Ms": 77.029,
+        "maxMs": 78.145,
+        "meanMs": 50.289
+      },
+      "linesDetailControl": {
+        "iterations": 200,
+        "minMs": 4.149,
+        "p50Ms": 6.192,
+        "p95Ms": 8.571,
+        "p99Ms": 9.519,
+        "maxMs": 10.416,
+        "meanMs": 6.225
+      },
+      "explainAnalyze": "Seq Scan on freight_transactions  (cost=0.00..74736.52 rows=193 width=137) (actual time=0.569..38.799 rows=454 loops=1)\n  Filter: ((settlement_statement_id = '6d59fdf9-2033-4fcb-950a-c22a92e1fe59'::uuid) AND (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND ((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id())))))\n  Rows Removed by Filter: 153546\n  Buffers: shared hit=4973\nPlanning Time: 0.356 ms\nExecution Time: 38.872 ms"
+    }
+  ]
+}

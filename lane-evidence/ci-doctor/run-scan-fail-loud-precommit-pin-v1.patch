@@ -1,0 +1,39 @@
+--- orig-run-scan.mjs	2026-12-26 19:59:22.093080600 -0800
++++ patched-run-scan.mjs	2026-12-26 19:59:22.171729500 -0800
+@@ -1198,8 +1198,34 @@
+ console.error('[phase] pre-register-write', ((Date.now()-started)/1000).toFixed(1)+'s');
+ console.error('[cost] git spawns: '+gitCostStats.spawns+' totalMs: '+gitCostStats.totalMs+' byCmd: '+JSON.stringify(Array.from(gitCostStats.byCmd.entries()).map(([k,v])=>k+':'+v.n+'/'+Math.round(v.ms/1000)+'s').join(' ')));
+ console.error('[cost] readFileAt fastpath:'+rfStats.fastpath+' memHit:'+rfStats.memHit+' diskHit:'+rfStats.diskHit+' reuseHit:'+rfStats.reuseHit+' spawn:'+rfStats.spawn);
+-fs.writeFileSync(registerPath, `${JSON.stringify(slimRegister)}
+-`);
++// --- fail-loud pre-commit pin (CTO round-11 ci-doctor assignment 2026-12-27) ---
++// The freezeWindow.commits externalization repair landed without a regression pin: without
++// this block, any future oversize payload or vacuous scan is discovered only AFTER push by
++// the CI evidence-artifact-size-scan — the detection-after-push gap that made the oversize
++// a fleet-wide merge blocker. The pin enforces both invariants BEFORE the write:
++// (1) the serialized register must not exceed the 500,000-byte evidence-artifact limit;
++// (2) any scan error refuses publication — a partial scan carries vacuous detections
++//     (range-query failures mark post-window detection vacuity in scanErrors already) and
++//     must never be committed as the authoritative register. Stale-but-honest beats
++//     current-but-vacuous: downstream consumers read the dated prior register while the
++//     throw repeats loudly every scan cycle.
++const registerJson = `${JSON.stringify(slimRegister)}
++`;
++const registerBytes = Buffer.byteLength(registerJson, 'utf8');
++if (registerBytes > 500000) {
++  const anatomy = Object.entries(slimRegister)
++    .map(([k, v]) => [k, Buffer.byteLength(JSON.stringify(v) ?? '', 'utf8')])
++    .sort((a, b) => b[1] - a[1])
++    .slice(0, 8)
++    .map(([k, n]) => `${k}:${n}`)
++    .join(' ');
++  throw new Error(`anomaly-register oversize at scan time: ${registerBytes} bytes exceeds the 500,000-byte evidence-artifact limit — refusing to write or commit (fail-loud pre-commit pin; regression of the merge-blocker genus caught BEFORE push). Externalize further before publishing. Anatomy: ${anatomy}`);
++}
++if (scanErrors.length > 0) {
++  const detail = scanErrors.map((e) => `${e.scan}: ${String(e.error ?? '').slice(0, 120)}`).join(' | ').slice(0, 600);
++  throw new Error(`anomaly-register scan errors present (${scanErrors.length}) — refusing to publish a partial/vacuous scan as the authoritative register (fail-loud pre-commit pin): ${detail}`);
++}
++fs.writeFileSync(registerPath, registerJson);
+ console.log(JSON.stringify({
+   generatedAt: now,
+   integration: short(tips.integration),

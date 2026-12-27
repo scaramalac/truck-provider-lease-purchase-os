@@ -256,12 +256,57 @@ export function syntheticSelfTestAdapter(): V5GoldenAdapter {
       return { grossPercentageCents: gross, grossCompensationCents: gross + i.fuelSurchargeCents, totalDeductionsCents: ded, netSettlementCents: gross + i.fuelSurchargeCents - ded };
     },
     'V5-F02': (c) => {
-      const i = c.inputs as { scenarios: { edge: string; linehaulCents: number; percentageBasisPoints: number; deductions: { amountCents: number }[] }[] };
+      // Generation-2 protected-floor scaffold semantics (post-regeneration coupling repair):
+      // the floor is 10% of gross linehaul and applies only with positive documented
+      // linehaul AND revenue-producing work; deferrable deductions collect in canonical
+      // waterfall tier order down TO the floor (non-strict boundary — exact consumption
+      // yields zero deferral); the excess defers with per-line lineage, never vanishes.
+      // Without floor protection deductions collect in full even into a negative net,
+      // which is a valid requires-review outcome rather than an arithmetic impossibility.
+      const TIER_ORDER = ['variable_operating_usage', 'equipment_payment_pass_through', 'trailer_program_rent', 'fixed_contract_deductions', 'ancillary_optional_services', 'taxes_and_filings', 'mileage_based_reserves', 'chargebacks_and_other_debits'];
+      const kindTier: Record<string, string> = {
+        fuel_administration: 'variable_operating_usage',
+        insurance: 'fixed_contract_deductions',
+        ifta_administration: 'taxes_and_filings'
+      };
+      const i = c.inputs as { scenarios: { edge: string; linehaulCents: number; percentageBasisPoints: number; loadedMiles: number; deductions: { kind: string; amountCents: number }[] }[] };
       return {
         scenarioResults: i.scenarios.map((s) => {
           const gross = percentageOf(s.linehaulCents, s.percentageBasisPoints);
-          const ded = s.deductions.reduce((sum, d) => sum + d.amountCents, 0);
-          return { edge: s.edge, grossPercentageCents: gross, totalDeductionsCents: ded, netSettlementCents: Math.max(0, gross - ded) };
+          const floorApplies = s.linehaulCents > 0 && s.loadedMiles > 0;
+          const floorCents = floorApplies ? percentageOf(s.linehaulCents, 1000) : 0;
+          const claimed = s.deductions.reduce((sum, d) => sum + d.amountCents, 0);
+          const ordered = s.deductions
+            .map((d, index) => ({ ...d, index, tier: kindTier[d.kind] ?? 'chargebacks_and_other_debits' }))
+            .sort((a, b) => TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier) || a.index - b.index);
+          let capacity = floorApplies ? gross - floorCents : Number.MAX_SAFE_INTEGER;
+          let collected = 0;
+          const deferralLineage: { deductionKind: string; deferredAmountCents: number; collectedAmountCents: number; waterfallTier: string; lineageRequired: boolean }[] = [];
+          for (const d of ordered) {
+            const lineCollected = Math.max(0, Math.min(d.amountCents, capacity));
+            capacity -= lineCollected;
+            collected += lineCollected;
+            const deferred = d.amountCents - lineCollected;
+            if (deferred > 0) {
+              deferralLineage.push({ deductionKind: d.kind, deferredAmountCents: deferred, collectedAmountCents: lineCollected, waterfallTier: d.tier, lineageRequired: true });
+            }
+          }
+          const net = gross - collected;
+          const result: Record<string, unknown> = {
+            edge: s.edge,
+            grossPercentageCents: gross,
+            protectedFloorApplies: floorApplies,
+            protectedFloorCents: floorCents,
+            totalDeductionsClaimedCents: claimed,
+            totalDeductionsCollectedCents: collected,
+            totalDeductionsDeferredCents: claimed - collected,
+            totalDeductionsSkippedCents: 0,
+            deferralLineage,
+            netSettlementCents: net,
+            negativeSettlement: net < 0
+          };
+          if (net < 0) result.negativeHandling = 'requires_review';
+          return result;
         })
       };
     },
