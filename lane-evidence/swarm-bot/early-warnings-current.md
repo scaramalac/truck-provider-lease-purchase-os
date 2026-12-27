@@ -1,12 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-27T16:01:02.114Z)
+# SWARM BOT early warnings — current (2026-12-27T16:06:01.944Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **8**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-27T15:39:56.000Z |
+| warning | alva | idle | 22m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-27T15:44:01.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-27T15:43:46.000Z |
 
 ## Freeze-window warnings
 - **critical** ffbd53f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
