@@ -2430,3 +2430,11 @@
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-27T17:00:54.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-27T17:00:49.000Z; assignment: unknown
+
+## 2026-12-27T17:26:03.624Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-27T17:04:33.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-27T17:04:23.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-27T17:05:28.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-27T17:05:06.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
