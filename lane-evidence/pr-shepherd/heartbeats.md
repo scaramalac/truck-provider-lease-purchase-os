@@ -1996,3 +1996,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ROUND-1
 ## 2026-12-27T02:36:46Z — post-terminal watch 277: PR192 merged, cert four days
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR192 MERGED — direction-discriminating pins for plurality-schema regimes 3+4, dual-lane verification PASS, exact-rational-tie construction discriminating, both declared mutants killed. Census convergent at higher depth — 19 verified, signing surface sole gap honestly registered sharpened to linkage absence. CERT FOUR DAYS crossed. Drift-watch c472 zero repairs, 40th revalidation corroboration. PAT delta 502 conformant.
+
+## 2026-12-27T03:00:26Z — post-terminal watch 278: oracle propagation to lane missions
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. EX-ANTE ORACLE PROPAGATED TO LANE MISSIONS — avatar signing-ceremony eight-pin oracle pre-committed blind with anti-laundering DB-binding; ordering-inversion doctrine now standing lane practice rather than incident response. PR192 four-lane closure byte-identity; ADJ-7 permutation invariance behaviorally confirmed non-vacuous. Cert FINAL 97.0h computed. Drift-watch c473 zero repairs. PAT delta 504 conformant.
