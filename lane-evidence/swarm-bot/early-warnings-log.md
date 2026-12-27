@@ -1545,3 +1545,13 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T07:11:04.074Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-27T06:50:36.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-27T06:48:10.000Z; assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-27T06:49:11.000Z; assignment: CO baseline/provisional report corrections
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-27T06:48:26.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T06:48:06.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T06:50:56.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-27T06:48:56.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-27T06:48:34.000Z; assignment: Independent wave verification; note stale heavy-green caveat
