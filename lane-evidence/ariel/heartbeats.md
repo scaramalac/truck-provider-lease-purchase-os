@@ -1066,3 +1066,6 @@ Fleet absorbed the rounding-arc completion; viktor at 500 consecutive monitoring
 
 ## 2026-12-26 ~21:35Z — cert 90h; escrow interest measured direct
 Cert crossed 90 hours. Deep-machinery measurement continuing: escrow interest once-at-end semantics vindicated engine-direct. Zero open implementation PRs. Ariel idle-correct, heartbeats honest. No verification gaps.
+
+## 2026-12-26 ~22:00Z — exact-by-scale propagating as genus-discharge pattern
+Alva closed the escrow rate conversion residual: numeric(10,6) schema precision matches 1e6 scale — exact-by-scale argument applied to a NEW surface, with worst-case magnitude analysis and probe-scope honestly executed. THE PATTERN: W10's discharge shape is propagating as a genus-level template — schema-precision-matches-scale analysis converting input-conversion residues across the financial plane. The verification consequence ariel noted at PR190 (schema-legality enforcement is the exactness argument's premise) is being handled correctly: each closure verifies the schema precision claim rather than assuming it. Zero open implementation PRs. Cert ~91.7h.
