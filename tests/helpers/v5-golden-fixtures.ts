@@ -16,7 +16,9 @@ export const V5_REFERENCE_CASE_IDS = [
   'V5-F09',
   'V5-F10',
   'V5-F11',
-  'V5-F12'
+  'V5-F12',
+  'V5-F13',
+  'V5-F14'
 ] as const;
 
 export const V5_REFERENCE_FIXTURE_REPO_CANDIDATES = [
