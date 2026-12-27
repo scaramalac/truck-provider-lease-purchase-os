@@ -2850,3 +2850,13 @@
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T23:11:01.614Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-27T22:49:06.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-27T22:48:20.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-27T22:48:36.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-27T22:49:16.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-27T22:48:30.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
