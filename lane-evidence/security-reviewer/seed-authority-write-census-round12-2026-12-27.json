@@ -1,0 +1,2603 @@
+{
+  "census_pin": "5af2f849a2f9614c33878b615c6bf5b269eb4704",
+  "counts": {
+    "exact_migration_pairs": 60,
+    "migration_authored_roles": 10,
+    "seed_contractor_user_bindings": 5,
+    "seed_grant_matrix_divergence_pairs": 10,
+    "seed_only_pairs": 205,
+    "seed_only_permission_pairs": 195,
+    "seed_only_roles": 2,
+    "seed_organization_memberships": 8,
+    "seed_role_permission_pairs": 265,
+    "seed_roles": 12,
+    "seed_user_role_assignments": 8,
+    "seed_users": 8
+  },
+  "identity_assignments": [
+    {
+      "contractor_binding": null,
+      "full_name": "Vlad Ursu",
+      "mfa_required": true,
+      "organization_membership": true,
+      "role": "company_owner",
+      "scope": "organization",
+      "seed_lines": "scripts/seed.ts:103-114",
+      "user": "synthetic.owner@example.invalid"
+    },
+    {
+      "contractor_binding": null,
+      "full_name": "Synthetic Financial Controller",
+      "mfa_required": true,
+      "organization_membership": true,
+      "role": "financial_controller",
+      "scope": "organization",
+      "seed_lines": "scripts/seed.ts:116-131",
+      "user": "synthetic.controller@example.invalid"
+    },
+    {
+      "contractor_binding": null,
+      "full_name": "Synthetic Accounting Poster",
+      "mfa_required": true,
+      "organization_membership": true,
+      "role": "accounting",
+      "scope": "organization",
+      "seed_lines": "scripts/seed.ts:116-131",
+      "user": "synthetic.accounting@example.invalid"
+    },
+    {
+      "contractor_binding": "Synthetic Contractor 1 LLC",
+      "full_name": "Synthetic Contractor One",
+      "mfa_required": false,
+      "organization_membership": true,
+      "role": "contractor",
+      "scope": "organization",
+      "seed_lines": "scripts/seed.ts:134-145,414-418",
+      "user": "synthetic.contractor1@example.invalid"
+    },
+    {
+      "contractor_binding": "Synthetic Contractor 2 LLC",
+      "full_name": "Synthetic Contractor Two",
+      "mfa_required": false,
+      "organization_membership": true,
+      "role": "contractor",
+      "scope": "organization",
+      "seed_lines": "scripts/seed.ts:421-443",
+      "user": "synthetic.contractor2@example.invalid"
+    },
+    {
+      "contractor_binding": "Synthetic Contractor 3 LLC",
+      "full_name": "Synthetic Contractor Three",
+      "mfa_required": false,
+      "organization_membership": true,
+      "role": "contractor",
+      "scope": "organization",
+      "seed_lines": "scripts/seed.ts:421-443",
+      "user": "synthetic.contractor3@example.invalid"
+    },
+    {
+      "contractor_binding": "Synthetic Contractor 4 LLC",
+      "full_name": "Synthetic Contractor Four",
+      "mfa_required": false,
+      "organization_membership": true,
+      "role": "contractor",
+      "scope": "organization",
+      "seed_lines": "scripts/seed.ts:421-443",
+      "user": "synthetic.contractor4@example.invalid"
+    },
+    {
+      "contractor_binding": "Synthetic Performance Contractor 01 LLC",
+      "full_name": "Synthetic Performance Contractor One",
+      "mfa_required": false,
+      "organization_membership": true,
+      "role": "contractor",
+      "scope": "organization",
+      "seed_lines": "scripts/seed.ts:991-1003",
+      "user": "synthetic.performance.contractor1@example.invalid"
+    }
+  ],
+  "role_permission_pairs": [
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "permission": "ancillary.consent.approve",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "permission": "ancillary.consent.approve",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "permission": "ancillary.consent.approve",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "financial_controller"
+      ],
+      "permission": "ancillary.consent.correct",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "financial_controller"
+      ],
+      "permission": "ancillary.consent.correct",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "financial_controller"
+      ],
+      "permission": "ancillary.consent.correct",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "permission": "ancillary.consent.prepare",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "permission": "ancillary.consent.prepare",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "permission": "ancillary.consent.reconcile",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "permission": "ancillary.consent.reconcile",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "permission": "ancillary.consent.review",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance"
+      ],
+      "permission": "ancillary.consent.review",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "independent_auditor"
+      ],
+      "permission": "ancillary.consent.verify",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "independent_auditor"
+      ],
+      "permission": "ancillary.consent.verify",
+      "permission_migration_defined": true,
+      "role": "independent_auditor",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "contractor"
+      ],
+      "permission": "ancillary.elect_self",
+      "permission_migration_defined": true,
+      "role": "contractor",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ancillary.manage",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ancillary.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ancillary.manage",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ancillary.manage",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "ancillary.read",
+      "permission_migration_defined": true,
+      "role": "accounting",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "ancillary.read",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "ancillary.read",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "ancillary.read",
+      "permission_migration_defined": true,
+      "role": "equipment_management",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "ancillary.read",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "ancillary.read",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "ancillary.read",
+      "permission_migration_defined": true,
+      "role": "independent_auditor",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "audit.read_scoped",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "audit.read_scoped",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "audit.read_scoped",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "audit.read_scoped",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "audit.read_scoped",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "config.approve",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "config.propose",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "config.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "config.read",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "config.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "config.read",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "config.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.financial_sensitive.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.onboarding.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.onboarding.manage",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.read",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.read",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.read",
+      "permission_migration_defined": false,
+      "role": "contractor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.read",
+      "permission_migration_defined": false,
+      "role": "dispatcher",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.read",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.read",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.write",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contractor.write",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.business_approve",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.counsel_approve",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.counsel_approve",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.draft",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.draft",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.execute",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.generate",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "contracts.read",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dashboard.executive.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dashboard.executive.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dashboard.executive.read",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dashboard.executive.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "decisions.legal_resolve",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "decisions.legal_resolve",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "decisions.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "decisions.manage",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "decisions.manage",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "decisions.manage",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dispute.create_self",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dispute.create_self",
+      "permission_migration_defined": false,
+      "role": "contractor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dispute.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dispute.manage",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dispute.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dispute.read",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "dispute.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.download",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.download",
+      "permission_migration_defined": false,
+      "role": "contractor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.download",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.read",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.read",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.read",
+      "permission_migration_defined": false,
+      "role": "contractor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.read",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.read",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.read",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.write",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "documents.write",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.assign",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.assign",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.maintenance.write",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.maintenance.write",
+      "permission_migration_defined": false,
+      "role": "maintenance_personnel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.read",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.read",
+      "permission_migration_defined": false,
+      "role": "dispatcher",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.read",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.read",
+      "permission_migration_defined": false,
+      "role": "maintenance_personnel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.write",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "equipment.write",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.approve_disbursement",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.approve_disbursement",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.post_draft",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.post_draft",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.read",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.read",
+      "permission_migration_defined": false,
+      "role": "contractor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.read",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.reconcile",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.reconcile",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.verify_interest",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "escrow.verify_interest",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "finance.profitability.read",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "finance.profitability.read",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "finance.profitability.read",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "independent_auditor"
+      ],
+      "permission": "finance.profitability.read",
+      "permission_migration_defined": true,
+      "role": "independent_auditor",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.approve",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.approve",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.archive",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.archive",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.create",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.create",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.create",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner"
+      ],
+      "permission": "finance.scenario.delete",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.update",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.update",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller"
+      ],
+      "permission": "finance.scenario.update",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "financial.approval.approve",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "financial.approval.approve",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "financial.approval.prepare",
+      "permission_migration_defined": true,
+      "role": "accounting",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "financial.approval.prepare",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "financial.approval.prepare",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "financial.approval.review",
+      "permission_migration_defined": true,
+      "role": "accounting",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "financial.approval.review",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "accounting",
+        "company_owner",
+        "financial_controller"
+      ],
+      "permission": "financial.approval.review",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "governance.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "governance.manage",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "governance.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "governance.read",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "governance.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "governance.read",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "integrations.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "integrations.manage",
+      "permission_migration_defined": false,
+      "role": "system_administrator",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.approve_business",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.approve_financial",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.approve_financial",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.approve_legal",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.approve_legal",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.approve_technical",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.approve_technical",
+      "permission_migration_defined": false,
+      "role": "system_administrator",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.read",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.read",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.read",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.read",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.read",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "launch_gate.read",
+      "permission_migration_defined": false,
+      "role": "system_administrator",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ledger.approve",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ledger.approve",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ledger.post",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ledger.post",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ledger.post",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ledger.prepare",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ledger.prepare",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "ledger.prepare",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.evidence.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.evidence.read",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.evidence.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.evidence.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.evidence.read",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.signature.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.signature.manage",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.signature.manage",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.manage",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.manage",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.read",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.read",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.read_self",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "legal.workflow.read_self",
+      "permission_migration_defined": false,
+      "role": "contractor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "litigation_hold.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "litigation_hold.manage",
+      "permission_migration_defined": false,
+      "role": "legal_counsel",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "operations.kpi.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "operations.kpi.manage",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "operations.kpi.manage",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "operations.kpi.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "operations.kpi.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "operations.kpi.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "permission": "performance.analytics.read",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "permission": "performance.analytics.read",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "permission": "performance.analytics.read",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "permission": "performance.analytics.read",
+      "permission_migration_defined": true,
+      "role": "financial_controller",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "permission": "performance.analytics.read",
+      "permission_migration_defined": true,
+      "role": "independent_auditor",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.coach",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.coach",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.coach",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.dispute.review",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.dispute.review",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.dispute.review",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.manage",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.manage",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.manage",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "permission": "performance.read",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "permission": "performance.read",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "permission": "performance.read",
+      "permission_migration_defined": true,
+      "role": "dispatcher",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "permission": "performance.read",
+      "permission_migration_defined": true,
+      "role": "equipment_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "permission": "performance.read",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "permission": "performance.read",
+      "permission_migration_defined": true,
+      "role": "independent_auditor",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [
+        "contractor"
+      ],
+      "permission": "performance.read_self",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "seed_grant_matrix_divergence"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "contractor"
+      ],
+      "permission": "performance.read_self",
+      "permission_migration_defined": true,
+      "role": "contractor",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.screening.review",
+      "permission_migration_defined": true,
+      "role": "company_owner",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.screening.review",
+      "permission_migration_defined": true,
+      "role": "compliance",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": true,
+      "migration_granted_roles": [
+        "company_owner",
+        "compliance",
+        "executive_management"
+      ],
+      "permission": "performance.screening.review",
+      "permission_migration_defined": true,
+      "role": "executive_management",
+      "status": "migration_exact"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "purchase.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "purchase.read",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "purchase.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "purchase.read",
+      "permission_migration_defined": false,
+      "role": "contractor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "purchase.read",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "purchase.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "purchase.read",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "purchase.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "reports.export_scoped",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "reports.export_scoped",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "reports.export_scoped",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "reports.export_scoped",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "risk.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "risk.manage",
+      "permission_migration_defined": false,
+      "role": "compliance",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.approve",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.approve",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.correct",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.correct",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.draft",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.draft",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.import",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.import",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.post",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.post",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.read",
+      "permission_migration_defined": false,
+      "role": "accounting",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.read",
+      "permission_migration_defined": false,
+      "role": "contractor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.read",
+      "permission_migration_defined": false,
+      "role": "financial_controller",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "settlement.read",
+      "permission_migration_defined": false,
+      "role": "independent_auditor",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "title.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "title.manage",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "title.read",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "title.read",
+      "permission_migration_defined": false,
+      "role": "equipment_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "title.read",
+      "permission_migration_defined": false,
+      "role": "executive_management",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "users.assign_privileged",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "users.manage",
+      "permission_migration_defined": false,
+      "role": "company_owner",
+      "status": "seed_only_permission"
+    },
+    {
+      "exact_migration_authored_pair": false,
+      "migration_granted_roles": [],
+      "permission": "users.manage",
+      "permission_migration_defined": false,
+      "role": "system_administrator",
+      "status": "seed_only_permission"
+    }
+  ],
+  "roles": [
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0077_financial_scenario_permissions.sql",
+        "db/migrations/0102_performance_ui_permissions.sql",
+        "db/migrations/0204z_financial_approval_role_bootstrap.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql"
+      ],
+      "role": "company_owner",
+      "seed_name": "Company owner",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0077_financial_scenario_permissions.sql",
+        "db/migrations/0102_performance_ui_permissions.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql"
+      ],
+      "role": "executive_management",
+      "seed_name": "Executive management",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0077_financial_scenario_permissions.sql",
+        "db/migrations/0204z_financial_approval_role_bootstrap.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql"
+      ],
+      "role": "financial_controller",
+      "seed_name": "Financial controller",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0204z_financial_approval_role_bootstrap.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql"
+      ],
+      "role": "accounting",
+      "seed_name": "Accounting",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0102_performance_ui_permissions.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql"
+      ],
+      "role": "compliance",
+      "seed_name": "Compliance",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0211_approval_scope_permission_registry.sql"
+      ],
+      "role": "legal_counsel",
+      "seed_name": "Legal counsel",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0102_performance_ui_permissions.sql"
+      ],
+      "role": "dispatcher",
+      "seed_name": "Dispatcher",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": false,
+      "migration_files": [],
+      "role": "maintenance_personnel",
+      "seed_name": "Maintenance personnel",
+      "status": "seed_only"
+    },
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0102_performance_ui_permissions.sql"
+      ],
+      "role": "equipment_management",
+      "seed_name": "Equipment management",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0077_financial_scenario_permissions.sql",
+        "db/migrations/0102_performance_ui_permissions.sql",
+        "db/migrations/0211_approval_scope_permission_registry.sql"
+      ],
+      "role": "independent_auditor",
+      "seed_name": "Independent auditor",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": true,
+      "migration_files": [
+        "db/migrations/0102_performance_ui_permissions.sql"
+      ],
+      "role": "contractor",
+      "seed_name": "Contractor",
+      "status": "migration_authored"
+    },
+    {
+      "migration_authored": false,
+      "migration_files": [],
+      "role": "system_administrator",
+      "seed_name": "System administrator",
+      "status": "seed_only"
+    }
+  ],
+  "scope": "scripts/seed.ts authority-bearing writes: roles, permissions, role-permission grants, users, organization memberships, user_roles, contractor_users"
+}
