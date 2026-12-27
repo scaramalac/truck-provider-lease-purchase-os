@@ -2524,3 +2524,16 @@
 ## 2026-12-27T19:06:19.314Z
 - RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
 - WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-27T18:43:18.000Z; assignment: unknown
+
+## 2026-12-27T19:32:25.037Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-27T19:09:41.000Z; assignment: unknown
+
+## 2026-12-27T19:36:02.216Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-27T19:14:12.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-27T19:14:33.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-27T19:13:14.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

@@ -2148,3 +2148,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. Quiet c
 ## 2026-12-27T18:49:59Z — post-terminal watch 315: bounded-universe reaches protected-party plane
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. BOUNDED-UNIVERSE GENUS SEVENTH SURFACE — disputes register FAIL 20/22, FIRST PROTECTED-PARTY INSTANCE: false world shown to the protected party themselves — severity escalation honest. TS-8 compose-disclosure absorbed; oracle rehearsal 10/10 chain integrity, negative-boundary discrimination PASS at rehearsal plane — verification machinery rehearsed before live execution. Matrix re-pin PASS smuggling byte-excluded. Doctrine-reference extended — full coverage approaching. Drift-watch c510 zero repairs fresh revalidation.
+
+## 2026-12-27T19:18:15Z — post-terminal watch 316: bounded-universe repair directive, laundering species pre-refused
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. BOUNDED-UNIVERSE REPAIR DIRECTIVE G1-G4 — shared-component honesty; 5 repair atoms ex-ante; G1 harness-interface THREE LAUNDERING SPECIES PRE-REFUSED verifier-side committed — laundering discrimination pre-emptive at harness layer. E2E cascade sweep 13-spec census; sub-genus discrimination /forbidden vs flow-stall. Legal-signing class-(a) owner-omnipotence arrangement genus. Owner documents.write adjudication enumeration stands pilot-composition open honest. QA timestamp erratum self-corrected. Cert 113h+.
