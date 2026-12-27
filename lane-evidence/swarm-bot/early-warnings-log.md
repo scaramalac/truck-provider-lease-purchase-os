@@ -1848,3 +1848,6 @@
 - RESOLVED: `arman` returned to active (was idle); assignment: unknown
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-27T11:31:02.255Z
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T11:10:07.000Z; assignment: unknown
