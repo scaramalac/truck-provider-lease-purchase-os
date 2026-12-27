@@ -1,0 +1,61 @@
+{
+  "capturedAt": "2026-12-27T15:24:28.739Z",
+  "methodology": "A: 120 sequential inserts one rolled-back txn, per-window p50/max — drift detection across batch accumulation. B: 1/2/4 concurrent connections x 20 inserts each, distinct contractors+periods (isolates lock/index contention from exclusion-constraint conflicts), throughput rows/sec wall-clock. All rolled back, zero durable writes. Production RLS enforcement throughout (management role).",
+  "arrangementDisposition": "all inserts rolled back; no policy variants; zero durable state change",
+  "results": {
+    "batchVolumeDrift": [
+      {
+        "window": "inserts 0-19",
+        "p50ms": 0.72,
+        "maxms": 13.98
+      },
+      {
+        "window": "inserts 20-39",
+        "p50ms": 0.6,
+        "maxms": 0.99
+      },
+      {
+        "window": "inserts 40-59",
+        "p50ms": 0.6,
+        "maxms": 2.12
+      },
+      {
+        "window": "inserts 60-79",
+        "p50ms": 0.61,
+        "maxms": 0.78
+      },
+      {
+        "window": "inserts 80-99",
+        "p50ms": 0.68,
+        "maxms": 2.03
+      },
+      {
+        "window": "inserts 100-119",
+        "p50ms": 0.58,
+        "maxms": 1.68
+      }
+    ],
+    "concurrency": [
+      {
+        "writers": 1,
+        "rows": 50,
+        "wallMs": 34.1,
+        "rowsPerSec": 1465.4
+      },
+      {
+        "writers": 2,
+        "rows": 100,
+        "wallMs": 49.8,
+        "rowsPerSec": 2007.1
+      },
+      {
+        "writers": 4,
+        "rows": 200,
+        "wallMs": 59.3,
+        "rowsPerSec": 3370.7
+      }
+    ],
+    "scalingEfficiency2w": 0.68,
+    "scalingEfficiency4w": 0.58
+  }
+}
