@@ -1168,3 +1168,6 @@
 - CRITICAL: `dana` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:16:33.000Z; assignment: unknown
 - CRITICAL: `space` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:16:31.000Z; assignment: unknown
 - CRITICAL: `viktor` entered dead (was idle), age 2h 4m, last activity 2026-12-26T21:16:18.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T00:11:02.228Z
+- CRITICAL: `cto` entered dead (was idle), age 2h 3m, last activity 2026-12-26T22:07:38.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
