@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-12-27T11:05:37.434Z",
+  "postRepairValidation": {
+    "methodology": "exact production detail-freight SQL (app/portal/settlements/[id]/page.tsx:15) through lpos_runtime_contractor with byte-identical RLS GUCs, 20 measured iterations after 3 warmup, each in rolled-back transaction. migration 0262 applied to scratch through the canon migration harness (scripts/migrate.ts — appliedCount audit-trail verified). EXPLAIN ANALYZE captured from the measurement context itself.",
+    "estateContext": {
+      "freightRows": 153557,
+      "statementSampled": "6d59fdf9-2033-4fcb-950a-c22a92e1fe59",
+      "rowsReturned": 454
+    },
+    "repairShapeVerified": "migration-index-used",
+    "postRepair": {
+      "n": 20,
+      "p50ms": 13.462,
+      "p95ms": 16.253,
+      "p99ms": 17.181,
+      "meanMs": 14.102
+    },
+    "rows": 454,
+    "explainAnalyze": "Index Scan using freight_transactions_organization_statement_idx on freight_transactions  (cost=0.42..1238.70 rows=450 width=132) (actual time=0.254..10.627 rows=454 loops=1)\n  Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (settlement_statement_id = '6d59fdf9-2033-4fcb-950a-c22a92e1fe59'::uuid))\n  Filter: ((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id()))))\n  Buffers: shared hit=926\nPlanning Time: 0.149 ms\nExecution Time: 10.684 ms",
+    "baselines": {
+      "preRepair_cleanHeap_154k_p50ms": 49.75,
+      "preRepair_bloatedHeap_154k_p50ms": 110.75,
+      "scratchExperimentIndexed_p50ms": 3.6
+    }
+  }
+}

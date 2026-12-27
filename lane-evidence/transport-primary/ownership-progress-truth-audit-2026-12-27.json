@@ -1,0 +1,458 @@
+{
+  "verdict": "FAIL",
+  "passed": 33,
+  "total": 36,
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip",
+      "pass": true,
+      "expected": "tip 0267",
+      "actual": {
+        "count": "263",
+        "latest": "0267_escrow_post_draft_interim_amendment.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline ownership corpus reconstructs (1 schedule/78 installments/1 payment/0 title events)",
+      "pass": true,
+      "expected": "1/78/1/0",
+      "actual": {
+        "schedules": "1",
+        "installments": "78",
+        "payments": "1",
+        "titleEvents": "0"
+      }
+    },
+    {
+      "name": "anonymous access to ownership-progress is gated",
+      "pass": true,
+      "expected": "login redirect or 401/403",
+      "actual": "200 http://localhost:3010/login"
+    },
+    {
+      "name": "contractor session cannot read management ownership-progress surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/dashboard/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    },
+    {
+      "name": "baseline metric cards exactly match independent SQL arithmetic",
+      "pass": true,
+      "expected": [
+        "Active schedules=0",
+        "Principal reduced=$641.02",
+        "Outstanding principal=$49,358.98",
+        "Completed schedules=0"
+      ],
+      "actual": []
+    },
+    {
+      "name": "active-schedules detail line reports total schedule corpus (1)",
+      "pass": true,
+      "expected": "1 total synthetic schedules",
+      "actual": "total synthetic schedules"
+    },
+    {
+      "name": "exactly one purchase-schedule row renders",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline schedule row exactly matches independent reconstruction of purchaseScheduleSummary",
+      "pass": true,
+      "expected": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "purchase_option_lease / counsel_review_required",
+        "$50,000.00",
+        "$50,700.00",
+        "$650.00 / $641.02",
+        "$49,358.98",
+        "$50,050.00",
+        "1.28% contractual / 1.28% principal",
+        "2028-06-24",
+        "blocked_legal_review"
+      ],
+      "actual": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "purchase_option_lease / counsel_review_required",
+        "$50,000.00",
+        "$50,700.00",
+        "$650.00 / $641.02",
+        "$49,358.98",
+        "$50,050.00",
+        "1.28% contractual / 1.28% principal",
+        "2028-06-24",
+        "blocked_legal_review"
+      ]
+    },
+    {
+      "name": "installments footer discloses complete baseline corpus (78 of 78)",
+      "pass": true,
+      "expected": "78 of 78 records",
+      "actual": "78 of 78 records · page 1 of 4 · layout saved locally; filters retained only in this tab session"
+    },
+    {
+      "name": "pagination reaches all 78 installment rows across pages",
+      "pass": true,
+      "expected": 78,
+      "actual": 78
+    },
+    {
+      "name": "installment row 1 exact (paid, decomposition matches SQL)",
+      "pass": true,
+      "expected": "paid 65000/64102/898 due 2027-01-02",
+      "actual": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "1",
+        "2027-01-02",
+        "$650.00",
+        "$641.02",
+        "$8.98",
+        "paid"
+      ]
+    },
+    {
+      "name": "installment row 78 exact (scheduled, remainder-adjusted decomposition)",
+      "pass": true,
+      "expected": "scheduled 65000/64103/897 due 2028-06-24",
+      "actual": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "78",
+        "2028-06-24",
+        "$650.00",
+        "$641.03",
+        "$8.97",
+        "scheduled"
+      ]
+    },
+    {
+      "name": "every rendered installment row matches SQL row-for-row in order across all pages",
+      "pass": true,
+      "expected": "row-for-row equality across 78 rows",
+      "actual": {
+        "uiMatchesSql": true,
+        "sqlSumOk": true,
+        "sample": []
+      }
+    },
+    {
+      "name": "payment events table renders baseline payment exactly against SQL truth",
+      "pass": true,
+      "expected": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "2026-12-19",
+        "$650.00",
+        "$641.02",
+        "$8.98",
+        "$0.00",
+        "synthetic-seed-week-1"
+      ],
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "2026-12-19",
+          "$650.00",
+          "$641.02",
+          "$8.98",
+          "$0.00",
+          "synthetic-seed-week-1"
+        ]
+      ]
+    },
+    {
+      "name": "title-transfer milestone history empty at baseline (SQL truth zero rows)",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "payment-allocation error banner renders exact user-safe copy",
+      "pass": true,
+      "expected": "exact allocation rejection copy",
+      "actual": "present (copy unchecked)"
+    },
+    {
+      "name": "inconsistent-schedule error banner renders exact copy",
+      "pass": true,
+      "expected": "exact inconsistency copy",
+      "actual": "present (copy unchecked)"
+    },
+    {
+      "name": "unrecognized error param renders no banner (no fabricated error state)",
+      "pass": true,
+      "expected": "no banner for unknown error key",
+      "actual": "clean"
+    },
+    {
+      "name": "voided installment 78 discoverable through search with exact void status",
+      "pass": true,
+      "expected": "single row, installment 78, status void",
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "78",
+          "2028-06-24",
+          "$650.00",
+          "$641.03",
+          "$8.97",
+          "void"
+        ]
+      ]
+    },
+    {
+      "name": "search footer counts exact match within full corpus (1 of 78)",
+      "pass": true,
+      "expected": "1 of 78 records",
+      "actual": "1 of 78 records · page 1 of 1 · layout saved locally; filters retained only in this tab session"
+    },
+    {
+      "name": "voided installment propagates exactly into adjusted obligation/remaining/progress",
+      "pass": true,
+      "expected": "$50,050.00 adj / $49,400.00 remaining / 1.3% contractual",
+      "actual": [
+        "$50,050.00 original $50,700.00 · voided $650.00",
+        "$650.00 / $641.02",
+        "$49,358.98",
+        "$49,400.00",
+        "1.3% contractual / 1.28% principal"
+      ]
+    },
+    {
+      "name": "void disclosure subtext renders original and voided amounts exactly",
+      "pass": true,
+      "expected": "original $50,700.00 · voided $650.00",
+      "actual": "$50,050.00 original $50,700.00 · voided $650.00"
+    },
+    {
+      "name": "null effective rate-equivalent is not rendered as fabricated 0.00%",
+      "pass": false,
+      "expected": "null renders as absent/dash/uncomputed disclosure",
+      "actual": "purchase_option_lease / counsel_review_required / EG in-house rate-eq 0.00%",
+      "note": "null bps rendered as literal 0.00% beside financing economics — fabricated disclosure genus"
+    },
+    {
+      "name": "non-null bps renders exactly (1250 -> 12.50%)",
+      "pass": true,
+      "expected": "12.50%",
+      "actual": "purchase_option_lease / counsel_review_required / EG in-house rate-eq 12.50%"
+    },
+    {
+      "name": "genuine payment submission completes without error redirect",
+      "pass": true,
+      "expected": "clean redirect to /ownership-progress",
+      "actual": "http://localhost:3010/ownership-progress"
+    },
+    {
+      "name": "submitted payment persisted exactly in domain truth",
+      "pass": true,
+      "expected": "65000/64102/898/0 on 2026-12-27",
+      "actual": {
+        "id": "34a16b1a-80c1-4980-9983-dbad5f468a88",
+        "payment_date": "2026-12-27",
+        "a": "65000",
+        "p": "64102",
+        "i": "898",
+        "f": "0",
+        "source_reference": "controlled-op-payment-001"
+      }
+    },
+    {
+      "name": "payment applications cover the payment exactly",
+      "pass": true,
+      "expected": "applications sum 65000",
+      "actual": {
+        "c": "1",
+        "total": "65000"
+      }
+    },
+    {
+      "name": "post-payment metric cards propagate exact arithmetic",
+      "pass": true,
+      "expected": [
+        "Principal reduced=$1,282.04",
+        "Outstanding principal=$48,717.96"
+      ],
+      "actual": []
+    },
+    {
+      "name": "post-payment schedule row exact ($1,300.00 paid / $1,282.04 principal / $48,717.96 remaining principal / $49,400.00 remaining obligation / 2.56% both)",
+      "pass": true,
+      "expected": "exact post-payment row",
+      "actual": [
+        "$1,300.00 / $1,282.04",
+        "$48,717.96",
+        "$49,400.00",
+        "2.56% contractual / 2.56% principal"
+      ]
+    },
+    {
+      "name": "payment events table now renders both rows with controlled payment exact newest-first",
+      "pass": true,
+      "expected": "newest first ordering, exact controlled row",
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "2026-12-27",
+          "$650.00",
+          "$641.02",
+          "$8.98",
+          "$0.00",
+          "controlled-op-payment-001"
+        ],
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "2026-12-19",
+          "$650.00",
+          "$641.02",
+          "$8.98",
+          "$0.00",
+          "synthetic-seed-week-1"
+        ]
+      ]
+    },
+    {
+      "name": "installment 2 paid status renders consistently with DB truth",
+      "pass": true,
+      "expected": "paid",
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "2",
+          "2027-01-09",
+          "$650.00",
+          "$641.02",
+          "$8.98",
+          "paid"
+        ]
+      ]
+    },
+    {
+      "name": "installment corpus beyond server cap is fully represented or bounded universe disclosed",
+      "pass": false,
+      "expected": "footer discloses 108-row truth or explicit cap",
+      "actual": "100 of 100 records · page 1 of 4 · layout saved locally; filters retained only in this tab session",
+      "note": "footer asserts '100 of 100 records' while SQL truth is 108 — silent server cap (limit 100) with affirmative misrepresentation"
+    },
+    {
+      "name": "exact search for truncated expansion rows reaches true corpus or discloses bound",
+      "pass": false,
+      "expected": "search finds all 30 expansion rows of 108 total",
+      "actual": "22 of 100 records · page 1 of 1 · layout saved locally; filters retained only in this tab session",
+      "note": "search affirmatively reports 22 of 100 while SQL truth is 30 of 108 — search corpus silently server-bounded"
+    },
+    {
+      "name": "post-cleanup rendering exactly restores baseline schedule row",
+      "pass": true,
+      "expected": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "purchase_option_lease / counsel_review_required",
+        "$50,000.00",
+        "$50,700.00",
+        "$650.00 / $641.02",
+        "$49,358.98",
+        "$50,050.00",
+        "1.28% contractual / 1.28% principal",
+        "2028-06-24",
+        "blocked_legal_review"
+      ],
+      "actual": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "purchase_option_lease / counsel_review_required",
+        "$50,000.00",
+        "$50,700.00",
+        "$650.00 / $641.02",
+        "$49,358.98",
+        "$50,050.00",
+        "1.28% contractual / 1.28% principal",
+        "2028-06-24",
+        "blocked_legal_review"
+      ]
+    },
+    {
+      "name": "controlled residue is zero and schedule/installment state restored exactly",
+      "pass": true,
+      "expected": "0 controlled rows, 78 installments, flags restored",
+      "actual": {
+        "payments": "0",
+        "installments": "0",
+        "instCount": "78",
+        "inst2status": "scheduled",
+        "inst78status": "scheduled",
+        "scheduleFlags": {
+          "ihf": false,
+          "bps": null
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "corpus": {
+      "schedules": "1",
+      "installments": "78",
+      "payments": "1",
+      "titleEvents": "0"
+    },
+    "scheduleRows": [
+      [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "purchase_option_lease / counsel_review_required",
+        "$50,000.00",
+        "$50,700.00",
+        "$650.00 / $641.02",
+        "$49,358.98",
+        "$50,050.00",
+        "1.28% contractual / 1.28% principal",
+        "2028-06-24",
+        "blocked_legal_review"
+      ]
+    ],
+    "baselineInstallmentFooter": "78 of 78 records · page 1 of 4 · layout saved locally; filters retained only in this tab session",
+    "installmentMismatchSample": [],
+    "voidSearch": {
+      "rows": [
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "78",
+          "2028-06-24",
+          "$650.00",
+          "$641.03",
+          "$8.97",
+          "void"
+        ]
+      ],
+      "footer": "1 of 78 records · page 1 of 1 · layout saved locally; filters retained only in this tab session"
+    },
+    "voidRow": [
+      "Synthetic Contractor 1 LLC / TR-SYN-1",
+      "purchase_option_lease / counsel_review_required",
+      "$50,000.00",
+      "$50,050.00 original $50,700.00 · voided $650.00",
+      "$650.00 / $641.02",
+      "$49,358.98",
+      "$49,400.00",
+      "1.3% contractual / 1.28% principal",
+      "2028-06-24",
+      "blocked_legal_review"
+    ],
+    "nullBpsRow": "purchase_option_lease / counsel_review_required / EG in-house rate-eq 0.00%",
+    "installment2AfterPayment": {
+      "status": "paid"
+    },
+    "capProbe": {
+      "truth": "108",
+      "footer": "100 of 100 records · page 1 of 4 · layout saved locally; filters retained only in this tab session"
+    },
+    "capSearch": {
+      "footer": "22 of 100 records · page 1 of 1 · layout saved locally; filters retained only in this tab session",
+      "rows": 22,
+      "truth": "30"
+    }
+  }
+}

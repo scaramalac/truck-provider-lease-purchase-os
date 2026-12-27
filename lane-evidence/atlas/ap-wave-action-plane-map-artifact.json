@@ -1,0 +1,115 @@
+{
+ "filesCovered": 19,
+ "byPerm": {
+  "users.manage": [
+   "lib/actions/admin-users.ts"
+  ],
+  "ancillary.consent.reconcile": [
+   "lib/actions/ancillary.ts"
+  ],
+  "ancillary.manage": [
+   "lib/actions/ancillary.ts"
+  ],
+  "contracts.draft": [
+   "lib/actions/contracts.ts"
+  ],
+  "contracts.generate": [
+   "lib/actions/contracts.ts"
+  ],
+  "decisions.manage": [
+   "lib/actions/decisions.ts"
+  ],
+  "documents.write": [
+   "lib/actions/documents.ts"
+  ],
+  "equipment.write": [
+   "lib/actions/equipment-group.ts",
+   "lib/actions/lifecycle.ts",
+   "lib/actions/master-data.ts"
+  ],
+  "purchase.manage": [
+   "lib/actions/equipment-group.ts",
+   "lib/actions/lifecycle.ts"
+  ],
+  "escrow.approve_disbursement": [
+   "lib/actions/escrow.ts"
+  ],
+  "escrow.post_draft": [
+   "lib/actions/escrow.ts"
+  ],
+  "escrow.reconcile": [
+   "lib/actions/escrow.ts"
+  ],
+  "escrow.verify_interest": [
+   "lib/actions/escrow.ts"
+  ],
+  "finance.scenario.create": [
+   "lib/actions/financial-scenarios.ts"
+  ],
+  "governance.manage": [
+   "lib/actions/financing-elections.ts",
+   "lib/actions/governance.ts",
+   "lib/actions/supplemental.ts"
+  ],
+  "operations.kpi.manage": [
+   "lib/actions/governance.ts"
+  ],
+  "integrations.manage": [
+   "lib/actions/integrations.ts"
+  ],
+  "legal.signature.manage": [
+   "lib/actions/legal-workflow.ts"
+  ],
+  "legal.workflow.manage": [
+   "lib/actions/legal-workflow.ts"
+  ],
+  "contractor.onboarding.manage": [
+   "lib/actions/lifecycle.ts"
+  ],
+  "dispute.manage": [
+   "lib/actions/lifecycle.ts"
+  ],
+  "equipment.assign": [
+   "lib/actions/lifecycle.ts",
+   "lib/actions/master-data.ts"
+  ],
+  "equipment.maintenance.write": [
+   "lib/actions/lifecycle.ts"
+  ],
+  "title.manage": [
+   "lib/actions/lifecycle.ts"
+  ],
+  "contractor.write": [
+   "lib/actions/master-data.ts"
+  ],
+  "performance.manage": [
+   "lib/actions/performance-analytics.ts",
+   "lib/actions/performance-operations.ts",
+   "lib/actions/performance.ts"
+  ],
+  "performance.screening.review": [
+   "lib/actions/performance-operations.ts"
+  ],
+  "performance.coach": [
+   "lib/actions/performance.ts"
+  ],
+  "performance.dispute.review": [
+   "lib/actions/performance.ts"
+  ],
+  "settlement.approve": [
+   "lib/actions/settlements.ts"
+  ],
+  "settlement.correct": [
+   "lib/actions/settlements.ts"
+  ],
+  "settlement.draft": [
+   "lib/actions/settlements.ts"
+  ],
+  "settlement.import": [
+   "lib/actions/settlements.ts"
+  ],
+  "settlement.post": [
+   "lib/actions/settlements.ts"
+  ]
+ }
+}

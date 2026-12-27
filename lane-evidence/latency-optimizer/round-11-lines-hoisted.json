@@ -1,0 +1,45 @@
+{
+  "capturedAt": "2026-12-27T12:24:26.710Z",
+  "linesHoistedValidation": {
+    "methodology": "hoisted semantics-preserving adaptation for the EXISTS-inheritance shape, vs production baseline, contractor role byte-identical GUCs. correctness probe: visible line count under hoisted policy vs direct join-computed expectation. 15 iterations after 2 warmup. scratch-only; restored and verified.",
+    "arrangementDisposition": "restored, verification: true",
+    "hoistedQual": "((select app_actor_type()) = 'system'::text OR organization_id = (select app_current_organization_id()))\n  AND ((select app_actor_type()) <> 'contractor'::text OR exists(select 1 from settlement_statements ss where ss.id=settlement_lines.settlement_statement_id and ss.organization_id=settlement_lines.organization_id and ss.contractor_id=(select app_current_contractor_id())))",
+    "results": {
+      "p0_baseline": {
+        "detail_indexed": {
+          "rows": 30,
+          "n": 15,
+          "p50ms": 4.847,
+          "p95ms": 5.588,
+          "meanMs": 4.565
+        },
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 15,
+          "p50ms": 330.714,
+          "p95ms": 383.684,
+          "meanMs": 319.065
+        }
+      },
+      "p1_hoisted": {
+        "detail_indexed": {
+          "rows": 30,
+          "n": 15,
+          "p50ms": 3.036,
+          "p95ms": 3.728,
+          "meanMs": 3.162
+        },
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 15,
+          "p50ms": 8.862,
+          "p95ms": 11.746,
+          "meanMs": 8.921
+        }
+      },
+      "correctnessProbe_visibleCount_hoisted": 377,
+      "correctnessProbe_expectedCount": 377,
+      "correctness_verdict": "visibility-identical"
+    }
+  }
+}

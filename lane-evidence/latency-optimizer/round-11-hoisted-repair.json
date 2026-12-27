@@ -1,0 +1,78 @@
+{
+  "capturedAt": "2026-12-27T11:58:32.388Z",
+  "hoistedRepairValidation": {
+    "methodology": "semantics-preserving hoisted policy texture vs production baseline, both roles, byte-identical GUCs. uncorrelated scalar subqueries hoist to initplans; residue is bare equality. correctness probe compares contractor visible-row count under hoisted policy vs expected. 15 iterations after 2 warmup. scratch-only; original restored and verified.",
+    "arrangementDisposition": "original policy restored, structural verification: true",
+    "hoistedQual": "((select app_actor_type()) = 'system'::text OR organization_id = (select app_current_organization_id()))\n  AND ((select app_actor_type()) <> 'contractor'::text OR contractor_id = (select app_current_contractor_id()))",
+    "hoistedPlanSample": "Limit  (cost=33.64..33.67 rows=12 width=27)\n  InitPlan 1 (returns $0)\n    ->  Result  (cost=0.00..0.26 rows=1 width=32)\n  InitPlan 2 (returns $1)\n    ->  Result  (cost=0.00..0.26 rows=1 width=16)\n  InitPlan 3 (returns $2)\n    ->  Result  (cost=0.00..0.26 rows=1 width=32)\n  InitPlan 4 (returns $3)\n    ->  Result  (cost=0.00..0.26 rows=1 width=16)\n  ->  Sort  (cost=32.60..32.63 rows=12 width=27)\n        Sort Key: settlement_statements.period_end DESC\n        ->  Index Scan using settlement_statements_contractor_period_idx on settlement_statements  (cost=0.27..32.38 rows=12 width=27)\n              Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (contractor_id = '9f2fbe51-c18e-470f-84d4-fdde6655cb57'::uuid))\n              Filter: ((($0 = 'system'::text) OR (organization_id = $1)) AND (($2 <> 'contractor'::text) OR (contractor_id = $3)))",
+    "results": {
+      "p0_baseline_contractor": {
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 15,
+          "p50ms": 26.262,
+          "p95ms": 38.258,
+          "meanMs": 27.091
+        },
+        "list_indexed": {
+          "rows": 12,
+          "n": 15,
+          "p50ms": 2.234,
+          "p95ms": 2.844,
+          "meanMs": 2.317
+        }
+      },
+      "p0_baseline_management": {
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 15,
+          "p50ms": 28.626,
+          "p95ms": 36.582,
+          "meanMs": 29.526
+        },
+        "list_indexed": {
+          "rows": 12,
+          "n": 15,
+          "p50ms": 1.605,
+          "p95ms": 2.572,
+          "meanMs": 1.764
+        }
+      },
+      "p1_hoisted_contractor": {
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 15,
+          "p50ms": 0.847,
+          "p95ms": 1.175,
+          "meanMs": 0.843
+        },
+        "list_indexed": {
+          "rows": 12,
+          "n": 15,
+          "p50ms": 0.765,
+          "p95ms": 1.036,
+          "meanMs": 0.744
+        }
+      },
+      "p1_hoisted_management": {
+        "orgwide_count_scan": {
+          "rows": 1,
+          "n": 15,
+          "p50ms": 0.486,
+          "p95ms": 0.882,
+          "meanMs": 0.585
+        },
+        "list_indexed": {
+          "rows": 12,
+          "n": 15,
+          "p50ms": 0.586,
+          "p95ms": 1.121,
+          "meanMs": 0.658
+        }
+      },
+      "correctnessProbe_contractorVisibleCount_hoisted": 12,
+      "correctnessProbe_expectedContractorCount": 12,
+      "correctness_verdict": "visibility-identical"
+    }
+  }
+}

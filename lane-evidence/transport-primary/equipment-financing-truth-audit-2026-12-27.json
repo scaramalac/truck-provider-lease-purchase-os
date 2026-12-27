@@ -1,0 +1,463 @@
+{
+  "verdict": "FAIL",
+  "passed": 26,
+  "total": 28,
+  "failed": [
+    "null rate-equivalent is honestly rendered rather than fabricated as 0.00%",
+    "empty equipment-financing tables carry explicit empty-state disclosure"
+  ],
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip",
+      "pass": true,
+      "expected": "259 migrations through 0263",
+      "actual": {
+        "count": "259",
+        "latest": "0263_reports_export_scoped_provisioning.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline equipment-financing corpus reconstructs",
+      "pass": true,
+      "expected": "1 schedule/1 payment/0 acquisitions/events",
+      "actual": {
+        "units": "70",
+        "acquisitions": "0",
+        "schedules": "1",
+        "payments": "1",
+        "delinquencies": "0",
+        "creditLosses": "0",
+        "recoveries": "0"
+      }
+    },
+    {
+      "name": "anonymous access to equipment-financing is gated",
+      "pass": true,
+      "expected": "login redirect or 401/403",
+      "actual": "200 http://localhost:3010/login"
+    },
+    {
+      "name": "contractor session cannot read management equipment-financing surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/dashboard/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    },
+    {
+      "name": "baseline portfolio metrics all render exact zero truth (no in-house schedules)",
+      "pass": true,
+      "expected": [
+        [
+          "Capital deployed",
+          "$0.00"
+        ],
+        [
+          "Sale value / gross contribution",
+          "$0.00"
+        ],
+        [
+          "Principal outstanding / recovered",
+          "$0.00"
+        ],
+        [
+          "Financing income collected",
+          "$0.00"
+        ],
+        [
+          "Credit exposure",
+          "$0.00"
+        ]
+      ],
+      "actual": [
+        {
+          "label": "Capital deployed",
+          "value": "$0.00",
+          "present": true
+        },
+        {
+          "label": "Sale value / gross contribution",
+          "value": "$0.00",
+          "present": true
+        },
+        {
+          "label": "Principal outstanding / recovered",
+          "value": "$0.00",
+          "present": true
+        },
+        {
+          "label": "Financing income collected",
+          "value": "$0.00",
+          "present": true
+        },
+        {
+          "label": "Credit exposure",
+          "value": "$0.00",
+          "present": true
+        }
+      ]
+    },
+    {
+      "name": "baseline financed-schedule count detail renders zero",
+      "pass": true,
+      "expected": "0 financed schedules",
+      "actual": "CAPITAL DEPLOYED $0.00 0 financed schedules; inventory acquisitions shown below SALE VALUE / GROSS CONTRIBUTION $0.00 Gross contribution"
+    },
+    {
+      "name": "baseline schedule row outstanding principal exactly matches financed-minus-principal-paid truth",
+      "pass": true,
+      "expected": "$49,358.98",
+      "actual": "$49,358.98"
+    },
+    {
+      "name": "baseline schedule row financing income exactly matches interest-plus-fee truth",
+      "pass": true,
+      "expected": "$8.98",
+      "actual": "$8.98"
+    },
+    {
+      "name": "baseline schedule row weekly/term and legal status exactly match truth",
+      "pass": true,
+      "expected": "$650.00 × 78 weeks · not EG in-house / counsel_review_required",
+      "actual": [
+        "$650.00 × 78 weeks",
+        "not EG in-house / counsel_review_required"
+      ]
+    },
+    {
+      "name": "null rate-equivalent is honestly rendered rather than fabricated as 0.00%",
+      "pass": false,
+      "expected": "no 0.00% fabrication when bps null",
+      "actual": {
+        "bpsTruth": null,
+        "renderedRateCell": "$700.00 / 0.00%"
+      },
+      "note": "verdicted finding when null renders as numeric zero"
+    },
+    {
+      "name": "baseline empty acquisition/delinquency/ECL/recovery corpora render no fabricated rows",
+      "pass": true,
+      "expected": "zero rows everywhere",
+      "actual": {
+        "acq": 0,
+        "delinq": 0,
+        "ecl": 0,
+        "rec": 0
+      }
+    },
+    {
+      "name": "empty equipment-financing tables carry explicit empty-state disclosure",
+      "pass": false,
+      "expected": "explicit empty copy",
+      "actual": "no empty-state copy found — headers render with zero explanation"
+    },
+    {
+      "name": "baseline financing chart renders honest empty state",
+      "pass": true,
+      "expected": "empty chart copy",
+      "actual": true
+    },
+    {
+      "name": "controlled portfolio metrics exactly match independent arithmetic truth",
+      "pass": true,
+      "expected": [
+        "Capital deployed=$45,000.00",
+        "Sale value / gross contribution=$50,000.00",
+        "Principal outstanding / recovered=$48,717.96",
+        "Financing income collected=$17.96",
+        "Credit exposure=$3,500.00"
+      ],
+      "actual": [
+        {
+          "label": "Capital deployed",
+          "value": "$45,000.00",
+          "present": true
+        },
+        {
+          "label": "Sale value / gross contribution",
+          "value": "$50,000.00",
+          "present": true
+        },
+        {
+          "label": "Principal outstanding / recovered",
+          "value": "$48,717.96",
+          "present": true
+        },
+        {
+          "label": "Financing income collected",
+          "value": "$17.96",
+          "present": true
+        },
+        {
+          "label": "Credit exposure",
+          "value": "$3,500.00",
+          "present": true
+        }
+      ]
+    },
+    {
+      "name": "controlled metric details exactly match derived truth",
+      "pass": true,
+      "expected": "gross $5,000.00 recovered $1,282.04 collections $1,300.00 delinquency $1,300.00 recovery $500.00",
+      "actual": {
+        "gross": true,
+        "recovered": true,
+        "collections": true,
+        "delinquency": true,
+        "recovery": true
+      }
+    },
+    {
+      "name": "financed-schedule count detail exactly matches truth",
+      "pass": true,
+      "expected": "1 financed schedules",
+      "actual": "CAPITAL DEPLOYED $45,000.00 1 financed schedules; inventory acquisitions shown below SALE VALUE / GROSS CONTRIBUTION $50,000.00 Gross co"
+    },
+    {
+      "name": "financing mix chart total exactly matches outstanding-plus-recovered truth",
+      "pass": true,
+      "expected": "$50,000.00 financed principal",
+      "actual": "see body"
+    },
+    {
+      "name": "mutated schedule row exactly matches independent arithmetic and status truth",
+      "pass": true,
+      "expected": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "$50,000.00 / $45,000.00",
+        "$650.00 × 78 weeks",
+        "$700.00 / 12.49%",
+        "$48,717.96",
+        "$17.96",
+        "EG in-house synthetic / counsel_review_required"
+      ],
+      "actual": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "$50,000.00 / $45,000.00",
+        "$650.00 × 78 weeks",
+        "$700.00 / 12.49%",
+        "$48,717.96",
+        "$17.96",
+        "EG in-house synthetic / counsel_review_required"
+      ]
+    },
+    {
+      "name": "acquisition row exactly matches independent landed-cost and valuation truth",
+      "pass": true,
+      "expected": [
+        "TR-SYN-1",
+        "2026-12-21 / inventory",
+        "$60,000.00 / 30.0000%",
+        "$42,000.00",
+        "$45,000.00",
+        "$15,000.00",
+        "2026-12-20; 450000 mi; CONTROLLED EF condition; CONTROLLED EF valuation source"
+      ],
+      "actual": [
+        "TR-SYN-1",
+        "2026-12-21 / inventory",
+        "$60,000.00 / 30.0000%",
+        "$42,000.00",
+        "$45,000.00",
+        "$15,000.00",
+        "2026-12-20; 450000 mi; CONTROLLED EF condition; CONTROLLED EF valuation source"
+      ]
+    },
+    {
+      "name": "delinquency row exactly matches independent event truth",
+      "pass": true,
+      "expected": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "delinquent / open",
+        "$1,300.00 / 14 days",
+        "2027-01-05"
+      ],
+      "actual": [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "delinquent / open",
+        "$1,300.00 / 14 days",
+        "2027-01-05"
+      ]
+    },
+    {
+      "name": "ECL rows exactly match independent assessment truth and date ordering",
+      "pass": true,
+      "expected": [
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "$48,718.98 / $2,500.00",
+          "14.0000% / 45.0000%",
+          "accounting_review_required"
+        ],
+        [
+          "Portfolio",
+          "$48,718.98 / $1,000.00",
+          "8.0000% / 35.0000%",
+          "approved_for_modeling"
+        ],
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "$48,718.98 / $2,000.00",
+          "12.5000% / 40.0000%",
+          "accounting_review_required"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "$48,718.98 / $2,500.00",
+          "14.0000% / 45.0000%",
+          "accounting_review_required"
+        ],
+        [
+          "Portfolio",
+          "$48,718.98 / $1,000.00",
+          "8.0000% / 35.0000%",
+          "approved_for_modeling"
+        ],
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "$48,718.98 / $2,000.00",
+          "12.5000% / 40.0000%",
+          "accounting_review_required"
+        ]
+      ]
+    },
+    {
+      "name": "recovery rows exactly match independent workflow truth and date ordering",
+      "pass": true,
+      "expected": [
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "notice / counsel_review_required",
+          "$200.00 / $0.00",
+          "$0.00 / $0.00"
+        ],
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "legal_review / counsel_review_required",
+          "$300.00 / $0.00",
+          "$0.00 / $0.00"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "notice / counsel_review_required",
+          "$200.00 / $0.00",
+          "$0.00 / $0.00"
+        ],
+        [
+          "Synthetic Contractor 1 LLC / TR-SYN-1",
+          "legal_review / counsel_review_required",
+          "$300.00 / $0.00",
+          "$0.00 / $0.00"
+        ]
+      ]
+    },
+    {
+      "name": "credit exposure uses latest-per-scope ECL, not naive sum of all assessments",
+      "pass": true,
+      "expected": "$3,500.00 latest-per-scope (not $5,500.00 naive sum)",
+      "actual": "CREDIT EXPOSURE $3,500.00 Open/defaulted delinquency $1,300.00; recovery costs $500.00 Financin"
+    },
+    {
+      "name": "cross-tenant acquisition/valuation needles do not appear in owner equipment-financing render",
+      "pass": true,
+      "expected": "no cross-tenant needles",
+      "actual": "absent"
+    },
+    {
+      "name": "cross-tenant fixture does not alter owner portfolio metrics",
+      "pass": true,
+      "expected": "capital deployed stays $45,000.00",
+      "actual": "CAPITAL DEPLOYED $45,000.00 1 financed schedules; inventory acquisitions shown below SALE VALUE / GROSS CONTRIBUTION"
+    },
+    {
+      "name": "controlled fixture restored; metrics return to zero baseline",
+      "pass": true,
+      "expected": "baseline zero",
+      "actual": "CAPITAL DEPLOYED $0.00 0 financed schedules; inventory acquisitions shown below SALE VALUE / GROSS CONTRIBUTION $0.0"
+    },
+    {
+      "name": "controlled residue is zero and schedule restored",
+      "pass": true,
+      "expected": "all zero + restored",
+      "actual": {
+        "payments": "0",
+        "delinquencies": "0",
+        "creditLosses": "0",
+        "recoveries": "0",
+        "acquisitions": "0",
+        "valuations": "0",
+        "organizations": "0",
+        "scheduleRestored": "1"
+      }
+    }
+  ],
+  "artifacts": {
+    "corpus": {
+      "units": "70",
+      "acquisitions": "0",
+      "schedules": "1",
+      "payments": "1",
+      "delinquencies": "0",
+      "creditLosses": "0",
+      "recoveries": "0"
+    },
+    "scheduleRow": {
+      "agreed": "5000000",
+      "bps": null,
+      "basePayment": {
+        "amount": "65000",
+        "principal": "64102",
+        "income": "898"
+      }
+    },
+    "baselineBodyPrefix": "Skip to main content Truck Provider OS Truck Provider LLC development synthetic data RECENT Executive Dashboard EXECUTIVE INTELLIGENCE Executive Dashboard Profitability Operating KPIs Performance Intelligence Intelligence Plane Reports CONTRACTORS AND OPERATIONS Contractors Operations Readiness Equipment Ownership Progress Lease Agreements Disputes FINANCIAL MANAGEMENT Settlements Escrow and Reserves Equipment Financing Ancillary Revenue LEGAL AND COMPLIANCE Legal Documents Legal Workflows Compl",
+    "baselineScheduleRows": [
+      [
+        "Synthetic Contractor 1 LLC / TR-SYN-1",
+        "$50,000.00 / $0.00",
+        "$650.00 × 78 weeks",
+        "$700.00 / 0.00%",
+        "$49,358.98",
+        "$8.98",
+        "not EG in-house / counsel_review_required"
+      ]
+    ],
+    "baselineTables": {
+      "acqRows": [],
+      "delinqRows": [],
+      "eclRows": [],
+      "recRows": []
+    },
+    "mutatedBodyPrefix": "Skip to main content Truck Provider OS Truck Provider LLC development synthetic data RECENT Executive Dashboard EXECUTIVE INTELLIGENCE Executive Dashboard Profitability Operating KPIs Performance Intelligence Intelligence Plane Reports CONTRACTORS AND OPERATIONS Contractors Operations Readiness Equipment Ownership Progress Lease Agreements Disputes FINANCIAL MANAGEMENT Settlements Escrow and Reserves Equipment Financing Ancillary Revenue LEGAL AND COMPLIANCE Legal Documents Legal Workflows Compl",
+    "expected": {
+      "capitalDeployed": 4500000,
+      "saleValue": 5000000,
+      "grossContribution": 500000,
+      "principalRecovered": 128204,
+      "outstanding": 4871796,
+      "financingIncome": 1796,
+      "collections": 130000,
+      "creditExposure": 350000,
+      "delinquentOpen": 130000,
+      "recoveryCosts": 50000
+    },
+    "cleanupResidue": {
+      "payments": "0",
+      "delinquencies": "0",
+      "creditLosses": "0",
+      "recoveries": "0",
+      "acquisitions": "0",
+      "valuations": "0",
+      "organizations": "0",
+      "scheduleRestored": "1"
+    }
+  }
+}

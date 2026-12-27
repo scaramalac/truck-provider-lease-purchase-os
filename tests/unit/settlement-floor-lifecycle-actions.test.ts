@@ -441,8 +441,13 @@ describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal l
     // posting must reject: row two of the reconstruction sees row one's
     // capacity consumption inside the same transaction and the whole posting
     // rolls back — the statement stays unposted and no events persist.
+    // R12-PE-4 conversion texture: user-facing actions now convert database-raised
+    // enforcement errors into the graceful redirect idiom carrying the control's verbatim
+    // message — the enforcement itself is unchanged (the redirect URL is the proof the
+    // control fired), only the error rendering is converted. The atomicity assertions
+    // below are the load-bearing regression content and are untouched.
     actorUserId = corrector!;
-    await expect(postSettlementAction(settlementForm({ settlementId: week2Id }))).rejects.toThrow(/exceeds 25 percent|recoupment cap|capacity/i);
+    await expect(postSettlementAction(settlementForm({ settlementId: week2Id }))).rejects.toThrow(/redirect:\/settlements\?error=protected-floor%20recoupment%20exceeds%2025%20percent/);
     const after = await systemDb(async (db) => db.query<{ status: string; events: string }>(
       `select ss.status,
               (select count(*)::text from settlement_floor_deferral_events e

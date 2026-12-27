@@ -88,6 +88,9 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
   // forgeable record_privileged_step_up arrangement path (dropped in the P1-SEC-1 repair) plus the
   // SEC-3 fixture modernization restoring evidence arrangement through the owner-lane
   // recordStepUpFixture helper — arrangement strengthened, never weakened; enforcement unchanged.
+  // Call-site lines repinned 2026-12-27 for pure line drift (+5 from the R12-PE-4 CAPORDER
+  // assertion conversion comment block): arrangement identity, parameters, and helper body
+  // hash unchanged — verified byte-identical except line positions before repinning.
   {
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
@@ -101,8 +104,8 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 310, enclosingFunction: null },
       { line: 332, enclosingFunction: null },
       { line: 396, enclosingFunction: null },
-      { line: 479, enclosingFunction: null },
-      { line: 502, enclosingFunction: null }
+      { line: 484, enclosingFunction: null },
+      { line: 507, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']

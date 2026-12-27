@@ -14,6 +14,7 @@ import { optionalNonnegativeIntegerCents, optionalString, requiredString } from 
 import { assertNoUnreconciledPurchasePaymentEvents, consumeExactScheduledInstallments, loadPurchaseInstallmentState, PurchasePaymentAllocationConflictError, reversePurchasePaymentApplications } from '@/lib/lifecycle/purchase-payment-allocation';
 import { postEquipmentFinancingPaymentJournal, postEquipmentFinancingPaymentReversalJournal } from '@/lib/finance/equipment-group-accounting';
 import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
+import { redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
 
 function numericField(formData: FormData, key: string) {
   const raw = String(formData.get(key) ?? '').trim();
@@ -61,7 +62,7 @@ export async function createFreightTransactionAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/settlements?error=duplicate-freight');
-    throw error;
+    redirectOnEnforcementError(error, '/settlements');
   }
   redirect('/settlements?freight=created');
 }
@@ -380,7 +381,7 @@ export async function createSettlementDraftAction(formData: FormData) {
     if (message.includes('requires documented contractual')) redirect('/settlements?error=deduction-basis-required');
     if (message.includes('protection classification')) redirect('/settlements?error=chargeback-protection-class-required');
     if (message.includes('disputed charge-backs remain frozen')) redirect('/settlements?error=disputed-chargeback-frozen');
-    throw error;
+    redirectOnEnforcementError(error, '/settlements');
   }
   redirect('/settlements?draft=created');
 }
@@ -452,7 +453,7 @@ export async function approveSettlementAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    throw error;
+    redirectOnEnforcementError(error, '/settlements');
   }
   redirect('/settlements?approved=1');
 }
@@ -478,7 +479,7 @@ export async function approveReconciliationExceptionAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    throw error;
+    redirectOnEnforcementError(error, '/settlements');
   }
   redirect('/settlements?reconciliationException=approved');
 }
@@ -505,7 +506,7 @@ export async function triageReconciliationOpenAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    throw error;
+    redirectOnEnforcementError(error, '/settlements');
   }
   redirect('/settlements?reconciliationOpen=triaged');
 }
@@ -1561,11 +1562,11 @@ export async function postSettlementAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.posted', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ journalEntryId, tractorPayments }) }, db);
   }).catch((error: unknown) => {
     if (error instanceof PurchasePaymentAllocationConflictError) redirect('/settlements?error=purchase-payment-allocation-conflict');
-    throw error;
+    redirectOnEnforcementError(error, '/settlements');
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    throw error;
+    redirectOnEnforcementError(error, '/settlements');
   }
   redirect('/settlements?posted=1');
 }

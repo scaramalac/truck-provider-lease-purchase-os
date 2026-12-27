@@ -1,0 +1,481 @@
+{
+ "total": 61,
+ "single": 40,
+ "multi": 21,
+ "rows": [
+  {
+   "route": "/(authenticated)/administration/decisions/page.tsx",
+   "kind": "page",
+   "perms": [
+    "decisions.manage"
+   ]
+  },
+  {
+   "route": "/(authenticated)/administration/page.tsx",
+   "kind": "page",
+   "perms": [
+    "users.assign_privileged",
+    "users.manage"
+   ]
+  },
+  {
+   "route": "/(authenticated)/ancillary-revenue/page.tsx",
+   "kind": "page",
+   "perms": [
+    "ancillary.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/compliance/page.tsx",
+   "kind": "page",
+   "perms": [
+    "launch_gate.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/contractors/page.tsx",
+   "kind": "page",
+   "perms": [
+    "contractor.read",
+    "dispute.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/contractors/[id]/page.tsx",
+   "kind": "page",
+   "perms": [
+    "ancillary.read",
+    "contractor.financial_sensitive.read",
+    "contractor.onboarding.manage",
+    "contractor.read",
+    "contracts.read",
+    "dispute.read",
+    "documents.read",
+    "escrow.read",
+    "governance.read",
+    "legal.workflow.read",
+    "purchase.read",
+    "settlement.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/dashboard/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read",
+    "operations.kpi.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/disputes/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dispute.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/equipment/page.tsx",
+   "kind": "page",
+   "perms": [
+    "equipment.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/equipment-financing/page.tsx",
+   "kind": "page",
+   "perms": [
+    "purchase.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/escrow-reserves/page.tsx",
+   "kind": "page",
+   "perms": [
+    "escrow.approve_disbursement",
+    "escrow.post_draft",
+    "escrow.read",
+    "escrow.reconcile",
+    "escrow.verify_interest"
+   ]
+  },
+  {
+   "route": "/(authenticated)/integrations/page.tsx",
+   "kind": "page",
+   "perms": [
+    "integrations.manage"
+   ]
+  },
+  {
+   "route": "/(authenticated)/intelligence/compliance/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/intelligence/dispatch/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/intelligence/fuel/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/intelligence/maintenance/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/intelligence/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/intelligence/profitability/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/intelligence/reconciliation/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/intelligence/safety/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/layout.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/lease-agreements/page.tsx",
+   "kind": "page",
+   "perms": [
+    "contracts.draft",
+    "contracts.generate",
+    "contracts.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+   "kind": "page",
+   "perms": [
+    "contracts.draft",
+    "contracts.generate"
+   ]
+  },
+  {
+   "route": "/(authenticated)/legal-documents/page.tsx",
+   "kind": "page",
+   "perms": [
+    "documents.download",
+    "documents.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/legal-documents/[templateId]/page.tsx",
+   "kind": "page",
+   "perms": [
+    "contracts.business_approve",
+    "contracts.counsel_approve",
+    "documents.read",
+    "integrations.manage"
+   ]
+  },
+  {
+   "route": "/(authenticated)/legal-workflows/page.tsx",
+   "kind": "page",
+   "perms": [
+    "legal.workflow.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/legal-workflows/sign/[sessionId]/page.tsx",
+   "kind": "page",
+   "perms": [
+    "legal.signature.manage"
+   ]
+  },
+  {
+   "route": "/(authenticated)/legal-workflows/[workflowId]/page.tsx",
+   "kind": "page",
+   "perms": [
+    "legal.signature.manage",
+    "legal.workflow.manage",
+    "legal.workflow.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/operating-kpis/page.tsx",
+   "kind": "page",
+   "perms": [
+    "operations.kpi.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/operations/page.tsx",
+   "kind": "page",
+   "perms": [
+    "operations.kpi.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/ownership-progress/page.tsx",
+   "kind": "page",
+   "perms": [
+    "purchase.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/performance/analytics/page.tsx",
+   "kind": "page",
+   "perms": [
+    "performance.analytics.read",
+    "performance.manage",
+    "reports.export_scoped"
+   ]
+  },
+  {
+   "route": "/(authenticated)/performance/design-system/page.tsx",
+   "kind": "page",
+   "perms": [
+    "performance.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/performance/operations/page.tsx",
+   "kind": "page",
+   "perms": [
+    "performance.manage",
+    "performance.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/performance/page.tsx",
+   "kind": "page",
+   "perms": [
+    "performance.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/performance/policy/page.tsx",
+   "kind": "page",
+   "perms": [
+    "performance.manage"
+   ]
+  },
+  {
+   "route": "/(authenticated)/performance/screening/page.tsx",
+   "kind": "page",
+   "perms": [
+    "performance.screening.review"
+   ]
+  },
+  {
+   "route": "/(authenticated)/performance/snapshots/[snapshotId]/page.tsx",
+   "kind": "page",
+   "perms": [
+    "performance.coach",
+    "performance.dispute.review",
+    "performance.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/profitability/page.tsx",
+   "kind": "page",
+   "perms": [
+    "finance.profitability.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/reports/page.tsx",
+   "kind": "page",
+   "perms": [
+    "audit.read_scoped"
+   ]
+  },
+  {
+   "route": "/(authenticated)/settlements/page.tsx",
+   "kind": "page",
+   "perms": [
+    "financial.approval.approve",
+    "financial.approval.prepare",
+    "financial.approval.review",
+    "settlement.approve",
+    "settlement.correct",
+    "settlement.draft",
+    "settlement.import",
+    "settlement.post",
+    "settlement.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/settlements/[id]/page.tsx",
+   "kind": "page",
+   "perms": [
+    "settlement.read"
+   ]
+  },
+  {
+   "route": "/(authenticated)/uat/page.tsx",
+   "kind": "page",
+   "perms": [
+    "dashboard.executive.read"
+   ]
+  },
+  {
+   "route": "/api/audit/export/route.ts",
+   "kind": "api",
+   "perms": [
+    "audit.read_scoped",
+    "reports.export_scoped"
+   ]
+  },
+  {
+   "route": "/api/finance/general-ledger.csv/route.ts",
+   "kind": "api",
+   "perms": [
+    "reports.export_scoped"
+   ]
+  },
+  {
+   "route": "/api/finance/profitability-pdf/route.ts",
+   "kind": "api",
+   "perms": [
+    "finance.profitability.read",
+    "reports.export_scoped"
+   ]
+  },
+  {
+   "route": "/api/legal-documents/package-zip/route.ts",
+   "kind": "api",
+   "perms": [
+    "documents.download"
+   ]
+  },
+  {
+   "route": "/api/legal-documents/template/[templateId]/redline/route.ts",
+   "kind": "api",
+   "perms": [
+    "documents.read"
+   ]
+  },
+  {
+   "route": "/api/legal-documents/version/[versionId]/docx/route.ts",
+   "kind": "api",
+   "perms": [
+    "documents.download"
+   ]
+  },
+  {
+   "route": "/api/legal-documents/version/[versionId]/pdf/route.ts",
+   "kind": "api",
+   "perms": [
+    "documents.download"
+   ]
+  },
+  {
+   "route": "/api/legal-workflows/[report]/[format]/route.ts",
+   "kind": "api",
+   "perms": [
+    "legal.evidence.read",
+    "reports.export_scoped"
+   ]
+  },
+  {
+   "route": "/api/portal/performance-report.pdf/route.ts",
+   "kind": "api",
+   "perms": [
+    "performance.read_self [contractor-plane]"
+   ]
+  },
+  {
+   "route": "/api/reports/ancillary/route.ts",
+   "kind": "api",
+   "perms": [
+    "ancillary.read",
+    "reports.export_scoped"
+   ]
+  },
+  {
+   "route": "/api/reports/performance.csv/route.ts",
+   "kind": "api",
+   "perms": [
+    "performance.analytics.read",
+    "reports.export_scoped"
+   ]
+  },
+  {
+   "route": "/api/reports/performance.pdf/route.ts",
+   "kind": "api",
+   "perms": [
+    "performance.analytics.read",
+    "reports.export_scoped"
+   ]
+  },
+  {
+   "route": "/api/reports/performance.xlsx/route.ts",
+   "kind": "api",
+   "perms": [
+    "performance.analytics.read",
+    "reports.export_scoped"
+   ]
+  },
+  {
+   "route": "/portal/agreements/page.tsx",
+   "kind": "page",
+   "perms": [
+    "legal.workflow.read_self [contractor-plane]"
+   ]
+  },
+  {
+   "route": "/portal/agreements/sign/[sessionId]/page.tsx",
+   "kind": "page",
+   "perms": [
+    "legal.workflow.read_self [contractor-plane]"
+   ]
+  },
+  {
+   "route": "/portal/performance/page.tsx",
+   "kind": "page",
+   "perms": [
+    "performance.read_self [contractor-plane]"
+   ]
+  },
+  {
+   "route": "/portal/settlements/[id]/page.tsx",
+   "kind": "page",
+   "perms": [
+    "settlement.read [contractor-plane]"
+   ]
+  },
+  {
+   "route": "/portal/statement.csv/route.ts",
+   "kind": "api",
+   "perms": [
+    "settlement.read [contractor-plane]"
+   ]
+  }
+ ]
+}

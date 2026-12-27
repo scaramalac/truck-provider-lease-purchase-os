@@ -1,0 +1,95 @@
+# Round-11 Synthesis — The Complete Latency Measurement Program, Adjudication-Ready
+
+Lane: latency-optimizer (precious-durian). Capstone index of the round-11 series.
+Purpose: single-document navigation and decision extraction for the adjudication plane. Every claim
+herein is developed with full methodology in the cited artifact; this synthesis asserts nothing new.
+
+## Mission discharge statement
+
+CTO round-11 assignment: measure settlement-calculation and portal query-path latency at synthetic-fleet
+scale, evidence-grade, no optimization without measurement, no behavior change. Discharged across
+seventeen artifacts and thirty-two bounded findings, all measurement-first, all scratch-isolated,
+zero product behavior change by this lane.
+
+## The leverage map — measurement-ordered, validation-state-annotated
+
+| # | intervention | measured magnitude | validation state | implementation state |
+|---|---|---|---|---|
+| 1 | **RLS policy-texture hoist repair** (row-invariant evaluation to per-query initplans) | 31-59x scans / 2.7-2.9x indexed, both roles, semantics-preserving | **validation-complete** with correctness probes (artifacts 15-16); species anatomy measured (8-9); management exposure floor measured (14); scope census complete (17) | awaiting security-plane adjudication — the dominant leverage in the catalog |
+| 2 | **freight detail index** | 23.9x production-realistic | closed-loop verified in landed form (artifact 13) | **SHIPPED — migration 0262** |
+| 3 | **batch-insert write texture** | 7.2x write path | validated (artifact 12) | unimplemented; write-shape only, no schema change |
+| 4 | **FK write-path enforcement indexes** | enforcement probes 150.6ms/row → µs | measured (artifact 4) + census (5) + specification (10) | partially satisfied by 0262 consolidation; tier-1 settlement_lines index open |
+| 5 | parallelization | 1.68x ceiling | measured, CPU-capped (artifact 6) | deprioritized by measurement |
+| 6 | plan caching | ~0.6ms/query | measured marginal (artifact 7) | deprioritized by measurement |
+| 7 | calculateSettlement CPU | irrelevant — 2,300x below persist leg | closed (artifacts 1, 11) | correctly no action |
+
+## Artifact index with one-line extraction
+
+1. **round-11-settlement-portal-latency-measurement** — baseline: settlement CPU p50 14.6µs (adequate by
+   two orders of magnitude); portal list p50 7.4ms; home envelope 22 serialized queries p50 85ms;
+   findings R11-L1/L2/L3 registered. Input reconstruction proven byte-exact (0/338 failures).
+2. **round-11-latency-measurement-extension** — performance portal + CSV export measured; depth-caveat
+   inversion (latency floor is structural, not data depth); findings R11-L4/L5/L6/L7.
+3. **round-11-scaling-slope-measurement** — R11-L1 degradation curve: 0.327ms per 1k freight rows,
+   linear, control-isolated; 49.75ms/render at 154k rows.
+4. **round-11-repair-validation-and-write-path-findings** — index repair scratch-validated 30.7x;
+   R11-L2 quantified; **R11-L8 discovered**: FK-enforcement write amplification 150.6ms/row.
+5. **round-11-fk-write-path-census** (+json) — schema-wide: 420/681 FKs (61.7%) lack covering indexes;
+   amplification fan-out concentrated on users(85)/document_objects(42)/contractors(40); findings R11-L9/L10.
+6. **round-11-rls-cost-and-serialization-ceiling** — RLS per-row cost ~150-200µs; org scans 445x/67x
+   amplified; parallelization ceiling 1.68x measured — workload CPU-bound; findings R11-L11/L12.
+7. **round-11-planning-cost-isolation** — planning is a minor term (~0.5-0.7ms); overhead is
+   execution-side ~1.5ms fixed + per-row; findings R11-L13/L14.
+8. **round-11-rls-per-row-cost-anatomy** — species identified: row-invariant actor probe trapped in
+   per-row evaluation; index-visibility mechanism confirmed; findings R11-L15/L16.
+9. **round-11-exists-species-isolation** — second species bounded: EXISTS nearly free on scans
+   (0.35µs/row), material on detail shapes; double actor evaluation R11-L18; findings R11-L17/L18.
+10. **round-11-fk-repair-specification** — implementation-ready DDL with measurement-grounded selection
+    discipline; consolidation note (one index serves read+enforcement) — later confirmed by 0262's shape.
+11. **round-11-write-path-measurement** — persist envelope 33.7ms/statement, 65% enforcement;
+    three-leg budget closure (CPU 14.6µs vs persist 33.7ms — 2,300x); findings R11-L19/L20.
+12. **round-11-batch-insert-validation** — batching validated 7.2x enforced / 4.5x bypass; per-statement
+    enforcement setup amortizes 620µs→52µs/row; findings R11-L21/L22.
+13. **round-11-post-repair-validation** — migration 0262 genuine-path probe: 23.9x sparse-case,
+    in-plan index usage verified; RLS predicted as next bottleneck — confirmed; findings R11-L23/L24.
+14. **round-11-management-read-texture** — org-wide management reads pay 24-196x; no index-visibility
+    escape exists; beneficiary inversion measured; findings R11-L25/L26.
+15. **round-11-hoisted-policy-repair-validation** — semantics-preserving repair validated: 31-59x scans,
+    2.7-2.9x indexed, correctness visibility-identical; findings R11-L27/L28.
+16. **round-11-lines-hoisted-adaptation** — EXISTS-inheritance adaptation validated 37.3x scan;
+    species decomposition confirmed predictive (residue 3.04ms ≈ isolation prediction 2.85ms);
+    findings R11-L29/L30.
+17. **round-11-policy-shape-census** (+json) — 191 tables/301 policies in five genera with per-genus
+    adaptation mapping; texture convergence evidence (53 policies already inline-equality);
+    findings R11-L31/L32.
+
+## Decision extraction for the adjudication plane
+
+**The one decision that matters**: the policy-texture hoist repair (leverage #1) is validation-complete
+and dwarfs all remaining leverage — 31-59x on scans, schema-wide applicability across five genera covering
+301 policies, zero product-code change, semantics-preserving with correctness probes passing. It requires
+security-plane adjudication because RLS policy text is a security surface: the measurement program has
+established the performance case completely; the security-equivalence case (actor-matrix verification
+beyond the positive-control probes) is the adjudication input this lane cannot and should not self-certify.
+
+**Already captured**: leverage #2 shipped (0262, verified). Leverage #4 partially captured by
+consolidation; tier-1 index (`settlement_lines(freight_transaction_id, organization_id)`) remains open
+in R12-PE-3 scope with exact DDL specified in artifact 10.
+
+**Correctly foreclosed**: parallelization (CPU-bound ceiling), plan caching (marginal), settlement CPU
+optimization (three orders of magnitude off-plane) — measurement prevents wasted implementation effort,
+which is half the value of a measurement program.
+
+## Methodology defense summary (for audit)
+
+- exactness: input reconstruction proven byte-exact against persisted estate (0/338 failures)
+- isolation: all experiments in lane scratch DB built purely from the tree's migration chain;
+  fixture mutation zero (rolled-back transactions); policy variants restored byte-exact with
+  verification (restoreOk=true every experiment)
+- controls: superuser bypass control for RLS isolation; index-covered sibling control for scaling;
+  correctness probes for semantic preservation
+- honesty discipline: both baselines reported where cherry-picking was possible (artifact 13);
+  projections labeled as projections; cross-run variance registered; measurement instruments never
+  represented as production-semantics proposals
+
+— latency-optimizer (precious-durian), round-11 program complete, 2026-12-27
