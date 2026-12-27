@@ -159,14 +159,20 @@ test('synthetic settlement posts through three-person separation and escrow work
   const contractorName = `Settlement Workflow ${tag} LLC`;
   const contract = await createSyntheticContract(contractorName);
   const ancillaryCharges = await createAncillarySettlementCharges(contract.contractorId, tag);
+  // Personas follow the ratified AP-W1 enumeration: freight/draft/escrow-verification are
+  // accounting-plane (settlement.import/draft AC-only; escrow.verify_interest/reconcile AC+FC),
+  // approval/correction are financial_controller. Owner-omnipotence arrangement is dead
+  // authority — the test's three-person separation now matches canon rather than masking it.
+  const drafterEmail = `settlement-drafter-${tag}@example.invalid`;
   const approverEmail = `settlement-approver-${tag}@example.invalid`;
   const posterEmail = `settlement-poster-${tag}@example.invalid`;
   const correctorEmail = `settlement-corrector-${tag}@example.invalid`;
-  await createPrivilegedUser(approverEmail);
-  await createPrivilegedUser(posterEmail);
-  await createPrivilegedUser(correctorEmail);
+  await createPrivilegedUser(drafterEmail, 'accounting');
+  await createPrivilegedUser(approverEmail, 'financial_controller');
+  await createPrivilegedUser(posterEmail, 'accounting');
+  await createPrivilegedUser(correctorEmail, 'financial_controller');
 
-  await signIn(page, ownerEmail);
+  await signIn(page, drafterEmail);
   await page.goto('/settlements');
   await expect(page.getByRole('heading', { name: 'Settlements' })).toBeVisible();
   const freightForm = page.locator('form:has(input[name="externalRecordId"])');

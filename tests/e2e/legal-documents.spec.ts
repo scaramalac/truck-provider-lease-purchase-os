@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
+import bcrypt from 'bcryptjs';
 import JSZip from 'jszip';
 import '../load-env-helper';
 import { arrangeStepUpEvidenceForUser } from './step-up-arrangement';
@@ -7,7 +8,8 @@ import { systemDb } from '../../lib/db';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { createCanonicalFinancingArtifacts } from '../unit/canonical-artifact-fixture';
 import { encryptSecret } from '../../lib/crypto';
-import { generateTotpCode } from '../../lib/mfa';
+import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
+import { suffix } from '../unit/helpers';
 
 const ownerEmail = 'synthetic.owner@example.invalid';
 
@@ -30,6 +32,37 @@ async function signInOwner(page: Page) {
   await page.locator('input[name="email"]').fill(ownerEmail);
   await page.locator('input[name="password"]').fill(password);
   await page.locator('input[name="otp"]').fill(generateTotpCode(ownerTotpSecret));
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(/dashboard/);
+}
+
+// AP-W1 ratified enumeration: contracts.draft and contracts.generate are legal_counsel-plane
+// (LC-only for generate; the convergent-row table ratified draft to LC). The lease-agreement
+// preparation flow below must therefore run as a counsel principal — company_owner holds none
+// of the contract-generation permissions, and the workspace correctly fails closed for owner.
+async function createCounselUser(email: string): Promise<string> {
+  const passwordValue = process.env.E2E_OWNER_PASSWORD;
+  if (!passwordValue) throw new Error('E2E_OWNER_PASSWORD is required');
+  const secret = generateTotpSecret();
+  const hash = await bcrypt.hash(passwordValue, 10);
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(`insert into users(email,full_name,password_hash,status,mfa_required,mfa_enabled) values($1,$2,$3,'active',true,true) returning id`, [email, `Synthetic counsel ${email}`, hash]);
+    await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'legal_counsel','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at) values($1,$2,now())`, [user.rows[0]!.id, encryptSecret(secret)]);
+  });
+  return secret;
+}
+
+async function signInCounsel(page: Page, email: string, secret: string) {
+  const passwordValue = process.env.E2E_OWNER_PASSWORD;
+  if (!passwordValue) throw new Error('E2E_OWNER_PASSWORD is required');
+  await arrangeStepUpEvidenceForUser(email);
+  await page.goto('/login');
+  await page.locator('input[name="email"]').fill(email);
+  await page.locator('input[name="password"]').fill(passwordValue);
+  await page.locator('input[name="otp"]').fill(generateTotpCode(secret));
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/dashboard/);
 }
@@ -108,8 +141,10 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   await expect(page.getByText(/DISPUTE FORUM|dispute/i).first()).toBeVisible();
 });
 
-test('owner can prepare transaction inputs and generate a populated applicable package archive', async ({ page }) => {
-  await signInOwner(page);
+test('counsel can prepare transaction inputs and generate a populated applicable package archive', async ({ page }) => {
+  const counselEmail = `legal-counsel-${suffix()}@example.invalid`;
+  const counselSecret = await createCounselUser(counselEmail);
+  await signInCounsel(page, counselEmail, counselSecret);
   await page.goto('/lease-agreements');
   await expect(page.getByRole('heading', { name: 'Contract generation workspace' })).toBeVisible();
   await expect(page.getByText('Guided generation workflow')).toBeVisible();
