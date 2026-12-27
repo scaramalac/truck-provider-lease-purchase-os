@@ -2597,3 +2597,10 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T20:00:05.000Z; assignment: unknown
+
+## 2026-12-27T20:26:09.602Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-27T20:03:34.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-27T20:03:00.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T20:05:14.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-27T20:04:00.000Z; assignment: Independent wave verification; note stale heavy-green caveat

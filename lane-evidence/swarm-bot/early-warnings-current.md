@@ -1,12 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-27T20:21:03.102Z)
+# SWARM BOT early warnings — current (2026-12-27T20:26:09.602Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **6**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **6**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-27T20:03:34.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
+| warning | pablo | idle | 23m | repeated-petalite | — | 2026-12-27T20:03:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-27T20:00:05.000Z |
+| warning | security-reviewer | idle | 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T20:05:14.000Z |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-27T20:04:00.000Z |
 
 ## Freeze-window warnings
 - **critical** ffbd53f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
