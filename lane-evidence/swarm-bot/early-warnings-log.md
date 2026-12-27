@@ -2246,3 +2246,7 @@
 
 ## 2026-12-27T14:51:01.663Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T14:56:01.740Z
+- WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T14:32:07.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-27T14:33:40.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
