@@ -1,0 +1,12 @@
+BEGIN
+1109cf31-7e46-41ae-bf6d-47f942201c62
+9f2fbe51-c18e-470f-84d4-fdde6655cb57
+
+Aggregate  (cost=99571.09..99571.10 rows=1 width=8)
+  ->  Seq Scan on settlement_lines  (cost=0.00..99546.63 rows=9784 width=0)
+        Filter: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND ((app_actor_type() <> 'contractor'::text) OR (hashed SubPlan 2)))
+        SubPlan 2
+          ->  Index Scan using settlement_statements_contractor_period_idx on settlement_statements ss  (cost=0.52..97.20 rows=4 width=32)
+                Index Cond: (contractor_id = app_current_contractor_id())
+                Filter: (contractor_visible(contractor_id) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))
+ROLLBACK
