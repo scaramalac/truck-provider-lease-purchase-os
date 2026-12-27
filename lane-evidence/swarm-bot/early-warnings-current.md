@@ -1,13 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-27T22:26:04.390Z)
+# SWARM BOT early warnings — current (2026-12-27T22:31:01.566Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **6**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **6**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 23m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-27T22:02:48.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 49m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T21:36:53.000Z |
+| warning | security-reviewer | idle | 54m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T21:36:53.000Z |
+| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-27T22:09:18.000Z |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-27T22:08:58.000Z |
 
 ## Freeze-window warnings
 - **critical** ffbd53f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
