@@ -2838,3 +2838,15 @@
 - WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-27T22:37:45.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-27T22:38:17.000Z; assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T23:06:01.541Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-27T22:44:50.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T22:44:47.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-27T22:45:07.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
