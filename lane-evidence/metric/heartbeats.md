@@ -541,3 +541,6 @@
 - 20:20Z quiet — cert FINAL 90h crossed, rounding arc end-to-end complete, escrow interest first direct measurement once-at-end doctrine protective. No metric routing. Lane idle-correct.
 - 20:57Z quiet — escrow rate conversion residual closed exact-by-scale (0/10028 sweep, dual-lane), probe-scope execution underway. No metric routing. Lane idle-correct.
 - 00:59Z round-11 retasking scanned — metric not in assignment list; mission file unchanged since Dec 15. Lane mission (daily-report machinery) already delivered. No metric routing. Lane idle-correct.
+- 01:28Z quiet — round-11 first fruit: rendered-verification census 15/16 verified, plurality regimes 3+4 machine-encoded, cert 95.6h. No metric routing. Lane idle-correct.
+- 01:59Z quiet — PR192 plurality census pre-merge PASS, utilization recovery at velocity, PAT delta-502. No metric routing. Lane idle-correct.
+- 02:26Z quiet — PR192 merged direction-discriminating pins regimes 3+4, vacuity live-fired, cert FINAL four days elapsed. No metric routing. Lane idle-correct.
