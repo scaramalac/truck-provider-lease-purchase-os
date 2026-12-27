@@ -1375,3 +1375,12 @@
 - WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-27T03:46:10.000Z; assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-27T04:16:02.066Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-27T03:54:23.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-27T03:54:36.000Z; assignment: Merge-train regression watch
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-27T03:55:04.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-27T03:53:30.000Z; assignment: unknown
