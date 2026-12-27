@@ -1,0 +1,52 @@
+{
+  "capturedAt": "2026-12-27T14:56:18.473Z",
+  "methodology": "p50/p95/p99 from 40 measured reps after 3 warmup, same-session GUC context per lib/db.ts texture, production RLS enforcement (no policy variants). write-path tail from 10 reps within one rolled-back transaction. p99 at n=40 is the max-order-statistic neighborhood — registered honestly as approximate.",
+  "arrangementDisposition": "read-only probes rolled back; insert probes rolled back within transaction; zero durable writes",
+  "results": {
+    "contractor/detail_lines_indexed": {
+      "reps": 40,
+      "p50ms": 4.73,
+      "p95ms": 5.84,
+      "p99ms": 6.1,
+      "minms": 3.52,
+      "maxms": 6.1,
+      "tailRatio95over50": 1.24
+    },
+    "contractor/list_statements_indexed": {
+      "reps": 40,
+      "p50ms": 2.88,
+      "p95ms": 3.52,
+      "p99ms": 3.59,
+      "minms": 1.92,
+      "maxms": 3.59,
+      "tailRatio95over50": 1.22
+    },
+    "management/org_lines_scan": {
+      "reps": 40,
+      "p50ms": 428.19,
+      "p95ms": 979.64,
+      "p99ms": 1113.27,
+      "minms": 210.71,
+      "maxms": 1113.27,
+      "tailRatio95over50": 2.29
+    },
+    "management/statements_list_100": {
+      "reps": 40,
+      "p50ms": 26.49,
+      "p95ms": 27.36,
+      "p99ms": 27.61,
+      "minms": 24.46,
+      "maxms": 27.61,
+      "tailRatio95over50": 1.03
+    },
+    "management/statement_insert_tail": {
+      "reps": 10,
+      "note": "per-insert latency distribution, 10 measured reps (insert volume limited by rollback-window cost)",
+      "p50ms": 0.83,
+      "p95ms": 1.65,
+      "minms": 0.59,
+      "maxms": 1.65,
+      "tailRatio95over50": 1.99
+    }
+  }
+}

@@ -92,4 +92,31 @@ which is half the value of a measurement program.
   projections labeled as projections; cross-run variance registered; measurement instruments never
   represented as production-semantics proposals
 
-— latency-optimizer (precious-durian), round-11 program complete, 2026-12-27
+
+## Synthesis refresh — artifacts 18-20 (2026-12-27, second publication cycle)
+
+Three artifacts landed after this synthesis was first published. The leverage map and decision
+extraction above remain accurate; this addendum updates the evidence state they cite.
+
+**Artifact 18 (actor-matrix equivalence)** — the security-equivalence case the decision extraction
+above identified as missing is now produced as evidence: 12/12 actor-matrix cells exact (positive AND
+negative controls: foreign-contractor probe, empty-GUC, anonymous zero-visibility) across both hot-path
+genera, with honest edge-species registration for the adjudicator. The lane still does not self-certify —
+but the adjudication no longer lacks inputs.
+
+**Artifact 19 (cross-genus validation)** — the repair texture is now validated on ALL FIVE census
+genera (301/301 policies genus-covered). Headline: direct-equality-inline genus (freight_transactions,
+the schema's largest table) improves **248.5x scan / 71.9x equality-indexed** — the highest-value
+per-policy target, requiring the smallest diff. Deny-genus waste quantified (contractors pay 8.44ms
+per journal scan to receive zero rows).
+
+**Artifact 20 (tail characterization)** — the mission-spec p95/p99 gap closed: indexed shapes have
+tight tails (1.03-1.24x p95/p50); scan shapes have heavy tails (2.29x) that compress proportionally
+under the repair; insert tails amplify through the serial31 loop (~80% of envelopes include a
+tail-priced insert).
+
+**Updated program totals**: twenty measurement artifacts plus this synthesis, thirty-nine bounded
+findings. The decision extraction stands unchanged and strengthened: validation-complete across every
+genus, evidence-complete for security adjudication, tail-characterized for capacity planning.
+
+— latency-optimizer (precious-durian), round-11 program complete, 2026-12-27 (refreshed)
