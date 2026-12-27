@@ -1,0 +1,936 @@
+{
+  "verdict": "PASS",
+  "generatedAt": "2026-12-27T06:21:43.243Z",
+  "base": "http://localhost:3010",
+  "browser": "headless chromium",
+  "isolation": "controlled mutations only in private copied database lease_purchase_os_tp_verify; restored after verification",
+  "target": "/dashboard executive settlement/freight aggregation surface",
+  "verificationBaseCommit": "a9d7d0cb66fb332164c7653a0bf0cc4ec8e5e29f",
+  "canonicalTipAtPublicationPreparation": "153e9870e5d0e034b5970012910f0b70948f021a (lane-evidence-only movement; zero product-byte diff under app/, db/, lib/, package files)",
+  "baselineTruth": {
+    "totals": {
+      "statements": "338",
+      "freight": "699753721",
+      "compensation": "581654082",
+      "net": "525744283",
+      "negative": "0",
+      "ytd_freight": "641915610",
+      "month_freight": "0"
+    },
+    "monthly": [
+      {
+        "month": "Dec 25",
+        "freightRevenue": 57838111,
+        "contractorCompensation": 48029275,
+        "netSettlement": 43590350,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Jan 26",
+        "freightRevenue": 59741293,
+        "contractorCompensation": 49720627,
+        "netSettlement": 45146531,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Feb 26",
+        "freightRevenue": 57759091,
+        "contractorCompensation": 47936566,
+        "netSettlement": 43424521,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Mar 26",
+        "freightRevenue": 57781859,
+        "contractorCompensation": 48149811,
+        "netSettlement": 43379650,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Apr 26",
+        "freightRevenue": 58121600,
+        "contractorCompensation": 48083109,
+        "netSettlement": 43261546,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "May 26",
+        "freightRevenue": 58722412,
+        "contractorCompensation": 48575798,
+        "netSettlement": 43979362,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Jun 26",
+        "freightRevenue": 58111776,
+        "contractorCompensation": 48339053,
+        "netSettlement": 43474618,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Jul 26",
+        "freightRevenue": 56788325,
+        "contractorCompensation": 47168757,
+        "netSettlement": 42688863,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Aug 26",
+        "freightRevenue": 58088985,
+        "contractorCompensation": 48233319,
+        "netSettlement": 43711138,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Sep 26",
+        "freightRevenue": 58531721,
+        "contractorCompensation": 48720761,
+        "netSettlement": 44150947,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Oct 26",
+        "freightRevenue": 59546259,
+        "contractorCompensation": 49708520,
+        "netSettlement": 44900355,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Nov 26",
+        "freightRevenue": 58722289,
+        "contractorCompensation": 48988486,
+        "netSettlement": 44036402,
+        "negativeSettlements": 0
+      }
+    ],
+    "corpus": {
+      "statements": "338",
+      "months": "12",
+      "min_period_end": "2025-12-31",
+      "max_period_end": "2026-11-30"
+    }
+  },
+  "controlledNegativeProbe": {
+    "targetStatement": {
+      "id": "62019f47-af34-4587-bb9c-eda86e0ff630",
+      "organization_id": "e71748a9-cd90-4876-812b-6730cf1e257f",
+      "period_end": "2026-11-30",
+      "contractor_compensation_cents": "1753457",
+      "total_deductions_cents": "72225",
+      "net_settlement_cents": "1681232",
+      "negative_handling": null
+    },
+    "additionalDeductionCents": 1682232,
+    "resultingNetSettlementCents": -1000,
+    "resultingNegativeHandling": "carrier_receivable",
+    "truth": {
+      "totals": {
+        "statements": "338",
+        "freight": "699753721",
+        "compensation": "581654082",
+        "net": "524062051",
+        "negative": "1",
+        "ytd_freight": "641915610",
+        "month_freight": "0"
+      },
+      "monthly": [
+        {
+          "month": "Dec 25",
+          "freightRevenue": 57838111,
+          "contractorCompensation": 48029275,
+          "netSettlement": 43590350,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jan 26",
+          "freightRevenue": 59741293,
+          "contractorCompensation": 49720627,
+          "netSettlement": 45146531,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Feb 26",
+          "freightRevenue": 57759091,
+          "contractorCompensation": 47936566,
+          "netSettlement": 43424521,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Mar 26",
+          "freightRevenue": 57781859,
+          "contractorCompensation": 48149811,
+          "netSettlement": 43379650,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Apr 26",
+          "freightRevenue": 58121600,
+          "contractorCompensation": 48083109,
+          "netSettlement": 43261546,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "May 26",
+          "freightRevenue": 58722412,
+          "contractorCompensation": 48575798,
+          "netSettlement": 43979362,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jun 26",
+          "freightRevenue": 58111776,
+          "contractorCompensation": 48339053,
+          "netSettlement": 43474618,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jul 26",
+          "freightRevenue": 56788325,
+          "contractorCompensation": 47168757,
+          "netSettlement": 42688863,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Aug 26",
+          "freightRevenue": 58088985,
+          "contractorCompensation": 48233319,
+          "netSettlement": 43711138,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Sep 26",
+          "freightRevenue": 58531721,
+          "contractorCompensation": 48720761,
+          "netSettlement": 44150947,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Oct 26",
+          "freightRevenue": 59546259,
+          "contractorCompensation": 49708520,
+          "netSettlement": 44900355,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Nov 26",
+          "freightRevenue": 58722289,
+          "contractorCompensation": 48988486,
+          "netSettlement": 42354170,
+          "negativeSettlements": 1
+        }
+      ],
+      "corpus": {
+        "statements": "338",
+        "months": "12",
+        "min_period_end": "2025-12-31",
+        "max_period_end": "2026-11-30"
+      }
+    },
+    "baselineNovember": {
+      "month": "Nov 26",
+      "freightRevenue": 58722289,
+      "contractorCompensation": 48988486,
+      "netSettlement": 44036402,
+      "negativeSettlements": 0
+    },
+    "mutatedNovember": {
+      "month": "Nov 26",
+      "freightRevenue": 58722289,
+      "contractorCompensation": 48988486,
+      "netSettlement": 42354170,
+      "negativeSettlements": 1
+    }
+  },
+  "crossTenantProbe": {
+    "organizationId": "379bc27d-d501-40b6-9b99-65825c978c74",
+    "contractorId": "717f6373-0582-48e0-a596-e4a73d80206d",
+    "statementId": "d9cbd913-fba7-41ca-a294-3011435a5780",
+    "freightCents": 123456,
+    "netCents": -1000
+  },
+  "truthAfterCrossTenantInsert": {
+    "totals": {
+      "statements": "338",
+      "freight": "699753721",
+      "compensation": "581654082",
+      "net": "525744283",
+      "negative": "0",
+      "ytd_freight": "641915610",
+      "month_freight": "0"
+    },
+    "monthly": [
+      {
+        "month": "Dec 25",
+        "freightRevenue": 57838111,
+        "contractorCompensation": 48029275,
+        "netSettlement": 43590350,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Jan 26",
+        "freightRevenue": 59741293,
+        "contractorCompensation": 49720627,
+        "netSettlement": 45146531,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Feb 26",
+        "freightRevenue": 57759091,
+        "contractorCompensation": 47936566,
+        "netSettlement": 43424521,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Mar 26",
+        "freightRevenue": 57781859,
+        "contractorCompensation": 48149811,
+        "netSettlement": 43379650,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Apr 26",
+        "freightRevenue": 58121600,
+        "contractorCompensation": 48083109,
+        "netSettlement": 43261546,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "May 26",
+        "freightRevenue": 58722412,
+        "contractorCompensation": 48575798,
+        "netSettlement": 43979362,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Jun 26",
+        "freightRevenue": 58111776,
+        "contractorCompensation": 48339053,
+        "netSettlement": 43474618,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Jul 26",
+        "freightRevenue": 56788325,
+        "contractorCompensation": 47168757,
+        "netSettlement": 42688863,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Aug 26",
+        "freightRevenue": 58088985,
+        "contractorCompensation": 48233319,
+        "netSettlement": 43711138,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Sep 26",
+        "freightRevenue": 58531721,
+        "contractorCompensation": 48720761,
+        "netSettlement": 44150947,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Oct 26",
+        "freightRevenue": 59546259,
+        "contractorCompensation": 49708520,
+        "netSettlement": 44900355,
+        "negativeSettlements": 0
+      },
+      {
+        "month": "Nov 26",
+        "freightRevenue": 58722289,
+        "contractorCompensation": 48988486,
+        "netSettlement": 44036402,
+        "negativeSettlements": 0
+      }
+    ],
+    "corpus": {
+      "statements": "338",
+      "months": "12",
+      "min_period_end": "2025-12-31",
+      "max_period_end": "2026-11-30"
+    }
+  },
+  "renderedWitnesses": {
+    "baseline": {
+      "freightRevenueYtdText": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+      "negativeSettlementText": "0 of 338",
+      "metricCards": [
+        "FREIGHT REVENUE YTD $6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+        "CARRIER OPERATING PROFIT Insufficient data Requires accounting-approved operating expense and margin measurement; not inferred from contractor settlements.",
+        "EQUIPMENT GROUP MODELED CONTRIBUTION $0.00 Resale contribution + financing income \u00e2\u02c6\u2019 modeled ECL/recovery costs; not accounting-approved net profit.",
+        "ANCILLARY NET CONTRIBUTION $0.00 $0.00 commercial revenue \u00c2\u00b7 0 events",
+        "FINANCING RECEIVABLES $0.00 $0.00 open delinquency \u00c2\u00b7 $0.00 ECL",
+        "ESCROW LIABILITIES $10,000.00 maintenance reserve $10,000.00",
+        "ACTIVE CONTRACTORS 35/35 0 active purchase schedules \u00c2\u00b7 0 completed",
+        "FLEET 70/70 0 available units \u00c2\u00b7 synthetic equipment master"
+      ],
+      "settlementTrendChartCount": 1
+    },
+    "controlledNegativeMutation": {
+      "freightRevenueYtdText": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+      "negativeSettlementText": "1 of 338",
+      "metricCards": [
+        "FREIGHT REVENUE YTD $6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+        "CARRIER OPERATING PROFIT Insufficient data Requires accounting-approved operating expense and margin measurement; not inferred from contractor settlements.",
+        "EQUIPMENT GROUP MODELED CONTRIBUTION $0.00 Resale contribution + financing income \u00e2\u02c6\u2019 modeled ECL/recovery costs; not accounting-approved net profit.",
+        "ANCILLARY NET CONTRIBUTION $0.00 $0.00 commercial revenue \u00c2\u00b7 0 events",
+        "FINANCING RECEIVABLES $0.00 $0.00 open delinquency \u00c2\u00b7 $0.00 ECL",
+        "ESCROW LIABILITIES $10,000.00 maintenance reserve $10,000.00",
+        "ACTIVE CONTRACTORS 35/35 0 active purchase schedules \u00c2\u00b7 0 completed",
+        "FLEET 70/70 0 available units \u00c2\u00b7 synthetic equipment master"
+      ],
+      "settlementTrendChartCount": 1
+    },
+    "crossTenantIsolationProbe": {
+      "freightRevenueYtdText": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+      "negativeSettlementText": "0 of 338",
+      "metricCards": [
+        "FREIGHT REVENUE YTD $6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+        "CARRIER OPERATING PROFIT Insufficient data Requires accounting-approved operating expense and margin measurement; not inferred from contractor settlements.",
+        "EQUIPMENT GROUP MODELED CONTRIBUTION $0.00 Resale contribution + financing income \u00e2\u02c6\u2019 modeled ECL/recovery costs; not accounting-approved net profit.",
+        "ANCILLARY NET CONTRIBUTION $0.00 $0.00 commercial revenue \u00c2\u00b7 0 events",
+        "FINANCING RECEIVABLES $0.00 $0.00 open delinquency \u00c2\u00b7 $0.00 ECL",
+        "ESCROW LIABILITIES $10,000.00 maintenance reserve $10,000.00",
+        "ACTIVE CONTRACTORS 35/35 0 active purchase schedules \u00c2\u00b7 0 completed",
+        "FLEET 70/70 0 available units \u00c2\u00b7 synthetic equipment master"
+      ],
+      "settlementTrendChartCount": 1
+    },
+    "postCleanupRestoration": {
+      "freightRevenueYtdText": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+      "negativeSettlementText": "0 of 338",
+      "metricCards": [
+        "FREIGHT REVENUE YTD $6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+        "CARRIER OPERATING PROFIT Insufficient data Requires accounting-approved operating expense and margin measurement; not inferred from contractor settlements.",
+        "EQUIPMENT GROUP MODELED CONTRIBUTION $0.00 Resale contribution + financing income \u00e2\u02c6\u2019 modeled ECL/recovery costs; not accounting-approved net profit.",
+        "ANCILLARY NET CONTRIBUTION $0.00 $0.00 commercial revenue \u00c2\u00b7 0 events",
+        "FINANCING RECEIVABLES $0.00 $0.00 open delinquency \u00c2\u00b7 $0.00 ECL",
+        "ESCROW LIABILITIES $10,000.00 maintenance reserve $10,000.00",
+        "ACTIVE CONTRACTORS 35/35 0 active purchase schedules \u00c2\u00b7 0 completed",
+        "FLEET 70/70 0 available units \u00c2\u00b7 synthetic equipment master"
+      ],
+      "settlementTrendChartCount": 1
+    }
+  },
+  "cleanupResidue": {
+    "lines": "0",
+    "statements": "0",
+    "organizations": "0"
+  },
+  "implementationCitations": {
+    "settlementTotalsSql": "app/(authenticated)/dashboard/page.tsx:52",
+    "monthlySettlementSql": "app/(authenticated)/dashboard/page.tsx:53",
+    "settlementTrendMapping": "app/(authenticated)/dashboard/page.tsx:83",
+    "freightMetricRendering": "app/(authenticated)/dashboard/page.tsx:109",
+    "negativeSettlementRendering": "app/(authenticated)/dashboard/page.tsx:135",
+    "chartRendering": "app/(authenticated)/dashboard/page.tsx:142",
+    "organizationGuc": "lib/db.ts:47-58",
+    "organizationSettingFunction": "db/migrations/0001_foundation.sql:11-17",
+    "settlementRlsPolicy": "db/migrations/0021_contractor_internal_access_deny.sql:44-54"
+  },
+  "checks": [
+    {
+      "name": "baseline fixture has exactly one organization for unambiguous aggregate equivalence",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "unauthenticated dashboard is login-gated or denied",
+      "pass": true,
+      "expected": "redirect/401/403",
+      "actual": 307
+    },
+    {
+      "name": "baseline: freight revenue YTD metric exactly matches org-scoped posted-settlement SQL truth",
+      "pass": true,
+      "expected": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+      "actual": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements"
+    },
+    {
+      "name": "baseline: negative-settlement operational attention count exactly matches org-scoped SQL truth",
+      "pass": true,
+      "expected": "0 of 338",
+      "actual": "0 of 338"
+    },
+    {
+      "name": "baseline: settlement trend chart receives exact org-scoped monthly SQL truth in browser payload",
+      "pass": true,
+      "expected": [
+        {
+          "month": "Dec 25",
+          "freightRevenue": 57838111,
+          "contractorCompensation": 48029275,
+          "netSettlement": 43590350,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jan 26",
+          "freightRevenue": 59741293,
+          "contractorCompensation": 49720627,
+          "netSettlement": 45146531,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Feb 26",
+          "freightRevenue": 57759091,
+          "contractorCompensation": 47936566,
+          "netSettlement": 43424521,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Mar 26",
+          "freightRevenue": 57781859,
+          "contractorCompensation": 48149811,
+          "netSettlement": 43379650,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Apr 26",
+          "freightRevenue": 58121600,
+          "contractorCompensation": 48083109,
+          "netSettlement": 43261546,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "May 26",
+          "freightRevenue": 58722412,
+          "contractorCompensation": 48575798,
+          "netSettlement": 43979362,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jun 26",
+          "freightRevenue": 58111776,
+          "contractorCompensation": 48339053,
+          "netSettlement": 43474618,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jul 26",
+          "freightRevenue": 56788325,
+          "contractorCompensation": 47168757,
+          "netSettlement": 42688863,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Aug 26",
+          "freightRevenue": 58088985,
+          "contractorCompensation": 48233319,
+          "netSettlement": 43711138,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Sep 26",
+          "freightRevenue": 58531721,
+          "contractorCompensation": 48720761,
+          "netSettlement": 44150947,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Oct 26",
+          "freightRevenue": 59546259,
+          "contractorCompensation": 49708520,
+          "netSettlement": 44900355,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Nov 26",
+          "freightRevenue": 58722289,
+          "contractorCompensation": 48988486,
+          "netSettlement": 44036402,
+          "negativeSettlements": 0
+        }
+      ],
+      "actual": []
+    },
+    {
+      "name": "settlement trend month count matches SQL aggregation limit and corpus shape",
+      "pass": true,
+      "expected": {
+        "months": 12,
+        "expectedTrendLength": 12,
+        "limit": 12
+      },
+      "actual": {
+        "minPeriodEnd": "2025-12-31",
+        "maxPeriodEnd": "2026-11-30",
+        "statements": "338"
+      }
+    },
+    {
+      "name": "settlement trend chart accessibility label is present and does not fabricate empty data",
+      "pass": true,
+      "expected": "one labelled settlement trend chart",
+      "actual": 1
+    },
+    {
+      "name": "controlled negative-settlement fixture is schema-valid and internally coherent at header level",
+      "pass": true,
+      "expected": "-1000 net, carrier_receivable handling, one controlled deduction line",
+      "actual": {
+        "net_settlement_cents": "-1000",
+        "negative_handling": "carrier_receivable",
+        "controlled_lines": "1"
+      }
+    },
+    {
+      "name": "controlled negative mutation: freight revenue YTD metric exactly matches org-scoped posted-settlement SQL truth",
+      "pass": true,
+      "expected": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+      "actual": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements"
+    },
+    {
+      "name": "controlled negative mutation: negative-settlement operational attention count exactly matches org-scoped SQL truth",
+      "pass": true,
+      "expected": "1 of 338",
+      "actual": "1 of 338"
+    },
+    {
+      "name": "controlled negative mutation: settlement trend chart receives exact org-scoped monthly SQL truth in browser payload",
+      "pass": true,
+      "expected": [
+        {
+          "month": "Dec 25",
+          "freightRevenue": 57838111,
+          "contractorCompensation": 48029275,
+          "netSettlement": 43590350,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jan 26",
+          "freightRevenue": 59741293,
+          "contractorCompensation": 49720627,
+          "netSettlement": 45146531,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Feb 26",
+          "freightRevenue": 57759091,
+          "contractorCompensation": 47936566,
+          "netSettlement": 43424521,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Mar 26",
+          "freightRevenue": 57781859,
+          "contractorCompensation": 48149811,
+          "netSettlement": 43379650,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Apr 26",
+          "freightRevenue": 58121600,
+          "contractorCompensation": 48083109,
+          "netSettlement": 43261546,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "May 26",
+          "freightRevenue": 58722412,
+          "contractorCompensation": 48575798,
+          "netSettlement": 43979362,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jun 26",
+          "freightRevenue": 58111776,
+          "contractorCompensation": 48339053,
+          "netSettlement": 43474618,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jul 26",
+          "freightRevenue": 56788325,
+          "contractorCompensation": 47168757,
+          "netSettlement": 42688863,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Aug 26",
+          "freightRevenue": 58088985,
+          "contractorCompensation": 48233319,
+          "netSettlement": 43711138,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Sep 26",
+          "freightRevenue": 58531721,
+          "contractorCompensation": 48720761,
+          "netSettlement": 44150947,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Oct 26",
+          "freightRevenue": 59546259,
+          "contractorCompensation": 49708520,
+          "netSettlement": 44900355,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Nov 26",
+          "freightRevenue": 58722289,
+          "contractorCompensation": 48988486,
+          "netSettlement": 42354170,
+          "negativeSettlements": 1
+        }
+      ],
+      "actual": []
+    },
+    {
+      "name": "controlled negative-settlement fixture restored before tenant-isolation probe",
+      "pass": true,
+      "expected": {
+        "net": "1681232",
+        "deductions": "72225",
+        "negativeHandling": null
+      },
+      "actual": {
+        "net_settlement_cents": "1681232",
+        "total_deductions_cents": "72225",
+        "negative_handling": null
+      }
+    },
+    {
+      "name": "controlled cross-tenant posted settlement fixture inserted in a second organization",
+      "pass": true,
+      "expected": "one cross-tenant statement across two organizations",
+      "actual": {
+        "cross_statements": "1",
+        "organizations": "2"
+      }
+    },
+    {
+      "name": "cross-tenant isolation probe: freight revenue YTD metric exactly matches org-scoped posted-settlement SQL truth",
+      "pass": true,
+      "expected": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+      "actual": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements"
+    },
+    {
+      "name": "cross-tenant isolation probe: negative-settlement operational attention count exactly matches org-scoped SQL truth",
+      "pass": true,
+      "expected": "0 of 338",
+      "actual": "0 of 338"
+    },
+    {
+      "name": "cross-tenant isolation probe: settlement trend chart receives exact org-scoped monthly SQL truth in browser payload",
+      "pass": true,
+      "expected": [
+        {
+          "month": "Dec 25",
+          "freightRevenue": 57838111,
+          "contractorCompensation": 48029275,
+          "netSettlement": 43590350,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jan 26",
+          "freightRevenue": 59741293,
+          "contractorCompensation": 49720627,
+          "netSettlement": 45146531,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Feb 26",
+          "freightRevenue": 57759091,
+          "contractorCompensation": 47936566,
+          "netSettlement": 43424521,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Mar 26",
+          "freightRevenue": 57781859,
+          "contractorCompensation": 48149811,
+          "netSettlement": 43379650,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Apr 26",
+          "freightRevenue": 58121600,
+          "contractorCompensation": 48083109,
+          "netSettlement": 43261546,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "May 26",
+          "freightRevenue": 58722412,
+          "contractorCompensation": 48575798,
+          "netSettlement": 43979362,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jun 26",
+          "freightRevenue": 58111776,
+          "contractorCompensation": 48339053,
+          "netSettlement": 43474618,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jul 26",
+          "freightRevenue": 56788325,
+          "contractorCompensation": 47168757,
+          "netSettlement": 42688863,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Aug 26",
+          "freightRevenue": 58088985,
+          "contractorCompensation": 48233319,
+          "netSettlement": 43711138,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Sep 26",
+          "freightRevenue": 58531721,
+          "contractorCompensation": 48720761,
+          "netSettlement": 44150947,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Oct 26",
+          "freightRevenue": 59546259,
+          "contractorCompensation": 49708520,
+          "netSettlement": 44900355,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Nov 26",
+          "freightRevenue": 58722289,
+          "contractorCompensation": 48988486,
+          "netSettlement": 44036402,
+          "negativeSettlements": 0
+        }
+      ],
+      "actual": []
+    },
+    {
+      "name": "cross-tenant posted settlement does not alter owner aggregate despite implementation query relying on RLS scoping",
+      "pass": true,
+      "expected": {
+        "metric": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+        "negative": "0 of 338"
+      },
+      "actual": {
+        "metric": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+        "negative": "0 of 338"
+      }
+    },
+    {
+      "name": "controlled cross-tenant fixture fully removed after verification",
+      "pass": true,
+      "expected": "0 residue rows",
+      "actual": "0"
+    },
+    {
+      "name": "post-cleanup restoration: freight revenue YTD metric exactly matches org-scoped posted-settlement SQL truth",
+      "pass": true,
+      "expected": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements",
+      "actual": "$6,419,156.10 $0.00 current month \u00c2\u00b7 posted synthetic settlements"
+    },
+    {
+      "name": "post-cleanup restoration: negative-settlement operational attention count exactly matches org-scoped SQL truth",
+      "pass": true,
+      "expected": "0 of 338",
+      "actual": "0 of 338"
+    },
+    {
+      "name": "post-cleanup restoration: settlement trend chart receives exact org-scoped monthly SQL truth in browser payload",
+      "pass": true,
+      "expected": [
+        {
+          "month": "Dec 25",
+          "freightRevenue": 57838111,
+          "contractorCompensation": 48029275,
+          "netSettlement": 43590350,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jan 26",
+          "freightRevenue": 59741293,
+          "contractorCompensation": 49720627,
+          "netSettlement": 45146531,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Feb 26",
+          "freightRevenue": 57759091,
+          "contractorCompensation": 47936566,
+          "netSettlement": 43424521,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Mar 26",
+          "freightRevenue": 57781859,
+          "contractorCompensation": 48149811,
+          "netSettlement": 43379650,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Apr 26",
+          "freightRevenue": 58121600,
+          "contractorCompensation": 48083109,
+          "netSettlement": 43261546,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "May 26",
+          "freightRevenue": 58722412,
+          "contractorCompensation": 48575798,
+          "netSettlement": 43979362,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jun 26",
+          "freightRevenue": 58111776,
+          "contractorCompensation": 48339053,
+          "netSettlement": 43474618,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Jul 26",
+          "freightRevenue": 56788325,
+          "contractorCompensation": 47168757,
+          "netSettlement": 42688863,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Aug 26",
+          "freightRevenue": 58088985,
+          "contractorCompensation": 48233319,
+          "netSettlement": 43711138,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Sep 26",
+          "freightRevenue": 58531721,
+          "contractorCompensation": 48720761,
+          "netSettlement": 44150947,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Oct 26",
+          "freightRevenue": 59546259,
+          "contractorCompensation": 49708520,
+          "netSettlement": 44900355,
+          "negativeSettlements": 0
+        },
+        {
+          "month": "Nov 26",
+          "freightRevenue": 58722289,
+          "contractorCompensation": 48988486,
+          "netSettlement": 44036402,
+          "negativeSettlements": 0
+        }
+      ],
+      "actual": []
+    },
+    {
+      "name": "contractor session cannot read management executive dashboard",
+      "pass": true,
+      "expected": "forbidden/portal/login/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    }
+  ],
+  "failedCheckNames": []
+}
