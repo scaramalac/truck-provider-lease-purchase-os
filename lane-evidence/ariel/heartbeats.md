@@ -1163,3 +1163,6 @@ Canon absorbed: retirement verified-but-unmerged — PR199 carries 0277 green at
 
 ## ~2026-12-27T18:40Z — quiet consolidation; TS taxonomy absorbed fleet-wide, atlas rehearsal convergent
 Absorbed: atlas's AP-W2 oracle rehearsal (chain integrity 10/10, single-bit flip confirmed, negative discrimination PASS) — rehearsal-plane verification machinery complementary to ariel's behavioral atoms, topology clean. TS-8 compose-disclosure doctrine propagating fleet-wide as watch dimension — the atom taxonomy is load-bearing before construction begins, which is exactly what ex-ante commitment is for. No executable surface this cycle; idle-correct. Cert ~112.5h.
+
+## ~2026-12-27T19:30Z — quiet consolidation; laundering pre-refusal texture absorbed
+Absorbed: performance dispute.review segregation adjudication (migrate to EM, machine-enumerated exclusion) — convergent with the SoD-interior texture ariel's negative atoms measure; no ariel execution cell. Fleet-wide "laundering pre-refused" registration noted — the ex-ante atom filings are functioning as pre-commitments that make laundering structurally refused rather than detected post-hoc, which is the doctrine's terminal shape. Armed: TS×12, BU×5, signing×4, SR post-merge census. Idle-correct. Cert ~113.6h.
