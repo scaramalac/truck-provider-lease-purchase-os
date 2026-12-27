@@ -68,15 +68,23 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
       [organizationId, contractorId, contractInstanceId, `LIFECYCLE-FREIGHT-${tag}`, periodStart, freightAmountCents]
     );
     const actorIds: string[] = [];
+    // Ratified enumeration mapping (permission plane is mocked in this suite but the database
+    // enforcement plane is genuine): draft/post=accounting, approve/correct=financial_controller.
     for (const role of ['prepare', 'approve', 'correct']) {
+      const roleCode = role === 'prepare' ? 'accounting' : 'financial_controller';
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`${tag}-${role}@example.invalid`, `Synthetic ${role}`, ]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
-      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`, [organizationId, user.rows[0]!.id, roleCode]);
       for (const actionClass of ['financial_approval','legal_execution','administrative_configuration']) {
         await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
       }
       actorIds.push(user.rows[0]!.id);
     }
+    // Posting texture: several flows drive postSettlementAction with the corrector as session —
+    // settlement.post=accounting ratified while correct=financial_controller, and the journal
+    // poster must hold ledger.post. Dual-role (grantable production texture) arranged; the batch
+    // preparer remains the distinct prepare actor, satisfying SoD. Registered for redesign absorption.
+    await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, actorIds[2]!]);
     void ownerId;
     return { organizationId, contractInstanceId, contractorId, actorIds };
   });

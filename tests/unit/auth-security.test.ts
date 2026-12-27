@@ -276,7 +276,7 @@ describe('authentication and authorization controls', () => {
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, target.rows[0]!.id]);
       const admin = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Reset Admin','active',false) returning id`, [`synthetic-reset-admin-${Date.now()}@example.invalid`]);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, admin.rows[0]!.id]);
-      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'system_administrator','organization',$1)`, [organizationId, admin.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, admin.rows[0]!.id]);
       const token = randomToken(32);
       await db.query(`insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '2 hours',$3)`, [admin.rows[0]!.id, hashToken(token), organizationId]);
       return { organizationId, sessionTokenHash: hashToken(token) };

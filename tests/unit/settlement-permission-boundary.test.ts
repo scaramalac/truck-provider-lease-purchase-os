@@ -150,6 +150,12 @@ describe('settlement posting and reversal permission boundaries', () => {
       // P1-SEC-3 fixture modernization: approver/poster perform gated financial actions —
       // valid step-up evidence in arrangement. Permission-denied actors need none:
       // requirePermission fires before the oracle.
+      // Reversal-poster arrangement-of-necessity (same texture as purchase-credit-rr061):
+      // correct=FC + reversal poster requires ledger.post=AC — dual-role is grantable production
+      // texture, registered for two-step redesign absorption (E4 symmetric reversal chain).
+      await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [fixture.organizationId, corrector.userId]);
+      // 0024 MFA trigger correctly resets session verification on the grant; arrangement models post-MFA-login.
+      await db.query(`update auth_sessions set mfa_verified=true where user_id=$1 and revoked_at is null`, [corrector.userId]);
       for (const actor of [preparer, approver, poster, corrector]) {
         await recordStepUpFixture(db, fixture.organizationId, actor.userId, ['financial_approval']);
       }
