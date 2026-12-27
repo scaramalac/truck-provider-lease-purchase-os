@@ -1723,3 +1723,12 @@
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-27T09:39:38.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-27T09:38:58.000Z; assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-27T10:06:01.983Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-27T09:43:53.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-27T09:43:15.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-27T09:44:15.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T09:44:01.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
