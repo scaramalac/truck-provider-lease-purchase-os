@@ -2172,3 +2172,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ATTRIBU
 ## 2026-12-27T21:41:54Z — post-terminal watch 321: negative-claim genus recurs, round-11 complete
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. NEGATIVE-CLAIM GENUS RECURS — T4 premise byte-false, 0023 trigger EXISTS live, posted_by exists entry plane; erratum corrections honest severity revised — absence claims corrected by byte-verification within one cycle. ENFORCEMENT-CONSUMPTION — enforcement consuming fabricated attribution, schema amendment inbound. SoD firing correctly IN VIVO positive enforcement evidence. ROUND-11 PROGRAM COMPLETE byte-complete adjudication package. Cert FINAL 115.7h computed. Drift-watch c515 registered. PAT delta 549 conformant.
+
+## 2026-12-27T22:12:15Z — post-terminal watch 322: erratum recursion complete, adoption-time verification rule
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ERRATUM RECURSION COMPLETE — CTO erratum T2/T4 corrected; ADOPTION-TIME VERIFICATION RULE: claims verified at moment of adoption not just assertion — epistemic discipline extended to adoption plane. Fragility restored, structurally-unpostable hazard honestly re-registered. ENUMERATION-VACUUM GENUS class-(c). Errata correcting errata metabolized into doctrine within two cycles. Round-11 linear cost validated through 4x reproduction doctrine demonstrated. Cert FINAL 116.2h computed. Drift-watch c517 zero repairs. PAT delta 550 conformant.
