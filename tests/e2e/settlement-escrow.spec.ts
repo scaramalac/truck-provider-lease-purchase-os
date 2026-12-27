@@ -108,7 +108,7 @@ async function createSyntheticContract(contractorName: string) {
     await db.query(`select post_journal_entry($1,$2,$3,$4,date '2026-01-01',$5,$6::jsonb,$7,null)`, [organizationId, entity.rows[0]!.id, batch.rows[0]!.id, period.rows[0]!.id, 'Synthetic workflow reserve opening principal', JSON.stringify([
       { ledger_account_id: cash, debit_cents: 100000, credit_cents: 0, memo: 'Synthetic cash funding of contractor escrow principal' },
       { ledger_account_id: escrowPrincipal, contractor_id: contractor.rows[0]!.id, debit_cents: 0, credit_cents: 100000, memo: 'Contractor-owned maintenance-reserve principal liability' }
-    ]), accounting]);
+    ]), owner]);
     return { contractorId: contractor.rows[0]!.id, contractId: contract.rows[0]!.id, portalEmail };
   });
 }

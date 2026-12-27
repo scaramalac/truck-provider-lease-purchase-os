@@ -70,13 +70,14 @@ test.setTimeout(90_000);
 test('staff personas can manage synthetic contractor application, equipment history, and ownership progress', async ({ page }) => {
   // segment-level persona splitting per CTO adjudication A4 (2026-12-27): the masked-era owner
   // monolith spans three planes no single ratified role covers — application decisions are
-  // contractor.onboarding.manage (CP+EX), equipment events equipment.write (CO+equipment_management),
-  // ownership payments purchase.manage (FC+EX). executive + equipment_management staff personas
+  // contractor.onboarding.manage (CP+EX), equipment history events equipment.maintenance.write
+  // (CO+maintenance_personnel — byte-verified lib/actions/lifecycle.ts addEquipmentHistoryEventAction),
+  // ownership payments purchase.manage (FC+EX). executive + maintenance_personnel staff personas
   // cover the flow with zero owner-plane texture. measurements byte-unchanged.
   const execEmail = `lifecycle-exec-${Date.now()}@example.invalid`;
   const equipmentEmail = `lifecycle-equipment-${Date.now()}@example.invalid`;
   await createStaffUser(execEmail, 'executive_management');
-  await createStaffUser(equipmentEmail, 'equipment_management');
+  await createStaffUser(equipmentEmail, 'maintenance_personnel');
   await signInUser(page, execEmail, /dashboard/);
   await page.goto('/contractors');
   await expect(page.getByRole('heading', { name: 'Contractor lifecycle management' })).toBeVisible();
@@ -128,7 +129,7 @@ test('staff personas can manage synthetic contractor application, equipment hist
     return { label: `${legalName} — ${equipment.rows[0]!.unit_number}` };
   });
 
-  await signInUser(page, equipmentEmail, /contractors/);
+  await signInUser(page, equipmentEmail, /\/equipment/);
   await page.goto('/equipment');
   await expect(page.getByRole('heading', { name: 'Equipment management' })).toBeVisible();
   await expect(page.getByText('Newer-model trailer eligibility rule')).toBeVisible();

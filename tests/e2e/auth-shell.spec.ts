@@ -147,7 +147,7 @@ test('compliance officer can upload/download a private document and owner can va
     await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance_officer','organization',$1)`, [organizationId, user.rows[0]!.id]);
   });
-  await signInManagementUser(page, complianceEmail);
+  await signInManagementUser(page, complianceEmail, /\/contractors/);
   await page.goto('/legal-documents');
   await page.locator('input[name="file"]').setInputFiles({ name: 'evidence.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n synthetic test pdf\n%%EOF') });
   await page.getByRole('button', { name: 'Upload private document' }).click();
@@ -389,7 +389,7 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/mfa-setup/);
   await completePasswordVerifiedMfaSetup(page, ownerPassword());
-  await page.waitForURL(/lease-agreements/);
+  await page.waitForURL(/\/contractors/);
   await page.goto('/legal-documents');
   await page.locator('input[name="file"]').setInputFiles({ name: filename, mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n gate evidence\n%%EOF') });
   await page.getByRole('button', { name: 'Upload private document' }).click();
@@ -397,7 +397,7 @@ test('legal approver can record evidence-backed approval without unlocking missi
   const evidence = await systemDb(async (db) => db.query<{ id: string; sha256: string; organization_id: string }>('select id,sha256,organization_id from document_objects where original_filename=$1 order by created_at desc limit 1', [filename]));
   expect(evidence.rows[0]).toBeTruthy();
 
-  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/lease-agreements');
+  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/contractors');
   await expect(page.locator('aside a').first()).toHaveAttribute('href', '/lease-agreements');
 
   await page.goto('/compliance');
