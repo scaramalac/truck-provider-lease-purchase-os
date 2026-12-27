@@ -2604,3 +2604,11 @@
 - WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T20:05:14.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-27T20:04:00.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T20:32:51.918Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-27T20:09:58.000Z; assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-27T20:12:50.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-27T20:08:05.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
