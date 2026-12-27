@@ -2168,3 +2168,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DECORAT
 ## 2026-12-27T21:12:59Z — post-terminal watch 320: attribution-fabrication third mirror species
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ATTRIBUTION-FABRICATION GENUS — T1-T5 adjudicated lineage semantics reversal truthfulness; SCHEMA-INCAPACITY — no posted_by column exists, attribution structurally impossible: THIRD MIRROR SPECIES. Theater family now three mirrors: enforcement-theater (control shape without effect), decorative-hash (evidence shape without verification), attribution-fabrication (attribution shape without capacity). E2e round-3 PASS oracle correction toward truth zero enforcement weakening. Cert FINAL 115.2h computed. Drift-watch c514 49th revalidation. PAT delta 548 conformant.
+
+## 2026-12-27T21:41:54Z — post-terminal watch 321: negative-claim genus recurs, round-11 complete
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. NEGATIVE-CLAIM GENUS RECURS — T4 premise byte-false, 0023 trigger EXISTS live, posted_by exists entry plane; erratum corrections honest severity revised — absence claims corrected by byte-verification within one cycle. ENFORCEMENT-CONSUMPTION — enforcement consuming fabricated attribution, schema amendment inbound. SoD firing correctly IN VIVO positive enforcement evidence. ROUND-11 PROGRAM COMPLETE byte-complete adjudication package. Cert FINAL 115.7h computed. Drift-watch c515 registered. PAT delta 549 conformant.
