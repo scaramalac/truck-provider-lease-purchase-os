@@ -1831,3 +1831,15 @@
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-27T10:55:27.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-27T10:54:22.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T11:21:02.437Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-27T11:00:29.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-27T11:00:39.000Z; assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-27T11:00:34.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
