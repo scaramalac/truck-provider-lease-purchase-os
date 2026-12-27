@@ -17,6 +17,19 @@ function password() {
 
 const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
+async function createCounselUser(email: string) {
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Legal Counsel',password_hash,'active',true from users where email='synthetic.owner@example.invalid' returning id`,
+      [email]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'legal_counsel','organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id]);
+  });
+}
+
 async function signIn(page: Page, email: string, destination: RegExp) {
   await migrationFixtureDb(async (db) => {
     await db.query(
@@ -54,7 +67,8 @@ async function contractorRecipientId(workflowInstanceId: string) {
 test('controlled signing prerequisite failures render operator errors without crashing', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
-  const ownerEmail = 'synthetic.owner@example.invalid';
+  const counselEmail = `counsel-${Date.now()}-1@example.invalid`;
+  await createCounselUser(counselEmail);
   const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
@@ -67,7 +81,7 @@ test('controlled signing prerequisite failures render operator errors without cr
 
   const managementContext = await browser.newContext();
   const managementPage = await managementContext.newPage();
-  await signIn(managementPage, ownerEmail, /dashboard/);
+  await signIn(managementPage, counselEmail, /lease-agreements/);
   await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
   await managementPage.getByRole('button', { name: 'Prepare synthetic signing package' }).click();
@@ -140,7 +154,8 @@ test('controlled signing prerequisite failures render operator errors without cr
 test('synthetic signing wizard completes contractor signature and carrier countersignature with execution evidence', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
-  const ownerEmail = 'synthetic.owner@example.invalid';
+  const counselEmail = `counsel-${Date.now()}-2@example.invalid`;
+  await createCounselUser(counselEmail);
   const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
@@ -171,7 +186,7 @@ test('synthetic signing wizard completes contractor signature and carrier counte
 
   const managementContext = await browser.newContext();
   const managementPage = await managementContext.newPage();
-  await signIn(managementPage, ownerEmail, /dashboard/);
+  await signIn(managementPage, counselEmail, /lease-agreements/);
   await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await expect(managementPage.getByRole('heading', { name: 'Synthetic signature package' })).toBeVisible();
   await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
@@ -255,7 +270,8 @@ test('synthetic signing wizard completes contractor signature and carrier counte
 test('contractor decline creates an explicit terminal synthetic lifecycle outcome', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
-  const ownerEmail = 'synthetic.owner@example.invalid';
+  const counselEmail = `counsel-${Date.now()}-3@example.invalid`;
+  await createCounselUser(counselEmail);
   const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
@@ -277,7 +293,7 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
   }
   const managementContext = await browser.newContext();
   const managementPage = await managementContext.newPage();
-  await signIn(managementPage, ownerEmail, /dashboard/);
+  await signIn(managementPage, counselEmail, /lease-agreements/);
   await managementPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await managementPage.locator('input[name="syntheticReadinessAcknowledgment"]').check();
   await managementPage.getByRole('button', { name: 'Prepare synthetic signing package' }).click();
@@ -308,14 +324,15 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
 
 test('manual wet-signature evidence requires review before lifecycle completion evidence', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(120000);
-  const ownerEmail = 'synthetic.owner@example.invalid';
+  const counselEmail = `counsel-${Date.now()}-4@example.invalid`;
+  await createCounselUser(counselEmail);
   const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail: 'synthetic.performance.contractor1@example.invalid' });
   });
   const context = await browser.newContext();
   const page = await context.newPage();
-  await signIn(page, ownerEmail, /dashboard/);
+  await signIn(page, counselEmail, /lease-agreements/);
   await page.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await expect(page.getByRole('heading', { name: 'Manual, wet-signature and notarization fallback' })).toBeVisible();
   await page.locator('select[name="requiredDocumentInstanceId"]').selectOption(fixture.required_document_instance_id);
@@ -338,14 +355,14 @@ test('manual wet-signature evidence requires review before lifecycle completion 
     await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active') on conflict(organization_id,user_id) do update set membership_status='active'`, [organizationId, reviewer.rows[0]!.id]);
     await db.query(
       `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
-       values($1,$2,'company_owner','organization',$1)
+       values($1,$2,'compliance','organization',$1)
        on conflict(organization_id,user_id,role_code,scope_type,scope_id) do update set revoked_at=null`,
       [organizationId, reviewer.rows[0]!.id]
     );
   });
   const reviewerContext = await browser.newContext();
   const reviewerPage = await reviewerContext.newPage();
-  await signIn(reviewerPage, reviewerEmail, /dashboard/);
+  await signIn(reviewerPage, reviewerEmail, /lease-agreements/);
   await reviewerPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
   await reviewerPage.locator('input[name="verificationNotes"]').fill('Rendered synthetic hash and scan evidence verified.');
   await reviewerPage.getByRole('button', { name: 'Verify manual execution' }).click();
