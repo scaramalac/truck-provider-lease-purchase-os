@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-27T15:51:08.049Z",
+  "methodology": "interaction measurement: 31-line settlement-line persist per writer (the production envelope shape from artifact 11), serial-row vs single-batch-31 textures x 1/4 concurrent writers, warm, all rolled back. throughput in lines/sec. distinct writers share statement ids rarely (8 distinct) — exclusion/lock contention partially representative; registered honestly.",
+  "arrangementDisposition": "all inserts rolled back; production RLS; no policy variants",
+  "results": {
+    "serial1": {
+      "mode": "serial",
+      "writers": 1,
+      "rows": 31,
+      "wallMs": 51,
+      "linesPerSec": 607.9
+    },
+    "batch1": {
+      "mode": "batch",
+      "writers": 1,
+      "rows": 31,
+      "wallMs": 8.1,
+      "linesPerSec": 3809.2
+    },
+    "serial4": {
+      "mode": "serial",
+      "writers": 4,
+      "rows": 124,
+      "wallMs": 57.6,
+      "linesPerSec": 2154.4
+    },
+    "batch4": {
+      "mode": "batch",
+      "writers": 4,
+      "rows": 124,
+      "wallMs": 10.1,
+      "linesPerSec": 12217.5
+    }
+  },
+  "compoundAnalysis": {
+    "batchingMultiplier1w": 6.27,
+    "parallelMultiplierSerial": 3.54,
+    "compoundObserved": 20.1,
+    "compoundPredictedIndependent": 22.21,
+    "interactionVerdict": "see artifact"
+  }
+}
