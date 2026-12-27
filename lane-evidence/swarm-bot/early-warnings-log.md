@@ -1858,3 +1858,11 @@
 - WARNING: `local-security-reviewer` entered idle (was active), age 22m, last activity 2026-12-27T11:13:09.000Z; assignment: unknown
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T11:12:36.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T11:41:02.372Z
+- WARNING: `alva` entered idle (was active), age 22m, last activity 2026-12-27T11:18:58.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-27T11:18:59.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
