@@ -31,9 +31,28 @@ async function signIn(page: Page, email: string, destination: RegExp) {
   await page.waitForURL(destination);
 }
 
+async function createCounselUser(email: string) {
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Workflow Counsel',password_hash,'active',true from users where email='synthetic.owner@example.invalid' returning id`,
+      [email]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'legal_counsel','organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id]);
+  });
+}
+
 test('management legal command center and workflow detail render deterministic blocked checklists', async ({ page }) => {
   test.setTimeout(120000);
-  await signIn(page, 'synthetic.owner@example.invalid', /dashboard/);
+  // re-personaed owner -> legal_counsel: the inventory export gates on legal.evidence.read
+  // (CP+EX+IA+LC ratified — owner deliberately excluded from the legal evidence plane; the
+  // redirect-to-forbidden surfaced as HTML-instead-of-CSV in CI). counsel holds the full
+  // read+evidence chain — page-render assertions byte-unchanged.
+  const counselEmail = `workflow-counsel-${Date.now()}@example.invalid`;
+  await createCounselUser(counselEmail);
+  await signIn(page, counselEmail, /lease-agreements/);
   await page.goto('/legal-workflows');
   await expect(page.getByRole('heading', { name: 'Legal Command Center' })).toBeVisible();
   await expect(page.getByText('Mandatory missing workflow documents')).toBeVisible();
