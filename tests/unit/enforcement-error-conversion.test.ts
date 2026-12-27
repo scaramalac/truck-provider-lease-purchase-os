@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Client } from 'pg';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { enforcementUserMessage, isDbEnforcementError } from '@/lib/actions/enforcement-errors';
 
 // R12-PE-4 pins — the conversion layer must discriminate enforcement errors exactly,
@@ -40,11 +40,7 @@ describe('enforcementUserMessage composition', () => {
 
 describe('genuine mutation probe — exact observed repro at the error-interface plane', () => {
   it('preparer posting own batch raises a genuine P0001 the conversion discriminates', async () => {
-    const url = process.env.MIGRATION_DATABASE_URL ?? process.env.DATABASE_URL_SYSTEM;
-    if (!url) throw new Error('MIGRATION_DATABASE_URL required for genuine probe');
-    const c = new Client(url);
-    await c.connect();
-    try {
+    await migrationFixtureDb(async (c) => {
       // Drive the real post_journal_entry against a real batch whose preparer IS the poster.
       // Fixture arrangement honestly declared: batch rows constructed; the enforcement error
       // itself is raised by the real control in the real function — the exact observed repro.
@@ -92,8 +88,6 @@ describe('genuine mutation probe — exact observed repro at the error-interface
       // cleanup probe fixture
       await c.query(`delete from posting_batches where id=$1`, [batch.id]);
       await c.query(`delete from accounting_periods where id=$1`, [period.id]);
-    } finally {
-      await c.end();
-    }
+    });
   }, 30000);
 });
