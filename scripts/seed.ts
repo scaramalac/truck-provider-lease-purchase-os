@@ -39,7 +39,13 @@ const permissions = [
 ] as const;
 
 const rolePermissionMap: Record<string, string[]> = {
-  company_owner: [...permissions],
+  // AP-W2 equipment enumeration (0278, CTO escalation-equipment-permission-enumeration-gap
+  // E1): owner is EXCLUDED from the equipment write/assign/maintenance plane consistent with
+  // the staff-plane separation doctrine — read-plane visibility preserved. without this
+  // excision the synthetic estate would contradict the migration-plane enumeration the
+  // e2e plane measures against. pilot owner-operator staff-hat question rides the phase-40
+  // open item — neither expansion nor contraction by silent assumption.
+  company_owner: permissions.filter((code) => !['equipment.write','equipment.assign','equipment.maintenance.write'].includes(code)),
   executive_management: ['decisions.manage','ancillary.read','ancillary.consent.approve','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','config.read','equipment.read','title.read','governance.read','launch_gate.read'],
   financial_controller: ['performance.analytics.read','ancillary.read','ancillary.consent.approve','ancillary.consent.correct','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','config.read','launch_gate.read','launch_gate.approve_financial'],
   accounting: ['ancillary.read','ancillary.manage','launch_gate.read'],
