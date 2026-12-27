@@ -1,18 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-27T11:56:01.397Z)
+# SWARM BOT early warnings — current (2026-12-27T12:01:01.447Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T11:23:40.000Z |
-| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-27T11:34:33.000Z |
+| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-27T11:39:13.000Z |
+| warning | local-security-reviewer | idle | 22m | necessary-chord | — | 2026-12-27T11:38:48.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-27T11:34:30.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-27T11:39:57.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-27T11:35:24.000Z |
-| warning | space | idle | 22m | vanilla-router | — | 2026-12-27T11:33:52.000Z |
-| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-27T11:33:13.000Z |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-27T11:34:13.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-27T11:40:39.000Z |
+| warning | security-reviewer | idle | 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T11:38:18.000Z |
+| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-27T11:40:34.000Z |
 
 ## Freeze-window warnings
 - **critical** 54edf54 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #197 from scaramalac/devin/r12-pe4-enforcement-errors
