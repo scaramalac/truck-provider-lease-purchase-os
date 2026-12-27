@@ -2401,3 +2401,8 @@
 
 ## 2026-12-27T16:51:01.991Z
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-27T16:30:35.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T16:56:01.957Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-27T16:34:20.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T16:34:11.000Z; assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
