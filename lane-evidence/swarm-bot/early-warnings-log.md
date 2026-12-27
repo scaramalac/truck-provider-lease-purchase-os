@@ -1646,3 +1646,9 @@
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T08:19:14.000Z; assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-27T08:19:41.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-27T08:19:21.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T08:46:08.278Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
