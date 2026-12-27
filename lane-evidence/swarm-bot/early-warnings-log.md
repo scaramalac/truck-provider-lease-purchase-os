@@ -1264,3 +1264,11 @@
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-27T02:33:49.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T03:01:03.813Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-27T02:40:25.000Z; assignment: CI-truth corroboration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T02:40:12.000Z; assignment: unknown
+- RESOLVED: `transport-primary` returned to active (was dead); assignment: unknown
