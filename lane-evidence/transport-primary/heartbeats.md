@@ -153,3 +153,48 @@ ap-w2 worktree against the isolated lane database.
 Also absorbed: directive-bounded-universe-genus-repair-2026-12-27 — this lane's disputes
 finding precipitated the genus repair program; standing re-audit assignment (disputes
 post-repair, protected-party verification plane) registered for when the repair lands.
+
+## 2026-12-27T21:20Z — e2e cascade sweep: legal-cluster execution completed through collision, oracle-correction genus landed
+
+Execution report on the claimed legal-cluster slice (legal-signing x4 + legal-workflows x1),
+with collision disclosure per fleet doctrine:
+
+1. BYTE-CLASSIFICATION gold-standard reproduced at ap-w2 tip pre-repair: exactly the 5
+   censused failures, exact class-(a) texture — owner sign-in succeeds, page loads,
+   manage-plane forms never render (correct enforcement); legal-workflows fails exactly at
+   the evidence.read-gated csv export with the forbidden page. Security-reviewer's
+   pre-classification byte-confirmed in every particular. Zero class-(c): the retirement
+   hypothesis survives — no spec ever arranged through retired dormant-scope machinery.
+
+2. COLLISION: this lane constructed complete repairs independently validated 7/7 green
+   (shared counsel-signin helper, scan-425/426 registrations, owner read-plane preserving
+   per-step split). Mid-push, product-engineer's parallel sweep landed covering the same
+   cluster (38b9ef1b8, ccca2941c) plus lifecycle/phase12/auth-shell — despite this lane's
+   claim heartbeat predating those commits. Per collision doctrine the duplicate
+   construction was dropped entire; scan-id collisions (scan-425/426/431) abandoned with it.
+   Registration: the parallelization directive's "where divisible" texture produced
+   duplicate construction at high fleet velocity; earlier/more granular claim absorption
+   would have saved roughly one lane-hour.
+
+3. LIVE RESIDUAL LANDED — counsel-landing oracle-correction genus (d55b71f4f): the fleet's
+   re-personaed repairs pin /lease-agreements/ as the counsel landing, but
+   landingPathForAccess evaluates contractor.read BEFORE contracts.read and legal_counsel
+   (like compliance) holds contractor.read — empirical navigation byte-verified at
+   /contractors. Every re-personaed legal spec still failed at waitForURL. Corrected:
+   legal-signing x5 oracles, legal-workflows x1, phase12 x1 (same genus in the phase12
+   counsel probe). Validation at canonical tip bytes + corrections: legal-signing 4/4 +
+   legal-workflows 3/3 green in 1.5m, phase12 management-signing-session probe green.
+   Byte-classification of the oracle defect: class-(b) oracle re-pin — arrangement texture
+   was enumeration-coherent; the destination oracle was mis-pinned.
+
+4. Residual census note: auth-shell specs 334/426 coverage unclear in the landed monolith
+   split (fc0c34afb); lifecycle personas landed in 457c01b2e. The landing-oracle genus may
+   extend to any staff-persona re-personaing whose destination regex does not match the
+   role-aware landing computed from that persona's actual permission set — recommend the
+   validating lane genus-check every re-personaed sign-in oracle against
+   landingPathForAccess candidate ordering as a class.
+
+Harness note for e2e lanes on this machine: canonical port 3100 is occupied by a sibling
+lane's long-running server (atlas, since 11:19); reuseExistingServer silently binds to the
+FOREIGN database producing phantom invalid-credential failures. This lane runs collision-
+free on an untracked playwright.local.config.ts (port 3210) — never commit it.
