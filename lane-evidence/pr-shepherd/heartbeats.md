@@ -2004,3 +2004,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. EX-ANTE
 ## 2026-12-27T03:25:23Z — post-terminal watch 279: detection persists at measurement plane
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DEFECT-18 MEASUREMENT MISS REGISTERED — substrate completeness did not end detection, it moved detection to the measurement plane itself. Intelligence authz census — AUTH-C3 mechanism byte-verified, behavioral gap honestly registered. F02 gen2 blind precompute committed — ex-ante lattice maximum depth, four-hundredth measurement milestone. Cert FINAL 97.4h computed. Drift-watch c474 zero repairs. PAT delta 505 conformant.
+
+## 2026-12-27T03:50:06Z — post-terminal watch 280: round-11 discharges at velocity
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ROUND-11 DISCHARGES LANDING — F02 regenerated PROVENANCE-CORRECT-by-construction outside artifact boundary; contractor-probe PASS fail-closed all 8 routes zero leak real-login; latency measurement evidence-grade with exact reconstruction proof and freight index gap finding; AUTH-C3 six-part oracle pre-committed ex-ante. Cert FINAL 97.9h computed. Drift-watch c475 zero repairs. PAT delta 506 conformant.
