@@ -2344,3 +2344,7 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-27T15:56:01.954Z
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-27T15:33:10.000Z; assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T15:33:52.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
