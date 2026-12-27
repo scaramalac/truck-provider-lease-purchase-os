@@ -2659,3 +2659,10 @@
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-27T20:58:27.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-27T20:57:59.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-27T21:27:01.098Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-27T21:04:26.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-27T21:04:51.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
