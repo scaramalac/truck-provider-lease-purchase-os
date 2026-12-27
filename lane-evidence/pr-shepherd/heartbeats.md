@@ -2184,3 +2184,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. ENUMERA
 ## 2026-12-27T23:05:28Z — post-terminal watch 324: fourth impossibility, birth-not-repair framing
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. LEDGER TRIAD IMPOSSIBLE-BY-CONSTRUCTION — zero migration provisioning byte-verified: FOURTH IMPOSSIBILITY; W2 recontextualized FIRST-EVER PROVISIONING — birth-not-repair honest reframing. Reversal collision enumeration-completeness — EVERY permissioned principal structurally excluded, operability-fatal to totality. W5 wave-completion directive retro-adjudication requirement. Round-11 specimen atomic deployment 103ms reversibility verified 52x live. Cert FINAL 117.1h computed. Drift-watch c519 zero repairs. PAT delta 552 conformant.
+
+## 2026-12-27T23:29:18Z — post-terminal watch 325: fabricated-event genus eighth surface
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FABRICATED-EVENT GENUS BOTH POLARITIES — lease-agreements FAIL 16/23, bounded-universe EIGHTH surface incl metric fabrication: generative display plane — surfaces manufacturing events not reporting them. STEP-UP WIRING GAP genuine-path — surfaces redirect completionless. 0278 ESCALATION — FK-blocked, dead-vocabulary resurrection contradicts ratification honestly — repair attempts colliding with own constraints escalated not forced. W5-d adoption-time byte verification per new rule. Cert FINAL 117.5h computed. Drift-watch c520 zero repairs.
