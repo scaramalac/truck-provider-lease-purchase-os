@@ -1171,3 +1171,35 @@
 
 ## 2026-12-27T00:11:02.228Z
 - CRITICAL: `cto` entered dead (was idle), age 2h 3m, last activity 2026-12-26T22:07:38.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-27T01:14:29.086Z
+- RESOLVED: `alva` returned to active (was dead); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was dead); assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was dead); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was dead); assignment: unknown
+- RESOLVED: `arman` returned to active (was dead); assignment: unknown
+- RESOLVED: `arsen` returned to active (was dead); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `atlas` returned to active (was dead); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was dead); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was dead); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was dead); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was dead); assignment: unknown
+- RESOLVED: `compliance` returned to active (was dead); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was dead), age 24m, last activity 2026-12-27T00:50:14.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was dead); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was dead); assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was dead); assignment: unknown
+- RESOLVED: `gino` returned to active (was dead); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was dead); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was dead); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was dead); assignment: unknown
+- RESOLVED: `pat` returned to active (was dead); assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was dead); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was dead); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was dead); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was dead); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was dead); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was dead); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was dead), age 22m, last activity 2026-12-27T00:52:00.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was dead); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was dead); assignment: Independent wave verification; note stale heavy-green caveat
