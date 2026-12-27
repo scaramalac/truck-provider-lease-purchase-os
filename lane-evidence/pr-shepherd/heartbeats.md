@@ -2000,3 +2000,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. PR192 M
 ## 2026-12-27T03:00:26Z — post-terminal watch 278: oracle propagation to lane missions
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. EX-ANTE ORACLE PROPAGATED TO LANE MISSIONS — avatar signing-ceremony eight-pin oracle pre-committed blind with anti-laundering DB-binding; ordering-inversion doctrine now standing lane practice rather than incident response. PR192 four-lane closure byte-identity; ADJ-7 permutation invariance behaviorally confirmed non-vacuous. Cert FINAL 97.0h computed. Drift-watch c473 zero repairs. PAT delta 504 conformant.
+
+## 2026-12-27T03:25:23Z — post-terminal watch 279: detection persists at measurement plane
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. DEFECT-18 MEASUREMENT MISS REGISTERED — substrate completeness did not end detection, it moved detection to the measurement plane itself. Intelligence authz census — AUTH-C3 mechanism byte-verified, behavioral gap honestly registered. F02 gen2 blind precompute committed — ex-ante lattice maximum depth, four-hundredth measurement milestone. Cert FINAL 97.4h computed. Drift-watch c474 zero repairs. PAT delta 505 conformant.

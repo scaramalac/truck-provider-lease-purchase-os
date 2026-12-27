@@ -1295,3 +1295,9 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `security-reviewer` returned to active (was no-signal); assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T03:26:02.759Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-27T03:03:47.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-27T03:03:45.000Z; assignment: unknown
