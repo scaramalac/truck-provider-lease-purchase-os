@@ -2279,3 +2279,15 @@
 - WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-27T14:53:12.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-27T14:55:21.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-27T15:21:01.725Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-27T15:00:55.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-27T15:00:46.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-27T15:00:15.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-27T15:00:36.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `transport-primary` entered idle (was active), age 20m, last activity 2026-12-27T15:00:13.000Z; assignment: unknown
