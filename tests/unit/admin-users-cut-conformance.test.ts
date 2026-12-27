@@ -261,7 +261,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         organizationId,
         tag,
         label: "inviteadmin",
-        roleCode: "system_administrator",
+        roleCode: "executive_management",
       }),
     }));
     const idempotencyKey = `invite_${tag}_exact_key`;
@@ -404,7 +404,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         organizationId,
         tag,
         label: "resetadmin",
-        roleCode: "system_administrator",
+        roleCode: "executive_management",
       });
       return { targetUserId, ownerTargetId, denied, admin };
     });
@@ -544,13 +544,13 @@ describe("CUT-admin governed-function behavior conformance", () => {
         organizationId,
         tag,
         label: "roleadmin",
-        roleCode: "system_administrator",
+        roleCode: "company_owner",
       });
       const owner = await createActor(db, {
         organizationId,
         tag,
         label: "roleowner",
-        roleCode: "company_owner",
+        roleCode: "executive_management",
       });
       const secondOrganizationId = await createOrganization(
         db,
@@ -701,7 +701,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         organizationId,
         tag,
         label: "sessionadmin",
-        roleCode: "system_administrator",
+        roleCode: "executive_management",
       });
       await createAuthSession(db, { userId: targetUserId, organizationId });
       await createAuthSession(db, { userId: targetUserId, organizationId });
@@ -756,7 +756,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         organizationId,
         tag,
         label: "pageadmin",
-        roleCode: "system_administrator",
+        roleCode: "executive_management",
       }),
     );
 
