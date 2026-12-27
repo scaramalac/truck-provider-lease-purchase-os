@@ -1272,3 +1272,7 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T02:40:12.000Z; assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was dead); assignment: unknown
+
+## 2026-12-27T03:06:02.148Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
