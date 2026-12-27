@@ -1652,3 +1652,7 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T08:51:01.591Z
+- WARNING: `security-reviewer` entered idle (was active), age 29m, last activity 2026-12-27T08:21:10.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-27T08:29:41.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
