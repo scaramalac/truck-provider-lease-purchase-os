@@ -1,13 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-27T03:46:24.333Z)
+# SWARM BOT early warnings — current (2026-12-27T03:51:02.865Z)
 
 Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-27T03:25:09.000Z |
-| critical | cto | dead | 5h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
+| critical | cto | dead | 5h 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-27T03:28:14.000Z |
 
 ## Freeze-window warnings
 - **critical** dfefd94 landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(angel): F02 regeneration — provenance correct-by-construction outside artifact boundary, generation-2 floor semantics, canon-tip engine execution witness exact-match all three edges
