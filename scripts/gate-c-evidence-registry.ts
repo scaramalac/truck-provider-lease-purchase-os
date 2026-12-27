@@ -7951,6 +7951,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; security-reviewer spot-adjudication commissioned same-cycle",
     presence: "required",
   },
+  {
+    id: "scan-425",
+    file: "tests/e2e/auth-shell.spec.ts",
+    line: 435,
+    sqlSha256: "07a4c71dfee07e774e9f94e7eda5e5013beaac59324f925ab06f81c1c5d605c9",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["users"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-fixture-arrangement-access",
+    owner: "CTO registration-currency repair (e2e sweep duplicate-occurrence pin) 2026-12-27",
+    justification: "Second occurrence of the scan-139 arrangement insert introduced by the enumeration-coherent e2e sweep (reset-target fixture actor construction); registry matching is one-to-one per occurrence so the duplicated query text requires its own pin. Same genus as scan-139: statically pinned exact arrangement-plane insert on users inside the non-production migrationFixtureDb evidence lane, fixture-scoped synthetic actor rows only, no governance control-plane table.",
+    dataClassification: "fixture/bootstrap arrangement state",
+    removalCondition: "Remove when the duplicated arrangement is deduplicated behind a governed fixture helper or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; security-reviewer spot-adjudication commissioned same-cycle",
+    presence: "required",
+  },
 ];
 
 export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScanRegistry): void {
