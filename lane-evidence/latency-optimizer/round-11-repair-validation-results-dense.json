@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-12-27T05:26:37.057Z",
+  "before": {
+    "label": "before-seq-scan-154k",
+    "detail": {
+      "iterations": 200,
+      "minMs": 31.432,
+      "p50Ms": 40.122,
+      "p95Ms": 58.697,
+      "p99Ms": 85.593,
+      "maxMs": 95.206,
+      "meanMs": 42.699
+    },
+    "explainAnalyze": "Seq Scan on freight_transactions  (cost=0.00..161921.80 rows=453 width=132) (actual time=0.335..31.760 rows=454 loops=1)\n  Filter: ((settlement_statement_id = '6d59fdf9-2033-4fcb-950a-c22a92e1fe59'::uuid) AND (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND ((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id())))))\n  Rows Removed by Filter: 153546\n  Buffers: shared hit=4973\nPlanning Time: 0.209 ms\nExecution Time: 31.817 ms"
+  },
+  "indexBuildMs": 1824.7,
+  "after": {
+    "label": "after-candidate-index-154k",
+    "detail": {
+      "iterations": 200,
+      "minMs": 19.579,
+      "p50Ms": 32.879,
+      "p95Ms": 43.981,
+      "p99Ms": 58.636,
+      "maxMs": 77.52,
+      "meanMs": 33.153
+    },
+    "explainAnalyze": "Index Scan using freight_transactions_org_statement_latency_experiment_idx on freight_transactions  (cost=0.42..1238.71 rows=451 width=132) (actual time=0.669..31.304 rows=454 loops=1)\n  Index Cond: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (settlement_statement_id = '6d59fdf9-2033-4fcb-950a-c22a92e1fe59'::uuid))\n  Filter: ((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id()))))\n  Buffers: shared hit=926\nPlanning Time: 0.401 ms\nExecution Time: 31.409 ms"
+  },
+  "speedupP50": 1.2,
+  "methodology": "scratch-only experiment: candidate composite index (organization_id, settlement_statement_id) created in the isolated lane fixture; before/after measured identically at 154k rows, 200 samples each, contractor RLS lane. NOT a product change; no migration executed against any product chain."
+}
