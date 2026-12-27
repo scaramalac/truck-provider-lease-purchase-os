@@ -1352,3 +1352,26 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-27T03:39:40.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-27T03:40:20.000Z; assignment: V5 conformance review
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-27T03:39:56.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T04:06:03.252Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-27T03:45:19.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-27T03:43:14.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-27T03:42:50.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T03:43:23.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-27T03:44:09.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-27T04:11:26.759Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-27T03:51:25.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-27T03:48:04.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-27T03:50:01.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-27T03:46:10.000Z; assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
