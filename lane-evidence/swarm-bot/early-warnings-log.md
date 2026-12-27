@@ -1742,3 +1742,13 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T10:16:02.864Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-27T09:55:36.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `local-security-reviewer` entered idle (was active), age 22m, last activity 2026-12-27T09:53:06.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T09:52:43.000Z; assignment: Security review/verdict relay
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-27T09:54:29.000Z; assignment: Traceability union repair plus architecture current-state documentation
