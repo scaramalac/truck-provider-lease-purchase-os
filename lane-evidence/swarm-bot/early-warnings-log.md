@@ -1301,3 +1301,10 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-27T03:03:45.000Z; assignment: unknown
+
+## 2026-12-27T03:32:21.091Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-27T03:11:58.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-27T03:11:00.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-27T03:10:58.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
