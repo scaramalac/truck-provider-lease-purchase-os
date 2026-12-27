@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-27T21:36:04.686Z)
+# SWARM BOT early warnings — current (2026-12-27T21:41:01.411Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **6**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **6**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 23m | round-scabiosa | — | 2026-12-27T21:12:48.000Z |
-| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-27T21:14:35.000Z |
-| warning | code-health | idle | 23m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-27T21:12:18.000Z |
-| warning | data-analyst | idle | 23m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-27T21:12:10.000Z |
-| critical | noe | no-signal | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | never observed |
-| critical | pluto | no-signal | 10d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | never observed |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-27T21:14:28.000Z |
-| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T21:10:11.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-27T21:15:48.000Z |
+| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-27T21:20:28.000Z |
+| critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-27T21:19:15.000Z |
+| critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| info | product-engineer | idle | 24m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-27T21:16:05.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-27T21:20:07.000Z |
 
 ## Freeze-window warnings
 - **critical** ffbd53f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
