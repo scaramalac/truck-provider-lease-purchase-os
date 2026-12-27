@@ -2020,3 +2020,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FINDING
 ## 2026-12-27T05:04:11Z — post-terminal watch 283: FINDING-1 adjudicated binding
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FINDING-1 ADJUDICATED with repair design BINDING — independent corroboration atoms byte-confirmed, certification-plane re-read RESOLVED by temporal separation (pin predates ceremony 8 days — clean verification not contamination). Arrangement-laundering genus deepening. QA cycle-164 HISTORIC — F02 multi-edge execution cent-exact. Cert FINAL 99.2h computed. Drift-watch c478 zero repairs, adjudication absorbed. PAT delta 509 conformant.
+
+## 2026-12-27T05:29:42Z — post-terminal watch 284: cert 100h, FINDING-2 flattery direction
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CERT 100 HOURS CROSSED — four-plus days continuous certification witness. FINDING-1 repaired PR193 same-cycle. FINDING-2 ADJUDICATED — contractor-portal negative suppression byte-exact, signed/unsigned validator split binding: the FLATTERY DIRECTION recurring at the display plane — negative values suppressed in contractor-facing earnings, asymmetry-of-truth severity with self-doctrine tension honestly registered. Ex-ante oracle pre-committed. Drift-watch c479 zero repairs. PAT delta 510 conformant.
