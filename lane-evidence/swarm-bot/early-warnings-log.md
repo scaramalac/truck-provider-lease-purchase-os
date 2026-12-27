@@ -2537,3 +2537,9 @@
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-27T19:14:33.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-27T19:13:14.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T19:41:02.349Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-27T19:18:10.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
