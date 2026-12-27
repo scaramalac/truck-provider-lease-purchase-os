@@ -35,6 +35,10 @@ async function buildPermissionFixture(tag: string) {
       // neither post-canon — resolver truthfulness is unchanged, the personas were masked-era.
       authorizedUserId: await mkUser('authorized', 'accounting'),
       approverUserId: await mkUser('approver', 'financial_controller'),
+      // ancillary.consent.reconcile = compliance+company_owner only (ratified enumeration) — the
+      // external_reconciliation evidence chain is a compliance-plane function; accounting does not
+      // hold it post-canon, so evidence submissions require this dedicated coherent actor.
+      complianceUserId: await mkUser('compliance', 'compliance'),
       deniedUserId: await mkUser('denied', null)
     };
   });
@@ -104,7 +108,7 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
         await withDbContext({ actorType: lane, organizationId: fx.organizationId }, async (db) => {
           const probe = await db.query<{ v: boolean }>(
             `select public.evidence_submission_org_permission($1,$2,'ancillary.consent.reconcile') v`,
-            [fx.organizationId, fx.authorizedUserId]
+            [fx.organizationId, fx.complianceUserId]
           );
           expect(probe.rows[0]!.v).toBe(true);
           const deniedProbe = await db.query<{ v: boolean }>(
@@ -212,14 +216,18 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
         purpose: 'Synthetic subject artifact',
         contractorId,
         externalReference: `subject-${tag}`,
-        submittedBy: fx.authorizedUserId,
+        submittedBy: fx.complianceUserId,
         actorType: 'management'
       });
       if (subject.status !== 'created') throw new Error('subject evidence fixture failed');
       return { documentObjectId: doc.rows[0]!.id, subjectEvidenceId: subject.id };
     });
 
-    await withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.authorizedUserId }, async (db) => {
+    // the evidence chain executes under the compliance identity — controlled-evidence enforcement
+    // requires submittedBy == session user, and ancillary.consent.reconcile is the compliance-plane
+    // permission. batch attribution rows (prepared=accounting, approved=FC) are chain texture the
+    // evidence references point at, not the session actor.
+    await withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.complianceUserId }, async (db) => {
       await db.query(
         `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
          values($1,$2,'test',$3,'approved',$4,$5,true)`,
@@ -236,7 +244,7 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
         sourceSystem: 'synthetic_external_reconciliation',
         externalReference: `external-reconciliation-${tag}`,
         idempotencyKey: `recon-${tag}-${randomUUID()}`.slice(0, 128),
-        submittedBy: fx.authorizedUserId,
+        submittedBy: fx.complianceUserId,
         relatedEvidenceReferenceId: prepared.subjectEvidenceId,
         actorType: 'management'
       });
