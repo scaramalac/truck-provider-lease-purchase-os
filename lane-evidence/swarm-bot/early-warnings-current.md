@@ -1,14 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-27T09:41:01.871Z)
+# SWARM BOT early warnings — current (2026-12-27T09:46:01.749Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-27T09:24:22.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-27T09:19:47.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 35m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T09:06:00.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-27T09:20:09.000Z |
 
 ## Freeze-window warnings
 - **critical** 58e06db landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work

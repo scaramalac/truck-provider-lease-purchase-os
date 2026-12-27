@@ -1697,3 +1697,9 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-27T09:19:47.000Z; assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-27T09:20:09.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T09:46:01.749Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-27T09:24:22.000Z; assignment: CI-truth corroboration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
