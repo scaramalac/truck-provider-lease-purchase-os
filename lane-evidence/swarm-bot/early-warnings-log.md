@@ -1583,3 +1583,8 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T07:29:20.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-27T07:29:30.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-27T07:56:02.846Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
