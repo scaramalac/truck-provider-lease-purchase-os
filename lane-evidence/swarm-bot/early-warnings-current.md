@@ -1,13 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-27T11:11:02.533Z)
+# SWARM BOT early warnings — current (2026-12-27T11:16:02.455Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-27T10:50:54.000Z |
+| warning | alva | idle | 23m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-27T10:52:25.000Z |
+| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-27T10:55:28.000Z |
+| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-27T10:55:27.000Z |
+| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-27T10:55:51.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-27T10:53:10.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 26m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T10:45:02.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-27T10:55:27.000Z |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-27T10:54:22.000Z |
 
 ## Freeze-window warnings
 - **critical** 58e06db landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
