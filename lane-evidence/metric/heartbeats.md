@@ -566,3 +566,4 @@
 - 10:36Z quiet — R12-PE-5 ancillary rounding exactification directive (integer-exact conversion, exact-tie witness pins), tie divergence replicated 50/50, PR197 merge PASS. No metric routing. Lane idle-correct.
 - 11:00Z quiet — AP-W1 discharged triple-verified (16/16 cells byte-exact, 9 atoms oracle PASS), ancillary repair oracle pre-committed blind, action-plane map 34 write-path literals. No metric routing. Lane idle-correct.
 - 11:23Z quiet — PR197 merged, AP-W1 e2e failure escalated (correct-enforcement vs provisioning-gap triage), discharge criteria amended to require green e2e, launch-gate scope opened. No metric routing. Lane idle-correct.
+- 11:47Z quiet — certification re-read axis-1 verdict: zero grade-(c), certification survives as measurement artifact; 75% masked at pin quantified; third seed-masking genus class found (performance plane). No metric routing. Lane idle-correct.
