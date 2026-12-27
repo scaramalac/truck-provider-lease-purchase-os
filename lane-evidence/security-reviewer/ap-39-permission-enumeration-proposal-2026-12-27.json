@@ -1,0 +1,428 @@
+{
+  "canon_pin": "99c687976839e1e9ac053260f11780be019f39d0",
+  "status": "security-reviewer proposed enumeration input; requires CTO family-by-family ratification before implementation",
+  "role_order": [
+    "company_owner",
+    "executive_management",
+    "financial_controller",
+    "accounting",
+    "compliance",
+    "legal_counsel",
+    "dispatcher",
+    "maintenance_personnel",
+    "equipment_management",
+    "independent_auditor",
+    "system_administrator",
+    "contractor"
+  ],
+  "role_canonization_dependencies": {
+    "maintenance_personnel": "seed-only role in current migrations; equipment.read grant requires explicit role-row canonization",
+    "system_administrator": "seed-only role in current migrations; integrations.manage/launch_gate.read/users.manage grants require explicit role-row canonization"
+  },
+  "entries": [
+    {
+      "permission": "audit.read_scoped",
+      "wave": "AP-W2",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "accounting",
+        "compliance",
+        "independent_auditor",
+        "legal_counsel"
+      ],
+      "security_rationale": "audit integrity-plane read; aligned at minimum with the seven export roles because export implies read"
+    },
+    {
+      "permission": "contractor.financial_sensitive.read",
+      "wave": "AP-W2",
+      "roles": [
+        "company_owner",
+        "financial_controller"
+      ],
+      "security_rationale": "privacy-sensitive contractor financial detail; narrower than operational contractor read"
+    },
+    {
+      "permission": "contractor.onboarding.manage",
+      "wave": "AP-W2",
+      "roles": [
+        "compliance"
+      ],
+      "security_rationale": "contractor lifecycle control is compliance operational function"
+    },
+    {
+      "permission": "contractor.read",
+      "wave": "AP-W2",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "accounting",
+        "compliance",
+        "dispatcher",
+        "equipment_management",
+        "independent_auditor",
+        "contractor"
+      ],
+      "security_rationale": "operational/oversight contractor visibility; contractor grant is dual-use self-read and depends on self-scoping/RLS"
+    },
+    {
+      "permission": "contracts.business_approve",
+      "wave": "AP-W1",
+      "roles": [
+        "company_owner",
+        "executive_management"
+      ],
+      "security_rationale": "business key of two-key contract approval; never combined with counsel key in the same role"
+    },
+    {
+      "permission": "contracts.counsel_approve",
+      "wave": "AP-W1",
+      "roles": [
+        "legal_counsel"
+      ],
+      "security_rationale": "legal counsel exclusive constitutive key"
+    },
+    {
+      "permission": "contracts.draft",
+      "wave": "AP-W1",
+      "roles": [
+        "legal_counsel"
+      ],
+      "security_rationale": "legal instrument drafting is counsel function"
+    },
+    {
+      "permission": "contracts.generate",
+      "wave": "AP-W1",
+      "roles": [
+        "legal_counsel"
+      ],
+      "security_rationale": "legal instrument generation is counsel-controlled; business approval remains separate"
+    },
+    {
+      "permission": "contracts.read",
+      "wave": "AP-W1",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "legal_counsel",
+        "independent_auditor"
+      ],
+      "security_rationale": "contract visibility for business principals, counsel, and read-only assurance"
+    },
+    {
+      "permission": "dashboard.executive.read",
+      "wave": "AP-W4",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "independent_auditor"
+      ],
+      "security_rationale": "executive aggregate visibility; matches prior census seed-intent roles"
+    },
+    {
+      "permission": "decisions.legal_resolve",
+      "wave": "AP-W3",
+      "roles": [
+        "legal_counsel"
+      ],
+      "security_rationale": "legal determinations resolve only through counsel"
+    },
+    {
+      "permission": "decisions.manage",
+      "wave": "AP-W3",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "compliance"
+      ],
+      "security_rationale": "management decision administration; no legal resolution authority"
+    },
+    {
+      "permission": "dispute.read",
+      "wave": "AP-W2",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "compliance",
+        "independent_auditor"
+      ],
+      "security_rationale": "protected-party dispute visibility with neutrality/oversight texture"
+    },
+    {
+      "permission": "documents.download",
+      "wave": "AP-W2",
+      "roles": [
+        "company_owner",
+        "legal_counsel",
+        "independent_auditor",
+        "contractor"
+      ],
+      "security_rationale": "download/exfiltration-adjacent; owner/counsel/auditor plus contractor self-access only"
+    },
+    {
+      "permission": "documents.read",
+      "wave": "AP-W2",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "accounting",
+        "compliance",
+        "legal_counsel",
+        "equipment_management",
+        "independent_auditor",
+        "contractor"
+      ],
+      "security_rationale": "broad business/legal record visibility; contractor grant is dual-use self-read"
+    },
+    {
+      "permission": "equipment.read",
+      "wave": "AP-W4",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "compliance",
+        "dispatcher",
+        "maintenance_personnel",
+        "equipment_management",
+        "independent_auditor"
+      ],
+      "security_rationale": "operational asset visibility; includes maintenance_personnel only if role canonization is ratified"
+    },
+    {
+      "permission": "escrow.approve_disbursement",
+      "wave": "AP-W1",
+      "roles": [
+        "financial_controller"
+      ],
+      "security_rationale": "money-movement approval; single financial-control role, step-up bound"
+    },
+    {
+      "permission": "escrow.post_draft",
+      "wave": "AP-W1",
+      "roles": [
+        "accounting"
+      ],
+      "security_rationale": "drafting/posting preparation separated from disbursement approval"
+    },
+    {
+      "permission": "escrow.read",
+      "wave": "AP-W1",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "accounting",
+        "independent_auditor",
+        "contractor"
+      ],
+      "security_rationale": "reserve visibility; contractor grant is dual-use self-read"
+    },
+    {
+      "permission": "escrow.reconcile",
+      "wave": "AP-W1",
+      "roles": [
+        "financial_controller"
+      ],
+      "security_rationale": "reserve reconciliation is controller function"
+    },
+    {
+      "permission": "escrow.verify_interest",
+      "wave": "AP-W1",
+      "roles": [
+        "financial_controller"
+      ],
+      "security_rationale": "interest verification is controller function"
+    },
+    {
+      "permission": "governance.read",
+      "wave": "AP-W3",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "compliance",
+        "legal_counsel",
+        "independent_auditor"
+      ],
+      "security_rationale": "governance visibility for oversight/legal/assurance roles"
+    },
+    {
+      "permission": "integrations.manage",
+      "wave": "AP-W3",
+      "roles": [
+        "executive_management",
+        "system_administrator"
+      ],
+      "security_rationale": "external data-flow control; system_administrator inclusion requires explicit role canonization"
+    },
+    {
+      "permission": "launch_gate.read",
+      "wave": "AP-W4",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "accounting",
+        "compliance",
+        "legal_counsel",
+        "equipment_management",
+        "independent_auditor",
+        "system_administrator"
+      ],
+      "security_rationale": "low-sensitivity launch readiness visibility; system_administrator inclusion requires role canonization"
+    },
+    {
+      "permission": "legal.evidence.read",
+      "wave": "AP-W2",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "compliance",
+        "legal_counsel",
+        "independent_auditor"
+      ],
+      "security_rationale": "legal evidence visibility for compliance/counsel/assurance/oversight"
+    },
+    {
+      "permission": "legal.signature.manage",
+      "wave": "AP-W2",
+      "roles": [
+        "compliance",
+        "legal_counsel"
+      ],
+      "security_rationale": "signature ceremony operational control restricted to compliance/counsel"
+    },
+    {
+      "permission": "legal.workflow.manage",
+      "wave": "AP-W2",
+      "roles": [
+        "compliance",
+        "legal_counsel"
+      ],
+      "security_rationale": "legal workflow operation restricted to compliance/counsel"
+    },
+    {
+      "permission": "legal.workflow.read",
+      "wave": "AP-W2",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "compliance",
+        "legal_counsel",
+        "independent_auditor"
+      ],
+      "security_rationale": "legal workflow visibility"
+    },
+    {
+      "permission": "operations.kpi.read",
+      "wave": "AP-W4",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "independent_auditor"
+      ],
+      "security_rationale": "executive KPI visibility plus read-only assurance"
+    },
+    {
+      "permission": "purchase.read",
+      "wave": "AP-W2",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "accounting",
+        "equipment_management",
+        "independent_auditor",
+        "contractor"
+      ],
+      "security_rationale": "lease-purchase visibility; contractor grant is dual-use self-read"
+    },
+    {
+      "permission": "reports.export_scoped",
+      "wave": "already adjudicated",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "accounting",
+        "compliance",
+        "independent_auditor",
+        "legal_counsel"
+      ],
+      "security_rationale": "binding CTO seven-role enumeration from PR196/0263; included for complete 39-permission closure matrix"
+    },
+    {
+      "permission": "settlement.approve",
+      "wave": "AP-W1",
+      "roles": [
+        "financial_controller"
+      ],
+      "security_rationale": "settlement approval isolated from draft/import/post; step-up bound"
+    },
+    {
+      "permission": "settlement.correct",
+      "wave": "AP-W1",
+      "roles": [
+        "financial_controller"
+      ],
+      "security_rationale": "correction authority isolated from posting preparation"
+    },
+    {
+      "permission": "settlement.draft",
+      "wave": "AP-W1",
+      "roles": [
+        "accounting"
+      ],
+      "security_rationale": "draft preparation separated from approval"
+    },
+    {
+      "permission": "settlement.import",
+      "wave": "AP-W1",
+      "roles": [
+        "accounting"
+      ],
+      "security_rationale": "source import separated from approval"
+    },
+    {
+      "permission": "settlement.post",
+      "wave": "AP-W1",
+      "roles": [
+        "accounting"
+      ],
+      "security_rationale": "posting may be performed by preparer role only after independent approval gate"
+    },
+    {
+      "permission": "settlement.read",
+      "wave": "AP-W1",
+      "roles": [
+        "company_owner",
+        "executive_management",
+        "financial_controller",
+        "accounting",
+        "independent_auditor",
+        "contractor"
+      ],
+      "security_rationale": "settlement visibility; contractor grant is dual-use self-read"
+    },
+    {
+      "permission": "users.assign_privileged",
+      "wave": "AP-W2",
+      "roles": [
+        "executive_management"
+      ],
+      "security_rationale": "meta-privilege assignment; CTO-adopted narrowest single-role enumeration"
+    },
+    {
+      "permission": "users.manage",
+      "wave": "AP-W2",
+      "roles": [
+        "executive_management",
+        "system_administrator"
+      ],
+      "security_rationale": "ordinary user lifecycle; system_administrator inclusion requires role canonization, executive overlap is required under current single-session permission checks"
+    }
+  ]
+}
