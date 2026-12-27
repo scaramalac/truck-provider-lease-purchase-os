@@ -2438,3 +2438,11 @@
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-27T17:05:06.000Z; assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T17:31:02.680Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-27T17:07:13.000Z; assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-27T17:07:54.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
