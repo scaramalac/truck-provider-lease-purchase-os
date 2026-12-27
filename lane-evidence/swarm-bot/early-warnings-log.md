@@ -1683,3 +1683,7 @@
 - WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-27T09:02:30.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-27T09:31:01.638Z
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-27T09:09:50.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
