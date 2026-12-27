@@ -2560,3 +2560,10 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T19:36:03.000Z; assignment: unknown
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T19:35:20.000Z; assignment: unknown
+
+## 2026-12-27T20:01:02.233Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-27T19:40:16.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-27T19:39:11.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-27T19:38:32.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
