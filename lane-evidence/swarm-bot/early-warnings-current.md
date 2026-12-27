@@ -1,15 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-27T11:51:01.366Z)
+# SWARM BOT early warnings — current (2026-12-27T11:56:01.397Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-27T11:30:40.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-27T11:30:55.000Z |
-| warning | cto | idle | 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T11:23:40.000Z |
+| warning | cto | idle | 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T11:23:40.000Z |
+| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-27T11:34:33.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
+| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-27T11:34:30.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-27T11:30:29.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-27T11:35:24.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-27T11:33:52.000Z |
+| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-27T11:33:13.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-27T11:34:13.000Z |
 
 ## Freeze-window warnings
 - **critical** 54edf54 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #197 from scaramalac/devin/r12-pe4-enforcement-errors
