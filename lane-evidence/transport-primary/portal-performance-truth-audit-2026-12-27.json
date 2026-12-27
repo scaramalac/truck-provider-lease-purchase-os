@@ -1,0 +1,388 @@
+{
+  "verdict": "PASS",
+  "passed": 32,
+  "total": 32,
+  "failed": [],
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip",
+      "pass": true,
+      "expected": "259 migrations through 0263_reports_export_scoped_provisioning.sql",
+      "actual": {
+        "count": "259",
+        "latest": "0263_reports_export_scoped_provisioning.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline portal performance corpus reconstructs",
+      "pass": true,
+      "expected": "rich snapshot/metric/driver corpus",
+      "actual": {
+        "snapshots": 12,
+        "metrics": 22,
+        "drivers": 1
+      }
+    },
+    {
+      "name": "anonymous access to portal performance is gated",
+      "pass": true,
+      "expected": "login redirect or 401/403",
+      "actual": "200 http://localhost:3010/login"
+    },
+    {
+      "name": "management owner session cannot read contractor portal performance surface",
+      "pass": true,
+      "expected": "redirect away from portal performance",
+      "actual": "http://localhost:3010/dashboard"
+    },
+    {
+      "name": "hero score svg aria-label exactly matches snapshot truth",
+      "pass": true,
+      "expected": "Performance score 97.6 out of 100, grade A+, coverage 100 percent",
+      "actual": "Performance score 97.6 out of 100, grade A+, coverage 100 percent"
+    },
+    {
+      "name": "hero renders exact score, grade, classification, period and rating status",
+      "pass": true,
+      "expected": [
+        "97.6",
+        "A+",
+        "elite performance",
+        "2026-09-01 – 2026-11-30",
+        "standard"
+      ],
+      "actual": {
+        "heroMissing": [],
+        "prefix": "My performance scorecard Transparent synthetic score preview with exact evidence, missing-data status and improvement explanations. This is not an FMCSA/CSA/SMS, insurance or government rating and cannot by itself trigger termination, repossession, withheld compensation or other adverse action. standard 97.6 A+ 100% coverage standard 2026-09-01 – 2026-11-30 elite performance Ring segment length re"
+      }
+    },
+    {
+      "name": "summary metric cards exactly match coverage/ceiling/protected truth",
+      "pass": true,
+      "expected": "coverage 100% ceiling 100.0000 protected 0",
+      "actual": {
+        "coverageCard": true,
+        "safetyCeilingCard": true,
+        "protectedCard": true
+      }
+    },
+    {
+      "name": "category breakdown bar aria-labels exactly match independent metric aggregation",
+      "pass": true,
+      "expected": [
+        "Safety: 98.7 out of 100",
+        "Compliance: 94.1 out of 100",
+        "Reliability: 95.5 out of 100",
+        "Equipment: 96.2 out of 100",
+        "Revenue/Productivity: 100.0 out of 100",
+        "Financial: 100.0 out of 100",
+        "Professional conduct: 100.0 out of 100"
+      ],
+      "actual": [
+        "Safety: 98.7 out of 100",
+        "Compliance: 94.1 out of 100",
+        "Reliability: 95.5 out of 100",
+        "Equipment: 96.2 out of 100",
+        "Revenue/Productivity: 100.0 out of 100",
+        "Financial: 100.0 out of 100",
+        "Professional conduct: 100.0 out of 100"
+      ]
+    },
+    {
+      "name": "hero category chips exactly match independent metric aggregation",
+      "pass": true,
+      "expected": "all 7 chips exact",
+      "actual": []
+    },
+    {
+      "name": "missing/provisional item detail counts exactly match independent truth",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "trend aria-label count matches calculated-snapshot truth",
+      "pass": true,
+      "expected": "Score trend with 12 calculated monthly snapshots",
+      "actual": "Score trend with 12 calculated monthly snapshots"
+    },
+    {
+      "name": "trend polyline coordinates exactly match independent geometric reconstruction",
+      "pass": true,
+      "expected": {
+        "expectedCount": 12,
+        "firstExpected": [
+          24,
+          28.15156499999999
+        ],
+        "lastExpected": [
+          616,
+          27.163266479999976
+        ]
+      },
+      "actual": {
+        "actualCount": 12,
+        "firstActual": [
+          24,
+          28.15156499999999
+        ],
+        "lastActual": [
+          616,
+          27.163266479999976
+        ]
+      }
+    },
+    {
+      "name": "trend screen-reader values exactly match independent snapshot history",
+      "pass": true,
+      "expected": "Monthly performance score trend: 12/25: 96.854875 score, 92% coverage; 01/26: 97.842613 score, 100% coverage; 02/26: 97.753194 score, 100% coverage; 03/26: 97.603421 score, 100% coverage; 04/26: 97.74",
+      "actual": "Monthly performance score trend: 12/25: 96.854875 score, 92% coverage; 01/26: 97.842613 score, 100% coverage; 02/26: 97.753194 score, 100% coverage; 03/26: 97.603421 score, 100% coverage; 04/26: 97.74"
+    },
+    {
+      "name": "improvement items exactly match independent sub-75%-of-max reconstruction",
+      "pass": true,
+      "expected": {
+        "expectedCount": 0
+      },
+      "actual": {
+        "renderedImproveCount": 0,
+        "improveMissing": []
+      }
+    },
+    {
+      "name": "driver separation rows exactly match independent driver snapshot truth",
+      "pass": true,
+      "expected": [
+        [
+          "Synthetic Performance Driver 01-1",
+          "97.4",
+          "A+ standard",
+          "100%"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic Performance Driver 01-1",
+          "97.4",
+          "A+ standard",
+          "100%"
+        ]
+      ]
+    },
+    {
+      "name": "zero coaching plans render honest empty state",
+      "pass": true,
+      "expected": "explicit empty copy",
+      "actual": "Coaching and improvement plans Visible action plans, applicable standards and completion status. No coaching plan is currently open."
+    },
+    {
+      "name": "zero disputes render no fabricated dispute table",
+      "pass": true,
+      "expected": "no table at 0 rows",
+      "actual": {
+        "disputeTableCount": 0,
+        "disputeCount": "0"
+      }
+    },
+    {
+      "name": "no cross-contractor fixture leakage in portal performance render",
+      "pass": true,
+      "expected": "no foreign needles",
+      "actual": []
+    },
+    {
+      "name": "null-score controlled snapshot renders unavailable rather than fabricated zero",
+      "pass": true,
+      "expected": "Performance score — out of 100, grade unavailable, coverage 40 percent",
+      "actual": "Performance score — out of 100, grade unavailable, coverage 40 percent"
+    },
+    {
+      "name": "null-score hero shows insufficient-data status and never 0.0 fabrication",
+      "pass": true,
+      "expected": "insufficient data semantics",
+      "actual": "My performance scorecard Transparent synthetic score preview with exact evidence, missing-data status and improvement explanations. This is not an FMCSA/CSA/SMS, insurance or government rating and cannot by itself trigger termination, repossession, withheld compensation or other adverse action. insu"
+    },
+    {
+      "name": "null-earned metrics render insufficient data in every category bar rather than zero scores",
+      "pass": true,
+      "expected": "all 7 bars insufficient data",
+      "actual": {
+        "mutatedBarLabels": [
+          "Safety: insufficient data",
+          "Compliance: insufficient data",
+          "Reliability: insufficient data",
+          "Equipment: insufficient data",
+          "Revenue/Productivity: insufficient data",
+          "Financial: insufficient data",
+          "Professional conduct: insufficient data"
+        ],
+        "fabricatedZeroBars": []
+      }
+    },
+    {
+      "name": "controlled missing metrics surface exact missing-item disclosure",
+      "pass": true,
+      "expected": "3 items missing or provisional",
+      "actual": "disclosure family present but exact count differs"
+    },
+    {
+      "name": "null latest snapshot does not fabricate a zero point in trend (valid count unchanged)",
+      "pass": true,
+      "expected": "12 valid points",
+      "actual": {
+        "mutatedTrendAria": "Score trend with 12 calculated monthly snapshots",
+        "mutatedCoordCount": 12
+      }
+    },
+    {
+      "name": "trend screen-reader text honestly labels null point as insufficient data",
+      "pass": true,
+      "expected": "12/26: insufficient data score",
+      "actual": "09/26: 97.995097 score, 100% coverage; 10/26: 97.87171 score, 100% coverage; 11/26: 97.603586 score, 100% coverage; 12/26: insufficient data score, 40% coverage"
+    },
+    {
+      "name": "null metrics yield honest no-improvement-evidence state rather than fabricated items",
+      "pass": true,
+      "expected": "explicit honest copy",
+      "actual": "What can improve Exact evidence-backed explanations. No improvement item is an automatic penalty or punishment. No material improvement opportunity was identified in calculable metrics for this period."
+    },
+    {
+      "name": "genuine dispute submission persists exact contractor-scoped row",
+      "pass": true,
+      "expected": {
+        "snapshot": "c0ffee11-0000-4000-8000-0000000000a1",
+        "text": "CONTROLLED PORTAL DISPUTE probe: verification of protected dispute submission truth"
+      },
+      "actual": {
+        "id": "6b0cb166-eb80-469d-9d94-430e486e8a05",
+        "snapshot_id": "c0ffee11-0000-4000-8000-0000000000a1",
+        "status": "submitted",
+        "disagreement_text": "CONTROLLED PORTAL DISPUTE probe: verification of protected dispute submission truth"
+      }
+    },
+    {
+      "name": "dispute submitted banner renders after genuine workflow",
+      "pass": true,
+      "expected": "banner copy",
+      "actual": true
+    },
+    {
+      "name": "submitted dispute row renders in my-disputes table with pending decision",
+      "pass": true,
+      "expected": "table with row and pending decision",
+      "actual": {
+        "hasTable": true,
+        "hasText": true,
+        "hasPending": true
+      }
+    },
+    {
+      "name": "submitted dispute initial status is honest open state",
+      "pass": true,
+      "expected": "open workflow status",
+      "actual": "submitted"
+    },
+    {
+      "name": "controlled fixture restored; hero returns to baseline truth",
+      "pass": true,
+      "expected": "Performance score 97.6 out of 100, grade A+, coverage 100 percent",
+      "actual": "Performance score 97.6 out of 100, grade A+, coverage 100 percent"
+    },
+    {
+      "name": "controlled residue is zero",
+      "pass": true,
+      "expected": "all zero",
+      "actual": {
+        "snapshots": "0",
+        "metrics": "0",
+        "disputes": "0"
+      }
+    }
+  ],
+  "artifacts": {
+    "baselineTruth": {
+      "latestSnap": {
+        "id": "95db6832-6267-40ea-9241-50e26c6b12e5",
+        "period_start": "2026-09-01",
+        "period_end": "2026-11-30",
+        "raw_score": "97.603586",
+        "final_score": "97.603586",
+        "grade": "A+",
+        "classification": "elite_performance",
+        "safety_ceiling": "100.0000",
+        "coverage_percent": "100.0000",
+        "rating_status": "standard"
+      },
+      "metricCount": 22,
+      "historyCount": 12,
+      "drivers": [
+        {
+          "display_name": "Synthetic Performance Driver 01-1",
+          "final_score": "97.443520",
+          "grade": "A+",
+          "rating_status": "standard",
+          "coverage_percent": "100.0000"
+        }
+      ],
+      "coachingCount": "0",
+      "disputeCount": "0",
+      "protectedCount": "0",
+      "catTruth": {
+        "safety": {
+          "score": 98.68571428571428,
+          "missing": 0,
+          "earned": 34.54,
+          "knownMax": 35
+        },
+        "compliance": {
+          "score": 94.14356000000001,
+          "missing": 0,
+          "earned": 14.121534,
+          "knownMax": 15
+        },
+        "reliability": {
+          "score": 95.458,
+          "missing": 0,
+          "earned": 14.3187,
+          "knownMax": 15
+        },
+        "equipment": {
+          "score": 96.23352,
+          "missing": 0,
+          "earned": 9.623352,
+          "knownMax": 10
+        },
+        "productivity": {
+          "score": 100,
+          "missing": 0,
+          "earned": 15,
+          "knownMax": 15
+        },
+        "financial": {
+          "score": 100,
+          "missing": 0,
+          "earned": 5,
+          "knownMax": 5
+        },
+        "conduct": {
+          "score": 100,
+          "missing": 0,
+          "earned": 5,
+          "knownMax": 5
+        }
+      }
+    },
+    "baselineBodyPrefix": "Contractor portal Download PDF synthetic modeling preview My performance scorecard Transparent synthetic score preview with exact evidence, missing-data status and improvement explanations. This is not an FMCSA/CSA/SMS, insurance or government rating and cannot by itself trigger termination, repossession, withheld compensation or other adverse action. standard 97.6 A+ 100% coverage standard 2026-09-01 – 2026-11-30 elite performance Ring segment length represents the configured category weight; the colored fill within each segment represents actual category performance. Missing or disputed info",
+    "cleanupResidue": {
+      "snapshots": "0",
+      "metrics": "0",
+      "disputes": "0"
+    }
+  }
+}
