@@ -1,17 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-27T02:26:09.222Z)
+# SWARM BOT early warnings — current (2026-12-27T02:31:01.777Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 4h 18m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-27T02:09:54.000Z |
+| critical | cto | dead | 4h 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-26T22:07:38.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-27T02:11:00.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 2d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 | critical | security-reviewer | no-signal | 9d | cloud/evidence-only | Security review/verdict relay | never observed |
 | critical | transport-primary | dead | 2d | cloud/evidence-only | — | 2026-12-24T16:18:00.000Z |
 
 ## Freeze-window warnings
-- **critical** 0af3098 landed on a frozen product surface after HARD FREEZE with no exemption channel: round-11 census: direction-discriminating pins for plurality-schema regimes 3 and 4 (#192)
+- **critical** 306e18f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** 2fd28dc landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #191 from scaramalac/software-factory/floor-semantics-doc-closure
 - **critical** b120df6 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
 - **critical** dd62a0c landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon

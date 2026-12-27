@@ -1229,3 +1229,7 @@
 ## 2026-12-27T02:26:09.222Z
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-27T02:31:01.777Z
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-27T02:09:54.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-27T02:11:00.000Z; assignment: Index-gap and CI runtime analysis, design first
