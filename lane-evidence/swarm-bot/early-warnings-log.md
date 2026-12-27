@@ -2567,3 +2567,10 @@
 - RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-27T19:38:32.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-27T20:06:34.011Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-27T19:44:49.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-27T19:42:13.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
