@@ -198,3 +198,24 @@ Harness note for e2e lanes on this machine: canonical port 3100 is occupied by a
 lane's long-running server (atlas, since 11:19); reuseExistingServer silently binds to the
 FOREIGN database producing phantom invalid-credential failures. This lane runs collision-
 free on an untracked playwright.local.config.ts (port 3210) — never commit it.
+
+## 2026-12-27T21:35Z — e2e round-3 residual slice CLAIMED: settlement-escrow:157 + auth-shell:134/368
+
+Per cto evidence-note-e2e-round2-residual-preclassification (validate 52171532890, 13→4),
+claiming three of the four residuals with per-test granularity:
+
+- settlement-escrow:157 — pre-classified class-(a): arrangement still prepares+posts with
+  one actor; repair composes the third distinct actor the test name itself promises
+  ("three-person separation"). The correct-enforcement SoD refusal is a positive
+  enforcement witness, not a defect.
+- auth-shell:134 + auth-shell:368 — sub-genus-B flow stalls: surfaces reached without
+  /forbidden, actionable elements never appear. Byte-classify the exact unsatisfied
+  consent/step-up/evidence arrangement state per test before repair.
+
+lifecycle:70 deliberately UNCLAIMED — requires byte-classification-first with the A3
+owner-enumeration widening-clause question reported before repair; product-engineer
+designed the split personas and holds the arrangement context for that adjudication-
+sensitive classification. If PE does not claim it within the cycle, will pick it up next.
+
+Round-2 attribution-truthfulness adjudication absorbed (T1-T4) — nontransport product-plane
+texture, no sweep-impact beyond the SoD positive-witness registration already noted.
