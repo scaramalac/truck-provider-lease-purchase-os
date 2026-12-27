@@ -1233,3 +1233,9 @@
 ## 2026-12-27T02:31:01.777Z
 - WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-27T02:09:54.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-27T02:11:00.000Z; assignment: Index-gap and CI runtime analysis, design first
+
+## 2026-12-27T02:36:18.264Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-27T02:15:10.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-27T02:12:07.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
