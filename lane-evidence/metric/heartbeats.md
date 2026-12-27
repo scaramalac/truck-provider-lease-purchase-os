@@ -568,3 +568,4 @@
 - 11:23Z quiet — PR197 merged, AP-W1 e2e failure escalated (correct-enforcement vs provisioning-gap triage), discharge criteria amended to require green e2e, launch-gate scope opened. No metric routing. Lane idle-correct.
 - 11:47Z quiet — certification re-read axis-1 verdict: zero grade-(c), certification survives as measurement artifact; 75% masked at pin quantified; third seed-masking genus class found (performance plane). No metric routing. Lane idle-correct.
 - 12:10Z quiet — DP program adjudicated (four class dispositions, program-health metric, launch-gate line item), read-plane census 17 origination-blocked/5 pipeline-beta, latency hoisted-policy capstone. No metric routing. Lane idle-correct.
+- 12:33Z quiet — H2 escalation: escrow interest non-operable by any single principal (genuine two-person enforcement byte-exact), preparer-approver gap discovered, shepherd watch 300 milestone. No metric routing. Lane idle-correct.
