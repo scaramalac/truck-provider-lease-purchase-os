@@ -2421,3 +2421,7 @@
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-27T16:50:37.000Z; assignment: CI-truth corroboration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-27T17:16:02.037Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-27T16:53:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
