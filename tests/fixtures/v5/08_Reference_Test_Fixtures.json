@@ -34,7 +34,7 @@
     {
       "id": "V5-F02",
       "domain": "lp-regression",
-      "description": "LP regression deduction floor \u2014 synthetic multi-edge verification: exact-boundary (gross exactly equals deductions \u2014 sharpest edge: implementations erroring on exact-zero-net fail here while passing exceeding cases), exceeding (floor presence), zero-gross (degenerate). Net floors at zero, never negative",
+      "description": "LP regression protected-floor deferral -- synthetic multi-edge verification under generation-2 floor doctrine: exact-boundary (deferrable deductions exactly consume cash down to the protected floor with zero deferral -- sharpest edge: implementations using strict rather than non-strict inequality at the floor boundary fail here while passing exceeding cases), exceeding (deductions exceed collectible capacity above the floor -- the excess becomes documented deferral/carryforward lineage, never vanishes), zero-gross (degenerate: floor doctrine inapplicable, negative net is a valid requires-review outcome). Net floors at the protected floor when the floor applies; floor protection never applies without accepted revenue-producing work and positive documented linehaul gross",
       "inputs": {
         "compensationModel": "lease_purchase_owner_operator_percentage",
         "scenarios": [
@@ -46,16 +46,16 @@
             "percentageBasisPoints": 7000,
             "deductions": [
               {
-                "kind": "truck_payment",
-                "amountCents": 68500
-              },
-              {
-                "kind": "escrow_contribution",
-                "amountCents": 15000
+                "kind": "fuel_administration",
+                "amountCents": 40000
               },
               {
                 "kind": "insurance",
                 "amountCents": 42500
+              },
+              {
+                "kind": "ifta_administration",
+                "amountCents": 25500
               }
             ],
             "loadedMiles": 640,
@@ -69,16 +69,16 @@
             "percentageBasisPoints": 7000,
             "deductions": [
               {
-                "kind": "truck_payment",
-                "amountCents": 68500
-              },
-              {
-                "kind": "escrow_contribution",
-                "amountCents": 15000
+                "kind": "fuel_administration",
+                "amountCents": 60000
               },
               {
                 "kind": "insurance",
-                "amountCents": 45000
+                "amountCents": 42500
+              },
+              {
+                "kind": "ifta_administration",
+                "amountCents": 28000
               }
             ],
             "loadedMiles": 640,
@@ -92,8 +92,8 @@
             "percentageBasisPoints": 7000,
             "deductions": [
               {
-                "kind": "truck_payment",
-                "amountCents": 68500
+                "kind": "fuel_administration",
+                "amountCents": 10000
               }
             ],
             "loadedMiles": 0,
@@ -106,20 +106,111 @@
           {
             "edge": "exact_boundary",
             "grossPercentageCents": 126000,
-            "totalDeductionsCents": 126000,
-            "netSettlementCents": 0
+            "protectedFloorApplies": true,
+            "protectedFloorCents": 18000,
+            "totalDeductionsClaimedCents": 108000,
+            "totalDeductionsCollectedCents": 108000,
+            "totalDeductionsDeferredCents": 0,
+            "totalDeductionsSkippedCents": 0,
+            "deferralLineage": [],
+            "netSettlementCents": 18000,
+            "negativeSettlement": false
           },
           {
             "edge": "exceeding",
             "grossPercentageCents": 126000,
-            "totalDeductionsCents": 128500,
-            "netSettlementCents": 0
+            "protectedFloorApplies": true,
+            "protectedFloorCents": 18000,
+            "totalDeductionsClaimedCents": 130500,
+            "totalDeductionsCollectedCents": 108000,
+            "totalDeductionsDeferredCents": 22500,
+            "totalDeductionsSkippedCents": 0,
+            "deferralLineage": [
+              {
+                "deductionKind": "ifta_administration",
+                "deferredAmountCents": 22500,
+                "collectedAmountCents": 5500,
+                "waterfallTier": "taxes_and_filings",
+                "lineageRequired": true
+              }
+            ],
+            "netSettlementCents": 18000,
+            "negativeSettlement": false
           },
           {
             "edge": "zero_gross",
             "grossPercentageCents": 0,
-            "totalDeductionsCents": 68500,
-            "netSettlementCents": 0
+            "protectedFloorApplies": false,
+            "protectedFloorCents": 0,
+            "totalDeductionsClaimedCents": 10000,
+            "totalDeductionsCollectedCents": 10000,
+            "totalDeductionsDeferredCents": 0,
+            "totalDeductionsSkippedCents": 0,
+            "deferralLineage": [],
+            "netSettlementCents": -10000,
+            "negativeSettlement": true,
+            "negativeHandling": "requires_review"
+          }
+        ]
+      },
+      "provenance": {
+        "doctrineGeneration": 2,
+        "regeneration": {
+          "author": "angel",
+          "date": "2026-12-27",
+          "supersedesRegistration": "floor-at-zero semantics never-correct authorship error -- qa-engineer erratum cycle-133; byte-anatomy lane-evidence/angel/angel-f02-provenance-corroboration-2026-12-26.md",
+          "provenanceBoundaryDeclaration": "every doctrine citation below resolves outside tests/fixtures/ -- outside the artifact boundary. Edge CONSTRUCTIONS (input numerics, deduction composition) are authored synthetic scaffolding, self-declared as authored. Edge EXPECTATIONS are derived by arithmetic application of the cited ratified doctrine to those inputs. The requires_review handling expectation in the zero_gross edge is machine-canon-aligned (implementation-grade provenance), not doctrine-quoted -- mixed provenance self-declared exactly here"
+        },
+        "doctrineCitations": [
+          {
+            "id": "TP-LP-007-S5-FLOOR",
+            "source": "legal-package/documents-data.json documents[7] settlement-deduction-chargeback-authorization TP-LP-007 section 5",
+            "byteQuote": "In any week in which Contractor accepts and completes revenue-producing work and documented linehaul gross revenue is greater than zero, Contractor shall receive a minimum cash settlement distribution equal to 10% of documented linehaul gross revenue, even if authorized deductions would otherwise reduce net settlement below that amount or make it negative. Carrier-controlled deductions not collected because of the floor become documented deduction-deferral/carryforward amounts.",
+            "governs": [
+              "floor rate 10% of linehaul gross",
+              "floor activation conditions",
+              "deferral/carryforward lineage existence"
+            ]
+          },
+          {
+            "id": "TP-LP-007-S5-NOWORK",
+            "source": "legal-package/documents-data.json documents[7] TP-LP-007 section 5",
+            "byteQuote": "does not apply in a week with no accepted revenue-producing work",
+            "governs": [
+              "zero_gross edge floor-inapplicability"
+            ]
+          },
+          {
+            "id": "TP-LP-029-S7-EXAMPLE",
+            "source": "legal-package/documents-data.json documents[29] downtime-repair-market-hardship-policy TP-LP-029 section 7",
+            "byteQuote": "The protected floor would still pay $300 cash (10% of gross) and defer approximately $883 of carrier-controlled deductions, subject to the written carryforward limits.",
+            "governs": [
+              "carrier-controlled deductions defer -- doctrine worked example"
+            ]
+          },
+          {
+            "id": "TP-LP-029-S7-NEGATIVE",
+            "source": "legal-package/documents-data.json documents[29] TP-LP-029 section 7",
+            "byteQuote": "Miles may be lower in a weak market, which can produce negative cash flow after fixed costs.",
+            "governs": [
+              "negative outcomes doctrinally contemplated -- negative net is a real outcome shape when floor protection does not apply"
+            ]
+          },
+          {
+            "id": "TAXONOMY-WATERFALL-ORDER",
+            "source": "docs/fee-deduction-taxonomy.md",
+            "byteQuote": "The protected-floor waterfall computation orders deduction candidates as variable usage/fuel, equipment pass-through, trailer rent, fixed ELD/insurance, ancillary optional services, taxes/filings, contractor-owned mileage reserves, chargebacks/other debits, and protected-floor recoupment last",
+            "governs": [
+              "partial collection lands on the taxes/filings-tier ifta deduction in the exceeding edge -- canonical waterfall ordering"
+            ]
+          },
+          {
+            "id": "MIGRATION-0242-LEDGER",
+            "source": "db/migrations/0242_protected_floor_waterfall.sql",
+            "byteQuote": "Protected settlement floor waterfall, append-only deferral carryforward ledger",
+            "governs": [
+              "machine-canon deferral ledger -- lineage is structural, never optional"
+            ]
           }
         ]
       }
