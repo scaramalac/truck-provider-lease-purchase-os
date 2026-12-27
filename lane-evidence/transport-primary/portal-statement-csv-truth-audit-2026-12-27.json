@@ -1,0 +1,185 @@
+{
+  "verdict": "PASS",
+  "generatedAt": "2026-12-27T04:28:30.536Z",
+  "base": "http://localhost:3010",
+  "browser": "headless chromium",
+  "isolation": "private copied database lease_purchase_os_tp_verify; exports mutate only private-copy audit_events",
+  "target": "/portal/statement.csv contractor account statement export",
+  "results": {
+    "performance": {
+      "contractorId": "7ee8d47c-3f25-4390-8ced-0be8f3df6667",
+      "userId": "5088c37f-ace1-4dde-86ae-a833d03bcaeb",
+      "counts": {
+        "settlements": 12,
+        "escrow": 0,
+        "payments": 0,
+        "dataRows": 12
+      },
+      "sha256": "aed058268a4e8f69ddb5a9c257624639db5a12b31e63ce0bea56a8c4751a37fa",
+      "byteLength": 1147,
+      "requestId": "d3a0cc1a-d3e2-4e85-aedc-49b55c724b33",
+      "firstLines": [
+        "Synthetic contractor account statement",
+        "Contractor record,7ee8d47c-3f25-4390-8ced-0be8f3df6667",
+        "",
+        "Settlement period start,Settlement period end,Status,Gross linehaul cents,Contractor compensation cents,Deductions cents,Net settlement cents",
+        "2026-11-01,2026-11-30,posted,2280509,1850949,203285,1647664",
+        "2026-10-01,2026-10-31,posted,2328442,1921541,205502,1716039",
+        "2026-09-01,2026-09-30,posted,2395660,1997780,170582,1827198",
+        "2026-08-01,2026-08-31,posted,2483228,2069027,153433,1915594"
+      ]
+    },
+    "mixed": {
+      "contractorId": "e94011c5-a917-4da4-b2a2-ce249cefade1",
+      "userId": "d53a0735-2433-49e8-ac33-e632b97537d8",
+      "counts": {
+        "settlements": 0,
+        "escrow": 3,
+        "payments": 1,
+        "dataRows": 4
+      },
+      "sha256": "860aaa1dc1deb37f353044f94ec898f554d152f3eeeea71af94aff137b6d3d9b",
+      "byteLength": 819,
+      "requestId": "7decf86d-e963-4631-a2bd-d24173058893",
+      "firstLines": [
+        "Synthetic contractor account statement",
+        "Contractor record,e94011c5-a917-4da4-b2a2-ce249cefade1",
+        "",
+        "Settlement period start,Settlement period end,Status,Gross linehaul cents,Contractor compensation cents,Deductions cents,Net settlement cents",
+        "",
+        "Escrow account,Date,Type,Amount cents,Principal effect cents,Interest effect cents,Description",
+        "maintenance_reserve,2026-01-01,deposit,1000000,1000000,0,Canonical synthetic opening reserve principal",
+        "maintenance_reserve,2026-03-31,interest_accrual,10000,0,10000,Canonical synthetic accrued interest payable"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "unauthenticated statement CSV is login-gated or denied",
+      "pass": true,
+      "expected": "redirect/401/403",
+      "actual": 307
+    },
+    {
+      "name": "performance statement CSV download reaches browser through workflow link",
+      "pass": true,
+      "expected": "200 synthetic-contractor-account-statement.csv",
+      "actual": "200 synthetic-contractor-account-statement.csv"
+    },
+    {
+      "name": "performance statement CSV exact bytes match independent SQL truth",
+      "pass": true,
+      "expected": {
+        "sha256": "aed058268a4e8f69ddb5a9c257624639db5a12b31e63ce0bea56a8c4751a37fa",
+        "byteLength": 1147,
+        "settlements": 12,
+        "escrow": 0,
+        "payments": 0
+      },
+      "actual": {
+        "sha256": "aed058268a4e8f69ddb5a9c257624639db5a12b31e63ce0bea56a8c4751a37fa",
+        "byteLength": 1147
+      }
+    },
+    {
+      "name": "performance statement CSV response headers are controlled-export truth",
+      "pass": true,
+      "expected": "csv content type, private no-store, nosniff, x-request-id",
+      "actual": "{\"contentType\":\"text/csv; charset=utf-8\",\"cacheControl\":\"private,no-store\",\"xcto\":\"nosniff\",\"requestId\":\"d3a0cc1a-d3e2-4e85-aedc-49b55c724b33\"}"
+    },
+    {
+      "name": "performance controlled-export audit row binds actor, contractor, bytes and request",
+      "pass": true,
+      "expected": {
+        "contractorId": "7ee8d47c-3f25-4390-8ced-0be8f3df6667",
+        "userId": "5088c37f-ace1-4dde-86ae-a833d03bcaeb",
+        "rowCount": 12,
+        "byteLength": 1147,
+        "hash": "aed058268a4e8f69ddb5a9c257624639db5a12b31e63ce0bea56a8c4751a37fa"
+      },
+      "actual": {
+        "count": 1,
+        "contractor_id": "7ee8d47c-3f25-4390-8ced-0be8f3df6667",
+        "actor_user_id": "5088c37f-ace1-4dde-86ae-a833d03bcaeb",
+        "action": "contractor_account_statement.csv_exported",
+        "after_hash": "aed058268a4e8f69ddb5a9c257624639db5a12b31e63ce0bea56a8c4751a37fa",
+        "reference": {
+          "grain": "contractor",
+          "format": "csv",
+          "purpose": "contractor_self_service",
+          "artifact": "contractor_account_statement",
+          "rowCount": 12,
+          "byteLength": 1147,
+          "contentFingerprinted": true
+        }
+      }
+    },
+    {
+      "name": "performance statement CSV contains no cross-contractor fixture needles",
+      "pass": true,
+      "expected": "absent: synthetic-seed-week-1|Canonical synthetic opening reserve principal",
+      "actual": "none present"
+    },
+    {
+      "name": "mixed statement CSV download reaches browser through workflow link",
+      "pass": true,
+      "expected": "200 synthetic-contractor-account-statement.csv",
+      "actual": "200 synthetic-contractor-account-statement.csv"
+    },
+    {
+      "name": "mixed statement CSV exact bytes match independent SQL truth",
+      "pass": true,
+      "expected": {
+        "sha256": "860aaa1dc1deb37f353044f94ec898f554d152f3eeeea71af94aff137b6d3d9b",
+        "byteLength": 819,
+        "settlements": 0,
+        "escrow": 3,
+        "payments": 1
+      },
+      "actual": {
+        "sha256": "860aaa1dc1deb37f353044f94ec898f554d152f3eeeea71af94aff137b6d3d9b",
+        "byteLength": 819
+      }
+    },
+    {
+      "name": "mixed statement CSV response headers are controlled-export truth",
+      "pass": true,
+      "expected": "csv content type, private no-store, nosniff, x-request-id",
+      "actual": "{\"contentType\":\"text/csv; charset=utf-8\",\"cacheControl\":\"private,no-store\",\"xcto\":\"nosniff\",\"requestId\":\"7decf86d-e963-4631-a2bd-d24173058893\"}"
+    },
+    {
+      "name": "mixed controlled-export audit row binds actor, contractor, bytes and request",
+      "pass": true,
+      "expected": {
+        "contractorId": "e94011c5-a917-4da4-b2a2-ce249cefade1",
+        "userId": "d53a0735-2433-49e8-ac33-e632b97537d8",
+        "rowCount": 4,
+        "byteLength": 819,
+        "hash": "860aaa1dc1deb37f353044f94ec898f554d152f3eeeea71af94aff137b6d3d9b"
+      },
+      "actual": {
+        "count": 1,
+        "contractor_id": "e94011c5-a917-4da4-b2a2-ce249cefade1",
+        "actor_user_id": "d53a0735-2433-49e8-ac33-e632b97537d8",
+        "action": "contractor_account_statement.csv_exported",
+        "after_hash": "860aaa1dc1deb37f353044f94ec898f554d152f3eeeea71af94aff137b6d3d9b",
+        "reference": {
+          "grain": "contractor",
+          "format": "csv",
+          "purpose": "contractor_self_service",
+          "artifact": "contractor_account_statement",
+          "rowCount": 4,
+          "byteLength": 819,
+          "contentFingerprinted": true
+        }
+      }
+    },
+    {
+      "name": "mixed statement CSV contains no cross-contractor fixture needles",
+      "pass": true,
+      "expected": "absent: SYN-P10-SETTLEMENT|2280509|2395660",
+      "actual": "none present"
+    }
+  ],
+  "failedCheckNames": []
+}
