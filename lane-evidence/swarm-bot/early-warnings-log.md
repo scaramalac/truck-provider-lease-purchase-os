@@ -2677,3 +2677,19 @@
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-27T21:09:50.000Z; assignment: V5 conformance review
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-27T21:09:02.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-27T21:10:11.000Z; assignment: Security review/verdict relay
+
+## 2026-12-27T21:36:04.686Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-27T21:12:48.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-27T21:14:35.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-27T21:12:18.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-27T21:12:10.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- CRITICAL: `noe` entered no-signal (was dead), age 10d, last activity never observed; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- CRITICAL: `pluto` entered no-signal (was dead), age 10d, last activity never observed; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-27T21:14:28.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-27T21:15:48.000Z; assignment: unknown
