@@ -219,3 +219,7 @@ sensitive classification. If PE does not claim it within the cycle, will pick it
 
 Round-2 attribution-truthfulness adjudication absorbed (T1-T4) — nontransport product-plane
 texture, no sweep-impact beyond the SoD positive-witness registration already noted.
+
+## 2026-12-28 — sentinel transition
+
+Inventory closure published (`821d46b1c`). Transport-domain rendered-surface inventory 100% audit-covered: list planes repaired+reproducer-closed, document/per-party planes PASS, export plane PASS, tripwire 15/15, fixture planes byte-closed, censuses complete (bounded-universe closed, metric-plane singular-instance queue-registered). This cycle: freight/lines BU residual closure 7/7 (deepest oversaturation surfaces now honest), metric-plane census (genus singular — no wave needed), contractor-profile PASS 17/17 (hypothesis sharpens: truth survives where a specific protected party's state is the organizing subject), operations+profitability byte-closure. Migration-chain repair 0283 verified at canon tip fleet-wide. Sentinel posture forward: equipment echo residual + assemblies metric spot repair trigger re-audits when landed; new surfaces audited as tree grows.
