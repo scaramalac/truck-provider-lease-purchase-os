@@ -31,15 +31,17 @@ describe('FEEDBACK-SEAM-PERFORMANCE: every error code redirected to /performance
   });
 
   it('FEEDBACK-SEAM-PERF-P3-UNKNOWN-CODE-FALLBACK', () => {
-    // unknown codes render raw rather than vanish
-    expect(pageSrc).toContain('?? params.error');
+    // doctrine inverted by 76fff127a (content-laundering constraint, security-reviewer census):
+    // unknown codes must VANISH rather than render raw — a raw fallback is client-controlled
+    // param echo, the laundering vector the census killed. The pin now ratchets its absence.
+    expect(pageSrc).not.toContain('?? params.error');
   });
 });
 
 describe('FEEDBACK-SEAM-SUCCESS: success-param redirects render confirmation on target surfaces', () => {
-  const cases: Array<{ actionFile: string; surface: string; pageFile: string; params: string[] }> = [
+  const cases: Array<{ actionFile: string; surface: string; pageFile: string; params: string[]; verifyThenRender?: boolean }> = [
     { actionFile: 'lib/actions/settlements.ts', surface: '/settlements', pageFile: 'app/(authenticated)/settlements/page.tsx', params: ['voided', 'reconciliationOpen'] },
-    { actionFile: 'lib/actions/integrations.ts', surface: '/integrations', pageFile: 'app/(authenticated)/integrations/page.tsx', params: ['processed', 'reviewed'] }
+    { actionFile: 'lib/actions/integrations.ts', surface: '/integrations', pageFile: 'app/(authenticated)/integrations/page.tsx', params: ['processed', 'reviewed'], verifyThenRender: true }
   ];
 
   for (const c of cases) {
@@ -48,7 +50,14 @@ describe('FEEDBACK-SEAM-SUCCESS: success-param redirects render confirmation on 
       const pageSrc = read(c.pageFile);
       for (const param of c.params) {
         expect(actionSrc, `action does not redirect ${param}`).toContain(`${c.surface}?${param}=`);
-        expect(pageSrc, `page does not render ${param}`).toContain(`params.${param}`);
+        if (c.verifyThenRender) {
+          // event-identity conversion: the param carries the record uuid and the page renders
+          // only after server verification — params.<key> echo rendering is deliberately absent.
+          expect(pageSrc, `page does not verify-then-render ${param}`).toContain(`batchOutcomeRef('${param}')`);
+          expect(pageSrc, `page does not render verified ${param}`).toContain(`${param}Verified`);
+        } else {
+          expect(pageSrc, `page does not render ${param}`).toContain(`params.${param}`);
+        }
       }
     });
   }
