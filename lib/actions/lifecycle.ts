@@ -248,11 +248,12 @@ export async function addEquipmentHistoryEventAction(formData: FormData) {
   const eventResult = eventSchema.safeParse(rawEvent);
   if (!eventResult.success) redirect('/equipment?error=invalid-equipment-event');
   const parsed = eventResult.data;
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await db.query(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,valuation_cents,condition_status,notes,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,true)`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.eventType, parsed.mileage ?? null, parsed.costCents ?? null, parsed.valuationCents ?? null, parsed.conditionStatus || null, parsed.notes || null]);
+  const equipmentEventId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const insertedEvent = await db.query<{ id: string }>(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,valuation_cents,condition_status,notes,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,true) returning id`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.eventType, parsed.mileage ?? null, parsed.costCents ?? null, parsed.valuationCents ?? null, parsed.conditionStatus || null, parsed.notes || null]);
     if (parsed.mileage !== undefined || parsed.conditionStatus) await db.query(`update equipment_units set mileage=coalesce($3,mileage),condition_status=coalesce($4,condition_status),updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentId, parsed.mileage ?? null, parsed.conditionStatus || null]);
+    return insertedEvent.rows[0]!.id;
   });
-  redirect('/equipment?event=recorded');
+  redirect(`/equipment?event=${encodeURIComponent(equipmentEventId)}`);
 }
 
 export async function endEquipmentAssignmentAction(formData: FormData) {
