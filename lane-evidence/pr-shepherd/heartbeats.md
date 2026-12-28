@@ -2224,3 +2224,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. INJECTI
 ## 2026-12-28T04:03:13Z — post-terminal watch 334: first disciplined surface, achievability proven
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. FIRST DISCIPLINED SURFACE — portal-agreements PASS-WITH-CONDITIONS 10/11: achievability PROVEN after nine fails — audit discriminating not uniformly condemning. RSC flight-payload FALSE-POSITIVE species registered — instrument calibrated for false positives. INJECTION IDIOM CENSUS — 4 instances 2 variants incl escrow money-plane, scan-rule registration. BU-G1 atoms ex-ante pinned. Waterfall 6/6 mutation-kill. Drift-watch c529 zero repairs. PAT delta 563 conformant.
+
+## cycle 335 � 2026-12-28T04:34:46Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: settlement-detail PASS 15/15 cent-exact (second disciplined surface); exemplar anatomy five disciplines; scanner oversize LANE-BLOCKING; cert 122.5h
