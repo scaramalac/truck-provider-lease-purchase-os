@@ -4297,3 +4297,6 @@
 
 ## 2026-12-28T20:41:01.927Z
 - WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-28T20:17:18.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-28T21:51:02.068Z
+- CRITICAL: `atlas` entered dead (was idle), age 2h 3m, last activity 2026-12-28T19:47:42.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
