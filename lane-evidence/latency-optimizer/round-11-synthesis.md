@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 42 (write overlap/waits)**: write capacity plane closed — overlap proven by timestamps, zero lock-wait species at 8 writers (no lock-avoidance design needed for parallel writers), write absolutes variance-bound ~4x on shared hardware (within-run ratios portable).
+
 **Artifact 41 (CORRECTION)**: artifact 40 retracted — harness validity failure (permission-denied writers, swallowed errors) measured process-spawn noise. Corrected curve: 5.0x scaling at 8 writers, no knee yet; harness doctrine hardened (effect verification mandatory).
 
 **Artifact 40 (write concurrency)**: RETRACTED — see artifact 41. Numbers invalid (harness artifact), retained in history per correct-forward doctrine.
