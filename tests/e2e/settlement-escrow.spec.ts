@@ -174,6 +174,14 @@ test('synthetic settlement posts through three-person separation and escrow work
   await createPrivilegedUser(approverEmail, 'financial_controller');
   await createPrivilegedUser(posterEmail, 'accounting');
   await createPrivilegedUser(correctorEmail, 'financial_controller');
+  // Correction is dual-plane by convergent design: settlement.correct = financial_controller
+  // (0264) while the embedded reversal journal requires ledger.post = accounting (0269), and
+  // no single role holds both. The corrector principal therefore wears both hats — distinct
+  // from the poster principal, which is what the SoD enforcement actually binds.
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) select $1,id,'accounting','organization',$1 from users where email=$2 on conflict do nothing`, [organizationId, correctorEmail]);
+  });
   const contract = await createSyntheticContract(contractorName, posterEmail);
   const ancillaryCharges = await createAncillarySettlementCharges(contract.contractorId, tag);
 

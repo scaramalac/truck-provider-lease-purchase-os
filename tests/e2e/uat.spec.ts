@@ -96,6 +96,14 @@ test('interactive management UAT walkthrough covers twenty controlled lifecycle 
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
     }
+    // Independent review additionally requires the evidence-lifecycle review permission
+    // (ancillary.consent.review = {company_owner, compliance}) while the action surface is
+    // gated on integrations.manage = {executive_management} — the reviewer principal is
+    // dual-hatted by design, exactly as a small-fleet compliance officer wearing the
+    // executive staff hat would be. The approver's executive_management hat already covers
+    // ancillary.consent.approve. Arranged before session establishment (0024 mid-session
+    // expansion correctly resets mfa_verified).
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) select $1,id,'compliance','organization',$1 from users where email=$2 on conflict do nothing`, [organizationId, reviewerEmail]);
   });
   await page.goto('/integrations');
   await page.locator('input[name="file"]').setInputFiles({ name: `uat-freight-${unique}.csv`, mimeType: 'text/csv', buffer: Buffer.from(uploadText) });
