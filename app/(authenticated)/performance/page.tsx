@@ -451,7 +451,7 @@ async function DriverSnapshotStrip({ organizationId, periodEnd, periodType }: { 
     row.driver_type.replaceAll('_',' '),
     row.legal_name ?? 'company driver',
     row.final_score === null ? 'insufficient data' : scoreText(row.final_score),
-    <span key={`${row.snapshot_id}-driver-status`} className="inline-flex flex-wrap gap-1"><Pill tone="gray">{row.grade ?? '�?"'}</Pill><RatingPill status={row.rating_status} /></span>,
+    <span key={`${row.snapshot_id}-driver-status`} className="inline-flex flex-wrap gap-1"><Pill tone="gray">{row.grade ?? '—'}</Pill><RatingPill status={row.rating_status} /></span>,
     `${Number(row.coverage_percent).toFixed(0)}%`,
     <Link key={`${row.snapshot_id}-driver-open`} className="font-semibold text-primary" href={`/performance/snapshots/${row.snapshot_id}`}>Open</Link>
   ])} totalCount={rows.totalCount} orderingDescription="Ordered by final score ascending (lowest first), then driver name." />;
