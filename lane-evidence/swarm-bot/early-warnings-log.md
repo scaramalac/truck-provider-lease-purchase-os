@@ -3973,3 +3973,9 @@
 - RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T15:08:46.000Z; assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T15:36:02.413Z
+- CRITICAL: `cto` entered dead (was idle), age 2h 2m, last activity 2026-12-28T13:33:53.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T15:14:54.000Z; assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
