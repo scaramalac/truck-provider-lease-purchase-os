@@ -4202,3 +4202,13 @@
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T18:14:55.526Z
+- WARNING: `avatar` entered idle (was active), age 24m, last activity 2026-12-28T17:50:05.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 25m, last activity 2026-12-28T17:49:02.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-reaper` entered idle (was active), age 25m, last activity 2026-12-28T17:49:16.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 26m, last activity 2026-12-28T17:48:38.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `metric` entered idle (was active), age 25m, last activity 2026-12-28T17:49:01.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 25m, last activity 2026-12-28T17:49:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T17:54:01.000Z; assignment: unknown
