@@ -1,14 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-28T16:46:01.457Z)
+# SWARM BOT early warnings — current (2026-12-28T16:51:01.448Z)
 
 Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **59**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 3m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
+| warning | cto | idle | 1h 8m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 10h 29m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-28T16:24:57.000Z |
+| critical | oc-fleet | dead | 10h 34m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T16:29:20.000Z |
 
 ## Freeze-window warnings
 - **critical** 02733e9 landed on a frozen product surface after HARD FREEZE with no exemption channel: scenario-store write-path conversion: union-permission residual closed — ScenarioStoreContext now requires managementPermissions (compile-forcing rename), write authority over scenario version history evaluates the management-provenance set only; contractor-role grants can no longer transmute into versioning authority; suite 12/12 green on isolated repro estate
