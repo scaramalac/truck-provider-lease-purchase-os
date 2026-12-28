@@ -3443,3 +3443,7 @@
 
 ## 2026-12-28T09:16:01.709Z
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-28T08:55:09.000Z; assignment: CI-truth corroboration
+
+## 2026-12-28T09:21:02.481Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-28T08:59:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
