@@ -3164,3 +3164,18 @@
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-28T06:14:21.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T06:14:04.000Z; assignment: unknown
 - WARNING: `transport-primary` entered idle (was active), age 21m, last activity 2026-12-28T06:14:55.000Z; assignment: unknown
+
+## 2026-12-28T06:41:13.460Z
+- WARNING: `alva` entered idle (was active), age 22m, last activity 2026-12-28T06:18:31.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 23m, last activity 2026-12-28T06:17:59.000Z; assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-28T06:20:08.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-28T06:19:27.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- CRITICAL: `cto` entered dead (was idle), age 2h 2m, last activity 2026-12-28T04:38:18.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-28T06:19:16.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-28T06:19:16.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `oc-fleet` entered idle (was active), age 24m, last activity 2026-12-28T06:16:45.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-28T06:18:32.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
