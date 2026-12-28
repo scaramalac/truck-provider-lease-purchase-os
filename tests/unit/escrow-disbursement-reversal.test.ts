@@ -279,7 +279,7 @@ describe('maintenance reserve disbursement action', () => {
     expect(audit.rows[0]?.before_hash).toBe(objectHash({ principal: 100000 }));
     expect(audit.rows[0]?.after_hash).toBe(objectHash({ principal: 75000, amountCents: 25000, disbursementDate: '2026-02-10', supportingDocumentId: fixture.supportingDocumentId, journalEntryId: journal.rows[0]!.id }));
 
-    await expect(processMaintenanceDisbursementAction(form(input))).rejects.toThrow('redirect:/escrow-reserves?maintenance-disbursement=duplicate');
+    await expect(processMaintenanceDisbursementAction(form(input))).rejects.toThrow(`redirect:/escrow-reserves?maintenance_disbursement=${transaction.rows[0]!.id}`);
     expect(await maintenanceSnapshot(fixture.organizationId, fixture.accountId)).toEqual(afterCreated);
 
     await expect(processMaintenanceDisbursementAction(form({ ...input, amountCents: '26000' }))).rejects.toThrow('redirect:/escrow-reserves?error=maintenance-disbursement-idempotency-conflict');
@@ -335,8 +335,9 @@ describe('maintenance reserve disbursement action', () => {
       processMaintenanceDisbursementAction(form(input))
     ]);
     const messages = results.map((result) => result.status === 'rejected' ? (result.reason as Error).message : 'fulfilled');
-    expect(messages.filter((message) => /redirect:\/escrow-reserves\?maintenance_disbursement=[0-9a-f-]{36}/.test(message))).toHaveLength(1);
-    expect(messages.filter((message) => message === 'redirect:/escrow-reserves?maintenance-disbursement=duplicate')).toHaveLength(1);
+    const successRedirects = messages.filter((message) => /redirect:\/escrow-reserves\?maintenance_disbursement=[0-9a-f-]{36}/.test(message));
+    expect(successRedirects).toHaveLength(2);
+    expect(new Set(successRedirects).size).toBe(1);
     expect(await maintenanceSnapshot(fixture.organizationId, fixture.accountId)).toMatchObject({ transaction_count: '1', principal_balance: '75000', journal_count: '1', audit_count: '1' });
   });
 
@@ -476,8 +477,9 @@ describe('escrow reversal general-ledger correction', () => {
       reverseEscrowTransactionAction(form({ transactionId: refundTransactionId }))
     ]);
     const messages = results.map((result) => result.status === 'rejected' ? (result.reason as Error).message : 'fulfilled');
-    expect(messages.filter((message) => /redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/.test(message))).toHaveLength(1);
-    expect(messages.filter((message) => message === 'redirect:/escrow-reserves?error=reversal-already-exists')).toHaveLength(1);
+    const reversalRedirects = messages.filter((message) => /redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/.test(message));
+    expect(reversalRedirects).toHaveLength(2);
+    expect(new Set(reversalRedirects).size).toBe(1);
   });
 
   it('rolls back the subledger reversal when separation of duties prevents the reversal journal', async () => {
