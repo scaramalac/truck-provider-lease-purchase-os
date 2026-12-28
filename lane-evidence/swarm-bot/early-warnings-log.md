@@ -3795,3 +3795,12 @@
 
 ## 2026-12-28T13:16:02.292Z
 - WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T12:54:40.000Z; assignment: unknown
+
+## 2026-12-28T13:21:02.856Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-28T12:59:05.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-28T12:59:44.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-28T12:59:48.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-28T12:59:45.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-28T12:59:31.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-28T12:59:56.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
