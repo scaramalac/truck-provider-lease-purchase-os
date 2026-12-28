@@ -741,7 +741,8 @@ export async function reverseSettlementAction(formData: FormData) {
   const settlementId = requiredString(formData, 'settlementId');
   if (!isUuidString(settlementId)) redirect('/settlements?error=not-reversible');
   const reason = requiredString(formData, 'reversalReason');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const statementResult = await db.query<{ contractor_id: string; period_end: string; journal_entry_id: string | null; status: string }>(
       `select contractor_id,period_end::text,journal_entry_id,status from settlement_statements where id=$1 and organization_id=$2 for update`,
       [settlementId, context.organizationId]
@@ -1101,7 +1102,10 @@ export async function reverseSettlementAction(formData: FormData) {
     }
     await db.query(`update settlement_statements set status='corrected' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reversed_corrected', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversalJournalEntryId: posted.rows[0]!.post_journal_entry, paymentReversals, reason }) }, db);
-  });
+    });
+  } catch (error) {
+    redirectOnEnforcementError(error, '/settlements');
+  }
   redirect(`/settlements?reversed=${encodeURIComponent(settlementId)}`);
 }
 
