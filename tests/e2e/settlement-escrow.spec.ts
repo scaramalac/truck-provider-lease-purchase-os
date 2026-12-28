@@ -368,7 +368,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await interestForm.locator('input[aria-label="Interest payment cents"]').fill('1233');
   await interestForm.locator('input[aria-label="Interest payment date"]').fill('2026-01-20');
   await interestForm.getByRole('button', { name: 'Pay interest' }).click();
-  await escrowPage.waitForURL(/interest=[0-9a-f-]{36}/);
+  await escrowPage.waitForURL(/interest_payment=[0-9a-f-]{36}/);
   await expect(escrowPage.getByText('Synthetic interest payment recorded; no real funds moved.')).toBeVisible();
   const refundForm = escrowPage.locator(`form[data-action="refund"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
   await refundForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${drafterEmail}` });
