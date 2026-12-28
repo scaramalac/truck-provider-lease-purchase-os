@@ -8361,6 +8361,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; security-reviewer spot-adjudication commissioned same-cycle",
     presence: "required",
   },
+  {
+    id: "scan-451",
+    file: "tests/e2e/uat.spec.ts",
+    line: 93,
+    sqlSha256: "5b71e7049a8115cee045aa6fc69fc23a61f2622650b6aba6c8363505adebb085",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["users"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-fixture-arrangement-access",
+    owner: "CTO registration-currency repair (uat owner staff-hat arrangement) 2026-12-28",
+    justification: "Exact arrangement-plane insert granting synthetic.owner the executive_management staff hat for the uat integrations workflow — the owner-operator dual-hat principal arranged explicitly without presupposing the open company_owner integrations.manage adjudication (phase-40 item). Statically pinned inside the non-production migrationFixtureDb evidence lane, fixture-scoped synthetic rows only, no governance control-plane table. Same genus as ratified scan-124/scan-142/scan-450 precedent.",
+    dataClassification: "fixture/bootstrap arrangement state",
+    removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; security-reviewer spot-adjudication commissioned same-cycle",
+    presence: "required",
+  },
 ];
 
 export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScanRegistry): void {
