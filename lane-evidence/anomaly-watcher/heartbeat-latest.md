@@ -799,3 +799,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - New CTO adjudication draft in canon: 0225:728 actor-class derivation defect — attribution-plane provenance, certification-blocking per compliance C3, byte-verified mechanism (contractor-class derivation in auth_session_access_context). Adjudication throughput continues on the enforcement/attribution surfaces; not yet a response to the scanner authority question.
 - Force-push CLEAN both branches; main static 57ed530c; zero true collisions; burst 119/12h.
 - Scanner escalation ~37.5h. Authority question ~1.5h. Cert FINAL computed ~134.5h.
+
+
+## Witness cycle 2026-12-29 ~09:35Z — test-list drift verification executed (shallow era, scan-outage day 2)
+
+- **Test-list drift check (mission item 1, first in the shallow era)**: 246 test files at integration tip vs 246 at 24h-ago ref — perfectly stable; ZERO test deletions in trailing 24h. No silent test-removal texture during the implementation burst. Clean.
+- Force-push CLEAN both branches; main forward 57ed530c→d39784b4 verified legitimate. Zero true collisions. Burst 119/12h.
+- Scanner escalation ~38h; authority question ~2h. Cert FINAL computed ~135h.
