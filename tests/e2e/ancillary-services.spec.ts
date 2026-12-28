@@ -4,6 +4,7 @@ import { systemDb } from '../../lib/db';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
+import { arrangeStepUpEvidenceForUser } from './step-up-arrangement';
 
 const ownerEmail = 'synthetic.owner@example.invalid';
 
@@ -33,8 +34,41 @@ async function signInOwner(page: Page) {
   await page.waitForURL(/dashboard/);
 }
 
-test('owner can review ancillary catalog, economics, compliance and profitability dashboard', async ({ page }) => {
-  await signInOwner(page);
+
+// ancillary-plane re-principaling (wave-completion cascade): catalog/filing write acts require
+// ancillary.manage = EM+AC+CP post-0279 — owner excluded as staff-authority write plane.
+// compliance holds ancillary.read+manage — the coherent single persona for the full chain.
+async function createComplianceAndSignIn(page: Page) {
+  const email = `ancillary-compliance-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Ancillary Compliance',password_hash,'active',true from users where email='synthetic.owner@example.invalid' returning id`,
+      [email]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [email, encryptSecret(knownTestTotpSecret)]
+    );
+    await db.query('update users set mfa_enabled=true where email=$1', [email]);
+  });
+  await arrangeStepUpEvidenceForUser(email);
+  await page.goto('/login');
+  await page.locator('input[name="email"]').fill(email);
+  await page.locator('input[name="password"]').fill(password());
+  await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  // compliance first-hit landing: contractor.read precedes in the candidate order -> /contractors
+  await page.waitForURL(/\/contractors/);
+}
+
+test('compliance can manage ancillary catalog, economics, compliance and profitability dashboard', async ({ page }) => {
+  await createComplianceAndSignIn(page);
   await page.goto('/ancillary-revenue');
   await expect(page.getByRole('heading', { name: 'Ancillary Revenue & Optional Services' })).toBeVisible();
   await expect(page.getByText('Configurable service catalog')).toBeVisible();
