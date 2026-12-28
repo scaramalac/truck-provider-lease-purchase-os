@@ -3086,3 +3086,11 @@
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-28T02:03:41.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `security-reviewer` entered idle (was active), age 32m, last activity 2026-12-28T01:52:09.000Z; assignment: Security review/verdict relay
 - WARNING: `transport-primary` entered idle (was active), age 20m, last activity 2026-12-28T02:04:14.000Z; assignment: unknown
+
+## 2026-12-28T03:01:28.686Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-28T02:39:04.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-28T02:40:11.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
