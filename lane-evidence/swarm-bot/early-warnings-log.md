@@ -3158,3 +3158,9 @@
 ## 2026-12-28T06:31:36.514Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T06:36:04.433Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-28T06:16:03.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-28T06:14:21.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T06:14:04.000Z; assignment: unknown
+- WARNING: `transport-primary` entered idle (was active), age 21m, last activity 2026-12-28T06:14:55.000Z; assignment: unknown

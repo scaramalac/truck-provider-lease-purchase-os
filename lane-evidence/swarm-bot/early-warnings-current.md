@@ -1,12 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-28T06:31:36.514Z)
+# SWARM BOT early warnings — current (2026-12-28T06:36:04.433Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **21**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **21**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
+| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T06:16:03.000Z |
+| warning | cto | idle | 1h 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-28T06:14:21.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-28T06:14:04.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | transport-primary | idle | 21m | diamond-brand | — | 2026-12-28T06:14:55.000Z |
 
 ## Freeze-window warnings
 - **critical** a27fd5e landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(prepare): restore em-dash mojibake in oc-lp20 worker output
