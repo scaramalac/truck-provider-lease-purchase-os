@@ -131,7 +131,7 @@ describe('escrow interest payment reversal netting', () => {
       periodEnd: '2026-04-11',
       preparedByUserId: actors.approver.userId,
       postingUserId: actors.poster.userId
-    }))).rejects.toThrow('redirect:/escrow-reserves?interest=calculated');
+    }))).rejects.toThrow(/redirect:\/escrow-reserves\?interest=[0-9a-f-]{36}/);
 
     const period = await systemDb(async (db) => db.query<{ id: string; interest_cents: string }>(
       `select id,interest_cents::text from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2`,
@@ -153,7 +153,7 @@ describe('escrow interest payment reversal netting', () => {
       idempotencyKey: randomUUID()
     });
     setSession(actors.approver.token);
-    await expect(payEscrowInterestAction(form(payInput('2000')))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
+    await expect(payEscrowInterestAction(form(payInput('2000')))).rejects.toThrow(/redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/);
     expect(await accountInterestBalance(fixture.organizationId, fixture.accountId)).toBe('3000');
     expect((await postings(fixture.organizationId, periodId)).map((row) => `${row.posting_type}:${row.amount_cents}`)).toEqual(['accrual:5000', 'payment:2000']);
 
@@ -170,7 +170,7 @@ describe('escrow interest payment reversal netting', () => {
 
     // The reversed 2000 payment must not block re-paying the full accrued 5000.
     setSession(actors.approver.token);
-    await expect(payEscrowInterestAction(form(payInput('5000')))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
+    await expect(payEscrowInterestAction(form(payInput('5000')))).rejects.toThrow(/redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/);
     expect(await accountInterestBalance(fixture.organizationId, fixture.accountId)).toBe('0');
     expect((await postings(fixture.organizationId, periodId)).map((row) => `${row.posting_type}:${row.amount_cents}`)).toEqual(['accrual:5000', 'payment:2000', 'reversal:2000', 'payment:5000']);
   });
@@ -188,7 +188,7 @@ describe('escrow interest payment reversal netting', () => {
       periodEnd: '2026-04-11',
       preparedByUserId: actors.approver.userId,
       postingUserId: actors.poster.userId
-    }))).rejects.toThrow('redirect:/escrow-reserves?interest=calculated');
+    }))).rejects.toThrow(/redirect:\/escrow-reserves\?interest=[0-9a-f-]{36}/);
     const period = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2`,
       [fixture.organizationId, fixture.accountId]
@@ -205,7 +205,7 @@ describe('escrow interest payment reversal netting', () => {
       idempotencyKey: randomUUID()
     };
     setSession(actors.approver.token);
-    await expect(payEscrowInterestAction(form(payInput))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
+    await expect(payEscrowInterestAction(form(payInput))).rejects.toThrow(/redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/);
     const payment = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_type='interest_payment'`,
       [fixture.organizationId, fixture.accountId]
