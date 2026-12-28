@@ -37,9 +37,12 @@ export function enforcementUserMessage(rawMessage: string): string {
 // authenticated database context, never caller-supplied — and the redirect carries only the
 // opaque flash id. Consumers verify uuid-shape + organization + actor + expiry + surface-match
 // before rendering; rendering therefore requires the database to genuinely hold the row, and
-// param fabrication yields nothing. If the flash insert itself fails, the redirect carries no
-// refusal detail at all — silent enforcement is honest-by-absence, whereas a fabricated or
-// laundered message would not be. Keyed-literal error params are unaffected by this transport.
+// param fabrication yields nothing. If the flash insert itself fails (a control-plane fault under which any database-dependent
+// rendering is unavailable), the redirect carries the keyed fault-independent literal
+// enforcement-notice-unavailable — silence is not success: the operator must receive notice
+// that a refusal occurred even when its detail cannot be recorded (D1 adjudication
+// 2026-12-28). The key asserts nothing about success or object state, so param fabrication
+// of it launders nothing. Keyed-literal error params are unaffected by this transport.
 // Non-enforcement errors rethrow untouched — converting them would launder genuine defects
 // into plausible-looking control messages. redirect() throws NEXT_REDIRECT, which propagates
 // correctly out of the calling catch block because nothing downstream re-catches it.
@@ -64,7 +67,7 @@ export async function redirectOnEnforcementError(
       }
     }
     const sep = basePath.includes('?') ? '&' : '?';
-    redirect(flashId ? `${basePath}${sep}flash=${encodeURIComponent(flashId)}` : basePath);
+    redirect(flashId ? `${basePath}${sep}flash=${encodeURIComponent(flashId)}` : `${basePath}${sep}error=enforcement-notice-unavailable`);
   }
   throw error;
 }

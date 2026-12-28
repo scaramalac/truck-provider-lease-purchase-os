@@ -89,7 +89,7 @@ export default async function LegalWorkflowCommandCenterPage({ searchParams }: {
       description={`Deterministic contractor-specific legal checklists across all ${data.documents.length} inventory documents. Execution remains blocked pending counsel, missing consent/screening documents, transaction facts and production authorization.`}
     />
 
-    {flashMessage ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{flashMessage}</p> : null}
+    {params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{flashMessage}</p> : null}
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
       <MetricCard label="Workflows" value={data.summary.workflows} detail={`${data.summary.blockedWorkflows} blocked`} tone="blue" icon={<Scale className="h-5 w-5" />} />
