@@ -3553,3 +3553,11 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-28T10:15:02.000Z; assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-28T10:13:35.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T10:41:02.020Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-28T10:18:08.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
