@@ -3491,3 +3491,10 @@
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T09:56:01.870Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-28T09:35:24.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-28T09:35:12.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-28T09:34:53.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-28T09:35:19.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
