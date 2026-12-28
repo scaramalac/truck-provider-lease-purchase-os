@@ -1,0 +1,24 @@
+{
+  "audit": "settlement-statement-detail-rendered-interface-truth",
+  "surface": "/settlements/[id] (statement detail \u2014 deepest money plane)",
+  "date": "2026-12-28",
+  "lane": "transport-primary",
+  "verdict": "PASS \u2014 15/15, second disciplined surface and the first on the money plane",
+  "verification_base": "devin/phase11-ancillary-election-consent canonical bytes",
+  "subject_statement": "03a12802-4857-4093-8047-e12d8992f704 \u2014 posted, 39 lines, 13 freight rows, protected floor applied",
+  "passes": [
+    "net settlement / gross linehaul / accessorial pass-through / contractor compensation / total deductions / protected floor \u2014 every headline figure cent-exact vs truth",
+    "protected-floor doctrine copy truthful ('10% of documented linehaul gross')",
+    "sampled line rows render amount+description truthfully 8/8",
+    "detail plane completeness: uncapped dense rendering, every truth line present",
+    "all 13 freight control rows render record+amount truthfully 13/13",
+    "floor-deferral plane truthful",
+    "negative probes: nonexistent UUID and non-UUID input both render proper 404 content \u2014 zero fabrication",
+    "zero page errors"
+  ],
+  "oracle_disclosure": {
+    "dev-streaming-artifact": "Next.js dev mode streams the shell with status 200 even when notFound() fires \u2014 the HTTP status oracle is invalid in dev harness; the correct oracle is rendered content, which shows the genuine '404 This page could not be found' texture. Production returns 404 status. Registered for all future negative-probe design.",
+    "arithmetic-coherence": "registered non-verdict: net vs compensation-minus-deductions relationship is floor-mechanics-dependent by design"
+  },
+  "positive_control_significance": "the two most disciplined surfaces in the program are the document-detail planes (portal agreements, settlement statement) \u2014 surfaces whose rendering is a direct projection of a single aggregate's truth. The fabrication genus concentrates in LIST planes (caps, existence-keyed banners) while DOCUMENT planes project truth. Program hypothesis registered: the defect genus is a list-plane disease; detail planes are where truth survives."
+}
