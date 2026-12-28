@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 52 (write-plane interleaved)**: write texture effect small (~1-2x, noise-level) — batching confirmed as the write lever under doctrine; leverage map complete in both directions, every plane doctrine-closed.
+
 **Artifact 51 (freight in-session)**: true freight scan leverage 136x — pairs agree within 1% despite host load tripling mid-experiment, the interleave doctrine proven load-bearing; scan canon final: statements 76-108x, freight ~136x.
 
 **Artifact 50 (in-session scan validation)**: connection-floor discovery — fresh-connection ratios are compressed lower bounds; true in-session scan leverage 76-108x on settlement_statements; methodology doctrine complete at five rules.
