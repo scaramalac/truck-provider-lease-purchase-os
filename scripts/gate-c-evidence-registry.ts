@@ -8344,6 +8344,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; security-reviewer spot-adjudication commissioned same-cycle",
     presence: "required",
   },
+  {
+    id: "scan-450",
+    file: "tests/e2e/auth-shell.spec.ts",
+    line: 98,
+    sqlSha256: "25759c6f3ff482469423d0dbf49cdeb5f62b83ef6ee3d77dc50de3e2e489c920",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["users"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-fixture-arrangement-access",
+    owner: "CTO registration-currency repair (auth-shell supplemental write-segment split) 2026-12-28",
+    justification: "Exact arrangement-plane access introduced by the auth-shell supplemental write-segment split (compliance writer persona for governance.manage-gated write acts post-0279) — statically pinned inside the non-production migrationFixtureDb evidence lane, fixture-scoped synthetic rows only, no governance control-plane table. Same genus as ratified scan-124/scan-142/scan-449 precedent.",
+    dataClassification: "fixture/bootstrap arrangement state",
+    removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; security-reviewer spot-adjudication commissioned same-cycle",
+    presence: "required",
+  },
 ];
 
 export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScanRegistry): void {
