@@ -3212,3 +3212,15 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T06:39:56.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-28T06:38:23.000Z; assignment: V5 conformance review
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T07:06:01.634Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-28T06:45:13.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-28T06:45:27.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-28T06:45:56.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-28T06:45:31.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-28T06:45:40.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
