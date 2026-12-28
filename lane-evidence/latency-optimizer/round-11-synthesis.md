@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 63 (contractor scan anatomy)**: contractor-path scan 78-84x; per-row anatomy uniform at ~20µs/row across non-system paths/tables, system ~8.7µs — R11-L132 tension RESOLVED; prior 150-200µs narrative figure corrected (ratios unaffected).
+
 **Artifact 62 (contractor detail view)**: noise-level leverage ~1.1x — rows-examined law exact; portal spectrum final at three points (detail ~1.1x / list ~1.2-1.5x / aggregation 73-90x); per-row cost anatomy tension registered openly.
 
 **Artifact 61 (system estate scan)**: even the cheapest actor path pays 40-60x estate-wide; per-row probe cost is actor-path-dependent (~8µs system short-circuit vs ~150-200µs full chain) — refinement to role-invariance registered; shape coverage complete.
