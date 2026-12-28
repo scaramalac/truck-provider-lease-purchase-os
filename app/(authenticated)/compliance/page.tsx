@@ -72,7 +72,7 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
     const notifications = await db.query(`select id,severity,title,body,action_url,read_at::text,created_at::text from notifications where recipient_user_id=$1 order by created_at desc limit 30`, [context.session.userId]);
     const contractInstances = await db.query(`select ci.id,c.legal_name from contract_instances ci join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id order by ci.created_at desc limit 50`);
     const matrixArtifacts = await db.query(`select ma.id,ma.contract_instance_id,ma.version,ma.counsel_review_status,ma.execution_blocking,ma.content_sha256,ma.created_at::text from transaction_related_party_matrix_artifacts ma order by ma.created_at desc limit 25`);
-    const approvalRef = typeof params.approval === 'string' && params.approval !== 'duplicate' ? params.approval : null;
+    const approvalRef = typeof params.approval === 'string' && params.approval !== 'duplicate' && isUuidString(params.approval) ? params.approval : null;
     const approvalVerification = approvalRef
       ? await (async () => {
           const approvalRow = await db.query<{ id: string }>(
