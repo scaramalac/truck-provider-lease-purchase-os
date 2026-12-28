@@ -3792,3 +3792,6 @@
 
 ## 2026-12-28T13:11:02.286Z
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T13:16:02.292Z
+- WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T12:54:40.000Z; assignment: unknown
