@@ -1,4 +1,6 @@
 import { redirect } from 'next/navigation';
+import { withDbContext } from '@/lib/db';
+import { isUuidString } from '@/lib/validation-guards';
 
 // Database-raised enforcement errors (RAISE EXCEPTION in triggers and functions) surface
 // from node-pg with error code P0001 — the user-defined raise_exception SQLSTATE. That single
@@ -28,13 +30,66 @@ export function enforcementUserMessage(rawMessage: string): string {
 }
 
 // Conversion at the action boundary: enforcement errors become the codebase's established
-// graceful-error idiom (redirect with error param, rendered as an in-context banner by the
-// surface). Non-enforcement errors rethrow untouched — converting them would launder genuine
-// defects into plausible-looking control messages. redirect() throws NEXT_REDIRECT, which
-// propagates correctly out of the calling catch block because nothing downstream re-catches it.
-export function redirectOnEnforcementError(error: unknown, basePath: string): never {
+// graceful-error idiom (redirect rendered as an in-context banner by the surface). The control
+// message is transported through the server-verified flash store (directive
+// server-verified-flash-2026-12-28 + AMENDMENT 1): the message is inserted post-rollback in a
+// fresh transaction via the exclusive security-definer write path — actor derived from the
+// authenticated database context, never caller-supplied — and the redirect carries only the
+// opaque flash id. Consumers verify uuid-shape + organization + actor + expiry + surface-match
+// before rendering; rendering therefore requires the database to genuinely hold the row, and
+// param fabrication yields nothing. If the flash insert itself fails, the redirect carries no
+// refusal detail at all — silent enforcement is honest-by-absence, whereas a fabricated or
+// laundered message would not be. Keyed-literal error params are unaffected by this transport.
+// Non-enforcement errors rethrow untouched — converting them would launder genuine defects
+// into plausible-looking control messages. redirect() throws NEXT_REDIRECT, which propagates
+// correctly out of the calling catch block because nothing downstream re-catches it.
+export async function redirectOnEnforcementError(
+  error: unknown,
+  basePath: string,
+  actorContext?: { actorType: 'management' | 'contractor'; organizationId: string; userId: string; contractorId?: string | null }
+): Promise<never> {
   if (isDbEnforcementError(error)) {
-    redirect(`${basePath}${basePath.includes('?') ? '&' : '?'}error=${encodeURIComponent(enforcementUserMessage(error.message as string))}`);
+    let flashId: string | null = null;
+    if (actorContext) {
+      try {
+        flashId = await withDbContext(
+          { actorType: actorContext.actorType, organizationId: actorContext.organizationId, contractorId: actorContext.contractorId ?? null, userId: actorContext.userId },
+          async (db) => {
+            const inserted = await db.query<{ id: string }>(`select public.record_enforcement_flash($1, $2, $3) as id`, [actorContext.organizationId, basePath, enforcementUserMessage(error.message as string)]);
+            return inserted.rows[0]!.id;
+          }
+        );
+      } catch {
+        flashId = null;
+      }
+    }
+    const sep = basePath.includes('?') ? '&' : '?';
+    redirect(flashId ? `${basePath}${sep}flash=${encodeURIComponent(flashId)}` : basePath);
   }
   throw error;
+}
+
+// Consumer-side verification (A4 surface-match + actor binding + expiry): returns the verified
+// control message only when the database genuinely holds a flash row minted for this actor, in
+// this organization, on this surface, within the TTL. Anything else renders nothing.
+export async function consumeEnforcementFlash(
+  flashRef: string | null,
+  surface: string,
+  context: { actorType: 'management' | 'contractor'; organizationId: string; userId: string; contractorId?: string | null }
+): Promise<string | null> {
+  if (!flashRef || !isUuidString(flashRef)) return null;
+  try {
+    return await withDbContext(
+      { actorType: context.actorType, organizationId: context.organizationId, contractorId: context.contractorId ?? null, userId: context.userId },
+      async (db) => {
+        const found = await db.query<{ control_message: string }>(
+          `select control_message from enforcement_flashes where id=$1 and organization_id=$2 and actor_user_id=$3 and surface=$4 and created_at > now() - interval '5 minutes' limit 1`,
+          [flashRef, context.organizationId, context.userId, surface]
+        );
+        return found.rows[0]?.control_message ?? null;
+      }
+    );
+  } catch {
+    return null;
+  }
 }

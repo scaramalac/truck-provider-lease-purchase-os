@@ -64,7 +64,7 @@ export async function createFreightTransactionAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/settlements?error=duplicate-freight');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/settlements?freight=${encodeURIComponent(freightId)}`);
 }
@@ -385,7 +385,7 @@ export async function createSettlementDraftAction(formData: FormData) {
     if (message.includes('requires documented contractual')) redirect('/settlements?error=deduction-basis-required');
     if (message.includes('protection classification')) redirect('/settlements?error=chargeback-protection-class-required');
     if (message.includes('disputed charge-backs remain frozen')) redirect('/settlements?error=disputed-chargeback-frozen');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/settlements?draft=${encodeURIComponent(settlementId)}`);
 }
@@ -457,7 +457,7 @@ export async function approveSettlementAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/settlements?approved=${encodeURIComponent(settlementId)}`);
 }
@@ -483,7 +483,7 @@ export async function approveReconciliationExceptionAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/settlements?reconciliationException=${encodeURIComponent(reconciliationId)}`);
 }
@@ -510,7 +510,7 @@ export async function triageReconciliationOpenAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/settlements?reconciliationOpen=${encodeURIComponent(reconciliationId)}`);
 }
@@ -1104,7 +1104,7 @@ export async function reverseSettlementAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reversed_corrected', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversalJournalEntryId: posted.rows[0]!.post_journal_entry, paymentReversals, reason }) }, db);
     });
   } catch (error) {
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/settlements?reversed=${encodeURIComponent(settlementId)}`);
 }
@@ -1570,13 +1570,13 @@ export async function postSettlementAction(formData: FormData) {
       [context.organizationId, legalEntityId, settlementId, journalEntryId]
     );
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.posted', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ journalEntryId, tractorPayments }) }, db);
-  }).catch((error: unknown) => {
+  }).catch(async (error: unknown) => {
     if (error instanceof PurchasePaymentAllocationConflictError) redirect('/settlements?error=purchase-payment-allocation-conflict');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/settlements?posted=${encodeURIComponent(settlementId)}`);
 }

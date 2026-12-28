@@ -34,8 +34,9 @@ export async function recordIftaComplianceEventAction(formData: FormData) {
   if (periodYear !== null && (!Number.isInteger(periodYear) || periodYear < 2000 || periodYear > 2200)) redirect('/compliance?supplemental_error=invalid-period-year');
   if (periodQuarter !== null && (!Number.isInteger(periodQuarter) || periodQuarter < 1 || periodQuarter > 4)) redirect('/compliance?supplemental_error=invalid-period-quarter');
   const dueDate = supplementalDate(formData, 'dueDate');
+  let iftaEventId: string | undefined;
   try {
-    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    iftaEventId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const enrollment = await db.query<{ contractor_id: string }>(`select contractor_id from ifta_service_enrollments where id=$1 and organization_id=$2`, [enrollmentId, context.organizationId]);
       if (!enrollment.rows[0]) redirect('/compliance?supplemental_error=enrollment-not-found');
       const result = await db.query<{ id: string }>(
@@ -44,13 +45,15 @@ export async function recordIftaComplianceEventAction(formData: FormData) {
         [context.organizationId, enrollmentId, enrollment.rows[0]!.contractor_id, eventType, eventSubtype, periodYear, periodQuarter, dueDate, optionalNonnegativeIntegerCents(formData, 'governmentPassThroughCents'), optionalNonnegativeIntegerCents(formData, 'administrationRevenueCents'), optionalNonnegativeIntegerCents(formData, 'servicingCostCents'), optionalString(formData, 'reconciliationNotes')]
       );
       await auditLog({ organizationId: context.organizationId, contractorId: enrollment.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ifta.compliance_event_recorded', entityType: 'ifta_compliance_event', entityId: result.rows[0]!.id, afterHash: objectHash({ eventType, periodYear, periodQuarter }) }, db);
+      return result.rows[0]!.id;
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/compliance?supplemental_error=duplicate-ifta-event');
     throw error;
   }
   revalidatePath('/compliance');
-  redirect(`/compliance?supplemental=ifta-event&iftaEventId=${encodeURIComponent(result.rows[0]!.id)}`);
+  if (!iftaEventId) redirect('/compliance?supplemental_error=ifta-event-outcome-missing');
+  redirect(`/compliance?supplemental=ifta-event&iftaEventId=${encodeURIComponent(iftaEventId)}`);
 }
 
 export async function cancelSupplementalInsuranceAction(formData: FormData) {

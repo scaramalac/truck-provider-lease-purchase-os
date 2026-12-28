@@ -78,8 +78,9 @@ export async function configureIntegrationConnectionAction(formData: FormData) {
   if (/(password|secret|token|api[_-]?key)["'\s]*[:=]["'\s]*[^"'\s,}]/i.test(serialized)) redirect('/integrations?configError=configuration-invalid');
   const registered = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string }>(`select id from integration_connections where organization_id=$1 and provider=$2 and environment='development'`, [context.organizationId, provider]));
   if (!registered.rows[0]) redirect('/integrations?configError=configuration-invalid');
+  let configuredConnectionId: string | undefined;
   try {
-  const configuredConnectionId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  configuredConnectionId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
     const updated = await db.query<{ id: string }>(
       `update integration_connections
@@ -96,5 +97,6 @@ export async function configureIntegrationConnectionAction(formData: FormData) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/integrations?error=privileged-step-up-required');
     throw error;
   }
+  if (!configuredConnectionId) redirect('/integrations?configError=configuration-invalid');
   redirect(`/integrations?configured=${encodeURIComponent(configuredConnectionId)}`);
 }

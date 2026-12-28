@@ -160,7 +160,7 @@ export async function recordTreasuryRateAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/escrow-reserves?error=duplicate-rate-record');
-    redirectOnEnforcementError(error, '/escrow-reserves');
+    await redirectOnEnforcementError(error, '/escrow-reserves', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/escrow-reserves?rate=${encodeURIComponent(rateId)}`);
 }
@@ -229,7 +229,7 @@ export async function calculateEscrowInterestAction(formData: FormData) {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (message.includes('overlapping escrow interest period')) redirect('/escrow-reserves?error=overlapping-interest-period');
-    redirectOnEnforcementError(error, '/escrow-reserves');
+    await redirectOnEnforcementError(error, '/escrow-reserves', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   revalidatePath('/escrow-reserves');
   redirect(`/escrow-reserves?interest=${encodeURIComponent(periodId)}`);
@@ -314,7 +314,7 @@ export async function payEscrowInterestAction(formData: FormData) {
     // a raw 23505 must never surface.
     const pgError = error as { code?: string; constraint?: string };
     if (pgError.code === '23505' && pgError.constraint === 'posting_batches_source_unique') redirect('/escrow-reserves?error=interest-payment-idempotency-conflict');
-    redirectOnEnforcementError(error, '/escrow-reserves');
+    await redirectOnEnforcementError(error, '/escrow-reserves', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   revalidatePath('/escrow-reserves');
   redirect(`/escrow-reserves?interest_payment=${encodeURIComponent(paymentId)}`);
@@ -507,7 +507,7 @@ export async function processEscrowRefundAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/escrow-reserves?error=privileged-step-up-required');
-    redirectOnEnforcementError(error, '/escrow-reserves');
+    await redirectOnEnforcementError(error, '/escrow-reserves', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   revalidatePath('/escrow-reserves');
   redirect(`/escrow-reserves?refund=${encodeURIComponent(refundId)}`);
@@ -581,7 +581,7 @@ export async function processMaintenanceDisbursementAction(formData: FormData) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/escrow-reserves?error=privileged-step-up-required');
     const pgError = error as { code?: string; constraint?: string };
     if (pgError.code === '23505' && pgError.constraint === 'posting_batches_source_unique') redirect('/escrow-reserves?error=maintenance-disbursement-idempotency-conflict');
-    redirectOnEnforcementError(error, '/escrow-reserves');
+    await redirectOnEnforcementError(error, '/escrow-reserves', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   revalidatePath('/escrow-reserves');
   redirect(`/escrow-reserves?maintenance_disbursement=${encodeURIComponent(disbursementId)}`);
