@@ -45,7 +45,7 @@ function tableSortValue(value: React.ReactNode): string | number {
   return text;
 }
 
-export function DataTable({ headers, rows, caption, tableKey }: { headers: string[]; rows: React.ReactNode[][]; caption?: string; tableKey?: string }) {
+export function DataTable({ headers, rows, caption, tableKey, totalCount }: { headers: string[]; rows: React.ReactNode[][]; caption?: string; tableKey?: string; totalCount?: number }) {
   const accessibleCaption = caption ?? `${headers.slice(0, 3).join(' ')} table`;
   const usedIds = new Set<string>();
   const interactiveRows = rows.map((row, index) => {
@@ -64,7 +64,7 @@ export function DataTable({ headers, rows, caption, tableKey }: { headers: strin
       </table>
     </div>;
   }
-  return <InteractiveTable tableKey={tableKey ?? accessibleCaption.toLowerCase().replace(/[^a-z0-9]+/g, '-')} caption={accessibleCaption} headers={headers} rows={interactiveRows} />;
+  return <InteractiveTable tableKey={tableKey ?? accessibleCaption.toLowerCase().replace(/[^a-z0-9]+/g, '-')} caption={accessibleCaption} headers={headers} rows={interactiveRows} totalCount={totalCount} />;
 }
 
 export function MetricCard({ label, value, detail, tone = 'blue', icon }: { label: string; value: React.ReactNode; detail?: React.ReactNode; tone?: 'blue' | 'green' | 'violet' | 'cyan' | 'amber' | 'red' | 'gray'; icon?: React.ReactNode }) {

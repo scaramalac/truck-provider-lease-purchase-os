@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, RotateCcw, Search } from 'lucide-react';
@@ -40,12 +40,13 @@ function normalizePersistedView(value: Partial<PersistedView>): PersistedView {
   };
 }
 
-export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessage = 'No records match the current view' }: {
+export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessage = 'No records match the current view', totalCount }: {
   tableKey: string;
   headers: string[];
   rows: InteractiveTableRow[];
   caption: string;
   emptyMessage?: string;
+  totalCount?: number;
 }) {
   const storageKey = `tp-table-view-${tableKey}`;
   const [view, setView] = useState<PersistedView>(defaultView);
@@ -99,6 +100,19 @@ export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessag
   const currentPage = Math.min(page, pageCount);
   const visibleRows = filteredRows.slice((currentPage - 1) * view.pageSize, currentPage * view.pageSize);
   const visibleColumns = headers.map((_, index) => index).filter((index) => !view.hiddenColumns.includes(index));
+  const hasTotalCount = typeof totalCount === 'number' && Number.isFinite(totalCount) && totalCount >= 0;
+  const bounded = hasTotalCount && (totalCount as number) > rows.length;
+  const activeFilter = view.query.trim().length > 0 || view.filterText.trim().length > 0 || view.dateFrom.length > 0 || view.dateTo.length > 0;
+  const footerCountText = bounded
+    ? `${filteredRows.length} of ${rows.length} loaded records`
+    : `${filteredRows.length} of ${rows.length} records`;
+      <div>{footerPrefix} - page {currentPage} of {pageCount} - layout saved locally; filters retained only in this tab session</div>
+    ? `showing first ${rows.length} by recency of ${totalCount} organizational records - ${footerCountText}`
+    : footerCountText;
+  const searchPlaceholder = bounded ? `Search first ${rows.length} of ${totalCount} records` : 'Search visible records';
+  const boundedEmptyMessage = bounded && activeFilter
+    ? `no match in the first ${rows.length} of ${totalCount} organizational records - the record may exist beyond the loaded subset`
+    : `${emptyMessage}. Source records are never fabricated.`;
 
   const update = (patch: Partial<PersistedView>) => {
     setPage(1);
@@ -111,7 +125,7 @@ export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessag
 
   return <div className="space-y-3">
     <div className="grid gap-2 rounded-2xl border border-border bg-panel/50 p-3 sm:grid-cols-2 xl:grid-cols-4">
-      <label className="relative block"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" /><input aria-label={`Search ${caption}`} className={`${inputClassName} pl-9`} value={view.query} onChange={(event) => update({ query: event.target.value })} placeholder="Search visible records" /></label>
+      <label className="relative block"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" /><input aria-label={`Search ${caption}`} className={`${inputClassName} pl-9`} value={view.query} onChange={(event) => update({ query: event.target.value })} placeholder={searchPlaceholder} /></label>
       <label><span className="sr-only">Choose column filter</span><select aria-label={`Choose ${caption} column filter`} className={inputClassName} value={view.filterColumn} onChange={(event) => update({ filterColumn: event.target.value })}><option value="all">All columns</option>{headers.map((header, index) => <option key={`${header}-${index}`} value={index}>{header}</option>)}</select></label>
       <label><span className="sr-only">Column filter text</span><input aria-label={`Filter ${caption} column`} className={inputClassName} value={view.filterText} onChange={(event) => update({ filterText: event.target.value })} placeholder="Column filter" disabled={view.filterColumn === 'all'} /></label>
       <div className="flex flex-wrap gap-2">
@@ -131,11 +145,11 @@ export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessag
       <table className="w-full min-w-[720px] border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="sticky top-0 z-[1]"><tr>{visibleColumns.map((index) => <th key={`${headers[index]}-${index}`} className="border-b border-border bg-panel/90 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-muted backdrop-blur">{headers[index]}</th>)}</tr></thead>
-        <tbody>{visibleRows.length ? visibleRows.map((row, rowIndex) => <tr key={row.id ?? `${currentPage}-${rowIndex}`} className="border-b border-border/60 align-top last:border-b-0">{visibleColumns.map((columnIndex) => <td key={`${rowIndex}-${columnIndex}`} className="px-3 py-2.5">{row.cells[columnIndex]}</td>)}</tr>) : <tr><td className="px-3 py-8 text-center text-sm text-muted" colSpan={Math.max(1, visibleColumns.length)}>{emptyMessage}. Source records are never fabricated.</td></tr>}</tbody>
+        <tbody>{visibleRows.length ? visibleRows.map((row, rowIndex) => <tr key={row.id ?? `${currentPage}-${rowIndex}`} className="border-b border-border/60 align-top last:border-b-0">{visibleColumns.map((columnIndex) => <td key={`${rowIndex}-${columnIndex}`} className="px-3 py-2.5">{row.cells[columnIndex]}</td>)}</tr>) : <tr><td className="px-3 py-8 text-center text-sm text-muted" colSpan={Math.max(1, visibleColumns.length)}>{bounded ? boundedEmptyMessage : `${emptyMessage}. Source records are never fabricated.`}</td></tr>}</tbody>
       </table>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-      <div>{filteredRows.length} of {rows.length} records · page {currentPage} of {pageCount} · layout saved locally; filters retained only in this tab session</div>
+      <div>{footerPrefix} {'\u00B7'} page {currentPage} of {pageCount} {'\u00B7'} layout saved locally; filters retained only in this tab session</div>
       <div className="flex items-center gap-2"><select aria-label={`${caption} rows per page`} className="rounded-lg border border-border bg-card px-2 py-1" value={view.pageSize} onChange={(event) => update({ pageSize: Number(event.target.value) })}>{[10, 25, 50].map((size) => <option key={size} value={size}>{size}/page</option>)}</select><button type="button" className="rounded-lg border border-border bg-card px-2 py-1 disabled:opacity-50" disabled={currentPage <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))}>Previous</button><button type="button" className="rounded-lg border border-border bg-card px-2 py-1 disabled:opacity-50" disabled={currentPage >= pageCount} onClick={() => setPage((value) => Math.min(pageCount, value + 1))}>Next</button></div>
     </div>
   </div>;
