@@ -2234,3 +2234,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady
 - Canon: BU repair atom first DISCHARGE (protected-party consumer); money symmetry PASS 10/10 truth-in-leasing byte-verified; document-plane hypothesis third instance; depth-stratified genus named
+
+## cycle 337 — 2026-12-28T05:51:37Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: BU repair wave first landings verified (G1/G2/totalCount/equipment); ancillary consent CAPSTONE end-to-end byte-confirmed; event-identity echo verify-then-render PASS; launch-gate machinery census
