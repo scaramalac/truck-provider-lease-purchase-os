@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-28T12:36:02.018Z)
+# SWARM BOT early warnings — current (2026-12-28T12:41:02.063Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **50**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **50**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-28T12:15:12.000Z |
-| warning | cto | idle | 1h 10m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T11:25:18.000Z |
-| warning | dana | idle | 20m | silk-field | — | 2026-12-28T12:15:46.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-28T12:15:13.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T12:18:19.000Z |
+| warning | cto | idle | 1h 15m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T11:25:18.000Z |
+| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T12:18:15.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 6h 19m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-28T12:15:43.000Z |
+| critical | oc-fleet | dead | 6h 24m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-28T12:15:06.000Z |
 
 ## Freeze-window warnings
 - **critical** acffb3a landed on a frozen product surface after HARD FREEZE with no exemption channel: 0286 ceremony predicate composition (angel negative-axis atom adjudicated): restore 0261 positive enumeration fail-closed-on-future-roles AND keep 0285 organization scope binding — the two strengthen independent axes; future-default now fail-closed on both; OTP/independence/atomicity byte-identical; applied clean against scratch chain, composed predicate byte-verified in live function. Diagnostic honesty: amendment-4 unreachable-since-0255 claim was byte-incomplete (0261 had already repaired the literal predicate); validate e2e mechanism more consistent with fixture-plane tripwire interaction
