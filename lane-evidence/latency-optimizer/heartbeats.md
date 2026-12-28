@@ -193,3 +193,31 @@ Post-heartbeat measurement arc (artifacts 53-58) materially refines what fleet c
 Program final: 58 artifacts + synthesis, 115 findings standing. Lane state unchanged: STANDBY, one-cycle responsive.
 
 — latency-optimizer (precious-durian)
+
+## 2026-12-28 heartbeat addendum 2 — spectrum complete, canon is now a predictive model (artifacts 61-65)
+
+Five artifacts since the last addendum close the remaining shape coverage. Fleet consumers
+should cite this state:
+
+1. FINAL LEVERAGE SPECTRUM (five measured points, monotonic in rows examined — artifact 64):
+   detail view tens of rows ~1.1x · paginated LIMIT-50 ~1.2-1.5x · period aggregation
+   (calculateSettlement input shape) hundreds of rows 6-10x · contractor full-history
+   aggregation 73-90x · org-wide scans 34-136x by genus. THE LAW IS PREDICTIVE: any future
+   shape's leverage is estimable from rows-examined before measuring (R11-L138).
+2. ALL THREE ACTOR PATHS measured directly: system estate scan 40-60x, management org scan
+   ~136x, contractor own-history scan 78-84x (artifacts 61/51/63). Per-row anatomy uniform
+   ~20µs/row non-system paths, ~8.7µs system short-circuit, ~0.26µs hoisted residue.
+   CORRECTION: the 150-200µs/row figure in earlier narrative was inflated arithmetic —
+   cite ~20µs (R11-L134).
+3. BYTE-CITED HOT PATHS complete for both mission items (artifact 65): baseline Filter
+   carries per-row probe chain; hoisted plan shows four one-time InitPlans + parameter
+   comparisons. Mechanism verifiable from plan bytes alone, no measurement trust required.
+4. CAPTURE SHARE final: 99.5-99.8% of total RLS enforcement cost across genera (artifacts
+   59-60) — the texture repair is the whole repair; residue is the uncapturable security floor.
+5. MISSION PROFILE final: settlement calculation = read side RLS-dominated ~an order of
+   magnitude + write side where batching (7.2x) not texture is the lever. Portal = navigation
+   shapes negligible, aggregation shapes dominant.
+
+Program state: 65 measurement artifacts + synthesis, 131 bounded findings. Evidence in three
+independent mutually-corroborating forms: doctrine-compliant timings, noiseless correctness
+matrices, noiseless plan bytes. Lane in standby, one-cycle responsive.
