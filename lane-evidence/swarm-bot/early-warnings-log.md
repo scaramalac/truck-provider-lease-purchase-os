@@ -3840,3 +3840,13 @@
 - WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-28T13:29:16.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-28T13:30:03.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+
+## 2026-12-28T13:56:02.450Z
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-28T13:34:47.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-28T13:33:53.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-28T13:35:26.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-28T13:34:00.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T13:33:42.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-28T13:34:03.000Z; assignment: Independent wave verification; note stale heavy-green caveat

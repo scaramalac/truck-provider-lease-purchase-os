@@ -1,16 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-28T13:51:02.529Z)
+# SWARM BOT early warnings — current (2026-12-28T13:56:02.450Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **56**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **57**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 21m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-28T13:29:16.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T13:30:03.000Z |
+| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-28T13:34:47.000Z |
+| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 7h 34m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 7h 39m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T13:35:26.000Z |
+| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T13:34:00.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-28T13:33:42.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T13:34:03.000Z |
 
 ## Freeze-window warnings
+- **critical** 4c74ba1 landed on a frozen product surface after HARD FREEZE with no exemption channel: SECURITY HIGH repair: export-meta newline injection — audit export filter descriptor now structure-escaped via JSON.stringify (was raw searchParams interpolation into hash-authenticated artifact bytes; injected lines positionally indistinguishable from audit rows, hash covering the forgery); verification atom pins the escaped composition and refuses raw-interpolation shape; legal-workflow route confirmed enumeration-validated (z.enum), general-ledger static
 - **critical** 46fe3df landed on a frozen product surface after HARD FREEZE with no exemption channel: strict-null guards in echo-conversion test helpers (noUncheckedIndexedAccess composition) — waves 5/7 carried unguarded split/match indexing; tsc zero-error verified on merged estate
 - **critical** 9856e4f landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-8: final 4 censused suites green — inventory registrations completed, performance unknown-code fallback repaired, verified-render idiom pinned
 - **critical** cdeeedd landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-7: ancillary-settlement-cycle 3/3, rob-validation-guards 13/13 (seed-composition genus: union seed carries no tax filings — fixture arranges own row; taxUpdated echo), lifecycle-state-idempotency + rob-portal-write-gate absorb-disclosure, governed-function-inventory 3/3 — record_enforcement_flash registration gap CLOSED in inventory (real registration-currency gap, not just test pin)
