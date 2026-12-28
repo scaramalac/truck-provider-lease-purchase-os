@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 44 (scan concurrency)**: management-plane capacity crisis quantified — baseline org-wide scan 36s serial (0.091 q/s at 8-way), hoisted leverage 57-65x, strongest production-risk number in canon; concurrency matrix complete.
+
 **Artifact 43 (cold cache)**: cache plane closed — IO penalty additive ~150ms in both textures, hoisted leverage preserved underneath; caching-investment alternative foreclosed (worth at most ~12% of baseline envelope).
 
 **Artifact 42 (write overlap/waits)**: write capacity plane closed — overlap proven by timestamps, zero lock-wait species at 8 writers (no lock-avoidance design needed for parallel writers), write absolutes variance-bound ~4x on shared hardware (within-run ratios portable).
