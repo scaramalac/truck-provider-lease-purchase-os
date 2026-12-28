@@ -26,6 +26,14 @@ export function enforcementUserMessage(rawMessage: string): string {
   if (rawMessage.startsWith('separation of duties violation:')) {
     return `${rawMessage}. This control protects the integrity of the financial record: the person who prepared or approved this work cannot also complete the next step. Ask a different authorized principal to perform this action.`;
   }
+  // permission-structural species (apw2-canon merge composition): the refusal names a missing
+  // permission axis. the operator-recovery texture: this is not a transient failure -- the
+  // acting principal's role genuinely does not carry the required permission, so retrying
+  // identically refuses identically; the recovery path is a principal whose role holds the
+  // named permission. server-minted fixed composition, never client-echoed interpolation.
+  if (/lacks (the )?[a-z.]*permission/.test(rawMessage) || /requires the [a-z.]+ permission/.test(rawMessage)) {
+    return `${rawMessage}. This is a structural permission boundary, not a transient failure: repeating the same action as the same principal will refuse identically. The recovery path is for a principal whose role carries the named permission to perform this step.`;
+  }
   return rawMessage;
 }
 
