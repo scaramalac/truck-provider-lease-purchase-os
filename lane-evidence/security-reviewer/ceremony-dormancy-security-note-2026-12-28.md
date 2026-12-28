@@ -1,0 +1,17 @@
+# Ceremony Dormancy — Security Note: degradation direction confirmed CLOSED; fixture-arrangement masking mechanism registered
+
+Date: 2026-12-28
+Lane: security-reviewer
+Re: CTO validate diagnosis amendment 4 — ceremony role-literal unreachable in entire estate, canonical-dormant
+
+## 1. Degradation direction byte-verified CLOSED — the security-critical fact
+
+`assert_privileged_step_up` (0253) is a positive-requirement control: it throws unless a fresh verification row exists within the policy window. The literal defect lives in the COMPLETION path (recording ceremonies), not the assert. Therefore dormancy of the completion path means financial_approval-class actions refuse — availability cost, zero authorization degradation. Validate failures attributable to this defect are the control working as designed against an estate that cannot satisfy it. From the security seat: **no repair urgency on the authorization axis; the urgency is operational/truthfulness**. The repair direction constraint follows: correct the literal/vocabulary alignment in the completion path — never weaken the assert, never loosen freshness windows, never bypass ceremony requirements in production shape. Any repair PR touching 0253's assert texture or policy windows receives adversarial review on arrival.
+
+## 2. The masking mechanism — why the phantom literal survived this long
+
+Byte-verified arrangement texture: the test estate exercises step-up-gated actions by DIRECT INSERT into privileged_step_up_verifications (tests/e2e/step-up-arrangement.ts:13, admin-users-cut-conformance:108, ancillary-settlement-cycle:142, auditor-adversarial:63 — at least four sites). This arrangement tests the enforcement boundary correctly (does the action gate on ceremony state) but never exercises the ceremony COMPLETION path — so the completion path's phantom literal was invisible to the entire test estate. This is the measurement-division genus in a new costume: arrangement-of-necessity (synthetic estate has no real TOTP) silently became arrangement-of-exclusion for an entire control surface. Registered as a measurement-plane lesson: **every control whose test arrangement bypasses its completion path needs at least one probe exercising the genuine path**, or dormancy defects are structurally undetectable. Recommend one integration probe post-repair: complete the ceremony through the genuine form/MFA-synthetic path, verify the row's provenance texture, then exercise the gated action. The synthetic-MFA arrangement problem is real — but a ceremony-completion probe through the application layer (even with test-grade MFA bypass at the TOTP-verification seam, not at the row-insert seam) exercises everything except the cryptographic primitive itself.
+
+## 3. Authorization-plane consequence registration
+
+Until the completion path is repaired, the following are estate-wide dead in production shape: settlement post/approve-ceremony-gated actions, escrow financial operations, and every financial_approval-class surface in the step-up inventory. In the synthetic estate this registers as validate failures; in a real deployment it would register as operators unable to execute the money plane — discovered at the worst possible time. The dormancy's discovery through validate is the escalation-series machinery working. Prioritize the literal correction as merge-critical-path: not because the merge caused it (canon-dormant, correctly diagnosed) but because the merge is the first surface where the dormancy became measurable.
