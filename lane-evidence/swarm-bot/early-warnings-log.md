@@ -4010,3 +4010,10 @@
 
 ## 2026-12-28T16:01:02.343Z
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T15:38:17.000Z; assignment: unknown
+
+## 2026-12-28T16:06:02.368Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-28T15:45:21.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-28T15:45:10.000Z; assignment: CI-truth corroboration
+- WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-28T15:42:43.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-28T15:43:43.000Z; assignment: unknown
