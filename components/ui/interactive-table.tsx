@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, RotateCcw, Search } from 'lucide-react';
@@ -106,7 +106,7 @@ export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessag
   const footerCountText = bounded
     ? `${filteredRows.length} of ${rows.length} loaded records`
     : `${filteredRows.length} of ${rows.length} records`;
-      <div>{footerPrefix} - page {currentPage} of {pageCount} - layout saved locally; filters retained only in this tab session</div>
+const footerPrefix = bounded
     ? `showing first ${rows.length} by recency of ${totalCount} organizational records - ${footerCountText}`
     : footerCountText;
   const searchPlaceholder = bounded ? `Search first ${rows.length} of ${totalCount} records` : 'Search visible records';
