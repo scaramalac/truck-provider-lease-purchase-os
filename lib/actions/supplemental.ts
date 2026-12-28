@@ -50,7 +50,7 @@ export async function recordIftaComplianceEventAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/compliance');
-  redirect('/compliance?supplemental=ifta-event');
+  redirect(`/compliance?supplemental=ifta-event&iftaEventId=${encodeURIComponent(result.rows[0]!.id)}`);
 }
 
 export async function cancelSupplementalInsuranceAction(formData: FormData) {
@@ -72,7 +72,7 @@ export async function cancelSupplementalInsuranceAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, contractorId: existing.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'supplemental_insurance.cancelled_modeling_only', entityType: 'supplemental_insurance_enrollment', entityId: enrollmentId, afterHash: objectHash({ cancellationDate, refundCents }) }, db);
   });
   revalidatePath('/compliance');
-  redirect('/compliance?supplemental=insurance-cancelled');
+  redirect(`/compliance?supplemental=insurance-cancelled&insuranceEnrollmentId=${encodeURIComponent(enrollmentId)}`);
 }
 
 export async function updateRelocationTaskAction(formData: FormData) {
@@ -95,5 +95,5 @@ export async function updateRelocationTaskAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'relocation.task_updated', entityType: 'business_relocation_task', entityId: taskId, afterHash: objectHash({ status }) }, db);
   });
   revalidatePath('/compliance');
-  redirect('/compliance?supplemental=relocation-updated');
+  redirect(`/compliance?supplemental=relocation-updated&relocationTaskId=${encodeURIComponent(taskId)}`);
 }
