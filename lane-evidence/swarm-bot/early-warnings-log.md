@@ -4193,3 +4193,12 @@
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T17:28:35.000Z; assignment: unknown
 - WARNING: `transport-primary` entered idle (was active), age 21m, last activity 2026-12-28T17:29:50.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-28T17:29:16.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T17:56:01.604Z
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T17:34:48.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
