@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 46 (full-program gate)**: per-case compression table through the driver path (settlement list 5.2x, journal 2.6x) + the flaky-gate finding — baseline straddles the CI budget boundary (coin-flip red/green), repair moves distribution 3.3x clear. Supersedes artifact 45 binary framing.
+
 **Artifact 45 (performance gate closed-loop)**: THE decisive artifact — the repo-native performance gate FAILS unrepaired at synthetic-fleet scale (journal aggregation p95 1024/2096ms over budget) and PASSES with journal_lines alone hoisted; residual map orders remaining repair exactly as leverage map predicted.
 
 **Artifact 44 (scan concurrency)**: management-plane capacity crisis quantified — baseline org-wide scan 36s serial (0.091 q/s at 8-way), hoisted leverage 57-65x, strongest production-risk number in canon; concurrency matrix complete.
