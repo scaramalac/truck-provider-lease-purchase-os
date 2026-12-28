@@ -1,19 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-28T13:31:02.945Z)
+# SWARM BOT early warnings — current (2026-12-28T13:36:02.336Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **54**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **52**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 7h 14m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 7h 19m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-28T13:15:47.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-28T13:10:00.000Z |
 
 ## Freeze-window warnings
-- **critical** 3dfb629 landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-4: escrow-interest-concurrency 8/8 green locally (was 5 failed) — payment/calculation echo keys distinguished (interest_payment vs interest uuid carriers), absorb-disclosure for exact-retry pins, source-code wiring pins updated to absorb shape; keyed idempotency-conflict literal retained (correct keyed refusal)
-- **critical** 35baa96 landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-3: escrow-disbursement-reversal 9/9 green locally (was 8 failed) — event-identity echoes + absorb-disclosure conversion: exact-retry and concurrent-reversal expectations now assert both redirects carry the SAME object uuid (single-write proven by uuid uniqueness), duplicate/already-exists literals retired by design
-- **critical** 0bce1ca landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-2: floor-lifecycle suite 16/16 green locally (was 10 failed) — mirrorSeedContractTransactionInputs variant for scratch-built contracts + expectEnforcementFlashRedirect genus-3 helper (verifies flash transport shape AND server-side control message content); three-genus replication pattern byte-exact
-- **critical** 38ed6e4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** 41eaecc landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-5: 4 suites green locally — equipment-group-actions 8/8, admin-optimistic-concurrency 6/6 (echo-param prefix matching: success literal + object-id param composition), settlement-reconciliation-approval 5/5, purchase-credit-rr061 5/5 (genus-1 mirror + genus-2 echoes)
+- **critical** 10c7fde landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** acffb3a landed on a frozen product surface after HARD FREEZE with no exemption channel: 0286 ceremony predicate composition (angel negative-axis atom adjudicated): restore 0261 positive enumeration fail-closed-on-future-roles AND keep 0285 organization scope binding — the two strengthen independent axes; future-default now fail-closed on both; OTP/independence/atomicity byte-identical; applied clean against scratch chain, composed predicate byte-verified in live function. Diagnostic honesty: amendment-4 unreachable-since-0255 claim was byte-incomplete (0261 had already repaired the literal predicate); validate e2e mechanism more consistent with fixture-plane tripwire interaction
 - **critical** 60df8f5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** a6d4201 landed on a frozen product surface after HARD FREEZE with no exemption channel: m

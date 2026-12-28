@@ -3819,3 +3819,7 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-28T13:10:00.000Z; assignment: unknown
+
+## 2026-12-28T13:36:02.336Z
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-28T13:15:47.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
