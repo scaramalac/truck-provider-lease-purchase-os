@@ -3870,3 +3870,7 @@
 
 ## 2026-12-28T14:16:02.465Z
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-28T13:55:09.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+
+## 2026-12-28T14:21:02.521Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T13:58:18.000Z; assignment: unknown
