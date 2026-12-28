@@ -213,7 +213,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await expect(page.locator('tr', { hasText: contractorName }).first()).toContainText('draft');
   const settlementSearch = page.getByLabel('Search Settlement statements');
   await settlementSearch.fill('no matching synthetic settlement');
-  await expect(page.getByText('No settlement records match the current view')).toBeVisible();
+  await expect(page.getByText(/no match in the first \d+ of \d+ organizational records/)).toBeVisible();
   await settlementSearch.fill(contractorName);
   await expect(page.locator('tr', { hasText: contractorName }).first()).toContainText('draft');
   await page.getByLabel('Sort Settlement statements').selectOption({ label: 'Sort: Net' });

@@ -34,6 +34,16 @@ async function signInOwner(page: import('@playwright/test').Page) {
 }
 
 test('interactive management UAT walkthrough covers twenty controlled lifecycle and performance-intelligence steps without exposing credentials', async ({ page }) => {
+  // Owner staff-hat arrangement BEFORE sign-in: the owner-operator runs the integrations
+  // workflow wearing the executive staff hat, exactly as a small-fleet principal does in
+  // operation. The company_owner integrations.manage adjudication stays open (phase-40 item)
+  // — this grant does not presuppose it; it arranges the dual-hat principal explicitly.
+  // Arranged before session establishment because mid-session role expansion correctly
+  // resets mfa_verified under the 0024 enforcement, which would force re-verification.
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) select $1,id,'executive_management','organization',$1 from users where email='synthetic.owner@example.invalid' on conflict do nothing`, [organizationId]);
+  });
   await signInUser(page, 'synthetic.owner@example.invalid');
   await page.goto('/uat');
   await expect(page.getByRole('heading', { name: 'Interactive final acceptance walkthrough' })).toBeVisible();
@@ -86,11 +96,6 @@ test('interactive management UAT walkthrough covers twenty controlled lifecycle 
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
     }
-    // Owner staff-hat arrangement: the owner-operator runs the integrations workflow wearing
-    // the executive staff hat, exactly as a small-fleet principal does in operation. The
-    // company_owner integrations.manage adjudication stays open (phase-40 item) — this grant
-    // does not presuppose it; it arranges the dual-hat principal explicitly.
-    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) select $1,id,'executive_management','organization',$1 from users where email='synthetic.owner@example.invalid' on conflict do nothing`, [organizationId]);
   });
   await page.goto('/integrations');
   await page.locator('input[name="file"]').setInputFiles({ name: `uat-freight-${unique}.csv`, mimeType: 'text/csv', buffer: Buffer.from(uploadText) });
