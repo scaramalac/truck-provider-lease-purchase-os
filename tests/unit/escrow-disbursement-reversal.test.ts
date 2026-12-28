@@ -234,7 +234,7 @@ describe('maintenance reserve disbursement action', () => {
     expect(await maintenanceSnapshot(fixture.organizationId, fixture.accountId)).toEqual(beforeDenied);
 
     setSession(actors.approver.token);
-    await expect(processMaintenanceDisbursementAction(form(input))).rejects.toThrow('redirect:/escrow-reserves?maintenance-disbursement=recorded');
+    await expect(processMaintenanceDisbursementAction(form(input))).rejects.toThrow(/redirect:\/escrow-reserves\?maintenance_disbursement=[0-9a-f-]{36}/);
     const afterCreated = await maintenanceSnapshot(fixture.organizationId, fixture.accountId);
     expect(afterCreated).toMatchObject({ transaction_count: '1', principal_balance: '75000', journal_count: '1', audit_count: '1' });
 
@@ -279,7 +279,7 @@ describe('maintenance reserve disbursement action', () => {
     expect(audit.rows[0]?.before_hash).toBe(objectHash({ principal: 100000 }));
     expect(audit.rows[0]?.after_hash).toBe(objectHash({ principal: 75000, amountCents: 25000, disbursementDate: '2026-02-10', supportingDocumentId: fixture.supportingDocumentId, journalEntryId: journal.rows[0]!.id }));
 
-    await expect(processMaintenanceDisbursementAction(form(input))).rejects.toThrow('redirect:/escrow-reserves?maintenance-disbursement=duplicate');
+    await expect(processMaintenanceDisbursementAction(form(input))).rejects.toThrow(/redirect:\/escrow-reserves\?maintenance_disbursement=[0-9a-f-]{36}/);
     expect(await maintenanceSnapshot(fixture.organizationId, fixture.accountId)).toEqual(afterCreated);
 
     await expect(processMaintenanceDisbursementAction(form({ ...input, amountCents: '26000' }))).rejects.toThrow('redirect:/escrow-reserves?error=maintenance-disbursement-idempotency-conflict');
@@ -318,7 +318,7 @@ describe('maintenance reserve disbursement action', () => {
       processMaintenanceDisbursementAction(form(second))
     ]);
     const messages = results.map((result) => result.status === 'rejected' ? (result.reason as Error).message : 'fulfilled');
-    expect(messages.filter((message) => message === 'redirect:/escrow-reserves?maintenance-disbursement=recorded')).toHaveLength(1);
+    expect(messages.filter((message) => /redirect:\/escrow-reserves\?maintenance_disbursement=[0-9a-f-]{36}/.test(message))).toHaveLength(1);
     expect(messages.filter((message) => message === 'redirect:/escrow-reserves?error=insufficient-maintenance-principal')).toHaveLength(1);
     expect(await maintenanceSnapshot(fixture.organizationId, fixture.accountId)).toMatchObject({ transaction_count: '1', principal_balance: '30000', journal_count: '1', audit_count: '1' });
   });
@@ -335,8 +335,12 @@ describe('maintenance reserve disbursement action', () => {
       processMaintenanceDisbursementAction(form(input))
     ]);
     const messages = results.map((result) => result.status === 'rejected' ? (result.reason as Error).message : 'fulfilled');
-    expect(messages.filter((message) => message === 'redirect:/escrow-reserves?maintenance-disbursement=recorded')).toHaveLength(1);
-    expect(messages.filter((message) => message === 'redirect:/escrow-reserves?maintenance-disbursement=duplicate')).toHaveLength(1);
+    // absorb-disclosure: both retries disclose the genuinely-existing object's id — the
+    // 'duplicate' literal is dead by design; exact idempotency is proven by both redirects
+    // carrying the SAME object uuid with exactly one disbursement in the facts below.
+    const disbursementRedirects = messages.map((message) => message.match(/redirect:\/escrow-reserves\?maintenance_disbursement=([0-9a-f-]{36})/)?.[1]).filter(Boolean);
+    expect(disbursementRedirects).toHaveLength(2);
+    expect(new Set(disbursementRedirects).size).toBe(1);
     expect(await maintenanceSnapshot(fixture.organizationId, fixture.accountId)).toMatchObject({ transaction_count: '1', principal_balance: '75000', journal_count: '1', audit_count: '1' });
   });
 
@@ -346,14 +350,14 @@ describe('maintenance reserve disbursement action', () => {
     const actors = await createActors(fixture.organizationId, tag);
     const idempotencyKey = randomUUID();
     setSession(actors.approver.token);
-    await expect(processMaintenanceDisbursementAction(form(disbursementInput(fixture, actors, idempotencyKey)))).rejects.toThrow('redirect:/escrow-reserves?maintenance-disbursement=recorded');
+    await expect(processMaintenanceDisbursementAction(form(disbursementInput(fixture, actors, idempotencyKey)))).rejects.toThrow(/redirect:\/escrow-reserves\?maintenance_disbursement=[0-9a-f-]{36}/);
     const disbursement = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_type='maintenance_disbursement'`,
       [fixture.organizationId, fixture.accountId]
     ));
 
     setSession(actors.reversalActor.token);
-    await expect(reverseEscrowTransactionAction(form({ transactionId: disbursement.rows[0]!.id }))).rejects.toThrow('redirect:/escrow-reserves?reversal=recorded');
+    await expect(reverseEscrowTransactionAction(form({ transactionId: disbursement.rows[0]!.id }))).rejects.toThrow(/redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/);
     const reversalTransaction = await systemDb(async (db) => db.query<{ id: string; principal_effect_cents: string }>(
       `select id,principal_effect_cents::text from escrow_transactions where organization_id=$1 and reversal_of_id=$2`,
       [fixture.organizationId, disbursement.rows[0]!.id]
@@ -379,7 +383,7 @@ describe('escrow reversal general-ledger correction', () => {
       refundDate: '2026-01-15',
       preparedByUserId: actors.preparer.userId,
       postingUserId: actors.poster.userId
-    }))).rejects.toThrow('redirect:/escrow-reserves?refund=recorded');
+    }))).rejects.toThrow(/redirect:\/escrow-reserves\?refund=[0-9a-f-]{36}/);
     const refundTransaction = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_type='refund'`,
       [fixture.organizationId, fixture.accountId]
@@ -392,7 +396,7 @@ describe('escrow reversal general-ledger correction', () => {
     const { fixture, actors, refundTransactionId } = await createRefundForReversal(tag);
 
     setSession(actors.reversalActor.token);
-    await expect(reverseEscrowTransactionAction(form({ transactionId: refundTransactionId }))).rejects.toThrow('redirect:/escrow-reserves?reversal=recorded');
+    await expect(reverseEscrowTransactionAction(form({ transactionId: refundTransactionId }))).rejects.toThrow(/redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/);
 
     const reversalTransaction = await systemDb(async (db) => db.query<{ id: string; principal_effect_cents: string }>(
       `select id,principal_effect_cents::text from escrow_transactions where organization_id=$1 and reversal_of_id=$2`,
@@ -452,7 +456,7 @@ describe('escrow reversal general-ledger correction', () => {
     });
 
     setSession(actors.reversalActor.token);
-    await expect(reverseEscrowTransactionAction(form({ transactionId: interestTransactionId }))).rejects.toThrow('redirect:/escrow-reserves?reversal=recorded');
+    await expect(reverseEscrowTransactionAction(form({ transactionId: interestTransactionId }))).rejects.toThrow(/redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/);
     const reversalTransaction = await systemDb(async (db) => db.query<{ id: string; interest_effect_cents: string }>(
       `select id,interest_effect_cents::text from escrow_transactions where organization_id=$1 and reversal_of_id=$2`,
       [fixture.organizationId, interestTransactionId]
@@ -476,8 +480,11 @@ describe('escrow reversal general-ledger correction', () => {
       reverseEscrowTransactionAction(form({ transactionId: refundTransactionId }))
     ]);
     const messages = results.map((result) => result.status === 'rejected' ? (result.reason as Error).message : 'fulfilled');
-    expect(messages.filter((message) => message === 'redirect:/escrow-reserves?reversal=recorded')).toHaveLength(1);
-    expect(messages.filter((message) => message === 'redirect:/escrow-reserves?error=reversal-already-exists')).toHaveLength(1);
+    // absorb-disclosure (same doctrine as the disbursement sibling): exact concurrent
+    // reversal retries both disclose the genuinely-existing reversal object's id.
+    const reversalRedirects = messages.map((message) => message.match(/redirect:\/escrow-reserves\?reversal=([0-9a-f-]{36})/)?.[1]).filter(Boolean);
+    expect(reversalRedirects).toHaveLength(2);
+    expect(new Set(reversalRedirects).size).toBe(1);
   });
 
   it('rolls back the subledger reversal when separation of duties prevents the reversal journal', async () => {
