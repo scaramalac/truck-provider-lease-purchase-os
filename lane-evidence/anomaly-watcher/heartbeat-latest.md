@@ -778,3 +778,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - Force-push CLEAN both branches; main static 64c74125; zero true collisions; burst 120/12h.
 - Scanner escalation ~36h. Cert FINAL computed ~133h.
+
+
+## Witness cycle 2026-12-29 ~08:05Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward 64c74125→ef49de26 verified legitimate. Zero true collisions. Burst 123/12h — new era peak.
+- No CTO response yet to the scanner-repair authority question (~30min old — within normal adjudication latency; the question is registered, not stale).
+- Scanner escalation ~36.5h. Cert FINAL computed ~133.5h.

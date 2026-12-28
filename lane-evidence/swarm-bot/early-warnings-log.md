@@ -3930,3 +3930,40 @@
 - WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-28T14:38:44.000Z; assignment: unknown
 - WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T14:39:29.000Z; assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-28T14:38:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-28T15:06:02.357Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T14:45:40.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-28T14:45:45.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T15:11:02.404Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-28T14:48:35.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `gino` entered idle (was active), age 23m, last activity 2026-12-28T14:47:13.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T15:16:02.309Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T14:55:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T15:21:02.361Z
+- WARNING: `alva` entered idle (was active), age 22m, last activity 2026-12-28T14:58:35.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-28T14:58:49.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-28T15:00:19.000Z; assignment: unknown
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-28T14:59:23.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-28T15:00:33.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T15:26:02.460Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-28T15:05:07.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `local-security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T15:03:39.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T15:03:22.000Z; assignment: Security review/verdict relay
+- WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-28T15:03:31.000Z; assignment: unknown
