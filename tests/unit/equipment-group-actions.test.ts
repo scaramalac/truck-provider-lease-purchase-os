@@ -377,8 +377,8 @@ describe('equipment group action orchestration boundaries', () => {
     const fullInput = fullAcquisitionInput(fixture.equipmentUnitId);
     const minimalInput = minimalAcquisitionInput();
 
-    await expect(recordEquipmentAcquisitionAction(form(fullInput))).rejects.toThrow('redirect:/equipment-financing?acquisition=recorded');
-    await expect(recordEquipmentAcquisitionAction(form(minimalInput))).rejects.toThrow('redirect:/equipment-financing?acquisition=recorded');
+    await expect(recordEquipmentAcquisitionAction(form(fullInput))).rejects.toThrow(/redirect:\/equipment-financing\?acquisition=[0-9a-f-]{36}/);
+    await expect(recordEquipmentAcquisitionAction(form(minimalInput))).rejects.toThrow(/redirect:\/equipment-financing\?acquisition=[0-9a-f-]{36}/);
     expect(mocks.requirePermission).toHaveBeenNthCalledWith(1, 'equipment.write');
     expect(mocks.requirePermission).toHaveBeenNthCalledWith(2, 'equipment.write');
     expect(mocks.getSessionTokenHash).toHaveBeenCalledTimes(2);
@@ -720,7 +720,7 @@ describe('equipment group action orchestration boundaries', () => {
     ];
     const forms = cases.map((testCase) => delinquencyForm(fixture, testCase));
     for (const input of forms) {
-      await expect(recordEquipmentFinancingDelinquencyAction(form(input))).rejects.toThrow('redirect:/equipment-financing?delinquency=recorded');
+      await expect(recordEquipmentFinancingDelinquencyAction(form(input))).rejects.toThrow(/redirect:\/equipment-financing\?delinquency=[0-9a-f-]{36}/);
     }
     expect(mocks.requirePermission).toHaveBeenCalledTimes(7);
     expect(mocks.requirePermission).toHaveBeenLastCalledWith('purchase.manage');
@@ -826,7 +826,7 @@ describe('equipment group action orchestration boundaries', () => {
       notes: 'Synthetic recovery boundary notes'
     };
 
-    await expect(recordEquipmentRecoveryAction(form(input))).rejects.toThrow('redirect:/equipment-financing?recovery=recorded');
+    await expect(recordEquipmentRecoveryAction(form(input))).rejects.toThrow(/redirect:\/equipment-financing\?recovery=[0-9a-f-]{36}/);
     expect(mocks.requirePermission).toHaveBeenCalledWith('purchase.manage');
 
     const rows = await managementRead(fixture, async (db) => db.query<{
@@ -926,8 +926,8 @@ describe('equipment group action orchestration boundaries', () => {
       methodology: 'M'.repeat(1000)
     };
 
-    await expect(recordEquipmentCreditLossAssessmentAction(form(zeroInput))).rejects.toThrow('redirect:/equipment-financing?creditLoss=recorded');
-    await expect(recordEquipmentCreditLossAssessmentAction(form(maxInput))).rejects.toThrow('redirect:/equipment-financing?creditLoss=recorded');
+    await expect(recordEquipmentCreditLossAssessmentAction(form(zeroInput))).rejects.toThrow(/redirect:\/equipment-financing\?creditLoss=[0-9a-f-]{36}/);
+    await expect(recordEquipmentCreditLossAssessmentAction(form(maxInput))).rejects.toThrow(/redirect:\/equipment-financing\?creditLoss=[0-9a-f-]{36}/);
     expect(mocks.requirePermission).toHaveBeenCalledTimes(2);
     expect(mocks.requirePermission).toHaveBeenLastCalledWith('purchase.manage');
 
