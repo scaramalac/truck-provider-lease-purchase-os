@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-28T07:21:01.866Z)
+# SWARM BOT early warnings — current (2026-12-28T07:26:01.795Z)
 
 Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **27**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-28T06:58:51.000Z |
-| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T06:58:47.000Z |
+| warning | dana | idle | 22m | silk-field | — | 2026-12-28T07:03:18.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | oc-fleet | idle | 1h 4m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | oc-fleet | idle | 1h 9m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-28T07:03:02.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T06:59:52.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T07:05:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 82bf367 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(performance): restore em-dash mojibake in oc-lp25 worker output
