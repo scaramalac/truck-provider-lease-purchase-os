@@ -3477,3 +3477,10 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T09:46:01.740Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-28T09:25:18.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-28T09:24:53.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-28T09:24:24.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-28T09:24:08.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
