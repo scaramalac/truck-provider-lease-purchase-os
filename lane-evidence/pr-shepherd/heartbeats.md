@@ -2294,3 +2294,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady
 - Canon: CRITICAL not_applicable self-declaration voids consent lattice (operator bypass byte-verified); money-path-first-execution historic; basis disclosure cent-exact
+
+## cycle 349 — 2026-12-28T10:55:46Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: not_applicable CRITICAL repaired PASS one-cycle (birth-channel exclusivity, self-declaration dead); Mission-1 CLOSED; money-path capstone nine-principal; audit inventory 100%
