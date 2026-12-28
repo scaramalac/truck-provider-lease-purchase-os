@@ -3463,3 +3463,10 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-28T09:10:04.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T09:08:44.000Z; assignment: Security review/verdict relay
+
+## 2026-12-28T09:36:01.782Z
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-28T09:15:38.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-28T09:14:50.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-28T09:15:06.000Z; assignment: Independent wave verification; note stale heavy-green caveat
