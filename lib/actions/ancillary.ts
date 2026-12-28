@@ -563,8 +563,9 @@ export async function createAncillaryChargeEventAction(formData: FormData) {
   const commercial = cents(formData, 'commercialRevenueCents');
   if (contractorCharge < government + premium + commercial) ancillaryError('charge-components-exceed-contractor-charge');
   if (!optionalString(formData, 'contractualBasis')) ancillaryError('contractual-basis-required');
+  let chargeEventId: string | undefined;
   try {
-    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    chargeEventId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const election = await db.query<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string; status: string }>(
         `select e.contractor_id,e.service_catalog_id,c.responsible_legal_entity_id,e.status from contractor_service_elections e join ancillary_service_catalog c on c.id=e.service_catalog_id and c.organization_id=e.organization_id where e.id=$1 and e.organization_id=$2`,
         [electionId, context.organizationId]
@@ -579,6 +580,7 @@ export async function createAncillaryChargeEventAction(formData: FormData) {
         [context.organizationId, electionId, election.rows[0]!.contractor_id, election.rows[0]!.service_catalog_id, election.rows[0]!.responsible_legal_entity_id, invoice, serviceDate, periodStart, periodEnd, quantity(formData, 'quantity'), cents(formData, 'unitChargeCents', contractorCharge), contractorCharge, government, premium, commercial, cents(formData, 'commissionRevenueCents'), cents(formData, 'referralRevenueCents'), cents(formData, 'directCostCents'), cents(formData, 'incrementalAdministrationCostCents'), cents(formData, 'taxCollectedCents'), cents(formData, 'discountCreditCents'), cents(formData, 'refundCents'), optionalString(formData, 'contractualBasis'), supportingDocumentId, optionalString(formData, 'sourceReference')]
       );
       await auditLog({ organizationId: context.organizationId, contractorId: election.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.charge_created_pending_authorization', entityType: 'ancillary_service_charge_event', entityId: result.rows[0]!.id }, db);
+      return result.rows[0]!.id;
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-charge-or-invoice');
@@ -586,7 +588,8 @@ export async function createAncillaryChargeEventAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?charge=created');
+  if (!chargeEventId) ancillaryError('charge-outcome-missing');
+  redirect(`/ancillary-revenue?charge=${encodeURIComponent(chargeEventId)}`);
 }
 
 export async function authorizeAncillaryChargeAction(formData: FormData) {
@@ -611,7 +614,7 @@ export async function authorizeAncillaryChargeAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.charge_authorized_synthetic', entityType: 'ancillary_service_charge_event', entityId: chargeId }, db);
   });
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?charge=authorized');
+  redirect(`/ancillary-revenue?chargeAuthorized=${encodeURIComponent(chargeId)}`);
 }
 
 export async function recordAncillaryFinancialEventAction(formData: FormData) {
