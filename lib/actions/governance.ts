@@ -90,7 +90,7 @@ export async function updateGovernanceControlAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/compliance');
-  redirect('/compliance?governance=updated#governance-controls');
+  redirect(`/compliance?governance=updated&controlId=${encodeURIComponent(controlId)}#governance-controls`);
 }
 
 export async function createCorrectiveActionAction(formData: FormData) {
@@ -113,7 +113,7 @@ export async function createCorrectiveActionAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'corrective_action.created', entityType: 'corrective_action', entityId: result.rows[0]!.id, afterHash: objectHash({ title, dueDate }) }, db);
   });
   revalidatePath('/compliance');
-  redirect('/compliance?governance=corrective-created#governance-controls');
+  redirect(`/compliance?governance=corrective-created&correctiveActionId=${encodeURIComponent(result.rows[0]!.id)}#governance-controls`);
 }
 
 export async function updateCorrectiveActionAction(formData: FormData) {
@@ -142,7 +142,7 @@ export async function updateCorrectiveActionAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/compliance');
-  redirect('/compliance?governance=corrective-updated#governance-controls');
+  redirect(`/compliance?governance=corrective-updated&correctiveActionId=${encodeURIComponent(actionId)}#governance-controls`);
 }
 
 export async function createWorkflowInstanceAction(formData: FormData) {
@@ -172,7 +172,7 @@ export async function createWorkflowInstanceAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'workflow.instance_created', entityType: 'workflow_instance', entityId: instance.rows[0]!.id, afterHash: objectHash({ trigger }) }, db);
   });
   revalidatePath('/compliance');
-  redirect('/compliance?workflow=created#workflows');
+  redirect(`/compliance?workflow=created&workflowInstanceId=${encodeURIComponent(instance.rows[0]!.id)}#workflows`);
 }
 
 export async function updateWorkflowInstanceAction(formData: FormData) {
@@ -207,7 +207,7 @@ export async function updateWorkflowInstanceAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, contractorId: workflow.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'workflow.status_updated', entityType: 'workflow_instance', entityId: workflowId, afterHash: objectHash({ status, escalationLevel }) }, db);
   });
   revalidatePath('/compliance');
-  redirect('/compliance?workflow=updated#workflows');
+  redirect(`/compliance?workflow=updated&workflowInstanceId=${encodeURIComponent(workflowId)}#workflows`);
 }
 
 export async function markNotificationReadAction(formData: FormData) {
@@ -272,5 +272,5 @@ export async function updateRelatedPartyFinancingControlAction(formData: FormDat
     throw error;
   }
   revalidatePath('/compliance');
-  redirect('/compliance?governance=related-party-updated#related-party-controls');
+  redirect(`/compliance?governance=related-party-updated&conflictId=${encodeURIComponent(conflictId)}#related-party-controls`);
 }

@@ -86,13 +86,118 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
           return workflowRow.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
         })()
       : { state: 'none' as const };
-    return { gates: gatesResult, configs: configsResult, ifta, iftaEvents, insurance, jurisdictions, locations, relocation, governanceControls, risks, correctiveActions, regulatoryChanges, conflicts, workflowDefinitions, workflowInstances, users, contractors, notifications, contractInstances, matrixArtifacts, approvalVerification };
+    const supplementalKey = typeof params.supplemental === 'string' ? params.supplemental : null;
+    const supplementalVerification = await (async () => {
+      if (supplementalKey === 'ifta-event') {
+        const ref = typeof params.iftaEventId === 'string' ? params.iftaEventId : null;
+        if (!ref) return { state: 'lineage_incomplete' as const };
+        const row = await db.query<{ id: string }>(`select id from ifta_compliance_events where id=$1 and organization_id=$2 limit 1`, [ref, context.organizationId]);
+        return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
+      }
+      if (supplementalKey === 'insurance-cancelled') {
+        const ref = typeof params.insuranceEnrollmentId === 'string' ? params.insuranceEnrollmentId : null;
+        if (!ref) return { state: 'lineage_incomplete' as const };
+        const row = await db.query<{ id: string }>(`select id from supplemental_insurance_enrollments where id=$1 and organization_id=$2 and status='cancelled' limit 1`, [ref, context.organizationId]);
+        return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
+      }
+      if (supplementalKey === 'relocation-updated') {
+        const ref = typeof params.relocationTaskId === 'string' ? params.relocationTaskId : null;
+        if (!ref) return { state: 'lineage_incomplete' as const };
+        const row = await db.query<{ id: string }>(`select id from business_relocation_tasks where id=$1 and organization_id=$2 and status='not_applicable' limit 1`, [ref, context.organizationId]);
+        return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
+      }
+      return { state: 'none' as const };
+    })();
+    const governanceKey = typeof params.governance === 'string' ? params.governance : null;
+    const governanceVerification = await (async () => {
+      if (governanceKey === 'updated') {
+        const ref = typeof params.controlId === 'string' ? params.controlId : null;
+        if (!ref) return { state: 'lineage_incomplete' as const };
+        const row = await db.query<{ id: string }>(`select id from governance_controls where id=$1 and organization_id=$2 limit 1`, [ref, context.organizationId]);
+        return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
+      }
+      if (governanceKey === 'corrective-created' || governanceKey === 'corrective-updated') {
+        const ref = typeof params.correctiveActionId === 'string' ? params.correctiveActionId : null;
+        if (!ref) return { state: 'lineage_incomplete' as const };
+        const row = await db.query<{ id: string }>(`select id from corrective_actions where id=$1 and organization_id=$2 limit 1`, [ref, context.organizationId]);
+        return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
+      }
+      if (governanceKey === 'related-party-updated') {
+        const ref = typeof params.conflictId === 'string' ? params.conflictId : null;
+        if (!ref) return { state: 'lineage_incomplete' as const };
+        const row = await db.query<{ id: string }>(`select id from conflict_of_interest_register where id=$1 and organization_id=$2 limit 1`, [ref, context.organizationId]);
+        return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
+      }
+      return { state: 'none' as const };
+    })();
+    const workflowKey = typeof params.workflow === 'string' ? params.workflow : null;
+    const workflowVerification = await (async () => {
+      if (workflowKey === 'created' || workflowKey === 'updated') {
+        const ref = typeof params.workflowInstanceId === 'string' ? params.workflowInstanceId : null;
+        if (!ref) return { state: 'lineage_incomplete' as const };
+        const row = await db.query<{ id: string }>(`select wi.id from workflow_instances wi join workflow_definitions wd on wd.id=wi.workflow_definition_id and wd.organization_id=wi.organization_id where wi.id=$1 and wi.organization_id=$2 limit 1`, [ref, context.organizationId]);
+        return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
+      }
+      return { state: 'none' as const };
+    })();
+    return { gates: gatesResult, configs: configsResult, ifta, iftaEvents, insurance, jurisdictions, locations, relocation, governanceControls, risks, correctiveActions, regulatoryChanges, conflicts, workflowDefinitions, workflowInstances, users, contractors, notifications, contractInstances, matrixArtifacts, approvalVerification, supplementalVerification, governanceVerification, workflowVerification };
   });
-  const { gates, configs, ifta, iftaEvents, insurance, jurisdictions, locations, relocation, governanceControls, risks, correctiveActions, regulatoryChanges, conflicts, workflowDefinitions, workflowInstances, users, contractors, notifications, contractInstances, matrixArtifacts, approvalVerification } = data;
+  const { gates, configs, ifta, iftaEvents, insurance, jurisdictions, locations, relocation, governanceControls, risks, correctiveActions, regulatoryChanges, conflicts, workflowDefinitions, workflowInstances, users, contractors, notifications, contractInstances, matrixArtifacts, approvalVerification, supplementalVerification, governanceVerification, workflowVerification } = data;
   const cancellableInsuranceRows = insurance.rows.filter((row) => ['draft','insurer_counsel_licensing_review_required','approved_for_modeling','active_synthetic'].includes(row.status));
   const actionableRelocationRows = relocation.rows.filter((row) => row.status !== 'not_applicable');
+  const supplementalErrorMessages: Record<string, string> = {
+    'invalid-due-date': 'The IFTA due date is invalid.',
+    'invalid-cancellation-date': 'The cancellation date is invalid.',
+    'invalid-effective-date': 'The effective date is invalid.',
+    'invalid-evidence-document': 'The evidence document reference is invalid for this organization.',
+    'enrollment-not-found': 'The selected IFTA enrollment was not found.',
+    'invalid-ifta-event-type': 'The selected IFTA event type is invalid.',
+    'invalid-period-year': 'The period year is invalid.',
+    'invalid-period-quarter': 'The period quarter is invalid.',
+    'duplicate-ifta-event': 'A matching IFTA event already exists for that enrollment and period.',
+    'insurance-not-found': 'The selected insurance enrollment was not found.',
+    'insurance-already-final-or-missing': 'The insurance enrollment is missing or already in a final state.',
+    'relocation-task-not-found': 'The selected relocation task was not found.',
+    'relocation-not-used-illinois-permanent': 'Indiana relocation is not used because Illinois is permanent; only documented not-applicable status is allowed.',
+    'relocation-task-already-final-or-missing': 'The relocation task is missing or already documented as not applicable.'
+  };
+  const governanceErrorMessages: Record<string, string> = {
+    'control-not-found': 'The selected governance control was not found.',
+    'invalid-review-deadline': 'The review deadline is invalid.',
+    'verification-evidence-required': 'Verified control status requires an evidence document.',
+    'invalid-control-version': 'The governance control version is invalid. Refresh and retry.',
+    'stale-or-missing-control': 'The governance control is missing or was updated by someone else. Refresh and retry.',
+    'invalid-corrective-due-date': 'The corrective action due date is invalid.',
+    'risk-not-found': 'The selected risk was not found.',
+    'corrective-not-found': 'The selected corrective action was not found.',
+    'invalid-corrective-version': 'The corrective action version is invalid. Refresh and retry.',
+    'corrective-evidence-required': 'Verified-effective corrective status requires an evidence document.',
+    'stale-or-missing-corrective-action': 'The corrective action is missing or was updated by someone else. Refresh and retry.',
+    'related-party-control-not-found': 'The selected related-party control was not found.',
+    'invalid-related-party-version': 'The related-party control version is invalid. Refresh and retry.',
+    'invalid-counsel-review-status': 'The counsel review status is invalid.',
+    'invalid-related-party-evidence-date': 'The related-party evidence date is invalid.',
+    'invalid-ownership-percent': 'The ownership percent is invalid.',
+    'stale-or-missing-related-party-control': 'The related-party control is missing or was updated by someone else. Refresh and retry.',
+    'complete-evidence-and-counsel-approval-required-before-unblocking': 'Unblocking requires complete evidence and counsel-approved controls.',
+    'invalid-evidence-document': 'The evidence document reference is invalid for this organization.'
+  };
+  const workflowErrorMessages: Record<string, string> = {
+    'definition-not-found': 'The selected workflow definition was not found.',
+    'invalid-deadline': 'The workflow deadline is invalid.',
+    'owner-not-found': 'The selected workflow owner was not found.',
+    'not-found': 'The selected workflow instance was not found.',
+    'invalid-workflow-version': 'The workflow version is invalid. Refresh and retry.',
+    'invalid-escalation': 'The escalation level is invalid.',
+    'evidence-required': 'Completing this workflow requires an evidence document.',
+    'stale-or-missing-workflow': 'The workflow is missing or was updated by someone else. Refresh and retry.',
+    'invalid-evidence-document': 'The evidence document reference is invalid for this organization.'
+  };
+  const supplementalErrorMessage = typeof params.supplemental_error === 'string' ? supplementalErrorMessages[params.supplemental_error] ?? null : null;
+  const governanceErrorMessage = typeof params.governance_error === 'string' ? governanceErrorMessages[params.governance_error] ?? null : null;
+  const workflowErrorMessage = typeof params.workflow_error === 'string' ? workflowErrorMessages[params.workflow_error] ?? null : null;
   return <div className="space-y-6">
-    <div><Pill tone="red">Production consequential actions remain disabled</Pill><h1 className="mt-3 text-3xl font-bold">Compliance</h1>{params.supplemental ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic supplemental control update recorded; no fee, coverage, relocation, or production activity was activated.</p> : null}{params.supplemental_error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Supplemental control validation failed: {params.supplemental_error}. No production activity was activated.</p> : null}{params.governance_error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Governance validation failed: {params.governance_error}.</p> : null}{params.workflow_error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Workflow validation failed: {params.workflow_error}.</p> : null}{params.governance || params.workflow ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic governance/workflow update recorded in audit history.</p> : null}{approvalVerification.state === 'verified' ? <p className="rounded-2xl border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-900">Evidence-backed launch-gate approval recorded. Workflow and audit lineage were written once.</p> : null}{approvalVerification.state === 'lineage_incomplete' ? <p className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Approval record exists; workflow lineage verification incomplete -- treat as suspect.</p> : null}
+    <div><Pill tone="red">Production consequential actions remain disabled</Pill><h1 className="mt-3 text-3xl font-bold">Compliance</h1>{supplementalVerification.state === 'verified' ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic supplemental control update recorded; no fee, coverage, relocation, or production activity was activated.</p> : null}{supplementalVerification.state === 'lineage_incomplete' ? <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Supplemental update record exists; verification incomplete -- treat as suspect.</p> : null}{supplementalErrorMessage ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Supplemental control validation failed: {supplementalErrorMessage} No production activity was activated.</p> : null}{governanceErrorMessage ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Governance validation failed: {governanceErrorMessage}</p> : null}{workflowErrorMessage ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Workflow validation failed: {workflowErrorMessage}</p> : null}{governanceVerification.state === 'verified' || workflowVerification.state === 'verified' ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic governance/workflow update recorded in audit history.</p> : null}{governanceVerification.state === 'lineage_incomplete' || workflowVerification.state === 'lineage_incomplete' ? <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Governance/workflow update record exists; verification incomplete -- treat as suspect.</p> : null}{approvalVerification.state === 'verified' ? <p className="rounded-2xl border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-900">Evidence-backed launch-gate approval recorded. Workflow and audit lineage were written once.</p> : null}{approvalVerification.state === 'lineage_incomplete' ? <p className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Approval record exists; workflow lineage verification incomplete -- treat as suspect.</p> : null}
     {params.approval === 'duplicate' ? <p className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Duplicate approval submission ignored; the original approval, workflow, and audit lineage already exist.</p> : null}
     {params.error === 'duplicate-launch-gate-approval' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Approval rejected because this approver already has an active approval identity for the gate. Use the governed correction/re-approval path rather than creating a second approval row.</p> : null}</div>
     <Card title="Launch gates"><DataTable headers={['Code', 'Gate', 'Status', 'Evidence required']} rows={gates.rows.map((row) => [row.code, row.name, <Pill key={row.id} tone={row.status === 'approved' ? 'green' : row.status === 'rejected' ? 'red' : 'amber'}>{row.status}</Pill>, row.evidence_requirements])} /></Card>
