@@ -671,3 +671,12 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Minor canon texture: CTO registration references "migration 0269" — stale pre-renumber numbering; the enforceable artifact is 0282. Recorded as texture only (canon written pre-renumber, no consumer-facing ambiguity since the discharge note byte-verifies the landing).
 - Force-push CLEAN both branches; main static at 313f50fba3a8; zero new migration collisions (z-suffix pairs stable); merge burst 107/12h.
 - Scanner escalation ~29.5h unrepaired; count-driven verdict in canon. Cert FINAL computed ~127h.
+
+
+## Witness cycle 2026-12-29 ~02:00Z — shallow era, scan-outage day 2
+
+- Force-push CLEAN both branches (descendant-verified). Main moved forward 313f50fb→733bfe6c3e, verified legitimate forward motion; tmp-pub251 working-branch merge shape recurring — now an established pattern rather than novelty, recorded as baseline texture.
+- Zero new migration collisions; z-suffix pairs stable. Merge burst 105/12h sustained.
+- CTO validate-green diagnosis in canon: gate-c scan CLEARED in real CI (scan-450 pin confirmed effective); remaining failure surface exactly two e2e specs with cascade-not-independent RC-audit failure — enforcement-bytes-decisive doctrine holding: cascade correctly attributed, reproduction assigned as fixture-alignment never control-weakening. The fleet's repair-discipline texture consistent with the collision-repair evidence witnessed last cycle.
+- Scanner escalation ~30h unrepaired; count-driven verdict in canon. Deep-scan coverage open since 01:43Z Dec-28.
+- Cert FINAL computed ~127.5h.
