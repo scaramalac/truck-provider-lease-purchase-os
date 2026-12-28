@@ -397,6 +397,10 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
       const eligibilityStatus = optionalString(formData, 'eligibilityStatus') ?? 'pending';
       if (!['pending','verified','ineligible','not_applicable'].includes(eligibilityStatus)) ancillaryError('invalid-eligibility-status');
       if (eligibilityStatus === 'verified' && !eligibilityEvidenceDocumentId) ancillaryError('verified-eligibility-requires-evidence');
+      // Exemption is a legal-characterization judgment, not a convenience path: not_applicable
+      // must carry the documented characterization basis or the nine-principal consent lattice
+      // is voidable by self-declaration (arsen CRITICAL 2026-12-28; CTO adjudication same-day).
+      if (eligibilityStatus === 'not_applicable' && !eligibilityEvidenceDocumentId) ancillaryError('exemption-requires-documented-characterization');
       await existingDocumentObject(db, context.organizationId!, authorizationDocumentId, 'invalid-eligibility-document');
       await existingDocumentObject(db, context.organizationId!, eligibilityEvidenceDocumentId, 'invalid-eligibility-document');
       const electionStatus = eligibilityStatus === 'verified' || eligibilityStatus === 'not_applicable' ? 'active' : eligibilityStatus === 'ineligible' ? 'rejected' : 'elected_pending_activation';
