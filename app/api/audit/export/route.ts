@@ -37,7 +37,9 @@ export async function GET(request: Request) {
   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const header = 'event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id\n';
   const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.action,row.entity_type,row.entity_id,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id].map(csvEscape).join(',')).join('\n');
-  const filterDesc = `action=${action || 'all'};entityType=${entityType || 'all'};dateFrom=${dateFrom || 'open'};dateTo=${dateTo || 'open'}`;
+  // in-band metadata from request input must be structure-escaped: JSON encoding makes
+  // newline/control-byte injection impossible inside the hash-authenticated artifact bytes.
+  const filterDesc = JSON.stringify({ action: action || 'all', entityType: entityType || 'all', dateFrom: dateFrom || 'open', dateTo: dateTo || 'open' });
   const metaLine = `# export-meta: cap=1000 ordering=created_at_desc universe_count=${universe.rows[0]?.total ?? 'unknown'} filters=${filterDesc} chain_columns=omitted-filtered-export\n`;
   const content = metaLine + header + body + '\n';
   const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {

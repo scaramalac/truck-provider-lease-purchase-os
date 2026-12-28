@@ -171,3 +171,16 @@ describe('controlled-export route wiring pins', () => {
     expect(mutated).not.toContain('enforceControlledExportGuard({');
   });
 });
+
+describe('export-meta injection resistance', () => {
+  it('audit export filter descriptor is structure-escaped (JSON), never raw-interpolated request input', () => {
+    const source = routeSource('app/api/audit/export/route.ts');
+    // in-band metadata from request input must be structure-escaped: raw interpolation of
+    // searchParams into the hash-authenticated artifact bytes permits newline injection whose
+    // forged lines are positionally indistinguishable from audit rows.
+    expect(source).toContain('const filterDesc = JSON.stringify({');
+    expect(source).not.toMatch(/const filterDesc = `action=\$/);
+    // the meta line must consume only the escaped descriptor
+    expect(source).toContain('filters=${filterDesc}');
+  });
+});
