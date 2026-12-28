@@ -3447,3 +3447,11 @@
 ## 2026-12-28T09:21:02.481Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-28T08:59:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T09:26:01.766Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-28T09:05:28.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-28T09:05:07.000Z; assignment: Merge-train regression watch
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-28T09:04:52.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-28T09:04:27.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-28T09:05:41.000Z; assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
