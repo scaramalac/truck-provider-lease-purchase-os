@@ -4085,3 +4085,13 @@
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T16:18:56.000Z; assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-28T16:19:37.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T16:46:01.457Z
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T16:24:57.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
