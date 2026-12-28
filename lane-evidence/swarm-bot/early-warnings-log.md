@@ -4147,3 +4147,14 @@
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-28T17:10:37.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T17:36:01.525Z
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-28T17:14:17.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-28T17:13:06.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-28T17:15:25.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-28T17:15:45.000Z; assignment: Traceability union repair plus architecture current-state documentation
