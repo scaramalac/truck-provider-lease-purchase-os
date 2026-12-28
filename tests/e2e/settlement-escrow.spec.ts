@@ -350,7 +350,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await reconciliationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await reconciliationForm.locator('input[name="periodEnd"]').fill('2026-12-31');
   await reconciliationForm.getByRole('button', { name: 'Reconcile principal and interest' }).click();
-  await escrowPage.waitForURL(/reconciliation=recorded/);
+  await escrowPage.waitForURL(/reconciliation=[0-9a-f-]{36}/);
   await expect(escrowPage.getByText('escrow_principal_control').first()).toBeVisible();
   await expect(escrowPage.getByText('escrow_interest_control').first()).toBeVisible();
   await escrowPage.waitForLoadState('networkidle');
@@ -360,7 +360,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   const closeForm = escrowPage.locator(`form[data-action="close"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
   await closeForm.locator('input[aria-label="Termination date"]').fill('2026-01-15');
   await closeForm.getByRole('button', { name: 'Start termination refund' }).click();
-  await escrowPage.waitForURL(/closing=started/);
+  await escrowPage.waitForURL(/closing=[0-9a-f-]{36}/);
   await expect(reserveRow).toContainText('closing');
   const interestForm = escrowPage.locator(`form[data-action="pay-interest"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
   await interestForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${drafterEmail}` });
@@ -384,7 +384,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await reconciliationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await reconciliationForm.locator('input[name="periodEnd"]').fill('2026-12-31');
   await reconciliationForm.getByRole('button', { name: 'Reconcile principal and interest' }).click();
-  await escrowPage.waitForURL(/reconciliation=recorded/);
+  await escrowPage.waitForURL(/reconciliation=[0-9a-f-]{36}/);
   await expect(escrowPage.locator('tr', { hasText: 'escrow_account_principal_control' }).first()).toContainText('matched');
   await expect(escrowPage.locator('tr', { hasText: 'escrow_account_interest_control' }).first()).toContainText('matched');
   const finalDocument = await systemDb(async (db) => db.query<{ final_accounting_document_id: string | null }>(`select final_accounting_document_id from escrow_accounts where contractor_id=$1 and account_type='maintenance_reserve'`, [contract.contractorId]));
