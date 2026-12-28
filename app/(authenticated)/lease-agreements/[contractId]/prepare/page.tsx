@@ -100,7 +100,7 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
   const errorMessage = typeof query.error === 'string' ? (errorMessages[query.error] ?? null) : null;
   return <div className="space-y-6">
     <PageHeader
-      eyebrow={<Pill tone="red">Synthetic preparation only �?" execution blocked</Pill>}
+      eyebrow={<Pill tone="red">Synthetic preparation only — execution blocked</Pill>}
       title="Guided transaction-specific contract preparation"
       description="Complete validated transaction inputs, preserve immutable template/version snapshots, then generate only the agreements applicable to this transaction. Generated artifacts remain not for signature and non-executable pending independent attorney approval."
       actions={<Link className={secondaryButtonClass} href="/lease-agreements">Back to generation workspace</Link>}
