@@ -3121,3 +3121,11 @@
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T04:02:01.736Z
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-28T03:40:11.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-28T03:39:32.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-28T03:41:53.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
