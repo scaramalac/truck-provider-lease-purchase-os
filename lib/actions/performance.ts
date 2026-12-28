@@ -124,7 +124,7 @@ export async function submitPerformanceDisputeAction(formData: FormData) {
   });
   await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'performance.dispute_submitted', entityType: 'performance_score_dispute', entityId: id, afterHash: objectHash({ snapshotId: parsed.snapshotId, metricResultId: parsed.metricResultId }) });
   revalidatePath('/portal/performance');
-  redirect('/portal/performance?dispute=submitted');
+  redirect(`/portal/performance?dispute=${encodeURIComponent(id)}`);
 }
 
 export async function reviewPerformanceDisputeAction(formData: FormData) {
