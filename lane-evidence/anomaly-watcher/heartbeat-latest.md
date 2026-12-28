@@ -820,3 +820,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Force-push CLEAN both branches; main static 5f782efe; zero true collisions; burst 109/12h continuing decline.
 - Authority question ~3h unanswered; scanner escalation ~39h. Decision-latency measurement continues — no allegation, prioritization is legitimate, but the register artifact-of-record now 33h stale and aging.
 - Cert FINAL computed ~136h.
+
+
+## Witness cycle 2026-12-29 ~11:05Z — adjudication texture continues, scanner question pending (shallow era, scan-outage day 2)
+
+- New CTO adjudication draft: system_administrator disposition — census contradiction byte-verified (migration-plane phantom vs extended-plane presence), strip-or-provision pivoting on seed-canonicity. Certification-blocking per C3-2. The enforcement/attribution-plane adjudication queue is deep and active — context for the scanner authority question's latency, recorded without allegation.
+- Force-push CLEAN both branches; main forward 5f782efe→ddc072e1 verified legitimate. Zero true collisions. Burst 110/12h.
+- Scanner escalation ~39.5h; authority question ~3.5h. Cert FINAL computed ~136.5h.
