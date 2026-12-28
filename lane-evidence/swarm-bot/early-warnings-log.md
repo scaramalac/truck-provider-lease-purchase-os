@@ -4037,3 +4037,9 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-28T16:21:02.391Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-28T15:59:45.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-28T16:00:49.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-28T15:58:17.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
