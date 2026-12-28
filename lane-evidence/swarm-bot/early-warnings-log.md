@@ -3604,3 +3604,16 @@
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-28T10:44:56.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-28T10:45:35.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-28T11:11:02.072Z
+- WARNING: `alva` entered idle (was active), age 24m, last activity 2026-12-28T10:46:46.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-28T10:50:15.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `local-security-reviewer` entered idle (was active), age 24m, last activity 2026-12-28T10:46:51.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-28T10:46:39.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T10:48:33.000Z; assignment: unknown
+- WARNING: `transport-primary` entered idle (was active), age 20m, last activity 2026-12-28T10:50:59.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-28T10:50:15.000Z; assignment: Independent wave verification; note stale heavy-green caveat
