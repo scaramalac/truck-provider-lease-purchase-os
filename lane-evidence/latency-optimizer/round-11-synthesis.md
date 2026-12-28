@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 58 (contractor percentile anatomy)**: full-history portal aggregations 73-90x — portal leverage is a rows-examined spectrum (LIMIT-50 ~1.2-1.5x, full-history 73-90x), refining artifact 48; performance portal cost fully explained; percentile dimension complete all three planes.
+
 **Artifact 57 (write percentile anatomy)**: writes inherently tail-heavy both textures (physics not policy) but tail compression 2.6x exceeds median 1.4-1.6x — write-plane repair benefit is a tail benefit; percentile dimension complete both planes.
 
 **Artifact 56 (scan percentile anatomy)**: tail amplification isolated — baseline p95 inflates 1.75x under ambient noise while hoisted stays tight (long CPU-exposure window); percentile leverage 98-170x, worst at peak load exactly when it matters; mission-spec p50/p95/p99 measured for scan plane.
