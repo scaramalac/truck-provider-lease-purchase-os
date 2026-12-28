@@ -365,7 +365,7 @@ describe('I-8 admin optimistic concurrency', () => {
     const runAttempt = (expectedRowVersion: number) => acknowledgeKpiAlertAction(form({ alertId: arranged.alert.id, expectedRowVersion: String(expectedRowVersion) }));
     const settled = await Promise.allSettled([runAttempt(arranged.alert.row_version), runAttempt(arranged.alert.row_version)]);
     const outcomes = settled.map(redirectPath);
-    const successPath = 'redirect:/operating-kpis?acknowledged=1';
+    const successPath = `redirect:/operating-kpis?acknowledged=${encodeURIComponent(arranged.alert.id)}`;
     const stalePath = 'redirect:/operating-kpis?error=stale-or-missing-alert';
     expect(outcomes.filter((path) => path === successPath)).toHaveLength(1);
     expect(outcomes.filter((path) => path === stalePath)).toHaveLength(1);

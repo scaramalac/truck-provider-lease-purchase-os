@@ -292,7 +292,7 @@ export async function computeAndStoreKpis(db: PoolClient, organizationId: string
   const definitionsResult = await db.query<{ id: string; metric_key: string; name: string; alert_operator: string | null; alert_threshold: string | null }>(`select id,metric_key,name,alert_operator,alert_threshold::text from kpi_metric_definitions where organization_id=$1 and active=true`, [organizationId]);
   const definitionsByKey = new Map(definitionsResult.rows.map((row) => [row.metric_key, row]));
   let alertRecipientIds: string[] | null = null;
-  const stored: Array<{ metricKey: string; valueText: string; alert: boolean; dataQualityStatus: string }> = [];
+  const stored: Array<{ snapshotId: string; metricKey: string; valueText: string; alert: boolean; dataQualityStatus: string }> = [];
   for (const computation of computations) {
     const definitionRow = definitionsByKey.get(computation.metricKey);
     if (!definitionRow) continue;
@@ -326,7 +326,7 @@ export async function computeAndStoreKpis(db: PoolClient, organizationId: string
         [organizationId, alertRecipientIds, alert.rows[0]!.id, `${definitionRow.name} alert`, `${computation.valueText}. Review data quality and operational causes. Never use this alert for automatic contractor punishment.`]
       );
     }
-    stored.push({ metricKey: computation.metricKey, valueText: computation.valueText, alert: triggered, dataQualityStatus: computation.dataQualityStatus });
+    stored.push({ snapshotId: snapshot.rows[0]!.id, metricKey: computation.metricKey, valueText: computation.valueText, alert: triggered, dataQualityStatus: computation.dataQualityStatus });
   }
   return stored;
 }

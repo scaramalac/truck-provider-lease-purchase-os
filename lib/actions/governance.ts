@@ -30,7 +30,7 @@ export async function recalculateKpiSnapshotsAction(formData: FormData) {
   try {
     validateKpiReportingPeriod(periodStart, periodEnd, reportingMode);
   } catch {
-    redirect(`/operating-kpis?error=${encodeURIComponent('period does not match reporting mode')}&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
+    redirect(`/operating-kpis?error=invalid-reporting-period&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
   }
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) redirect('/login');
@@ -40,7 +40,8 @@ export async function recalculateKpiSnapshotsAction(formData: FormData) {
     return result;
   });
   revalidatePath('/operating-kpis');
-  redirect(`/operating-kpis?recalculated=${stored.length}&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
+  const recalculatedId = stored[0]?.snapshotId ?? '';
+  redirect(`/operating-kpis?recalculated=${encodeURIComponent(recalculatedId)}&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
 }
 
 export async function acknowledgeKpiAlertAction(formData: FormData) {
@@ -54,7 +55,7 @@ export async function acknowledgeKpiAlertAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'kpi.alert_acknowledged', entityType: 'kpi_alert_event', entityId: alertId }, db);
   });
   revalidatePath('/operating-kpis');
-  redirect('/operating-kpis?acknowledged=1');
+  redirect(`/operating-kpis?acknowledged=${encodeURIComponent(alertId)}`);
 }
 
 export async function updateGovernanceControlAction(formData: FormData) {
