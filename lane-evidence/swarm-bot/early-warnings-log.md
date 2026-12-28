@@ -3863,3 +3863,7 @@
 - INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-28T13:44:19.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-28T13:44:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T14:11:02.737Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
