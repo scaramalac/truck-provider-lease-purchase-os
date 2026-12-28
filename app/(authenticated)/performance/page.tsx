@@ -269,7 +269,7 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
       description="Explainable driver and contracting-business scorecards. This proprietary synthetic model is not an FMCSA, CSA, SMS, insurance or government rating and cannot by itself trigger termination, repossession, compensation withholding or other adverse action."
       actions={<><Link className={secondaryButtonClass} href="/performance/analytics">Profitability analytics<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/operations">Operations center<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/screening">Screening</Link><Link className={secondaryButtonClass} href="/performance/policy">Policy workspace<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/design-system">Design reference</Link></>}
     />
-    {params.error ? <p role="alert" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{performanceErrorBanners[params.error] ?? params.error}</p> : null}
+    {params.error && performanceErrorBanners[params.error] ? <p role="alert" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{performanceErrorBanners[params.error]}</p> : null}
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Fleet performance indicators">
       <MetricCard label="Fleet average score" value={averageScore === null ? 'Insufficient data' : averageScore.toFixed(1)} detail={`${visibleSnapshots.length} visible contractor-business subjects · simple unweighted synthetic average`} tone="blue" icon={<GaugeCircle className="h-5 w-5" />} />
