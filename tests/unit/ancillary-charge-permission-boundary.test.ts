@@ -80,7 +80,12 @@ async function createAncillaryFixture(tag: string) {
        values($1,$2,1,date '2026-01-01','approved_for_modeling',3000,'per_transaction','fixed_selling_price','synthetic ancillary boundary terms',$3,$4,now()) returning id`,
       [organizationId, service.rows[0]!.id, hash64(`boundary-service-${tag}`), ownerId]
     );
-    return { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, ownerId };
+    const characterizationDocument = await db.query<{ id: string }>(
+      `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256)
+       values($1,$2,'contractor',$2,$3,$4,'text/plain',20,$5) returning id`,
+      [organizationId, contractorId, `test/${tag}/characterization.txt`, `characterization-${tag}.txt`, hash64(`characterization-${tag}`)]
+    );
+    return { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, ownerId, eligibilityEvidenceDocumentId: characterizationDocument.rows[0]!.id };
   });
   const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, {
     organizationId,
@@ -128,7 +133,8 @@ describe('ancillary election and charge financial permission boundaries', () => 
       priceVersionId: fixture.priceVersionId,
       consentEvidenceReferenceId: fixture.consent.evidenceReferenceId,
       affirmativeElection: 'on',
-      eligibilityStatus: 'not_applicable'
+      eligibilityStatus: 'not_applicable',
+      eligibilityEvidenceDocumentId: fixture.eligibilityEvidenceDocumentId
     };
 
     useSession(actors.denied.token);
@@ -138,7 +144,7 @@ describe('ancillary election and charge financial permission boundaries', () => 
     expect(beforeElectionDenied).toMatchObject({ evidence_count: '1', election_count: '0', charge_count: '0', financial_event_count: '0', ancillary_audit_events: '0' });
 
     useSession(actors.manager.token);
-    await expect(recordContractorServiceElectionAction(form(electionInput))).rejects.toThrow('redirect:/ancillary-revenue?election=recorded');
+    await expect(recordContractorServiceElectionAction(form(electionInput))).rejects.toThrow(/redirect:\/ancillary-revenue\?election=[0-9a-f-]{36}/);
     const elected = await ancillarySnapshot(fixture.organizationId, fixture.contractorId, fixture.serviceId);
     expect(elected).toMatchObject({ election_count: '1', active_election_count: '1', ancillary_audit_events: '1' });
 
@@ -164,7 +170,7 @@ describe('ancillary election and charge financial permission boundaries', () => 
     expect(await ancillarySnapshot(fixture.organizationId, fixture.contractorId, fixture.serviceId)).toEqual(beforeChargeDenied);
 
     useSession(actors.manager.token);
-    await expect(createAncillaryChargeEventAction(form(chargeInput))).rejects.toThrow('redirect:/ancillary-revenue?charge=created');
+    await expect(createAncillaryChargeEventAction(form(chargeInput))).rejects.toThrow(/redirect:\/ancillary-revenue\?charge=[0-9a-f-]{36}/);
     const chargeCreated = await ancillarySnapshot(fixture.organizationId, fixture.contractorId, fixture.serviceId);
     expect(chargeCreated).toMatchObject({ charge_count: '1', pending_charge_count: '1', ancillary_audit_events: '2' });
 
@@ -173,7 +179,7 @@ describe('ancillary election and charge financial permission boundaries', () => 
       [fixture.organizationId, fixture.contractorId, fixture.serviceId]
     ));
     const chargeEventId = charge.rows[0]!.id;
-    await expect(authorizeAncillaryChargeAction(form({ chargeEventId }))).rejects.toThrow('redirect:/ancillary-revenue?charge=authorized');
+    await expect(authorizeAncillaryChargeAction(form({ chargeEventId }))).rejects.toThrow(/redirect:\/ancillary-revenue\?chargeAuthorized=[0-9a-f-]{36}/);
     const authorized = await ancillarySnapshot(fixture.organizationId, fixture.contractorId, fixture.serviceId);
     expect(authorized).toMatchObject({ pending_charge_count: '0', authorized_charge_count: '1', ancillary_audit_events: '3' });
 
@@ -185,7 +191,7 @@ describe('ancillary election and charge financial permission boundaries', () => 
     expect(beforeReversalDenied).toMatchObject({ financial_event_count: '0', reversed_charge_count: '0' });
 
     useSession(actors.manager.token);
-    await expect(recordAncillaryFinancialEventAction(form(reversalInput))).rejects.toThrow('redirect:/ancillary-revenue?financial=recorded');
+    await expect(recordAncillaryFinancialEventAction(form(reversalInput))).rejects.toThrow(/redirect:\/ancillary-revenue\?financial=[0-9a-f-]{36}/);
     const reversed = await ancillarySnapshot(fixture.organizationId, fixture.contractorId, fixture.serviceId);
     expect(reversed).toMatchObject({ authorized_charge_count: '0', reversed_charge_count: '1', financial_event_count: '1', ancillary_audit_events: '4' });
     useSession(null);

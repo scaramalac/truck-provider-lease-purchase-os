@@ -28,7 +28,7 @@ async function expectActionRedirect(action: (formData: FormData) => Promise<void
   actorUserId = userId;
   const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException)=)/);
   if (echoMatch) {
-    const prefix = echoMatch[1].replace(/[?/]/g, (c) => '\\' + c);
+    const prefix = (echoMatch[1] ?? '').replace(/[?/]/g, (c) => '\\' + c);
     await expect(action(formData)).rejects.toThrow(new RegExp(`redirect:${prefix}[0-9a-f-]{36}`));
     return;
   }
@@ -468,8 +468,7 @@ describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal l
     await expectEnforcementFlashRedirect(
       () => postSettlementAction(settlementForm({ settlementId: week2Id })),
       '/settlements',
-      'protected-floor recoupment exceeds 25 percent',
-      { query: (sql, params) => systemDb(async (db) => db.query(sql, params)) }
+      'protected-floor recoupment exceeds 25 percent'
     );
 
     const after = await systemDb(async (db) => db.query<{ status: string; events: string }>(
@@ -590,8 +589,7 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
     await expectEnforcementFlashRedirect(
       () => postSettlementAction(settlementForm({ settlementId: week2Id })),
       '/settlements',
-      'remain frozen',
-      { query: (sql, params) => systemDb(async (db) => db.query(sql, params)) }
+      'remain frozen'
     );
 
     const state = await systemDb(async (db) => db.query<{ status: string; events: string }>(
