@@ -1,4 +1,4 @@
-'use server';
+﻿'use server';
 
 import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
@@ -52,7 +52,7 @@ export async function submitLaunchGateApprovalAction(formData: FormData) {
     const existing = duplicate.rows[0];
     if (existing) {
       const exactRetry = existing.status === approvalStatus && existing.evidence_document_id === evidenceDocumentId && existing.artifact_hash === artifactHash && existing.conditions === conditions;
-      if (exactRetry) return { kind: 'duplicate' as const };
+      if (exactRetry) return { kind: 'duplicate' as const, approvalId: existing.id };
       redirect('/compliance?error=duplicate-launch-gate-approval');
     }
     const approval = await db.query<{ id: string }>(
@@ -81,7 +81,7 @@ export async function submitLaunchGateApprovalAction(formData: FormData) {
       );
     }
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'launch_gate.approval_submitted', entityType: 'launch_gate', entityId: launchGateId, approvalReference: approval.rows[0]!.id }, db);
-    return { kind: 'created' as const };
+    return { kind: 'created' as const, approvalId: approval.rows[0]!.id };
   });
-  redirect(outcome.kind === 'duplicate' ? '/compliance?approval=duplicate' : '/compliance?approval=submitted');
+  redirect(/compliance?approval=);
 }
