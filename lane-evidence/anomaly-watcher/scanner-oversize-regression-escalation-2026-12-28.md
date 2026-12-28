@@ -70,3 +70,25 @@ The escalation therefore stands with sharpened evidence: findings-array external
 (schema decision) is the required repair, AND the merge-shape workload scaling defect is
 a second, independent scanner-envelope problem. Both are scanner-owner/CTO adjudications.
 The v1 cache runaway growth (554K entries) is a third, smaller defect noted for completeness.
+
+## VERDICT — count-driven, not size-driven (scanout311 diagnostic, decisive)
+
+Pin augmented with additive-defensive diagnostics; the scan died at the oversize pin again
+but logged the decisive measurement first:
+
+**findings count: 1059** (valid steady-state register: 290) — sum 721,182 bytes,
+**max single finding: 902 bytes**, mean 681 bytes, top-3: 902/897/822.
+
+Interpretation: per-finding bulk is uniformly small — there is NO structural per-finding
+growth. The inflation is pure COUNT explosion: ~770 findings generated in a single scan
+pass vs the 2-5/scan accumulation rate of the pre-burst era. The detector output volume
+scales with the implementation-burst backlog (freeze window 221→242 commits, 288 merges/36h):
+freeze-violation correct-fires are per-commit, merge-shape classifications per-merge, and
+the burst multiplied both populations simultaneously.
+
+Repair-direction consequence: findings-array externalization handles any count growth
+uniformly and remains the correct oversize repair — but the scanner ALSO needs a detector
+volume/composition adjudication: whether 1000+ correct-but-redundant findings per scan is
+the intended register semantics (cumulative forensic completeness) or whether
+compaction/class-level aggregation is doctrine-correct for implementation-era volume.
+That is a scanner-semantics decision, squarely CTO/scanner-owner.
