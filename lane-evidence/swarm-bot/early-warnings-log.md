@@ -3640,3 +3640,7 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-28T11:31:01.932Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-28T11:08:15.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-28T11:09:22.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
