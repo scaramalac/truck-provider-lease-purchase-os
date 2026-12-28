@@ -3782,3 +3782,6 @@
 - RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T13:01:02.285Z
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-28T12:38:41.000Z; assignment: unknown
