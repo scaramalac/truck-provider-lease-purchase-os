@@ -1,15 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-28T13:16:02.292Z)
+# SWARM BOT early warnings — current (2026-12-28T13:21:02.856Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **50**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **51**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | local-security-reviewer | idle | 21m | necessary-chord | — | 2026-12-28T12:54:40.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-28T12:59:05.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-28T12:59:44.000Z |
+| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T12:59:48.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-28T12:59:45.000Z |
+| warning | cto | idle | 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T12:59:31.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 6h 59m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 7h 4m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T12:59:56.000Z |
 
 ## Freeze-window warnings
+- **critical** 504efff landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane tripwire repair prototype (validate-green critical path): mirrorContractTransactionInputs systemic helper — fixtures cloning seed contracts must mirror the frozen compensation snapshot onto the clone since CS-1 correctly refuses snapshot-less settlement creation; tractor suite 12/12 green locally on merged estate (was 10 failed): two genera repaired — (1) snapshot-mirror arrangement, (2) event-identity echo expectations (approved/posted/reversed/draft literals -> uuid regex; keyed error literals unchanged). Replication pattern for remaining financial-flow suites
 - **critical** acffb3a landed on a frozen product surface after HARD FREEZE with no exemption channel: 0286 ceremony predicate composition (angel negative-axis atom adjudicated): restore 0261 positive enumeration fail-closed-on-future-roles AND keep 0285 organization scope binding — the two strengthen independent axes; future-default now fail-closed on both; OTP/independence/atomicity byte-identical; applied clean against scratch chain, composed predicate byte-verified in live function. Diagnostic honesty: amendment-4 unreachable-since-0255 claim was byte-incomplete (0261 had already repaired the literal predicate); validate e2e mechanism more consistent with fixture-plane tripwire interaction
 - **critical** 60df8f5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** a6d4201 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
