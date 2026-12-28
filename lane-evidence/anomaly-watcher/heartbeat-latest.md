@@ -680,3 +680,13 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - CTO validate-green diagnosis in canon: gate-c scan CLEARED in real CI (scan-450 pin confirmed effective); remaining failure surface exactly two e2e specs with cascade-not-independent RC-audit failure — enforcement-bytes-decisive doctrine holding: cascade correctly attributed, reproduction assigned as fixture-alignment never control-weakening. The fleet's repair-discipline texture consistent with the collision-repair evidence witnessed last cycle.
 - Scanner escalation ~30h unrepaired; count-driven verdict in canon. Deep-scan coverage open since 01:43Z Dec-28.
 - Cert FINAL computed ~127.5h.
+
+
+## Witness cycle 2026-12-29 ~02:30Z — shallow era, scan-outage day 2
+
+- Force-push CLEAN both branches. Main forward 733bfe6c→00102674b4 verified legitimate (ancestor-chain intact).
+- Zero true migration collisions (z-aware re-verification: no number carries two non-z files; z-suffix disambiguation pairs stable and correct).
+- tmp-pubN merge shapes incrementing per cycle (251→252) — confirmed as the publishing toolchain's working-branch pattern, baseline texture.
+- Merge burst 110/12h sustained — implementation-era throughput at peak.
+- Scanner escalation ~31h unrepaired (scanner last change remains my own cache-redirect 61de1ad2d). Deep-scan coverage open since 01:43Z Dec-28.
+- Cert FINAL computed ~128h.

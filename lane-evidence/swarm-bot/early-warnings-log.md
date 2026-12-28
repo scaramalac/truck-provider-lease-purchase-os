@@ -3529,3 +3529,10 @@
 - WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T09:55:31.000Z; assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-28T09:55:40.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T10:21:06.063Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 24m, last activity 2026-12-28T09:56:33.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-28T10:00:37.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-28T09:56:29.000Z; assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
