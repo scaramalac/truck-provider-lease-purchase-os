@@ -1,0 +1,33 @@
+# MISSION 1 DELIVERABLE — percentOfCents disclosure-precision adjudication: can disclosed percentages diverge from charged percentages? (compliance, 2026-12-28)
+
+## Provenance and method
+
+The open compliance question redirected by QA, byte-read end-to-end: charge path (lib/settlements.ts:93-120, lib/actions/settlements.ts:104-215), contract execution snapshot (lib/actions/contracts.ts:52-235), and every contractor-visible disclosure surface (portal/page.tsx:138, contractors/[id]/page.tsx:114, lease-agreements/page.tsx:49, prepare/page.tsx:222, settlement line description at settlements.ts:192).
+
+## Answer: layered — no divergence through any application-plane operation; one structural divergence exposure at the legally operative plane; one basis-disclosure gap
+
+### Layer 1 — arithmetic soundness: VERIFIED CLEAN (post-W10)
+
+The historical 1bp species is dead and the repair is byte-verified correct: percent arrives as float64 from numeric(7,4), `Math.round(percent * 10000)` recovers exact integer hundredths-of-basis-points for every schema-legal input (the in-code analysis is correct: representation error ~1e-10 relative, five orders below the flip threshold), then BigInt exact arithmetic with sign-aware half-away-from-zero rounding. The pre-repair conversion tie species (1.0050% = exactly 100.5bp converting systematically downward — adverse to the protected party) cannot recur in this pipeline. No arithmetic divergence between the percent value and the charged amount exists.
+
+### Layer 2 — same-row convergence in the static case: VERIFIED
+
+Every disclosure surface and the charge path resolve the SAME row by the SAME key: `program_options` joined on `config_version_id + code` (charge: settlements.ts:104-106; displays: same join shape). New config versions create new rows keyed to new version ids while contracts retain their original version — versioned-row correctness byte-verified. Display renders full numeric precision (`${contractor_percent}%` on the ::text cast) — no display-rounding divergence channel. In the static case, disclosed = charged, exactly.
+
+### Layer 3 — THE STRUCTURAL FINDING: the charge path ignores the executed contract's own frozen snapshot, and divergence exposure concentrates exactly at the legally operative plane
+
+The executed contract package embeds `businessConfigurationSnapshot.contractorPercent` frozen at execution time (contracts.ts:216) — the percent the contractor SIGNED is durable, canonical, hash-bound bytes. Yet the settlement engine does not read it: charges derive from a LIVE re-join of program_options at settlement-creation time (settlements.ts:104-106, :215). The two sources agree today only because no application-plane mutation path exists (census: zero UPDATE statements against program_options anywhere in lib/ or migrations — only seed inserts) — agreement-by-absence, not agreement-by-enforcement: no trigger, no constraint, no immutability machinery protects the row. The exposure is precise: any in-place correction of a program_options row — and operational data-fixes are exactly how this happens: a typo'd percent discovered post-execution is the canonical scenario — silently rewrites what contractors are CHARGED while their SIGNED CONTRACTS continue to state the original percent. The divergence is then: charged ≠ contractually disclosed, undetected by any control, adverse-direction-neutral (whichever way the fix runs, one party is harmed), and — worst — INVISIBLE in every interface because every display surface reads the same mutated row the charge reads: the system would show perfect internal consistency while diverging from the operative legal instrument. This is the depth-stratified truthfulness genus in its sharpest form: all system surfaces agree with each other and all of them disagree with the contract. The repair direction is structural, not procedural: the settlement engine should charge the snapshot percent embedded in the executed contract (or verify equality and fail-closed), converting agreement-by-absence into agreement-by-construction. Registered as a P1 adjudication input: the question is not whether the pipeline is exact — it is WHICH percent the pipeline is contractually required to apply.
+
+### Layer 4 — the basis-disclosure gap: percent disclosed without basis at pre-signature surfaces
+
+Every pre-signature disclosure renders "contractor X%" with no basis statement (portal:138, lease-agreements:49, prepare:222 snapshot line). The charge is X% of LINEHAUL ONLY, with accessorials passed through at 100% (settlements.ts:181-182, :192) — a materially different economic meaning than X%-of-gross, and the contractor elects the program on the basis-silent disclosure. Two mitigations byte-verified: the settlement line itself discloses basis post-hoc ("X% linehaul compensation plus 100% accessorial pass-through" — honest, and the accessorial term is contractor-favorable), and the operative contract body presumably carries full compensation terms (not byte-verified this read — registered as the open verification atom). The residual exposure is the election-moment texture: the contractor's affirmative election — the consent-critical act — occurs on the thinnest disclosure in the chain. Recommendation: one-line basis adjunct at the program-option surfaces ("X% of linehaul; accessorials pass through at 100%") — cheap, copy-only, and converts election-moment disclosure to parity with post-hoc disclosure.
+
+### Layer 5 — minor: cosmetic precision variance
+
+Statement line interpolates the JS float (`69.5%`) where the contract states `69.5000%` — identical value, divergent textual representation. No money impact; registered because percent-text variance on legal-adjacent artifacts invites exactly the confusion QA's question arose from.
+
+## Adjudication bottom line
+
+Disclosed percentages on contractor-facing statements CANNOT diverge from charged percentages through any application-plane operation in current canon — statement and charge are same-row same-render. The operative exposure is one level up: charged CAN diverge from CONTRACTUALLY disclosed through any future in-place program_options mutation, invisibly, because the settlement engine re-reads live rows instead of the executed contract's frozen snapshot, and no immutability enforcement exists. Plus: election-moment disclosure omits the charge basis. Three repairs registered: (1) charge-from-snapshot or fail-closed equality verification — structural; (2) program_options immutability enforcement — defense-in-depth; (3) basis adjunct on pre-signature surfaces — copy-only.
+
+Zero controlled surfaces touched.
