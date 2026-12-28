@@ -28,6 +28,11 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
          from settlement_statements ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
         where ss.organization_id=$1 order by ss.created_at desc limit 100`, [context.organizationId]
     );
+    const settlementsCount = await db.query(
+      `select count(*)::text as total
+         from settlement_statements ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
+        where ss.organization_id=$1`, [context.organizationId]
+    );
     const lines = await db.query(`select sl.line_type,sl.description,sl.amount_cents::text,sl.contractual_basis,sl.waterfall_tier,sl.floor_deferral_id,ss.id statement_id from settlement_lines sl join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id where sl.organization_id=$1 order by sl.created_at desc limit 150`, [context.organizationId]);
     const reconciliations = await db.query(`select id,settlement_statement_id,reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status,approved_exception_reason,approved_exception_at::text from reconciliation_records where organization_id=$1 order by created_at desc limit 50`, [context.organizationId]);
     const correctionCandidates = await db.query(
@@ -50,7 +55,8 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           and not exists(select 1 from ancillary_charge_correction_artifacts artifact where artifact.organization_id=ce.organization_id and artifact.charge_event_id=ce.id and artifact.artifact_type='classification_confirmation')
         order by ce.created_at desc limit 50`, [context.organizationId]
     );
-    return { contractors, contracts, freight, settlements, lines, reconciliations, correctionCandidates, classificationCandidates };
+    const parsedSettlementsTotal = Number(settlementsCount.rows[0]?.total ?? 0);
+    return { contractors, contracts, freight, settlements, lines, reconciliations, correctionCandidates, classificationCandidates, settlementsTotalCount: parsedSettlementsTotal > 0 || settlements.rows.length === 0 ? parsedSettlementsTotal : undefined };
   });
   const banners: Record<string, string> = {
     'privileged-step-up-required': 'Settlement approval requires fresh multifactor verification. Complete the verification below, then retry the approval.',
@@ -142,7 +148,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
       </Card> : null}
     </div>
 
-    <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Protected floor', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} emptyMessage="No settlement records match the current view" /></Card>
+    <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Protected floor', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} totalCount={data.settlementsTotalCount} emptyMessage="No settlement records match the current view" /></Card>
 
     {(context.permissions.has('financial.approval.prepare') || context.permissions.has('financial.approval.review') || context.permissions.has('financial.approval.approve')) ? <div className="grid gap-5 xl:grid-cols-2">
       <Card title="Pass-through correction approvals" subtitle="Prepared, reviewed, and approved events must be recorded by distinct management actors before a zero-recognition pass-through charge can be reopened. The approval is bound to the exact charge, cycle, settlement line, and machine-verified reconciliation evidence.">
