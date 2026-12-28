@@ -200,8 +200,9 @@ export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
   if (externalReference && externalReference.length > 200) ancillaryError('consent-external-reference-too-long');
   if (documentObjectId && !isUuidString(documentObjectId)) ancillaryError('consent-document-not-found');
   const consentEffectiveStart = isoDateField(formData, 'consentEffectiveStart');
+  let consentEvidenceId: string | undefined;
   try {
-    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    consentEvidenceId = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
       const service = await validateElectionInputs(db, context.organizationId, contractorId, serviceId, priceVersionId);
       let documentHash: string | null = null;
       if (documentObjectId) {
@@ -230,6 +231,7 @@ export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
         actorType: 'management'
       });
       if (evidence.status === 'conflict') ancillaryError('duplicate-consent-key-conflict');
+      return evidence.id;
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-consent-evidence');
@@ -237,7 +239,8 @@ export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?consent_evidence=recorded');
+  if (!consentEvidenceId) ancillaryError('consent-evidence-outcome-missing');
+  redirect(`/ancillary-revenue?consentEvidence=${encodeURIComponent(consentEvidenceId)}`);
 }
 
 export async function recordAncillaryConsentReconciliationAction(formData: FormData) {
@@ -364,8 +367,9 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
   if (authorizationDocumentId && !isUuidString(authorizationDocumentId)) ancillaryError('invalid-eligibility-document');
   if (eligibilityEvidenceDocumentId && !isUuidString(eligibilityEvidenceDocumentId)) ancillaryError('invalid-eligibility-document');
   const effectiveStart = isoDateField(formData, 'effectiveStart');
+  let electionRecordId: string | undefined;
   try {
-    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    electionRecordId = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
       const service = await validateElectionInputs(db, context.organizationId, contractorId, serviceId, priceVersionId);
       const consentEvidence = await db.query<{ idempotency_key: string | null; contractor_id: string | null }>(
         `select idempotency_key,contractor_id from evidence_references where organization_id=$1 and id=$2`,
@@ -379,7 +383,7 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
       );
       if (existing.rows[0]) {
         if (existing.rows[0].contractor_id !== contractorId || existing.rows[0].service_catalog_id !== serviceId || existing.rows[0].price_version_id !== priceVersionId || existing.rows[0].consent_evidence_reference_id !== consentEvidenceReferenceId || existing.rows[0].terms_disclosure_hash !== service.termsHash || (existing.rows[0].effective_start ?? null) !== effectiveStart) ancillaryError('duplicate-election-key-conflict');
-        return;
+        return existing.rows[0].id;
       }
       const eligibilityStatus = optionalString(formData, 'eligibilityStatus') ?? 'pending';
       if (!['pending','verified','ineligible','not_applicable'].includes(eligibilityStatus)) ancillaryError('invalid-eligibility-status');
@@ -401,9 +405,10 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
         );
         if (!raced.rows[0]) ancillaryError('election-retry-outcome-not-found');
         if (raced.rows[0].contractor_id !== contractorId || raced.rows[0].service_catalog_id !== serviceId || raced.rows[0].price_version_id !== priceVersionId || raced.rows[0].consent_evidence_reference_id !== consentEvidenceReferenceId || raced.rows[0].terms_disclosure_hash !== service.termsHash || (raced.rows[0].effective_start ?? null) !== effectiveStart) ancillaryError('duplicate-election-key-conflict');
-        return;
+        return raced.rows[0].id;
       }
       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.service_election_recorded', entityType: 'contractor_service_election', entityId: electionId, afterHash: service.termsHash }, db);
+      return electionId;
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-service-or-included-service-election');
@@ -411,7 +416,8 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
     throw error;
   }
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?election=recorded');
+  if (!electionRecordId) ancillaryError('election-retry-outcome-not-found');
+  redirect(`/ancillary-revenue?election=${encodeURIComponent(electionRecordId)}`);
 }
 
 export async function electOptionalServiceAction(formData: FormData) {
@@ -544,7 +550,7 @@ export async function cancelContractorServiceElectionAction(formData: FormData) 
     await auditLog({ organizationId: context.organizationId, contractorId: updated.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.service_election_cancelled', entityType: 'contractor_service_election', entityId: electionId, afterHash: objectHash({ refundCents }) }, db);
   });
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?election=cancelled');
+  redirect(`/ancillary-revenue?electionCancelled=${encodeURIComponent(electionId)}`);
 }
 
 export async function createAncillaryChargeEventAction(formData: FormData) {
