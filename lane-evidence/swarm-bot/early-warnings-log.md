@@ -4017,3 +4017,14 @@
 - WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-28T15:42:43.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-28T15:43:43.000Z; assignment: unknown
+
+## 2026-12-28T16:11:02.356Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-28T15:48:23.000Z; assignment: unknown
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-28T15:49:04.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-28T15:49:35.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-28T15:48:25.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-28T15:49:37.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-28T15:50:56.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
