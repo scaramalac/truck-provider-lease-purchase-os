@@ -3028,3 +3028,13 @@
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T00:41:01.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T01:06:02.851Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-28T00:44:41.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-28T00:44:48.000Z; assignment: unknown
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-28T00:45:29.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-28T00:45:24.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-28T00:41:23.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-28T00:45:00.000Z; assignment: Traceability union repair plus architecture current-state documentation
