@@ -586,7 +586,7 @@ async function correctionEvidenceId(db: Parameters<Parameters<typeof withDbConte
     submittedBy: input.submittedBy,
     actorType: 'management'
   });
-  if (evidence.status === 'conflict') throw new Error('correction evidence idempotency conflict');
+  if (evidence.status === 'conflict') redirect('/settlements?error=correction-evidence-idempotency-conflict');
   return evidence.id;
 }
 
@@ -673,7 +673,7 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
       sourceReference,
       decisionReason
     });
-    if (approval.status === 'conflict') throw new Error('correction approval idempotency conflict');
+    if (approval.status === 'conflict') redirect('/settlements?error=correction-approval-idempotency-conflict');
     if (eventType === 'approved') {
       const attestation = {
         chargeEventId,
@@ -739,7 +739,7 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
       sourceReference,
       decisionReason
     });
-    if (approval.status === 'conflict') throw new Error('classification confirmation approval idempotency conflict');
+    if (approval.status === 'conflict') redirect('/settlements?error=classification-confirmation-idempotency-conflict');
     if (eventType === 'approved') {
       await db.query(
         `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
