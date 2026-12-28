@@ -81,7 +81,6 @@ export default async function LegalWorkflowCommandCenterPage({ searchParams }: {
   }
 
   return <main className="space-y-6">
-    {params.error ? <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{params.error}</p> : null}
     <PageHeader
       eyebrow={<><Pill tone="blue">Phase 11 legal lifecycle</Pill><Pill tone="amber">synthetic / execution blocked</Pill></>}
       title="Legal Command Center"
