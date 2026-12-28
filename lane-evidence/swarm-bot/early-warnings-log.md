@@ -3943,3 +3943,8 @@
 - WARNING: `gino` entered idle (was active), age 23m, last activity 2026-12-28T14:47:13.000Z; assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T15:16:02.309Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T14:55:07.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
