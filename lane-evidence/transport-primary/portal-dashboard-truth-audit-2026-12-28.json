@@ -1,0 +1,98 @@
+{
+  "audit": "portal-dashboard-truth-audit",
+  "surface": "/portal \u2014 contractor-facing dashboard (money, escrow, equity, disputes, ancillary)",
+  "date": "2026-12-28",
+  "lane": "transport-primary",
+  "verdict": "PASS 13/13 \u2014 the protected party's dashboard is truth-faithful across every measured plane",
+  "design": "dual-contractor measurement \u2014 performance-contractor1 (12-settlement corpus) + synthetic-contractor1 (escrow/equity corpus) covering disjoint truth planes",
+  "findings": {
+    "settlement_money_exactness": "all 12 settlements: periods complete, net/compensation/deductions cent-exact, statuses truthful",
+    "escrow_derivation_exactness": "rendered balances byte-match the aggregated principal/interest effect sums \u2014 derived truth, not just projected rows",
+    "equity_plane_exactness": "purchase schedule unit/value/principal-paid figures exact \u2014 the lease-purchase ownership-progress truth the protected party depends on",
+    "cross_plane_isolation": "zero foreign money visible in either direction",
+    "ownership_scoped_event_identity": "contractor-A-owned dispute uuid probed in contractor-B session renders NOTHING \u2014 indistinguishable from nonexistent; security-reviewer's permission-scoped verify-then-render amendment verified behaviorally on the contractor plane, first instance",
+    "injection_gate": "ancillary_error unknown key absent (closed-set gate)",
+    "access_boundary": "contractor refused management settlements surface"
+  },
+  "program_significance": "asymmetry pattern third confirmation \u2014 the protected-party plane is truth-faithful natively across documents, exports, and now the composite dashboard incl. derived aggregates; management-plane list surfaces fabricate. Truth-in-leasing's protected-party evidence chain is the program's strongest region",
+  "checks": [
+    {
+      "name": "A completeness: all settlement periods render (12-row corpus, cap 52 unsaturated)",
+      "pass": true,
+      "expected": "all periods visible",
+      "actual": "12 truth rows"
+    },
+    {
+      "name": "A exactness: every settlement row money figure cent-exact rendered",
+      "pass": true,
+      "expected": "zero missing",
+      "actual": []
+    },
+    {
+      "name": "A status rendering truthful for settlement corpus",
+      "pass": true,
+      "expected": "all statuses rendered",
+      "actual": 0
+    },
+    {
+      "name": "B derivation: escrow principal balances render exact aggregated truth",
+      "pass": true,
+      "expected": "all balances exact",
+      "actual": "1 accounts, missing: 0"
+    },
+    {
+      "name": "B equity plane: purchase schedule unit/value/principal figures render exact truth",
+      "pass": true,
+      "expected": "all exact",
+      "actual": []
+    },
+    {
+      "name": "isolation: contractor B portal contains zero A settlement money",
+      "pass": true,
+      "expected": "no foreign money",
+      "actual": "measured"
+    },
+    {
+      "name": "isolation: contractor A portal contains zero B escrow balances",
+      "pass": true,
+      "expected": "no foreign money",
+      "actual": "measured"
+    },
+    {
+      "name": "event-identity: ?dispute=bogus silent on contractor plane",
+      "pass": true,
+      "expected": "silent",
+      "actual": "correctly silent"
+    },
+    {
+      "name": "event-identity: ghost uuid silent",
+      "pass": true,
+      "expected": "silent",
+      "actual": "measured"
+    },
+    {
+      "name": "ownership-plane scoping: contractor-A-owned dispute uuid renders NOTHING in contractor-B session (permission-scoped verify-then-render)",
+      "pass": true,
+      "expected": "silent \u2014 indistinguishable from nonexistent",
+      "actual": "correctly silent"
+    },
+    {
+      "name": "injection: ancillary_error unknown key renders nothing (closed-set gate)",
+      "pass": true,
+      "expected": "no rendering",
+      "actual": "correctly absent"
+    },
+    {
+      "name": "access boundary: contractor refused management settlements surface",
+      "pass": true,
+      "expected": "refused",
+      "actual": "200 http://localhost:3010/portal"
+    },
+    {
+      "name": "zero page errors across both sessions",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    }
+  ]
+}
