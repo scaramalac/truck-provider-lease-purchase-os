@@ -32,7 +32,9 @@ export default async function ContractorPerformancePortalPage({ searchParams }: 
     const coaching = await db.query<{ id: string; coaching_type: string; plan_classification: string; identified_issue: string; applicable_standard: string; agreed_corrective_action: string; target_completion_date: string | null; status: string; measured_improvement: string | null }>(`select id,coaching_type,plan_classification,identified_issue,applicable_standard,agreed_corrective_action,target_completion_date::text,status,measured_improvement from performance_coaching_plans where organization_id=$1 and contractor_id=$2 order by created_at desc limit 10`, [context.organizationId, context.contractorId]);
     const protectedActivity = await db.query<{ count: string }>(`select count(*)::text count from performance_availability_records where organization_id=$1 and contractor_id=$2 and scoring_treatment='excluded_protected'`, [context.organizationId, context.contractorId]).catch(() => ({ rows: [{ count: '0' }] }));
     const disputes = await db.query<{ id: string; status: string; disagreement_text: string; decision_text: string | null; created_at: string }>(`select id,status,disagreement_text,decision_text,created_at::text from performance_score_disputes where organization_id=$1 and contractor_id=$2 order by created_at desc limit 8`, [context.organizationId, context.contractorId]);
-    return { current, metrics: metrics.rows, history: history.rows, drivers: drivers.rows, coaching: coaching.rows, protectedCount: numeric(protectedActivity.rows[0]?.count), disputes: disputes.rows };
+    const disputesCount = await db.query<{ total: string }>(`select count(*)::text as total from performance_score_disputes where organization_id=$1 and contractor_id=$2`, [context.organizationId, context.contractorId]);
+    const parsedDisputesTotal = Number(disputesCount.rows[0]?.total ?? 0);
+    return { current, metrics: metrics.rows, history: history.rows, drivers: drivers.rows, coaching: coaching.rows, protectedCount: numeric(protectedActivity.rows[0]?.count), disputes: disputes.rows, disputesTotalCount: parsedDisputesTotal > 0 || disputes.rows.length === 0 ? parsedDisputesTotal : undefined };
   });
 
   const current = data.current;
@@ -97,7 +99,7 @@ export default async function ContractorPerformancePortalPage({ searchParams }: 
             <Field label="Supporting evidence"><textarea className={inputClass} name="supportingEvidence" rows={3} placeholder="Optional documents, dates, witnesses, inspection numbers or explanation" /></Field>
             <button className={buttonClass} type="submit">Submit protected dispute</button>
           </form>
-          {data.disputes.length ? <div className="mt-5"><h3 className="mb-2 text-sm font-semibold">My performance disputes</h3><DataTable caption="Contractor performance disputes" headers={['Submitted','Status','Concern','Decision']} rows={data.disputes.map((dispute) => [dispute.created_at.slice(0,10),dispute.status.replaceAll('_',' '),dispute.disagreement_text,dispute.decision_text ?? 'pending'])} /></div> : null}
+          {data.disputes.length ? <div className="mt-5"><h3 className="mb-2 text-sm font-semibold">My performance disputes</h3><DataTable caption="Contractor performance disputes" headers={['Submitted','Status','Concern','Decision']} rows={data.disputes.map((dispute) => [dispute.created_at.slice(0,10),dispute.status.replaceAll('_',' '),dispute.disagreement_text,dispute.decision_text ?? 'pending'])} totalCount={data.disputesTotalCount} /></div> : null}
         </Card>
       </section>
 
