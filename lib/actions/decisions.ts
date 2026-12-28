@@ -45,5 +45,5 @@ export async function updateManagementDecisionAction(formData: FormData) {
   });
   if ('error' in result) redirect(`/administration/decisions?error=${encodeURIComponent(result.error)}`);
   await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'management_decision.updated', entityType: 'management_decision', entityId: result.id, beforeReference: { status: result.before }, afterReference: { status: result.after, resolutionText } });
-  redirect('/administration/decisions?updated=1');
+  redirect(`/administration/decisions?updated=${encodeURIComponent(result.id)}`);
 }
