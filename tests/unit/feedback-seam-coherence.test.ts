@@ -32,7 +32,8 @@ describe('FEEDBACK-SEAM-PERFORMANCE: every error code redirected to /performance
 
   it('FEEDBACK-SEAM-PERF-P3-UNKNOWN-CODE-FALLBACK', () => {
     // unknown codes render raw rather than vanish
-    expect(pageSrc).toContain('?? params.error');
+    // unknown keyed codes render a generic non-vanishing fallback rather than echoing the raw param
+    expect(pageSrc).toContain('performanceErrorBanners[params.error] ??');
   });
 });
 
@@ -48,7 +49,12 @@ describe('FEEDBACK-SEAM-SUCCESS: success-param redirects render confirmation on 
       const pageSrc = read(c.pageFile);
       for (const param of c.params) {
         expect(actionSrc, `action does not redirect ${param}`).toContain(`${c.surface}?${param}=`);
-        expect(pageSrc, `page does not render ${param}`).toContain(`params.${param}`);
+        // two genuine render idioms: direct keyed-param render, or the strictly stronger
+        // verified-render pattern (uuid param consumed through batchOutcomeRef and the banner
+        // gated on a server-side org-scoped existence verification of the referenced object).
+        const directIdiom = pageSrc.includes(`params.${param}`);
+        const verifiedIdiom = pageSrc.includes(`batchOutcomeRef('${param}')`) || pageSrc.includes(`OutcomeRef('${param}')`);
+        expect(directIdiom || verifiedIdiom, `page does not render ${param}`).toBe(true);
       }
     });
   }

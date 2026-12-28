@@ -1,18 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-28T12:51:02.399Z)
+# SWARM BOT early warnings — current (2026-12-28T13:41:03.113Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **50**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **53**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T11:25:18.000Z |
-| warning | local-security-reviewer | idle | 21m | necessary-chord | — | 2026-12-28T12:29:50.000Z |
+| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T13:19:56.000Z |
+| warning | local-security-reviewer | idle | 20m | necessary-chord | — | 2026-12-28T13:20:59.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 6h 34m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-28T12:28:12.000Z |
+| critical | oc-fleet | dead | 7h 24m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T12:29:32.000Z |
 
 ## Freeze-window warnings
+- **critical** ecc3a99 landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-6: 4 suites green locally — correction-action-permission-boundary 3/3, general-ledger-export 6/6 (genus-4: bounded-universe export-meta disclosure line adopted into byte-exact pins), escrow-posting-batch-source-unique-binding 5/5, rob-escrow-interest-reversal-netting 2/2
+- **critical** 41eaecc landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-5: 4 suites green locally — equipment-group-actions 8/8, admin-optimistic-concurrency 6/6 (echo-param prefix matching: success literal + object-id param composition), settlement-reconciliation-approval 5/5, purchase-credit-rr061 5/5 (genus-1 mirror + genus-2 echoes)
+- **critical** 10c7fde landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** acffb3a landed on a frozen product surface after HARD FREEZE with no exemption channel: 0286 ceremony predicate composition (angel negative-axis atom adjudicated): restore 0261 positive enumeration fail-closed-on-future-roles AND keep 0285 organization scope binding — the two strengthen independent axes; future-default now fail-closed on both; OTP/independence/atomicity byte-identical; applied clean against scratch chain, composed predicate byte-verified in live function. Diagnostic honesty: amendment-4 unreachable-since-0255 claim was byte-incomplete (0261 had already repaired the literal predicate); validate e2e mechanism more consistent with fixture-plane tripwire interaction
 - **critical** 60df8f5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** a6d4201 landed on a frozen product surface after HARD FREEZE with no exemption channel: m

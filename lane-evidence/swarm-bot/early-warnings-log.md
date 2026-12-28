@@ -3776,3 +3776,55 @@
 - WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T12:29:50.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T12:28:12.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-28T12:29:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T12:56:02.305Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T13:01:02.285Z
+- WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-28T12:38:41.000Z; assignment: unknown
+
+## 2026-12-28T13:06:02.278Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T12:45:33.000Z; assignment: unknown
+
+## 2026-12-28T13:11:02.286Z
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T13:16:02.292Z
+- WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T12:54:40.000Z; assignment: unknown
+
+## 2026-12-28T13:21:02.856Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-28T12:59:05.000Z; assignment: CI-truth corroboration
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-28T12:59:44.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-28T12:59:48.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-28T12:59:45.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-28T12:59:31.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-28T12:59:56.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-28T13:26:28.783Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-28T13:06:07.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-28T13:01:44.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-28T13:31:02.945Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-28T13:10:00.000Z; assignment: unknown
+
+## 2026-12-28T13:36:02.336Z
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-28T13:15:47.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T13:41:03.113Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-28T13:19:56.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T13:20:59.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown

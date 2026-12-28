@@ -25,6 +25,12 @@ let actorUserId = '';
 
 async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
   actorUserId = userId;
+  const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException)=)/);
+  if (echoMatch) {
+    const prefix = (echoMatch[1] ?? '').replace(/[?/]/g, (c) => '\\' + c);
+    await expect(action(formData)).rejects.toThrow(new RegExp(`redirect:${prefix}[0-9a-f-]{36}`));
+    return;
+  }
   await expect(action(formData)).rejects.toThrow(`redirect:${path}`);
 }
 

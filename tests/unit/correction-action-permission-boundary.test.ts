@@ -176,20 +176,20 @@ describe('correction approval action permission boundaries', () => {
     await expectForbiddenWithoutMutation(advancePassThroughCorrectionApprovalAction, form({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-deny-prepare-${tag}` }), stateInput);
 
     useSession(actors.preparer.token);
-    await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-prepare-${tag}` }))).rejects.toThrow('redirect:/settlements?correctionApproval=recorded');
+    await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-prepare-${tag}` }))).rejects.toThrow(/redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
 
     useSession(actors.prepareOnly.token);
     await expectForbiddenWithoutMutation(advancePassThroughCorrectionApprovalAction, form({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-deny-review-${tag}`, correctionDecisionReason: 'review without permission' }), stateInput);
 
     useSession(actors.reviewer.token);
-    await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-review-${tag}`, correctionDecisionReason: 'boundary correction reviewed' }))).rejects.toThrow('redirect:/settlements?correctionApproval=recorded');
+    await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-review-${tag}`, correctionDecisionReason: 'boundary correction reviewed' }))).rejects.toThrow(/redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
 
     useSession(actors.accounting.token);
     await expectForbiddenWithoutMutation(advancePassThroughCorrectionApprovalAction, form({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-deny-approve-${tag}`, correctionDecisionReason: 'approve without permission' }), stateInput);
     expect((await stateCounts(stateInput))!.artifacts).toBe('0');
 
     useSession(actors.approver.token);
-    await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-approve-${tag}`, correctionDecisionReason: 'boundary correction approved' }))).rejects.toThrow('redirect:/settlements?correctionApproval=recorded');
+    await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-approve-${tag}`, correctionDecisionReason: 'boundary correction approved' }))).rejects.toThrow(/redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
     expect((await stateCounts(stateInput))!.artifacts).toBe('1');
     useSession(null);
   });
@@ -211,20 +211,20 @@ describe('correction approval action permission boundaries', () => {
     await expectForbiddenWithoutMutation(advanceAncillaryClassificationConfirmationAction, form({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-deny-prepare-${tag}` }), stateInput);
 
     useSession(actors.preparer.token);
-    await expect(advanceAncillaryClassificationConfirmationAction(form({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-prepare-${tag}` }))).rejects.toThrow('redirect:/settlements?classificationConfirmation=recorded');
+    await expect(advanceAncillaryClassificationConfirmationAction(form({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-prepare-${tag}` }))).rejects.toThrow(/redirect:\/settlements\?classificationConfirmation=[0-9a-f-]{36}/);
 
     useSession(actors.prepareOnly.token);
     await expectForbiddenWithoutMutation(advanceAncillaryClassificationConfirmationAction, form({ ...confirmationInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptcc-deny-review-${tag}`, correctionDecisionReason: 'review without permission' }), stateInput);
 
     useSession(actors.reviewer.token);
-    await expect(advanceAncillaryClassificationConfirmationAction(form({ ...confirmationInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptcc-review-${tag}`, correctionDecisionReason: 'boundary classification reviewed' }))).rejects.toThrow('redirect:/settlements?classificationConfirmation=recorded');
+    await expect(advanceAncillaryClassificationConfirmationAction(form({ ...confirmationInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptcc-review-${tag}`, correctionDecisionReason: 'boundary classification reviewed' }))).rejects.toThrow(/redirect:\/settlements\?classificationConfirmation=[0-9a-f-]{36}/);
 
     useSession(actors.accounting.token);
     await expectForbiddenWithoutMutation(advanceAncillaryClassificationConfirmationAction, form({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-deny-approve-${tag}`, correctionDecisionReason: 'approve without permission' }), stateInput);
     expect((await stateCounts(stateInput))!.artifacts).toBe('0');
 
     useSession(actors.approver.token);
-    await expect(advanceAncillaryClassificationConfirmationAction(form({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-approve-${tag}`, correctionDecisionReason: 'boundary classification approved' }))).rejects.toThrow('redirect:/settlements?classificationConfirmation=recorded');
+    await expect(advanceAncillaryClassificationConfirmationAction(form({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-approve-${tag}`, correctionDecisionReason: 'boundary classification approved' }))).rejects.toThrow(/redirect:\/settlements\?classificationConfirmation=[0-9a-f-]{36}/);
     expect((await stateCounts(stateInput))!.artifacts).toBe('1');
     useSession(null);
   });
@@ -247,7 +247,7 @@ describe('correction approval action permission boundaries', () => {
     };
 
     useSession(actors.preparer.token);
-    await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-sod-prepare-${tag}` }))).rejects.toThrow('redirect:/settlements?correctionApproval=recorded');
+    await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-sod-prepare-${tag}` }))).rejects.toThrow(/redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
     await expect(advancePassThroughCorrectionApprovalAction(form({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-sod-review-${tag}`, correctionDecisionReason: 'self review attempt' }))).rejects.toThrow(/distinct from the preparer/);
     expect(await stateCounts(stateInput)).toMatchObject({ approvals: '1', evidence: '1', artifacts: '0' });
     useSession(null);

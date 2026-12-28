@@ -16,6 +16,8 @@ vi.mock('@/lib/auth/guard', () => ({
 }));
 
 const csvHeader = 'entry_date,entry_status,legal_entity,account_code,account_name,contractor,debit_cents,credit_cents,entry_memo,line_memo,source_type,source_reference\n';
+// bounded-universe disclosure: exports now prepend a truthfulness meta line (cap/ordering/universe-count)
+const metaLine = (universeCount: number) => `# export-meta: cap=5000 ordering=entry_date_desc universe_count=${universeCount} filters=none\n`;
 
 type BaseFixture = {
   organizationId: string;
@@ -324,7 +326,7 @@ describe('general ledger CSV export route and evidence', () => {
     expect(response.headers.get('content-disposition')).toBe('attachment; filename="synthetic-general-ledger.csv"');
     expect(response.headers.get('cache-control')).toBe('private,no-store');
     expect(response.headers.get('x-content-type-options')).toBe('nosniff');
-    expect(content).toBe(csvHeader + [
+    expect(content).toBe(metaLine(6) + csvHeader + [
       `2026-02-10,posted,${fixture.legalEntityName},1000,"Operating Cash, ""Main""",${fixture.contractorName},12345,0,"Entry memo, ""exact""","Line memo, ""debit""",synthetic_qa,${fixture.sourceReference}`,
       `2026-02-10,posted,${fixture.legalEntityName},4000,Contract Revenue,,0,12345,"Entry memo, ""exact""",,synthetic_qa,${fixture.sourceReference}`,
       `2026-02-10,posted,${fixture.legalEntityName},1000,"Operating Cash, ""Main""",,7000,0,Same-date earlier entry memo,same-date debit,synthetic_qa,${fixture.sourceReference}`,
@@ -364,17 +366,17 @@ describe('general ledger CSV export route and evidence', () => {
     const content = await response.text();
 
     expect(response.status).toBe(200);
-    expect(content).toBe(csvHeader);
+    expect(content).toBe(metaLine(0) + csvHeader);
     const auditRows = await exportAuditRows(fixture);
     expect(auditRows).toHaveLength(1);
-    expect(auditRows[0]!.after_hash).toBe(sha256(csvHeader));
+    expect(auditRows[0]!.after_hash).toBe(sha256(metaLine(0) + csvHeader));
     expect(auditRows[0]!.after_reference).toEqual({
       artifact: 'general_ledger',
       format: 'csv',
       purpose: 'management_review',
       grain: 'organization',
       rowCount: 0,
-      byteLength: Buffer.byteLength(csvHeader, 'utf8'),
+      byteLength: Buffer.byteLength(metaLine(0) + csvHeader, 'utf8'),
       contentFingerprinted: true
     });
   });
@@ -409,10 +411,11 @@ describe('general ledger CSV export route and evidence', () => {
     const rows = content.trimEnd().split('\n');
 
     expect(response.status).toBe(200);
-    expect(rows).toHaveLength(5001);
-    expect(rows[0]).toBe(csvHeader.trimEnd());
-    expect(rows[1]).toContain('cap line 1,');
-    expect(rows[5000]).toContain('cap line 5000,');
+    expect(rows).toHaveLength(5002);
+    expect(rows[0]).toBe(metaLine(5002).trimEnd());
+    expect(rows[1]).toBe(csvHeader.trimEnd());
+    expect(rows[2]).toContain('cap line 1,');
+    expect(rows[5001]).toContain('cap line 5000,');
     expect(content).not.toContain('cap line 5001,');
     expect(content).not.toContain('cap balancing credit');
     const auditRows = await exportAuditRows(fixture);

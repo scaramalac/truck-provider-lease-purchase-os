@@ -130,7 +130,7 @@ async function calculatePeriod(fixture: { accountId: string; rateRecordId: strin
     periodEnd,
     preparedByUserId: actors.approver2.userId,
     postingUserId: actors.poster.userId
-  }))).rejects.toThrow('redirect:/escrow-reserves?interest=calculated');
+  }))).rejects.toThrow(/redirect:\/escrow-reserves\?interest=[0-9a-f-]{36}/);
 }
 
 async function periodIdFor(organizationId: string, accountId: string) {
@@ -204,7 +204,7 @@ describe('posting_batches_source_unique catch binding (migration 0248)', () => {
       preparedByUserId: actors.approver2.userId,
       postingUserId: actors.poster.userId,
       idempotencyKey: `freshkey${tag}aaaaaaaaaaaaaaaaaaaa`
-    }))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
+    }))).rejects.toThrow(/redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/);
   }, 90_000);
 
   it('live concurrency: cross-account same-key payments race the backstop and no raw 23505 escapes', async () => {
@@ -239,7 +239,7 @@ describe('posting_batches_source_unique catch binding (migration 0248)', () => {
       expect(message).not.toContain('23505');
       expect(message).not.toContain('duplicate key value');
     }
-    expect(messages.filter((message) => message.includes('interest=paid'))).toHaveLength(1);
+    expect(messages.filter((message) => /redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/.test(message))).toHaveLength(1);
     expect(
       messages.filter((message) => message.includes('interest-payment-idempotency-conflict') || message.includes('interest-payment=duplicate'))
     ).toHaveLength(1);
@@ -320,7 +320,7 @@ describe('posting_batches_source_unique catch binding (migration 0248)', () => {
       preparedByUserId: actors.approver2.userId,
       postingUserId: actors.poster.userId,
       idempotencyKey: `freshdisb${tag}aaaaaaaaaaaaaaaaaa`
-    }))).rejects.toThrow('redirect:/escrow-reserves?maintenance-disbursement=recorded');
+    }))).rejects.toThrow(/redirect:\/escrow-reserves\?maintenance_disbursement=[0-9a-f-]{36}/);
   }, 90_000);
 
   it('wiring: the catch literal matches the constraint the catalog actually carries', () => {

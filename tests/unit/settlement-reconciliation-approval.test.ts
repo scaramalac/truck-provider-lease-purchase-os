@@ -108,7 +108,7 @@ describe('settlement approval reconciliation hard-block', () => {
 
     const matchedFixture = await createFixture(`${tag}-matched`, 'matched');
     mockManagementContext(matchedFixture.organizationId, matchedFixture.actorUserId);
-    await expect(approveSettlementAction(form({ settlementId: matchedFixture.statementId }))).rejects.toThrow('redirect:/settlements?approved=1');
+    await expect(approveSettlementAction(form({ settlementId: matchedFixture.statementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     expect(await settlementStatus(matchedFixture)).toEqual({ status: 'approved', approved_by: matchedFixture.actorUserId });
   });
 
@@ -121,7 +121,7 @@ describe('settlement approval reconciliation hard-block', () => {
     await expect(approveReconciliationExceptionAction(form({
       reconciliationId: fixture.reconciliationId,
       dispositionReason
-    }))).rejects.toThrow('redirect:/settlements?reconciliationException=approved');
+    }))).rejects.toThrow(/redirect:\/settlements\?reconciliationException=[0-9a-f-]{36}/);
 
     const disposition = await reconciliationState(fixture);
     expect(disposition).toMatchObject({
@@ -138,7 +138,7 @@ describe('settlement approval reconciliation hard-block', () => {
     ));
     expect(audit.rows[0]?.count).toBe('1');
 
-    await expect(approveSettlementAction(form({ settlementId: fixture.statementId }))).rejects.toThrow('redirect:/settlements?approved=1');
+    await expect(approveSettlementAction(form({ settlementId: fixture.statementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     expect(await settlementStatus(fixture)).toEqual({ status: 'approved', approved_by: fixture.actorUserId });
   });
 

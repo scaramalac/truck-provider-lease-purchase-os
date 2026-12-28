@@ -24,7 +24,7 @@ describe('audit evidence read inventory', () => {
   it('machine-enumerates exactly the individually registered runtime audit_events reads', () => {
     const findings = scanRuntimeAuditEvidenceReads();
 
-    expect(findings).toHaveLength(8);
+    expect(findings).toHaveLength(9);
     // lib/audit.ts carries no runtime audit_events read at all: the
     // controlled-export enforcement count executes through the governed
     // SECURITY DEFINER function controlled_export_rate_count_scoped (migration
@@ -36,6 +36,7 @@ describe('audit evidence read inventory', () => {
       'reports-audit-event-search',
       'uat-audit-evidence-count',
       'audit-evidence-export',
+      'audit-evidence-export-universe-count',
       'datatruck-process-uploader-lineage',
       'datatruck-process-audit-idempotency',
       'datatruck-batch-context-uploader-lineage',
