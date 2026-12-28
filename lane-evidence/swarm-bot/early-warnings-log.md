@@ -4288,3 +4288,9 @@
 - CRITICAL: `code-health` entered dead (was idle), age 2h 1m, last activity 2026-12-28T18:14:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - CRITICAL: `devin-coach` entered dead (was idle), age 2h 3m, last activity 2026-12-28T18:12:53.000Z; assignment: unknown
 - CRITICAL: `technical-writer` entered dead (was idle), age 2h 2m, last activity 2026-12-28T18:13:26.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-28T20:21:01.867Z
+- CRITICAL: `compliance` entered dead (was idle), age 2h 4m, last activity 2026-12-28T18:16:54.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- CRITICAL: `gino` entered dead (was idle), age 2h 4m, last activity 2026-12-28T18:16:23.000Z; assignment: Probe-matrix/stem-identity corroboration
+- CRITICAL: `product-engineer` entered dead (was idle), age 2h 3m, last activity 2026-12-28T18:17:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
