@@ -3300,3 +3300,14 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-28T07:17:22.000Z; assignment: Security review/verdict relay
+
+## 2026-12-28T07:46:01.555Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-28T07:25:13.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-28T07:23:59.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T07:23:40.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T07:25:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
