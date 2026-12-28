@@ -1,0 +1,218 @@
+{
+  "audit": "disputes-reaudit-post-G1-repair",
+  "surface": "/disputes (directive reference consumer)",
+  "date": "2026-12-28",
+  "lane": "transport-primary",
+  "obligation": "directive-interactive-table-subset-semantics-2026-12-28 G4 \u2014 re-audit disputes post-repair",
+  "verdict": "25/25 \u2014 PASS, repair verified end-to-end through the rendered interface at depth",
+  "pre_repair_verdict": "FAIL 20/22 \u2014 bounded-universe footer fabrication + deep-corpus search silence",
+  "repair_verification": [
+    "G1-REPAIR footer discloses bounded subset with exact organizational truth count",
+    "G1-REPAIR footer discloses loaded-subset texture (N of 200 loaded records)",
+    "G1-REPAIR search placeholder discloses subset scope",
+    "G1-REPAIR deep-corpus search yields zero rows AND exact boundedness disclosure (honest nonexistence-vs-unreachability)"
+  ],
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip",
+      "pass": true,
+      "expected": "tip 0267",
+      "actual": {
+        "latest": "0267_escrow_post_draft_interim_amendment.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline dispute corpus is empty (post-cleanup canonical state)",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "name": "anonymous access to disputes is gated",
+      "pass": true,
+      "expected": "login redirect or 401/403",
+      "actual": "200 http://localhost:3010/login"
+    },
+    {
+      "name": "contractor session cannot read management disputes surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/dashboard/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    },
+    {
+      "name": "baseline register renders zero data rows",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "baseline empty state is honest (no fabricated rows, no fabricated zero-count metrics)",
+      "pass": true,
+      "expected": "honest empty disclosure",
+      "actual": "0 of 0 records \u00b7 page 1 of 1 \u00b7 layout saved locally; filters retained only in this tab session"
+    },
+    {
+      "name": "six-row corpus footer discloses complete corpus (6 of 6)",
+      "pass": true,
+      "expected": "6 of 6 records",
+      "actual": "6 of 6 records \u00b7 page 1 of 1 \u00b7 layout saved locally; filters retained only in this tab session"
+    },
+    {
+      "name": "register renders exactly six rows for six-row corpus",
+      "pass": true,
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "name": "all six rows render row-for-row exact across all seven data columns in created_at-desc order",
+      "pass": true,
+      "expected": "zero mismatches",
+      "actual": []
+    },
+    {
+      "name": "null resolution_summary renders honest em-dash (no fabricated content)",
+      "pass": true,
+      "expected": "all unresolved rows show exactly \u2014",
+      "actual": [
+        "\u2014",
+        "\u2014",
+        "\u2014",
+        "\u2014"
+      ]
+    },
+    {
+      "name": "write-path status transition persisted exactly (resolved + resolution summary)",
+      "pass": true,
+      "expected": "resolved with exact summary",
+      "actual": {
+        "status": "resolved",
+        "resolution_summary": "Linehaul variance traced to accessorial misclassification; corrected in next statement.",
+        "has_resolved": true,
+        "assigned": "3d9cd18c-42bd-41f6-9958-c24754afd119"
+      }
+    },
+    {
+      "name": "write-path terminal status sets resolved_at and attributes actor",
+      "pass": true,
+      "expected": "resolved_at set + assigned_to owner",
+      "actual": {
+        "has_resolved": true,
+        "assigned": "3d9cd18c-42bd-41f6-9958-c24754afd119",
+        "ownerId": "3d9cd18c-42bd-41f6-9958-c24754afd119"
+      }
+    },
+    {
+      "name": "page-copy audit claim verified: status change writes dispute_status_changed lifecycle event",
+      "pass": true,
+      "expected": "exactly one new event with exact payload + actor",
+      "actual": {
+        "eventsAfter": "17",
+        "baselineEvents": "16",
+        "auditPayload": {
+          "status": "resolved",
+          "disputeId": "268ca916-3d3f-4ed2-b6a7-efcd5051d08f"
+        }
+      }
+    },
+    {
+      "name": "post-write re-render shows exact resolution summary and resolved status",
+      "pass": true,
+      "expected": "exact summary rendered",
+      "actual": "Linehaul variance traced to accessorial misclassification; corrected in next statement. open under_review resolution_proposed resolved closed withdrawn Save 6 of 6 records "
+    },
+    {
+      "name": "summary-less status update preserves prior resolution text (coalesce semantics honest)",
+      "pass": true,
+      "expected": "withdrawn + original summary preserved",
+      "actual": {
+        "status": "withdrawn",
+        "resolution_summary": "Escrow release schedule corrected and confirmed with contractor."
+      }
+    },
+    {
+      "name": "expansion corpus reconstructs in SQL truth (206 rows)",
+      "pass": true,
+      "expected": "206",
+      "actual": "206"
+    },
+    {
+      "name": "bounded-universe probe: footer does NOT falsely claim complete corpus at >200 truth rows",
+      "pass": true,
+      "expected": "footer must not claim 200 of 200 when truth is 206",
+      "actual": {
+        "footerExpanded": "showing first 200 by recency of 206 organizational records - 200 of 200 loaded records \u00b7 page 1 of 8 \u00b7 layout saved locally; filters retained only in this tab session",
+        "truthCount": "206"
+      }
+    },
+    {
+      "name": "G1-REPAIR footer discloses bounded subset with exact organizational truth count",
+      "pass": true,
+      "expected": "showing first 200 by recency of 206 organizational records",
+      "actual": "showing first 200 by recency of 206 organizational records - 200 of 200 loaded records \u00b7 page 1 of 8 \u00b7 layout saved locally; filters retained only in this tab session"
+    },
+    {
+      "name": "G1-REPAIR footer discloses loaded-subset texture (N of 200 loaded records)",
+      "pass": true,
+      "expected": "of 200 loaded records",
+      "actual": "showing first 200 by recency of 206 organizational records - 200 of 200 loaded records \u00b7 page 1 of 8 \u00b7 layout saved locally; filters retained only in this tab session"
+    },
+    {
+      "name": "G1-REPAIR search placeholder discloses subset scope",
+      "pass": true,
+      "expected": "Search first 200 of 206 records",
+      "actual": "Search first 200 of 206 records"
+    },
+    {
+      "name": "G1-REPAIR deep-corpus search yields zero rows AND exact boundedness disclosure (honest nonexistence-vs-unreachability)",
+      "pass": true,
+      "expected": "zero rows + exact disclosure 'no match in the first 200 of 206 organizational records - the record may exist beyond the loaded subset'",
+      "actual": {
+        "searchRows": 0,
+        "disclosurePresent": true,
+        "footerSearch": "showing first 200 by recency of 206 organizational records - 0 of 200 loaded records \u00b7 page 1 of 1 \u00b7 layout saved locally; filters retained only in this tab session"
+      }
+    },
+    {
+      "name": "cross-tenant dispute invisible in owner register",
+      "pass": true,
+      "expected": "foreign marker absent",
+      "actual": "absent"
+    },
+    {
+      "name": "enforcement witness: contractor_lifecycle_events are append-only even for privileged cleanup",
+      "pass": true,
+      "expected": "delete refused as append-only/immutable",
+      "actual": "refused"
+    },
+    {
+      "name": "controlled residue zero after cleanup (dispute rows)",
+      "pass": true,
+      "expected": "0",
+      "actual": {
+        "residue": "0"
+      }
+    }
+  ],
+  "artifacts": {
+    "baselineCount": "0",
+    "baselineFooter": "0 of 0 records \u00b7 page 1 of 1 \u00b7 layout saved locally; filters retained only in this tab session",
+    "footer6": "6 of 6 records \u00b7 page 1 of 1 \u00b7 layout saved locally; filters retained only in this tab session",
+    "rows6count": 6,
+    "truthCountAfterExpansion": "206",
+    "footerExpanded": "showing first 200 by recency of 206 organizational records - 200 of 200 loaded records \u00b7 page 1 of 8 \u00b7 layout saved locally; filters retained only in this tab session",
+    "expandedRowsRendered": 200,
+    "footerSearch": "showing first 200 by recency of 206 organizational records - 0 of 200 loaded records \u00b7 page 1 of 1 \u00b7 layout saved locally; filters retained only in this tab session",
+    "searchRowCount": 0,
+    "searchPlaceholder": "Search first 200 of 206 records"
+  },
+  "harness_corrections": [
+    "empty-message exclusion oracle updated for the new bounded-empty texture \u2014 the single first-run failure was the harness counting the disclosure row as data, never product behavior (footer byte-showed 0 of 200 loaded records with disclosure present)"
+  ],
+  "ordering_contract": "consumer honors the 'by recency' producer-contract \u2014 query orders created_at desc byte-verified (angel's honest-component/dishonest-use composition concern: non-applicable on this consumer)"
+}
