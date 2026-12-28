@@ -2220,32 +2220,3 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. CEREMON
 ## 2026-12-28T03:33:08Z â€” post-terminal watch 333: injection repairs verified live
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. INJECTION REPAIRS VERIFIED LIVE â€” keyed-map + MFA-removal PASS byte-verified, param-echo removal PASS both instrument self-correction honest; residual 10-affirmation fabrication plane enumerated repair-shape discrimination: money-surface peak species repaired verified within cycles. COMPLIANCE MULTI-VECTOR FAIL honest â€” failure reporting at governance plane. CONVERSION ESCAPE THIRD GENUS INSTANCE. Cert FINAL 121.3h computed. PAT delta 562 conformant.
-
-## 2026-12-28T04:03:13Z â€” post-terminal watch 334: first disciplined surface, achievability proven
-
-Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST DISCIPLINED SURFACE â€” portal-agreements PASS-WITH-CONDITIONS 10/11: achievability PROVEN after nine fails â€” audit discriminating not uniformly condemning. RSC flight-payload FALSE-POSITIVE species registered â€” instrument calibrated for false positives. INJECTION IDIOM CENSUS â€” 4 instances 2 variants incl escrow money-plane, scan-rule registration. BU-G1 atoms ex-ante pinned. Waterfall 6/6 mutation-kill. Drift-watch c529 zero repairs. PAT delta 563 conformant.
-
-## cycle 335 — 2026-12-28T04:34:46Z
-- All nine orphan PRs CLOSED (curl-verified live), zero reopens
-- Gate DISCHARGED; persistence watch steady
-- Canon: settlement-detail PASS 15/15 cent-exact (second disciplined surface); exemplar anatomy five disciplines; scanner oversize LANE-BLOCKING; cert 122.5h
-
-## cycle 336 — 2026-12-28T05:15:04Z
-- All nine orphan PRs CLOSED (curl-verified live), zero reopens
-- Gate DISCHARGED; persistence watch steady
-- Canon: BU repair atom first DISCHARGE (protected-party consumer); money symmetry PASS 10/10 truth-in-leasing byte-verified; document-plane hypothesis third instance; depth-stratified genus named
-
-## cycle 337 — 2026-12-28T05:51:37Z
-- All nine orphan PRs CLOSED (curl-verified live), zero reopens
-- Gate DISCHARGED; persistence watch steady
-- Canon: BU repair wave first landings verified (G1/G2/totalCount/equipment); ancillary consent CAPSTONE end-to-end byte-confirmed; event-identity echo verify-then-render PASS; launch-gate machinery census
-
-## cycle 338 — 2026-12-28T06:21:17Z
-- All nine orphan PRs CLOSED (curl-verified live), zero reopens
-- Gate DISCHARGED; persistence watch steady
-- Canon: ceremony fabrication repair wave — settlement 10 + escrow 7 verify-then-render conversions; scale-conditional truthfulness genus; fifth escape; consent-lineage enforcement verified
-
-## cycle 339 — 2026-12-28T06:48:19Z
-- All nine orphan PRs CLOSED (curl-verified live), zero reopens
-- Gate DISCHARGED; persistence watch steady
-- Canon: settlements re-audit PASS 24/24 reproducer closure; compliance conversion closure byte-verified, residual census CLOSED; first dual-species discharge; cert 124.9h

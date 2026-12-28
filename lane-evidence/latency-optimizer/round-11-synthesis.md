@@ -207,18 +207,6 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
-**Artifact 47 (CORRECTION — interleaved doctrine)**: drift confounding isolated — host drift reaches 2.86x within hours, exceeding gate-level effects; artifacts 45-46 gate claims downgraded to noise-level. Core thesis untouched: large within-run ratios (12-65x), plan bytes, correctness matrices are drift-immune. Interleave doctrine established.
-
-**Artifact 46 (full-program gate)**: DOWNGRADED per artifact 47 — cross-time small ratios unreliable on drifting host.
-
-**Artifact 46-real**: per-case compression table through the driver path (settlement list 5.2x, journal 2.6x) + the flaky-gate finding — baseline straddles the CI budget boundary (coin-flip red/green), repair moves distribution 3.3x clear. Supersedes artifact 45 binary framing.
-
-**Artifact 45 (performance gate closed-loop)**: THE decisive artifact — the repo-native performance gate FAILS unrepaired at synthetic-fleet scale (journal aggregation p95 1024/2096ms over budget) and PASSES with journal_lines alone hoisted; residual map orders remaining repair exactly as leverage map predicted.
-
-**Artifact 44 (scan concurrency)**: management-plane capacity crisis quantified — baseline org-wide scan 36s serial (0.091 q/s at 8-way), hoisted leverage 57-65x, strongest production-risk number in canon; concurrency matrix complete.
-
-**Artifact 43 (cold cache)**: cache plane closed — IO penalty additive ~150ms in both textures, hoisted leverage preserved underneath; caching-investment alternative foreclosed (worth at most ~12% of baseline envelope).
-
 **Artifact 42 (write overlap/waits)**: write capacity plane closed — overlap proven by timestamps, zero lock-wait species at 8 writers (no lock-avoidance design needed for parallel writers), write absolutes variance-bound ~4x on shared hardware (within-run ratios portable).
 
 **Artifact 41 (CORRECTION)**: artifact 40 retracted — harness validity failure (permission-denied writers, swallowed errors) measured process-spawn noise. Corrected curve: 5.0x scaling at 8 writers, no knee yet; harness doctrine hardened (effect verification mandatory).
