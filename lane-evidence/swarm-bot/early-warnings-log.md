@@ -3656,3 +3656,24 @@
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-28T11:18:00.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-28T11:18:30.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T11:46:01.955Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-28T11:25:29.000Z; assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-28T11:25:18.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-28T11:25:18.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-28T11:25:39.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-28T11:25:18.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-28T11:23:51.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T11:51:02.091Z
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-28T11:28:18.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 24m, last activity 2026-12-28T11:26:40.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-28T11:27:08.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-28T11:26:42.000Z; assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
