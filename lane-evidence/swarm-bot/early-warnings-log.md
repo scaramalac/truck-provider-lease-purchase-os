@@ -3154,3 +3154,7 @@
 ## 2026-12-28T06:26:02.772Z
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-28T06:05:59.000Z; assignment: CI-truth corroboration
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T06:05:18.000Z; assignment: unknown
+
+## 2026-12-28T06:31:36.514Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `space` returned to active (was idle); assignment: unknown

@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-28T06:26:02.772Z)
+# SWARM BOT early warnings — current (2026-12-28T06:31:36.514Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **18**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **21**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-28T06:05:59.000Z |
-| warning | cto | idle | 1h 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
+| warning | cto | idle | 1h 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-28T06:05:18.000Z |
 
 ## Freeze-window warnings
+- **critical** a27fd5e landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(prepare): restore em-dash mojibake in oc-lp20 worker output
+- **critical** 511d8c0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Direct echo kills: operating-kpis + lease-agreements/prepare keyed-maps and event-identity conversions
+- **critical** 56aec27 landed on a frozen product surface after HARD FREEZE with no exemption channel: totalCount propagation batch D: finance-plane completeness-assertion truthfulness (ancillary/finance)
 - **critical** 8b0e794 landed on a frozen product surface after HARD FREEZE with no exemption channel: Escrow affirmations event-identity conversion: 7 presence-keyed ceremonies verify-then-render + catch-all deletion (F4 co-death)
 - **critical** 9c7921a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
 - **critical** 7dec342 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
