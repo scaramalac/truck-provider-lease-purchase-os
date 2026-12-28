@@ -121,7 +121,7 @@ describe('validation guards — tier 1+2 worst-5 actions', () => {
   it('updateTaxComplianceFiling: real document id passes the guard', async () => {
     await expect(updateTaxComplianceFilingAction(form({
       taxFilingId: filingId, status: 'in_progress', filingEvidenceDocumentId: documentObjectId
-    }))).rejects.toThrow('redirect:/ancillary-revenue?tax=updated');
+    }))).rejects.toThrow(/redirect:\/ancillary-revenue\?taxUpdated=[0-9a-f-]{36}/);
   });
 
   it('recordTaxComplianceFiling: reversed period redirects instead of 23514', async () => {

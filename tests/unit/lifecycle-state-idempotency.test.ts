@@ -110,7 +110,12 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
       submitLaunchGateApprovalAction(form(baseInput)),
       submitLaunchGateApprovalAction(form(baseInput))
     ]);
-    expect(retries.map(redirectPath).sort()).toEqual(['redirect:/compliance?approval=duplicate', 'redirect:/compliance?approval=submitted'].sort());
+    const retryMessages = retries.map(redirectPath);
+    // exact retries echo the SAME approval identity — serialization is proven by identity
+    // equality of both redirects plus the single-approval row count below.
+    const approvalRedirects = retryMessages.filter((message) => /redirect:\/compliance\?approval=[0-9a-f-]{36}/.test(message));
+    expect(approvalRedirects).toHaveLength(2);
+    expect(new Set(approvalRedirects).size).toBe(1);
 
     const afterRetry = await systemDb(async (db) => db.query<{ approvals: string; workflows: string; workflow_events: string; audits: string; gate_status: string; approval_id: string }>(
       `select
@@ -125,7 +130,7 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
     expect(afterRetry.rows[0]).toMatchObject({ approvals: '1', workflows: '1', workflow_events: '1', audits: '1', gate_status: 'approved' });
 
     sessionState.token = fixture.approverTwo.token;
-    await expect(submitLaunchGateApprovalAction(form({ ...baseInput, conditions: 'Counsel confirmation must remain attached' }))).rejects.toThrow('redirect:/compliance?approval=submitted');
+    await expect(submitLaunchGateApprovalAction(form({ ...baseInput, conditions: 'Counsel confirmation must remain attached' }))).rejects.toThrow(/redirect:\/compliance\?approval=[0-9a-f-]{36}/);
     const afterConditional = await systemDb(async (db) => db.query<{ gate_status: string; conditional_count: string; latest_payload_status: string | null }>(
       `select
          (select status from launch_gates where organization_id=$1 and id=$2) gate_status,
@@ -135,7 +140,7 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
     ));
     expect(afterConditional.rows[0]).toMatchObject({ gate_status: 'approved', conditional_count: '1', latest_payload_status: 'approved' });
 
-    await expect(submitLaunchGateApprovalAction(form({ ...baseInput, conditions: 'Counsel confirmation must remain attached' }))).rejects.toThrow('redirect:/compliance?approval=duplicate');
+    await expect(submitLaunchGateApprovalAction(form({ ...baseInput, conditions: 'Counsel confirmation must remain attached' }))).rejects.toThrow(/redirect:\/compliance\?approval=[0-9a-f-]{36}/);
     await expect(submitLaunchGateApprovalAction(form({ ...baseInput, conditions: 'Different condition text' }))).rejects.toThrow('redirect:/compliance?error=duplicate-launch-gate-approval');
     const finalCounts = await systemDb(async (db) => db.query<{ approvals: string; gate_status: string }>(
       `select count(*)::text approvals,(select status from launch_gates where organization_id=$1 and id=$2) gate_status

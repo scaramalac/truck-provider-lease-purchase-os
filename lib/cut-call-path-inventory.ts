@@ -872,6 +872,7 @@ export const explainedNonExemptExecutableGovernedFunctions = {
   approval_actor_has_permission: 'enforcement-chain-internal boolean permission oracle invoked inside approval enforcement triggers, never called directly from request lanes',
   evidence_submission_org_permission: 'enforcement-chain-internal boolean permission oracle invoked inside evidence-reference validating triggers, never called directly from request lanes',
   record_privileged_step_up_ceremony: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
+      record_enforcement_flash: 'actor-transaction-internal governed flash write-path function invoked through a caller-supplied transaction client inside withDbContext across management/contractor/system lanes (enforcement refusal conversion), not an approved bare outer direct-access exemption',
   legal_record_synthetic_reconciliation_confirmation: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption'
 } as const;
 
