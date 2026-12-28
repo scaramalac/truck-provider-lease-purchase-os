@@ -95,7 +95,7 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
         ])} />
       </Card>
       <Card title="Contractor master records">
-          row.legal_name, `${row.email ?? '—'} ${row.phone ?? ''}`, <Pill key="status" tone="blue">{row.status}</Pill>, row.onboarding_started_at ?? '—', row.activated_at ?? '—',
+        <DataTable headers={['Legal name', 'Contact', 'Lifecycle status', 'Onboarding', 'Activated', 'Synthetic activation']} rows={data.contractors.map((row) => [
           row.legal_name, `${row.email ?? '—'} ${row.phone ?? ''}`, <Pill key="status" tone="blue">{row.status}</Pill>, row.onboarding_started_at ?? '—', row.activated_at ?? '—',
           row.status === 'onboarding' ? <form key="activate" action={activateSyntheticContractorAction}><input type="hidden" name="contractorId" value={row.id} /><button className="rounded bg-emerald-700 px-2 py-1 text-xs text-white" type="submit">Activate when tasks complete</button></form> : '—'
         ])} />
@@ -105,7 +105,7 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
     <div className="grid gap-4 xl:grid-cols-2">
       <Card title="Onboarding checklist">
         <DataTable totalCount={data.tasksTotalCount} headers={['Contractor', 'Task', 'Type', 'Status', 'Due', 'Complete']} rows={data.tasks.map((row) => [
-          row.legal_name, row.title, row.task_type, row.status, row.due_at ?? '�?"',
+          row.legal_name, row.title, row.task_type, row.status, row.due_at ?? '—',
           row.status !== 'completed' ? <form key="done" action={completeOnboardingTaskAction}><input type="hidden" name="taskId" value={row.id} /><button className="rounded bg-slate-800 px-2 py-1 text-xs text-white" type="submit">Complete</button></form> : row.completed_at
         ])} />
       </Card>
