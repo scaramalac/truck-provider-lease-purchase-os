@@ -3328,3 +3328,13 @@
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-28T07:35:26.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-28T07:34:06.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-28T07:33:52.000Z; assignment: unknown
+
+## 2026-12-28T08:01:01.546Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T07:40:59.000Z; assignment: unknown
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
