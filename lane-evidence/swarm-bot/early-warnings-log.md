@@ -3038,3 +3038,19 @@
 - INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-28T00:41:23.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-28T00:45:00.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-28T01:11:03.234Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-28T00:49:22.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 22m, last activity 2026-12-28T00:48:13.000Z; assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T00:50:21.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-28T00:48:29.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-28T00:48:51.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-28T00:48:36.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-28T00:48:19.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T00:50:10.000Z; assignment: Security review/verdict relay
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
