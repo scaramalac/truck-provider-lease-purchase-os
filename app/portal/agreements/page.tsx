@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { consumeEnforcementFlash } from '@/lib/actions/enforcement-errors';
 import { ArrowLeft, FileText, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
 import { beginSyntheticSigningAction, grantElectronicConsentAction } from '@/lib/actions/legal-workflow';
@@ -42,6 +43,7 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
   const errorAssociation = signingErrorMessage ? 'signing-error-feedback' : undefined;
   const electionErrorMessage = params.election_error && Object.prototype.hasOwnProperty.call(electionErrorMessages, params.election_error) ? electionErrorMessages[params.election_error] : null;
   const context = await requireContractorContext('legal.workflow.read_self');
+  const flashMessage = await consumeEnforcementFlash(typeof params.flash === 'string' ? params.flash : null, '/portal/agreements', { actorType: 'contractor', organizationId: context.organizationId, userId: context.session.userId, contractorId: context.contractorId ?? null });
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     const workflows = await db.query<{ id: string; status: string; current_stage: string; blocking_reason: string; transaction_facts: Record<string, unknown>; updated_at: string }>(
       `select id,status,current_stage,blocking_reason,transaction_facts,updated_at::text from legal_workflow_instances where organization_id=$1 and contractor_id=$2 order by updated_at desc`,
@@ -126,7 +128,7 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
       {params.error === 'contractor-not-active' ? <div className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">Your contractor record is no longer active, so agreements and signing are read-only: document status remains visible but consent and signature actions cannot be submitted.</div> : null}
 
       {!data.workflow ? <Card title="No legal workflow"><Pill tone="amber">insufficient data</Pill><p className="mt-3 text-sm text-muted">No deterministic legal workflow exists for this contractor yet. Missing workflow data is not treated as approval or completion.</p></Card> : <>
-        {signingErrorMessage ? <p id="signing-error-feedback" role="alert" aria-live="assertive" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}
+        {signingErrorMessage ? <p id="signing-error-feedback" role="alert" aria-live="assertive" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}{flashMessage ? <p role="alert" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{flashMessage}</p> : null}
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <MetricCard label="Completion progress" value={`${completionPercent}%`} detail={`${completed} of ${required} required documents completed`} tone="blue" icon={<ShieldCheck className="h-5 w-5" />} />

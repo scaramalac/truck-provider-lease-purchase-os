@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { consumeEnforcementFlash } from '@/lib/actions/enforcement-errors';
 import { AlertTriangle, FileWarning, Landmark, LockKeyhole, Scale, ShieldCheck } from 'lucide-react';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
@@ -26,6 +27,7 @@ function matrixCell(status: string) {
 export default async function LegalWorkflowCommandCenterPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requirePermission('legal.workflow.read');
+  const flashMessage = await consumeEnforcementFlash(typeof params.flash === 'string' ? params.flash : null, '/legal-workflows', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   const { manifest } = loadLegalManifest();
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const summary = await db.query<{
@@ -86,6 +88,8 @@ export default async function LegalWorkflowCommandCenterPage({ searchParams }: {
       title="Legal Command Center"
       description={`Deterministic contractor-specific legal checklists across all ${data.documents.length} inventory documents. Execution remains blocked pending counsel, missing consent/screening documents, transaction facts and production authorization.`}
     />
+
+    {flashMessage ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{flashMessage}</p> : null}
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
       <MetricCard label="Workflows" value={data.summary.workflows} detail={`${data.summary.blockedWorkflows} blocked`} tone="blue" icon={<Scale className="h-5 w-5" />} />
