@@ -727,3 +727,11 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Force-push CLEAN both branches; main static e832ff34; zero true migration collisions; migration sequence advancing healthily at tip (0284/0285 — collision-free continuation post-renumber discipline).
 - Merge burst 116/12h — still climbing, new era peak. Merge-shape stress correlation watch continues; shallow merge-parent structure remains train-consistent in spot checks.
 - Scanner escalation ~33h unrepaired. Cert FINAL computed ~130h.
+
+
+## Witness cycle 2026-12-29 ~05:05Z — merge-shape structural spot-check clean (shallow era, scan-outage day 2)
+
+- **Merge-shape spot check executed**: all recent merges standard two-parent structure; zero octopus merges (3+ parents) in trailing 12h despite era-peak burst 116/12h. Train-order shape consistent.
+- Force-push CLEAN both branches; main forward e832ff34→47ce2a21 verified legitimate. Zero true collisions.
+- Canon texture on main: "vacuous-green incident corrected honestly" — enforcement-bytes doctrine continuing to produce loud self-correction rather than silent green.
+- Scanner escalation ~33.5h unrepaired. Cert FINAL computed ~130.5h.
