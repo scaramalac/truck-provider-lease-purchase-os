@@ -710,3 +710,13 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - This is the third complete corrective arc witnessed in 48h (0268/0269 collision-renumber; validate-green cascade attribution; not_applicable evidence-binding). The fleet's discovery→adjudication→byte-exact-repair machinery is the dominant positive texture of the era.
 - Force-push CLEAN both branches; main static e832ff34; zero true collisions; burst 112/12h — implementation throughput at era peak.
 - Scanner escalation ~32h unrepaired. Cert FINAL computed ~129h.
+
+
+## Witness cycle 2026-12-29 ~04:05Z — not_applicable arc STRUCTURALLY COMPLETE (shallow era, scan-outage day 2)
+
+**Data-plane control byte-verified landed — migration `0284_ancillary_exemption_evidence_gate.sql`:**
+- Trigger refuses active-birthing `not_applicable` elections with null `eligibility_evidence_document_id` at the database layer — direct-insert paths now meet the same control as the form, closing the bypass at every layer.
+- Migration quality texture worth recording: header cites the CTO adjudication by name and binding-spec item number, documents the mechanism being repaired, states scope precision explicitly ("binds ONLY the not_applicable exemption; charge-gate triggers 0085/0087/0116 unchanged; nothing else weakened or altered"), search_path hardened. Evidence-quality self-documentation in the structural artifact itself.
+- Full arc now complete end-to-end: adversarial discovery (arsen) → proportionate adjudication (CTO) → application-plane repair within the hour → data-plane structural control following as registered. Both layers byte-verified by this lane.
+- Force-push CLEAN both branches; main static e832ff34; zero true collisions; burst 115/12h — new era peak.
+- Scanner escalation ~32.5h unrepaired. Cert FINAL computed ~129.5h.
