@@ -1,18 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-28T00:11:01.579Z)
+# SWARM BOT early warnings — current (2026-12-28T00:17:46.854Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **6**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **6**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 22m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-27T23:48:14.000Z |
-| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-27T23:49:16.000Z |
-| warning | cto | idle | 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T23:39:10.000Z |
-| warning | data-analyst | idle | 20m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-27T23:50:10.000Z |
-| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-27T23:50:10.000Z |
+| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-27T23:55:58.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-27T23:56:31.000Z |
+| warning | arman | idle | 21m | lovely-fruitadens | — | 2026-12-27T23:56:29.000Z |
+| warning | cto | idle | 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T23:39:10.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-27T23:56:52.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-27T23:56:24.000Z |
+| warning | local-security-reviewer | idle | 22m | necessary-chord | — | 2026-12-27T23:55:30.000Z |
 | critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T23:42:23.000Z |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-27T23:49:21.000Z |
+| warning | pr-shepherd | idle | 22m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-27T23:55:01.000Z |
+| warning | security-reviewer | idle | 35m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T23:42:23.000Z |
 
 ## Freeze-window warnings
 - **critical** ffbd53f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon

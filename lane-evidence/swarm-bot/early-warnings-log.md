@@ -2946,3 +2946,17 @@
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-27T23:50:10.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-27T23:50:10.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-27T23:49:21.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T00:17:46.854Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-27T23:55:58.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-27T23:56:31.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-27T23:56:29.000Z; assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-27T23:56:52.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-27T23:56:24.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `local-security-reviewer` entered idle (was active), age 22m, last activity 2026-12-27T23:55:30.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-27T23:55:01.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
