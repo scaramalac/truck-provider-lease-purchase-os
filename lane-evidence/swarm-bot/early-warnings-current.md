@@ -1,13 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-28T14:51:02.346Z)
+# SWARM BOT early warnings — current (2026-12-28T14:56:02.302Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **56**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **56**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 17m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
+| warning | alva | idle | 20m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T14:35:10.000Z |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-28T14:34:43.000Z |
+| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T14:35:06.000Z |
+| warning | cto | idle | 1h 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 8h 34m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-28T14:28:10.000Z |
+| critical | oc-fleet | dead | 8h 39m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 
 ## Freeze-window warnings

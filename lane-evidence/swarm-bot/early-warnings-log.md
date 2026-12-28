@@ -3916,3 +3916,9 @@
 ## 2026-12-28T14:51:02.346Z
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T14:28:10.000Z; assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T14:56:02.302Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-28T14:35:10.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-28T14:34:43.000Z; assignment: CI-truth corroboration
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-28T14:35:06.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
