@@ -3874,3 +3874,9 @@
 ## 2026-12-28T14:21:02.521Z
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T13:58:18.000Z; assignment: unknown
+
+## 2026-12-28T14:26:02.717Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-28T14:05:36.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T14:04:12.000Z; assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-28T14:03:59.000Z; assignment: unknown
