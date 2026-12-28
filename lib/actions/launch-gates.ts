@@ -1,4 +1,4 @@
-﻿'use server';
+'use server';
 
 import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
@@ -83,5 +83,5 @@ export async function submitLaunchGateApprovalAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'launch_gate.approval_submitted', entityType: 'launch_gate', entityId: launchGateId, approvalReference: approval.rows[0]!.id }, db);
     return { kind: 'created' as const, approvalId: approval.rows[0]!.id };
   });
-  redirect(/compliance?approval=);
+  redirect(`/compliance?approval=${encodeURIComponent(outcome.approvalId)}`);
 }
