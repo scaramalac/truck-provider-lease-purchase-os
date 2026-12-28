@@ -95,11 +95,11 @@ describe('I-8 admin optimistic concurrency', () => {
       runAttempt(attempts[1]!, fixture.row_version)
     ]);
     const outcomes = settled.map(redirectPath);
-    const successPath = 'redirect:/compliance?governance=corrective-updated#governance-controls';
+    const successPath = /^redirect:\/compliance\?governance=corrective-updated&correctiveActionId=[0-9a-f-]{36}#governance-controls$/;
     const stalePath = 'redirect:/compliance?governance_error=stale-or-missing-corrective-action';
-    expect(outcomes.filter((path) => path === successPath)).toHaveLength(1);
+    expect(outcomes.filter((path) => successPath.test(path))).toHaveLength(1);
     expect(outcomes.filter((path) => path === stalePath)).toHaveLength(1);
-    const winnerIndex = outcomes.findIndex((path) => path === successPath);
+    const winnerIndex = outcomes.findIndex((path) => successPath.test(path));
     const loserIndex = winnerIndex === 0 ? 1 : 0;
 
     const afterRace = await systemDb(async (db) => db.query<{ status: string; effectiveness_notes: string; row_version: number; audit_count: string }>(
@@ -166,11 +166,11 @@ describe('I-8 admin optimistic concurrency', () => {
     }));
     const settled = await Promise.allSettled([runAttempt(attempts[0]!), runAttempt(attempts[1]!)]);
     const outcomes = settled.map(redirectPath);
-    const successPath = 'redirect:/compliance?workflow=updated#workflows';
+    const successPath = /^redirect:\/compliance\?workflow=updated&workflowInstanceId=[0-9a-f-]{36}#workflows$/;
     const stalePath = 'redirect:/compliance?workflow_error=stale-or-missing-workflow';
-    expect(outcomes.filter((path) => path === successPath)).toHaveLength(1);
+    expect(outcomes.filter((path) => successPath.test(path))).toHaveLength(1);
     expect(outcomes.filter((path) => path === stalePath)).toHaveLength(1);
-    const winnerIndex = outcomes.findIndex((path) => path === successPath);
+    const winnerIndex = outcomes.findIndex((path) => successPath.test(path));
 
     const afterRace = await systemDb(async (db) => db.query<{ status: string; row_version: number; event_count: string; audit_count: string }>(
       `select wi.status,wi.row_version,
@@ -222,11 +222,11 @@ describe('I-8 admin optimistic concurrency', () => {
     }));
     const settled = await Promise.allSettled([runAttempt(attempts[0]!), runAttempt(attempts[1]!)]);
     const outcomes = settled.map(redirectPath);
-    const successPath = 'redirect:/compliance?supplemental=insurance-cancelled';
+    const successPath = /^redirect:\/compliance\?supplemental=insurance-cancelled&insuranceEnrollmentId=[0-9a-f-]{36}$/;
     const terminalPath = 'redirect:/compliance?supplemental_error=insurance-already-final-or-missing';
-    expect(outcomes.filter((path) => path === successPath)).toHaveLength(1);
+    expect(outcomes.filter((path) => successPath.test(path))).toHaveLength(1);
     expect(outcomes.filter((path) => path === terminalPath)).toHaveLength(1);
-    const winnerIndex = outcomes.findIndex((path) => path === successPath);
+    const winnerIndex = outcomes.findIndex((path) => successPath.test(path));
 
     const afterRace = await systemDb(async (db) => db.query<{ status: string; cancellation_refund_cents: string; prorated_refund_method: string; row_version: number; audit_count: string }>(
       `select sie.status,sie.cancellation_refund_cents::text,sie.prorated_refund_method,sie.row_version,
@@ -272,11 +272,11 @@ describe('I-8 admin optimistic concurrency', () => {
     }));
     const settled = await Promise.allSettled([runAttempt(attempts[0]!), runAttempt(attempts[1]!)]);
     const outcomes = settled.map(redirectPath);
-    const successPath = 'redirect:/compliance?supplemental=relocation-updated';
+    const successPath = /^redirect:\/compliance\?supplemental=relocation-updated&relocationTaskId=[0-9a-f-]{36}$/;
     const terminalPath = 'redirect:/compliance?supplemental_error=relocation-task-already-final-or-missing';
-    expect(outcomes.filter((path) => path === successPath)).toHaveLength(1);
+    expect(outcomes.filter((path) => successPath.test(path))).toHaveLength(1);
     expect(outcomes.filter((path) => path === terminalPath)).toHaveLength(1);
-    const winnerIndex = outcomes.findIndex((path) => path === successPath);
+    const winnerIndex = outcomes.findIndex((path) => successPath.test(path));
 
     const afterRace = await systemDb(async (db) => db.query<{ status: string; completion_notes: string; row_version: number; audit_count: string }>(
       `select brt.status,brt.completion_notes,brt.row_version,

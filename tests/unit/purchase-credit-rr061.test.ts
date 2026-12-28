@@ -107,6 +107,15 @@ async function createZeroChargeFixture(tag: string) {
       [organizationId, sourceContract.rows[0]!.id, contractorId, `rr061-${tag}`]
     );
     const contractInstanceId = contract.rows[0]!.id;
+    // Clone the immutable locked transaction input with its frozen compensation snapshot —
+    // a cloned contract without it is unverifiable by construction (charge-vs-snapshot tripwire).
+    await db.query(
+      `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents,created_by)
+       select organization_id,$2,$3,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents,created_by
+         from contract_transaction_inputs
+        where organization_id=$1 and contract_instance_id=$4`,
+      [organizationId, contractInstanceId, contractorId, sourceContract.rows[0]!.id]
+    );
     const unit = await db.query<{ id: string }>(
       `insert into equipment_units(organization_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
        values($1,'tractor',$2,$3,2024,'Synthetic','RR061','assigned',true) returning id`,
