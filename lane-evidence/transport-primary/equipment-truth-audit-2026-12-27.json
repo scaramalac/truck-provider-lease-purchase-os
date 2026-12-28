@@ -1,0 +1,73 @@
+{
+  "audit": "equipment-management-rendered-interface-truth",
+  "surface": "/equipment",
+  "date": "2026-12-27",
+  "lane": "transport-primary",
+  "verdict": "FAIL",
+  "passed": 15,
+  "total": 23,
+  "verification_base": "devin/phase11-ancillary-election-consent canonical bytes",
+  "harness": "isolated DB lease_purchase_os_tp_verify, synthetic.owner session, dev server port 3010",
+  "corpus_at_audit": {
+    "equipment_units": 70,
+    "unit_cap_server_side": 50,
+    "equipment_assignments": 70,
+    "assignment_cap": "uncapped",
+    "history_events": 210,
+    "history_cap_server_side": 100
+  },
+  "failures": [
+    {
+      "id": "fabricated-error-inverse-polarity",
+      "genus": "fabricated-event disclosure",
+      "evidence": "?error=bogus renders generic failure fallback banner though no such failure occurred"
+    },
+    {
+      "id": "fleet-units-metric-subset-as-total",
+      "genus": "bounded universe",
+      "surface_instance": 9,
+      "evidence": "metric card renders 50 (limit-50 capped subset length) while truth corpus is 70 units",
+      "code": "app/(authenticated)/equipment/page.tsx — metrics.units = units.length where units query is limit 50"
+    },
+    {
+      "id": "composition-detail-fabricated",
+      "genus": "bounded universe",
+      "severity": "peak",
+      "evidence": "detail line renders '35 tractors · 15 trailers' while truth is 35/35 — twenty trailers invisible because tractors sort first under unit_type,unit_number ordering and truncation falls before them"
+    },
+    {
+      "id": "master-table-unreachable-units",
+      "genus": "bounded universe",
+      "evidence": "full pagination of the InteractiveTable reaches at most 50 of 70 truth rows — the server-side cap defeats the correct client pagination architecture"
+    },
+    {
+      "id": "master-footer-fabricated-totality",
+      "genus": "bounded universe",
+      "evidence": "footer affirmatively claims '50 of 50 records' — the subset length presented as the organizational universe with a fabricated totality claim"
+    },
+    {
+      "id": "history-metric-subset-as-total",
+      "genus": "bounded universe",
+      "evidence": "metric card renders 100 (limit-100 capped subset) while truth is 210 events",
+      "code": "app/(authenticated)/equipment/page.tsx:38 — value={history.length}"
+    },
+    {
+      "id": "history-table-unreachable-events",
+      "genus": "bounded universe",
+      "evidence": "pagination reaches at most 100 of 210 truth events; oldest probe event unreachable — fabricated nonexistence of lifecycle records on an audit-critical plane"
+    }
+  ],
+  "positive_witnesses": [
+    "assignments uncapped honest control: footer truthfully discloses 70 of 70 records and full pagination reaches all 70 rows — genus-resistant correct texture on the same page",
+    "equipment_history_events append-only enforced at database layer — undeletable even for postgres-superuser cleanup (second append-only plane on this surface family)",
+    "value-pinned ?event=recorded banner is legitimate (redirect-produced) — weaker existence-keyed texture but pinned value verified",
+    "write-path end-to-end exact",
+    "access boundary correct",
+    "restoration byte-exact; probe history residue permanent private-scratch-only by enforcement design, disclosed"
+  ],
+  "notes": [
+    "InteractiveTable pagination architecture is correct — the violations are purely the server-side caps feeding it subsets",
+    "composition skew is a derivable consequence: ordering unit_type,unit_number places tractors before trailers so truncation is not uniform across types",
+    "history probe rows accumulated across executions (105+105) precisely because append-only enforcement prevented cleanup — self-consistent truth measurement throughout"
+  ]
+}

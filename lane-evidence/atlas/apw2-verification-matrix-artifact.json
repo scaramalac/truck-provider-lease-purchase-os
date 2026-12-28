@@ -1,0 +1,577 @@
+[
+ {
+  "perm": "audit.read_scoped",
+  "holders": [
+   "accounting",
+   "company_owner",
+   "compliance",
+   "executive_management",
+   "financial_controller",
+   "independent_auditor",
+   "legal_counsel"
+  ],
+  "pos": [
+   "acct",
+   "comp",
+   "counsel",
+   "exec",
+   "fc"
+  ],
+  "neg": [
+   "disp"
+  ],
+  "probe": "/reports",
+  "nprobes": 1
+ },
+ {
+  "perm": "contractor.financial_sensitive.read",
+  "holders": [
+   "accounting",
+   "company_owner",
+   "financial_controller"
+  ],
+  "pos": [
+   "acct",
+   "fc"
+  ],
+  "neg": [
+   "comp",
+   "counsel",
+   "disp",
+   "exec"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "contractor.onboarding.manage",
+  "holders": [
+   "compliance",
+   "executive_management"
+  ],
+  "pos": [
+   "comp",
+   "exec"
+  ],
+  "neg": [
+   "acct",
+   "counsel",
+   "disp",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "contractor.read",
+  "holders": [
+   "accounting",
+   "company_owner",
+   "compliance",
+   "dispatcher",
+   "equipment_management",
+   "executive_management",
+   "financial_controller",
+   "independent_auditor",
+   "legal_counsel"
+  ],
+  "pos": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "neg": [],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "contractor.write",
+  "holders": [
+   "company_owner",
+   "compliance",
+   "executive_management"
+  ],
+  "pos": [
+   "comp",
+   "exec"
+  ],
+  "neg": [
+   "acct",
+   "counsel",
+   "disp",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "dispute.manage",
+  "holders": [
+   "compliance",
+   "executive_management"
+  ],
+  "pos": [
+   "comp",
+   "exec"
+  ],
+  "neg": [
+   "acct",
+   "counsel",
+   "disp",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "dispute.read",
+  "holders": [
+   "company_owner",
+   "compliance",
+   "executive_management",
+   "independent_auditor"
+  ],
+  "pos": [
+   "comp",
+   "exec"
+  ],
+  "neg": [
+   "acct",
+   "counsel",
+   "disp",
+   "fc"
+  ],
+  "probe": "/disputes",
+  "nprobes": 1
+ },
+ {
+  "perm": "documents.download",
+  "holders": [
+   "company_owner",
+   "compliance",
+   "executive_management",
+   "financial_controller",
+   "independent_auditor",
+   "legal_counsel"
+  ],
+  "pos": [
+   "comp",
+   "counsel",
+   "exec",
+   "fc"
+  ],
+  "neg": [
+   "acct",
+   "disp"
+  ],
+  "probe": "/api/legal-documents/package-zip",
+  "nprobes": 3
+ },
+ {
+  "perm": "documents.read",
+  "holders": [
+   "accounting",
+   "company_owner",
+   "compliance",
+   "executive_management",
+   "financial_controller",
+   "independent_auditor",
+   "legal_counsel"
+  ],
+  "pos": [
+   "acct",
+   "comp",
+   "counsel",
+   "exec",
+   "fc"
+  ],
+  "neg": [
+   "disp"
+  ],
+  "probe": "/api/legal-documents/template/[templateId]/redline",
+  "nprobes": 1
+ },
+ {
+  "perm": "documents.write",
+  "holders": [
+   "compliance",
+   "dispatcher",
+   "legal_counsel"
+  ],
+  "pos": [
+   "comp",
+   "counsel",
+   "disp"
+  ],
+  "neg": [
+   "acct",
+   "exec",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "financial.approval.approve",
+  "holders": [
+   "company_owner",
+   "executive_management",
+   "financial_controller"
+  ],
+  "pos": [
+   "exec",
+   "fc"
+  ],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "financial.approval.prepare",
+  "holders": [
+   "company_owner",
+   "financial_controller"
+  ],
+  "pos": [
+   "fc"
+  ],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp",
+   "exec"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "financial.approval.review",
+  "holders": [
+   "accounting",
+   "company_owner"
+  ],
+  "pos": [
+   "acct"
+  ],
+  "neg": [
+   "comp",
+   "counsel",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "ledger.approve",
+  "holders": [
+   "financial_controller"
+  ],
+  "pos": [
+   "fc"
+  ],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp",
+   "exec"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "ledger.post",
+  "holders": [
+   "accounting"
+  ],
+  "pos": [
+   "acct"
+  ],
+  "neg": [
+   "comp",
+   "counsel",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "ledger.prepare",
+  "holders": [
+   "accounting"
+  ],
+  "pos": [
+   "acct"
+  ],
+  "neg": [
+   "comp",
+   "counsel",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "legal.evidence.read",
+  "holders": [
+   "compliance",
+   "executive_management",
+   "independent_auditor",
+   "legal_counsel"
+  ],
+  "pos": [
+   "comp",
+   "counsel",
+   "exec"
+  ],
+  "neg": [
+   "acct",
+   "disp",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "legal.signature.manage",
+  "holders": [
+   "compliance",
+   "legal_counsel"
+  ],
+  "pos": [
+   "comp",
+   "counsel"
+  ],
+  "neg": [
+   "acct",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "probe": "/legal-workflows/sign/[sessionId]",
+  "nprobes": 1
+ },
+ {
+  "perm": "legal.workflow.manage",
+  "holders": [
+   "compliance",
+   "legal_counsel"
+  ],
+  "pos": [
+   "comp",
+   "counsel"
+  ],
+  "neg": [
+   "acct",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "legal.workflow.read",
+  "holders": [
+   "company_owner",
+   "compliance",
+   "executive_management",
+   "independent_auditor",
+   "legal_counsel"
+  ],
+  "pos": [
+   "comp",
+   "counsel",
+   "exec"
+  ],
+  "neg": [
+   "acct",
+   "disp",
+   "fc"
+  ],
+  "probe": "/legal-workflows",
+  "nprobes": 1
+ },
+ {
+  "perm": "posted",
+  "holders": [
+   "verified"
+  ],
+  "pos": [],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "purchase.manage",
+  "holders": [
+   "executive_management",
+   "financial_controller"
+  ],
+  "pos": [
+   "exec",
+   "fc"
+  ],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "purchase.read",
+  "holders": [
+   "accounting",
+   "company_owner",
+   "compliance",
+   "executive_management",
+   "financial_controller",
+   "independent_auditor",
+   "legal_counsel"
+  ],
+  "pos": [
+   "acct",
+   "comp",
+   "counsel",
+   "exec",
+   "fc"
+  ],
+  "neg": [
+   "disp"
+  ],
+  "probe": "/equipment-financing",
+  "nprobes": 2
+ },
+ {
+  "perm": "rejected",
+  "holders": [
+   "approved"
+  ],
+  "pos": [],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "reversed",
+  "holders": [
+   "corrected"
+  ],
+  "pos": [],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "submitted",
+  "holders": [
+   "prepared"
+  ],
+  "pos": [],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp",
+   "exec",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "title.manage",
+  "holders": [
+   "executive_management",
+   "legal_counsel"
+  ],
+  "pos": [
+   "counsel",
+   "exec"
+  ],
+  "neg": [
+   "acct",
+   "comp",
+   "disp",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "users.assign_privileged",
+  "holders": [
+   "executive_management"
+  ],
+  "pos": [
+   "exec"
+  ],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ },
+ {
+  "perm": "users.manage",
+  "holders": [
+   "company_owner",
+   "executive_management"
+  ],
+  "pos": [
+   "exec"
+  ],
+  "neg": [
+   "acct",
+   "comp",
+   "counsel",
+   "disp",
+   "fc"
+  ],
+  "probe": null,
+  "nprobes": 0
+ }
+]

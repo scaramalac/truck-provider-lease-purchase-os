@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-12-27T23:47:20.745Z",
+  "methodology": "byte-copied production queries from app/portal/performance/page.tsx, contractor runtime role, production RLS, 9 reps + 2 warmup. probe = most recent contractor snapshot estate row.",
+  "perQuery": {
+    "driver_scores": {
+      "p50ms": 2.41,
+      "rows": 1,
+      "share": 31.4
+    },
+    "metric_results": {
+      "p50ms": 1.72,
+      "rows": 22,
+      "share": 22.4
+    },
+    "history_24": {
+      "p50ms": 1.3,
+      "rows": 12,
+      "share": 16.9
+    },
+    "current_snapshot": {
+      "p50ms": 1.23,
+      "rows": 1,
+      "share": 16
+    },
+    "coaching": {
+      "p50ms": 0.37,
+      "rows": 0,
+      "share": 4.8
+    },
+    "disputes": {
+      "p50ms": 0.33,
+      "rows": 0,
+      "share": 4.3
+    },
+    "protected_count": {
+      "p50ms": 0.31,
+      "rows": 1,
+      "share": 4
+    }
+  },
+  "sumOfParts": 7.67,
+  "envelopeCompositeP50ms": 7.91
+}

@@ -1,0 +1,78 @@
+{
+  "capturedAt": "2026-12-27T13:55:05.063Z",
+  "actorMatrixEquivalence": {
+    "methodology": "visible-row counts per actor class per table per policy form. actors mapped to their production database roles (lpos_runtime_*) with byte-identical GUC texture per lib/db.ts withDbContext. positive controls: contractor-own visibility, management/system visibility. negative controls: contractor-foreign-probe (foreign contractor GUC), contractor-empty-guc, anonymous. org-wide count queries measure the visibility envelope exactly. baseline measured first, hoisted second, original restored byte-exact after.",
+    "arrangementDisposition": "both policies restored, count verification: true",
+    "actorsProbed": [
+      "contractor-own",
+      "contractor-foreign-probe",
+      "contractor-empty-guc",
+      "management",
+      "system",
+      "anonymous"
+    ],
+    "cellComparison": {
+      "contractor-own/settlement_statements": {
+        "baseline": 12,
+        "hoisted": 12,
+        "match": true
+      },
+      "contractor-own/settlement_lines": {
+        "baseline": 345,
+        "hoisted": 345,
+        "match": true
+      },
+      "contractor-foreign-probe/settlement_statements": {
+        "baseline": 12,
+        "hoisted": 12,
+        "match": true
+      },
+      "contractor-foreign-probe/settlement_lines": {
+        "baseline": 424,
+        "hoisted": 424,
+        "match": true
+      },
+      "contractor-empty-guc/settlement_statements": {
+        "baseline": 0,
+        "hoisted": 0,
+        "match": true
+      },
+      "contractor-empty-guc/settlement_lines": {
+        "baseline": 0,
+        "hoisted": 0,
+        "match": true
+      },
+      "management/settlement_statements": {
+        "baseline": 338,
+        "hoisted": 338,
+        "match": true
+      },
+      "management/settlement_lines": {
+        "baseline": 10617,
+        "hoisted": 10617,
+        "match": true
+      },
+      "system/settlement_statements": {
+        "baseline": 338,
+        "hoisted": 338,
+        "match": true
+      },
+      "system/settlement_lines": {
+        "baseline": 10617,
+        "hoisted": 10617,
+        "match": true
+      },
+      "anonymous/settlement_statements": {
+        "baseline": 0,
+        "hoisted": 0,
+        "match": true
+      },
+      "anonymous/settlement_lines": {
+        "baseline": 0,
+        "hoisted": 0,
+        "match": true
+      }
+    },
+    "verdict": "EQUIVALENT across all 12 cells"
+  }
+}

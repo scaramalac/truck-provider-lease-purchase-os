@@ -1,0 +1,16 @@
+{
+  "capturedAt": "2026-12-27T19:36:27.714Z",
+  "methodology": "batch31 single-statement insert cost p50, 12 reps, rolled back, management role. settlement_lines check = the USING qual (polcmd all). crux measurement: does the hoisted check amortize across in-batch rows?",
+  "results": {
+    "batch31_baselineCheck": {
+      "p50ms": 12.68,
+      "reps": 12
+    },
+    "batch31_hoistedCheck": {
+      "p50ms": 8.17,
+      "reps": 12
+    },
+    "improvement": 1.55,
+    "restored": true
+  }
+}

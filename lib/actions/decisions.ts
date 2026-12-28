@@ -22,7 +22,7 @@ export async function updateManagementDecisionAction(formData: FormData) {
     const row = existing.rows[0];
     if (!row) return { error: 'not-found' as const };
     const legalDecision = row.category.toLowerCase().includes('legal');
-    if ((status === 'resolved' || status === 'not_applicable') && legalDecision && !context.permissions.has('decisions.legal_resolve')) {
+    if ((status === 'resolved' || status === 'not_applicable') && legalDecision && !context.managementPermissions.has('decisions.legal_resolve')) {
       return { error: 'legal-resolution-requires-legal-approval-authority' as const };
     }
     if ((status === 'resolved' || status === 'not_applicable') && legalDecision && !/counsel|attorney|legal/i.test(resolutionText)) {
@@ -45,5 +45,5 @@ export async function updateManagementDecisionAction(formData: FormData) {
   });
   if ('error' in result) redirect(`/administration/decisions?error=${encodeURIComponent(result.error)}`);
   await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'management_decision.updated', entityType: 'management_decision', entityId: result.id, beforeReference: { status: result.before }, afterReference: { status: result.after, resolutionText } });
-  redirect('/administration/decisions?updated=1');
+  redirect(`/administration/decisions?updated=${encodeURIComponent(result.id)}`);
 }

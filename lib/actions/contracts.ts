@@ -405,6 +405,27 @@ export async function createDraftContractAction(formData: FormData) {
   redirect(`/lease-agreements/${result.id}/prepare`);
 }
 
+function contractPrepareErrorKey(message: string) {
+  if (message.startsWith('contract transaction validation failed:')) return 'validation-failed';
+  if (message === 'transaction input is locked by an existing generated package') return 'input-locked';
+  if (message === 'synthetic contract instance not found') return 'contract-not-found';
+  if (message === 'complete guided transaction input before generating the package') return 'input-required';
+  if (message === 'transaction input is locked before generated package evidence completed') return 'locked-incomplete';
+  if (message === 'authoritative fact derivation found no equipment transaction for this contract; generation is blocked') return 'facts-missing';
+  if (message === 'contract template version snapshot set is incomplete') return 'snapshot-incomplete';
+  if (message.startsWith('template artifact hash mismatch for ')) return 'template-hash-mismatch';
+  if (message === 'TP-LP-010 reference copy is missing its canonical NOT USED control text; generation is blocked') return 'reference-control-missing';
+  if (message.startsWith('pre-signing material fields remained unpopulated;')) return 'pre-signing-material-missing';
+  if (message.startsWith('cross-document transaction consistency failure:')) return 'cross-document-inconsistency';
+  if (message.startsWith('transaction-scoped financing election verification failed:')) return 'election-verification-failed';
+  if (message.startsWith('related-party matrix verification failed:')) return 'matrix-verification-failed';
+  if (message === 'Transaction input does not contain a complete title-transfer deadline (field 3.12).') return 'validation-failed';
+  if (message === 'Transaction input does not contain a complete escrow refund completion deadline (field 3.13).') return 'validation-failed';
+  if (message.startsWith('invalid transaction input')) return 'invalid-transaction-input';
+  if (message.startsWith('unable to generate transaction package')) return 'generation-failed';
+  return null;
+}
+
 export async function saveContractTransactionInputAction(formData: FormData) {
   const contractInstanceId = String(formData.get('contractInstanceId') ?? '');
   if (!contractInstanceId) redirect('/lease-agreements?error=missing');
@@ -416,11 +437,11 @@ export async function saveContractTransactionInputAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_input_saved', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: saved.hash, afterReference: { transactionInputId: saved.id, synthetic: true } }, db);
     return saved;
   }).catch((error) => {
-    failure = error instanceof Error ? error.message.slice(0, 500) : 'invalid transaction input';
+    failure = error instanceof Error ? error.message.slice(0, 500) : 'invalid-transaction-input';
     return null;
   });
-  if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(failure || 'invalid transaction input')}`);
-  redirect(`/lease-agreements/${contractInstanceId}/prepare?saved=1`);
+  if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(contractPrepareErrorKey(failure) ?? 'save-failed')}`);
+  redirect(`/lease-agreements/${contractInstanceId}/prepare?saved=${encodeURIComponent(result.id)}`);
 }
 
 export async function assembleContractPackageAction(formData: FormData) {
@@ -433,9 +454,9 @@ export async function assembleContractPackageAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_package_generated', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: generated.zipHash, afterReference: { assemblyId: generated.assemblyId, documentObjectId: generated.documentObjectId, documentCount: generated.documentCount, transactionInputHash: generated.transactionInputHash, duplicate: generated.duplicate, synthetic: true } }, db);
     return generated;
   }).catch((error) => {
-    failure = error instanceof Error ? error.message.slice(0, 500) : 'unable to generate transaction package';
+    failure = error instanceof Error ? error.message.slice(0, 500) : 'generation-failed';
     return null;
   });
-  if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(failure || 'unable to generate transaction package')}`);
+  if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(contractPrepareErrorKey(failure) ?? 'generation-failed')}`);
   redirect(`/lease-agreements?assembled=1&documents=${result.documentCount}`);
 }

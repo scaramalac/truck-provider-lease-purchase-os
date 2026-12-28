@@ -47,7 +47,7 @@ export async function recordEquipmentAcquisitionAction(formData: FormData) {
   const landed = parsed.auctionPurchasePriceCents + Object.values(components).reduce((sum, amount) => sum + amount, 0);
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  const acquisitionId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const valuation = await db.query<{ id: string }>(
       `insert into equipment_market_valuations(organization_id,equipment_unit_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)
        values($1,$2,$3::date,$4,$5,$6,$7,$8,$9,true) returning id`,
@@ -72,8 +72,9 @@ export async function recordEquipmentAcquisitionAction(formData: FormData) {
       ]
     });
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment_group.acquisition_recorded', entityType: 'equipment_acquisition_record', entityId: acquisition.rows[0]!.id, afterHash: objectHash({ parsed, components, landed }) }, db);
+    return acquisition.rows[0]!.id;
   });
-  redirect('/equipment-financing?acquisition=recorded');
+  redirect(`/equipment-financing?acquisition=${encodeURIComponent(acquisitionId)}`);
 }
 
 export async function recordEquipmentFinancingDelinquencyAction(formData: FormData) {
@@ -88,15 +89,16 @@ export async function recordEquipmentFinancingDelinquencyAction(formData: FormDa
     cureDeadline: z.string().optional(),
     notes: z.string().max(1000).optional()
   }).parse(Object.fromEntries(formData));
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  const delinquencyRecordId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const inserted = await db.query<{ id: string }>(
       `insert into equipment_financing_delinquency_events(organization_id,purchase_schedule_id,purchase_schedule_installment_id,event_type,event_date,amount_due_cents,days_past_due,cure_deadline,status,notes,synthetic)
        values($1,$2,$3,$4,$5::date,$6,$7,nullif($8,'')::date,$9,$10,true) returning id`,
       [context.organizationId, parsed.purchaseScheduleId, parsed.purchaseScheduleInstallmentId ?? null, parsed.eventType, parsed.eventDate, parsed.amountDueCents, parsed.daysPastDue, parsed.cureDeadline ?? '', parsed.eventType === 'cured' || parsed.eventType === 'reinstated' ? 'cured' : parsed.eventType === 'default' ? 'defaulted' : 'open', parsed.notes ?? null]
     );
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment_group.delinquency_recorded', entityType: 'equipment_financing_delinquency_event', entityId: inserted.rows[0]!.id, afterHash: objectHash(parsed) }, db);
+    return inserted.rows[0]!.id;
   });
-  redirect('/equipment-financing?delinquency=recorded');
+  redirect(`/equipment-financing?delinquency=${encodeURIComponent(delinquencyRecordId)}`);
 }
 
 export async function recordEquipmentRecoveryAction(formData: FormData) {
@@ -113,15 +115,16 @@ export async function recordEquipmentRecoveryAction(formData: FormData) {
     deficiencyCents: centsField,
     notes: z.string().max(1000).optional()
   }).parse(Object.fromEntries(formData));
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  const recoveryRecordId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const inserted = await db.query<{ id: string }>(
       `insert into equipment_repossession_recovery_events(organization_id,purchase_schedule_id,equipment_acquisition_record_id,event_type,event_date,cost_cents,recovery_value_cents,outstanding_balance_cents,surplus_cents,deficiency_cents,status,legal_review_status,notes,synthetic)
        values($1,$2,$3,$4,$5::date,$6,$7,$8,$9,$10,'open','counsel_review_required',$11,true) returning id`,
       [context.organizationId, parsed.purchaseScheduleId, parsed.equipmentAcquisitionRecordId ?? null, parsed.eventType, parsed.eventDate, parsed.costCents, parsed.recoveryValueCents, parsed.outstandingBalanceCents, parsed.surplusCents, parsed.deficiencyCents, parsed.notes ?? null]
     );
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment_group.recovery_event_recorded', entityType: 'equipment_repossession_recovery_event', entityId: inserted.rows[0]!.id, afterHash: objectHash(parsed) }, db);
+    return inserted.rows[0]!.id;
   });
-  redirect('/equipment-financing?recovery=recorded');
+  redirect(`/equipment-financing?recovery=${encodeURIComponent(recoveryRecordId)}`);
 }
 
 
@@ -136,13 +139,14 @@ export async function recordEquipmentCreditLossAssessmentAction(formData: FormDa
     lossGivenDefaultPercent: z.coerce.number().min(0).max(100),
     methodology: z.string().min(10).max(1000)
   }).parse(Object.fromEntries(formData));
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  const creditLossRecordId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const inserted = await db.query<{ id: string }>(
       `insert into equipment_credit_loss_assessments(organization_id,purchase_schedule_id,assessment_date,outstanding_principal_cents,expected_credit_loss_cents,probability_of_default_percent,loss_given_default_percent,methodology,accounting_approval_status,synthetic)
        values($1,$2,$3::date,$4,$5,$6,$7,$8,'accounting_review_required',true) returning id`,
       [context.organizationId, parsed.purchaseScheduleId ?? null, parsed.assessmentDate, parsed.outstandingPrincipalCents, parsed.expectedCreditLossCents, parsed.probabilityOfDefaultPercent, parsed.lossGivenDefaultPercent, parsed.methodology]
     );
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment_group.credit_loss_assessed', entityType: 'equipment_credit_loss_assessment', entityId: inserted.rows[0]!.id, afterHash: objectHash(parsed) }, db);
+    return inserted.rows[0]!.id;
   });
-  redirect('/equipment-financing?creditLoss=recorded');
+  redirect(`/equipment-financing?creditLoss=${encodeURIComponent(creditLossRecordId)}`);
 }

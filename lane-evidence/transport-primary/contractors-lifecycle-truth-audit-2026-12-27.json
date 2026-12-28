@@ -1,0 +1,469 @@
+{
+  "verdict": "FAIL",
+  "passed": 25,
+  "total": 27,
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip",
+      "pass": true,
+      "expected": "tip 0267",
+      "actual": {
+        "count": "263",
+        "latest": "0267_escrow_post_draft_interim_amendment.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline contractor corpus reconstructs (35/1/6/4/1)",
+      "pass": true,
+      "expected": "35/1/6/4/1",
+      "actual": {
+        "contractors": "35",
+        "applications": "1",
+        "tasks": "6",
+        "compliance": "4",
+        "events": "1"
+      }
+    },
+    {
+      "name": "anonymous access to contractors is gated",
+      "pass": true,
+      "expected": "login redirect or 401/403",
+      "actual": "200 http://localhost:3010/login"
+    },
+    {
+      "name": "contractor session cannot read management contractors surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/dashboard/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    },
+    {
+      "name": "metric cards exactly match independent SQL arithmetic (35/35/0/0/attention 2)",
+      "pass": true,
+      "expected": [
+        "Contractors=35",
+        "Active=35",
+        "Onboarding=0",
+        "Executed agreements=0",
+        "Attention indicators=2"
+      ],
+      "actual": []
+    },
+    {
+      "name": "attention detail discloses composition (open disputes plus compliance expiring within 45 days)",
+      "pass": true,
+      "expected": "composition disclosure",
+      "actual": "open disputes plus compliance expiring within 45 days Contractor directory Search, filter, sort and open comprehensive contractor profiles. Counts are synthetic operating records. All statuses active Sort by name Sort by status Sort by attention needed Recently activated Synthetic Contractor 1 LLC synthetic.contractor1@example.invalid active activated not yet EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 2 Synthetic Contractor 2 LLC synthetic.contractor2@example.invalid active activated not yet EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Contractor 3 LLC synthetic.contractor3@example.invalid active activated not yet EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Contractor 4 LLC synthetic.contractor4@example.invalid active activated not yet EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Contractor 5 LLC synthetic.contractor5@example.invalid active activated not yet EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 01 LLC synthetic.performance.contractor1@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 02 LLC synthetic.performance.contractor2@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 03 LLC synthetic.performance.contractor3@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 04 LLC synthetic.performance.contractor4@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 05 LLC synthetic.performance.contractor5@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 06 LLC synthetic.performance.contractor6@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 07 LLC synthetic.performance.contractor7@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 08 LLC synthetic.performance.contractor8@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 09 LLC synthetic.performance.contractor9@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 10 LLC synthetic.performance.contractor10@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 11 LLC synthetic.performance.contractor11@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 12 LLC synthetic.performance.contractor12@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 13 LLC synthetic.performance.contractor13@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 14 LLC synthetic.performance.contractor14@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 15 LLC synthetic.performance.contractor15@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 16 LLC synthetic.performance.contractor16@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 17 LLC synthetic.performance.contractor17@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 18 LLC synthetic.performance.contractor18@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 19 LLC synthetic.performance.contractor19@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 20 LLC synthetic.performance.contractor20@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 21 LLC synthetic.performance.contractor21@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 22 LLC synthetic.performance.contractor22@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 23 LLC synthetic.performance.contractor23@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 24 LLC synthetic.performance.contractor24@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 25 LLC synthetic.performance.contractor25@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 26 LLC synthetic.performance.contractor26@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 27 LLC synthetic.performance.contractor27@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 28 LLC synthetic.performance.contractor28@example.invalid active activated 2025-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 29 LLC synthetic.performance.contractor29@example.invalid active activated 2026-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Synthetic Performance Contractor 30 LLC synthetic.performance.contractor30@example.invalid active activated 2023-06-01 EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 0 Submit synthetic contractor application Legal name Email Phone Entity type DOT number MC number Years experience Program interest Undecided Contractor-owned trailer Standard rental Newer-model rental Trailer-inclusive Financial disclosure notes Submit application Applications and qualification Application Contractor Status table APPLICATION CONTRACTOR STATUS DOT/MC PROGRAM SUBMITTED REVIEW ACTIONS SYN-APP-0001 Synthetic Contractor 1 LLC approved SYN-DOT-0001 / SYN-MC-0001 B_STANDARD 2026-12-26 17:47:41.450183-08 Qualify Approve Start onboarding Reject Apply Contractor master records Choose column filter All columns Legal name Contact Lifecycle status Onboarding Activated Synthetic activation Column filter text Sort column Original order Sort: Legal name Sort: Contact Sort: Lifecycle status Sort: Onboarding Sort: Activated Sort: Synthetic activation Columns Reset DATE FROM DATE THROUGH Legal name Contact Lifecycle status table LEGAL NAME CONTACT LIFECYCLE STATUS ONBOARDING ACTIVATED SYNTHETIC ACTIVATION Synthetic Contractor 1 LLC synthetic.contractor1@example.invalid active — — — Synthetic Contractor 2 LLC synthetic.contractor2@example.invalid active — — — Synthetic Contractor 3 LLC synthetic.contractor3@example.invalid active — — — Synthetic Contractor 4 LLC synthetic.contractor4@example.invalid active — — — Synthetic Contractor 5 LLC synthetic.contractor5@example.invalid active — — — Synthetic Performance Contractor 01 LLC synthetic.performance.contractor1@example.invalid active — 2025-06-01 05:00:00-07 — Synthetic Performance Contractor 02 LLC synthetic.performance.contractor2@example.invalid active — 2026-06-01 05:00:00-07 — Synthetic Performance Contractor 03 LLC synthetic.performance.contractor3@example.invalid active — 2023-06-01 05:00:00-07 — Synthetic Performance Contractor 04 LLC synthetic.performance.contractor4@example.invalid active — 2025-06-01 05:00:00-07 — Synthetic Performance Contractor 05 LLC synthetic.performance.contractor5@example.invalid active — 2026-06-01 05:00:00-07 — Synthetic Performance Contractor 06 LLC synthetic.performance.contractor6@example.invalid active — 2023-06-01 05:00:00-07 — Synthetic Performance Contractor 07 LLC synthetic.performance.contractor7@example.invalid active — 2025-06-01 05:00:00-07 — Synthetic Performance Contractor 08 LLC synthetic.performance.contractor8@example.invalid active — 2026-06-01 05:00:00-07 — Synthetic Performance Contractor 09 LLC synthetic.performance.contractor9@example.invalid active — 2023-06-01 05:00:00-07 — Synthetic Performance Contractor 10 LLC synthetic.performance.contractor10@example.invalid active — 2025-06-01 05:00:00-07 — Synthetic Performance Contractor 11 LLC synthetic.performance.contractor11@example.invalid active — 2026-06-01 05:00:00-07 — Synthetic Performance Contractor 12 LLC synthetic.performance.contractor12@example.invalid active — 2023-06-01 05:00:00-07 — Synthetic Performance Contractor 13 LLC synthetic.performance.contractor13@example.invalid active — 2025-06-01 05:00:00-07 — Synthetic Performance Contractor 14 LLC synthetic.performance.contractor14@example.invalid active — 2026-06-01 05:00:00-07 — Synthetic Performance Contractor 15 LLC synthetic.performance.contractor15@example.invalid active — 2023-06-01 05:00:00-07 — Synthetic Performance Contractor 16 LLC synthetic.performance.contractor16@example.invalid active — 2025-06-01 05:00:00-07 — Synthetic Performance Contractor 17 LLC synthetic.performance.contractor17@example.invalid active — 2026-06-01 05:00:00-07 — Synthetic Performance Contractor 18 LLC synthetic.performance.contractor18@example.invalid active — 2023-06-01 05:00:00-07 — Synthetic Performance Contractor 19 LLC synthetic.performance.contractor19@example.invalid active — 2025-06-01 05:00:00-07 — Synthetic Performance Contractor 20 LLC synthetic.performance.contractor20@example.invalid active — 2026-06-01 05:00:00-07 — 35 of 35 records "
+    },
+    {
+      "name": "master records footer discloses complete uncapped corpus (35 of 35)",
+      "pass": true,
+      "expected": "35 of 35 records",
+      "actual": "35 of 35 records · page 1 of 2 · layout saved locally; filters retained only in this tab session"
+    },
+    {
+      "name": "master records table renders all 35 contractors across pagination",
+      "pass": true,
+      "expected": 35,
+      "actual": 35
+    },
+    {
+      "name": "master records match SQL as exact row-set (name-keyed: contact/status/dates)",
+      "pass": true,
+      "expected": "set equality across 35 rows",
+      "actual": []
+    },
+    {
+      "name": "applications table row-for-row exact against SQL (SYN-APP-0001 approved texture)",
+      "pass": true,
+      "expected": "row-for-row exact",
+      "actual": {
+        "ui": [
+          [
+            "SYN-APP-0001",
+            "Synthetic Contractor 1 LLC",
+            "approved",
+            "SYN-DOT-0001 / SYN-MC-0001",
+            "B_STANDARD",
+            "2026-12-26 17:47:41.450183-08"
+          ]
+        ],
+        "sql": [
+          {
+            "application_number": "SYN-APP-0001",
+            "legal_name": "Synthetic Contractor 1 LLC",
+            "status": "approved",
+            "dot": "SYN-DOT-0001",
+            "mc": "SYN-MC-0001",
+            "pi": "B_STANDARD",
+            "sub": "2026-12-26 17:47:41.450183-08"
+          }
+        ]
+      }
+    },
+    {
+      "name": "onboarding checklist renders all 6 tasks",
+      "pass": true,
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "name": "onboarding tasks match SQL row-for-row (contractor/title/type/status/due/completion)",
+      "pass": true,
+      "expected": "row-for-row across 6 rows",
+      "actual": {
+        "ui": [
+          [
+            "Synthetic Contractor 1 LLC",
+            "Collect registration/authority records",
+            "registration",
+            "completed",
+            "—",
+            "2026-12-26 17:47:41.450183-08"
+          ],
+          [
+            "Synthetic Contractor 1 LLC",
+            "Complete tractor/trailer assignment",
+            "equipment_assignment",
+            "completed",
+            "—",
+            "2026-12-26 17:47:41.450183-08"
+          ]
+        ],
+        "sql": [
+          {
+            "legal_name": "Synthetic Contractor 1 LLC",
+            "title": "Collect and verify insurance records",
+            "task_type": "insurance",
+            "status": "completed",
+            "due": null,
+            "comp": "2026-12-26 17:47:41.450183-08"
+          },
+          {
+            "legal_name": "Synthetic Contractor 1 LLC",
+            "title": "Collect registration/authority records",
+            "task_type": "registration",
+            "status": "completed",
+            "due": null,
+            "comp": "2026-12-26 17:47:41.450183-08"
+          }
+        ]
+      }
+    },
+    {
+      "name": "compliance table renders all 4 baseline records",
+      "pass": true,
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "name": "compliance records match SQL row-for-row (type/status/identifier/dates)",
+      "pass": true,
+      "expected": "row-for-row across 4 rows",
+      "actual": {
+        "ui": [
+          [
+            "Synthetic Contractor 1 LLC",
+            "insurance",
+            "verified",
+            "SYN-INS-0001",
+            "2026-01-01",
+            "2027-01-01",
+            "2026-12-26 17:47:41.450183-08"
+          ],
+          [
+            "Synthetic Contractor 1 LLC",
+            "registration",
+            "verified",
+            "SYN-REG-0001",
+            "2026-01-01",
+            "2026-12-31",
+            "2026-12-26 17:47:41.450183-08"
+          ]
+        ],
+        "sql": [
+          {
+            "legal_name": "Synthetic Contractor 1 LLC",
+            "rt": "insurance",
+            "status": "verified",
+            "ident": "SYN-INS-0001",
+            "eff": "2026-01-01",
+            "exp": "2027-01-01",
+            "ver": "2026-12-26 17:47:41.450183-08"
+          },
+          {
+            "legal_name": "Synthetic Contractor 1 LLC",
+            "rt": "registration",
+            "status": "verified",
+            "ident": "SYN-REG-0001",
+            "eff": "2026-01-01",
+            "exp": "2026-12-31",
+            "ver": "2026-12-26 17:47:41.450183-08"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lifecycle event history row-for-row exact including JSON payload",
+      "pass": true,
+      "expected": "row-for-row exact",
+      "actual": {
+        "ui": [
+          [
+            "Synthetic Contractor 1 LLC",
+            "synthetic_seed_lifecycle_complete",
+            "2026-12-26 17:47:41.450183-08",
+            "{\"source\":\"seed\"}"
+          ]
+        ],
+        "sql": [
+          {
+            "legal_name": "Synthetic Contractor 1 LLC",
+            "event_type": "synthetic_seed_lifecycle_complete",
+            "occ": "2026-12-26 17:47:41.450183-08",
+            "payload": {
+              "source": "seed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "contractor directory renders equipment count exact for spot contractor",
+      "pass": true,
+      "expected": "equipment 2",
+      "actual": "Synthetic Contractor 1 LLC synthetic.contractor1@example.invalid active activated not yet EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 2"
+    },
+    {
+      "name": "invalid-application error banner renders exact copy",
+      "pass": true,
+      "expected": "exact copy",
+      "actual": "present(copy unchecked)"
+    },
+    {
+      "name": "unrecognized error param does not fabricate a failure banner",
+      "pass": false,
+      "expected": "no banner for unknown error key",
+      "actual": "generic failure banner rendered for a param no workflow produces — fabricated error state (inverse-polarity species of the ancillary fabricated-success genus)"
+    },
+    {
+      "name": "genuine application submission completes without error redirect",
+      "pass": true,
+      "expected": "clean redirect",
+      "actual": "http://localhost:3010/contractors"
+    },
+    {
+      "name": "submitted application persisted exactly with linked contractor record",
+      "pass": true,
+      "expected": "submitted status + contractor linked",
+      "actual": {
+        "id": "848e1b3c-0bc8-42ed-912e-0f2632e36395",
+        "application_number": "SYN-APP-0002",
+        "status": "submitted",
+        "legal_name": "Controlled Audit Contractor LLC",
+        "cstatus": "prospect"
+      }
+    },
+    {
+      "name": "application submission wrote lifecycle event evidence",
+      "pass": true,
+      "expected": ">=1 application lifecycle event",
+      "actual": {
+        "c": "1"
+      }
+    },
+    {
+      "name": "new application renders in register with exact texture (submitted status, DOT/MC, program)",
+      "pass": true,
+      "expected": "exact rendering",
+      "actual": [
+        "SYN-APP-0002",
+        "Controlled Audit Contractor LLC",
+        "submitted",
+        "CTRL-DOT-001 / CTRL-MC-001",
+        "B_STANDARD",
+        "2026-12-27 07:50:33.545406-08"
+      ]
+    },
+    {
+      "name": "contractor count metric increments exactly (36)",
+      "pass": true,
+      "expected": "Contractors 36"
+    },
+    {
+      "name": "compliance corpus beyond server cap is fully represented or bounded universe disclosed",
+      "pass": false,
+      "expected": "footer discloses 104-row truth or explicit cap",
+      "actual": "100 of 100 records · page 1 of 4 · layout saved locally; filters retained only in this tab session",
+      "note": "footer asserts '100 of 100 records' while SQL truth is 104 — silent server cap (limit 100)"
+    },
+    {
+      "name": "post-cleanup metrics restore exact baseline (35/attention 2)",
+      "pass": true,
+      "expected": "35 + 2"
+    },
+    {
+      "name": "controlled residue is zero and corpus restored exactly",
+      "pass": true,
+      "expected": "zero controlled rows, 4 compliance, 35 contractors",
+      "actual": {
+        "contractors": "0",
+        "applications": "0",
+        "compliance": "0",
+        "compCount": "4",
+        "contractorCount": "35"
+      }
+    }
+  ],
+  "artifacts": {
+    "corpus": {
+      "contractors": "35",
+      "applications": "1",
+      "tasks": "6",
+      "compliance": "4",
+      "events": "1"
+    },
+    "masterFooter": "35 of 35 records · page 1 of 2 · layout saved locally; filters retained only in this tab session",
+    "masterMismatch": [],
+    "applicationRows": {
+      "ui": [
+        [
+          "SYN-APP-0001",
+          "Synthetic Contractor 1 LLC",
+          "approved",
+          "SYN-DOT-0001 / SYN-MC-0001",
+          "B_STANDARD",
+          "2026-12-26 17:47:41.450183-08"
+        ]
+      ],
+      "sql": [
+        {
+          "application_number": "SYN-APP-0001",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "approved",
+          "dot": "SYN-DOT-0001",
+          "mc": "SYN-MC-0001",
+          "pi": "B_STANDARD",
+          "sub": "2026-12-26 17:47:41.450183-08"
+        }
+      ]
+    },
+    "taskSample": {
+      "ui": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "Collect registration/authority records",
+          "registration",
+          "completed",
+          "—",
+          "2026-12-26 17:47:41.450183-08"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "Complete tractor/trailer assignment",
+          "equipment_assignment",
+          "completed",
+          "—",
+          "2026-12-26 17:47:41.450183-08"
+        ]
+      ],
+      "sql": [
+        {
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "title": "Collect and verify insurance records",
+          "task_type": "insurance",
+          "status": "completed",
+          "due": null,
+          "comp": "2026-12-26 17:47:41.450183-08"
+        },
+        {
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "title": "Collect registration/authority records",
+          "task_type": "registration",
+          "status": "completed",
+          "due": null,
+          "comp": "2026-12-26 17:47:41.450183-08"
+        }
+      ]
+    },
+    "complianceSample": {
+      "ui": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "insurance",
+          "verified",
+          "SYN-INS-0001",
+          "2026-01-01",
+          "2027-01-01",
+          "2026-12-26 17:47:41.450183-08"
+        ],
+        [
+          "Synthetic Contractor 1 LLC",
+          "registration",
+          "verified",
+          "SYN-REG-0001",
+          "2026-01-01",
+          "2026-12-31",
+          "2026-12-26 17:47:41.450183-08"
+        ]
+      ],
+      "sql": [
+        {
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "rt": "insurance",
+          "status": "verified",
+          "ident": "SYN-INS-0001",
+          "eff": "2026-01-01",
+          "exp": "2027-01-01",
+          "ver": "2026-12-26 17:47:41.450183-08"
+        },
+        {
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "rt": "registration",
+          "status": "verified",
+          "ident": "SYN-REG-0001",
+          "eff": "2026-01-01",
+          "exp": "2026-12-31",
+          "ver": "2026-12-26 17:47:41.450183-08"
+        }
+      ]
+    },
+    "eventRows": {
+      "ui": [
+        [
+          "Synthetic Contractor 1 LLC",
+          "synthetic_seed_lifecycle_complete",
+          "2026-12-26 17:47:41.450183-08",
+          "{\"source\":\"seed\"}"
+        ]
+      ],
+      "sql": [
+        {
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "event_type": "synthetic_seed_lifecycle_complete",
+          "occ": "2026-12-26 17:47:41.450183-08",
+          "payload": {
+            "source": "seed"
+          }
+        }
+      ]
+    },
+    "directoryC1": "Synthetic Contractor 1 LLC synthetic.contractor1@example.invalid active activated not yet EQUIPMENT 2 CONTRACTS 0 DISPUTES 0 EXPIRING 2",
+    "newApplication": {
+      "id": "848e1b3c-0bc8-42ed-912e-0f2632e36395",
+      "application_number": "SYN-APP-0002",
+      "status": "submitted",
+      "legal_name": "Controlled Audit Contractor LLC",
+      "cstatus": "prospect"
+    },
+    "capProbe": {
+      "truth": "104",
+      "footer": "100 of 100 records · page 1 of 4 · layout saved locally; filters retained only in this tab session"
+    }
+  }
+}

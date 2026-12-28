@@ -879,7 +879,7 @@ function runCycle() {
 const SCAN_CHILD_TIMEOUT_MS = Number(process.env.SWARM_SCAN_TIMEOUT_MS ?? 480000);
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 function runCycleInChild() {
-  const childArgs = [SCRIPT_PATH, ...process.argv.slice(2), '--once'];
+  const childArgs = [SCRIPT_PATH, ...process.argv.slice(2).filter((a) => a !== '--supervised-once'), '--once'];
   try {
     const out = execFileSync(process.execPath, childArgs, {
       encoding: 'utf8',
@@ -897,6 +897,7 @@ function runCycleInChild() {
   }
 }
 async function main() {
+  if (args.has('supervised-once')) { runCycleInChild(); return; }
   if (ONCE) { runCycle(); return; }
   while (true) {
     runCycleInChild();

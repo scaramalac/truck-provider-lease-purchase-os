@@ -1,0 +1,17 @@
+BEGIN
+1109cf31-7e46-41ae-bf6d-47f942201c62
+9f2fbe51-c18e-470f-84d4-fdde6655cb57
+
+Aggregate  (cost=70.37..70.38 rows=1 width=8)
+  InitPlan 1 (returns $0)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=0.00..0.26 rows=1 width=16)
+  InitPlan 3 (returns $2)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  InitPlan 4 (returns $3)
+    ->  Result  (cost=0.00..0.26 rows=1 width=16)
+  ->  Index Only Scan using settlement_statements_contractor_period_idx on settlement_statements  (cost=0.27..68.58 rows=301 width=0)
+        Index Cond: (organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid)
+        Filter: ((($0 = 'system'::text) OR (organization_id = $1)) AND (($2 <> 'contractor'::text) OR (contractor_id = $3)))
+ROLLBACK

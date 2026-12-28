@@ -248,11 +248,12 @@ export async function addEquipmentHistoryEventAction(formData: FormData) {
   const eventResult = eventSchema.safeParse(rawEvent);
   if (!eventResult.success) redirect('/equipment?error=invalid-equipment-event');
   const parsed = eventResult.data;
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await db.query(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,valuation_cents,condition_status,notes,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,true)`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.eventType, parsed.mileage ?? null, parsed.costCents ?? null, parsed.valuationCents ?? null, parsed.conditionStatus || null, parsed.notes || null]);
+  const equipmentEventId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const insertedEvent = await db.query<{ id: string }>(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,valuation_cents,condition_status,notes,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,true) returning id`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.eventType, parsed.mileage ?? null, parsed.costCents ?? null, parsed.valuationCents ?? null, parsed.conditionStatus || null, parsed.notes || null]);
     if (parsed.mileage !== undefined || parsed.conditionStatus) await db.query(`update equipment_units set mileage=coalesce($3,mileage),condition_status=coalesce($4,condition_status),updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentId, parsed.mileage ?? null, parsed.conditionStatus || null]);
+    return insertedEvent.rows[0]!.id;
   });
-  redirect('/equipment?event=recorded');
+  redirect(`/equipment?event=${encodeURIComponent(equipmentEventId)}`);
 }
 
 export async function endEquipmentAssignmentAction(formData: FormData) {
@@ -483,12 +484,13 @@ export async function recordTitleTransferEventAction(formData: FormData) {
 export async function submitContractorDisputeAction(formData: FormData) {
   const context = await requireContractorContext('dispute.create_self');
   const parsed = z.object({ category: z.enum(['settlement','equipment','maintenance','escrow','contract','safety','service','title','other']), subject: z.string().min(3).max(180), description: z.string().min(10).max(4000), priority: z.enum(['low','normal','high','urgent']).default('normal') }).parse(Object.fromEntries(formData));
-  await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
+  const disputeId = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal?error=contractor-not-active');
     const result = await db.query<{ id: string }>(`insert into contractor_disputes(organization_id,contractor_id,category,subject,description,priority,confidential,submitted_by) values($1,$2,$3,$4,$5,$6,true,$7) returning id`, [context.organizationId, context.contractorId, parsed.category, parsed.subject, parsed.description, parsed.priority, context.session.userId]);
     await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'dispute.submitted', entityType: 'contractor_dispute', entityId: result.rows[0]!.id, afterHash: objectHash({ category: parsed.category, subject: parsed.subject, priority: parsed.priority }) }, db);
+    return result.rows[0]!.id;
   });
-  redirect('/portal?dispute=submitted');
+  redirect(`/portal?dispute=${encodeURIComponent(disputeId)}`);
 }
 
 export async function updateDisputeStatusAction(formData: FormData) {

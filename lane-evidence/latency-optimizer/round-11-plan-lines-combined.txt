@@ -1,0 +1,28 @@
+BEGIN
+1109cf31-7e46-41ae-bf6d-47f942201c62
+9f2fbe51-c18e-470f-84d4-fdde6655cb57
+
+Aggregate  (cost=95206.87..95206.88 rows=1 width=8)
+  InitPlan 1 (returns $0)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=0.00..0.26 rows=1 width=16)
+  InitPlan 3 (returns $2)
+    ->  Result  (cost=0.00..0.26 rows=1 width=32)
+  ->  Seq Scan on settlement_lines  (cost=0.00..95181.63 rows=9784 width=0)
+        Filter: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND (($0 = 'system'::text) OR (organization_id = $1)) AND (($2 <> 'contractor'::text) OR (hashed SubPlan 15)))
+        SubPlan 15
+          ->  Index Scan using settlement_statements_contractor_period_idx on settlement_statements ss  (cost=1.57..88.29 rows=10 width=32)
+                Index Cond: (contractor_id = $12)
+                Filter: ((($13 = 'system'::text) OR (organization_id = $14)) AND (($15 <> 'contractor'::text) OR (contractor_id = $16)))
+                InitPlan 10 (returns $12)
+                  ->  Result  (cost=0.00..0.26 rows=1 width=16)
+                InitPlan 11 (returns $13)
+                  ->  Result  (cost=0.00..0.26 rows=1 width=32)
+                InitPlan 12 (returns $14)
+                  ->  Result  (cost=0.00..0.26 rows=1 width=16)
+                InitPlan 13 (returns $15)
+                  ->  Result  (cost=0.00..0.26 rows=1 width=32)
+                InitPlan 14 (returns $16)
+                  ->  Result  (cost=0.00..0.26 rows=1 width=16)
+ROLLBACK

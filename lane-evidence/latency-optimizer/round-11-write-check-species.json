@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-12-27T19:35:44.293Z",
+  "methodology": "per-insert latency p50, 30 reps, rolled back, management role, production enforcement. settlement_statements insert = single-row WITH CHECK enforcement probe (the USING qual doubles as check — polcmd all-commands with no separate withcheck expression). baseline then hoisted then byte-exact restore.",
+  "arrangementDisposition": "restored byte-exact, verified",
+  "results": {
+    "baseline": {
+      "p50ms": 2.66,
+      "reps": 30
+    },
+    "hoisted": {
+      "p50ms": 2.54,
+      "reps": 30
+    },
+    "improvement": 1.05,
+    "restored": true
+  }
+}

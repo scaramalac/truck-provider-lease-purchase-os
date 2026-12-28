@@ -30,7 +30,7 @@ export async function recalculateKpiSnapshotsAction(formData: FormData) {
   try {
     validateKpiReportingPeriod(periodStart, periodEnd, reportingMode);
   } catch {
-    redirect(`/operating-kpis?error=${encodeURIComponent('period does not match reporting mode')}&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
+    redirect(`/operating-kpis?error=invalid-reporting-period&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
   }
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) redirect('/login');
@@ -40,7 +40,8 @@ export async function recalculateKpiSnapshotsAction(formData: FormData) {
     return result;
   });
   revalidatePath('/operating-kpis');
-  redirect(`/operating-kpis?recalculated=${stored.length}&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
+  const recalculatedId = stored[0]?.snapshotId ?? '';
+  redirect(`/operating-kpis?recalculated=${encodeURIComponent(recalculatedId)}&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
 }
 
 export async function acknowledgeKpiAlertAction(formData: FormData) {
@@ -54,7 +55,7 @@ export async function acknowledgeKpiAlertAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'kpi.alert_acknowledged', entityType: 'kpi_alert_event', entityId: alertId }, db);
   });
   revalidatePath('/operating-kpis');
-  redirect('/operating-kpis?acknowledged=1');
+  redirect(`/operating-kpis?acknowledged=${encodeURIComponent(alertId)}`);
 }
 
 export async function updateGovernanceControlAction(formData: FormData) {
@@ -90,7 +91,7 @@ export async function updateGovernanceControlAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/compliance');
-  redirect('/compliance?governance=updated#governance-controls');
+  redirect(`/compliance?governance=updated&controlId=${encodeURIComponent(controlId)}#governance-controls`);
 }
 
 export async function createCorrectiveActionAction(formData: FormData) {
@@ -104,16 +105,17 @@ export async function createCorrectiveActionAction(formData: FormData) {
   const riskId = optionalString(formData, 'riskId');
   if (governanceControlId && !isUuidString(governanceControlId)) redirect('/compliance?governance_error=control-not-found');
   if (riskId && !isUuidString(riskId)) redirect('/compliance?governance_error=risk-not-found');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  const correctiveActionId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const result = await db.query<{ id: string }>(
       `insert into corrective_actions(organization_id,governance_control_id,risk_id,title,deficiency_description,corrective_plan,owner_user_id,owner_role_code,due_date,status,synthetic)
        values($1,$2,$3,$4,$5,$6,$7,'compliance',$8::date,'open',true) returning id`,
       [context.organizationId, governanceControlId, riskId, title, deficiency, plan, context.session.userId, dueDate]
     );
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'corrective_action.created', entityType: 'corrective_action', entityId: result.rows[0]!.id, afterHash: objectHash({ title, dueDate }) }, db);
+    return result.rows[0]!.id;
   });
   revalidatePath('/compliance');
-  redirect('/compliance?governance=corrective-created#governance-controls');
+  redirect(`/compliance?governance=corrective-created&correctiveActionId=${encodeURIComponent(correctiveActionId)}#governance-controls`);
 }
 
 export async function updateCorrectiveActionAction(formData: FormData) {
@@ -142,7 +144,7 @@ export async function updateCorrectiveActionAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/compliance');
-  redirect('/compliance?governance=corrective-updated#governance-controls');
+  redirect(`/compliance?governance=corrective-updated&correctiveActionId=${encodeURIComponent(actionId)}#governance-controls`);
 }
 
 export async function createWorkflowInstanceAction(formData: FormData) {
@@ -156,7 +158,7 @@ export async function createWorkflowInstanceAction(formData: FormData) {
   if (deadlineAt && !isIsoTimestampString(deadlineAt)) redirect('/compliance?workflow_error=invalid-deadline');
   const ownerUserId = optionalString(formData, 'ownerUserId');
   if (ownerUserId && !isUuidString(ownerUserId)) redirect('/compliance?workflow_error=owner-not-found');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  const workflowInstanceId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const definition = await db.query<{ id: string; default_deadline_hours: number | null; requires_evidence: boolean }>(`select id,default_deadline_hours,requires_evidence from workflow_definitions where id=$1 and organization_id=$2 and active=true`, [definitionId, context.organizationId]);
     if (!definition.rows[0]) redirect('/compliance?workflow_error=definition-not-found');
     const ownerId = ownerUserId ?? context.session.userId;
@@ -170,9 +172,10 @@ export async function createWorkflowInstanceAction(formData: FormData) {
     await db.query(`insert into workflow_events(organization_id,workflow_instance_id,actor_user_id,event_type,payload) values($1,$2,$3,'workflow_opened',$4)`, [context.organizationId, instance.rows[0]!.id, context.session.userId, JSON.stringify({ trigger, synthetic: true })]);
     await db.query(`insert into notifications(organization_id,recipient_user_id,workflow_instance_id,severity,title,body,action_url) values($1,$2,$3,'info','Workflow assigned',$4,'/compliance#workflows')`, [context.organizationId, ownerId, instance.rows[0]!.id, `${trigger}. In-app notification only; external email delivery is not configured.`]);
     await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'workflow.instance_created', entityType: 'workflow_instance', entityId: instance.rows[0]!.id, afterHash: objectHash({ trigger }) }, db);
+    return instance.rows[0]!.id;
   });
   revalidatePath('/compliance');
-  redirect('/compliance?workflow=created#workflows');
+  redirect(`/compliance?workflow=created&workflowInstanceId=${encodeURIComponent(workflowInstanceId)}#workflows`);
 }
 
 export async function updateWorkflowInstanceAction(formData: FormData) {
@@ -207,7 +210,7 @@ export async function updateWorkflowInstanceAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, contractorId: workflow.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'workflow.status_updated', entityType: 'workflow_instance', entityId: workflowId, afterHash: objectHash({ status, escalationLevel }) }, db);
   });
   revalidatePath('/compliance');
-  redirect('/compliance?workflow=updated#workflows');
+  redirect(`/compliance?workflow=updated&workflowInstanceId=${encodeURIComponent(workflowId)}#workflows`);
 }
 
 export async function markNotificationReadAction(formData: FormData) {
@@ -272,5 +275,5 @@ export async function updateRelatedPartyFinancingControlAction(formData: FormDat
     throw error;
   }
   revalidatePath('/compliance');
-  redirect('/compliance?governance=related-party-updated#related-party-controls');
+  redirect(`/compliance?governance=related-party-updated&conflictId=${encodeURIComponent(conflictId)}#related-party-controls`);
 }

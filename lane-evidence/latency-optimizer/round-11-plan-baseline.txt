@@ -1,0 +1,13 @@
+BEGIN
+
+
+
+Aggregate  (cost=768.60..768.61 rows=1 width=8)
+  InitPlan 1 (returns $0)
+    ->  Limit  (cost=0.00..475.03 rows=1 width=16)
+          ->  Seq Scan on settlement_statements settlement_statements_1  (cost=0.00..475.03 rows=1 width=16)
+                Filter: (synthetic AND contractor_visible(contractor_id) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))
+  ->  Index Only Scan using settlement_statements_contractor_period_idx on settlement_statements  (cost=0.27..293.57 rows=1 width=0)
+        Index Cond: (organization_id = $0)
+        Filter: (contractor_visible(contractor_id) AND ((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())))
+ROLLBACK

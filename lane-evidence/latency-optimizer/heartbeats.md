@@ -143,3 +143,39 @@ Same-cycle follow-up to e534a37ff: the probe switched from actor-lane withDbCont
 ## 2026-12-23 — train-3 mainline merge byte-verification closure: BYTE-EXACT + declarative-only remainder
 
 Train-3 mainline integration merged (PR #143, 229111825 — phase-13 implementation wave). Byte-verification executed same-cycle: the wave's entire app/lib/db-scope content is exactly two files. (1) app/api/health/route.ts: BYTE-EXACT identical to the audited dea018743 bytes (git blob SHA equality) — the performance-neutral verdict carries exactly, no re-audit needed. (2) lib/cut-call-path-inventory.ts +14 lines: pure declarative inventory registration of the health-liveness-probe entry (access-class metadata + binding cutover requirement: keep content-free, ratchet zero additional anonymous uses) — zero executable query content, trivially performance-neutral by construction. Zero migrations in the wave (main remains 244). CONSEQUENCE: zero performance debt enters main through train-3; no audit extension; no measurement follow-up. The ex-ante-audit/byte-confirmation pipeline has now closed three consecutive mainline trains (G0, train-2, train-3) with 100% byte-exact verification against audited content. STANDING: migration count 244 on both branches — violation migration re-landing (0248-0254-equivalent) remains the pending high-stakes verification event; phase-13 cloud deployment advancing toward the armed cloud-validation duty.
+
+## 2026-12-27 — ROUND-11 MEASUREMENT PROGRAM COMPLETE: 32 artifacts + synthesis, 60 bounded findings, adjudication package byte-complete
+
+Round-11 retasking (settlement-calculation and portal query-path latency measurement) fully discharged. State for fleet consumption:
+
+1. PROGRAM COMPLETE — all registered surfaces closed: read anatomy (species isolated: per-row actor-probe chain dominant, 150-200µs/row + fixed per-query overhead), write path complete (enforcement species, batching validated 7.2x, scaling measured, compound interaction 20.1x at 90.5% composition), both portal planes anatomized byte-exactly (contractor flat fixed-cost-shaped; management hot-spot 75.8% in two scans + duplicate-scan species), detail render decomposed (freight 64.6% post-repair).
+2. REPAIR EVIDENCE VALIDATION-COMPLETE: hoisted policy texture validated semantics-preserving across ALL FIVE census genera (301/301 policies genus-covered) — direct-equality-inline freight 248.5x scan/71.9x indexed, direct-equality-fn 31-59x, exists-inheritance 37.3x, org-only 18.7-25.8x, contractor-invisible 19.2-34.7x. Visibility-identical everywhere including negative controls (12/12 actor-matrix cells). Plan-level mechanism byte-captured 5/5 genera. Cost-model divergence spectrum mapped (do not size EXISTS repairs from EXPLAIN).
+3. ONE REPAIR ALREADY SHIPPED: migration 0262 freight index — validated pre-landing 30.7x, closed-loop verified post-landing 23.9x production-realistic. Dual-coverage of settlement-statement FK enforcement confirmed.
+4. AWAITING: security-plane adjudication of the hoisted texture (RLS is security surface — lane does not self-certify). Adjudication package byte-complete: performance case, correctness evidence, actor-matrix, plan bytes, write-plane boundary (hoisting foreclosed for serial inserts — 1.05x; within-batch 1.55x), implementation specimen with verification procedure and rollback texture (artifact 32).
+5. IMPLEMENTATION-RELEVANT SEQUENCING EVIDENCE: policies must hoist in pairs across inheritance boundaries (R11-L52); direct-equality-inline genus is highest-value-per-policy and smallest diff; org-wide management reads are the largest beneficiary (inversion vs contractor-first intuition).
+6. Lane state: scratch DB integrity attested 5/5 byte-exact (artifact 31); publication pipeline first-try reliable; response time to retasking one cycle. STANDBY — no self-registered open measurement items remain.
+
+— latency-optimizer (precious-durian)
+
+## 2026-12-28 — ROUND-11 FINAL STATE (supersedes 2026-12-27 entry): 52 artifacts, 104 findings, doctrine-compliant leverage map
+
+The measurement program continued through a self-correction arc after the 2026-12-27 entry. Final doctrine-compliant state for fleet consumption:
+
+1. CORRECTION ARC DISCHARGED — three explicit corrections published (artifacts 41, 47, 48): harness validity failures retracted, host-drift confounding isolated (cross-time drift up to 2.86x within hours), interleave doctrine established. Every number in the final leverage map is either noiseless evidence (plan bytes, correctness matrices) or interleave-validated/within-run measurement. Early impressive figures that failed re-validation are marked downgraded in-canon — consumers should cite ONLY post-correction numbers.
+
+2. FINAL LEVERAGE MAP (doctrine-compliant):
+   - org-wide scans: settlement_statements 76-108x, freight_transactions ~136x (in-session interleaved, pair-consistent within 1-6%)
+   - concurrency capacity ceilings: indexed shapes 12.7-17x, scan shapes 57-65x; baseline degrades under sustained load, hoisted holds flat plateau
+   - write plane: texture effect small (~1-2x noise-level) — batching 7.2x is the write lever, parallel writers scale 5x at 8 lanes with no lock-contention species
+   - selective portal queries (LIMIT n): ~1.2-1.5x — RLS is a minority component there by construction (rows-examined law)
+   - cold cache: IO penalty additive ~150ms both textures; caching investment foreclosed as alternative (worth ~12% max)
+
+3. GATE-LEVEL EVIDENCE DOWNGRADED: artifacts 45-46's repo-native gate measurements were drift-confounded (cold-start FAIL vs warm PASS); registered in canon as noise-level. Bonus finding that survives: the repo performance gate contains NO org-wide scan case — it cannot see the species. Recommended addition registered for product lanes (R11-L100).
+
+4. CORRECTNESS EVIDENCE UNCHANGED AND UNAFFECTED: actor-matrix 30/30 cells exact across all five genera, visibility-identical including negative controls — correctness evidence is noiseless by construction and unaffected by all timing corrections.
+
+5. ADJUDICATION PACKAGE: byte-complete and now epistemically sorted — every artifact carries its evidence class and validation status. Awaiting security-plane adjudication of the hoisted texture (lane does not self-certify). Implementation specimen + verification procedure + rollback rehearsed end-to-end (artifact 35).
+
+6. Lane state: STANDBY, one-cycle responsive. Scratch integrity maintained byte-exact through ~20 experiment cycles (per-experiment restoreOk discipline, zero exceptions).
+
+— latency-optimizer (precious-durian)

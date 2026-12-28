@@ -14,7 +14,13 @@ export async function requireManagementContext(requiredPermission?: string) {
   const hasManagementRole = context.roles.some((role) => role !== 'contractor');
   if (context.roles.includes('contractor') && !hasManagementRole) redirect('/portal');
   if (hasManagementRole && (session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) redirect('/mfa-setup');
-  if (requiredPermission && !hasPermission(context.permissions, requiredPermission)) redirect('/forbidden');
+  // Management-surface admission evaluates the management-provenance permission set only.
+  // The union set (context.permissions) includes contractor-role grants; a dual-role user
+  // (any management role + contractor portal mapping) would otherwise transmute contractor
+  // self-record visibility (e.g. settlement.read granted to the contractor role) into
+  // admission to the org-wide management money plane. Contractor-role permissions are
+  // never authority on management surfaces.
+  if (requiredPermission && !hasPermission(context.managementPermissions, requiredPermission)) redirect('/forbidden');
   return { session, ...context, organizationId: context.organizationId as string };
 }
 

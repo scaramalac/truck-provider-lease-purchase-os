@@ -1,25 +1,65 @@
-# SWARM BOT early warnings — current (2026-12-27T13:21:01.569Z)
+# SWARM BOT early warnings — current (2026-12-28T12:51:02.399Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **50**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | gino | idle | 22m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-27T12:58:38.000Z |
-| warning | local-security-reviewer | idle | 21m | necessary-chord | — | 2026-12-27T12:59:41.000Z |
-| critical | noe | dead | 9d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-27T13:00:25.000Z |
-| warning | security-reviewer | idle | 21m | cloud/evidence-only | Security review/verdict relay | 2026-12-27T12:59:21.000Z |
+| warning | cto | idle | 1h 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T11:25:18.000Z |
+| warning | local-security-reviewer | idle | 21m | necessary-chord | — | 2026-12-28T12:29:50.000Z |
+| critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
+| critical | oc-fleet | dead | 6h 34m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-28T12:28:12.000Z |
+| critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T12:29:32.000Z |
 
 ## Freeze-window warnings
-- **critical** 54edf54 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #197 from scaramalac/devin/r12-pe4-enforcement-errors
-- **critical** 58e06db landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
-- **critical** ebd63b2 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: anomaly-register health scan — CI-layer fail-loud pin (scan errors / oversize / corrupt register fail validate), positive-control self-verifying, mutation-verified 5/5
-- **critical** 4f3a579 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** ce14f64 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** 306e18f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** 2fd28dc landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #191 from scaramalac/software-factory/floor-semantics-doc-closure
-- **critical** b120df6 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** dd62a0c landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** e9f9216 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
-- **critical** fdba439 landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
+- **critical** acffb3a landed on a frozen product surface after HARD FREEZE with no exemption channel: 0286 ceremony predicate composition (angel negative-axis atom adjudicated): restore 0261 positive enumeration fail-closed-on-future-roles AND keep 0285 organization scope binding — the two strengthen independent axes; future-default now fail-closed on both; OTP/independence/atomicity byte-identical; applied clean against scratch chain, composed predicate byte-verified in live function. Diagnostic honesty: amendment-4 unreachable-since-0255 claim was byte-incomplete (0261 had already repaired the literal predicate); validate e2e mechanism more consistent with fixture-plane tripwire interaction
+- **critical** 60df8f5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
+- **critical** a6d4201 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
+- **critical** 8240893 landed on a frozen product surface after HARD FREEZE with no exemption channel: assemblies metric-card falsification repair (metric-plane census singular instance): card now shows true universe count with capped-table disclosure — reference shape per performance filtered-metric disclosure; falsification topologies census-complete ALL planes
+- **critical** 0d16488 landed on a frozen product surface after HARD FREEZE with no exemption channel: not_applicable bypass repair (arsen CRITICAL): exemption now requires documented legal-characterization evidence at application plane — self-declared exemption voiding the nine-principal consent lattice dead; keyed refusal + refusal-map registration + option-label disclosure; data-plane constraint migration registered as follow-up structural control
+- **critical** 09a38ff landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
+- **critical** 5818f96 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
+- **critical** 1767983 landed on a frozen product surface after HARD FREEZE with no exemption channel: ancillary interface repair (atlas enforcement-exceeds-interface genus): verification lifecycle now executable for reconciliation artifacts — target-evidence validation + UI lifecycle list widened to include external_reconciliation rows alongside custodial consent evidence; per security binding constraint the select does NOT pre-filter chain-independence — backend enforcement validates every transition and refuses invalid lineage loudly, flash transport teaches; previously zero application paths existed to advance a reconciliation artifact's own prepared/reviewed/approved chain, making the entire ancillary money path unexecutable at any population
+- **critical** 0cf0541 landed on a frozen product surface after HARD FREEZE with no exemption channel: vestigial-election copy repair per atlas adjudication: portal disclosure now states activation is never automatic — requires the independent verification chain with operative election recorded citing verified intent; charges impossible before chain completion
+- **critical** a019013 landed on a frozen product surface after HARD FREEZE with no exemption channel: transport-primary: repair enforcement_flashes migration chain blocking incompleteness + escalation
+- **critical** 4e6225f landed on a frozen product surface after HARD FREEZE with no exemption channel: LP16 refinement: correction idempotency-conflict throws converted to keyed refusal redirects — rollback-then-redirect propagates through withDbContext rethrow; absorb-disclosure already correct at primitive (duplicate returns existing object id); three banner keys added
+- **critical** db53027 landed on a frozen product surface after HARD FREEZE with no exemption channel: D1 adjudication: flash-insert failure degrades to keyed fault-independent literal, never bare redirect — silence is not success; enforcement-notice-unavailable key rendered on all six flash-consuming surfaces; key asserts nothing about success/state so fabrication launders nothing
+- **critical** 1d9ee2d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** 9701e72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Immutability trigger: program_options rows referenced by executed contract_instances refuse update/delete at the data plane
+- **critical** f8a4929 landed on a frozen product surface after HARD FREEZE with no exemption channel: Flash wave-1: server-verified enforcement-flash transport (migration 0268, security-definer write path, settlements consumer) + block-scoping defect repairs across tonight's conversion wave
+- **critical** 2874b5b landed on a frozen product surface after HARD FREEZE with no exemption channel: Equipment plane echo conversion: history-event affirmation verifies org-scoped object existence
+- **critical** c17b2be landed on a frozen product surface after HARD FREEZE with no exemption channel: Integrations plane conversion: batch success echoes verify org-scoped batch existence, configured verifies connection row, csv/config error echoes keyed closed-map (raw csvError interpolation dead)
+- **critical** d6f5035 landed on a frozen product surface after HARD FREEZE with no exemption channel: Delete legal-workflows raw error interpolation: zero legitimate producers, pure injection texture (closure via removal)
+- **critical** ad30d1f landed on a frozen product surface after HARD FREEZE with no exemption channel: Decisions plane conversion: updated echo verifies object existence, error echo closed-map keyed
+- **critical** 3abd0c3 landed on a frozen product surface after HARD FREEZE with no exemption channel: Equipment-financing plane event-identity conversion: 4 affirmations verify org-scoped object existence, catch-all fabrication dead (contractor-equity plane)
+- **critical** d88f4a4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Performance portal dispute echo conversion: contractor-scoped object verification
+- **critical** fd0e0fd landed on a frozen product surface after HARD FREEZE with no exemption channel: Portal plane event-identity conversion: dispute+election banners verify contractor-scoped object existence, absorb redirects with existing election id, ancillary_error closed-map (LP26 scope, direct implementation)
+- **critical** 79c428d landed on a frozen product surface after HARD FREEZE with no exemption channel: Ancillary param-plane conversion: catch-all success fabrication dead, error echo replaced with closed-map keyed refusals (success keys render silent pending event-identity wave)
+- **critical** 6dce77d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** e08e4b7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Guard approvalRef uuid-shape before query (22P02 differential closure)
+- **critical** f284e72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Kill matrix_error raw interpolation: keyed literal producer + closed-map consumer rendering
+- **critical** 82bf367 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(performance): restore em-dash mojibake in oc-lp25 worker output
+- **critical** f7800a6 landed on a frozen product surface after HARD FREEZE with no exemption channel: totalCount propagation batch H: settlement-detail/performance/portal evidentiary-depth silent-cap closures
+- **critical** 0667efa landed on a frozen product surface after HARD FREEZE with no exemption channel: totalCount propagation: equipment-financing plane contractor-equity-bearing silent-cap closures
+- **critical** 5f2ac92 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
+- **critical** 7626967 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(compliance): uuid-shape guards before verification queries — malformed ids render silent not 500 (security minor)
+- **critical** 5cd7f38 landed on a frozen product surface after HARD FREEZE with no exemption channel: Compliance plane: multi-vector error keyed-maps + governance/workflow/supplemental event-identity conversions
+- **critical** a27fd5e landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(prepare): restore em-dash mojibake in oc-lp20 worker output
+- **critical** 511d8c0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Direct echo kills: operating-kpis + lease-agreements/prepare keyed-maps and event-identity conversions
+- **critical** 56aec27 landed on a frozen product surface after HARD FREEZE with no exemption channel: totalCount propagation batch D: finance-plane completeness-assertion truthfulness (ancillary/finance)
+- **critical** 8b0e794 landed on a frozen product surface after HARD FREEZE with no exemption channel: Escrow affirmations event-identity conversion: 7 presence-keyed ceremonies verify-then-render + catch-all deletion (F4 co-death)
+- **critical** 9c7921a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
+- **critical** 7dec342 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** fcd843b landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(launch-gates): restore redirect template literal and strip BOM in oc-lp9 worker output
+- **critical** 304860d landed on a frozen product surface after HARD FREEZE with no exemption channel: Event-identity echo: launch-gate approval verify-then-render reference conversion (compliance spec)
+- **critical** 95e56da landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(contractors): repair oc-lp12 corrupted JSX table opening, duplicated row fragment, and em-dash mojibake
+- **critical** 0b95040 landed on a frozen product surface after HARD FREEZE with no exemption channel: totalCount propagation batch B: contractors/legal-documents subset-universe truthfulness
+- **critical** f3a9716 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(equipment): restore SQL template literal backticks stripped in oc-lp11 worker output
+- **critical** 7b2e027 landed on a frozen product surface after HARD FREEZE with no exemption channel: Equipment composition truthfulness: metrics and table counts from universe queries not capped subset (PAT-555)
+- **critical** 3b2958a landed on a frozen product surface after HARD FREEZE with no exemption channel: totalCount propagation batch A: escrow/settlements/decisions subset-universe truthfulness
+- **critical** d0e1ed3 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
+- **critical** b34c225 landed on a frozen product surface after HARD FREEZE with no exemption channel: InteractiveTable totalCount subset-semantics + disputes reference consumer (G1/G2 spec)
+- **critical** feb5702 landed on a frozen product surface after HARD FREEZE with no exemption channel: Constrain settlement error banners to keyed map; remove param-derived MFA affirmation (PAT-560 injection genus)
+- **critical** 9ab253b landed on a frozen product surface after HARD FREEZE with no exemption channel: Remove param-echo fabrication machinery from lease-agreements page (CTO adjudicated removal, PAT-554)
+- **critical** ffbd53f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon

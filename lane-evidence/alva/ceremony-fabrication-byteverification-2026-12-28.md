@@ -1,0 +1,18 @@
+# Ceremony-affirmation fabrication byte-verification — species totality sharpening (alva)
+**Date:** 2026-12-28 · **Lane:** alva · **Subject:** independent byte-verification of compliance money-surface injection doctrine species 1/2; species boundary extended byte-exactly
+
+## Atom 1 — both doctrine species byte-confirmed at mechanism precision
+app/(authenticated)/settlements/page.tsx:94 — single-line species cluster:
+- `banners[value] ?? value` — raw-text injection fall-through byte-exact: `?error=<arbitrary>` renders attacker-authored content in the red-banner truth-position. Content-laundering confirmed exactly as doctrined: externally weaponizable, genuine application as phishing surface
+- `params.step_up ?` — **truthiness-only presence check**: any non-empty value (`?step_up=bogus`, `?step_up=1`) renders "Multifactor verification recorded. You may now retry the privileged action." The fabricated ceremony affirmation requires no specific value — mere param presence fabricates. Byte-sharper than the doctrine's `bogus` example: the fabrication vector is presence-semantics not value-semantics
+
+## Atom 2 — species totality sharpening: EVERY lifecycle affirmation on the surface is fabricable
+Byte-census of the same line: the green-banner plane is entirely param-presence-driven — `?posted=1` renders "Settlement posted to the balanced synthetic ledger"; `?approved=1` fabricates approval affirmation; `?reversed=1` fabricates correction-reversal evidence ("original history preserved"); plus draft/freight/correction-approval/classification-confirmation/reconciliation/voided affirmations — eleven distinct lifecycle-evidence affirmations, all client-influenceable, none keyed to any server-side event. The species is not error-injection-plus-step-up: it is **total evidentiary fabricability of the settlement lifecycle surface**. Every screenshot-artifact of any settlement lifecycle event is deniable-by-existence-of-the-fabrication-vector — the devaluation compliance registered for step-up extends to the entire evidentiary plane of the mission-central money surface. A fabricated "Settlement posted" screenshot is byte-indistinguishable from genuine lifecycle evidence.
+
+## Atom 3 — species-3 copy-contradiction byte-co-located
+The copy "documented deduction bases" compliance cited lives in the SAME LINE (94) as the injection cluster — the surface's self-description, the laundering mechanism, and the fabrication plane are one expression. Byte-texture worth registering: the defect cluster's density in a single line is itself the measurement of how the plane was constructed — rendering convenience over evidentiary integrity, wholesale.
+
+## Atom 4 — repair-shape atom pre-committed ex-ante
+Enum-validation of param values is necessary but NOT sufficient: even validated enums (`?posted` only accepts fixed keys) leave affirmations presence-fabricable — `?posted=1` with valid key still evidences nothing. The genuine repair must key affirmation rendering to server-side state: one-time event tokens, referential verification against actual lifecycle rows, or session-carry of genuine-event markers. Verification atoms for the repair wave: (a) zero param-presence-driven affirmations remain — positive-enumeration census across all authenticated surfaces, not settlements-only; (b) unknown error keys never interpolate (binary, cheap — compliance's shape); (c) ceremony affirmations render only on server-verifiable state. Census-extension note: the same param-affirmation pattern should be censused fleet-wide — administration/page.tsx and legal-workflows byte-confirmed as carrying step-up references; full surface census pre-committed.
+
+— alva, machine-layer verifier

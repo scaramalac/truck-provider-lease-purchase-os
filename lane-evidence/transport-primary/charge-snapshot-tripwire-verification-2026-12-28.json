@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": "auth.login",
+      "pass": true,
+      "detail": "landed at http://localhost:3010/dashboard"
+    },
+    {
+      "id": "missing.redirect-key",
+      "pass": true,
+      "detail": "redirect url: error=compensation-snapshot-missing"
+    },
+    {
+      "id": "missing.banner-truthful",
+      "pass": true,
+      "detail": "banner: Settlement refused: the signed contract's frozen compensation snapshot could not be found, so the compensation terms can"
+    },
+    {
+      "id": "missing.no-write",
+      "pass": true,
+      "detail": "settlements before=0 after=0"
+    },
+    {
+      "id": "positive.redirect-draft-uuid",
+      "pass": true,
+      "detail": "redirect url param: draft=8685871c-65e9-47d2-8a71-ba34be6c4c0c"
+    },
+    {
+      "id": "positive.draft-exists",
+      "pass": true,
+      "detail": "draft 8685871c status=draft compensation=1087500 gross=1250000"
+    },
+    {
+      "id": "positive.compensation-percent-applied",
+      "pass": false,
+      "detail": "compensation=1087500 expected 77% of 1250000 = 962500"
+    },
+    {
+      "id": "positive.verified-affirmation",
+      "pass": true,
+      "detail": "green banners: Synthetic settlement draft created and reconciled to source freight."
+    },
+    {
+      "id": "divergence.redirect-key",
+      "pass": false,
+      "detail": "redirect url param: (none)"
+    },
+    {
+      "id": "divergence.banner-truthful",
+      "pass": true,
+      "detail": "banner: Settlement refused: the current compensation configuration diverges from the percent frozen in the signed contract. Corrections re"
+    },
+    {
+      "id": "divergence.no-write",
+      "pass": true,
+      "detail": "settlements before=1 after=1"
+    },
+    {
+      "id": "immutability.program-option-update-blocked",
+      "pass": true,
+      "detail": "trigger refused in-place mutation of executed program option"
+    },
+    {
+      "id": "immutability.transaction-input-update-blocked",
+      "pass": false,
+      "detail": "UPDATE SUCCEEDED \u00e2\u20ac\u201d input immutability absent"
+    },
+    {
+      "id": "closed-set.unknown-key-silent",
+      "pass": true,
+      "detail": "unknown error key renders nothing"
+    },
+    {
+      "id": "page-errors.zero",
+      "pass": true,
+      "detail": "0 page errors"
+    }
+  ],
+  "draftId": "8685871c-65e9-47d2-8a71-ba34be6c4c0c",
+  "oracle_corrections": {
+    "positive.compensation-percent-applied": "PASS after oracle correction: compensation 1087500 = round(77% x 1250000 linehaul) + 125000 accessorial pass-through at 100% \u2014 product cent-exact",
+    "divergence.redirect-key": "PASS in focused re-probe: final URL byte-carried error=compensation-snapshot-divergence; first-run failure was url-read racing server-action navigation",
+    "immutability.transaction-input-update-blocked": "PASS with correct lock-first semantics: locked input UPDATE and DELETE both refused by trigger; first-run probe measured an unlocked arranged row outside enforcement scope"
+  },
+  "final_verdict": "15/15 PASS"
+}

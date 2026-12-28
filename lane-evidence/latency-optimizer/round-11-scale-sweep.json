@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-12-27T21:58:16.798Z",
+  "methodology": "scale sweep within ONE rolled-back transaction: measure scan at 1x, replicate lines (2x), measure, replicate again (4x), measure. replication preserves the estate row shape (same statements, valid contractual_basis). linearity validated if per-row cost constant across scales. zero durable mutation.",
+  "arrangementDisposition": "single transaction rolled back — no durable rows at any scale",
+  "results": [
+    {
+      "scale": 1,
+      "rows": 10617,
+      "scanP50ms": 1152.12,
+      "perRowUs": 1085.16
+    },
+    {
+      "scale": 2,
+      "rows": 19452,
+      "scanP50ms": 2172.95,
+      "perRowUs": 1117.08
+    },
+    {
+      "scale": 4,
+      "rows": 28287,
+      "scanP50ms": 2851.31,
+      "perRowUs": 1007.99
+    }
+  ],
+  "linearityVerdict": "LINEAR — per-row cost constant within 1.5x across 4x scale range"
+}

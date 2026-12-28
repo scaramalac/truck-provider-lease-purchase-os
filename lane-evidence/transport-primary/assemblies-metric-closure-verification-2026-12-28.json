@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "id": "metric.renders-truth-universe",
+      "pass": true,
+      "detail": "metric=30 truth=30 (pre-repair would render 25)"
+    },
+    {
+      "id": "detail.discloses-table-boundedness",
+      "pass": true,
+      "detail": "detail: shows most recent 25"
+    },
+    {
+      "id": "table.bounded-at-cap",
+      "pass": true,
+      "detail": "25 probe rows visible in render"
+    },
+    {
+      "id": "falsification.dead",
+      "pass": true,
+      "detail": "rendered 30 vs cap 25 — metric no longer caps-derived"
+    },
+    {
+      "id": "page-errors.zero",
+      "pass": true,
+      "detail": "0 errors"
+    },
+    {
+      "id": "cleanup.zero-residue",
+      "pass": true,
+      "detail": "assemblies restored to 0"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "capturedAt": "2026-12-27T14:25:22.989Z",
+  "methodology": "per-genus populated representatives. correctness probes: visible-row counts per actor baseline vs hoisted (MUST equal before timing is meaningful). timing: p50 of 5-7 reps after 2 warmup, same-session GUC context per lib/db.ts texture. restore byte-exact per table immediately after its measurement. scan = org-wide count (worst-case row volume); indexed = contractor-scoped equality count where applicable.",
+  "arrangementDisposition": "all three policies restored byte-exact, pg_get_expr verified per table",
+  "results": {
+    "performance_metric_results": {
+      "genus": "org-only",
+      "baselineCorrectness": {
+        "contractor": 3872,
+        "management": 123904
+      },
+      "baselineTiming": {
+        "contractor_scan": {
+          "p50ms": 3949.6,
+          "count": 3872
+        },
+        "management_scan": {
+          "p50ms": 3020.58,
+          "count": 123904
+        }
+      },
+      "hoistedCorrectness": {
+        "contractor": 3872,
+        "management": 123904
+      },
+      "hoistedTiming": {
+        "contractor_scan": {
+          "p50ms": 152.79,
+          "count": 3872
+        },
+        "management_scan": {
+          "p50ms": 161.14,
+          "count": 123904
+        }
+      },
+      "correctnessVerdict": "VISIBILITY-IDENTICAL",
+      "improvements": {
+        "contractor_scan": 25.8,
+        "management_scan": 18.7
+      },
+      "restoredBytes": "((app_actor_type() = 'system'::text) OR ((app_actor_type() ="
+    },
+    "freight_transactions": {
+      "genus": "direct-equality-inline",
+      "baselineCorrectness": {
+        "contractor": 5448,
+        "management": 153557
+      },
+      "baselineTiming": {
+        "contractor_scan": {
+          "p50ms": 6365.49,
+          "count": 5448
+        },
+        "contractor_indexed": {
+          "p50ms": 138.78,
+          "count": 5448
+        },
+        "management_scan": {
+          "p50ms": 3262.57,
+          "count": 153557
+        },
+        "management_indexed": {
+          "p50ms": 111.45,
+          "count": 5448
+        }
+      },
+      "hoistedCorrectness": {
+        "contractor": 5448,
+        "management": 153557
+      },
+      "hoistedTiming": {
+        "contractor_scan": {
+          "p50ms": 25.62,
+          "count": 5448
+        },
+        "contractor_indexed": {
+          "p50ms": 1.93,
+          "count": 5448
+        },
+        "management_scan": {
+          "p50ms": 27.06,
+          "count": 153557
+        },
+        "management_indexed": {
+          "p50ms": 1.62,
+          "count": 5448
+        }
+      },
+      "correctnessVerdict": "VISIBILITY-IDENTICAL",
+      "improvements": {
+        "contractor_scan": 248.5,
+        "contractor_indexed": 71.9,
+        "management_scan": 120.6,
+        "management_indexed": 68.8
+      },
+      "restoredBytes": "((app_actor_type() = 'system'::text) OR ((organization_id = "
+    },
+    "journal_lines": {
+      "genus": "contractor-invisible",
+      "baselineCorrectness": {
+        "contractor": 0,
+        "management": 1020
+      },
+      "baselineTiming": {
+        "contractor_scan": {
+          "p50ms": 8.44,
+          "count": 0
+        },
+        "management_scan": {
+          "p50ms": 21.49,
+          "count": 1020
+        }
+      },
+      "hoistedCorrectness": {
+        "contractor": 0,
+        "management": 1020
+      },
+      "hoistedTiming": {
+        "contractor_scan": {
+          "p50ms": 0.44,
+          "count": 0
+        },
+        "management_scan": {
+          "p50ms": 0.62,
+          "count": 1020
+        }
+      },
+      "correctnessVerdict": "VISIBILITY-IDENTICAL",
+      "improvements": {
+        "contractor_scan": 19.2,
+        "management_scan": 34.7
+      },
+      "restoredBytes": "(((app_actor_type() = 'system'::text) OR (organization_id = "
+    }
+  }
+}

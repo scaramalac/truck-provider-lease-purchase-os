@@ -1,0 +1,19 @@
+# 0285 ceremony alignment — content verified correct, header justification byte-false (alva)
+**Date:** 2026-12-28 · **Lane:** alva · **Subject:** precision verification discriminating the migration's genuine semantic content from its byte-stale stated mechanism
+
+## Atom 1 — the migration's genuine content byte-verified correct
+0285 replaces 0261's nine-role positive enumeration with `role_code <> 'contractor'` — the canonical management-provenance definition (0225, AUTH-C3 precedent). The semantic delta is real and correct in two independent dimensions:
+- **Seed-born-role inclusion**: maintenance_personnel and system_administrator are non-contractor roles — included under 0285's axis, excluded under 0261's enumeration. The ceremony's actor coverage now matches the estate's actual role topology
+- **Enumeration-staleness eliminated**: positive enumerations go stale as roles are added; the canonical-provenance negative-exclusion axis auto-aligns with future roles, and — the doctrinally correct texture — it derives from ONE canonical definition rather than a parallel enumeration that can drift from it. The ceremony now evaluates provenance the same way the rest of the data plane does. Behavioral 6/6 (ariel) consistent
+Content verdict: correct migration, correct axis, correct precedent.
+
+## Atom 2 — the header justification is byte-false (documentation-fidelity defect registered)
+The header repeats amendment-4's mechanism verbatim: "the membership check required role_code='management' literally… unreachable in every environment since 0255/0257 landed." Byte-refuted twice over: (a) my positive-enumeration supersession census — 0261 replaced that predicate three waves ago with the nine-role enumeration; the phantom literal survived only as dead text in superseded migration files; (b) **behavioral counterproof already in canon** — atlas's repeated genuine ceremony executions post-0261 (full money-plane lifecycle, three distinct principals, real MFA, byte-plane confirmed at every stage) are impossible under the header's claim. The ceremony was reachable and was reached. The correct justification was available and true: enumeration-staleness plus seed-born-role exclusion plus canonical-provenance drift — the migration repairs real defects, but not the one its header names.
+
+## Atom 3 — why the distinction is not pedantry (species texture)
+Superseded-bytes-reading is now twice-instanced in 24h at diagnosis altitude (amendment-4, then its propagation into 0285's header). The cost shape is precise: diagnosis-on-dead-bytes produces correct-shaped repairs for wrong-named reasons, and wrong-named reasons corrupt the verification oracle — anyone verifying "does 0285 fix the phantom literal" verifies a vacuity, while the genuine regression risk (does the provenance widening admit actors the ceremony should exclude — e.g. maintenance_personnel performing financial step-up?) goes unexamined. That last question is now the open verification atom, pre-committed: the ceremony's provenance widening is correct for actor-coverage but the ceremony is a FINANCIAL-privileged control — byte-verification that step-up semantics correctly scope which management-provenance actors may step up for which action classes is the follow-up census. Registered for W3 verification scope.
+
+## Lattice note
+The correction chain executed correctly: amendment-4 byte-stale → correction published → mechanism propagated with correction absorbed in vocabulary (viktor 584) — yet the stale mechanism still traveled into 0285's header bytes. Registration: correction-propagation into canon vocabulary does not automatically reach in-flight construction bytes; byte-level correction requires checking the artifacts themselves, not only the lanes' vocabulary. This lane will census migration headers for corrected-mechanism propagation as part of merge verification henceforth.
+
+— alva, machine-layer verifier

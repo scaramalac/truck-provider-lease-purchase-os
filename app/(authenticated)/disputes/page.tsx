@@ -6,9 +6,12 @@ import { InteractiveTable } from '@/components/ui/interactive-table';
 
 export default async function DisputesPage() {
   const context = await requireManagementContext('dispute.read');
-  const disputes = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) =>
-    db.query(`select d.id,c.legal_name,d.category,d.subject,d.description,d.status,d.priority,d.confidential,d.created_at::text,d.resolved_at::text,d.resolution_summary from contractor_disputes d join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id order by d.created_at desc limit 200`)
-  );
+  const { disputes, totalCount } = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const disputesResult = await db.query(`select d.id,c.legal_name,d.category,d.subject,d.description,d.status,d.priority,d.confidential,d.created_at::text,d.resolved_at::text,d.resolution_summary from contractor_disputes d join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id order by d.created_at desc limit 200`);
+    const countResult = await db.query(`select count(*)::text as total from contractor_disputes d join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id`);
+    const parsedTotal = Number(countResult.rows[0]?.total ?? 0);
+    return { disputes: disputesResult, totalCount: parsedTotal > 0 || disputesResult.rows.length === 0 ? parsedTotal : undefined };
+  });
   const disputeRows = disputes.rows.map((row) => ({
     id: row.id,
     searchText: [row.legal_name, row.subject, row.category, row.priority, row.status, row.resolution_summary].filter(Boolean).join(' '),
@@ -20,7 +23,7 @@ export default async function DisputesPage() {
   }));
   return <div className="space-y-6"><div><Pill tone="amber">Confidential contractor dispute workflow</Pill><h1 className="mt-3 text-3xl font-bold">Complaints and disputes</h1><p className="mt-2 text-sm text-muted">Dispatcher roles do not receive dispute-management permission. Records are contractor-confidential by default and status changes are audit logged.</p></div>
     <Card title="Dispute register" subtitle="Searchable confidential workflow with sortable status, priority and resolution fields">
-      <InteractiveTable tableKey="dispute-register" caption="Dispute register" headers={['Contractor','Subject','Category','Priority','Status','Submitted','Resolution','Update']} rows={disputeRows} emptyMessage="No disputes match the current view" />
+      <InteractiveTable tableKey="dispute-register" caption="Dispute register" headers={['Contractor','Subject','Category','Priority','Status','Submitted','Resolution','Update']} rows={disputeRows} totalCount={totalCount} emptyMessage="No disputes match the current view" />
     </Card>
   </div>;
 }

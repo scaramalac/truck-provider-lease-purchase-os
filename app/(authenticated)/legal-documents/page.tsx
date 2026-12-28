@@ -24,10 +24,12 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
     );
     const categories = await db.query(`select distinct category from legal_document_templates where organization_id=$1 order by category`, [context.organizationId]);
     const uploaded = await db.query(`select id,original_filename,classification,content_type,size_bytes,sha256,immutable_executed,legal_hold,malware_scan_status,quarantined_at,scan_evidence_reference,contractor_visible,contractor_shared_purpose,created_at from document_objects order by created_at desc limit 25`);
+    const uploadedCount = await db.query(`select count(*)::text as total from document_objects`);
     const contractors = await db.query(`select id,legal_name from contractors order by legal_name limit 100`);
     const decisionStats = await db.query(`select status,count(*)::text count from management_decisions where organization_id=$1 group by status order by status`, [context.organizationId]);
     const libraryStats = await db.query(`select (select count(*)::text from legal_document_templates where organization_id=$1) templates,(select count(*)::text from legal_document_versions where organization_id=$1) versions,(select count(*)::text from legal_document_dependencies where organization_id=$1) dependencies,(select count(*)::text from management_decisions where organization_id=$1 and execution_blocking=true and status not in ('resolved','not_applicable')) execution_blockers`, [context.organizationId]);
-    return { templates, categories, uploaded, contractors, decisionStats, libraryStats };
+    const uploadedTotal = Number(uploadedCount.rows[0]?.total ?? 0);
+    return { templates, categories, uploaded, uploadedTotalCount: uploadedTotal > 0 || uploaded.rows.length === 0 ? uploadedTotal : undefined, contractors, decisionStats, libraryStats };
   });
   const libraryRows = data.templates.rows.map((row) => ({ ...row, has_redline: redlineSlugs.has(row.slug) }));
   return <div className="space-y-6">
@@ -48,7 +50,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
     </div>
     <LegalDocumentLibrary rows={libraryRows} categories={data.categories.rows.map((row) => row.category)} canDownload={context.permissions.has('documents.download')} initialSearch={params.q ?? ''} initialCategory={params.category ?? 'all'} initialClassification={params.classification ?? 'all'} initialSort={params.sort ?? 'identifier'} />
     <Card title="Upload transaction-specific document"><DocumentUploadForm contractors={data.contractors.rows} /></Card>
-    <Card title="Uploaded private document inventory"><DataTable headers={['Filename', 'Classification', 'Type', 'Bytes', 'SHA-256', 'Protection', 'Scan/quarantine', 'Download']} rows={data.uploaded.rows.length ? data.uploaded.rows.map((row) => [
+    <Card title="Uploaded private document inventory"><DataTable totalCount={data.uploadedTotalCount} headers={['Filename', 'Classification', 'Type', 'Bytes', 'SHA-256', 'Protection', 'Scan/quarantine', 'Download']} rows={data.uploaded.rows.length ? data.uploaded.rows.map((row) => [
       row.original_filename,
       row.classification,
       row.content_type,

@@ -1,0 +1,8 @@
+BEGIN
+1109cf31-7e46-41ae-bf6d-47f942201c62
+
+
+Aggregate  (cost=206053.45..206053.46 rows=1 width=8)
+  ->  Seq Scan on performance_metric_results  (cost=0.00..206050.36 rows=1236 width=0)
+        Filter: ((organization_id = '1109cf31-7e46-41ae-bf6d-47f942201c62'::uuid) AND ((app_actor_type() = 'system'::text) OR ((app_actor_type() = 'management'::text) AND (organization_id = app_current_organization_id())) OR ((app_actor_type() = 'contractor'::text) AND (organization_id = app_current_organization_id()) AND (contractor_id = app_current_contractor_id()))))
+ROLLBACK

@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-12-28T06:06:06.576Z",
+  "syntheticOnly": true,
+  "databaseHost": "local PostgreSQL",
+  "organization": "Truck Provider LLC",
+  "iterations": 20,
+  "concurrency": 4,
+  "plannerStatisticsRefreshed": true,
+  "thresholds": {
+    "serialP95Ms": 1000,
+    "concurrentP95Ms": 2000
+  },
+  "scale": {
+    "contractors": 35,
+    "settlement_statements": 338,
+    "journal_lines": 1020,
+    "escrow_transactions": 3,
+    "purchase_schedule_installments": 78,
+    "audit_events": 0,
+    "kpi_snapshots": 0,
+    "contractor_service_elections": 0
+  },
+  "scope": "database query smoke performance using lifecycle-scale synthetic data with per-query concurrent connection probes; not production load certification",
+  "results": [
+    {
+      "name": "dashboard synthetic master counts",
+      "rows": 1,
+      "iterations": 20,
+      "minMs": 40.51,
+      "p50Ms": 60.56,
+      "p95Ms": 96.03,
+      "maxMs": 100.25,
+      "concurrent": {
+        "iterations": 20,
+        "minMs": 36.36,
+        "p50Ms": 111.97,
+        "p95Ms": 283.14,
+        "maxMs": 297.78,
+        "concurrency": 4,
+        "iterationsPerWorker": 5,
+        "rows": 1
+      }
+    },
+    {
+      "name": "settlement index list",
+      "rows": 50,
+      "iterations": 20,
+      "minMs": 32.82,
+      "p50Ms": 53.56,
+      "p95Ms": 80.82,
+      "maxMs": 98.87,
+      "concurrent": {
+        "iterations": 20,
+        "minMs": 34.9,
+        "p50Ms": 68.02,
+        "p95Ms": 161.19,
+        "maxMs": 183.48,
+        "concurrency": 4,
+        "iterationsPerWorker": 5,
+        "rows": 50
+      }
+    },
+    {
+      "name": "journal balance aggregation",
+      "rows": 7,
+      "iterations": 20,
+      "minMs": 169.24,
+      "p50Ms": 214.98,
+      "p95Ms": 300.16,
+      "maxMs": 315.86,
+      "concurrent": {
+        "iterations": 20,
+        "minMs": 155.91,
+        "p50Ms": 262.52,
+        "p95Ms": 522.91,
+        "maxMs": 657.4,
+        "concurrency": 4,
+        "iterationsPerWorker": 5,
+        "rows": 7
+      }
+    },
+    {
+      "name": "escrow reserve balances",
+      "rows": 1,
+      "iterations": 20,
+      "minMs": 4.87,
+      "p50Ms": 9.97,
+      "p95Ms": 17.41,
+      "maxMs": 18.09,
+      "concurrent": {
+        "iterations": 20,
+        "minMs": 4.33,
+        "p50Ms": 10.34,
+        "p95Ms": 107.31,
+        "maxMs": 110.95,
+        "concurrency": 4,
+        "iterationsPerWorker": 5,
+        "rows": 1
+      }
+    },
+    {
+      "name": "ownership installment portfolio",
+      "rows": 1,
+      "iterations": 20,
+      "minMs": 21.54,
+      "p50Ms": 43.94,
+      "p95Ms": 78.35,
+      "maxMs": 85.41,
+      "concurrent": {
+        "iterations": 20,
+        "minMs": 25.48,
+        "p50Ms": 56.39,
+        "p95Ms": 126.97,
+        "maxMs": 139.34,
+        "concurrency": 4,
+        "iterationsPerWorker": 5,
+        "rows": 1
+      }
+    },
+    {
+      "name": "audit search recent events",
+      "rows": 0,
+      "iterations": 20,
+      "minMs": 2.21,
+      "p50Ms": 2.38,
+      "p95Ms": 2.78,
+      "maxMs": 6.18,
+      "concurrent": {
+        "iterations": 20,
+        "minMs": 2.05,
+        "p50Ms": 2.35,
+        "p95Ms": 82.48,
+        "maxMs": 89.81,
+        "concurrency": 4,
+        "iterationsPerWorker": 5,
+        "rows": 0
+      }
+    },
+    {
+      "name": "kpi snapshot retrieval",
+      "rows": 0,
+      "iterations": 20,
+      "minMs": 2.45,
+      "p50Ms": 3.39,
+      "p95Ms": 13.51,
+      "maxMs": 36.83,
+      "concurrent": {
+        "iterations": 20,
+        "minMs": 2.27,
+        "p50Ms": 3.26,
+        "p95Ms": 66.1,
+        "maxMs": 86.87,
+        "concurrency": 4,
+        "iterationsPerWorker": 5,
+        "rows": 0
+      }
+    },
+    {
+      "name": "ancillary service profitability",
+      "rows": 0,
+      "iterations": 20,
+      "minMs": 3.52,
+      "p50Ms": 3.93,
+      "p95Ms": 17.29,
+      "maxMs": 95.19,
+      "concurrent": {
+        "iterations": 20,
+        "minMs": 3.32,
+        "p50Ms": 7.88,
+        "p95Ms": 128.66,
+        "maxMs": 146.38,
+        "concurrency": 4,
+        "iterationsPerWorker": 5,
+        "rows": 0
+      }
+    }
+  ]
+}

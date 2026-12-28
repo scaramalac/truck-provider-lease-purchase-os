@@ -1,0 +1,107 @@
+{
+  "checks": [
+    {
+      "id": "header.identity-truthful",
+      "pass": true,
+      "detail": "legal name rendered"
+    },
+    {
+      "id": "metric.latest-net-exact",
+      "pass": true,
+      "detail": "net $10,413.98 rendered"
+    },
+    {
+      "id": "metric.principal-paid-exact",
+      "pass": true,
+      "detail": "principal paid $641.02"
+    },
+    {
+      "id": "metric.progress-exact",
+      "pass": true,
+      "detail": "progress 1%"
+    },
+    {
+      "id": "metric.not-vested-equity-honest",
+      "pass": true,
+      "detail": "truth-in-leasing disclosure present"
+    },
+    {
+      "id": "metric.escrow-principal-exact",
+      "pass": true,
+      "detail": "escrow principal $10,000.00"
+    },
+    {
+      "id": "financial.settlement-row-cent-exact",
+      "pass": true,
+      "detail": "gross=$12,500.00 comp=$10,875.00 ded=$461.02 net=$10,413.98"
+    },
+    {
+      "id": "financial.no-fabrication-subtitle",
+      "pass": true,
+      "detail": "meta-honest subtitle present"
+    },
+    {
+      "id": "financial.escrow-balance-exact",
+      "pass": true,
+      "detail": "account principal $10,000.00 interest $0.00"
+    },
+    {
+      "id": "financial.escrow-txns-exact",
+      "pass": true,
+      "detail": "3 escrow txns amounts verified"
+    },
+    {
+      "id": "ownership.progress-composition-exact",
+      "pass": true,
+      "detail": "1% of $50,000.00"
+    },
+    {
+      "id": "ownership.progress-honesty",
+      "pass": true,
+      "detail": "payment-progress-not-equity disclosure"
+    },
+    {
+      "id": "ownership.payment-rows-exact",
+      "pass": true,
+      "detail": "1 payment rows amounts verified"
+    },
+    {
+      "id": "probe.bogus-tab-no-fabrication",
+      "pass": true,
+      "detail": "bogus tab renders no section content, no echo"
+    },
+    {
+      "id": "probe.nonexistent-404",
+      "pass": true,
+      "detail": "nonexistent id renders 404 content"
+    },
+    {
+      "id": "access.unauthenticated-gated",
+      "pass": true,
+      "detail": "anon landed http://localhost:3010/login"
+    },
+    {
+      "id": "page-errors.zero",
+      "pass": true,
+      "detail": "0 errors"
+    }
+  ],
+  "truth": {
+    "net": "1041398",
+    "period": "2026-12-01 – 2026-12-07",
+    "escrowPrincipal": 1000000,
+    "escrowInterest": 0,
+    "principalPaid": 64102,
+    "principalFinanced": 5000000,
+    "activeEquip": 2,
+    "settlementRow": {
+      "period_start": "2026-12-01",
+      "period_end": "2026-12-07",
+      "status": "draft",
+      "gross_linehaul_cents": "1250000",
+      "contractor_compensation_cents": "1087500",
+      "total_deductions_cents": "46102",
+      "net_settlement_cents": "1041398"
+    }
+  }
+}

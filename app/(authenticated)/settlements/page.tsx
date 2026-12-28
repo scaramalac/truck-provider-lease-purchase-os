@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
+import { isUuidString } from '@/lib/validation-guards';
 import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveReconciliationExceptionAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { StepUpForm } from '@/components/step-up-form';
+import { consumeEnforcementFlash } from '@/lib/actions/enforcement-errors';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
 
 function money(value: unknown) {
@@ -14,6 +16,7 @@ function money(value: unknown) {
 export default async function SettlementsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('settlement.read');
+  const flashMessage = await consumeEnforcementFlash(typeof params.flash === 'string' ? params.flash : null, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const contractors = await db.query(`select id,legal_name from contractors order by created_at desc limit 100`);
     const contracts = await db.query(
@@ -23,13 +26,32 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
         where ci.organization_id=$1 order by ci.created_at desc limit 100`, [context.organizationId]
     );
     const freight = await db.query(`select f.id,c.legal_name,f.external_record_id,f.freight_date::text,f.linehaul_cents::text,f.accessorial_cents::text,f.loaded_miles::text,f.empty_miles::text,f.status,f.settlement_statement_id from freight_transactions f join contractors c on c.id=f.contractor_id and c.organization_id=f.organization_id where f.organization_id=$1 order by f.created_at desc limit 100`, [context.organizationId]);
+    const freightCount = await db.query(
+      `select count(*)::text as total
+         from freight_transactions f join contractors c on c.id=f.contractor_id and c.organization_id=f.organization_id
+        where f.organization_id=$1`, [context.organizationId]
+    );
     const settlements = await db.query(
       `select ss.id,c.legal_name,ss.period_start::text,ss.period_end::text,ss.status,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.payment_due_date::text,ss.negative_handling,ss.journal_entry_id,ss.synthetic,ss.protected_floor_applied,ss.protected_floor_cents::text,ss.cash_before_recoupment_cents::text,ss.protected_floor_recoupment_cap_cents::text
          from settlement_statements ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
         where ss.organization_id=$1 order by ss.created_at desc limit 100`, [context.organizationId]
     );
+    const settlementsCount = await db.query(
+      `select count(*)::text as total
+         from settlement_statements ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
+        where ss.organization_id=$1`, [context.organizationId]
+    );
     const lines = await db.query(`select sl.line_type,sl.description,sl.amount_cents::text,sl.contractual_basis,sl.waterfall_tier,sl.floor_deferral_id,ss.id statement_id from settlement_lines sl join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id where sl.organization_id=$1 order by sl.created_at desc limit 150`, [context.organizationId]);
+    const linesCount = await db.query(
+      `select count(*)::text as total
+         from settlement_lines sl join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id
+        where sl.organization_id=$1`, [context.organizationId]
+    );
     const reconciliations = await db.query(`select id,settlement_statement_id,reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status,approved_exception_reason,approved_exception_at::text from reconciliation_records where organization_id=$1 order by created_at desc limit 50`, [context.organizationId]);
+    const reconciliationsCount = await db.query(
+      `select count(*)::text as total
+         from reconciliation_records where organization_id=$1`, [context.organizationId]
+    );
     const correctionCandidates = await db.query(
       `select ce.id charge_event_id,link.cycle_number,ss.id settlement_statement_id,sl.id settlement_line_id,c.legal_name,ce.invoice_number,ce.revenue_classification,ce.classification_provenance,sl.amount_cents::text,
               (select ae.event_type from approval_events ae where ae.organization_id=sl.organization_id and ae.subject_type='other' and ae.subject_id=sl.id and ae.approval_scope='financial' and ae.source_reference=format('pass-through-correction:%s:%s:%s',ce.id,link.cycle_number,ss.id) order by ae.created_at desc limit 1) approval_stage
@@ -42,6 +64,16 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           and not exists(select 1 from ancillary_charge_ledger_links journal_link where journal_link.organization_id=link.organization_id and journal_link.charge_event_id=link.charge_event_id and journal_link.link_type='journal_entry' and journal_link.cycle_number=link.cycle_number)
         order by ss.created_at desc limit 50`, [context.organizationId]
     );
+    const correctionCandidatesCount = await db.query(
+      `select count(*)::text as total
+         from ancillary_charge_ledger_links link
+         join ancillary_service_charge_events ce on ce.organization_id=link.organization_id and ce.id=link.charge_event_id
+         join settlement_lines sl on sl.organization_id=link.organization_id and sl.id=link.settlement_line_id
+         join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id
+         join contractors c on c.organization_id=ce.organization_id and c.id=ce.contractor_id
+        where link.organization_id=$1 and link.link_type='settlement_line' and ss.status='posted' and ce.status in ('settled','paid') and ce.revenue_classification in ('external_pass_through','government_pass_through')
+          and not exists(select 1 from ancillary_charge_ledger_links journal_link where journal_link.organization_id=link.organization_id and journal_link.charge_event_id=link.charge_event_id and journal_link.link_type='journal_entry' and journal_link.cycle_number=link.cycle_number)`, [context.organizationId]
+    );
     const classificationCandidates = await db.query(
       `select ce.id charge_event_id,c.legal_name,ce.invoice_number,ce.revenue_classification,ce.status,
               (select ae.event_type from approval_events ae where ae.organization_id=ce.organization_id and ae.subject_type='other' and ae.subject_id=ce.id and ae.approval_scope='financial' and ae.source_reference=format('classification-confirmation:%s',ce.id) order by ae.created_at desc limit 1) approval_stage
@@ -50,7 +82,41 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           and not exists(select 1 from ancillary_charge_correction_artifacts artifact where artifact.organization_id=ce.organization_id and artifact.charge_event_id=ce.id and artifact.artifact_type='classification_confirmation')
         order by ce.created_at desc limit 50`, [context.organizationId]
     );
-    return { contractors, contracts, freight, settlements, lines, reconciliations, correctionCandidates, classificationCandidates };
+    const classificationCandidatesCount = await db.query(
+      `select count(*)::text as total
+         from ancillary_service_charge_events ce join contractors c on c.organization_id=ce.organization_id and c.id=ce.contractor_id
+        where ce.organization_id=$1 and ce.classification_provenance='inferred_legacy' and ce.revenue_classification in ('external_pass_through','government_pass_through') and ce.status not in ('cancelled','reversed')
+          and not exists(select 1 from ancillary_charge_correction_artifacts artifact where artifact.organization_id=ce.organization_id and artifact.charge_event_id=ce.id and artifact.artifact_type='classification_confirmation')`, [context.organizationId]
+    );
+    const freightId = typeof params.freight === 'string' ? params.freight : '';
+    const draftId = typeof params.draft === 'string' ? params.draft : '';
+    const approvedId = typeof params.approved === 'string' ? params.approved : '';
+    const postedId = typeof params.posted === 'string' ? params.posted : '';
+    const reversedId = typeof params.reversed === 'string' ? params.reversed : '';
+    const correctionApprovalId = typeof params.correctionApproval === 'string' ? params.correctionApproval : '';
+    const classificationConfirmationId = typeof params.classificationConfirmation === 'string' ? params.classificationConfirmation : '';
+    const reconciliationExceptionId = typeof params.reconciliationException === 'string' ? params.reconciliationException : '';
+    const voidedId = typeof params.voided === 'string' ? params.voided : '';
+    const reconciliationOpenId = typeof params.reconciliationOpen === 'string' ? params.reconciliationOpen : '';
+    const verified = {
+      freight: isUuidString(freightId) ? (await db.query<{ id: string }>(`select id from freight_transactions where id=$1 and organization_id=$2 limit 1`, [freightId, context.organizationId])).rows.length > 0 : false,
+      draft: isUuidString(draftId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status in ('draft','pending_review') limit 1`, [draftId, context.organizationId])).rows.length > 0 : false,
+      approved: isUuidString(approvedId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status in ('approved','posted') limit 1`, [approvedId, context.organizationId])).rows.length > 0 : false,
+      posted: isUuidString(postedId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and (journal_entry_id is not null or status='posted') limit 1`, [postedId, context.organizationId])).rows.length > 0 : false,
+      reversed: isUuidString(reversedId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status='corrected' limit 1`, [reversedId, context.organizationId])).rows.length > 0 : false,
+      correctionApproval: isUuidString(correctionApprovalId) ? (await db.query<{ id: string }>(`select id from approval_events where id=$1 and organization_id=$2 and source_reference like 'pass-through-correction:%' limit 1`, [correctionApprovalId, context.organizationId])).rows.length > 0 : false,
+      classificationConfirmation: isUuidString(classificationConfirmationId) ? (await db.query<{ id: string }>(`select id from approval_events where id=$1 and organization_id=$2 and source_reference like 'classification-confirmation:%' limit 1`, [classificationConfirmationId, context.organizationId])).rows.length > 0 : false,
+      reconciliationException: isUuidString(reconciliationExceptionId) ? (await db.query<{ id: string }>(`select id from reconciliation_records where id=$1 and organization_id=$2 and status='approved_exception' limit 1`, [reconciliationExceptionId, context.organizationId])).rows.length > 0 : false,
+      voided: isUuidString(voidedId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status='void' limit 1`, [voidedId, context.organizationId])).rows.length > 0 : false,
+      reconciliationOpen: isUuidString(reconciliationOpenId) ? (await db.query<{ id: string }>(`select id from reconciliation_records where id=$1 and organization_id=$2 and status='exception' limit 1`, [reconciliationOpenId, context.organizationId])).rows.length > 0 : false
+    };
+    const parsedSettlementsTotal = Number(settlementsCount.rows[0]?.total ?? 0);
+    const parsedFreightTotal = Number(freightCount.rows[0]?.total ?? 0);
+    const parsedLinesTotal = Number(linesCount.rows[0]?.total ?? 0);
+    const parsedReconciliationsTotal = Number(reconciliationsCount.rows[0]?.total ?? 0);
+    const parsedCorrectionCandidatesTotal = Number(correctionCandidatesCount.rows[0]?.total ?? 0);
+    const parsedClassificationCandidatesTotal = Number(classificationCandidatesCount.rows[0]?.total ?? 0);
+    return { contractors, contracts, freight, settlements, lines, reconciliations, correctionCandidates, classificationCandidates, settlementsTotalCount: parsedSettlementsTotal > 0 || settlements.rows.length === 0 ? parsedSettlementsTotal : undefined, freightTotalCount: parsedFreightTotal > 0 || freight.rows.length === 0 ? parsedFreightTotal : undefined, linesTotalCount: parsedLinesTotal > 0 || lines.rows.length === 0 ? parsedLinesTotal : undefined, reconciliationsTotalCount: parsedReconciliationsTotal > 0 || reconciliations.rows.length === 0 ? parsedReconciliationsTotal : undefined, correctionCandidatesTotalCount: parsedCorrectionCandidatesTotal > 0 || correctionCandidates.rows.length === 0 ? parsedCorrectionCandidatesTotal : undefined, classificationCandidatesTotalCount: parsedClassificationCandidatesTotal > 0 || classificationCandidates.rows.length === 0 ? parsedClassificationCandidatesTotal : undefined, verified };
   });
   const banners: Record<string, string> = {
     'privileged-step-up-required': 'Settlement approval requires fresh multifactor verification. Complete the verification below, then retry the approval.',
@@ -58,6 +124,11 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'step-up-enrollment-missing': 'Multifactor enrollment is required before privileged verification.',
     'duplicate-freight': 'Freight transaction rejected: this external record/revision already exists for the contractor.',
     'duplicate-settlement': 'Settlement rejected: a statement or deduction source reference already exists.',
+    'correction-evidence-idempotency-conflict': 'Correction refused: the submission key was already used with different correction evidence. Nothing was written.',
+    'correction-approval-idempotency-conflict': 'Correction refused: the approval submission key was already used with a different decision. Nothing was written.',
+    'classification-confirmation-idempotency-conflict': 'Classification confirmation refused: the submission key was already used with a different decision. Nothing was written.',
+    'compensation-snapshot-missing': 'Settlement refused: the signed contract\'s frozen compensation snapshot could not be found, so the compensation terms cannot be verified. No draft was created.',
+    'compensation-snapshot-divergence': 'Settlement refused: the current compensation configuration diverges from the percent frozen in the signed contract. Corrections require a contract amendment with fresh disclosure and consent — never in-place mutation. No draft was created.',
     'no-approved-freight': 'No approved unallocated freight transactions exist for that contractor, contract, and period.',
     'deduction-basis-required': 'Deduction rejected: documented contractual or legal basis is required.',
     'invalid-chargeback-protection-class': 'Chargeback-like debit rejected: the submitted protection classification is not recognized.',
@@ -92,7 +163,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p>{Object.entries(params).map(([key, value]) => key === 'error' && value ? <p key={key} className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{banners[value] ?? value}</p> : null)}{params.error === 'privileged-step-up-required' || params.error === 'step-up-invalid' ? <StepUpForm actionClass="financial_approval" returnPath="/settlements" /> : null}{params.step_up ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Multifactor verification recorded. You may now retry the privileged action.</p> : null}{params.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{params.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{params.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{params.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{params.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}{params.correctionApproval ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Pass-through correction approval lifecycle event recorded.</p> : null}{params.classificationConfirmation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Legacy classification confirmation lifecycle event recorded.</p> : null}{params.reconciliationException ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Reconciliation exception disposition recorded with mandatory human attribution.</p> : null}{params.voided ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement voided; ledger history preserved.</p> : null}{params.reconciliationOpen ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Open reconciliation item triaged and recorded.</p> : null}</div>
+    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p>{Object.entries(params).map(([key, value]) => key === 'error' && value && banners[value] ? <p key={key} className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{banners[value]}</p> : null)}{params.error === 'privileged-step-up-required' || params.error === 'step-up-invalid' ? <StepUpForm actionClass="financial_approval" returnPath="/settlements" /> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{flashMessage}</p> : null}{data.verified.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{data.verified.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{data.verified.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{data.verified.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{data.verified.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}{data.verified.correctionApproval ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Pass-through correction approval lifecycle event recorded.</p> : null}{data.verified.classificationConfirmation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Legacy classification confirmation lifecycle event recorded.</p> : null}{data.verified.reconciliationException ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Reconciliation exception disposition recorded with mandatory human attribution.</p> : null}{data.verified.voided ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement voided; ledger history preserved.</p> : null}{data.verified.reconciliationOpen ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Open reconciliation item triaged and recorded.</p> : null}</div>
 
     <div className="grid gap-5 xl:grid-cols-2">
       {context.permissions.has('settlement.import') ? <Card title="Record synthetic freight transaction">
@@ -143,7 +214,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
       </Card> : null}
     </div>
 
-    <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Protected floor', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} emptyMessage="No settlement records match the current view" /></Card>
+    <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Protected floor', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} totalCount={data.settlementsTotalCount} emptyMessage="No settlement records match the current view" /></Card>
 
     {(context.permissions.has('financial.approval.prepare') || context.permissions.has('financial.approval.review') || context.permissions.has('financial.approval.approve')) ? <div className="grid gap-5 xl:grid-cols-2">
       <Card title="Pass-through correction approvals" subtitle="Prepared, reviewed, and approved events must be recorded by distinct management actors before a zero-recognition pass-through charge can be reopened. The approval is bound to the exact charge, cycle, settlement line, and machine-verified reconciliation evidence.">
@@ -161,7 +232,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
             <input aria-label="Correction decision reason" className="input-compact" name="correctionDecisionReason" placeholder="required for review/approval" />
             <button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Record correction approval</button>
           </form>
-        ]) : [['No pending pass-through correction candidates','insufficient data','—','—','—']]} />
+        ]) : [['No pending pass-through correction candidates','insufficient data','—','—','—']]} totalCount={data.correctionCandidatesTotalCount} />
       </Card>
       <Card title="Legacy classification confirmations" subtitle="Inferred legacy pass-through rows cannot support correction artifacts until management records the full financial approval lifecycle. Approval writes the machine-bound classification confirmation artifact.">
         <DataTable headers={['Contractor','Charge','Classification/status','Stage','Approval action']} rows={data.classificationCandidates.rows.length ? data.classificationCandidates.rows.map((row) => [
@@ -176,12 +247,12 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
             <input aria-label="Classification decision reason" className="input-compact" name="correctionDecisionReason" placeholder="required for review/approval" />
             <button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Record classification approval</button>
           </form>
-        ]) : [['No inferred legacy pass-through rows awaiting confirmation','insufficient data','—','—','—']]} />
+        ]) : [['No inferred legacy pass-through rows awaiting confirmation','insufficient data','—','—','—']]} totalCount={data.classificationCandidatesTotalCount} />
       </Card>
     </div> : null}
 
     <div className="grid gap-5 xl:grid-cols-2">
-      <Card title="Freight source transactions"><DataTable headers={['Contractor', 'Record', 'Date', 'Linehaul', 'Accessorial', 'Loaded/empty miles', 'Status']} rows={data.freight.rows.length ? data.freight.rows.map((row) => [row.legal_name, row.external_record_id, row.freight_date, money(row.linehaul_cents), money(row.accessorial_cents), `${row.loaded_miles ?? '—'} / ${row.empty_miles ?? '—'}`, row.status]) : [['—', 'No freight transactions yet', '—', '—', '—', '—', '—']]} /></Card>
+      <Card title="Freight source transactions"><DataTable headers={['Contractor', 'Record', 'Date', 'Linehaul', 'Accessorial', 'Loaded/empty miles', 'Status']} rows={data.freight.rows.length ? data.freight.rows.map((row) => [row.legal_name, row.external_record_id, row.freight_date, money(row.linehaul_cents), money(row.accessorial_cents), `${row.loaded_miles ?? '—'} / ${row.empty_miles ?? '—'}`, row.status]) : [['—', 'No freight transactions yet', '—', '—', '—', '—', '—']]} totalCount={data.freightTotalCount} /></Card>
       <Card title="Reconciliation control totals" subtitle="Open or exception rows hard-block linked settlement approval. Approved exceptions are the controlled human disposition lane and require a mandatory attributed reason."><DataTable headers={['Type', 'Settlement', 'Period', 'Source', 'Ledger/statement', 'Variance', 'Status', 'Disposition']} rows={data.reconciliations.rows.length ? data.reconciliations.rows.map((row) => [
         row.reconciliation_type,
         row.settlement_statement_id ? <a key={`${row.id}-settlement`} className="font-semibold text-primary" href={`/settlements/${row.settlement_statement_id}`}>linked settlement</a> : 'organization/period',
@@ -198,9 +269,9 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           <input type="hidden" name="reconciliationId" value={row.id} />
           <button className="rounded border border-amber-700 px-2 py-1 text-amber-800" type="submit">Triage to exception</button>
         </form> : '—'
-      ]) : [['—', '—', 'No reconciliation records yet', '—', '—', '—', '—', '—']]} /></Card>
+      ]) : [['—', '—', 'No reconciliation records yet', '—', '—', '—', '—', '—']]} totalCount={data.reconciliationsTotalCount} /></Card>
     </div>
 
-    <Card title="Recent statement lines and deduction basis"><DataTable headers={['Type', 'Waterfall tier', 'Description', 'Amount', 'Documented basis/lineage']} rows={data.lines.rows.length ? data.lines.rows.map((row, index) => [row.line_type, row.waterfall_tier ?? '—', row.description, money(row.amount_cents), row.contractual_basis ?? '—']) : [['—', '—', 'No statement lines yet', '—', '—']]} /></Card>
+    <Card title="Recent statement lines and deduction basis"><DataTable headers={['Type', 'Waterfall tier', 'Description', 'Amount', 'Documented basis/lineage']} rows={data.lines.rows.length ? data.lines.rows.map((row, index) => [row.line_type, row.waterfall_tier ?? '—', row.description, money(row.amount_cents), row.contractual_basis ?? '—']) : [['—', '—', 'No statement lines yet', '—', '—']]} totalCount={data.linesTotalCount} /></Card>
   </div>;
 }

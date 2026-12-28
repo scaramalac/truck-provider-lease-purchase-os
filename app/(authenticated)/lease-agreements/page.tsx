@@ -5,9 +5,8 @@ import { createDraftContractAction } from '@/lib/actions/contracts';
 import { Card, DataTable, Pill, inputClass, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
 import { FileArchive, FileSignature, ShieldAlert } from 'lucide-react';
 
-export default async function LeaseAgreementsPage({ searchParams }: { searchParams: Promise<{ created?: string; assembled?: string; documents?: string; error?: string }> }) {
+export default async function LeaseAgreementsPage() {
   const context = await requireManagementContext('contracts.read');
-  const params = await searchParams;
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const optionsResult = await db.query(`select po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,po.ordinary_trailer_tires_included,po.tractor_tires_included from program_options po where po.config_version_id=(select id from business_config_versions where organization_id=$1 order by created_at desc limit 1) order by po.code`, [context.organizationId]);
     const contractorsResult = await db.query(`select id,legal_name,status from contractors where synthetic=true order by legal_name`);
@@ -25,8 +24,9 @@ export default async function LeaseAgreementsPage({ searchParams }: { searchPara
         where cpa.organization_id=$1 order by cpa.created_at desc limit 25`,
       [context.organizationId]
     );
+    const assembliesCountResult = await db.query(`select count(*)::text count from contract_package_assemblies where organization_id=$1`, [context.organizationId]);
     const blockers = await db.query(`select count(*)::text count from management_decisions where organization_id=$1 and execution_blocking=true and status not in ('resolved','not_applicable')`, [context.organizationId]);
-    return { options: optionsResult, contractors: contractorsResult, contracts: contractsResult, assemblies: assembliesResult, blockers };
+    return { options: optionsResult, contractors: contractorsResult, contracts: contractsResult, assemblies: assembliesResult, assembliesTotalCount: assembliesCountResult.rows[0]!.count, blockers };
   });
   const canDraft = context.permissions.has('contracts.draft');
   const canGenerate = context.permissions.has('contracts.generate');
@@ -37,20 +37,17 @@ export default async function LeaseAgreementsPage({ searchParams }: { searchPara
       description="Guided synthetic drafting and package assembly for workflow validation. Generated packages are populated transaction-specific synthetic drafts, never executable production agreements."
       actions={<Link className={secondaryButtonClass} href="/legal-documents">Open legal library</Link>}
     />
-    {params.created ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic draft contract instance created.</div> : null}
-    {params.assembled ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic transaction-specific contract package assembled into immutable private storage{params.documents ? ` with ${params.documents} applicable populated documents` : ''}.</div> : null}
-    {params.error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Contract workflow input was invalid or unauthorized.</div> : null}
     <div className="grid gap-4 sm:grid-cols-3">
       <MetricCard label="Execution blockers" value={data.blockers.rows[0]?.count ?? '0'} detail="unresolved decision-register items" tone="red" icon={<ShieldAlert className="h-5 w-5" />} />
       <MetricCard label="Contract instances" value={data.contracts.rows.length} detail="synthetic drafts and lifecycle records" tone="violet" icon={<FileSignature className="h-5 w-5" />} />
-      <MetricCard label="Package assemblies" value={data.assemblies.rows.length} detail="hash-manifest ZIP assemblies" tone="cyan" icon={<FileArchive className="h-5 w-5" />} />
+      <MetricCard label="Package assemblies" value={data.assembliesTotalCount} detail={`hash-manifest ZIP assemblies; archive table shows most recent ${data.assemblies.rows.length}`} tone="cyan" icon={<FileArchive className="h-5 w-5" />} />
     </div>
     <Card title="Guided generation workflow" subtitle="A linear transaction workflow with immutable checkpoints; authorization controls remain enforced server-side">
       <ol className="grid gap-3 md:grid-cols-4">
         {[['1', 'Create draft', 'Select synthetic contractor and program option.'], ['2', 'Prepare transaction', 'Enter parties, equipment, economics and elections with validation.'], ['3', 'Generate package', 'Lock inputs, render immutable HTML/DOCX/PDF artifacts and manifest hashes.'], ['4', 'Review evidence', 'Inspect unresolved blockers before any external approval process.']].map(([step, title, text]) => <li key={step} className="rounded-2xl border border-border bg-panel/60 p-4"><div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{step}</div><div className="mt-3 text-sm font-bold">{title}</div><p className="mt-1 text-xs text-muted">{text}</p></li>)}
       </ol>
     </Card>
-    <Card title="Canonical business program options"><DataTable headers={['Code', 'Program', 'Contractor', 'Carrier/economic pool', 'Trailer rent', 'Trailer tires', 'Tractor tires']} rows={data.options.rows.map((row) => [row.code, row.label, `${row.contractor_percent}%`, `${row.gross_pool_percent}%`, row.weekly_trailer_rent_cents ? `$${(row.weekly_trailer_rent_cents / 100).toFixed(0)}/week` : 'None', row.ordinary_trailer_tires_included ? 'Included' : 'Contractor responsibility/excluded', row.tractor_tires_included ? 'Included' : 'Contractor responsibility'])} /></Card>
+    <Card title="Canonical business program options"><DataTable headers={['Code', 'Program', 'Contractor', 'Carrier/economic pool', 'Trailer rent', 'Trailer tires', 'Tractor tires']} rows={data.options.rows.map((row) => [row.code, row.label, `${row.contractor_percent}%`, `${row.gross_pool_percent}%`, row.weekly_trailer_rent_cents ? `$${(row.weekly_trailer_rent_cents / 100).toFixed(0)}/week` : 'None', row.ordinary_trailer_tires_included ? 'Included' : 'Contractor responsibility/excluded', row.tractor_tires_included ? 'Included' : 'Contractor responsibility'])} /><p className="mt-3 text-xs text-muted">Contractor share is the stated percentage of documented linehaul revenue; documented customer-billed accessorials pass through at 100%.</p></Card>
     <Card title="Create synthetic draft contract">
       {canDraft ? <form action={createDraftContractAction} className="grid gap-3 md:grid-cols-[1fr_260px_auto]">
         <select aria-label="Synthetic contractor" className={inputClass} name="contractorId" required><option value="">Select synthetic contractor</option>{data.contractors.rows.map((row) => <option key={row.id} value={row.id}>{row.legal_name} ({row.status})</option>)}</select>

@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-27T13:04:02.337Z
-Integration: `3e2c7bfd8a3b1f3622fe81c251fa6a40640b9c5b`
+Generated: 2026-12-28T01:43:48.627Z
+Integration: `8aa7aead38838022474f9fcd6a62e653f6ab8abd`
 Main: `2291118258eb523e3b45c71d6c7abcff1e707be9`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -9,8 +9,13 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - **CRITICAL** `AW-MIG-INTEGRATION-POST-FREEZE-MUTATION` — integration migration tree changed after the freeze ruling — status `active`; owner: CTO / migration steward
 - **CRITICAL** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift differs from the steward-dispositioned 0027/0138/0140 plus dropped-0136 shape — status `active`; owner: migration steward / CTO
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-140d47d` — RESOLVED-POST-TERMINATION: commit 140d47d landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-316ed1e` — RESOLVED-POST-TERMINATION: commit 316ed1e landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d45a1a3` — RESOLVED-POST-TERMINATION: commit d45a1a3 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-5a9c788` — RESOLVED-POST-TERMINATION: commit 5a9c788 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-44c6c8f` — RESOLVED-POST-TERMINATION: commit 44c6c8f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d6c437d` — RESOLVED-POST-TERMINATION: commit d6c437d landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-fdfe14e` — RESOLVED-POST-TERMINATION: commit fdfe14e landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f8a999f` — RESOLVED-POST-TERMINATION: commit f8a999f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-fac8833` — RESOLVED-POST-TERMINATION: commit fac8833 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-1ed9492` — RESOLVED-POST-TERMINATION: commit 1ed9492 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
@@ -656,3 +661,84 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Historical adjudicated items are tracked as such rather than re-escalated as new: main duplicate 0136/static manifest are accepted pre-convergence transient state; #140 collapse shape is CTO-adjudicated; z-paired legacy migrations are not exact numeric-token collisions.
 - Financial scanning is a targeted ratchet for adjudicated escrow/PF shapes plus the known G2 sequence-allocation residual, not a complete MC-02 implementation.
 - Validation-evidence scanning is a tripwire for known forbidden/pass-vacuity shapes and currently open certification-boundary defects; it does not prove semantic correctness of scanner implementations.
+
+
+## Witness cycle 2026-12-29 ~01:30Z — financial-invariance byte-verification + collision-repair texture (shallow era, scan-outage day 2)
+
+**Mission-item-2 verification executed byte-level this cycle:**
+- Charge-snapshot comparison logic byte-verified present in `lib/actions/settlements.ts`: frozen_percent read from locked-payload snapshot, keyed refusals on `compensation-snapshot-missing` (null/empty) and `compensation-snapshot-divergence` (>1e-9 tolerance); freight rows locked `for update` in the same transaction. The amendment-not-mutation doctrine is executing in production code as registered.
+- **Migration-number collision CAUGHT AND REPAIRED in-flight**: 0268/0269 (enforcement_flashes, program-option immutability) landed at 08:40Z, then ap-w2 branch was found occupying 0268-0280 for the authority-provisioning chain; commit `579b665bc` (08:59Z) renumbered both to 0281/0282 pre-merge with explicit "canon sequence must remain collision-free" rationale. Byte-verified: 0281/0282 present in tree, 0268/0269 absent, both landing commits ancestors. This is exactly the collision discipline mission item 1 exists to verify — a genuine cross-branch parallel-allocation collision, detected and repaired within 19 minutes, fully disclosed in the commit message. Positive evidence, not anomaly.
+- Minor canon texture: CTO registration references "migration 0269" — stale pre-renumber numbering; the enforceable artifact is 0282. Recorded as texture only (canon written pre-renumber, no consumer-facing ambiguity since the discharge note byte-verifies the landing).
+- Force-push CLEAN both branches; main static at 313f50fba3a8; zero new migration collisions (z-suffix pairs stable); merge burst 107/12h.
+- Scanner escalation ~29.5h unrepaired; count-driven verdict in canon. Cert FINAL computed ~127h.
+
+
+## Witness cycle 2026-12-29 ~02:00Z — shallow era, scan-outage day 2
+
+- Force-push CLEAN both branches (descendant-verified). Main moved forward 313f50fb→733bfe6c3e, verified legitimate forward motion; tmp-pub251 working-branch merge shape recurring — now an established pattern rather than novelty, recorded as baseline texture.
+- Zero new migration collisions; z-suffix pairs stable. Merge burst 105/12h sustained.
+- CTO validate-green diagnosis in canon: gate-c scan CLEARED in real CI (scan-450 pin confirmed effective); remaining failure surface exactly two e2e specs with cascade-not-independent RC-audit failure — enforcement-bytes-decisive doctrine holding: cascade correctly attributed, reproduction assigned as fixture-alignment never control-weakening. The fleet's repair-discipline texture consistent with the collision-repair evidence witnessed last cycle.
+- Scanner escalation ~30h unrepaired; count-driven verdict in canon. Deep-scan coverage open since 01:43Z Dec-28.
+- Cert FINAL computed ~127.5h.
+
+
+## Witness cycle 2026-12-29 ~02:30Z — shallow era, scan-outage day 2
+
+- Force-push CLEAN both branches. Main forward 733bfe6c→00102674b4 verified legitimate (ancestor-chain intact).
+- Zero true migration collisions (z-aware re-verification: no number carries two non-z files; z-suffix disambiguation pairs stable and correct).
+- tmp-pubN merge shapes incrementing per cycle (251→252) — confirmed as the publishing toolchain's working-branch pattern, baseline texture.
+- Merge burst 110/12h sustained — implementation-era throughput at peak.
+- Scanner escalation ~31h unrepaired (scanner last change remains my own cache-redirect 61de1ad2d). Deep-scan coverage open since 01:43Z Dec-28.
+- Cert FINAL computed ~128h.
+
+
+## Witness cycle 2026-12-29 ~03:05Z — not_applicable bypass adjudication witnessed (shallow era, scan-outage day 2)
+
+**Major governance texture this cycle — CTO binding adjudication of the not_applicable self-declaration bypass (arsen CRITICAL):**
+- Byte-verified mechanism in canon: `eligibilityStatus='not_applicable'` births elections ACTIVE at the application plane and satisfies charge gates (triggers 0085/0087/0116) — a free select with optional notes, no evidence, no counter-signature. Net effect as adjudicated: any operator with election-recording permission could void the entire nine-principal consent lattice in one click. enforcement-exceeds-interface sibling species — the exemption pathway was never given legitimacy semantics.
+- Adjudication texture is proportionate-control doctrine: evidence-binding (required eligibility_evidence_document_id + data-plane trigger constraint) rather than counter-signature — explicitly reasoning that a second principal would replicate the verification chain the exemption exists to avoid, while evidence-binding makes exemption auditable/attributable/counsel-reviewable. The birth-control identified as the real gate. Implementation assigned as minutes-scale application-plane first, migration following, with explicit do-NOT-weaken-elsewhere instruction.
+- Witness significance: this is the consent-lattice integrity surface — mission-adjacent to the financial-invariance verification surface. The fleet's pattern holds: genuine bypass discovered by adversarial review (arsen), adjudicated with mechanism-level byte evidence, repair specified at correct proportionality. Positive corrective texture.
+- Force-push CLEAN both branches; main forward 00102674→e832ff34 verified legitimate. Zero true migration collisions. Burst 110/12h.
+- Scanner escalation ~31.5h unrepaired. Cert FINAL computed ~128.5h.
+
+
+## Witness cycle 2026-12-29 ~03:35Z — not_applicable repair byte-verified landed (shallow era, scan-outage day 2)
+
+**Corrective arc completed within the hour — byte-verified by this lane:**
+- Commit `0d1648814` (10:37:23Z) landed the application-plane repair exactly per the CTO binding specification: `ancillary.ts:403` — `eligibilityStatus === 'not_applicable' && !eligibilityEvidenceDocumentId` → keyed refusal `exemption-requires-documented-characterization`, plus refusal-map registration and option-label disclosure. Verified byte-present at integration tip.
+- Arc timeline: arsen adversarial CRITICAL → CTO proportionate adjudication (evidence-binding not counter-signature) → implementation landed within the hour, matching the minutes-scale prediction. The data-plane constraint migration remains the registered follow-up structural control — tracked.
+- This is the third complete corrective arc witnessed in 48h (0268/0269 collision-renumber; validate-green cascade attribution; not_applicable evidence-binding). The fleet's discovery→adjudication→byte-exact-repair machinery is the dominant positive texture of the era.
+- Force-push CLEAN both branches; main static e832ff34; zero true collisions; burst 112/12h — implementation throughput at era peak.
+- Scanner escalation ~32h unrepaired. Cert FINAL computed ~129h.
+
+
+## Witness cycle 2026-12-29 ~04:05Z — not_applicable arc STRUCTURALLY COMPLETE (shallow era, scan-outage day 2)
+
+**Data-plane control byte-verified landed — migration `0284_ancillary_exemption_evidence_gate.sql`:**
+- Trigger refuses active-birthing `not_applicable` elections with null `eligibility_evidence_document_id` at the database layer — direct-insert paths now meet the same control as the form, closing the bypass at every layer.
+- Migration quality texture worth recording: header cites the CTO adjudication by name and binding-spec item number, documents the mechanism being repaired, states scope precision explicitly ("binds ONLY the not_applicable exemption; charge-gate triggers 0085/0087/0116 unchanged; nothing else weakened or altered"), search_path hardened. Evidence-quality self-documentation in the structural artifact itself.
+- Full arc now complete end-to-end: adversarial discovery (arsen) → proportionate adjudication (CTO) → application-plane repair within the hour → data-plane structural control following as registered. Both layers byte-verified by this lane.
+- Force-push CLEAN both branches; main static e832ff34; zero true collisions; burst 115/12h — new era peak.
+- Scanner escalation ~32.5h unrepaired. Cert FINAL computed ~129.5h.
+
+
+## Witness cycle 2026-12-29 ~04:35Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main static e832ff34; zero true migration collisions; migration sequence advancing healthily at tip (0284/0285 — collision-free continuation post-renumber discipline).
+- Merge burst 116/12h — still climbing, new era peak. Merge-shape stress correlation watch continues; shallow merge-parent structure remains train-consistent in spot checks.
+- Scanner escalation ~33h unrepaired. Cert FINAL computed ~130h.
+
+
+## Witness cycle 2026-12-29 ~05:05Z — merge-shape structural spot-check clean (shallow era, scan-outage day 2)
+
+- **Merge-shape spot check executed**: all recent merges standard two-parent structure; zero octopus merges (3+ parents) in trailing 12h despite era-peak burst 116/12h. Train-order shape consistent.
+- Force-push CLEAN both branches; main forward e832ff34→47ce2a21 verified legitimate. Zero true collisions.
+- Canon texture on main: "vacuous-green incident corrected honestly" — enforcement-bytes doctrine continuing to produce loud self-correction rather than silent green.
+- Scanner escalation ~33.5h unrepaired. Cert FINAL computed ~130.5h.
+
+
+## Witness cycle 2026-12-29 ~05:35Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main static 47ce2a21; zero true collisions; burst 115/12h plateauing at era peak.
+- Scanner escalation ~34h unrepaired. Cert FINAL computed ~131h.
+- Lane self-check: heartbeat artifact size monitored against the 500KB evidence-artifact limit — well within bounds; no self-inflicted oversize genus.

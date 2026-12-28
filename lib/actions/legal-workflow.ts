@@ -155,10 +155,10 @@ export async function approveDocumentsForPresentationAction(formData: FormData) 
        values($1,$2,'documents_approved_for_presentation',$3,'management',$4::jsonb)`,
       [context.organizationId, parsed.workflowInstanceId, context.session.userId, JSON.stringify({ harnessFidelityControlOnly: true, notIndependentAttorneyApproval: true, decision: 'approved_for_presentation', decidedAt: new Date().toISOString(), certifications })]
     );
-  }).catch((error: unknown) => {
+  }).catch(async (error: unknown) => {
     const errorCode = controlledPrepareSigningErrorCode(error);
     if (errorCode) redirect(`${workflowPath}?signing_error=${errorCode}`);
-    redirectOnEnforcementError(error, '/legal-workflows');
+    await redirectOnEnforcementError(error, '/legal-workflows', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   });
   await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.documents_approved_for_presentation', entityType: 'legal_workflow_instance', entityId: parsed.workflowInstanceId });
   revalidatePath(workflowPath);
@@ -265,7 +265,7 @@ export async function prepareSyntheticSigningPackageAction(formData: FormData) {
       createdBy: context.session.userId
     });
     return { contractorId: row.contractor_id, envelope };
-  }).catch((error: unknown) => {
+  }).catch(async (error: unknown) => {
     const errorCode = controlledPrepareSigningErrorCode(error);
     if (!errorCode) throw error;
     redirect(`/legal-workflows/${parsed.workflowInstanceId}?signing_error=${errorCode}`);
@@ -316,7 +316,7 @@ export async function completeSyntheticSigningAction(formData: FormData) {
     ipAddress: capture.ipAddress,
     userAgent: capture.userAgent
     });
-  }).catch((error: unknown) => {
+  }).catch(async (error: unknown) => {
     const errorCode = controlledContractorCompletionErrorCode(error);
     if (!errorCode) throw error;
     redirect(`/portal/agreements/sign/${parsed.embeddedSigningSessionId}?signing_error=${errorCode}`);
@@ -462,7 +462,7 @@ export async function submitManualExecutionAction(formData: FormData) {
     await commitDocumentObjectRetention(stored.storageKey, stored.sha256);
   } catch (error) {
     await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
-    redirectOnEnforcementError(error, '/legal-workflows');
+    await redirectOnEnforcementError(error, '/legal-workflows', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const workflow = await db.query<{ contractor_id: string }>(`select contractor_id from legal_workflow_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.workflowInstanceId]);

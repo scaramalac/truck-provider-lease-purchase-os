@@ -1,0 +1,120 @@
+{
+  "capturedAt": "2026-12-27T16:42:19.292Z",
+  "methodology": "byte-copied production executive-dashboard queries from app/(authenticated)/dashboard/page.tsx, management runtime role, production RLS, 7 reps + 2 warmup. users/notifications queries omitted (session-token dependency) — registered omission. envelope composite = serial iteration as production renders within withDbContext.",
+  "arrangementDisposition": "read-only, rolled back; no variants",
+  "perQuery": {
+    "settlement_totals": {
+      "p50ms": 49.56,
+      "rows": 1,
+      "share": 39.5
+    },
+    "monthly_settlements": {
+      "p50ms": 45.46,
+      "rows": 12,
+      "share": 36.3
+    },
+    "contractors_count": {
+      "p50ms": 5.93,
+      "rows": 1,
+      "share": 4.7
+    },
+    "equipment_count": {
+      "p50ms": 3.66,
+      "rows": 1,
+      "share": 2.9
+    },
+    "gates_operational": {
+      "p50ms": 3.55,
+      "rows": 10,
+      "share": 2.8
+    },
+    "escrow_rows": {
+      "p50ms": 2.43,
+      "rows": 1,
+      "share": 1.9
+    },
+    "equipment_payments": {
+      "p50ms": 2.16,
+      "rows": 1,
+      "share": 1.7
+    },
+    "latest_kpis": {
+      "p50ms": 2.12,
+      "rows": 12,
+      "share": 1.7
+    },
+    "config_version": {
+      "p50ms": 1.15,
+      "rows": 1,
+      "share": 0.9
+    },
+    "credit_exposure": {
+      "p50ms": 1.15,
+      "rows": 1,
+      "share": 0.9
+    },
+    "ownership": {
+      "p50ms": 1.15,
+      "rows": 1,
+      "share": 0.9
+    },
+    "equipment_schedules": {
+      "p50ms": 1.13,
+      "rows": 0,
+      "share": 0.9
+    },
+    "ancillary_rows": {
+      "p50ms": 1.03,
+      "rows": 0,
+      "share": 0.8
+    },
+    "integrations": {
+      "p50ms": 0.97,
+      "rows": 1,
+      "share": 0.8
+    },
+    "gates_grouped": {
+      "p50ms": 0.89,
+      "rows": 2,
+      "share": 0.7
+    },
+    "open_workflows": {
+      "p50ms": 0.81,
+      "rows": 1,
+      "share": 0.6
+    },
+    "ancillary_totals": {
+      "p50ms": 0.54,
+      "rows": 1,
+      "share": 0.4
+    },
+    "open_disputes": {
+      "p50ms": 0.48,
+      "rows": 1,
+      "share": 0.4
+    },
+    "maintenance_due": {
+      "p50ms": 0.47,
+      "rows": 1,
+      "share": 0.4
+    },
+    "acquisition_totals": {
+      "p50ms": 0.38,
+      "rows": 1,
+      "share": 0.3
+    },
+    "documents_count": {
+      "p50ms": 0.35,
+      "rows": 1,
+      "share": 0.3
+    }
+  },
+  "sumOfParts": 125.37,
+  "envelopeCompositeP50ms": 127.95,
+  "envelopeSamplesMs": [
+    127.9,
+    127.1,
+    114.9,
+    132.6
+  ]
+}

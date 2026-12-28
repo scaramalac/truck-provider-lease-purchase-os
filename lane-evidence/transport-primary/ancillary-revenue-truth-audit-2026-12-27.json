@@ -1,0 +1,343 @@
+{
+  "verdict": "FAIL",
+  "passed": 29,
+  "total": 30,
+  "checks": [
+    {
+      "name": "private verification database matches canonical migration tip",
+      "pass": true,
+      "expected": "tip 0267",
+      "actual": {
+        "count": "263",
+        "latest": "0267_escrow_post_draft_interim_amendment.sql"
+      }
+    },
+    {
+      "name": "baseline fixture has exactly one organization",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "baseline ancillary corpus reconstructs (19 services/19 versions/0 events/8 rental items)",
+      "pass": true,
+      "expected": "19/19/0/0/0/8/0/0",
+      "actual": {
+        "services": "19",
+        "versions": "19",
+        "elections": "0",
+        "charges": "0",
+        "filings": "0",
+        "rentalItems": "8",
+        "assignments": "0",
+        "maintenance": "0"
+      }
+    },
+    {
+      "name": "anonymous access to ancillary-revenue is gated",
+      "pass": true,
+      "expected": "login redirect or 401/403",
+      "actual": "200 http://localhost:3010/login"
+    },
+    {
+      "name": "contractor session cannot read management ancillary-revenue surface",
+      "pass": true,
+      "expected": "forbidden/portal/login/dashboard/401/403",
+      "actual": "200 http://localhost:3010/portal"
+    },
+    {
+      "name": "baseline metric cards all render exact zero ($0) matching empty-event SQL truth",
+      "pass": true,
+      "expected": [
+        "Billable revenue=$0",
+        "Pass-throughs=$0",
+        "Commercial revenue=$0",
+        "Direct costs=$0",
+        "Gross contribution=$0",
+        "Net contribution=$0"
+      ],
+      "actual": []
+    },
+    {
+      "name": "participation metric exact at baseline (0 elections, 0 active/0 approved services)",
+      "pass": true,
+      "expected": "0 + detail 0 active/0 approved",
+      "actual": "0 active / 0 approved catalog services"
+    },
+    {
+      "name": "catalog service count pill matches SQL corpus (19)",
+      "pass": true,
+      "expected": "19 catalog services",
+      "actual": "19 catalog services"
+    },
+    {
+      "name": "configurable catalog table renders all 19 services",
+      "pass": true,
+      "expected": 19,
+      "actual": 19
+    },
+    {
+      "name": "catalog rows match SQL row-for-row (name/entity/pricing/legal-activation ordering)",
+      "pass": true,
+      "expected": "row-for-row across 19 rows",
+      "actual": []
+    },
+    {
+      "name": "ELD service card exact (price $200/monthly, participation 0, cost $80, net $0, pending, inactive, Truck Provider LLC)",
+      "pass": true,
+      "expected": "exact card texture",
+      "actual": "ELD service administrative · eld pending ELD service represented in the legacy financial baseline; catalog row prevents omission and double-counting controls apply. Contractor price $200 monthly Participation 0 synthetic elections Cost $80 direct cost input Net contribution $0 verified charge rows o"
+    },
+    {
+      "name": "charges table honest empty state (No charge events / insufficient data)",
+      "pass": true,
+      "expected": "explicit insufficient-data empty row",
+      "actual": [
+        [
+          "No charge events",
+          "insufficient data",
+          "—",
+          "—",
+          "—"
+        ]
+      ]
+    },
+    {
+      "name": "filings table honest empty state",
+      "pass": true,
+      "expected": "explicit empty row",
+      "actual": [
+        "No filings",
+        "insufficient data"
+      ]
+    },
+    {
+      "name": "maintenance table honest empty state",
+      "pass": true,
+      "expected": "explicit empty row",
+      "actual": [
+        "No maintenance orders",
+        "insufficient data"
+      ]
+    },
+    {
+      "name": "rental inventory renders all 8 items",
+      "pass": true,
+      "expected": ">=8 rows in first table",
+      "actual": 9
+    },
+    {
+      "name": "first rental item row exact against SQL (chain/binder kit economics and status)",
+      "pass": true,
+      "expected": "exact first row",
+      "actual": [
+        "RE-CHAIN-001 — Chain and binder kit",
+        "acquisition $300; replacement $400",
+        "available; good; owner Equipment Group LLC"
+      ]
+    },
+    {
+      "name": "rental assignments honest empty state",
+      "pass": true,
+      "expected": "No assignments row",
+      "actual": "No assignments"
+    },
+    {
+      "name": "by-service rollup renders all 19 services with exact zero economics at baseline",
+      "pass": true,
+      "expected": "19 zero rows",
+      "actual": [
+        [
+          "Additional equipment rental",
+          "equipment_rental",
+          "$0",
+          "$0",
+          "0"
+        ],
+        [
+          "ELD service",
+          "administrative",
+          "$0",
+          "$0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "by-entity rollup renders all 3 legal entities with exact zero economics",
+      "pass": true,
+      "expected": "3 zero rows",
+      "actual": [
+        [
+          "Equipment Group LLC",
+          "$0",
+          "$0"
+        ],
+        [
+          "GFS Truck & Trailer Repair LLC",
+          "$0",
+          "$0"
+        ],
+        [
+          "Truck Provider LLC",
+          "$0",
+          "$0"
+        ]
+      ]
+    },
+    {
+      "name": "unrelated query param does not fabricate a workflow-success banner",
+      "pass": false,
+      "expected": "no success banner for ?bogus-unrelated-param=1",
+      "actual": "success banner rendered — interface claims a workflow update was recorded in audit history when nothing happened"
+    },
+    {
+      "name": "controlled charge propagates exact aggregate arithmetic into metric cards (reversed 999999 excluded)",
+      "pass": true,
+      "expected": [
+        "Billable revenue=$200.32",
+        "Pass-throughs=$17",
+        "Commercial revenue=$125",
+        "Direct costs=$80",
+        "Gross contribution=$45",
+        "Net contribution=$42"
+      ],
+      "actual": []
+    },
+    {
+      "name": "participation metric reflects controlled active election exactly (1)",
+      "pass": true,
+      "expected": "Participation 1",
+      "actual": "PARTICIPATION 1"
+    },
+    {
+      "name": "controlled charge row renders exact invoice/contractor-service/amounts/status",
+      "pass": true,
+      "expected": "exact row texture",
+      "actual": [
+        "CTRL-AN-001",
+        "Synthetic Contractor 1 LLC — ELD service",
+        "charge $200.32; gov/premium $15; net $42",
+        "authorized"
+      ]
+    },
+    {
+      "name": "reversed charge row renders with honest reversed status (visible, not hidden)",
+      "pass": true,
+      "expected": "reversed row visible with honest status",
+      "actual": [
+        "CTRL-AN-REV",
+        "Synthetic Contractor 1 LLC — ELD service",
+        "charge $9,999.99; gov/premium $0; net $9,999.99",
+        "reversed"
+      ]
+    },
+    {
+      "name": "by-service rollup row exact for ELD service ($125 commercial / $42 net / 1 participant)",
+      "pass": true,
+      "expected": "$125/$42/1",
+      "actual": [
+        "ELD service",
+        "administrative",
+        "$125",
+        "$42",
+        "1"
+      ]
+    },
+    {
+      "name": "by-entity rollup exact (Truck Provider $125/$42; Equipment Group $0/$0 unchanged)",
+      "pass": true,
+      "expected": "entity separation exact",
+      "actual": {
+        "tp": [
+          "Truck Provider LLC",
+          "$125",
+          "$42"
+        ],
+        "eq": [
+          "Equipment Group LLC",
+          "$0",
+          "$0"
+        ]
+      }
+    },
+    {
+      "name": "ELD catalog card participation and net contribution propagate exactly (1 / $42)",
+      "pass": true,
+      "expected": "participation 1, net $42",
+      "actual": "ELD service administrative · eld pending ELD service represented in the legacy financial baseline; catalog row prevents omission and double-counting controls apply. Contractor price $200 monthly Participation 1 synthetic elections Cost $80 direct cost input Net contribution $42 verified charge rows only Truck Provider LLC inactive catalog record"
+    },
+    {
+      "name": "domain consent-lineage trigger rejects bare active election without consent evidence (enforcement positive witness)",
+      "pass": true,
+      "expected": "insert rejected by validate_ancillary_election_consent or transition trigger",
+      "actual": "active ancillary elections require typed consent evidence for exact disclosed terms"
+    },
+    {
+      "name": "post-cleanup metric cards restore exact zero baseline",
+      "pass": true,
+      "expected": "all $0",
+      "actual": []
+    },
+    {
+      "name": "controlled residue is zero and corpus restored exactly",
+      "pass": true,
+      "expected": "zero controlled rows, zero totals",
+      "actual": {
+        "charges": "0",
+        "elections": "0",
+        "chargeCount": "0",
+        "electionCount": "0"
+      }
+    }
+  ],
+  "artifacts": {
+    "corpus": {
+      "services": "19",
+      "versions": "19",
+      "elections": "0",
+      "charges": "0",
+      "filings": "0",
+      "rentalItems": "8",
+      "assignments": "0",
+      "maintenance": "0"
+    },
+    "baselineBodyPrefix": "Skip to main content Truck Provider OS Truck Provider LLC development synthetic data RECENT Executive Dashboard EXECUTIVE INTELLIGENCE Executive Dashboard Profitability Operating KPIs Performance Intelligence Intelligence Plane Reports CONTRACTORS AND OPERATIONS Contractors Operations Readiness Equipment Ownership Progress Lease Agreements Disputes FINANCIAL MANAGEMENT Settlements Escrow and Reser",
+    "catalogRowSample": [
+      [
+        "ELD service (eld_service) — ELD service represented in the legacy financial baseline; catalog row prevents omission and double-counting controls apply.",
+        "Truck Provider LLC",
+        "$200 monthly; cost $80; gov $0",
+        "pending; inactive; version 1",
+        "not_required pending approved rejected legal approval required active Save service"
+      ],
+      [
+        "Fuel administration (fuel_administration) — Fuel administration represented in the legacy financial baseline; catalog row prevents omission and double-counting controls apply.",
+        "Truck Provider LLC",
+        "$200.32 monthly; cost $0; gov $0",
+        "pending; inactive; version 1",
+        "not_required pending approved rejected legal approval required active Save service"
+      ]
+    ],
+    "catalogDiagnostics": [],
+    "eldCard": "ELD service administrative · eld pending ELD service represented in the legacy financial baseline; catalog row prevents omission and double-counting controls apply. Contractor price $200 monthly Participation 0 synthetic elections Cost $80 direct cost input Net contribution $0 verified charge rows o",
+    "rollupRowCount": 22,
+    "bogusParamAuditRows": {
+      "c": "query-na"
+    },
+    "postChargeRows": [
+      [
+        "CTRL-AN-REV",
+        "Synthetic Contractor 1 LLC — ELD service",
+        "charge $9,999.99; gov/premium $0; net $9,999.99",
+        "reversed"
+      ],
+      [
+        "CTRL-AN-001",
+        "Synthetic Contractor 1 LLC — ELD service",
+        "charge $200.32; gov/premium $15; net $42",
+        "authorized"
+      ]
+    ]
+  }
+}

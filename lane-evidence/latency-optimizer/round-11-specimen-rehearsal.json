@@ -1,0 +1,41 @@
+{
+  "capturedAt": "2026-12-27T22:53:30.450Z",
+  "procedure": "specimen-rehearsal-v1",
+  "methodology": "exact specimen procedure executed on scratch: pre-matrix, atomic single-transaction pair deployment (both drop/create pairs in ONE commit — the atomicity claim tested literally), post-matrix, performance spot-check, rollback texture, final matrix. matrix cells: 3 actors x 2 tables.",
+  "results": {
+    "preMatrix": {
+      "contractor/settlement_statements": 12,
+      "contractor/settlement_lines": 345,
+      "management/settlement_statements": 338,
+      "management/settlement_lines": 10617,
+      "anonymous/settlement_statements": 0,
+      "anonymous/settlement_lines": 0
+    },
+    "prePerfMs": 636.36,
+    "atomicDeploymentMs": 103.1,
+    "atomicityValidated": true,
+    "postMatrix": {
+      "contractor/settlement_statements": 12,
+      "contractor/settlement_lines": 345,
+      "management/settlement_statements": 338,
+      "management/settlement_lines": 10617,
+      "anonymous/settlement_statements": 0,
+      "anonymous/settlement_lines": 0
+    },
+    "postPerfMs": 12.18,
+    "rollbackExecuted": true,
+    "finalMatrix": {
+      "contractor/settlement_statements": 12,
+      "contractor/settlement_lines": 345,
+      "management/settlement_statements": 338,
+      "management/settlement_lines": 10617,
+      "anonymous/settlement_statements": 0,
+      "anonymous/settlement_lines": 0
+    },
+    "verdicts": {
+      "specimenVisibilityVerified": "POST-DEPLOY MATRIX IDENTICAL (6/6)",
+      "rollbackVerified": "FINAL MATRIX IDENTICAL TO PRE (6/6)",
+      "performanceDirection": "improved 636.36ms -> 12.18ms"
+    }
+  }
+}

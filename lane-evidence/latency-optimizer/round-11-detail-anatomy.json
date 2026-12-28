@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-27T17:08:13.683Z",
+  "methodology": "byte-copied production detail-page queries from app/portal/settlements/[id]/page.tsx, contractor runtime role, production RLS, 9 reps + 2 warmup. ARRANGEMENT NOTE: scratch DB carries migration 0262 (the landed freight index repair) — measurements represent CURRENT post-repair production state, not pre-repair.",
+  "arrangementDisposition": "read-only, rolled back; no variants",
+  "probeStatement": "5ec02979-3684-42b2-9c39-740a5d42d930",
+  "perQuery": {
+    "freight_by_statement": {
+      "p50ms": 14.79,
+      "rows": 454,
+      "share": 64.6
+    },
+    "lines_by_statement": {
+      "p50ms": 4.09,
+      "rows": 33,
+      "share": 17.9
+    },
+    "statement_join": {
+      "p50ms": 1.83,
+      "rows": 1,
+      "share": 8
+    },
+    "floor_deferral_balances": {
+      "p50ms": 1.58,
+      "rows": 0,
+      "share": 6.9
+    },
+    "floor_recoupments": {
+      "p50ms": 0.6,
+      "rows": 0,
+      "share": 2.6
+    }
+  },
+  "sumOfParts": 22.89,
+  "envelopeCompositeP50ms": 24.85,
+  "envelopeSamplesMs": [
+    24.7,
+    30.1,
+    27.7,
+    22.5,
+    24.8
+  ]
+}

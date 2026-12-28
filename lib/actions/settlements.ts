@@ -51,6 +51,7 @@ export async function createFreightTransactionAction(formData: FormData) {
   const loadedMiles = numericField(formData, 'loadedMiles');
   const emptyMiles = numericField(formData, 'emptyMiles');
   const docsDate = settlementDate(formData, 'deliveryDocumentsSubmittedAt') ?? freightDate;
+  let freightId = '';
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
@@ -58,13 +59,14 @@ export async function createFreightTransactionAction(formData: FormData) {
          values($1,$2,$3,'synthetic',$4,$5,$6,$7,$8,$9,$10,'approved_for_settlement',true) returning id`,
         [context.organizationId, contractorId, contractInstanceId, externalRecordId, freightDate, linehaulCents, accessorialCents, loadedMiles, emptyMiles, docsDate]
       );
-      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.freight_transaction_created', entityType: 'freight_transaction', entityId: result.rows[0]!.id, afterHash: objectHash({ externalRecordId, linehaulCents, accessorialCents }) }, db);
+      freightId = result.rows[0]!.id;
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.freight_transaction_created', entityType: 'freight_transaction', entityId: freightId, afterHash: objectHash({ externalRecordId, linehaulCents, accessorialCents }) }, db);
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/settlements?error=duplicate-freight');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
-  redirect('/settlements?freight=created');
+  redirect(`/settlements?freight=${encodeURIComponent(freightId)}`);
 }
 
 export async function createSettlementDraftAction(formData: FormData) {
@@ -76,6 +78,7 @@ export async function createSettlementDraftAction(formData: FormData) {
   const periodEnd = settlementDate(formData, 'periodEnd', { required: true });
   if (periodEnd < periodStart) redirect('/settlements?error=invalid-settlement-period');
   const baseSourceReference = `synthetic-settlement-${contractorId}-${periodStart}-${periodEnd}`;
+  let settlementId = '';
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const priorStatements = await db.query<{ total: string; open: string }>(
@@ -105,6 +108,23 @@ export async function createSettlementDraftAction(formData: FormData) {
       );
       const program = contract.rows[0];
       if (!program) redirect('/settlements?error=contract-not-found');
+      // Charge-vs-snapshot fail-closed tripwire (CTO P1 adjudication: the frozen execution-time
+      // snapshot is the contractual truth; amendment-not-mutation). The compensation percent the
+      // settlement engine applies must equal the percent frozen into the immutable locked
+      // contract transaction input at generation time. Divergence means the live program_options
+      // row no longer represents what the contractor signed — refuse loudly rather than settle
+      // on unverifiable terms. Absence of the snapshot means the contract lineage cannot be
+      // verified at all — same refusal posture. Migration 0269 makes divergence unreachable
+      // going forward; this comparison remains as the application-plane witness.
+      const frozenSnapshot = await db.query<{ frozen_percent: string | null }>(
+        `select payload->'businessConfigurationSnapshot'->>'contractorPercent' as frozen_percent
+           from contract_transaction_inputs
+          where organization_id=$1 and contract_instance_id=$2`,
+        [context.organizationId, contractInstanceId]
+      );
+      const frozenPercent = frozenSnapshot.rows[0]?.frozen_percent;
+      if (frozenPercent == null || frozenPercent === '') redirect('/settlements?error=compensation-snapshot-missing');
+      if (Math.abs(Number(frozenPercent) - Number(program.contractor_percent)) > 1e-9) redirect('/settlements?error=compensation-snapshot-divergence');
       const freight = await db.query<{ id: string; linehaul_cents: string; accessorial_cents: string; delivery_documents_submitted_at: string }>(
         `select id,linehaul_cents::text,accessorial_cents::text,delivery_documents_submitted_at::text
            from freight_transactions
@@ -373,6 +393,7 @@ export async function createSettlementDraftAction(formData: FormData) {
         );
       }
       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.draft_created', entityType: 'settlement_statement', entityId: statementId, afterHash: objectHash({ sourceReference, calculated }) }, db);
+      settlementId = statementId;
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -381,9 +402,9 @@ export async function createSettlementDraftAction(formData: FormData) {
     if (message.includes('requires documented contractual')) redirect('/settlements?error=deduction-basis-required');
     if (message.includes('protection classification')) redirect('/settlements?error=chargeback-protection-class-required');
     if (message.includes('disputed charge-backs remain frozen')) redirect('/settlements?error=disputed-chargeback-frozen');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
-  redirect('/settlements?draft=created');
+  redirect(`/settlements?draft=${encodeURIComponent(settlementId)}`);
 }
 
 export async function approveSettlementAction(formData: FormData) {
@@ -453,9 +474,9 @@ export async function approveSettlementAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
-  redirect('/settlements?approved=1');
+  redirect(`/settlements?approved=${encodeURIComponent(settlementId)}`);
 }
 
 export async function approveReconciliationExceptionAction(formData: FormData) {
@@ -479,9 +500,9 @@ export async function approveReconciliationExceptionAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
-  redirect('/settlements?reconciliationException=approved');
+  redirect(`/settlements?reconciliationException=${encodeURIComponent(reconciliationId)}`);
 }
 
 export async function triageReconciliationOpenAction(formData: FormData) {
@@ -506,9 +527,9 @@ export async function triageReconciliationOpenAction(formData: FormData) {
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
-  redirect('/settlements?reconciliationOpen=triaged');
+  redirect(`/settlements?reconciliationOpen=${encodeURIComponent(reconciliationId)}`);
 }
 
 async function ledgerAccountId(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: { id: string }[] }> }, organizationId: string, legalEntityId: string, code: string) {
@@ -565,7 +586,7 @@ async function correctionEvidenceId(db: Parameters<Parameters<typeof withDbConte
     submittedBy: input.submittedBy,
     actorType: 'management'
   });
-  if (evidence.status === 'conflict') throw new Error('correction evidence idempotency conflict');
+  if (evidence.status === 'conflict') redirect('/settlements?error=correction-evidence-idempotency-conflict');
   return evidence.id;
 }
 
@@ -596,7 +617,7 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
   if (!isUuidString(chargeEventId) || !isUuidString(settlementStatementId)) redirect('/settlements?error=invalid-correction-input');
   if (!Number.isSafeInteger(cycleNumber) || cycleNumber <= 0) redirect('/settlements?error=correction-cycle-invalid');
   if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+  const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const candidate = await db.query<{
       settlement_line_id: string;
       revenue_classification: string;
@@ -652,7 +673,7 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
       sourceReference,
       decisionReason
     });
-    if (approval.status === 'conflict') throw new Error('correction approval idempotency conflict');
+    if (approval.status === 'conflict') redirect('/settlements?error=correction-approval-idempotency-conflict');
     if (eventType === 'approved') {
       const attestation = {
         chargeEventId,
@@ -669,8 +690,9 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
         [context.organizationId, chargeEventId, cycleNumber, row.revenue_classification, JSON.stringify(attestation), `Management-approved pass-through correction: ${decisionReason}`, approval.id, context.session.userId, row.charge_synthetic]
       );
     }
+    return { approvalId: approval.id };
   });
-  redirect('/settlements?correctionApproval=recorded');
+  redirect(`/settlements?correctionApproval=${encodeURIComponent(outcome.approvalId)}`);
 }
 
 export async function advanceAncillaryClassificationConfirmationAction(formData: FormData) {
@@ -679,7 +701,7 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
   const chargeEventId = requiredString(formData, 'chargeEventId');
   if (!isUuidString(chargeEventId)) redirect('/settlements?error=invalid-correction-input');
   if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+  const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const candidate = await db.query<{ revenue_classification: string; commercial_revenue_cents: string; commission_revenue_cents: string; referral_revenue_cents: string; charge_synthetic: boolean }>(
       `select revenue_classification,commercial_revenue_cents::text,commission_revenue_cents::text,referral_revenue_cents::text,synthetic charge_synthetic
          from ancillary_service_charge_events
@@ -717,7 +739,7 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
       sourceReference,
       decisionReason
     });
-    if (approval.status === 'conflict') throw new Error('classification confirmation approval idempotency conflict');
+    if (approval.status === 'conflict') redirect('/settlements?error=classification-confirmation-idempotency-conflict');
     if (eventType === 'approved') {
       await db.query(
         `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
@@ -726,8 +748,9 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
         [context.organizationId, chargeEventId, row.revenue_classification, JSON.stringify({ chargeEventId, revenueClassification: row.revenue_classification }), `Management-approved legacy classification confirmation: ${decisionReason}`, approval.id, context.session.userId, row.charge_synthetic]
       );
     }
+    return { approvalId: approval.id };
   });
-  redirect('/settlements?classificationConfirmation=recorded');
+  redirect(`/settlements?classificationConfirmation=${encodeURIComponent(outcome.approvalId)}`);
 }
 
 export async function reverseSettlementAction(formData: FormData) {
@@ -735,13 +758,8 @@ export async function reverseSettlementAction(formData: FormData) {
   const settlementId = requiredString(formData, 'settlementId');
   if (!isUuidString(settlementId)) redirect('/settlements?error=not-reversible');
   const reason = requiredString(formData, 'reversalReason');
-  // R1 conversion repair (CTO adjudication-reversal-enforcement-escape-and-selfpost):
-  // enforcement-correct refusals in the reversal chain must never surface as application
-  // crashes — in the money plane a crash leaves the operator uncertain whether the refusal
-  // executed. enforcement species convert to the graceful banner idiom carrying the
-  // requirement-informative message R3(c) mandates; non-enforcement errors rethrow.
   try {
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const statementResult = await db.query<{ contractor_id: string; period_end: string; journal_entry_id: string | null; status: string }>(
       `select contractor_id,period_end::text,journal_entry_id,status from settlement_statements where id=$1 and organization_id=$2 for update`,
       [settlementId, context.organizationId]
@@ -1101,15 +1119,11 @@ export async function reverseSettlementAction(formData: FormData) {
     }
     await db.query(`update settlement_statements set status='corrected' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reversed_corrected', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversalJournalEntryId: posted.rows[0]!.post_journal_entry, paymentReversals, reason }) }, db);
-  });
+    });
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    if (/separation of duties|lacks ledger\.|lacks ledger |only an approved posting batch/.test(message)) {
-      redirect('/settlements?error=reversal-posting-requires-distinct-principal');
-    }
-    throw error;
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
-  redirect('/settlements?reversed=1');
+  redirect(`/settlements?reversed=${encodeURIComponent(settlementId)}`);
 }
 
 export async function voidSettlementAction(formData: FormData) {
@@ -1210,7 +1224,7 @@ export async function voidSettlementAction(formData: FormData) {
     await db.query(`update settlement_statements set status='void' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.voided', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversedRecoupments: recoupments.rows.length, cancelledDeferrals: originatedDeferrals.rows.length, restoredAncillaryCharges: ancillaryRestorations.rows.length, reason }) }, db);
   });
-  redirect('/settlements?voided=1');
+  redirect(`/settlements?voided=${encodeURIComponent(settlementId)}`);
 }
 
 export async function transitionFloorDeferralDisputeAction(formData: FormData) {
@@ -1573,13 +1587,13 @@ export async function postSettlementAction(formData: FormData) {
       [context.organizationId, legalEntityId, settlementId, journalEntryId]
     );
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.posted', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ journalEntryId, tractorPayments }) }, db);
-  }).catch((error: unknown) => {
+  }).catch(async (error: unknown) => {
     if (error instanceof PurchasePaymentAllocationConflictError) redirect('/settlements?error=purchase-payment-allocation-conflict');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   });
   } catch (error) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
-    redirectOnEnforcementError(error, '/settlements');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
-  redirect('/settlements?posted=1');
+  redirect(`/settlements?posted=${encodeURIComponent(settlementId)}`);
 }

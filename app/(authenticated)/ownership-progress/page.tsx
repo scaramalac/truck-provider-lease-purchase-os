@@ -14,12 +14,21 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
     const equipment = await db.query(`select id,unit_type,unit_number,model_year,condition_status from equipment_units order by unit_number`);
     const schedules = await db.query(`select ps.*,c.legal_name,eu.unit_number,eu.unit_type,ci.status contract_status from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by ps.created_at desc`);
     const payments = await db.query(`select * from purchase_payment_events order by payment_date desc,created_at desc limit 100`);
+    const paymentsCountResult = await db.query(`select count(*)::text as total from purchase_payment_events`);
+    const paymentsParsedTotal = Number(paymentsCountResult.rows[0]?.total ?? 0);
+    const paymentsTotalCount = paymentsParsedTotal > 0 || payments.rows.length === 0 ? paymentsParsedTotal : undefined;
     const paymentTotals = await db.query(`select purchase_schedule_id,coalesce(sum(amount_cents),0)::text amount_cents,coalesce(sum(principal_cents),0)::text principal_cents,coalesce(sum(interest_cents),0)::text interest_cents,coalesce(sum(fee_cents),0)::text fee_cents from purchase_payment_events group by purchase_schedule_id`);
     const installments = await db.query(`select * from purchase_schedule_installments order by purchase_schedule_id,installment_number limit 100`);
+    const installmentsCountResult = await db.query(`select count(*)::text as total from purchase_schedule_installments`);
+    const installmentsParsedTotal = Number(installmentsCountResult.rows[0]?.total ?? 0);
+    const installmentsTotalCount = installmentsParsedTotal > 0 || installments.rows.length === 0 ? installmentsParsedTotal : undefined;
     const installmentAdjustments = await db.query(`select purchase_schedule_id,coalesce(sum(scheduled_amount_cents) filter(where status='void'),0)::text voided_installment_cents from purchase_schedule_installments group by purchase_schedule_id`);
     const acquisitions = await db.query(`select a.id,eu.unit_number,a.acquisition_date::text,a.total_landed_cost_cents,a.status from equipment_acquisition_records a left join equipment_units eu on eu.id=a.equipment_unit_id and eu.organization_id=a.organization_id order by a.created_at desc limit 100`);
     const titleEvents = await db.query(`select t.*,c.legal_name,eu.unit_number from title_transfer_events t join purchase_schedules ps on ps.id=t.purchase_schedule_id and ps.organization_id=t.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by t.created_at desc limit 100`);
-    return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, paymentTotals: paymentTotals.rows, installments: installments.rows, installmentAdjustments: installmentAdjustments.rows, titleEvents: titleEvents.rows, acquisitions: acquisitions.rows };
+    const titleEventsCountResult = await db.query(`select count(*)::text as total from title_transfer_events t join purchase_schedules ps on ps.id=t.purchase_schedule_id and ps.organization_id=t.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id`);
+    const titleEventsParsedTotal = Number(titleEventsCountResult.rows[0]?.total ?? 0);
+    const titleEventsTotalCount = titleEventsParsedTotal > 0 || titleEvents.rows.length === 0 ? titleEventsParsedTotal : undefined;
+    return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, paymentsTotalCount, paymentTotals: paymentTotals.rows, installments: installments.rows, installmentsTotalCount, installmentAdjustments: installmentAdjustments.rows, titleEvents: titleEvents.rows, titleEventsTotalCount, acquisitions: acquisitions.rows };
   });
   const paymentTotalsByScheduleId = new Map(data.paymentTotals.map((row) => [row.purchase_schedule_id, row]));
   const voidedInstallmentByScheduleId = new Map(data.installmentAdjustments.map((row) => [row.purchase_schedule_id, Number(row.voided_installment_cents)]));
@@ -111,15 +120,15 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
 
     <div className="grid gap-4 xl:grid-cols-2">
       <Card title="Payment schedule installments">
-        <DataTable headers={['Schedule', '#', 'Due date', 'Scheduled', 'Principal', 'Financing', 'Status']} rows={data.installments.map((row) => { const schedule = data.schedules.find((item) => item.id === row.purchase_schedule_id); return [schedule ? `${schedule.legal_name} / ${schedule.unit_number}` : '—', row.installment_number, row.due_date?.toISOString?.().slice(0, 10) ?? String(row.due_date).slice(0, 10), formatCents(row.scheduled_amount_cents), formatCents(row.principal_cents), formatCents(row.financing_charge_cents), row.status]; })} />
+        <DataTable headers={['Schedule', '#', 'Due date', 'Scheduled', 'Principal', 'Financing', 'Status']} rows={data.installments.map((row) => { const schedule = data.schedules.find((item) => item.id === row.purchase_schedule_id); return [schedule ? `${schedule.legal_name} / ${schedule.unit_number}` : '—', row.installment_number, row.due_date?.toISOString?.().slice(0, 10) ?? String(row.due_date).slice(0, 10), formatCents(row.scheduled_amount_cents), formatCents(row.principal_cents), formatCents(row.financing_charge_cents), row.status]; })} totalCount={data.installmentsTotalCount} />
       </Card>
       <Card title="Append-only payment events">
-        <DataTable headers={['Schedule', 'Date', 'Amount', 'Principal', 'Financing', 'Fees', 'Source']} rows={data.payments.map((row) => { const schedule = data.schedules.find((item) => item.id === row.purchase_schedule_id); return [schedule ? `${schedule.legal_name} / ${schedule.unit_number}` : '—', row.payment_date?.toISOString?.().slice(0, 10) ?? String(row.payment_date).slice(0, 10), formatCents(row.amount_cents), formatCents(row.principal_cents), formatCents(row.interest_cents), formatCents(row.fee_cents), row.source_reference ?? '—']; })} />
+        <DataTable headers={['Schedule', 'Date', 'Amount', 'Principal', 'Financing', 'Fees', 'Source']} rows={data.payments.map((row) => { const schedule = data.schedules.find((item) => item.id === row.purchase_schedule_id); return [schedule ? `${schedule.legal_name} / ${schedule.unit_number}` : '—', row.payment_date?.toISOString?.().slice(0, 10) ?? String(row.payment_date).slice(0, 10), formatCents(row.amount_cents), formatCents(row.principal_cents), formatCents(row.interest_cents), formatCents(row.fee_cents), row.source_reference ?? '—']; })} totalCount={data.paymentsTotalCount} />
       </Card>
     </div>
 
     <Card title="Title-transfer milestone history">
-      <DataTable headers={['Contractor/equipment', 'Event', 'Status', 'Date', 'Notes']} rows={data.titleEvents.map((row) => [`${row.legal_name} / ${row.unit_number}`, row.event_type, row.status, row.event_date?.toISOString?.().slice(0, 10) ?? String(row.event_date).slice(0, 10), row.notes ?? '—'])} />
+      <DataTable headers={['Contractor/equipment', 'Event', 'Status', 'Date', 'Notes']} rows={data.titleEvents.map((row) => [`${row.legal_name} / ${row.unit_number}`, row.event_type, row.status, row.event_date?.toISOString?.().slice(0, 10) ?? String(row.event_date).slice(0, 10), row.notes ?? '—'])} totalCount={data.titleEventsTotalCount} />
     </Card>
   </div>;
 }

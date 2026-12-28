@@ -1,11 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
+import { consumeEnforcementFlash } from '@/lib/actions/enforcement-errors';
 import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { calculateEscrowInterestAction, closeEscrowAccountAction, payEscrowInterestAction, processEscrowRefundAction, processMaintenanceDisbursementAction, reconcileEscrowAction, recordTreasuryRateAction, reverseEscrowTransactionAction } from '@/lib/actions/escrow';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
+import { isUuidString } from '@/lib/validation-guards';
 
 function money(value: unknown) {
   return `$${(Number(value ?? 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -14,6 +16,7 @@ function money(value: unknown) {
 export default async function EscrowPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('escrow.read');
+  const flashMessage = await consumeEnforcementFlash(typeof params.flash === 'string' ? params.flash : null, '/escrow-reserves', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -31,9 +34,17 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
          from escrow_transactions et join escrow_accounts ea on ea.id=et.escrow_account_id and ea.organization_id=et.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id
         where et.organization_id=$1 order by et.transaction_date desc,et.sequence_number desc limit 200`, [context.organizationId]
     );
+    const transactionsCount = await db.query(
+      `select count(*)::text as total
+         from escrow_transactions et join escrow_accounts ea on ea.id=et.escrow_account_id and ea.organization_id=et.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id
+        where et.organization_id=$1`, [context.organizationId]
+    );
     const rates = await db.query(`select id,auction_date::text,security_term,yield_percent::text,source_record_identifier,source_url,retrieval_date::text from treasury_rate_records where organization_id=$1 order by auction_date desc limit 50`, [context.organizationId]);
+    const ratesCount = await db.query(`select count(*)::text as total from treasury_rate_records where organization_id=$1`, [context.organizationId]);
     const periods = await db.query(`select p.id,p.escrow_account_id,c.legal_name,ea.account_type,p.period_start::text,p.period_end::text,p.applicable_rate_percent::text,p.interest_cents::text,p.methodology_status,p.day_count_convention from escrow_interest_periods p join escrow_accounts ea on ea.id=p.escrow_account_id and ea.organization_id=p.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where p.organization_id=$1 order by p.period_end desc limit 100`, [context.organizationId]);
+    const periodsCount = await db.query(`select count(*)::text as total from escrow_interest_periods p join escrow_accounts ea on ea.id=p.escrow_account_id and ea.organization_id=p.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where p.organization_id=$1`, [context.organizationId]);
     const reconciliations = await db.query(`select reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status from reconciliation_records where organization_id=$1 and reconciliation_type ilike '%escrow%' order by created_at desc limit 50`, [context.organizationId]);
+    const reconciliationsCount = await db.query(`select count(*)::text as total from reconciliation_records where organization_id=$1 and reconciliation_type ilike '%escrow%'`, [context.organizationId]);
     const postingUsers = await db.query(
       `select user_id as id,full_name from auth_identity_authority_projection($1,$2,null,null,$3::text[],null) order by created_at desc limit 8`,
       [sessionTokenHash, context.organizationId, ['company_owner', 'financial_controller', 'accounting']]
@@ -42,7 +53,11 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
       `select id,contractor_id,original_filename,created_at::text from document_objects where organization_id=$1 and owner_type='contractor' and contractor_id is not null and malware_scan_status in ('clean','not_required') order by created_at desc limit 100`,
       [context.organizationId]
     );
-    return { accounts, transactions, rates, periods, reconciliations, postingUsers, supportingDocuments };
+    const parsedTransactionsTotal = Number(transactionsCount.rows[0]?.total ?? 0);
+    const parsedRatesTotal = Number(ratesCount.rows[0]?.total ?? 0);
+    const parsedPeriodsTotal = Number(periodsCount.rows[0]?.total ?? 0);
+    const parsedReconciliationsTotal = Number(reconciliationsCount.rows[0]?.total ?? 0);
+    return { accounts, transactions, rates, periods, reconciliations, postingUsers, supportingDocuments, transactionsTotalCount: parsedTransactionsTotal > 0 || transactions.rows.length === 0 ? parsedTransactionsTotal : undefined, ratesTotalCount: parsedRatesTotal > 0 || rates.rows.length === 0 ? parsedRatesTotal : undefined, periodsTotalCount: parsedPeriodsTotal > 0 || periods.rows.length === 0 ? parsedPeriodsTotal : undefined, reconciliationsTotalCount: parsedReconciliationsTotal > 0 || reconciliations.rows.length === 0 ? parsedReconciliationsTotal : undefined };
   });
   const totals = data.accounts.rows.reduce((acc, row) => ({
     principal: acc.principal + Number(row.principal_cents),
@@ -78,7 +93,41 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     'invalid-preparer-user': 'Preparer user must be an active user with ledger preparation permission.',
     'closed-or-missing-period': 'No open accounting period exists for that transaction date.'
   };
-  const successMessage = params['maintenance-disbursement'] === 'recorded' ? 'Synthetic maintenance reserve disbursement recorded; no real funds moved.' : params['maintenance-disbursement'] === 'duplicate' ? 'Duplicate maintenance disbursement request ignored; no additional entry was created.' : params.interest === 'calculated' ? 'Provisional Treasury-based interest calculated and journal-posted.' : params.interest === 'paid' ? 'Synthetic interest payment recorded; no real funds moved.' : params.closing ? 'Synthetic termination refund workflow started.' : params.refund ? 'Synthetic escrow refund recorded; no real funds moved.' : params.reversal ? 'Escrow reversal recorded.' : params.reconciliation ? 'Escrow reconciliation recorded.' : params.rate ? 'Treasury rate evidence recorded.' : 'Synthetic escrow workflow update recorded.';
+  const uuidParam = (key: string) => {
+    const value = typeof params[key] === 'string' ? params[key] : null;
+    return value && isUuidString(value) ? value : null;
+  };
+  const verification = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const rateId = uuidParam('rate');
+    const interestId = uuidParam('interest');
+    const interestPaymentId = uuidParam('interest_payment');
+    const closingId = uuidParam('closing');
+    const refundId = uuidParam('refund');
+    const reversalId = uuidParam('reversal');
+    const reconciliationId = uuidParam('reconciliation');
+    const maintenanceDisbursementId = uuidParam('maintenance_disbursement');
+    const [rate, interest, interestPayment, closing, refund, reversal, reconciliation, maintenanceDisbursement] = await Promise.all([
+      rateId ? db.query<{ id: string }>(`select id from treasury_rate_records where id=$1 and organization_id=$2 limit 1`, [rateId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      interestId ? db.query<{ id: string }>(`select id from escrow_interest_periods where id=$1 and organization_id=$2 limit 1`, [interestId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      interestPaymentId ? db.query<{ id: string }>(`select t.id from escrow_transactions t join escrow_interest_postings ep on ep.escrow_transaction_id=t.id and ep.organization_id=t.organization_id and ep.posting_type='payment' where t.id=$1 and t.organization_id=$2 and t.transaction_type='interest_payment' limit 1`, [interestPaymentId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      closingId ? db.query<{ id: string }>(`select id from escrow_accounts where id=$1 and organization_id=$2 and status in ('closing','closed') and termination_date is not null and final_accounting_document_id is not null limit 1`, [closingId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      refundId ? db.query<{ id: string }>(`select id from escrow_transactions where id=$1 and organization_id=$2 and transaction_type='refund' limit 1`, [refundId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      reversalId ? db.query<{ id: string }>(`select id from escrow_transactions where id=$1 and organization_id=$2 and reversal_of_id is not null and transaction_type in ('interest_accrual_reversal','interest_payment_reversal','correction') limit 1`, [reversalId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      reconciliationId ? db.query<{ id: string }>(`select id from reconciliation_records where id=$1 and organization_id=$2 and reconciliation_type ilike '%escrow%' limit 1`, [reconciliationId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      maintenanceDisbursementId ? db.query<{ id: string }>(`select id from escrow_transactions where id=$1 and organization_id=$2 and transaction_type='maintenance_disbursement' limit 1`, [maintenanceDisbursementId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] })
+    ]);
+    return {
+      rate: Boolean(rate.rows[0]),
+      interest: Boolean(interest.rows[0]),
+      interestPayment: Boolean(interestPayment.rows[0]),
+      closing: Boolean(closing.rows[0]),
+      refund: Boolean(refund.rows[0]),
+      reversal: Boolean(reversal.rows[0]),
+      reconciliation: Boolean(reconciliation.rows[0]),
+      maintenanceDisbursement: Boolean(maintenanceDisbursement.rows[0])
+    };
+  });
+  const successMessage = verification.maintenanceDisbursement ? 'Synthetic maintenance reserve disbursement recorded; no real funds moved.' : verification.interest ? 'Provisional Treasury-based interest calculated and journal-posted.' : verification.interestPayment ? 'Synthetic interest payment recorded; no real funds moved.' : verification.closing ? 'Synthetic termination refund workflow started.' : verification.refund ? 'Synthetic escrow refund recorded; no real funds moved.' : verification.reversal ? 'Escrow reversal recorded.' : verification.reconciliation ? 'Escrow reconciliation recorded.' : verification.rate ? 'Treasury rate evidence recorded.' : null;
   const transactionRows = data.transactions.rows.map((row) => ({
     id: row.id,
     searchText: [row.legal_name, row.account_type, row.transaction_date, row.transaction_type, row.description].filter(Boolean).join(' '),
@@ -89,7 +138,7 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error] ?? params.error}</p> : null}{params.rate || params.interest || params.closing || params.refund || params.reversal || params.reconciliation || params['maintenance-disbursement'] ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
+    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error && errorMessages[params.error] ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error]}</p> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{flashMessage}</p> : null}{successMessage ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
 
     <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
       <Card title="Escrow principal"><div className="text-2xl font-bold">{money(totals.principal)}</div><p className="text-xs text-muted">synthetic contractor liability</p></Card>
@@ -155,12 +204,12 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     </div></Card>
 
     <div className="grid gap-5 xl:grid-cols-2">
-      <Card title="Interest periods and methodology"><DataTable headers={['Contractor', 'Account', 'Period', 'Rate', 'Interest', 'Methodology']} rows={data.periods.rows.length ? data.periods.rows.map((row) => [row.legal_name, row.account_type, `${row.period_start} – ${row.period_end}`, `${row.applicable_rate_percent}% ${row.day_count_convention}`, money(row.interest_cents), row.methodology_status]) : [['—', 'No interest periods yet', '—', '—', '—', '—']]} /></Card>
-      <Card title="Treasury source records"><DataTable headers={['Auction', 'Term', 'Yield', 'Source record', 'Retrieved']} rows={data.rates.rows.length ? data.rates.rows.map((row) => [row.auction_date, row.security_term, `${row.yield_percent}%`, <a key={row.id} className="text-primary" href={row.source_url}>{row.source_record_identifier}</a>, row.retrieval_date]) : [['—', 'No Treasury rates recorded', '—', '—', '—']]} /></Card>
+      <Card title="Interest periods and methodology"><DataTable headers={['Contractor', 'Account', 'Period', 'Rate', 'Interest', 'Methodology']} rows={data.periods.rows.length ? data.periods.rows.map((row) => [row.legal_name, row.account_type, `${row.period_start} – ${row.period_end}`, `${row.applicable_rate_percent}% ${row.day_count_convention}`, money(row.interest_cents), row.methodology_status]) : [['—', 'No interest periods yet', '—', '—', '—', '—']]} totalCount={data.periodsTotalCount} /></Card>
+      <Card title="Treasury source records"><DataTable headers={['Auction', 'Term', 'Yield', 'Source record', 'Retrieved']} rows={data.rates.rows.length ? data.rates.rows.map((row) => [row.auction_date, row.security_term, `${row.yield_percent}%`, <a key={row.id} className="text-primary" href={row.source_url}>{row.source_record_identifier}</a>, row.retrieval_date]) : [['—', 'No Treasury rates recorded', '—', '—', '—']]} totalCount={data.ratesTotalCount} /></Card>
     </div>
 
-    <Card title="Escrow reconciliation status"><DataTable headers={['Type', 'Period', 'Subledger source', 'General ledger', 'Variance', 'Status']} rows={data.reconciliations.rows.length ? data.reconciliations.rows.map((row) => [row.reconciliation_type, `${row.period_start} – ${row.period_end}`, money(row.source_control_total_cents), money(row.ledger_control_total_cents), money(row.variance_cents), row.status]) : [['—', 'No escrow reconciliation records yet', '—', '—', '—', '—']]} /></Card>
+    <Card title="Escrow reconciliation status"><DataTable headers={['Type', 'Period', 'Subledger source', 'General ledger', 'Variance', 'Status']} rows={data.reconciliations.rows.length ? data.reconciliations.rows.map((row) => [row.reconciliation_type, `${row.period_start} – ${row.period_end}`, money(row.source_control_total_cents), money(row.ledger_control_total_cents), money(row.variance_cents), row.status]) : [['—', 'No escrow reconciliation records yet', '—', '—', '—', '—']]} totalCount={data.reconciliationsTotalCount} /></Card>
 
-    <Card title="Account transaction history" subtitle="Search, filter, sort, paginate and review correction controls without hiding financial detail"><InteractiveTable tableKey="escrow-transactions" caption="Escrow account transaction history" headers={['Contractor', 'Account', 'Date', 'Type', 'Amount', 'Principal effect', 'Interest effect', 'Description', 'Correction']} rows={transactionRows} emptyMessage="No escrow transactions match the current view" /></Card>
+    <Card title="Account transaction history" subtitle="Search, filter, sort, paginate and review correction controls without hiding financial detail"><InteractiveTable tableKey="escrow-transactions" caption="Escrow account transaction history" headers={['Contractor', 'Account', 'Date', 'Type', 'Amount', 'Principal effect', 'Interest effect', 'Description', 'Correction']} rows={transactionRows} totalCount={data.transactionsTotalCount} emptyMessage="No escrow transactions match the current view" /></Card>
   </div>;
 }
