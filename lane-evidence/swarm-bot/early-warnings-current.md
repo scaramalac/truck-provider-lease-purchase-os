@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-28T16:56:01.491Z)
+# SWARM BOT early warnings — current (2026-12-28T17:01:01.432Z)
 
 Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **59**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T16:35:25.000Z |
-| warning | cto | idle | 1h 13m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
-| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-28T16:35:14.000Z |
+| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T16:38:40.000Z |
+| warning | cto | idle | 1h 18m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 10h 39m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 10h 44m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T16:38:37.000Z |
 
 ## Freeze-window warnings
 - **critical** 02733e9 landed on a frozen product surface after HARD FREEZE with no exemption channel: scenario-store write-path conversion: union-permission residual closed — ScenarioStoreContext now requires managementPermissions (compile-forcing rename), write authority over scenario version history evaluates the management-provenance set only; contractor-role grants can no longer transmute into versioning authority; suite 12/12 green on isolated repro estate
