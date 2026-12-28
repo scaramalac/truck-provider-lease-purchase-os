@@ -1,22 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-28T06:41:13.460Z)
+# SWARM BOT early warnings — current (2026-12-28T06:46:06.327Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **21**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **23**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 22m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T06:18:31.000Z |
-| warning | arman | idle | 23m | lovely-fruitadens | — | 2026-12-28T06:17:59.000Z |
-| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T06:20:08.000Z |
-| warning | compliance | idle | 21m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T06:19:27.000Z |
-| critical | cto | dead | 2h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
-| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T06:19:16.000Z |
-| warning | gino | idle | 21m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-28T06:19:16.000Z |
+| critical | cto | dead | 2h 7m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
+| warning | local-security-reviewer | idle | 24m | necessary-chord | — | 2026-12-28T06:22:04.000Z |
+| warning | metric | idle | 24m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T06:21:33.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | oc-fleet | idle | 24m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | oc-fleet | idle | 29m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-28T06:18:32.000Z |
+| warning | pr-shepherd | idle | 22m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T06:23:54.000Z |
+| warning | security-reviewer | idle | 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T06:21:54.000Z |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-28T06:26:06.000Z |
 
 ## Freeze-window warnings
+- **critical** 7626967 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(compliance): uuid-shape guards before verification queries — malformed ids render silent not 500 (security minor)
+- **critical** 5cd7f38 landed on a frozen product surface after HARD FREEZE with no exemption channel: Compliance plane: multi-vector error keyed-maps + governance/workflow/supplemental event-identity conversions
 - **critical** a27fd5e landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(prepare): restore em-dash mojibake in oc-lp20 worker output
 - **critical** 511d8c0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Direct echo kills: operating-kpis + lease-agreements/prepare keyed-maps and event-identity conversions
 - **critical** 56aec27 landed on a frozen product surface after HARD FREEZE with no exemption channel: totalCount propagation batch D: finance-plane completeness-assertion truthfulness (ancillary/finance)

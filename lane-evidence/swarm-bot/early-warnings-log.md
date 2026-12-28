@@ -3179,3 +3179,17 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-28T06:18:32.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T06:46:06.327Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `local-security-reviewer` entered idle (was active), age 24m, last activity 2026-12-28T06:22:04.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 24m, last activity 2026-12-28T06:21:33.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-28T06:23:54.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-28T06:21:54.000Z; assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-28T06:26:06.000Z; assignment: Traceability union repair plus architecture current-state documentation
