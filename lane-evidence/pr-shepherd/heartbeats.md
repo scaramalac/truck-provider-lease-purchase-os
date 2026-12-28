@@ -2329,3 +2329,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady
 - Canon: fixture repair waves 2-4 green (floor 16/16, reversal 9/9 uuid-single-write, interest 8/8); three genus replication templates; enforcement biting fixtures
+
+## cycle 356 — 2026-12-28T13:58:16Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: HIGH export-meta newline injection found+repaired same cycle (hash-authenticates-forgery species); fixture waves 4-8 complete
