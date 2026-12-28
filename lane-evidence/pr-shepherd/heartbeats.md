@@ -2349,3 +2349,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady
 - Canon: AP-W2 verdict FINAL MR-1..5 PASS (11/12 engines byte-identical); fixture oracle-invariance zero cent movement; gate-c root cause byte-isolated
+
+## cycle 360 — 2026-12-28T15:38:44Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: AUTH-C3 tranche-2 LANDED (positive enumeration both admission sites, mirror-exact); SA phantom confirmed; actor-class adjudication certification-blocking
