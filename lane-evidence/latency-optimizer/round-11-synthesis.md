@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 55 (gate-case specimen)**: R11-L100 made actionable — byte-ready scan-probe QueryCase entries with measured expectations and budget guidance; non-authoritative packaging, all recommendations now carry specimens.
+
 **Artifact 54 (scan matrix final)**: 5/5 genera complete — pmr org-only 21-30x; leverage orders exactly by probe-chain structure (mechanism now predicts magnitudes); no scan genus where repair is marginal.
 
 **Artifact 53 (scan-genus matrix)**: matrix complete — journal 35-49x, settlement_lines pair 85-93x in-session interleaved; scan leverage genus-uniform 34-136x across all hot tables, strongest row complete in breadth and depth.
