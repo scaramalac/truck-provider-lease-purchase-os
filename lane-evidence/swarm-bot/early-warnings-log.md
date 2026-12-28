@@ -3455,3 +3455,11 @@
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-28T09:04:27.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-28T09:05:41.000Z; assignment: V5 conformance review
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T09:31:01.847Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-28T09:10:04.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T09:08:44.000Z; assignment: Security review/verdict relay
