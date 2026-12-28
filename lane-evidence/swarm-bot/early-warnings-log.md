@@ -3435,3 +3435,8 @@
 - WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-28T08:44:50.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T08:45:59.000Z; assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-28T08:45:40.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T09:11:01.703Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
