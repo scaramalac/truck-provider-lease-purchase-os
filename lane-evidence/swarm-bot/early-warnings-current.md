@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-28T15:36:02.413Z)
+# SWARM BOT early warnings — current (2026-12-28T15:41:02.384Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **57**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **57**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 2h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 9h 19m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
-| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-28T15:14:54.000Z |
+| critical | oc-fleet | dead | 9h 24m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T15:18:30.000Z |
 
 ## Freeze-window warnings
 - **critical** dadd042 landed on a frozen product surface after HARD FREEZE with no exemption channel: inversion-polarity tranche-2: positive role enumeration at both admission sites — MANAGEMENT_ROLE_CODES mirroring the canonical 0261/0286 data-plane nine-role enumeration; phantom/typo'd/future roles now fail closed at guard.ts admission and session.ts landing-path derivation instead of inheriting management authority from what the role is not; certification-blocking per compliance C3 measurement spec
