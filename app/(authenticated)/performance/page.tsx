@@ -428,23 +428,33 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
 
 async function DriverSnapshotStrip({ organizationId, periodEnd, periodType }: { organizationId: string; periodEnd: string | null; periodType: string }) {
   if (!periodEnd) return <p className="text-sm text-muted">No driver snapshots are available.</p>;
-  const rows = await withDbContext({ actorType: 'management', organizationId }, async (db) => db.query<{
-    snapshot_id: string; display_name: string; driver_type: string; legal_name: string; final_score: string | null; grade: string | null; rating_status: string; coverage_percent: string;
-  }>(
-    `select ss.id snapshot_id,d.display_name,d.driver_type,c.legal_name,ss.final_score::text,ss.grade,ss.rating_status,ss.coverage_percent::text
+  const rows = await withDbContext({ actorType: 'management', organizationId }, async (db) => {
+    const result = await db.query<{
+      snapshot_id: string; display_name: string; driver_type: string; legal_name: string; final_score: string | null; grade: string | null; rating_status: string; coverage_percent: string;
+    }>(
+      `select ss.id snapshot_id,d.display_name,d.driver_type,c.legal_name,ss.final_score::text,ss.grade,ss.rating_status,ss.coverage_percent::text
      from performance_score_snapshots ss join performance_drivers d on d.id=ss.driver_id and d.organization_id=ss.organization_id left join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id
      where ss.organization_id=$1 and ss.subject_type='driver' and ss.period_type=$3 and ss.period_end=$2::date order by ss.final_score asc nulls last limit 60`,
-    [organizationId, periodEnd, periodType]
-  ));
+      [organizationId, periodEnd, periodType]
+    );
+    const countResult = await db.query<{ total: string }>(
+      `select count(*)::text as total
+     from performance_score_snapshots ss join performance_drivers d on d.id=ss.driver_id and d.organization_id=ss.organization_id left join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id
+     where ss.organization_id=$1 and ss.subject_type='driver' and ss.period_type=$3 and ss.period_end=$2::date`,
+      [organizationId, periodEnd, periodType]
+    );
+    const parsedTotal = Number(countResult.rows[0]?.total ?? 0);
+    return { rows: result.rows, totalCount: parsedTotal > 0 || result.rows.length === 0 ? parsedTotal : undefined };
+  });
   return <DataTable caption="Driver performance snapshots" tableKey="driver-performance-snapshots" headers={['Driver','Type','Business','Score','Grade/status','Coverage','Open']} rows={rows.rows.map((row) => [
     row.display_name,
     row.driver_type.replaceAll('_',' '),
     row.legal_name ?? 'company driver',
     row.final_score === null ? 'insufficient data' : scoreText(row.final_score),
-    <span key={`${row.snapshot_id}-driver-status`} className="inline-flex flex-wrap gap-1"><Pill tone="gray">{row.grade ?? '—'}</Pill><RatingPill status={row.rating_status} /></span>,
+    <span key={`${row.snapshot_id}-driver-status`} className="inline-flex flex-wrap gap-1"><Pill tone="gray">{row.grade ?? '�?"'}</Pill><RatingPill status={row.rating_status} /></span>,
     `${Number(row.coverage_percent).toFixed(0)}%`,
     <Link key={`${row.snapshot_id}-driver-open`} className="font-semibold text-primary" href={`/performance/snapshots/${row.snapshot_id}`}>Open</Link>
-  ])} />;
+  ])} totalCount={rows.totalCount} orderingDescription="Ordered by final score ascending (lowest first), then driver name." />;
 }
 
 export const dynamic = 'force-dynamic';
