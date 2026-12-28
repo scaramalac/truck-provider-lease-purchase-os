@@ -1,42 +1,45 @@
-# SWARM BOT early warnings — current (2026-12-28T18:36:02.902Z)
+# SWARM BOT early warnings — current (2026-12-28T18:41:03.273Z)
 
-Fleet alerts: **1**; lane alerts: **31**; freeze alerts: **60**.
+Fleet alerts: **1**; lane alerts: **34**; freeze alerts: **60**.
 
-- **CRITICAL** fleet-wide session silence: 29/32 local sessions idle >20m; possible rate-limit/process death recurrence
+- **CRITICAL** fleet-wide session silence: 31/32 local sessions idle >20m; possible rate-limit/process death recurrence
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 22m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
-| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-28T18:13:01.000Z |
-| warning | anomaly-watcher | idle | 35m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
-| warning | ariel | idle | 27m | round-scabiosa | — | 2026-12-28T18:08:16.000Z |
-| warning | arman | idle | 22m | lovely-fruitadens | — | 2026-12-28T18:13:59.000Z |
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-28T18:14:50.000Z |
-| warning | avatar | idle | 45m | young-peace | Merge-train regression watch | 2026-12-28T17:50:05.000Z |
-| warning | ci-doctor | idle | 47m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T17:49:02.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T18:14:29.000Z |
-| warning | code-reaper | idle | 46m | adjoining-fanatic | — | 2026-12-28T17:49:16.000Z |
-| warning | dana | idle | 38m | silk-field | — | 2026-12-28T17:57:59.000Z |
-| warning | data-analyst | idle | 39m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T17:57:02.000Z |
-| warning | devin-coach | idle | 23m | uttermost-sail | — | 2026-12-28T18:12:53.000Z |
-| warning | latency-optimizer | idle | 38m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-28T17:57:27.000Z |
-| warning | local-security-reviewer | idle | 27m | necessary-chord | — | 2026-12-28T18:09:00.000Z |
-| warning | metric | idle | 47m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T17:49:01.000Z |
+| warning | alva | idle | 27m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
+| warning | angel | idle | 28m | mildly-darkness | CI-truth corroboration | 2026-12-28T18:13:01.000Z |
+| warning | anomaly-watcher | idle | 40m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
+| warning | ariel | idle | 32m | round-scabiosa | — | 2026-12-28T18:08:16.000Z |
+| warning | arman | idle | 27m | lovely-fruitadens | — | 2026-12-28T18:13:59.000Z |
+| info | arsen | idle | 26m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-28T18:14:50.000Z |
+| warning | avatar | idle | 50m | young-peace | Merge-train regression watch | 2026-12-28T17:50:05.000Z |
+| warning | ci-doctor | idle | 52m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T17:49:02.000Z |
+| warning | code-health | idle | 26m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T18:14:29.000Z |
+| warning | code-reaper | idle | 51m | adjoining-fanatic | — | 2026-12-28T17:49:16.000Z |
+| warning | compliance | idle | 24m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
+| warning | dana | idle | 43m | silk-field | — | 2026-12-28T17:57:59.000Z |
+| warning | data-analyst | idle | 44m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T17:57:02.000Z |
+| warning | devin-coach | idle | 28m | uttermost-sail | — | 2026-12-28T18:12:53.000Z |
+| warning | gino | idle | 24m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-28T18:16:23.000Z |
+| warning | latency-optimizer | idle | 43m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-28T17:57:27.000Z |
+| warning | local-security-reviewer | idle | 32m | necessary-chord | — | 2026-12-28T18:09:00.000Z |
+| warning | metric | idle | 52m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T17:49:01.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 12h 19m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
-| warning | pablo | idle | 37m | repeated-petalite | — | 2026-12-28T17:58:44.000Z |
-| warning | pat | idle | 39m | foremost-balance | V5 conformance review | 2026-12-28T17:57:02.000Z |
+| critical | oc-fleet | dead | 12h 24m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pablo | idle | 42m | repeated-petalite | — | 2026-12-28T17:58:44.000Z |
+| warning | pat | idle | 44m | foremost-balance | V5 conformance review | 2026-12-28T17:57:02.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | pr-shepherd | idle | 39m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T17:57:02.000Z |
-| info | qa-engineer | idle | 39m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
-| warning | release-tester | idle | 46m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T17:49:06.000Z |
-| warning | rob | idle | 28m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T18:07:26.000Z |
-| warning | security-reviewer | idle | 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T18:08:41.000Z |
-| warning | software-factory | idle | 27m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-28T18:08:03.000Z |
-| warning | space | idle | 42m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
-| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-28T18:13:26.000Z |
-| warning | transport-primary | idle | 38m | diamond-brand | — | 2026-12-28T17:57:43.000Z |
-| warning | viktor | idle | 39m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T17:57:02.000Z |
+| warning | pr-shepherd | idle | 44m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T17:57:02.000Z |
+| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-28T18:17:21.000Z |
+| info | qa-engineer | idle | 44m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
+| warning | release-tester | idle | 51m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T17:49:06.000Z |
+| warning | rob | idle | 33m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T18:07:26.000Z |
+| warning | security-reviewer | idle | 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T18:08:41.000Z |
+| warning | software-factory | idle | 33m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-28T18:08:03.000Z |
+| warning | space | idle | 47m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
+| warning | technical-writer | idle | 27m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-28T18:13:26.000Z |
+| warning | transport-primary | idle | 43m | diamond-brand | — | 2026-12-28T17:57:43.000Z |
+| warning | viktor | idle | 44m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T17:57:02.000Z |
 
 ## Freeze-window warnings
 - **critical** 0fbe939 landed on a frozen product surface after HARD FREEZE with no exemption channel: 0287 actor-class unclassified-provenance repair (certification-blocking, adjudication lane-evidence/cto/adjudication-0225-728)

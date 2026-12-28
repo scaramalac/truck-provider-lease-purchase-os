@@ -4241,3 +4241,8 @@
 - WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-28T18:14:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-28T18:12:53.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-28T18:13:26.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-28T18:41:03.273Z
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-28T18:16:54.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `gino` entered idle (was active), age 24m, last activity 2026-12-28T18:16:23.000Z; assignment: Probe-matrix/stem-identity corroboration
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-28T18:17:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
