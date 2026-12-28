@@ -4279,3 +4279,12 @@
 - CRITICAL: `rob` entered dead (was idle), age 2h 3m, last activity 2026-12-28T18:07:26.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - CRITICAL: `security-reviewer` entered dead (was idle), age 2h 2m, last activity 2026-12-28T18:08:41.000Z; assignment: Security review/verdict relay
 - CRITICAL: `software-factory` entered dead (was idle), age 2h 3m, last activity 2026-12-28T18:08:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T20:16:01.869Z
+- CRITICAL: `alva` entered dead (was idle), age 2h 2m, last activity 2026-12-28T18:13:54.000Z; assignment: CI-truth matrix/pin procedure verification
+- CRITICAL: `angel` entered dead (was idle), age 2h 3m, last activity 2026-12-28T18:13:01.000Z; assignment: CI-truth corroboration
+- CRITICAL: `arman` entered dead (was idle), age 2h 2m, last activity 2026-12-28T18:13:59.000Z; assignment: unknown
+- CRITICAL: `arsen` entered dead (was idle), age 2h 1m, last activity 2026-12-28T18:14:50.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- CRITICAL: `code-health` entered dead (was idle), age 2h 1m, last activity 2026-12-28T18:14:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- CRITICAL: `devin-coach` entered dead (was idle), age 2h 3m, last activity 2026-12-28T18:12:53.000Z; assignment: unknown
+- CRITICAL: `technical-writer` entered dead (was idle), age 2h 2m, last activity 2026-12-28T18:13:26.000Z; assignment: Traceability union repair plus architecture current-state documentation
