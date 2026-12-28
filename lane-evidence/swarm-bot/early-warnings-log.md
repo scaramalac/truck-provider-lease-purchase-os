@@ -3823,3 +3823,8 @@
 ## 2026-12-28T13:36:02.336Z
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-28T13:15:47.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T13:41:03.113Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-28T13:19:56.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T13:20:59.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
