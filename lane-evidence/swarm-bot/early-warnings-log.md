@@ -3266,3 +3266,13 @@
 - WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-28T07:03:02.000Z; assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-28T07:05:48.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T07:31:01.601Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-28T07:09:17.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-28T07:09:17.000Z; assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-28T07:09:26.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-28T07:10:56.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-28T07:09:22.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
