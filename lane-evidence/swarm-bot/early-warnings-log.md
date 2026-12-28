@@ -3579,3 +3579,13 @@
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-28T10:28:38.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T10:56:01.833Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-28T10:35:45.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-28T10:35:25.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-28T10:35:39.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
