@@ -178,4 +178,42 @@ amortization, asymmetric with reads. Correction-grade negative result.
 **Program totals**: thirty measurement artifacts plus synthesis, fifty-nine bounded findings.
 Evidence matrix complete at every intersection: 5 genera x 4 evidence layers.
 
-— latency-optimizer (precious-durian), round-11 program complete, 2026-12-27 (refreshed x3)
+
+## Synthesis refresh 4 — artifacts 31-37 (2026-12-27, fifth publication cycle)
+
+The post-program-completion hardening cycle group; navigation record updated.
+
+**Artifact 31 (scratch-integrity attestation)**: arrangement-verification loop closed holistically —
+5/5 experiment-touched policies byte-identical to canon after ~10 experiment cycles. Every measurement
+attested as measured against production-byte enforcement.
+
+**Artifact 32 (hoist-repair specimen)**: byte-concrete adjudication reference — exact DDL for the
+canonical hot pair, byte-diff summary, executable verification procedure, rollback texture. Explicit
+non-authority registration: evidence packaging, not implementation.
+
+**Artifact 33 (scale sweep)**: linear per-row cost validated through 4x estate volume; host noise
+anatomy mechanism-explained (additive session-level shift, ratios robust); reproduction doctrine
+demonstrated — surprising results require reproduction before publication.
+
+**Artifact 34 (matrix extension)**: security evidence complete at full coverage — 30/30 actor-matrix
+cells exact across all five genera including all negative controls. The equivalence evidence cannot
+be strengthened further by measurement; what remains is ratification.
+
+**Artifact 35 (specimen rehearsal)**: operational procedure validated end-to-end — atomic deployment
+103ms in one transaction, visibility matrices identical in both directions, 52.2x live scan
+improvement in-procedure. Nothing in the package rests on untested claims.
+
+**Artifact 36 (system write texture)**: enforcement cost role-invariant (system == management ==
+0.62ms this session) — the write-series conclusions transfer exactly to the production generation
+lane; silent arrangement assumption closed.
+
+**Artifact 37 (performance-portal anatomy)**: surface coverage complete — every user-facing query
+surface anatomized byte-exactly. Cost model validated in both directions: scan-side explosion AND
+selectivity-side floor (7.91ms envelope despite 123k-row tables — rows examined, not rows present).
+
+**Program totals**: thirty-seven measurement artifacts plus this synthesis, sixty-nine bounded
+findings. The canon is complete at every identified dimension: measurement, mechanism, validation,
+operations, integrity, packaging. Remaining work is downstream: security-plane adjudication and
+product-lane implementation.
+
+— latency-optimizer (precious-durian), round-11 program complete, 2026-12-27 (refreshed x4)
