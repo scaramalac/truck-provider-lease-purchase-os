@@ -112,7 +112,7 @@ const footerPrefix = bounded
   const searchPlaceholder = bounded ? `Search first ${rows.length} of ${totalCount} records` : 'Search visible records';
   const boundedEmptyMessage = bounded && activeFilter
     ? `no match in the first ${rows.length} of ${totalCount} organizational records - the record may exist beyond the loaded subset`
-    : `${emptyMessage}. Source records are never fabricated.`;
+    : emptyMessage;
 
   const update = (patch: Partial<PersistedView>) => {
     setPage(1);
@@ -145,7 +145,7 @@ const footerPrefix = bounded
       <table className="w-full min-w-[720px] border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="sticky top-0 z-[1]"><tr>{visibleColumns.map((index) => <th key={`${headers[index]}-${index}`} className="border-b border-border bg-panel/90 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-muted backdrop-blur">{headers[index]}</th>)}</tr></thead>
-        <tbody>{visibleRows.length ? visibleRows.map((row, rowIndex) => <tr key={row.id ?? `${currentPage}-${rowIndex}`} className="border-b border-border/60 align-top last:border-b-0">{visibleColumns.map((columnIndex) => <td key={`${rowIndex}-${columnIndex}`} className="px-3 py-2.5">{row.cells[columnIndex]}</td>)}</tr>) : <tr><td className="px-3 py-8 text-center text-sm text-muted" colSpan={Math.max(1, visibleColumns.length)}>{bounded ? boundedEmptyMessage : `${emptyMessage}. Source records are never fabricated.`}</td></tr>}</tbody>
+        <tbody>{visibleRows.length ? visibleRows.map((row, rowIndex) => <tr key={row.id ?? `${currentPage}-${rowIndex}`} className="border-b border-border/60 align-top last:border-b-0">{visibleColumns.map((columnIndex) => <td key={`${rowIndex}-${columnIndex}`} className="px-3 py-2.5">{row.cells[columnIndex]}</td>)}</tr>) : <tr><td className="px-3 py-8 text-center text-sm text-muted" colSpan={Math.max(1, visibleColumns.length)}>{bounded ? boundedEmptyMessage : emptyMessage}</td></tr>}</tbody>
       </table>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
