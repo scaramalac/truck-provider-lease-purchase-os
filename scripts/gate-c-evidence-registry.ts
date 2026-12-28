@@ -7866,6 +7866,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "CTO escalation-ap-w1-e2e-triage-2026-12-27 H1 corrective (test re-principaling, fixture discipline unchanged)",
     presence: "required",
   },
+  {
+    id: "scan-454",
+    file: "tests/unit/auth-control-plane-foundation.test.ts",
+    line: 792,
+    sqlSha256: "e26ab7112eeed0cf90884a8278f702ac0365d9f140c3de936ee3168067f72359",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["users"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-fixture-arrangement-access",
+    owner: "CTO registration-currency repair (0287 actor-class verification fixture) 2026-12-28",
+    justification: "Exact arrangement-plane insert creating the synthetic user principal for the migration-0287 actor-class unclassified-provenance verification atoms: the classification derivation is exercised across arranged role/mapping shapes (management, contractor, unclassified, dual-hat) and the principal row is the arrangement substrate. Statically pinned inside the non-production migrationFixtureDb evidence lane, fixture-scoped synthetic rows only. Same genus as ratified scan-451/scan-452/scan-453.",
+    dataClassification: "fixture/bootstrap arrangement state",
+    removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; security-reviewer spot-adjudication commissioned same-cycle",
+    presence: "required",
+  },
 ];
 
 export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScanRegistry): void {
