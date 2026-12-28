@@ -27,7 +27,7 @@ export default async function OperatingKpisPage({ searchParams }: { searchParams
   const validModes: KpiReportingMode[] = ['selected_date_range','monthly','quarterly','year_to_date','lifetime_cumulative','original_participant_cohort','historical_point_in_time'];
   const reportingMode = validModes.includes(params.reportingMode as KpiReportingMode) ? params.reportingMode as KpiReportingMode : 'quarterly';
   let periodModeError: string | null = null;
-  try { validateKpiReportingPeriod(periodStart, periodEnd, reportingMode); } catch (error) { periodModeError = error instanceof Error ? error.message : 'invalid reporting period'; }
+  try { validateKpiReportingPeriod(periodStart, periodEnd, reportingMode); } catch { periodModeError = 'Reporting period does not match the selected mode.'; }
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const live = periodModeError ? [] : await computeOperatingKpis(db, context.organizationId, periodStart, periodEnd, reportingMode);
     const definitions = await db.query(`select id,metric_key,name,category,target_text,methodology,alert_operator,alert_threshold::text from kpi_metric_definitions order by category,metric_key`);
@@ -45,7 +45,11 @@ export default async function OperatingKpisPage({ searchParams }: { searchParams
     const parsedSettlementTotal = Number(settlementCountResult.rows[0]?.total ?? 0);
     const parsedDisputeTotal = Number(disputeCountResult.rows[0]?.total ?? 0);
     const parsedEscrowTotal = Number(escrowCountResult.rows[0]?.total ?? 0);
-    return { live, definitions, snapshots, trend, alerts, settlementRows, disputeRows, escrowRows, alertsTotalCount: parsedAlertsTotal > 0 || alerts.rows.length === 0 ? parsedAlertsTotal : undefined, settlementTotalCount: parsedSettlementTotal > 0 || settlementRows.rows.length === 0 ? parsedSettlementTotal : undefined, disputeTotalCount: parsedDisputeTotal > 0 || disputeRows.rows.length === 0 ? parsedDisputeTotal : undefined, escrowTotalCount: parsedEscrowTotal > 0 || escrowRows.rows.length === 0 ? parsedEscrowTotal : undefined };
+    const acknowledgedAlertId = typeof params.acknowledged === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(params.acknowledged) ? params.acknowledged : null;
+    const acknowledgedAlert = acknowledgedAlertId ? await db.query<{ id: string }>(`select a.id from kpi_alert_events a join kpi_snapshots s on s.id=a.kpi_snapshot_id and s.organization_id=a.organization_id where a.organization_id=$1 and a.id=$2 and a.status='acknowledged' limit 1`, [context.organizationId, acknowledgedAlertId]) : null;
+    const recalculatedSnapshotId = typeof params.recalculated === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(params.recalculated) ? params.recalculated : null;
+    const recalculatedSnapshot = recalculatedSnapshotId ? await db.query<{ id: string }>(`select id from kpi_snapshots where organization_id=$1 and id=$2 and period_start=$3::date and period_end=$4::date and cohort_key=$5 limit 1`, [context.organizationId, recalculatedSnapshotId, periodStart, periodEnd, reportingMode]) : null;
+    return { live, definitions, snapshots, trend, alerts, settlementRows, disputeRows, escrowRows, acknowledgedAlertVerified: Boolean(acknowledgedAlert?.rows[0]), recalculatedSnapshotVerified: Boolean(recalculatedSnapshot?.rows[0]), alertsTotalCount: parsedAlertsTotal > 0 || alerts.rows.length === 0 ? parsedAlertsTotal : undefined, settlementTotalCount: parsedSettlementTotal > 0 || settlementRows.rows.length === 0 ? parsedSettlementTotal : undefined, disputeTotalCount: parsedDisputeTotal > 0 || disputeRows.rows.length === 0 ? parsedDisputeTotal : undefined, escrowTotalCount: parsedEscrowTotal > 0 || escrowRows.rows.length === 0 ? parsedEscrowTotal : undefined };
   });
   const liveByKey = new Map(data.live.map((row) => [row.metricKey, row]));
   const snapshotByKey = new Map(data.snapshots.rows.map((row) => [row.metric_key, row]));
@@ -55,11 +59,18 @@ export default async function OperatingKpisPage({ searchParams }: { searchParams
     return { definition, live, snapshot };
   });
   const trendPoints = data.trend.rows.map((row) => ({ period: row.period_end, metric: row.name, value: row.value_numeric === null ? null : Number(row.value_numeric) }));
+  const errorMessages: Record<string, string> = {
+    'invalid-period': 'KPI validation failed: Invalid reporting period.',
+    'invalid-reporting-period': 'KPI validation failed: Reporting period does not match the selected mode.',
+    'alert-not-found': 'KPI alert could not be found.',
+    'stale-or-missing-alert': 'KPI alert is stale or no longer open. Refresh and try again.'
+  };
+  const errorMessage = periodModeError ? `KPI validation failed: ${periodModeError}` : (typeof params.error === 'string' ? (errorMessages[params.error] ?? null) : null);
   return <div className="space-y-6">
     <div><Pill tone="amber">Synthetic data quality separated from actual results</Pill><h1 className="mt-3 text-3xl font-bold">Operating KPIs</h1><p className="mt-2 max-w-4xl text-sm text-muted">Metrics use source records in the development database. Missing data is shown as insufficient rather than zero. Alerts are management investigation signals only and must never trigger automatic punishment for freight rejection, complaints, or contractual rights.</p></div>
-    {(params.error || periodModeError) ? <p className="rounded-lg bg-red-50 p-3 text-sm text-red-900">KPI validation failed: {periodModeError ?? params.error}</p> : null}
-    {params.recalculated ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic KPI snapshot recalculated ({params.recalculated} metrics).</p> : null}
-    {params.acknowledged ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">KPI alert acknowledged.</p> : null}
+    {errorMessage ? <p className="rounded-lg bg-red-50 p-3 text-sm text-red-900">{errorMessage}</p> : null}
+    {data.recalculatedSnapshotVerified ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic KPI snapshot recalculated for the selected period.</p> : null}
+    {data.acknowledgedAlertVerified ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">KPI alert acknowledged.</p> : null}
     <Card title="Calculate synthetic KPI snapshot"><form action={recalculateKpiSnapshotsAction} className="grid gap-3 md:grid-cols-4"><Field label="Reporting mode"><select className={inputClass} name="reportingMode" defaultValue={reportingMode}><option value="selected_date_range">Selected date range</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="year_to_date">Year-to-date</option><option value="lifetime_cumulative">Lifetime cumulative</option><option value="original_participant_cohort">Original participant cohort</option><option value="historical_point_in_time">Historical point-in-time</option></select></Field><Field label="Period start"><input className={inputClass} name="periodStart" type="date" defaultValue={periodStart} required /></Field><Field label="Period end"><input className={inputClass} name="periodEnd" type="date" defaultValue={periodEnd} required /></Field><div className="flex items-end"><button className={buttonClass} type="submit">Recalculate snapshot</button></div></form><p className="mt-3 text-xs text-muted">Snapshots preserve reporting mode, period methodology, source counts and data-quality state. Cumulative, original-participant-cohort, and point-in-time modes intentionally use event history through the selected end date while excluding later events. They are synthetic control evidence, not actual operating results.</p></Card>
     {(() => {
       const metric = liveByKey.get('median_weekly_contractor_net');

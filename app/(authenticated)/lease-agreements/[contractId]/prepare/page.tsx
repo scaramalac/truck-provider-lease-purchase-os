@@ -62,7 +62,9 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
     const snapshots = await db.query<{ count: string }>(`select count(*)::text count from contract_template_version_snapshots where organization_id=$1 and contract_instance_id=$2`, [context.organizationId, contractId]);
     const generated = await db.query<{ count: string }>(`select count(*)::text count from contract_generated_documents where organization_id=$1 and contract_instance_id=$2`, [context.organizationId, contractId]);
     const unresolved = await db.query<{ slug: string; title: string; unresolved_fields: UnresolvedFieldReportEntry[] }>(`select slug,title,unresolved_fields from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 order by document_identifier`, [context.organizationId, contractId]);
-    return { contract: contract.rows[0]!, equipment: equipment.rows, input: input.rows[0], ancillary: ancillary.rows, snapshotCount: snapshots.rows[0]!.count, generatedCount: generated.rows[0]!.count, unresolved: unresolved.rows };
+    const savedInputId = typeof query.saved === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(query.saved) ? query.saved : null;
+    const savedInputVerified = Boolean(savedInputId && input.rows[0] && input.rows[0].id === savedInputId);
+    return { contract: contract.rows[0]!, equipment: equipment.rows, input: input.rows[0], ancillary: ancillary.rows, snapshotCount: snapshots.rows[0]!.count, generatedCount: generated.rows[0]!.count, unresolved: unresolved.rows, savedInputVerified };
   });
   if (!data) notFound();
   const payload = data.input?.payload;
@@ -77,15 +79,34 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
     ['Package generated', locked],
     ['Evidence review pending', false]
   ] as const;
+  const errorMessages: Record<string, string> = {
+    'validation-failed': 'Transaction input could not be saved because required fields or values are invalid.',
+    'invalid-transaction-input': 'Transaction input could not be saved because the submitted data is invalid.',
+    'input-locked': 'Transaction input is locked because a package has already been generated.',
+    'contract-not-found': 'Contract could not be found for this action.',
+    'input-required': 'Complete and save transaction input before generating the package.',
+    'locked-incomplete': 'Transaction input is locked, but package evidence is incomplete. Contact an administrator.',
+    'facts-missing': 'Required transaction facts are missing, so package generation is blocked.',
+    'snapshot-incomplete': 'Template snapshot set is incomplete. Regenerate is blocked until snapshots are repaired.',
+    'template-hash-mismatch': 'Template snapshot integrity check failed. Regenerate is blocked.',
+    'reference-control-missing': 'A required reference-control document is missing expected control text.',
+    'pre-signing-material-missing': 'Generation blocked because required pre-signing fields are still unresolved.',
+    'cross-document-inconsistency': 'Generation blocked because transaction values are inconsistent across documents.',
+    'election-verification-failed': 'Generation blocked because financing election verification failed.',
+    'matrix-verification-failed': 'Generation blocked because related-party matrix verification failed.',
+    'save-failed': 'Transaction input could not be saved.',
+    'generation-failed': 'Transaction package could not be generated.'
+  };
+  const errorMessage = typeof query.error === 'string' ? (errorMessages[query.error] ?? null) : null;
   return <div className="space-y-6">
     <PageHeader
-      eyebrow={<Pill tone="red">Synthetic preparation only — execution blocked</Pill>}
+      eyebrow={<Pill tone="red">Synthetic preparation only �?" execution blocked</Pill>}
       title="Guided transaction-specific contract preparation"
       description="Complete validated transaction inputs, preserve immutable template/version snapshots, then generate only the agreements applicable to this transaction. Generated artifacts remain not for signature and non-executable pending independent attorney approval."
       actions={<Link className={secondaryButtonClass} href="/lease-agreements">Back to generation workspace</Link>}
     />
-    {query.saved ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Transaction input validated and saved. Payload hash: <code>{data.input?.payload_hash}</code></div> : null}
-    {query.error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{query.error}</div> : null}
+    {data.savedInputVerified ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Transaction input validated and saved. Payload hash: <code>{data.input?.payload_hash}</code></div> : null}
+    {errorMessage ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{errorMessage}</div> : null}
     {locked ? <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">This transaction input is locked because a package has been generated. Historical generated agreements are immutable.</div> : null}
     <nav aria-label="Contract generation progress" className="premium-panel rounded-2xl p-4">
       <ol className="grid gap-3 md:grid-cols-4">{workflowSteps.map(([label, complete], index) => <li key={label} className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2"><span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${complete ? 'bg-success text-white' : 'bg-panel text-muted'}`}>{complete ? '✓' : index + 1}</span><span className="min-w-0"><span className="block truncate text-sm font-bold">{label}</span><span className="block text-[11px] text-muted">{complete ? 'complete' : index === workflowSteps.findIndex(([, done]) => !done) ? 'current step' : 'pending'}</span></span></li>)}</ol>
