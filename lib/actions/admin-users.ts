@@ -18,7 +18,7 @@ export type InviteState = { status: 'idle' | 'error' | 'success'; message: strin
 
 const privilegedRoles = new Set(['company_owner', 'executive_management', 'financial_controller', 'accounting', 'compliance', 'legal_counsel', 'independent_auditor', 'system_administrator']);
 
-function assertCanAssignRole(context: { permissions: Set<string> }, roleCode: string) {
+function assertCanAssignRole(context: { managementPermissions: Set<string> }, roleCode: string) {
   if (privilegedRoles.has(roleCode) && !context.managementPermissions.has('users.assign_privileged')) {
     throw new Error('Assigning this privileged or launch-gate-critical role requires users.assign_privileged');
   }
