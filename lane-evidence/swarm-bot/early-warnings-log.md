@@ -3709,3 +3709,9 @@
 
 ## 2026-12-28T12:11:02.007Z
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+
+## 2026-12-28T12:16:01.966Z
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-28T11:55:40.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-28T11:55:04.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-28T11:54:31.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `transport-primary` entered idle (was active), age 20m, last activity 2026-12-28T11:55:13.000Z; assignment: unknown
