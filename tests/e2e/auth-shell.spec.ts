@@ -65,7 +65,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   });
   await signInOwner(page, { enrollThroughUi: true });
   await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
-  for (const label of ['Contractors','Equipment','Lease Agreements','Ownership Progress','Profitability','Settlements','Escrow and Reserves','Operating KPIs','Compliance','Disputes','Legal Documents','Reports','Integrations','Administration']) {
+  for (const label of ['Contractors','Equipment','Lease Agreements','Ownership Progress','Profitability','Settlements','Escrow and Reserves','Operating KPIs','Compliance','Disputes','Legal Documents','Reports','Administration']) {
     await expect(page.getByRole('link', { name: label, exact: true })).toBeVisible();
   }
   await expect(page.getByText('Synthetic data', { exact: false }).first()).toBeVisible();
@@ -102,9 +102,9 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
   await expect(page.getByText('All relocation checklist tasks are already documented not_applicable; no checklist update is available.')).toBeVisible();
 
-  await page.getByRole('link', { name: 'Integrations' }).click();
-  await expect(page.getByRole('heading', { name: 'Integrations' })).toBeVisible();
-  await expect(page.getByText('csv_import').first()).toBeVisible();
+  // post-adjudication-B3 enforcement honesty: integrations.manage is EX-only — the
+  // Integrations nav label is genuinely absent from the owner shell. measured positively.
+  await expect(page.getByRole('link', { name: 'Integrations' })).toHaveCount(0);
 
   for (const href of ['/equipment','/lease-agreements','/ownership-progress','/profitability','/settlements','/escrow-reserves','/operating-kpis','/disputes','/legal-documents','/reports','/administration']) {
     const response = await page.goto(href);
@@ -131,12 +131,12 @@ test('unauthenticated protected page redirects to login', async ({ page }) => {
 });
 
 
-test('compliance officer can upload/download a private document and owner can validate/approve a synthetic Datatruck CSV', async ({ page }) => {
+test('compliance officer can upload/download a private document and executive management can validate/approve a synthetic Datatruck CSV', async ({ page }) => {
   test.setTimeout(240_000);
   // monolith split per CTO adjudication 2026-12-27 A4 — post-canon no single persona spans
   // these planes: documents.write=LC+CP+DI (owner deliberately excluded) while
-  // integrations.manage=CO+SA — owner IS the legitimate import-plane operator. compliance
-  // officer carries the document segment; owner resumes at the integrations boundary.
+  // integrations.manage=executive_management-only post-adjudication-B1/B3. compliance
+  // officer carries the document segment; an EX operator resumes at the integrations boundary.
   const complianceEmail = `shell-compliance-${Date.now()}@example.invalid`;
   await migrationFixtureDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
@@ -178,10 +178,22 @@ test('compliance officer can upload/download a private document and owner can va
   const quarantinedIssue = await page.request.get(`/api/documents/${quarantinedDocument.rows[0]!.id}/download`, { maxRedirects: 0 });
   expect(quarantinedIssue.status()).toBe(403);
 
-  // plane boundary: the document segment ends here — owner (integrations.manage=CO+SA)
-  // takes over for the import lifecycle.
+  // plane boundary: the document segment ends here — post-adjudication-B1/B3
+  // integrations.manage is executive_management-only; an EX operator takes over the
+  // import lifecycle (reviewer/approver below are likewise distinct EX identities).
+  const execImportEmail = `shell-exec-import-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Shell Import Executive',password_hash,'active',true from users where email=$2 returning id`,
+      [execImportEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
   await page.context().clearCookies();
-  await signInOwner(page);
+  await signInManagementUser(page, execImportEmail);
   await page.goto('/integrations');
   await expect(page.getByText('bank_statement').first()).toBeVisible();
   await expect(page.getByText('monitoring').first()).toBeVisible();
@@ -220,7 +232,7 @@ test('compliance officer can upload/download a private document and owner can va
         [email, fullName, ownerEmail]
       );
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
-      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
     }
   });
   const csvRows = [

@@ -15,7 +15,7 @@ function password() {
 
 const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
-async function createStaffUser(email: string, roleCode: string) {
+async function createStaffUser(email: string, ...roleCodes: string[]) {
   await migrationFixtureDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
     const user = await db.query<{ id: string }>(
@@ -24,7 +24,9 @@ async function createStaffUser(email: string, roleCode: string) {
       [email, ownerEmail]
     );
     await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, user.rows[0]!.id]);
-    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id, roleCode]);
+    for (const roleCode of roleCodes) {
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id, roleCode]);
+    }
   });
 }
 
@@ -232,8 +234,10 @@ test('owner can review contractor disputes while unauthorized roles remain scope
   await expect(page.getByText('Confidential contractor dispute workflow')).toBeVisible();
 });
 
-test('owner can review Equipment Group acquisition financing portfolio and record a documented synthetic acquisition', async ({ page }) => {
-  await signInOwner(page);
+test('equipment management can review Equipment Group acquisition financing portfolio and record a documented synthetic acquisition', async ({ page }) => {
+  const financingEmail = `lifecycle-financing-${Date.now()}@example.invalid`;
+  await createStaffUser(financingEmail, 'equipment_management', 'compliance');
+  await signInUser(page, financingEmail, /\/contractors/);
   await page.goto('/equipment-financing');
   await expect(page.getByRole('heading', { name: 'Equipment Group acquisition and financing portfolio' })).toBeVisible();
   await expect(page.getByText('principal is capital recovery, not profit').first()).toBeVisible();
