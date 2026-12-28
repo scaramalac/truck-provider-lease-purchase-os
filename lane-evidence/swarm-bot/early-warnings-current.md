@@ -1,19 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-28T16:36:02.520Z)
+# SWARM BOT early warnings — current (2026-12-28T16:41:02.492Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **58**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **58**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T16:15:49.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-28T16:15:17.000Z |
-| warning | cto | idle | 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
-| warning | metric | idle | 20m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T16:15:42.000Z |
+| warning | cto | idle | 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-28T16:19:30.000Z |
+| warning | local-security-reviewer | idle | 20m | necessary-chord | — | 2026-12-28T16:20:11.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 10h 19m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-28T16:14:46.000Z |
+| critical | oc-fleet | dead | 10h 24m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T16:15:28.000Z |
-| warning | transport-primary | idle | 20m | diamond-brand | — | 2026-12-28T16:15:09.000Z |
+| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-28T16:17:25.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T16:20:52.000Z |
+| warning | security-reviewer | idle | 21m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T16:19:53.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-28T16:18:56.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T16:19:37.000Z |
 
 ## Freeze-window warnings
 - **critical** 03f52fe landed on a frozen product surface after HARD FREEZE with no exemption channel: export-plane third-altitude conversion: getApiManagementContext positive-provenance admission helper — both audit and ancillary export routes converted from raw-session union-permission altitude to canonical management-provenance altitude (positive nine-role enumeration + managementPermissions, never union); closes the enforcement-altitude inversion where the evidence-of-evidence plane was more weakly gated than the plane it authenticates
