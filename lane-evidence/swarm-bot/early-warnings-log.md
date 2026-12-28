@@ -3193,3 +3193,11 @@
 - WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-28T06:21:54.000Z; assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-28T06:26:06.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-28T06:51:49.078Z
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-28T06:28:40.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
