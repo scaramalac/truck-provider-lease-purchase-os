@@ -1,14 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-28T00:51:20.398Z)
+# SWARM BOT early warnings — current (2026-12-28T01:16:03.129Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **6**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **6**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 12m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-27T23:39:10.000Z |
+| warning | avatar | idle | 23m | young-peace | Merge-train regression watch | 2026-12-28T00:52:34.000Z |
+| warning | code-health | idle | 24m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T00:51:49.000Z |
+| warning | gino | idle | 23m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-28T00:52:58.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | pluto | dead | 3d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | space | idle | 20m | vanilla-router | — | 2026-12-28T00:31:06.000Z |
-| warning | transport-primary | idle | 20m | diamond-brand | — | 2026-12-28T00:31:02.000Z |
+| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T00:50:10.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-28T00:54:47.000Z |
 
 ## Freeze-window warnings
 - **critical** ffbd53f landed on a frozen product surface after HARD FREEZE with no exemption channel: merge canon
