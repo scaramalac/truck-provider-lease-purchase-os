@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 56 (scan percentile anatomy)**: tail amplification isolated — baseline p95 inflates 1.75x under ambient noise while hoisted stays tight (long CPU-exposure window); percentile leverage 98-170x, worst at peak load exactly when it matters; mission-spec p50/p95/p99 measured for scan plane.
+
 **Artifact 55 (gate-case specimen)**: R11-L100 made actionable — byte-ready scan-probe QueryCase entries with measured expectations and budget guidance; non-authoritative packaging, all recommendations now carry specimens.
 
 **Artifact 54 (scan matrix final)**: 5/5 genera complete — pmr org-only 21-30x; leverage orders exactly by probe-chain structure (mechanism now predicts magnitudes); no scan genus where repair is marginal.
