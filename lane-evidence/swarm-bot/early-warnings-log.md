@@ -3908,3 +3908,7 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-28T14:46:02.346Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-28T14:26:02.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
