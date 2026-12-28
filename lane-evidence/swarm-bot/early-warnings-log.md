@@ -4212,3 +4212,15 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 25m, last activity 2026-12-28T17:49:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T17:54:01.000Z; assignment: unknown
+
+## 2026-12-28T18:21:02.924Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-28T18:01:00.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `dana` entered idle (was active), age 23m, last activity 2026-12-28T17:57:59.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 24m, last activity 2026-12-28T17:57:02.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-28T17:57:27.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T17:58:44.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-28T17:57:02.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 24m, last activity 2026-12-28T17:57:02.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-28T17:57:02.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `transport-primary` entered idle (was active), age 23m, last activity 2026-12-28T17:57:43.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 24m, last activity 2026-12-28T17:57:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
