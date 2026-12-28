@@ -3145,3 +3145,8 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-28T05:54:42.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T06:21:02.460Z
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `oc-fleet` returned to active (was idle); assignment: unknown
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
