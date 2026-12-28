@@ -3542,3 +3542,7 @@
 - RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-28T10:31:04.135Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-28T10:08:50.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
