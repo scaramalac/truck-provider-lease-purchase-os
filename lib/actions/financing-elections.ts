@@ -157,7 +157,7 @@ export async function authorMatrixArtifactAction(formData: FormData) {
     });
   } catch (error) {
     const message = String(error instanceof Error ? error.message : error);
-    if (message.includes('matrix row')) redirect(`/compliance?matrix_error=${encodeURIComponent(message.slice(0, 120))}#related-party-controls`);
+    if (message.includes('matrix row')) redirect('/compliance?matrix_error=matrix-row-invalid#related-party-controls');
     throw error;
   }
   revalidatePath('/compliance');
