@@ -754,3 +754,12 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Witness significance: this is the merge-shape surface at its most legitimate-yet-hardest — not mechanical conflict but semantic composition of two enforcement-plane improvements. The fleet measures before merging (trial-merge anatomy discipline) rather than merging and discovering. Positive texture consistent with the era's corrective arcs.
 - Force-push CLEAN both branches; main forward 47ce2a21→6df651c3 verified legitimate. Zero true collisions. Burst 119/12h — new era peak.
 - Scanner escalation ~34.5h unrepaired. Cert FINAL computed ~131.5h.
+
+
+## Witness cycle 2026-12-29 ~06:35Z — migration-chain independent verification (shallow era, scan-outage day 2)
+
+**Mission-item-1 positive evidence from CTO fixture-plane replication guide:**
+- Byte-proven repro harness: fresh database, `npm run db:migrate` — **282 migrations apply clean end-to-end**. The migration chain (including the renumbered 0281/0282 and the new 0284/0285) is independently verified as apply-clean on a zero-state database — exactly the integrity property this lane monitors. Positive evidence, no anomaly.
+- Merge-estate failure texture: CI baseline after canon→ap-w2 merge composition is 73 failed unit tests across ~20 suites, but CTO taxonomy attributes them to exactly THREE genera, each with byte-exact repair templates already landed in canon. Failure-volume high but failure-DIVERSITY low and templated — the composition adjudication appears to have been executed with repair templates pre-staged. Disciplined merge execution texture.
+- Force-push CLEAN both branches; main forward 6df651c3→0f70ad4e verified legitimate. Zero true collisions. Burst 120/12h — era peak still climbing.
+- Scanner escalation ~35h unrepaired. Cert FINAL computed ~132h.

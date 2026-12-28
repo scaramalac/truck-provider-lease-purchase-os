@@ -105,17 +105,17 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
     functionName: 'createContractFreightFixture',
-    bodySha256: 'fa40af73c57609049fc7695b74938d0de3fc46c5c9877e0dd0cdccc0829953ff',
+    bodySha256: 'b52e55092eff322be2147040eabfa0756f91a386aa70c115918228f51c842985',
     approvedCallSites: [
-      { line: 152, enclosingFunction: null },
-      { line: 194, enclosingFunction: null },
-      { line: 245, enclosingFunction: null },
-      { line: 306, enclosingFunction: null },
-      { line: 318, enclosingFunction: null },
-      { line: 340, enclosingFunction: null },
-      { line: 404, enclosingFunction: null },
-      { line: 492, enclosingFunction: null },
-      { line: 515, enclosingFunction: null }
+      { line: 162, enclosingFunction: null },
+      { line: 204, enclosingFunction: null },
+      { line: 255, enclosingFunction: null },
+      { line: 316, enclosingFunction: null },
+      { line: 328, enclosingFunction: null },
+      { line: 350, enclosingFunction: null },
+      { line: 414, enclosingFunction: null },
+      { line: 508, enclosingFunction: null },
+      { line: 531, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
@@ -135,11 +135,11 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createBaseFixture',
     bodySha256: '02c38edf18bca109ce7e18547464a115a3d4688d620a76c716cfb90cb547e766',
     approvedCallSites: [
-      { line: 128, enclosingFunction: 'createStandardLedgerFixture' },
-      { line: 214, enclosingFunction: 'createCapFixture' },
-      { line: 360, enclosingFunction: null },
-      { line: 383, enclosingFunction: null },
-      { line: 425, enclosingFunction: null }
+      { line: 130, enclosingFunction: 'createStandardLedgerFixture' },
+      { line: 216, enclosingFunction: 'createCapFixture' },
+      { line: 362, enclosingFunction: null },
+      { line: 385, enclosingFunction: null },
+      { line: 428, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
@@ -237,8 +237,8 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     approvedCallSites: [
       { line: 70, enclosingFunction: null },
       { line: 71, enclosingFunction: null },
-      { line: 161, enclosingFunction: null },
-      { line: 250, enclosingFunction: null }
+      { line: 165, enclosingFunction: null },
+      { line: 254, enclosingFunction: null }
     ],
     securityParameters: {
       permissionLiterals: [

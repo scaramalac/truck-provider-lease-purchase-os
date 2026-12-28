@@ -89,7 +89,7 @@ export async function expectEnforcementFlashRedirect(
   action: () => Promise<void>,
   basePath: string,
   messageFragment: string,
-  db: { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }
+  db?: { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }
 ) {
   let message = '';
   try {
@@ -99,7 +99,9 @@ export async function expectEnforcementFlashRedirect(
   }
   const flashMatch = message.match(new RegExp(`redirect:${basePath.replace(/[?/]/g, (c) => '\\' + c)}\\?flash=([0-9a-f-]{36})`));
   if (!flashMatch) throw new Error(`expected enforcement flash redirect on ${basePath} carrying '${messageFragment}', got: ${message || 'no error (action fulfilled)'}`);
-  const rows = await db.query(`select control_message from enforcement_flashes where id=$1`, [flashMatch[1]]);
+  const rows = db
+    ? await db.query(`select control_message from enforcement_flashes where id=$1`, [flashMatch[1]])
+    : { rows: (await (await import('@/lib/db')).systemDb(async (conn) => conn.query(`select control_message from enforcement_flashes where id=$1`, [flashMatch[1]]))).rows as Record<string, unknown>[] };
   const controlMessage = String((rows.rows[0] ?? {}).control_message ?? '');
   if (!controlMessage.includes(messageFragment)) throw new Error(`enforcement flash ${flashMatch[1]} message '${controlMessage}' does not carry expected fragment '${messageFragment}'`);
   return flashMatch[1];
