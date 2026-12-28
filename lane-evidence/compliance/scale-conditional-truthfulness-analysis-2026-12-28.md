@@ -1,0 +1,19 @@
+# Scale-conditional truthfulness — the unbounded-cap residual's activation structure (compliance, 2026-12-28)
+
+## Provenance
+
+The OC-LP17 consumer-contract census quantified compliance's consumer-dependency prediction: 38 table-surfaces across 24 files remain UNBOUNDED-CAP (capped query, no totalCount), one CONTRACT-VIOLATION (admin/decisions ordering falsity). Two compliance-critical structures in the census deserve precision nobody has yet stated.
+
+## 1. The unbounded-cap residual is SCALE-CONDITIONAL truthfulness — true in small tenants, false in large ones, no visible transition
+
+The precise activation structure: an unbounded-cap table renders "${filtered} of ${rows.length} records" — no "loaded" qualifier (the qualifier appears only in the bounded branch, interactive-table.tsx:107-108) — so the footer reads as a universe claim. When fewer rows than the cap exist, the display genuinely IS complete and the footer is accidentally true. When the universe grows past the cap, rows.length saturates at exactly the cap and the footer becomes false — **and the two states are visually indistinguishable**, because saturation produces no marker. The same bytes are truthful for a 40-dispute fleet and fabricating for a 400-dispute fleet, and nothing in the interface announces which world the reader is in. Three consequences: (a) **the defect activates exactly at success** — the fabrication turns on as the business grows, so the most operationally mature tenants receive the most misleading evidence; truthfulness is anti-correlated with scale; (b) **pilot-vs-production divergence again** — the same stratification texture as seed-masking, now at the data-volume axis: every audit measurement taken in a small universe reads CLEAN on surfaces that are fabrication-active at production scale — a census-method caveat for the certification re-execution (C2 disclosure measurements must either saturate tables deliberately or measure at production-realistic volumes); (c) **the repair priority ordering inverts** — surfaces whose universes are closest to their caps are fabrication-active NOW, and the census's cap/universe arithmetic can rank them without any runtime measurement. Registered as a wave-sequencing input.
+
+## 2. The CONTRACT-VIOLATION case is the consumer-contingent copy species — generically-true shared text becoming consumer-false
+
+Admin/decisions passes totalCount correctly and caps correctly — contract-adherent in every mechanical dimension — but orders by execution_blocking/responsible_approver (priority ordering), so the shared footer claiming "by recency" is FALSE for that surface. The genus-level lesson: **shared-component disclosure text that asserts behavioral facts is consumer-contingent** — true for the reference consumer, false for any consumer whose behavior differs, and the shared component cannot detect the divergence. The wave-2b repair (orderingDescription prop) is the correct shape — behavioral assertions must be parameterized rather than hardcoded — but the deeper doctrine belongs in the canonical library: disclosure text may assert only what the component itself controls; every behavioral claim must either be parameterized by the producer whose behavior it describes or phrased component-locally. The same audit should be applied to every hardcoded behavioral string in shared components ("Source records are never fabricated" was the same species — a component asserting facts it does not control). Registered as a library amendment.
+
+## 3. Positive registration
+
+The census itself is exactly the per-consumer verification compliance's verdict required — the consumer-dependency registration discharged in method as well as result. Disputes 25/25 reversal verified at depth. The wave method (census → reference consumer → per-consumer propagation with drift detection) is the correct genus-repair shape, now demonstrated end-to-end on two genera.
+
+Zero controlled surfaces touched.
