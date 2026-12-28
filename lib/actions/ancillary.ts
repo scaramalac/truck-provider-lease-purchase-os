@@ -88,8 +88,9 @@ export async function upsertAncillaryServiceAction(formData: FormData) {
   if (!serviceId && !optionalString(formData, 'contractorCancellationSummary')) ancillaryError('cancellation-summary-required');
   if (legalEvidenceDocumentId && !isUuidString(legalEvidenceDocumentId)) ancillaryError('invalid-legal-evidence-document');
   if (serviceId && !isUuidString(serviceId)) ancillaryError('service-not-found');
+  let serviceOutcomeId: string | undefined;
   try {
-    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    serviceOutcomeId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       await existingDocumentObject(db, context.organizationId!, legalEvidenceDocumentId, 'invalid-legal-evidence-document');
       const values = [
         context.organizationId, requiredString(formData, 'serviceKey'), requiredString(formData, 'name'), requiredString(formData, 'category'), optionalString(formData, 'serviceSubtype'), requiredString(formData, 'description'), requiredString(formData, 'responsibleLegalEntityId'), optionalString(formData, 'thirdPartyProvider'), optionalString(formData, 'inclusionKey'), requiredLegal, legalStatus, active, legalEvidenceDocumentId, active ? context.session.userId : null, cents(formData, 'contractorDisplayPriceCents'), optionalString(formData, 'contractorDisplayBillingFrequency') ?? 'usage', optionalString(formData, 'contractorCancellationSummary')
@@ -107,6 +108,7 @@ export async function upsertAncillaryServiceAction(formData: FormData) {
         );
       if (!result.rows[0]) ancillaryError('service-not-found');
       await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: serviceId ? 'ancillary.service_updated' : 'ancillary.service_created', entityType: 'ancillary_service_catalog', entityId: result.rows[0]!.id, afterHash: objectHash({ active, legalStatus }) }, db);
+      return result.rows[0]!.id;
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('activation_requires_approval')) ancillaryError('activation-approval-control');
@@ -115,7 +117,8 @@ export async function upsertAncillaryServiceAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?service=saved');
+  if (!serviceOutcomeId) ancillaryError('service-outcome-missing');
+  redirect(`/ancillary-revenue?service=${encodeURIComponent(serviceOutcomeId)}`);
 }
 
 export async function createAncillaryPriceVersionAction(formData: FormData) {
@@ -141,7 +144,8 @@ export async function createAncillaryPriceVersionAction(formData: FormData) {
   ];
   if (modeFieldPairs.some(([mode, value]) => value !== null && value !== 0 && pricingMode !== mode)) ancillaryError('invalid-pricing-fields');
   if (contractorPrice !== 0 && !modeFieldPairs.some(([mode]) => mode === pricingMode) && pricingMode !== 'pass_through_only') ancillaryError('invalid-pricing-fields');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  let priceVersionOutcomeId: string | undefined;
+  priceVersionOutcomeId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const next = await db.query<{ next: string }>(`select coalesce(max(version),0)+1 next from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2`, [context.organizationId, serviceId]);
     const payload = Object.fromEntries(formData.entries());
     calculateAncillaryServiceEconomics({
@@ -160,9 +164,11 @@ export async function createAncillaryPriceVersionAction(formData: FormData) {
     );
     await db.query(`update ancillary_service_price_versions set status='superseded' where organization_id=$1 and service_catalog_id=$2 and id<>$3 and status='approved_for_modeling' and effective_to is null`, [context.organizationId, serviceId, result.rows[0]!.id]);
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.price_version_created', entityType: 'ancillary_service_price_version', entityId: result.rows[0]!.id, afterHash: objectHash(payload) }, db);
-  });
+        return result.rows[0]!.id;
+});
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?price=versioned');
+  if (!priceVersionOutcomeId) ancillaryError('price-version-outcome-missing');
+  redirect(`/ancillary-revenue?price=${encodeURIComponent(priceVersionOutcomeId)}`);
 }
 
 async function validateElectionInputs(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }, organizationId: string, contractorId: string, serviceId: string, priceVersionId: string) {
@@ -633,7 +639,8 @@ export async function recordAncillaryFinancialEventAction(formData: FormData) {
   const eventType = requiredString(formData, 'eventType');
   if (!['provider_expense','payment_record','commission_receivable','refund','credit','dispute','reversal','hold','hold_resolution'].includes(eventType)) ancillaryError('invalid-financial-event-type');
   const eventDate = isoDateField(formData, 'eventDate');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  let financialEventId: string | undefined;
+  financialEventId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const charge = await db.query<{ responsible_legal_entity_id: string; contractor_id: string }>(`select responsible_legal_entity_id,contractor_id from ancillary_service_charge_events where id=$1 and organization_id=$2`, [chargeId, context.organizationId]);
     if (!charge.rows[0]) ancillaryError('charge-not-found');
     const result = await db.query<{ id: string }>(
@@ -647,9 +654,11 @@ export async function recordAncillaryFinancialEventAction(formData: FormData) {
       await db.query(`update ancillary_service_charge_events set refund_cents=greatest(refund_cents,$3),status='refunded',updated_at=now() where organization_id=$1 and id=$2 and status not in ('cancelled','reversed')`, [context.organizationId, chargeId, cents(formData, 'amountCents')]);
     }
     await auditLog({ organizationId: context.organizationId, contractorId: charge.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.financial_event_recorded', entityType: 'ancillary_service_financial_event', entityId: result.rows[0]!.id }, db);
-  });
+        return result.rows[0]!.id;
+});
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?financial=recorded');
+  if (!financialEventId) ancillaryError('financial-event-outcome-missing');
+  redirect(`/ancillary-revenue?financial=${encodeURIComponent(financialEventId)}`);
 }
 
 export async function upsertRentalEquipmentItemAction(formData: FormData) {
