@@ -207,40 +207,6 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
-**Artifact 58 (contractor percentile anatomy)**: full-history portal aggregations 73-90x — portal leverage is a rows-examined spectrum (LIMIT-50 ~1.2-1.5x, full-history 73-90x), refining artifact 48; performance portal cost fully explained; percentile dimension complete all three planes.
-
-**Artifact 57 (write percentile anatomy)**: writes inherently tail-heavy both textures (physics not policy) but tail compression 2.6x exceeds median 1.4-1.6x — write-plane repair benefit is a tail benefit; percentile dimension complete both planes.
-
-**Artifact 56 (scan percentile anatomy)**: tail amplification isolated — baseline p95 inflates 1.75x under ambient noise while hoisted stays tight (long CPU-exposure window); percentile leverage 98-170x, worst at peak load exactly when it matters; mission-spec p50/p95/p99 measured for scan plane.
-
-**Artifact 55 (gate-case specimen)**: R11-L100 made actionable — byte-ready scan-probe QueryCase entries with measured expectations and budget guidance; non-authoritative packaging, all recommendations now carry specimens.
-
-**Artifact 54 (scan matrix final)**: 5/5 genera complete — pmr org-only 21-30x; leverage orders exactly by probe-chain structure (mechanism now predicts magnitudes); no scan genus where repair is marginal.
-
-**Artifact 53 (scan-genus matrix)**: matrix complete — journal 35-49x, settlement_lines pair 85-93x in-session interleaved; scan leverage genus-uniform 34-136x across all hot tables, strongest row complete in breadth and depth.
-
-**Artifact 52 (write-plane interleaved)**: write texture effect small (~1-2x, noise-level) — batching confirmed as the write lever under doctrine; leverage map complete in both directions, every plane doctrine-closed.
-
-**Artifact 51 (freight in-session)**: true freight scan leverage 136x — pairs agree within 1% despite host load tripling mid-experiment, the interleave doctrine proven load-bearing; scan canon final: statements 76-108x, freight ~136x.
-
-**Artifact 50 (in-session scan validation)**: connection-floor discovery — fresh-connection ratios are compressed lower bounds; true in-session scan leverage 76-108x on settlement_statements; methodology doctrine complete at five rules.
-
-**Artifact 49 (scan interleave-validated)**: core leverage doctrine-compliant — 16x serial scan pairs (16.5/15.6), drift check 0.97 dead stable; drift anatomy sharpened (warm-up transient, not ongoing noise); leverage map now fully doctrine-compliant end to end.
-
-**Artifact 48 (leverage map revision)**: interleaved re-validation — settlement-list 5.2x claim fails interleaving (true 1.2-1.5x); leverage map sharpened: repair leverage concentrates in scans/writes/concurrency (12-65x), selective portal queries were never RLS-dominated. The case sharpens rather than weakens.
-
-**Artifact 47 (CORRECTION — interleaved doctrine)**: drift confounding isolated — host drift reaches 2.86x within hours, exceeding gate-level effects; artifacts 45-46 gate claims downgraded to noise-level. Core thesis untouched: large within-run ratios (12-65x), plan bytes, correctness matrices are drift-immune. Interleave doctrine established.
-
-**Artifact 46 (full-program gate)**: DOWNGRADED per artifact 47 — cross-time small ratios unreliable on drifting host.
-
-**Artifact 46-real**: per-case compression table through the driver path (settlement list 5.2x, journal 2.6x) + the flaky-gate finding — baseline straddles the CI budget boundary (coin-flip red/green), repair moves distribution 3.3x clear. Supersedes artifact 45 binary framing.
-
-**Artifact 45 (performance gate closed-loop)**: THE decisive artifact — the repo-native performance gate FAILS unrepaired at synthetic-fleet scale (journal aggregation p95 1024/2096ms over budget) and PASSES with journal_lines alone hoisted; residual map orders remaining repair exactly as leverage map predicted.
-
-**Artifact 44 (scan concurrency)**: management-plane capacity crisis quantified — baseline org-wide scan 36s serial (0.091 q/s at 8-way), hoisted leverage 57-65x, strongest production-risk number in canon; concurrency matrix complete.
-
-**Artifact 43 (cold cache)**: cache plane closed — IO penalty additive ~150ms in both textures, hoisted leverage preserved underneath; caching-investment alternative foreclosed (worth at most ~12% of baseline envelope).
-
 **Artifact 42 (write overlap/waits)**: write capacity plane closed — overlap proven by timestamps, zero lock-wait species at 8 writers (no lock-avoidance design needed for parallel writers), write absolutes variance-bound ~4x on shared hardware (within-run ratios portable).
 
 **Artifact 41 (CORRECTION)**: artifact 40 retracted — harness validity failure (permission-denied writers, swallowed errors) measured process-spawn noise. Corrected curve: 5.0x scaling at 8 writers, no knee yet; harness doctrine hardened (effect verification mandatory).
