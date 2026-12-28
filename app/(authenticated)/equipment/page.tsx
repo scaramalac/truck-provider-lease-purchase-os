@@ -12,30 +12,36 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
   const params = await searchParams;
   const context = await requireManagementContext('equipment.read');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const unitsResult = await db.query(`select eu.id,eu.unit_type,eu.unit_number,eu.vin,eu.model_year,eu.make,eu.model,eu.status,eu.synthetic,eu.acquisition_date::text,eu.acquisition_cost_cents,eu.financing_source,eu.mileage,eu.condition_status,eu.warranty_expiration::text,eu.title_status,le.legal_name owner_legal_entity_name from equipment_units eu left join legal_entities le on le.id=eu.owner_legal_entity_id and le.organization_id=eu.organization_id order by eu.unit_type,eu.unit_number limit 50`);
-    const contractorsResult = await db.query(`select id,legal_name from contractors order by legal_name`);
-    const assignmentsResult = await db.query(`select ea.id,eu.unit_number,c.legal_name,ea.status,ea.assigned_at::text,ea.ended_at::text,ea.assignment_reason from equipment_assignments ea join equipment_units eu on eu.id=ea.equipment_unit_id and eu.organization_id=ea.organization_id left join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id order by ea.assigned_at desc`);
-    const historyResult = await db.query(`select h.id,eu.unit_number,c.legal_name,h.event_type,h.occurred_at::text,h.mileage,h.cost_cents,h.valuation_cents,h.condition_status,h.notes from equipment_history_events h join equipment_units eu on eu.id=h.equipment_unit_id and eu.organization_id=h.organization_id left join contractors c on c.id=h.contractor_id and c.organization_id=h.organization_id order by h.occurred_at desc limit 100`);
-    return { units: unitsResult.rows, contractors: contractorsResult.rows, assignments: assignmentsResult.rows, history: historyResult.rows };
+    const unitsResult = await db.query(select eu.id,eu.unit_type,eu.unit_number,eu.vin,eu.model_year,eu.make,eu.model,eu.status,eu.synthetic,eu.acquisition_date::text,eu.acquisition_cost_cents,eu.financing_source,eu.mileage,eu.condition_status,eu.warranty_expiration::text,eu.title_status,le.legal_name owner_legal_entity_name from equipment_units eu left join legal_entities le on le.id=eu.owner_legal_entity_id and le.organization_id=eu.organization_id order by eu.unit_type,eu.unit_number limit 50);
+    const compositionResult = await db.query(select eu.unit_type, count(*)::text as total from equipment_units eu group by eu.unit_type);
+    const totalUnitsResult = await db.query(select count(*)::text as total from equipment_units eu);
+    const titleAttentionResult = await db.query(select count(*)::text as total from equipment_units eu where eu.title_status in ('documentation_pending','lien_release_pending','transfer_ready','title_issue'));
+    const contractorsResult = await db.query(select id,legal_name from contractors order by legal_name);
+    const assignmentsResult = await db.query(select ea.id,eu.unit_number,c.legal_name,ea.status,ea.assigned_at::text,ea.ended_at::text,ea.assignment_reason from equipment_assignments ea join equipment_units eu on eu.id=ea.equipment_unit_id and eu.organization_id=ea.organization_id left join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id order by ea.assigned_at desc);
+    const historyResult = await db.query(select h.id,eu.unit_number,c.legal_name,h.event_type,h.occurred_at::text,h.mileage,h.cost_cents,h.valuation_cents,h.condition_status,h.notes from equipment_history_events h join equipment_units eu on eu.id=h.equipment_unit_id and eu.organization_id=h.organization_id left join contractors c on c.id=h.contractor_id and c.organization_id=h.organization_id order by h.occurred_at desc limit 100);
+    const historyCountResult = await db.query(select count(*)::text as total from equipment_history_events h join equipment_units eu on eu.id=h.equipment_unit_id and eu.organization_id=h.organization_id left join contractors c on c.id=h.contractor_id and c.organization_id=h.organization_id);
+    return { units: unitsResult.rows, contractors: contractorsResult.rows, assignments: assignmentsResult.rows, history: historyResult.rows, composition: compositionResult.rows, totalUnits: Number(totalUnitsResult.rows[0]?.total ?? 0), titleAttentionCount: Number(titleAttentionResult.rows[0]?.total ?? 0), historyTotalCount: Number(historyCountResult.rows[0]?.total ?? 0) };
   });
-  const { units, contractors, assignments, history } = data;
+  const { units, contractors, assignments, history, composition, totalUnits, titleAttentionCount, historyTotalCount } = data;
   const activeAssignmentCountByUnit = new Map<string, number>();
   for (const row of assignments.filter((assignment) => assignment.status === 'active')) activeAssignmentCountByUnit.set(row.unit_number, (activeAssignmentCountByUnit.get(row.unit_number) ?? 0) + 1);
   const directoryRows = units.map((row) => ({ ...row, active_assignments: activeAssignmentCountByUnit.get(row.unit_number) ?? 0 }));
+  const compositionByType = new Map(composition.map((row) => [row.unit_type, Number(row.total ?? 0)]));
   const metrics = {
-    units: units.length,
-    tractors: units.filter((row) => row.unit_type === 'tractor').length,
+    units: totalUnits,
+    tractors: compositionByType.get('tractor') ?? 0,
+    trailers: compositionByType.get('trailer') ?? 0,
     activeAssignments: assignments.filter((row) => row.status === 'active').length,
-    titleAttention: units.filter((row) => row.title_status && ['documentation_pending','lien_release_pending','transfer_ready','title_issue'].includes(row.title_status)).length
+    titleAttention: titleAttentionCount
   };
   return <div className="space-y-6">
     <PageHeader eyebrow={<Pill tone="amber">Synthetic records only</Pill>} title="Equipment management" description="Tractor/trailer identity, ownership, financing, condition, inspections, maintenance, tires, utilization, assignment history, title status, returns, reconditioning, remarketing and disposition are tracked without overwriting history." />
     {params.event === 'recorded' ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Equipment history event recorded.</p> : null}{params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{params.error === 'invalid-equipment-event' ? 'Equipment event rejected. Check the equipment, event type, and numeric fields.' : params.error === 'contractor-not-active' ? 'Assignment rejected. The contractor is terminated, suspended, or past relationship end.' : params.error === 'equipment-not-available' ? 'Assignment rejected. The equipment unit is not available for assignment — it may already be assigned, in maintenance, inactive, or disposed.' : 'Assignment failed, likely because the equipment already has a conflicting active assignment.'}</p> : null}
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <MetricCard label="Fleet units" value={metrics.units} detail={`${metrics.tractors} tractors · ${units.length - metrics.tractors} trailers`} tone="blue" icon={<Truck className="h-5 w-5" />} />
+      <MetricCard label="Fleet units" value={metrics.units} detail={`${metrics.tractors} tractors / ${metrics.trailers} trailers`} tone="blue" icon={<Truck className="h-5 w-5" />} />
       <MetricCard label="Active assignments" value={metrics.activeAssignments} detail="overlap-prevented database assignments" tone="green" icon={<ClipboardCheck className="h-5 w-5" />} />
       <MetricCard label="Title attention" value={metrics.titleAttention} detail="units with pending, ready, or issue title state" tone="amber" icon={<ShieldCheck className="h-5 w-5" />} />
-      <MetricCard label="History events" value={history.length} detail="latest append-only lifecycle records" tone="violet" icon={<Wrench className="h-5 w-5" />} />
+      <MetricCard label="History events" value={historyTotalCount} detail="latest append-only lifecycle records" tone="violet" icon={<Wrench className="h-5 w-5" />} />
     </div>
     <EquipmentDirectory rows={directoryRows} />
 
@@ -61,7 +67,7 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
     </div>
 
     <Card title="Equipment master records">
-      <DataTable headers={['Type', 'Unit', 'VIN/year', 'Make/model', 'Status/condition', 'Mileage', 'Acquisition/financing', 'Owner entity', 'Title', 'Update details']} rows={units.map((row) => [
+      <DataTable headers={['Type', 'Unit', 'VIN/year', 'Make/model', 'Status/condition', 'Mileage', 'Acquisition/financing', 'Owner entity', 'Title', 'Update details']} totalCount={totalUnits} rows={units.map((row) => [
         row.unit_type, row.unit_number, `${row.vin ?? '—'} / ${row.model_year}`, `${row.make ?? ''} ${row.model ?? ''}`, `${row.status} / ${row.condition_status}`, row.mileage ?? '—', `${row.acquisition_date ?? '—'} / ${formatCents(row.acquisition_cost_cents)} / ${row.financing_source ?? 'unverified'}`, row.owner_legal_entity_name ?? 'unassigned evidence needed', row.title_status,
         <details key="details" className="min-w-72"><summary className="cursor-pointer text-blue-700">Edit lifecycle details</summary><form action={updateEquipmentDetailsAction} className="mt-2 grid gap-2"><input type="hidden" name="equipmentId" value={row.id} /><input className={inputClass} type="date" name="acquisitionDate" defaultValue={row.acquisition_date?.slice(0, 10) ?? ''} aria-label="Acquisition date" /><input className={inputClass} type="number" name="acquisitionCostCents" defaultValue={row.acquisition_cost_cents ?? ''} placeholder="Acquisition cost cents" aria-label="Detail acquisition cost cents" /><input aria-label="Financing source" className={inputClass} name="financingSource" defaultValue={row.financing_source ?? ''} placeholder="Financing source" /><input className={inputClass} type="number" step="0.1" name="mileage" defaultValue={row.mileage ?? ''} placeholder="Mileage" aria-label="Detail mileage" /><select aria-label="Detail condition status" className={inputClass} name="conditionStatus" defaultValue={row.condition_status}>{['unknown','serviceable','inspection_required','out_of_service','damaged','disposed'].map((value) => <option key={value} value={value}>{value}</option>)}</select><input className={inputClass} type="date" name="warrantyExpiration" defaultValue={row.warranty_expiration?.slice(0, 10) ?? ''} aria-label="Warranty expiration" /><select aria-label="Title status" className={inputClass} name="titleStatus" defaultValue={row.title_status}>{['not_in_process','held_by_lessor','documentation_pending','lien_release_pending','transfer_ready','transferred','title_issue'].map((value) => <option key={value} value={value}>{value}</option>)}</select><button className={buttonClass} type="submit">Save details</button></form></details>
       ])} />
@@ -89,7 +95,7 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
     </div>
 
     <Card title="Append-only equipment history">
-      <DataTable headers={['Unit', 'Event', 'Occurred', 'Mileage', 'Cost', 'Valuation', 'Condition', 'Notes']} rows={history.map((row) => [row.unit_number, row.event_type, row.occurred_at, row.mileage ?? '—', row.cost_cents == null ? '—' : formatCents(row.cost_cents), row.valuation_cents == null ? '—' : formatCents(row.valuation_cents), row.condition_status ?? '—', row.notes ?? '—'])} />
+      <DataTable headers={['Unit', 'Event', 'Occurred', 'Mileage', 'Cost', 'Valuation', 'Condition', 'Notes']} totalCount={historyTotalCount} rows={history.map((row) => [row.unit_number, row.event_type, row.occurred_at, row.mileage ?? '—', row.cost_cents == null ? '—' : formatCents(row.cost_cents), row.valuation_cents == null ? '—' : formatCents(row.valuation_cents), row.condition_status ?? '—', row.notes ?? '—'])} />
     </Card>
 
     <Card title="Newer-model trailer eligibility rule">
