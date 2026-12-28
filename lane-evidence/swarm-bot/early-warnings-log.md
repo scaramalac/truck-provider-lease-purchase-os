@@ -4179,3 +4179,17 @@
 - WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-28T17:25:20.000Z; assignment: unknown
 - WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-28T17:25:05.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-28T17:25:07.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-28T17:51:01.813Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-28T17:29:59.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-28T17:29:21.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-28T17:27:58.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T17:28:35.000Z; assignment: unknown
+- WARNING: `transport-primary` entered idle (was active), age 21m, last activity 2026-12-28T17:29:50.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-28T17:29:16.000Z; assignment: Independent wave verification; note stale heavy-green caveat
