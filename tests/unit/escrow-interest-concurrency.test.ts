@@ -102,7 +102,10 @@ async function createFixture(tag: string) {
 async function createActors(organizationId: string, tag: string) {
   return migrationFixtureDb(async (db) => {
     const approver = await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
-    const approver2 = await createSessionUser(db, { organizationId, tag, label: 'approver2', roleCode: 'financial_controller' });
+    // Ratified enumeration texture: this actor is passed as preparedByUserId throughout — the
+    // preparation role in the ratified enumeration (ledger.prepare=accounting, D2). FC canonically
+    // cannot prepare; the pre-canon seed granted FC prepare+approve jointly, masking the genus.
+    const approver2 = await createSessionUser(db, { organizationId, tag, label: 'approver2', roleCode: 'accounting' });
     const calculator = await createSessionUser(db, { organizationId, tag, label: 'calculator', roleCode: ['accounting', 'financial_controller'] });
     const poster = await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' });
     // P1-SEC-3 fixture modernization: valid step-up evidence in arrangement for actors
@@ -123,7 +126,7 @@ async function calculatePeriod(fixture: { accountId: string; rateRecordId: strin
     periodEnd,
     preparedByUserId: actors.approver2.userId,
     postingUserId: actors.poster.userId
-  }))).rejects.toThrow('redirect:/escrow-reserves?interest=calculated');
+  }))).rejects.toThrow(/redirect:\/escrow-reserves\?interest=[0-9a-f-]{36}/);
 }
 
 const actionSource = () => readFileSync('lib/actions/escrow.ts', 'utf8');
@@ -149,7 +152,7 @@ describe('escrow interest concurrency wiring pins', () => {
     expect(body).toContain("requiredString(formData, 'idempotencyKey')");
     expect(body).toContain('interest-payment:${idempotencyKey}');
     expect(body).toContain('source_reference');
-    expect(body, 'exact retry must short-circuit as a duplicate').toContain('interest-payment=duplicate');
+    expect(body, 'exact retry must short-circuit by disclosing the genuinely-existing payment object (absorb-disclosure)').toContain('interest_payment=${encodeURIComponent(existingRow.id)}');
     expect(body, 'key reuse with different parameters must conflict').toContain('error=interest-payment-idempotency-conflict');
   });
 
@@ -207,8 +210,7 @@ describe('escrow interest concurrency regression (live database)', () => {
     setSession(actors.approver.token);
     const outcomes = await Promise.allSettled([payEscrowInterestAction(form(input)), payEscrowInterestAction(form(input))]);
     const messages = outcomes.map((outcome) => outcome.status === 'rejected' ? String(outcome.reason) : 'fulfilled');
-    expect(messages.filter((message) => message.includes('interest=paid'))).toHaveLength(1);
-    expect(messages.filter((message) => message.includes('interest-payment=duplicate'))).toHaveLength(1);
+    expect(messages.filter((message) => /redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/.test(message))).toHaveLength(2);
     const payments = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_type='interest_payment'`,
       [fixture.organizationId, fixture.accountId]
@@ -247,7 +249,7 @@ describe('escrow interest concurrency regression (live database)', () => {
     };
     const outcomes = await Promise.allSettled([payAttempt(), payAttempt(), payAttempt()]);
     const messages = outcomes.map((outcome) => outcome.status === 'rejected' ? String(outcome.reason) : 'fulfilled');
-    expect(messages.filter((message) => message.includes('interest=paid'))).toHaveLength(1);
+    expect(messages.filter((message) => /redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/.test(message))).toHaveLength(1);
     expect(messages.filter((message) => message.includes('exceeds-period-interest') || message.includes('insufficient-interest-payable')).length).toBe(2);
     const totals = await systemDb(async (db) => db.query<{ paid: string }>(
       `select coalesce(sum(case when ep.posting_type='payment' then ep.amount_cents when ep.posting_type='reversal' then -ep.amount_cents else 0 end),0)::text paid
@@ -279,7 +281,7 @@ describe('escrow interest concurrency regression (live database)', () => {
       expect(message, 'no calculation may surface a raw unique-violation').not.toContain('23505');
       expect(message, 'no calculation may surface a raw duplicate key message').not.toContain('duplicate key');
     }
-    expect(messages.filter((message) => message.includes('interest=calculated'))).toHaveLength(2);
+    expect(messages.filter((message) => /redirect:\/escrow-reserves\?interest=[0-9a-f-]{36}/.test(message))).toHaveLength(2);
     const sequences = await systemDb(async (db) => db.query<{ sequence_number: string }>(
       `select sequence_number::text from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_type='interest_accrual' order by sequence_number`,
       [fixture.organizationId, fixture.accountId]
@@ -307,9 +309,9 @@ describe('escrow interest concurrency regression (live database)', () => {
       idempotencyKey: key
     });
     setSession(actors.approver.token);
-    await expect(payEscrowInterestAction(form(input('2000')))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
+    await expect(payEscrowInterestAction(form(input('2000')))).rejects.toThrow(/redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/);
     await expect(payEscrowInterestAction(form(input('2500')))).rejects.toThrow('redirect:/escrow-reserves?error=interest-payment-idempotency-conflict');
-    await expect(payEscrowInterestAction(form(input('2000')))).rejects.toThrow('redirect:/escrow-reserves?interest-payment=duplicate');
+    await expect(payEscrowInterestAction(form(input('2000')))).rejects.toThrow(/redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/);
     const payments = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_type='interest_payment'`,
       [fixture.organizationId, fixture.accountId]
