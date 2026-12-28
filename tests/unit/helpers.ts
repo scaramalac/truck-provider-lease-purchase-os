@@ -51,6 +51,21 @@ export function hash64(value: string) {
 // requires. Records are append-only evidence rows in the disposable verify database.
 // P1-SEC-1 cascade: invoke ONLY with a migration-owner fixture client — runtime lanes
 // hold no evidence-insert authority post-repair.
+// Compensation-snapshot fixture mirror (fixture-plane tripwire repair, 2026-12-28): the
+// charge-vs-snapshot fail-closed control (CS-1) refuses settlement creation when the contract's
+// frozen compensation snapshot is absent — correct production enforcement. Fixtures that clone a
+// seed contract instance must mirror the source contract's transaction-inputs row onto the clone,
+// because the frozen snapshot is part of the contract's truth exactly as generated. This mirrors
+// what genuine contract generation persists; it never weakens or bypasses the control.
+export async function mirrorContractTransactionInputs(db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, sourceContractInstanceId: string, targetContractInstanceId: string, targetContractorId: string) {
+  await db.query(
+    `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,trailer_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,startup_deferral_weeks,residual_amount_cents,locked_at,created_by)
+     select organization_id,$3,$4,program_option_id,tractor_equipment_unit_id,trailer_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,startup_deferral_weeks,residual_amount_cents,locked_at,created_by
+       from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`,
+    [organizationId, sourceContractInstanceId, targetContractInstanceId, targetContractorId]
+  );
+}
+
 export async function recordStepUpFixture(db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, userId: string, actionClasses: string[]) {
   for (const actionClass of actionClasses) {
     await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, userId, actionClass, 'totp']);

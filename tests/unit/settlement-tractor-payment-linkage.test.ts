@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { recordStepUpFixture, firstOrganization, suffix  } from './helpers';
+import { recordStepUpFixture, firstOrganization, suffix, mirrorContractTransactionInputs  } from './helpers';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 import { allocateLevelPayment } from '@/lib/lifecycle';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
@@ -117,6 +117,7 @@ async function createTractorFixture(tag: string, options: { inHouseFinancing?: b
       [organizationId, source.rows[0]!.id, contractorId]
     );
     const contractInstanceId = contract.rows[0]!.id;
+    await mirrorContractTransactionInputs(db, organizationId, source.rows[0]!.id, contractInstanceId, contractorId);
     const inHouseFinancing = options.inHouseFinancing ?? true;
     let financingProviderEntityId: string;
     if (inHouseFinancing) {
@@ -274,7 +275,7 @@ async function createDraft(fixture: TractorFixture, preparerToken: string, overr
     contractInstanceId: fixture.contractInstanceId,
     periodStart,
     periodEnd
-  }))).rejects.toThrow('redirect:/settlements?draft=created');
+  }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
   setSession(null);
   const statement = await systemDb(async (db) => db.query<{ id: string }>(
     `select id from settlement_statements where organization_id=$1 and contract_instance_id=$2 and period_start=$3::date and period_end=$4::date order by created_at desc limit 1`,
@@ -286,9 +287,9 @@ async function createDraft(fixture: TractorFixture, preparerToken: string, overr
 
 async function approveAndPost(fixture: TractorFixture, settlementId: string, actors: Awaited<ReturnType<typeof createActors>>) {
   setSession(actors.approver.token);
-  await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
+  await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
   setSession(actors.poster.token);
-  await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?posted=1');
+  await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?posted=[0-9a-f-]{36}/);
   setSession(null);
 }
 
@@ -493,7 +494,7 @@ describe('settlement tractor payment linkage', () => {
     expect(original.payment_id).toBeTruthy();
 
     setSession(actors.corrector.token);
-    await expect(reverseSettlementAction(form({ settlementId, reversalReason: 'tractor linkage reversal validation' }))).rejects.toThrow('redirect:/settlements?reversed=1');
+    await expect(reverseSettlementAction(form({ settlementId, reversalReason: 'tractor linkage reversal validation' }))).rejects.toThrow(/redirect:\/settlements\?reversed=[0-9a-f-]{36}/);
     setSession(null);
 
     const payments = await systemDb(async (db) => db.query<{ id: string; payment_event_type: string; amount_cents: string; principal_cents: string; interest_cents: string; fee_cents: string; reversal_of_id: string | null }>(
@@ -637,7 +638,7 @@ describe('settlement tractor payment linkage', () => {
     await createPassThroughElection(directFirst);
     const directFirstSettlementId = await createDraft(directFirst, directFirstActors.preparer.token);
     setSession(directFirstActors.approver.token);
-    await expect(approveSettlementAction(form({ settlementId: directFirstSettlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
+    await expect(approveSettlementAction(form({ settlementId: directFirstSettlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     setSession(null);
     const directBeforePosting = await withDbContext({ actorType: 'management', organizationId: directFirst.organizationId, userId: directFirstActors.paymentRecorder.userId }, async (db) => recordPurchasePayment(db, {
       organizationId: directFirst.organizationId,
@@ -717,10 +718,10 @@ describe('settlement tractor payment linkage', () => {
     expect(Number(overlappingIntents.rows[0]!.count)).toBeGreaterThan(0);
 
     setSession(actors.approver.token);
-    await expect(approveSettlementAction(form({ settlementId: firstSettlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
-    await expect(approveSettlementAction(form({ settlementId: secondSettlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
+    await expect(approveSettlementAction(form({ settlementId: firstSettlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
+    await expect(approveSettlementAction(form({ settlementId: secondSettlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     setSession(actors.poster.token);
-    await expect(postSettlementAction(form({ settlementId: firstSettlementId }))).rejects.toThrow('redirect:/settlements?posted=1');
+    await expect(postSettlementAction(form({ settlementId: firstSettlementId }))).rejects.toThrow(/redirect:\/settlements\?posted=[0-9a-f-]{36}/);
     await expect(postSettlementAction(form({ settlementId: secondSettlementId }))).rejects.toThrow('redirect:/settlements?error=purchase-payment-allocation-conflict');
     setSession(null);
 
@@ -740,12 +741,12 @@ describe('settlement tractor payment linkage', () => {
     await createPassThroughElection(fixture);
     const settlementId = await createDraft(fixture, actors.preparer.token);
     setSession(actors.approver.token);
-    await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
+    await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     setSession(actors.poster.token);
     const attempts = await Promise.allSettled([postSettlementAction(form({ settlementId })), postSettlementAction(form({ settlementId }))]);
     setSession(null);
     const messages = attempts.map((attempt) => attempt.status === 'rejected' ? String(attempt.reason instanceof Error ? attempt.reason.message : attempt.reason) : 'fulfilled');
-    expect(messages.filter((message) => message.includes('redirect:/settlements?posted=1'))).toHaveLength(1);
+    expect(messages.filter((message) => /redirect:\/settlements\?posted=[0-9a-f-]{36}/.test(message))).toHaveLength(1);
     expect(messages.filter((message) => message.includes('redirect:/settlements?error=not-postable'))).toHaveLength(1);
     const facts = await settlementPaymentFacts(fixture, settlementId);
     expect(facts).toMatchObject({ payment_count: '1', application_count: '1' });
