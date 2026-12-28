@@ -3628,3 +3628,10 @@
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T11:21:02.142Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-28T10:59:38.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-28T10:59:51.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-28T10:59:50.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
