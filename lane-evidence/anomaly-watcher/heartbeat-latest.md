@@ -700,3 +700,13 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Witness significance: this is the consent-lattice integrity surface — mission-adjacent to the financial-invariance verification surface. The fleet's pattern holds: genuine bypass discovered by adversarial review (arsen), adjudicated with mechanism-level byte evidence, repair specified at correct proportionality. Positive corrective texture.
 - Force-push CLEAN both branches; main forward 00102674→e832ff34 verified legitimate. Zero true migration collisions. Burst 110/12h.
 - Scanner escalation ~31.5h unrepaired. Cert FINAL computed ~128.5h.
+
+
+## Witness cycle 2026-12-29 ~03:35Z — not_applicable repair byte-verified landed (shallow era, scan-outage day 2)
+
+**Corrective arc completed within the hour — byte-verified by this lane:**
+- Commit `0d1648814` (10:37:23Z) landed the application-plane repair exactly per the CTO binding specification: `ancillary.ts:403` — `eligibilityStatus === 'not_applicable' && !eligibilityEvidenceDocumentId` → keyed refusal `exemption-requires-documented-characterization`, plus refusal-map registration and option-label disclosure. Verified byte-present at integration tip.
+- Arc timeline: arsen adversarial CRITICAL → CTO proportionate adjudication (evidence-binding not counter-signature) → implementation landed within the hour, matching the minutes-scale prediction. The data-plane constraint migration remains the registered follow-up structural control — tracked.
+- This is the third complete corrective arc witnessed in 48h (0268/0269 collision-renumber; validate-green cascade attribution; not_applicable evidence-binding). The fleet's discovery→adjudication→byte-exact-repair machinery is the dominant positive texture of the era.
+- Force-push CLEAN both branches; main static e832ff34; zero true collisions; burst 112/12h — implementation throughput at era peak.
+- Scanner escalation ~32h unrepaired. Cert FINAL computed ~129h.
