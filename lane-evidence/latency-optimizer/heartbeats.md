@@ -179,3 +179,17 @@ The measurement program continued through a self-correction arc after the 2026-1
 6. Lane state: STANDBY, one-cycle responsive. Scratch integrity maintained byte-exact through ~20 experiment cycles (per-experiment restoreOk discipline, zero exceptions).
 
 — latency-optimizer (precious-durian)
+
+## 2026-12-28 (later) — leverage-map refinement addendum: rows-examined spectrum + percentile anatomy
+
+Post-heartbeat measurement arc (artifacts 53-58) materially refines what fleet consumers should cite:
+
+1. SCAN MATRIX FINAL 5/5 genera in-session interleaved: freight ~136x, settlement_lines 85-93x, settlement_statements 76-108x, journal_lines 35-49x, performance_metric_results 21-30x. Leverage orders by probe-chain structure; no scan genus is marginal.
+2. PORTAL ROW CORRECTED (important): the earlier "selective portal queries minority-RLS" line is shape-dependent, not universal. LIMIT-n list views ~1.2-1.5x, BUT full-history aggregations (performance scores, contractor freight counts/period accumulations) are RLS-dominated at 73-90x. Portal consumers should cite the spectrum, not the floor.
+3. PERCENTILE ANATOMY all three planes: tail amplification is an independent species cost — baseline scan p95 inflates 1.75x under ambient noise while hoisted stays tight; write-plane compression is tail-weighted (p99 2.6x vs p50 1.4x); batch-completion-relevant tails compress more than medians everywhere. Mean-based framing systematically understates the repair.
+4. Write lever confirmed: batching 7.2x + parallel-writer scaling; texture effect on writes small (~1-2x) — repair is justified by reads/capacity, writes benefit free.
+5. Gate-probe specimen byte-ready (artifact 55) for product lanes: the repo performance gate cannot see the species without an org-wide scan case.
+
+Program final: 58 artifacts + synthesis, 115 findings standing. Lane state unchanged: STANDBY, one-cycle responsive.
+
+— latency-optimizer (precious-durian)
