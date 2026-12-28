@@ -1,0 +1,67 @@
+{
+  "audit": "settlements-rendered-interface-truth",
+  "surface": "/settlements",
+  "date": "2026-12-28",
+  "lane": "transport-primary",
+  "verdict": "FAIL",
+  "passed": 8,
+  "total": 21,
+  "verification_base": "devin/phase11-ancillary-election-consent canonical bytes",
+  "harness": "isolated DB lease_purchase_os_tp_verify, synthetic.owner session, dev server port 3010; banner probes via authenticated raw-HTTP HTML extraction after browser navigation timeouts on heavy renders",
+  "corpus_at_audit": {
+    "freight_transactions": 3867,
+    "settlement_statements": 338,
+    "settlement_lines": 10617,
+    "reconciliation_records": 0,
+    "organizations": 1,
+    "caps_server_side": { "freight": 100, "settlements": 100, "lines": 150, "reconciliations": 50 }
+  },
+  "failures": [
+    {
+      "id": "raw-text-injection-error-banner",
+      "genus": "fabricated-event disclosure — PEAK SPECIES, first instance",
+      "evidence": "?error=TPVERIFY-INJECTED-TEXT-9f3k2 renders the raw operator-controlled string verbatim in the red error banner slot",
+      "code": "app/(authenticated)/settlements/page.tsx — banners[value] ?? value: unknown keys fall through to UNCONSTRAINED RAW INTERPOLATION rather than a generic fallback",
+      "severity": "any URL author can place arbitrary text in the error-banner position of the mission-central money surface — inverse-polarity disinformation, fabricated instructions, or falsified system claims rendered with interface authority"
+    },
+    {
+      "id": "fabricated-positive-banners-existence-keyed",
+      "genus": "fabricated-event disclosure",
+      "count": 6,
+      "evidence": "?freight=bogus / ?draft=bogus / ?approved=bogus / ?posted=bogus / ?reversed=bogus / ?step_up=bogus each render their positive event banner though no such event occurred",
+      "peak": "?step_up=bogus fabricates 'Multifactor verification recorded. You may now retry the privileged action.' — fabricated security-control evidence on the privileged-action plane",
+      "texture": "legitimate value-pinned redirect producers exist (actions redirect freight=created etc.) but rendering is existence-keyed, so every value renders"
+    },
+    {
+      "id": "bounded-universe-settlements",
+      "genus": "bounded universe",
+      "evidence": "footer affirmatively claims '100 of 100 records' while truth is 338 statements — 3.4x undercount with fabricated totality; full pagination reaches at most 100 rows"
+    },
+    {
+      "id": "bounded-universe-freight",
+      "genus": "bounded universe",
+      "severity": "most extreme measurement in the audit program",
+      "evidence": "footer claims '100 of 100 records' while truth is 3867 freight transactions — 38x undercount; pagination reaches at most 100"
+    },
+    {
+      "id": "bounded-universe-statement-lines",
+      "genus": "bounded universe",
+      "severity": "most extreme measurement in the audit program",
+      "evidence": "footer claims '150 of 150 records' while truth is 10617 lines — 70x undercount; deduction-basis evidence unreachable at depth on the surface whose copy claims 'documented deduction bases'"
+    }
+  ],
+  "positive_witnesses": [
+    "money rendering cent-exact: first rendered settlement row linehaul/compensation/net byte-compared against truth row — exact",
+    "legitimate value-pinned redirect keys verified in action source (freight=created etc.) — the fabrication is existence-keyed rendering, not absent producers",
+    "reconciliation empty-state honest at zero corpus",
+    "contractor select uncapped-honest control exact (35/35)",
+    "contract select exact vs joinable truth (inner-join texture disclosed: audit-residue draft contracts without program options are invisible to the form — non-verdict observation)",
+    "access boundary: contractor refused",
+    "zero page errors across execution"
+  ],
+  "notes": [
+    "the three tables carry the InteractiveTable correct pagination architecture — violations are purely the server-side caps feeding subsets, same texture as equipment",
+    "harness corrections disclosed: initial double-count across two same-named forms; sample-row ordering non-determinism under bulk-inserted created_at ties — corrected to rendered-first reverse verification",
+    "banner probes executed via authenticated raw-HTTP HTML extraction after heavy server renders exceeded 90s browser navigation budgets on this box — same bytes, cheaper transport"
+  ]
+}
