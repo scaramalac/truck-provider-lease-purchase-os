@@ -45,9 +45,9 @@ export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessag
   headers: string[];
   rows: InteractiveTableRow[];
   caption: string;
-  emptyMessage?: string;
-  totalCount?: number;
-  orderingDescription?: string;
+  emptyMessage?: string | undefined;
+  totalCount?: number | undefined;
+  orderingDescription?: string | undefined;
 }) {
   const storageKey = `tp-table-view-${tableKey}`;
   const [view, setView] = useState<PersistedView>(defaultView);

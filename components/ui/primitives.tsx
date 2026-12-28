@@ -45,7 +45,7 @@ function tableSortValue(value: React.ReactNode): string | number {
   return text;
 }
 
-export function DataTable({ headers, rows, caption, tableKey, totalCount, orderingDescription }: { headers: string[]; rows: React.ReactNode[][]; caption?: string; tableKey?: string; totalCount?: number; orderingDescription?: string }) {
+export function DataTable({ headers, rows, caption, tableKey, totalCount, orderingDescription }: { headers: string[]; rows: React.ReactNode[][]; caption?: string; tableKey?: string; totalCount?: number | undefined; orderingDescription?: string }) {
   const accessibleCaption = caption ?? `${headers.slice(0, 3).join(' ')} table`;
   const usedIds = new Set<string>();
   const interactiveRows = rows.map((row, index) => {
