@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-28T10:46:01.885Z)
+# SWARM BOT early warnings — current (2026-12-28T10:51:02.012Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **47**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **47**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T10:25:23.000Z |
+| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-28T10:28:03.000Z |
+| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T10:28:32.000Z |
+| warning | latency-optimizer | idle | 24m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-28T10:26:49.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 4h 29m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 4h 34m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T10:25:23.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-28T10:24:54.000Z |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T10:25:31.000Z |
+| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T10:30:41.000Z |
+| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-28T10:28:38.000Z |
 
 ## Freeze-window warnings
 - **critical** 8240893 landed on a frozen product surface after HARD FREEZE with no exemption channel: assemblies metric-card falsification repair (metric-plane census singular instance): card now shows true universe count with capped-table disclosure — reference shape per performance filtered-metric disclosure; falsification topologies census-complete ALL planes
