@@ -2304,3 +2304,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady at 350 post-terminal cycles
 - Canon: CRITICAL fully discharged dual-layer (0284 exemption gate); metric plane fully closed 6/6; amendment-4 byte-correction; third corrective arc complete
+
+## cycle 351 — 2026-12-28T11:52:45Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: 0284 merged — NA arc structurally complete; coverage-gap species (headline-vs-diffscope); escrow plane opened; canon 0284
