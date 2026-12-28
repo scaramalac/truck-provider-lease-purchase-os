@@ -3956,3 +3956,14 @@
 - WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-28T14:59:23.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-28T15:00:33.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T15:26:02.460Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-28T15:05:07.000Z; assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `local-security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T15:03:39.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T15:03:22.000Z; assignment: Security review/verdict relay
+- WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-28T15:03:31.000Z; assignment: unknown
