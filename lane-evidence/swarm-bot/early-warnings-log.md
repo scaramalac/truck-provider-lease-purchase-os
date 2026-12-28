@@ -3867,3 +3867,6 @@
 ## 2026-12-28T14:11:02.737Z
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T14:16:02.465Z
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-28T13:55:09.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
