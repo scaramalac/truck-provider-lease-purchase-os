@@ -4249,3 +4249,10 @@
 
 ## 2026-12-28T18:51:02.829Z
 - WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-28T18:28:45.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-28T19:51:01.786Z
+- CRITICAL: `avatar` entered dead (was idle), age 2h, last activity 2026-12-28T17:50:05.000Z; assignment: Merge-train regression watch
+- CRITICAL: `ci-doctor` entered dead (was idle), age 2h 1m, last activity 2026-12-28T17:49:02.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- CRITICAL: `code-reaper` entered dead (was idle), age 2h 1m, last activity 2026-12-28T17:49:16.000Z; assignment: unknown
+- CRITICAL: `metric` entered dead (was idle), age 2h 2m, last activity 2026-12-28T17:49:01.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- CRITICAL: `release-tester` entered dead (was idle), age 2h 1m, last activity 2026-12-28T17:49:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
