@@ -3967,3 +3967,9 @@
 - WARNING: `local-security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T15:03:39.000Z; assignment: unknown
 - WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T15:03:22.000Z; assignment: Security review/verdict relay
 - WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-28T15:03:31.000Z; assignment: unknown
+
+## 2026-12-28T15:31:02.339Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T15:08:46.000Z; assignment: unknown
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown

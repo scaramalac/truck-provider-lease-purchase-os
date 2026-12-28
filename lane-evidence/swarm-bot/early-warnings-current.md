@@ -1,19 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-28T15:26:02.460Z)
+# SWARM BOT early warnings — current (2026-12-28T15:31:02.339Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **56**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **57**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-28T15:05:07.000Z |
-| warning | cto | idle | 1h 52m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
-| warning | local-security-reviewer | idle | 22m | necessary-chord | — | 2026-12-28T15:03:39.000Z |
+| warning | cto | idle | 1h 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 9h 9m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 9h 14m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T15:03:22.000Z |
-| warning | transport-primary | idle | 22m | diamond-brand | — | 2026-12-28T15:03:31.000Z |
+| warning | security-reviewer | idle | 27m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T15:03:22.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-28T15:08:46.000Z |
 
 ## Freeze-window warnings
+- **critical** dadd042 landed on a frozen product surface after HARD FREEZE with no exemption channel: inversion-polarity tranche-2: positive role enumeration at both admission sites — MANAGEMENT_ROLE_CODES mirroring the canonical 0261/0286 data-plane nine-role enumeration; phantom/typo'd/future roles now fail closed at guard.ts admission and session.ts landing-path derivation instead of inheriting management authority from what the role is not; certification-blocking per compliance C3 measurement spec
 - **critical** 3914ae7 landed on a frozen product surface after HARD FREEZE with no exemption channel: gate-c matrix re-pin round 2: pure line drift from wave-9/10 fixture arrangements (floor -1 from lambda retirement, ancillary-charge +5 from characterization-document arrangement, settlement-permission +1 from mirror line); call surface and arrangement semantics unchanged — 26/26 green on merged estate
 - **critical** 46b9dca landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** 9856e4f landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-8: final 4 censused suites green — inventory registrations completed, performance unknown-code fallback repaired, verified-render idiom pinned
