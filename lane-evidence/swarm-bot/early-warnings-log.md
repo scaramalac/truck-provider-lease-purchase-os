@@ -2960,3 +2960,17 @@
 - WARNING: `local-security-reviewer` entered idle (was active), age 22m, last activity 2026-12-27T23:55:30.000Z; assignment: unknown
 - WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-27T23:55:01.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T00:21:01.997Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-28T00:00:20.000Z; assignment: unknown
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-27T23:59:40.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-28T00:00:30.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-28T00:00:22.000Z; assignment: V5 conformance review
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-28T00:00:04.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
