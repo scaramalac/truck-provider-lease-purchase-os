@@ -6,6 +6,7 @@ import { calculateEscrowInterestAction, closeEscrowAccountAction, payEscrowInter
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
+import { isUuidString } from '@/lib/validation-guards';
 
 function money(value: unknown) {
   return `$${(Number(value ?? 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -84,7 +85,41 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     'invalid-preparer-user': 'Preparer user must be an active user with ledger preparation permission.',
     'closed-or-missing-period': 'No open accounting period exists for that transaction date.'
   };
-  const successMessage = params['maintenance-disbursement'] === 'recorded' ? 'Synthetic maintenance reserve disbursement recorded; no real funds moved.' : params['maintenance-disbursement'] === 'duplicate' ? 'Duplicate maintenance disbursement request ignored; no additional entry was created.' : params.interest === 'calculated' ? 'Provisional Treasury-based interest calculated and journal-posted.' : params.interest === 'paid' ? 'Synthetic interest payment recorded; no real funds moved.' : params.closing ? 'Synthetic termination refund workflow started.' : params.refund ? 'Synthetic escrow refund recorded; no real funds moved.' : params.reversal ? 'Escrow reversal recorded.' : params.reconciliation ? 'Escrow reconciliation recorded.' : params.rate ? 'Treasury rate evidence recorded.' : 'Synthetic escrow workflow update recorded.';
+  const uuidParam = (key: string) => {
+    const value = typeof params[key] === 'string' ? params[key] : null;
+    return value && isUuidString(value) ? value : null;
+  };
+  const verification = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const rateId = uuidParam('rate');
+    const interestId = uuidParam('interest');
+    const interestPaymentId = uuidParam('interest_payment');
+    const closingId = uuidParam('closing');
+    const refundId = uuidParam('refund');
+    const reversalId = uuidParam('reversal');
+    const reconciliationId = uuidParam('reconciliation');
+    const maintenanceDisbursementId = uuidParam('maintenance_disbursement');
+    const [rate, interest, interestPayment, closing, refund, reversal, reconciliation, maintenanceDisbursement] = await Promise.all([
+      rateId ? db.query<{ id: string }>(`select id from treasury_rate_records where id=$1 and organization_id=$2 limit 1`, [rateId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      interestId ? db.query<{ id: string }>(`select id from escrow_interest_periods where id=$1 and organization_id=$2 limit 1`, [interestId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      interestPaymentId ? db.query<{ id: string }>(`select t.id from escrow_transactions t join escrow_interest_postings ep on ep.escrow_transaction_id=t.id and ep.organization_id=t.organization_id and ep.posting_type='payment' where t.id=$1 and t.organization_id=$2 and t.transaction_type='interest_payment' limit 1`, [interestPaymentId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      closingId ? db.query<{ id: string }>(`select id from escrow_accounts where id=$1 and organization_id=$2 and status in ('closing','closed') and termination_date is not null and final_accounting_document_id is not null limit 1`, [closingId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      refundId ? db.query<{ id: string }>(`select id from escrow_transactions where id=$1 and organization_id=$2 and transaction_type='refund' limit 1`, [refundId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      reversalId ? db.query<{ id: string }>(`select id from escrow_transactions where id=$1 and organization_id=$2 and reversal_of_id is not null and transaction_type in ('interest_accrual_reversal','interest_payment_reversal','correction') limit 1`, [reversalId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      reconciliationId ? db.query<{ id: string }>(`select id from reconciliation_records where id=$1 and organization_id=$2 and reconciliation_type ilike '%escrow%' limit 1`, [reconciliationId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] }),
+      maintenanceDisbursementId ? db.query<{ id: string }>(`select id from escrow_transactions where id=$1 and organization_id=$2 and transaction_type='maintenance_disbursement' limit 1`, [maintenanceDisbursementId, context.organizationId]) : Promise.resolve({ rows: [] as { id: string }[] })
+    ]);
+    return {
+      rate: Boolean(rate.rows[0]),
+      interest: Boolean(interest.rows[0]),
+      interestPayment: Boolean(interestPayment.rows[0]),
+      closing: Boolean(closing.rows[0]),
+      refund: Boolean(refund.rows[0]),
+      reversal: Boolean(reversal.rows[0]),
+      reconciliation: Boolean(reconciliation.rows[0]),
+      maintenanceDisbursement: Boolean(maintenanceDisbursement.rows[0])
+    };
+  });
+  const successMessage = verification.maintenanceDisbursement ? 'Synthetic maintenance reserve disbursement recorded; no real funds moved.' : verification.interest ? 'Provisional Treasury-based interest calculated and journal-posted.' : verification.interestPayment ? 'Synthetic interest payment recorded; no real funds moved.' : verification.closing ? 'Synthetic termination refund workflow started.' : verification.refund ? 'Synthetic escrow refund recorded; no real funds moved.' : verification.reversal ? 'Escrow reversal recorded.' : verification.reconciliation ? 'Escrow reconciliation recorded.' : verification.rate ? 'Treasury rate evidence recorded.' : null;
   const transactionRows = data.transactions.rows.map((row) => ({
     id: row.id,
     searchText: [row.legal_name, row.account_type, row.transaction_date, row.transaction_type, row.description].filter(Boolean).join(' '),
@@ -95,7 +130,7 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error && errorMessages[params.error] ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error]}</p> : null}{params.rate || params.interest || params.closing || params.refund || params.reversal || params.reconciliation || params['maintenance-disbursement'] ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
+    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error && errorMessages[params.error] ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error]}</p> : null}{successMessage ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
 
     <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
       <Card title="Escrow principal"><div className="text-2xl font-bold">{money(totals.principal)}</div><p className="text-xs text-muted">synthetic contractor liability</p></Card>
