@@ -51,6 +51,7 @@ export async function createFreightTransactionAction(formData: FormData) {
   const loadedMiles = numericField(formData, 'loadedMiles');
   const emptyMiles = numericField(formData, 'emptyMiles');
   const docsDate = settlementDate(formData, 'deliveryDocumentsSubmittedAt') ?? freightDate;
+  let freightId = '';
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
@@ -58,13 +59,14 @@ export async function createFreightTransactionAction(formData: FormData) {
          values($1,$2,$3,'synthetic',$4,$5,$6,$7,$8,$9,$10,'approved_for_settlement',true) returning id`,
         [context.organizationId, contractorId, contractInstanceId, externalRecordId, freightDate, linehaulCents, accessorialCents, loadedMiles, emptyMiles, docsDate]
       );
-      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.freight_transaction_created', entityType: 'freight_transaction', entityId: result.rows[0]!.id, afterHash: objectHash({ externalRecordId, linehaulCents, accessorialCents }) }, db);
+      freightId = result.rows[0]!.id;
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.freight_transaction_created', entityType: 'freight_transaction', entityId: freightId, afterHash: objectHash({ externalRecordId, linehaulCents, accessorialCents }) }, db);
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/settlements?error=duplicate-freight');
     redirectOnEnforcementError(error, '/settlements');
   }
-  redirect('/settlements?freight=created');
+  redirect(`/settlements?freight=${encodeURIComponent(freightId)}`);
 }
 
 export async function createSettlementDraftAction(formData: FormData) {
@@ -76,6 +78,7 @@ export async function createSettlementDraftAction(formData: FormData) {
   const periodEnd = settlementDate(formData, 'periodEnd', { required: true });
   if (periodEnd < periodStart) redirect('/settlements?error=invalid-settlement-period');
   const baseSourceReference = `synthetic-settlement-${contractorId}-${periodStart}-${periodEnd}`;
+  let settlementId = '';
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const priorStatements = await db.query<{ total: string; open: string }>(
@@ -373,6 +376,7 @@ export async function createSettlementDraftAction(formData: FormData) {
         );
       }
       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.draft_created', entityType: 'settlement_statement', entityId: statementId, afterHash: objectHash({ sourceReference, calculated }) }, db);
+      settlementId = statementId;
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -383,7 +387,7 @@ export async function createSettlementDraftAction(formData: FormData) {
     if (message.includes('disputed charge-backs remain frozen')) redirect('/settlements?error=disputed-chargeback-frozen');
     redirectOnEnforcementError(error, '/settlements');
   }
-  redirect('/settlements?draft=created');
+  redirect(`/settlements?draft=${encodeURIComponent(settlementId)}`);
 }
 
 export async function approveSettlementAction(formData: FormData) {
@@ -455,7 +459,7 @@ export async function approveSettlementAction(formData: FormData) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
     redirectOnEnforcementError(error, '/settlements');
   }
-  redirect('/settlements?approved=1');
+  redirect(`/settlements?approved=${encodeURIComponent(settlementId)}`);
 }
 
 export async function approveReconciliationExceptionAction(formData: FormData) {
@@ -481,7 +485,7 @@ export async function approveReconciliationExceptionAction(formData: FormData) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
     redirectOnEnforcementError(error, '/settlements');
   }
-  redirect('/settlements?reconciliationException=approved');
+  redirect(`/settlements?reconciliationException=${encodeURIComponent(reconciliationId)}`);
 }
 
 export async function triageReconciliationOpenAction(formData: FormData) {
@@ -508,7 +512,7 @@ export async function triageReconciliationOpenAction(formData: FormData) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
     redirectOnEnforcementError(error, '/settlements');
   }
-  redirect('/settlements?reconciliationOpen=triaged');
+  redirect(`/settlements?reconciliationOpen=${encodeURIComponent(reconciliationId)}`);
 }
 
 async function ledgerAccountId(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: { id: string }[] }> }, organizationId: string, legalEntityId: string, code: string) {
@@ -596,7 +600,7 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
   if (!isUuidString(chargeEventId) || !isUuidString(settlementStatementId)) redirect('/settlements?error=invalid-correction-input');
   if (!Number.isSafeInteger(cycleNumber) || cycleNumber <= 0) redirect('/settlements?error=correction-cycle-invalid');
   if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+  const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const candidate = await db.query<{
       settlement_line_id: string;
       revenue_classification: string;
@@ -669,8 +673,9 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
         [context.organizationId, chargeEventId, cycleNumber, row.revenue_classification, JSON.stringify(attestation), `Management-approved pass-through correction: ${decisionReason}`, approval.id, context.session.userId, row.charge_synthetic]
       );
     }
+    return { approvalId: approval.id };
   });
-  redirect('/settlements?correctionApproval=recorded');
+  redirect(`/settlements?correctionApproval=${encodeURIComponent(outcome.approvalId)}`);
 }
 
 export async function advanceAncillaryClassificationConfirmationAction(formData: FormData) {
@@ -679,7 +684,7 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
   const chargeEventId = requiredString(formData, 'chargeEventId');
   if (!isUuidString(chargeEventId)) redirect('/settlements?error=invalid-correction-input');
   if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+  const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const candidate = await db.query<{ revenue_classification: string; commercial_revenue_cents: string; commission_revenue_cents: string; referral_revenue_cents: string; charge_synthetic: boolean }>(
       `select revenue_classification,commercial_revenue_cents::text,commission_revenue_cents::text,referral_revenue_cents::text,synthetic charge_synthetic
          from ancillary_service_charge_events
@@ -726,8 +731,9 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
         [context.organizationId, chargeEventId, row.revenue_classification, JSON.stringify({ chargeEventId, revenueClassification: row.revenue_classification }), `Management-approved legacy classification confirmation: ${decisionReason}`, approval.id, context.session.userId, row.charge_synthetic]
       );
     }
+    return { approvalId: approval.id };
   });
-  redirect('/settlements?classificationConfirmation=recorded');
+  redirect(`/settlements?classificationConfirmation=${encodeURIComponent(outcome.approvalId)}`);
 }
 
 export async function reverseSettlementAction(formData: FormData) {
@@ -1096,7 +1102,7 @@ export async function reverseSettlementAction(formData: FormData) {
     await db.query(`update settlement_statements set status='corrected' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reversed_corrected', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversalJournalEntryId: posted.rows[0]!.post_journal_entry, paymentReversals, reason }) }, db);
   });
-  redirect('/settlements?reversed=1');
+  redirect(`/settlements?reversed=${encodeURIComponent(settlementId)}`);
 }
 
 export async function voidSettlementAction(formData: FormData) {
@@ -1197,7 +1203,7 @@ export async function voidSettlementAction(formData: FormData) {
     await db.query(`update settlement_statements set status='void' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.voided', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversedRecoupments: recoupments.rows.length, cancelledDeferrals: originatedDeferrals.rows.length, restoredAncillaryCharges: ancillaryRestorations.rows.length, reason }) }, db);
   });
-  redirect('/settlements?voided=1');
+  redirect(`/settlements?voided=${encodeURIComponent(settlementId)}`);
 }
 
 export async function transitionFloorDeferralDisputeAction(formData: FormData) {
@@ -1568,5 +1574,5 @@ export async function postSettlementAction(formData: FormData) {
     if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
     redirectOnEnforcementError(error, '/settlements');
   }
-  redirect('/settlements?posted=1');
+  redirect(`/settlements?posted=${encodeURIComponent(settlementId)}`);
 }
