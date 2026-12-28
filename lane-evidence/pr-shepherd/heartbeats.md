@@ -2254,3 +2254,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady
 - Canon: export-plane repair standard (boundedness disclosure/chain honesty/copy death); propagation PASS 5/5 mirror-exact; false-recency dead; snapshot-truth doctrine
+
+## cycle 341 — 2026-12-28T07:40:37Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: charge-snapshot P1 adjudicated (contractual truth, fail-closed); export-plane R1-R4 + atoms pre-committed pre-construction; protected-party BU coverage COMPLETE; UDAP retired
