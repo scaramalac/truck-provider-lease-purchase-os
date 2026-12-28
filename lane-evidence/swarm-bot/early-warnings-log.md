@@ -2938,3 +2938,11 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-27T23:42:23.000Z; assignment: Security review/verdict relay
+
+## 2026-12-28T00:11:01.579Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-27T23:48:14.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-27T23:49:16.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-27T23:50:10.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-27T23:50:10.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-27T23:49:21.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
