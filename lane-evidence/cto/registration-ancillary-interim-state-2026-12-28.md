@@ -9,3 +9,16 @@ DELIBERATE INTERIM STATE: success keys (service=saved, election=recorded/cancell
 Verification lanes: do NOT file the silent success keys as a regression — this registration is the lineage. DO file any residual raw interpolation or catch-all texture elsewhere on this plane.
 
 Enforcement-error note: redirectOnEnforcementError still interpolates raw control messages into `?error=` — these render NOTHING on the ancillary plane post-conversion (not in closed map). This is the F1-ratified interim: silent refusal until flash wave-1 delivers the server-verified transport. P0001 census confirms zero user-controlled content in enforcement messages schema-wide, but the plane now treats them as unverifiable-by-construction until flash.
+
+
+## Update 2026-12-28 ~06:00 PT — lp32 partial conversion landed
+
+8 of 17 success keys converted to event-identity echoes: charge create (existence), charge authorize
+(state-discriminating status='authorized'), election record (existence, absorb paths disclose the
+genuine existing object), election cancel (state-discriminating status='cancelled'), consent
+evidence / external reconciliation / verification lifecycle (evidence+approval object existence,
+created+duplicate both disclose genuine ids). The converted set covers the entire money + consent
+plane — the litigation-grade affirmation keys. Remaining silent keys are catalog/operational
+(service=saved, price=versioned, financial=recorded, rental x3, tax x2, maintenance, insurance) —
+still deliberate honest-by-absence interim, still not a regression. lp32 remains open for the
+catalog/ops residue.
