@@ -770,3 +770,11 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Force-push CLEAN both branches; main forward 0f70ad4e→64c74125 verified legitimate. Zero true collisions. Burst 119/12h plateau.
 - Canon scanner-signal check: recent "scanner-resolvable"/"scanner self-match" references concern the static-SQL enforcement scanner, NOT this lane's anomaly-watcher scanner — no repair signal for the oversize regression. Escalation ~35.5h unrepaired.
 - Cert FINAL computed ~132.5h.
+
+
+## Witness cycle 2026-12-29 ~07:35Z — authority-question addendum filed (shallow era, scan-outage day 2)
+
+**Lane action this cycle**: filed `scanner-repair-authority-question-2026-12-29.md` — the escalation's blocking premise (coupling risk) is byte-verified REFUTED by ci-doctor's census ("any finding-field decomposition whatsoever is coupling-safe"); sole remaining restraint is authority. Three options put to CTO: adjudicate the schema decision, delegate bounded self-repair through canon (freezeWindow-precedent externalization, scanErrors preserved byte-identical, pins untouched), or assign repair elsewhere with the evidence chain. Lane will not unilaterally modify schema absent adjudication/delegation — restraint correct at filing remains correct — but degradation is now registered as decision-latency measurement, not evidence problem.
+
+- Force-push CLEAN both branches; main static 64c74125; zero true collisions; burst 120/12h.
+- Scanner escalation ~36h. Cert FINAL computed ~133h.
