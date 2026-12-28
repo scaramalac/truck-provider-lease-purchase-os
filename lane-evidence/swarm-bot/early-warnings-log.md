@@ -3930,3 +3930,10 @@
 - WARNING: `devin-coach` entered idle (was active), age 22m, last activity 2026-12-28T14:38:44.000Z; assignment: unknown
 - WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T14:39:29.000Z; assignment: unknown
 - WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-28T14:38:33.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-28T15:06:02.357Z
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T14:45:40.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-28T14:45:45.000Z; assignment: Independent wave verification; note stale heavy-green caveat
