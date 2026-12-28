@@ -250,7 +250,7 @@ test('counsel can prepare transaction inputs and generate a populated applicable
   await page.getByRole('button', { name: 'Validate and save transaction input' }).click();
   await expect(page.getByText('Transaction input validated and saved.')).toBeVisible();
   await page.getByRole('button', { name: 'Generate populated applicable package' }).click();
-  await page.waitForURL(/\/lease-agreements\?assembled=1/);
+  await page.waitForURL(/\/lease-agreements\?assembled=[0-9a-f-]{36}/);
   const packageWitness = await systemDb(async (db) => db.query<{
     assembly_id: string;
     document_count: number;

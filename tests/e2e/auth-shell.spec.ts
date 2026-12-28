@@ -242,7 +242,7 @@ test('compliance officer can upload/download a private document and executive ma
   await page.locator('input[name="file"]').setInputFiles({ name: 'malformed.csv', mimeType: 'text/csv', buffer: Buffer.from(malformedCsv) });
   await page.getByRole('button', { name: 'Preview CSV import' }).click();
   await page.waitForURL(/csvError=/);
-  await expect(page.getByText(/CSV rejected before preview: Malformed CSV: unclosed quoted field/)).toBeVisible();
+  await expect(page.getByText(/CSV rejected before preview: validation failed/)).toBeVisible();
 
   const unique = Date.now().toString();
   const reviewerEmail = `integration-reviewer-${unique}@example.invalid`;

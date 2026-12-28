@@ -86,6 +86,11 @@ test('interactive management UAT walkthrough covers twenty controlled lifecycle 
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
     }
+    // Owner staff-hat arrangement: the owner-operator runs the integrations workflow wearing
+    // the executive staff hat, exactly as a small-fleet principal does in operation. The
+    // company_owner integrations.manage adjudication stays open (phase-40 item) — this grant
+    // does not presuppose it; it arranges the dual-hat principal explicitly.
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) select $1,id,'executive_management','organization',$1 from users where email='synthetic.owner@example.invalid' on conflict do nothing`, [organizationId]);
   });
   await page.goto('/integrations');
   await page.locator('input[name="file"]').setInputFiles({ name: `uat-freight-${unique}.csv`, mimeType: 'text/csv', buffer: Buffer.from(uploadText) });

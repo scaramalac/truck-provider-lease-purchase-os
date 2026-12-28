@@ -7,7 +7,7 @@ import { systemDb } from '../../lib/db';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
-import { suffix } from '../unit/helpers';
+import { suffix, mirrorContractTransactionInputs } from '../unit/helpers';
 import { createAncillaryConsentFixture } from '../unit/ancillary-consent-test-helper';
 
 const ownerEmail = 'synthetic.owner@example.invalid';
@@ -73,7 +73,7 @@ async function createSyntheticContract(contractorName: string, openingPosterEmai
   return migrationFixtureDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
     const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`, [organizationId, contractorName]);
-    const source = await db.query<{ config_version_id: string; contract_package_version: string }>(`select config_version_id,contract_package_version from contract_instances where organization_id=$1 and program_option_code='B_STANDARD' order by created_at limit 1`, [organizationId]);
+    const source = await db.query<{ id: string; config_version_id: string; contract_package_version: string }>(`select id,config_version_id,contract_package_version from contract_instances where organization_id=$1 and program_option_code='B_STANDARD' order by created_at limit 1`, [organizationId]);
     const portalUser = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required) values($1,$2,$3,'active',false) returning id`,
       [portalEmail, `${contractorName} Portal User`, portalPasswordHash]
@@ -92,6 +92,7 @@ async function createSyntheticContract(contractorName: string, openingPosterEmai
        values($1,$2,$3,$4,'synthetic_development_contract','draft','B_STANDARD',true) returning id`,
       [organizationId, contractor.rows[0]!.id, source.rows[0]!.config_version_id, source.rows[0]!.contract_package_version]
     );
+    await mirrorContractTransactionInputs(db, organizationId, source.rows[0]!.id, contract.rows[0]!.id, contractor.rows[0]!.id);
     await db.query(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',true)`, [organizationId, contractor.rows[0]!.id]);
     const account = await db.query<{ id: string }>(`select id from escrow_accounts where organization_id=$1 and contractor_id=$2`, [organizationId, contractor.rows[0]!.id]);
     const deposit = await db.query<{ id: string }>(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',100000,100000,0,'Synthetic opening principal for workflow test',true) returning id`, [organizationId, account.rows[0]!.id]);
