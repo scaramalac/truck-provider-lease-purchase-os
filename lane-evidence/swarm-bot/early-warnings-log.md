@@ -3880,3 +3880,21 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T14:04:12.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-28T14:03:59.000Z; assignment: unknown
+
+## 2026-12-28T14:31:02.848Z
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-28T14:07:54.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-28T14:08:53.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T14:36:02.323Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-28T14:15:59.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-28T14:14:49.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-28T14:13:37.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-28T14:15:39.000Z; assignment: Merge-train regression watch
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-28T14:15:41.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-28T14:15:21.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-28T14:14:46.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
