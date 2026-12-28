@@ -1,16 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-28T14:56:02.302Z)
+# SWARM BOT early warnings — current (2026-12-28T15:01:02.261Z)
 
 Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **56**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 20m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T14:35:10.000Z |
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-28T14:34:43.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T14:35:06.000Z |
-| warning | cto | idle | 1h 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
+| warning | cto | idle | 1h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
+| warning | devin-coach | idle | 22m | uttermost-sail | — | 2026-12-28T14:38:44.000Z |
+| warning | local-security-reviewer | idle | 21m | necessary-chord | — | 2026-12-28T14:39:29.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 8h 39m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 8h 44m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T14:38:33.000Z |
 
 ## Freeze-window warnings
 - **critical** 3914ae7 landed on a frozen product surface after HARD FREEZE with no exemption channel: gate-c matrix re-pin round 2: pure line drift from wave-9/10 fixture arrangements (floor -1 from lambda retirement, ancillary-charge +5 from characterization-document arrangement, settlement-permission +1 from mirror line); call surface and arrangement semantics unchanged — 26/26 green on merged estate
