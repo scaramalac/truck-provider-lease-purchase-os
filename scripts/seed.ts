@@ -8,6 +8,9 @@ import { seedPerformanceFleet } from './performance-seed';
 import { syncLegalWorkflowChecklist } from '@/lib/legal-workflow/persistence';
 import { allocateDirectPaymentToInstallments } from '@/lib/lifecycle/purchase-payment-allocation';
 
+// system_administrator deliberately absent (strip disposition, migration 0288): the role
+// was never canonized — the launch-gate adjudication is deferred. If admitted it must re-enter
+// this registry, the privileged arrays and the permission map in the same deliberate migration.
 const roles = [
   ['company_owner', 'Company owner'],
   ['executive_management', 'Executive management'],
@@ -19,8 +22,7 @@ const roles = [
   ['maintenance_personnel', 'Maintenance personnel'],
   ['equipment_management', 'Equipment management'],
   ['independent_auditor', 'Independent auditor'],
-  ['contractor', 'Contractor'],
-  ['system_administrator', 'System administrator']
+  ['contractor', 'Contractor']
 ] as const;
 
 const permissions = [
@@ -50,8 +52,7 @@ const rolePermissionMap: Record<string, string[]> = {
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
   equipment_management: ['performance.read','ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
   independent_auditor: ['performance.read','ancillary.read','ancillary.consent.verify','performance.analytics.read','legal.workflow.read','legal.evidence.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','equipment.read','purchase.read','audit.read_scoped','documents.read','launch_gate.read'],
-  contractor: ['performance.read_self','legal.workflow.read_self','ancillary.elect_self','contractor.read','purchase.read','dispute.create_self','documents.read','documents.download'],
-  system_administrator: ['users.manage','integrations.manage','launch_gate.read','launch_gate.approve_technical']
+  contractor: ['performance.read_self','legal.workflow.read_self','ancillary.elect_self','contractor.read','purchase.read','dispute.create_self','documents.read','documents.download']
 };
 
 function sha256(value: unknown) {

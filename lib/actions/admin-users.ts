@@ -16,7 +16,10 @@ import { issuePasswordResetToken } from '@/lib/auth/token-issuance';
 
 export type InviteState = { status: 'idle' | 'error' | 'success'; message: string; inviteUrl?: string };
 
-const privilegedRoles = new Set(['company_owner', 'executive_management', 'financial_controller', 'accounting', 'compliance', 'legal_counsel', 'independent_auditor', 'system_administrator']);
+// system_administrator deliberately absent (strip disposition, migration 0288) — if the
+// launch-gate adjudication ever admits the role it must re-enter this set and the SQL
+// privileged arrays in the same migration that provisions it, never by silent assumption.
+const privilegedRoles = new Set(['company_owner', 'executive_management', 'financial_controller', 'accounting', 'compliance', 'legal_counsel', 'independent_auditor']);
 
 function assertCanAssignRole(context: { managementPermissions: Set<string> }, roleCode: string) {
   if (privilegedRoles.has(roleCode) && !context.managementPermissions.has('users.assign_privileged')) {

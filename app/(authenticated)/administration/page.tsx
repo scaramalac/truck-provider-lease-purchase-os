@@ -31,7 +31,7 @@ export default async function AdministrationPage({ searchParams }: { searchParam
   const context = await requireManagementContext('users.manage');
   const roles = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ code: string; name: string }>('select code,name from roles order by name'));
   const privilegedAssignable = context.permissions.has('users.assign_privileged');
-  const assignableRoles = privilegedAssignable ? roles.rows : roles.rows.filter((role) => !['company_owner','executive_management','financial_controller','accounting','compliance','legal_counsel','independent_auditor','system_administrator'].includes(role.code));
+  const assignableRoles = privilegedAssignable ? roles.rows : roles.rows.filter((role) => !['company_owner','executive_management','financial_controller','accounting','compliance','legal_counsel','independent_auditor'].includes(role.code));
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   const membershipData = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<AdministrationConsoleUserRow>(
