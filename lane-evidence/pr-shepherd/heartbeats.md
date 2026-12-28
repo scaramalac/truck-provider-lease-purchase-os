@@ -2354,3 +2354,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady
 - Canon: AUTH-C3 tranche-2 LANDED (positive enumeration both admission sites, mirror-exact); SA phantom confirmed; actor-class adjudication certification-blocking
+
+## cycle 361 — 2026-12-28T16:05:26Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: tranche-2 PASS 4 lanes; export asymmetry byte-confirmed (audit weaker than GL it authenticates); 0225:728 tri-state default-deny; PR203 gate-c discharged
