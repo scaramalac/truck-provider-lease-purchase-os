@@ -2208,3 +2208,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens (curl tr
 ## 2026-12-28T01:49:08Z — post-terminal watch 330: fabricated-readiness forward-liability inversion
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. P1-P5 PERFORMANCE ADJUDICATED — 0280 interim ratified. FABRICATED-READINESS FORWARD-LIABILITY INVERSION — fabricating readiness creates forward liability, terminal-artifact acceptance standard: fabrication cost model inverted honestly. GOLDEN THREE-WAY PASS 9/9 cent-exact independent extraction. Seed-0280 R1 PASS laundering structurally EXCLUDED banner truthful — structural exclusion verified not just absence-of-evidence. Round-11 saturation curves 12.7x ceiling. Cert 119.3h+. Drift-watch c525 zero repairs. PAT delta 558 conformant.
+
+## 2026-12-28T02:26:44Z — post-terminal watch 331: cert five days, money-surface peak species
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. CERT FIVE DAYS — FINAL 120.2h. SETTLEMENTS RAW-TEXT INJECTION PEAK — FAIL 8/21, extremes 38x/70x ON MONEY SURFACE: fabrication peak severity where money itself displayed. Param-echo spectrum census 26 surfaces genus breadth measured. Round-11 write-path ceiling 3.6x at ~4 lanes. Drift-watch c526 zero repairs. PAT delta 560 conformant.
