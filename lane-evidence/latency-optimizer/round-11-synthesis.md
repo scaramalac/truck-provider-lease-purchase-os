@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 48 (leverage map revision)**: interleaved re-validation — settlement-list 5.2x claim fails interleaving (true 1.2-1.5x); leverage map sharpened: repair leverage concentrates in scans/writes/concurrency (12-65x), selective portal queries were never RLS-dominated. The case sharpens rather than weakens.
+
 **Artifact 47 (CORRECTION — interleaved doctrine)**: drift confounding isolated — host drift reaches 2.86x within hours, exceeding gate-level effects; artifacts 45-46 gate claims downgraded to noise-level. Core thesis untouched: large within-run ratios (12-65x), plan bytes, correctness matrices are drift-immune. Interleave doctrine established.
 
 **Artifact 46 (full-program gate)**: DOWNGRADED per artifact 47 — cross-time small ratios unreliable on drifting host.
