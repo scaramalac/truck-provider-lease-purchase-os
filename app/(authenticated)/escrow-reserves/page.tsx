@@ -38,8 +38,11 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
         where et.organization_id=$1`, [context.organizationId]
     );
     const rates = await db.query(`select id,auction_date::text,security_term,yield_percent::text,source_record_identifier,source_url,retrieval_date::text from treasury_rate_records where organization_id=$1 order by auction_date desc limit 50`, [context.organizationId]);
+    const ratesCount = await db.query(`select count(*)::text as total from treasury_rate_records where organization_id=$1`, [context.organizationId]);
     const periods = await db.query(`select p.id,p.escrow_account_id,c.legal_name,ea.account_type,p.period_start::text,p.period_end::text,p.applicable_rate_percent::text,p.interest_cents::text,p.methodology_status,p.day_count_convention from escrow_interest_periods p join escrow_accounts ea on ea.id=p.escrow_account_id and ea.organization_id=p.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where p.organization_id=$1 order by p.period_end desc limit 100`, [context.organizationId]);
+    const periodsCount = await db.query(`select count(*)::text as total from escrow_interest_periods p join escrow_accounts ea on ea.id=p.escrow_account_id and ea.organization_id=p.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where p.organization_id=$1`, [context.organizationId]);
     const reconciliations = await db.query(`select reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status from reconciliation_records where organization_id=$1 and reconciliation_type ilike '%escrow%' order by created_at desc limit 50`, [context.organizationId]);
+    const reconciliationsCount = await db.query(`select count(*)::text as total from reconciliation_records where organization_id=$1 and reconciliation_type ilike '%escrow%'`, [context.organizationId]);
     const postingUsers = await db.query(
       `select user_id as id,full_name from auth_identity_authority_projection($1,$2,null,null,$3::text[],null) order by created_at desc limit 8`,
       [sessionTokenHash, context.organizationId, ['company_owner', 'financial_controller', 'accounting']]
@@ -49,7 +52,10 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
       [context.organizationId]
     );
     const parsedTransactionsTotal = Number(transactionsCount.rows[0]?.total ?? 0);
-    return { accounts, transactions, rates, periods, reconciliations, postingUsers, supportingDocuments, transactionsTotalCount: parsedTransactionsTotal > 0 || transactions.rows.length === 0 ? parsedTransactionsTotal : undefined };
+    const parsedRatesTotal = Number(ratesCount.rows[0]?.total ?? 0);
+    const parsedPeriodsTotal = Number(periodsCount.rows[0]?.total ?? 0);
+    const parsedReconciliationsTotal = Number(reconciliationsCount.rows[0]?.total ?? 0);
+    return { accounts, transactions, rates, periods, reconciliations, postingUsers, supportingDocuments, transactionsTotalCount: parsedTransactionsTotal > 0 || transactions.rows.length === 0 ? parsedTransactionsTotal : undefined, ratesTotalCount: parsedRatesTotal > 0 || rates.rows.length === 0 ? parsedRatesTotal : undefined, periodsTotalCount: parsedPeriodsTotal > 0 || periods.rows.length === 0 ? parsedPeriodsTotal : undefined, reconciliationsTotalCount: parsedReconciliationsTotal > 0 || reconciliations.rows.length === 0 ? parsedReconciliationsTotal : undefined };
   });
   const totals = data.accounts.rows.reduce((acc, row) => ({
     principal: acc.principal + Number(row.principal_cents),
@@ -196,11 +202,11 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     </div></Card>
 
     <div className="grid gap-5 xl:grid-cols-2">
-      <Card title="Interest periods and methodology"><DataTable headers={['Contractor', 'Account', 'Period', 'Rate', 'Interest', 'Methodology']} rows={data.periods.rows.length ? data.periods.rows.map((row) => [row.legal_name, row.account_type, `${row.period_start} – ${row.period_end}`, `${row.applicable_rate_percent}% ${row.day_count_convention}`, money(row.interest_cents), row.methodology_status]) : [['—', 'No interest periods yet', '—', '—', '—', '—']]} /></Card>
-      <Card title="Treasury source records"><DataTable headers={['Auction', 'Term', 'Yield', 'Source record', 'Retrieved']} rows={data.rates.rows.length ? data.rates.rows.map((row) => [row.auction_date, row.security_term, `${row.yield_percent}%`, <a key={row.id} className="text-primary" href={row.source_url}>{row.source_record_identifier}</a>, row.retrieval_date]) : [['—', 'No Treasury rates recorded', '—', '—', '—']]} /></Card>
+      <Card title="Interest periods and methodology"><DataTable headers={['Contractor', 'Account', 'Period', 'Rate', 'Interest', 'Methodology']} rows={data.periods.rows.length ? data.periods.rows.map((row) => [row.legal_name, row.account_type, `${row.period_start} – ${row.period_end}`, `${row.applicable_rate_percent}% ${row.day_count_convention}`, money(row.interest_cents), row.methodology_status]) : [['—', 'No interest periods yet', '—', '—', '—', '—']]} totalCount={data.periodsTotalCount} /></Card>
+      <Card title="Treasury source records"><DataTable headers={['Auction', 'Term', 'Yield', 'Source record', 'Retrieved']} rows={data.rates.rows.length ? data.rates.rows.map((row) => [row.auction_date, row.security_term, `${row.yield_percent}%`, <a key={row.id} className="text-primary" href={row.source_url}>{row.source_record_identifier}</a>, row.retrieval_date]) : [['—', 'No Treasury rates recorded', '—', '—', '—']]} totalCount={data.ratesTotalCount} /></Card>
     </div>
 
-    <Card title="Escrow reconciliation status"><DataTable headers={['Type', 'Period', 'Subledger source', 'General ledger', 'Variance', 'Status']} rows={data.reconciliations.rows.length ? data.reconciliations.rows.map((row) => [row.reconciliation_type, `${row.period_start} – ${row.period_end}`, money(row.source_control_total_cents), money(row.ledger_control_total_cents), money(row.variance_cents), row.status]) : [['—', 'No escrow reconciliation records yet', '—', '—', '—', '—']]} /></Card>
+    <Card title="Escrow reconciliation status"><DataTable headers={['Type', 'Period', 'Subledger source', 'General ledger', 'Variance', 'Status']} rows={data.reconciliations.rows.length ? data.reconciliations.rows.map((row) => [row.reconciliation_type, `${row.period_start} – ${row.period_end}`, money(row.source_control_total_cents), money(row.ledger_control_total_cents), money(row.variance_cents), row.status]) : [['—', 'No escrow reconciliation records yet', '—', '—', '—', '—']]} totalCount={data.reconciliationsTotalCount} /></Card>
 
     <Card title="Account transaction history" subtitle="Search, filter, sort, paginate and review correction controls without hiding financial detail"><InteractiveTable tableKey="escrow-transactions" caption="Escrow account transaction history" headers={['Contractor', 'Account', 'Date', 'Type', 'Amount', 'Principal effect', 'Interest effect', 'Description', 'Correction']} rows={transactionRows} totalCount={data.transactionsTotalCount} emptyMessage="No escrow transactions match the current view" /></Card>
   </div>;
