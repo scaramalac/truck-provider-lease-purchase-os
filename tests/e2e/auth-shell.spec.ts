@@ -214,6 +214,7 @@ test('compliance officer can upload/download a private document and executive ma
     );
     await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id]);
   });
   await page.context().clearCookies();
   await signInManagementUser(page, execImportEmail);
@@ -256,6 +257,7 @@ test('compliance officer can upload/download a private document and executive ma
       );
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id]);
     }
   });
   const csvRows = [
