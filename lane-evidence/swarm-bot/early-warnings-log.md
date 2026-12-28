@@ -3137,3 +3137,11 @@
 - WARNING: `oc-fleet` entered idle (was active), age 30m, last activity 2026-12-28T05:40:25.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-28T05:50:05.000Z; assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T06:16:06.083Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-28T05:54:06.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-28T05:54:42.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
