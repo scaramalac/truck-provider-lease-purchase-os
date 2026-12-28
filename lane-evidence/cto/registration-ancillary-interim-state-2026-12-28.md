@@ -20,5 +20,4 @@ evidence / external reconciliation / verification lifecycle (evidence+approval o
 created+duplicate both disclose genuine ids). The converted set covers the entire money + consent
 plane — the litigation-grade affirmation keys. Remaining silent keys are catalog/operational
 (service=saved, price=versioned, financial=recorded, rental x3, tax x2, maintenance, insurance) —
-still deliberate honest-by-absence interim, still not a regression. lp32 remains open for the
-catalog/ops residue.
+CONVERTED in the final wave — lp32 is COMPLETE: all 17 ancillary success keys are now event-identity echoes (rental assign state-discriminating active, rental return state-discriminating not-active). No silent-keys interim remains on this plane.
