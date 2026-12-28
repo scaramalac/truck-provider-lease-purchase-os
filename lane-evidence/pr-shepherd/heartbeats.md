@@ -2269,3 +2269,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady
 - Canon: conversion wave — portal/equipment-financing/performance/decisions event-identity; conversion-collision FINDING (enforcement silent-swallowed on keyed-maps); closure-via-removal species
+
+## cycle 344 — 2026-12-28T08:51:16Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: charge-vs-snapshot fail-closed LANDED at money plane (amendment-not-mutation); charge-snapshot discharge PASS; triple security verdict PASS; estate fidelity repair
