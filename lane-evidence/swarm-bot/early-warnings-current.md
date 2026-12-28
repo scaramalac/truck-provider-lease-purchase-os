@@ -1,15 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-28T11:01:04.559Z)
+# SWARM BOT early warnings — current (2026-12-28T11:06:02.065Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **47**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **47**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T10:40:35.000Z |
-| warning | cto | idle | 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T10:36:28.000Z |
+| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T10:44:54.000Z |
+| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T10:36:28.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T10:44:56.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 4h 44m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-28T10:39:55.000Z |
+| critical | oc-fleet | dead | 4h 49m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T10:45:35.000Z |
 
 ## Freeze-window warnings
 - **critical** 8240893 landed on a frozen product surface after HARD FREEZE with no exemption channel: assemblies metric-card falsification repair (metric-plane census singular instance): card now shows true universe count with capped-table disclosure — reference shape per performance filtered-metric disclosure; falsification topologies census-complete ALL planes

@@ -3597,3 +3597,10 @@
 - WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-28T10:36:28.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-28T10:39:55.000Z; assignment: V5 conformance review
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-28T11:06:02.065Z
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-28T10:44:54.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-28T10:44:56.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-28T10:45:35.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
