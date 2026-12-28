@@ -3727,3 +3727,14 @@
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T11:58:56.000Z; assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-28T11:59:19.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T12:26:02.103Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-28T12:05:31.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T12:04:53.000Z; assignment: unknown
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T12:05:54.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
