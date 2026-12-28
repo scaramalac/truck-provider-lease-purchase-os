@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "auth.login",
+      "pass": true,
+      "detail": "owner session"
+    },
+    {
+      "id": "gate.first-fire",
+      "pass": true,
+      "detail": "step-up gate fired first"
+    },
+    {
+      "id": "stepup.ceremony-completes",
+      "pass": true,
+      "detail": "step-up accepted"
+    },
+    {
+      "id": "sod.self-approval-refused",
+      "pass": true,
+      "detail": "param: error=separation-of-duties | banner texture: preparer-named"
+    },
+    {
+      "id": "sod.banner-truthful",
+      "pass": true,
+      "detail": "keyed copy: The preparer cannot approve the same settlement."
+    },
+    {
+      "id": "sod.no-state-mutation",
+      "pass": true,
+      "detail": "status=draft"
+    },
+    {
+      "id": "render.post-button-gated",
+      "pass": true,
+      "detail": "post buttons render only for approved rows (structural — byte-verified row.status===approved gate)"
+    },
+    {
+      "id": "echo.fabricated-approval-silent",
+      "pass": true,
+      "detail": "nonexistent approval uuid renders no affirmation"
+    },
+    {
+      "id": "page-errors.zero",
+      "pass": true,
+      "detail": "0 errors"
+    }
+  ]
+}
