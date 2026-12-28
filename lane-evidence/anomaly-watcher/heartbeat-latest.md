@@ -806,3 +806,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **Test-list drift check (mission item 1, first in the shallow era)**: 246 test files at integration tip vs 246 at 24h-ago ref — perfectly stable; ZERO test deletions in trailing 24h. No silent test-removal texture during the implementation burst. Clean.
 - Force-push CLEAN both branches; main forward 57ed530c→d39784b4 verified legitimate. Zero true collisions. Burst 119/12h.
 - Scanner escalation ~38h; authority question ~2h. Cert FINAL computed ~135h.
+
+
+## Witness cycle 2026-12-29 ~10:05Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward d39784b4→5f782efe verified legitimate. Zero true collisions. Burst 111/12h — continuing decline off the 123 peak.
+- Scanner escalation ~38.5h; authority question ~2.5h unanswered — approaching the longer end of observed adjudication latencies, recorded as measurement.
+- Cert FINAL computed ~135.5h.

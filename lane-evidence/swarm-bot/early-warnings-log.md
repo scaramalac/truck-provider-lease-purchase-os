@@ -4085,3 +4085,28 @@
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T16:18:56.000Z; assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-28T16:19:37.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T16:46:01.457Z
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T16:24:57.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T16:51:01.448Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-28T16:29:20.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T16:56:01.491Z
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-28T16:35:25.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-28T16:35:14.000Z; assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T17:01:01.432Z
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-28T16:38:40.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-28T16:38:37.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

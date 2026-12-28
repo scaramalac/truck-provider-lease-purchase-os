@@ -75,8 +75,8 @@ describe('financial scenario server validation and permission separation', () =>
     first.inputs.annual_freight_revenue_per_truck = 500000;
     second.inputs.annual_freight_revenue_per_truck = 501000;
     const [a, b] = await Promise.all([
-      withDbContext({ actorType: 'management', organizationId }, (db) => saveFinancialScenarioRecord(db, { organizationId, userId, permissions }, first, name)),
-      withDbContext({ actorType: 'management', organizationId }, (db) => saveFinancialScenarioRecord(db, { organizationId, userId, permissions }, second, name))
+      withDbContext({ actorType: 'management', organizationId }, (db) => saveFinancialScenarioRecord(db, { organizationId, userId, managementPermissions: permissions }, first, name)),
+      withDbContext({ actorType: 'management', organizationId }, (db) => saveFinancialScenarioRecord(db, { organizationId, userId, managementPermissions: permissions }, second, name))
     ]);
     expect([a.version, b.version].sort()).toEqual([1, 2]);
     const rows = await systemDb(async (db) => db.query<{ version: number; status: string; scenario_hash: string }>(`select version,status,scenario_hash from financial_scenarios where organization_id=$1 and name=$2 order by version`, [organizationId, name]));
