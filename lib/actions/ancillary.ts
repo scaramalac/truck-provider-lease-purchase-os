@@ -426,7 +426,7 @@ export async function electOptionalServiceAction(formData: FormData) {
   const effectiveStart = optionalString(formData, 'effectiveStart');
   if (effectiveStart && !isIsoDateString(effectiveStart)) redirect('/portal?ancillary_error=invalid-effective-start');
   try {
-    await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
+    const electionOutcomeId = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
       await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal?error=contractor-not-active');
       const terms = await db.query(
         `select s.id service_id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
@@ -483,9 +483,10 @@ export async function electOptionalServiceAction(formData: FormData) {
         );
         if (!raced.rows[0]) redirect('/portal?ancillary_error=election-retry-outcome-not-found');
         if (raced.rows[0].contractor_id !== context.contractorId || raced.rows[0].service_catalog_id !== serviceId || raced.rows[0].terms_disclosure_hash !== termsHash || (raced.rows[0].effective_start ?? null) !== effectiveStart) redirect('/portal?ancillary_error=duplicate-election-key-conflict');
-        return;
+        return raced.rows[0].id;
       }
       await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'ancillary.contractor_service_elected', entityType: 'contractor_service_election', entityId: electionId, afterHash: termsHash }, db);
+      return electionId;
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/portal?ancillary_error=duplicate-service-or-included-service-election');
@@ -493,7 +494,7 @@ export async function electOptionalServiceAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/portal');
-  redirect('/portal?ancillary=elected');
+  redirect(`/portal?ancillary=${encodeURIComponent(electionOutcomeId)}`);
 }
 
 export async function cancelContractorServiceElectionAction(formData: FormData) {
