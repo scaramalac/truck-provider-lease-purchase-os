@@ -15,6 +15,88 @@ const frequencies = ['per_transaction','weekly','monthly','quarterly','annual','
 const legalStatuses = ['not_required','pending','approved','rejected'];
 const pricingModes = ['fixed_selling_price','cost_plus_fixed_administration_fee','cost_plus_percentage_markup','target_gross_margin','authorized_percentage_commission','authorized_fixed_referral_compensation','pass_through_only','subscription','per_mile','usage_based','per_transaction','weekly_rental'];
 
+const ancillaryRefusalKeys = new Set([
+  'activation-approval-control',
+  'activation-legal-evidence-required',
+  'affirmative-election-required',
+  'approval-request-key-invalid',
+  'cancellation-summary-required',
+  'charge-activation-blocked-legal-approval',
+  'charge-authorization-requires-active-election',
+  'charge-authorization-requires-verified-eligibility',
+  'charge-blocked-consent-quarantine',
+  'charge-components-exceed-contractor-charge',
+  'charge-not-authorizable',
+  'charge-not-found',
+  'consent-document-contractor-lineage-required',
+  'consent-document-not-found',
+  'consent-document-or-external-reference-required',
+  'consent-document-scan-not-clean',
+  'consent-evidence-not-found',
+  'consent-external-reference-too-long',
+  'contractor-consent-evidence-lineage-required',
+  'contractor-consent-evidence-required',
+  'contractor-not-active',
+  'contractor-not-found',
+  'contractual-basis-required',
+  'custodial-consent-evidence-not-found',
+  'duplicate-charge-or-invoice',
+  'duplicate-consent-evidence',
+  'duplicate-consent-key-conflict',
+  'duplicate-election-key-conflict',
+  'duplicate-overlapping-insurance-coverage',
+  'duplicate-overlapping-rental-assignment',
+  'duplicate-reconciliation-key-conflict',
+  'duplicate-service-key',
+  'duplicate-service-or-included-service-election',
+  'duplicate-tax-compliance-filing',
+  'duplicate-verification-key-conflict',
+  'election-not-found',
+  'election-not-found-or-already-cancelled',
+  'election-retry-outcome-not-found',
+  'equipment-unit-not-found',
+  'filing-evidence-required',
+  'included-equipment-cannot-be-separately-charged',
+  'included-maintenance-cannot-be-charged',
+  'invalid-compensation-scenario-percent',
+  'invalid-eligibility-document',
+  'invalid-eligibility-status',
+  'invalid-filing-evidence-document',
+  'invalid-filing-period',
+  'invalid-financial-event-type',
+  'invalid-legal-evidence-document',
+  'invalid-licensing-evidence-document',
+  'invalid-price-percent',
+  'invalid-pricing-fields',
+  'invalid-supporting-document',
+  'invalid-verification-event',
+  'legal-entity-not-found',
+  'maintenance-order-not-found',
+  'price-version-mismatch',
+  'price-version-not-approved',
+  'reconciliation-cannot-reuse-consent-artifact',
+  'reconciliation-contractor-lineage-mismatch',
+  'reconciliation-document-not-found',
+  'reconciliation-document-scan-not-accepted',
+  'reconciliation-evidence-invalid',
+  'reconciliation-request-key-invalid',
+  'regulated-compensation-requires-approved-legal-evidence',
+  'rental-assignment-not-found',
+  'rental-item-not-found',
+  'rental-item-unavailable',
+  'service-not-active-legally-approved',
+  'service-not-found',
+  'service-provider-not-found',
+  'tax-filing-not-found',
+  'verification-circular-evidence-prohibited',
+  'verification-decision-reason-required',
+  'verification-lineage-invalid',
+  'verification-prior-event-required',
+  'verification-reconciliation-evidence-invalid',
+  'verification-requires-independent-actors',
+  'verified-eligibility-requires-evidence'
+]);
+
 export default async function AncillaryRevenuePage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('ancillary.read');
@@ -83,7 +165,7 @@ export default async function AncillaryRevenuePage({ searchParams }: { searchPar
       description="Database-backed service catalog, pricing versions, contractor elections, invoices, settlement linkage, tax/permit compliance, insurance compensation controls, rental equipment and maintenance profitability. Government taxes, refundable deposits and premium pass-throughs are excluded from profit."
       actions={<a className={secondaryButtonClass} href="/api/reports/ancillary">Export ancillary CSV</a>}
     />
-    {params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Ancillary validation failed: {params.error}</p> : null}{Object.keys(params).some((key) => !['error'].includes(key)) ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Synthetic ancillary workflow update recorded in audit history.</p> : null}
+    {params.error && ancillaryRefusalKeys.has(params.error) ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Ancillary workflow action refused ({params.error}). No record was written.</p> : null}{params.error && !ancillaryRefusalKeys.has(params.error) && /^invalid-[a-z0-9-]+$/.test(params.error) ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Ancillary workflow action refused: invalid input. No record was written.</p> : null}
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-7">
       <MetricCard label="Billable revenue" value={money(total.billable)} detail="contractor-facing charge events" tone="blue" icon={<ReceiptText className="h-5 w-5" />} />
       <MetricCard label="Pass-throughs" value={money(total.pass_through)} detail="never carrier profit" tone="amber" icon={<ShieldCheck className="h-5 w-5" />} />
