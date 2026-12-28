@@ -3100,3 +3100,13 @@
 - WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-28T03:26:27.000Z; assignment: unknown
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T03:51:02.489Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 21m, last activity 2026-12-28T03:29:59.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-28T03:29:41.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T03:30:09.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T03:29:32.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-28T03:30:41.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-28T03:29:24.000Z; assignment: Independent wave verification; note stale heavy-green caveat
