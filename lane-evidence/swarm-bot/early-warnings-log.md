@@ -3288,3 +3288,15 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-28T07:15:14.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-28T07:13:28.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T07:41:01.773Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-28T07:20:24.000Z; assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-28T07:20:12.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-28T07:19:10.000Z; assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-28T07:20:58.000Z; assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-28T07:17:22.000Z; assignment: Security review/verdict relay
