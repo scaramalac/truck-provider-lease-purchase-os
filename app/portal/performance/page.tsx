@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { isUuidString } from '@/lib/validation-guards';
 import { ArrowLeft, BadgeCheck, FileText, ShieldCheck } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
@@ -34,7 +35,9 @@ export default async function ContractorPerformancePortalPage({ searchParams }: 
     const disputes = await db.query<{ id: string; status: string; disagreement_text: string; decision_text: string | null; created_at: string }>(`select id,status,disagreement_text,decision_text,created_at::text from performance_score_disputes where organization_id=$1 and contractor_id=$2 order by created_at desc limit 8`, [context.organizationId, context.contractorId]);
     const disputesCount = await db.query<{ total: string }>(`select count(*)::text as total from performance_score_disputes where organization_id=$1 and contractor_id=$2`, [context.organizationId, context.contractorId]);
     const parsedDisputesTotal = Number(disputesCount.rows[0]?.total ?? 0);
-    return { current, metrics: metrics.rows, history: history.rows, drivers: drivers.rows, coaching: coaching.rows, protectedCount: numeric(protectedActivity.rows[0]?.count), disputes: disputes.rows, disputesTotalCount: parsedDisputesTotal > 0 || disputes.rows.length === 0 ? parsedDisputesTotal : undefined };
+    const disputeRef = typeof params.dispute === 'string' && isUuidString(params.dispute) ? params.dispute : null;
+    const disputeVerified = disputeRef ? (await db.query(`select id from performance_score_disputes where id=$1 and organization_id=$2 and contractor_id=$3 limit 1`, [disputeRef, context.organizationId, context.contractorId])).rows.length > 0 : false;
+    return { current, metrics: metrics.rows, history: history.rows, drivers: drivers.rows, coaching: coaching.rows, protectedCount: numeric(protectedActivity.rows[0]?.count), disputes: disputes.rows, disputesTotalCount: parsedDisputesTotal > 0 || disputes.rows.length === 0 ? parsedDisputesTotal : undefined, disputeVerified };
   });
 
   const current = data.current;
@@ -54,7 +57,7 @@ export default async function ContractorPerformancePortalPage({ searchParams }: 
         <Link className={secondaryButtonClass} href="/portal"><ArrowLeft className="h-4 w-4" />Contractor portal</Link>
         <div className="flex flex-wrap gap-2"><a className={secondaryButtonClass} href="/api/portal/performance-report.pdf"><FileText className="h-4 w-4" />Download PDF</a><Pill tone="amber">synthetic modeling preview</Pill></div>
       </div>
-      {params.dispute === 'submitted' ? <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-semibold text-success">Your performance dispute was submitted for independent review.</div> : null}
+      {data.disputeVerified ? <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-semibold text-success">Your performance dispute was submitted for independent review.</div> : null}
       {params.error === 'contractor-not-active' ? <div className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">Your contractor record is no longer active, so this portal is read-only: score history remains visible but disputes cannot be submitted.</div> : null}
       <section className="premium-panel rounded-3xl p-5 sm:p-7">
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
