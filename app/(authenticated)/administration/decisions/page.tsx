@@ -21,8 +21,17 @@ export default async function ManagementDecisionsPage({ searchParams }: { search
         limit 200`,
       [context.organizationId, q, status]
     );
+    const decisionsCount = await db.query(
+      `select count(*)::text as total
+         from management_decisions
+        where organization_id=$1
+          and ($2='' or description ilike '%'||$2||'%' or decision_identifier ilike '%'||$2||'%' or document_identifier ilike '%'||$2||'%')
+          and ($3='' or status=$3)`,
+      [context.organizationId, q, status]
+    );
     const stats = await db.query(`select status,count(*)::text count from management_decisions where organization_id=$1 group by status order by status`, [context.organizationId]);
-    return { decisions, stats };
+    const parsedTotal = Number(decisionsCount.rows[0]?.total ?? 0);
+    return { decisions, stats, totalCount: parsedTotal > 0 || decisions.rows.length === 0 ? parsedTotal : undefined };
   });
   const total = data.stats.rows.reduce((sum, row) => sum + Number(row.count), 0);
   const decisionRows = data.decisions.rows.map((row) => ({
@@ -49,7 +58,7 @@ export default async function ManagementDecisionsPage({ searchParams }: { search
     <div className="grid gap-4 md:grid-cols-4"><Card title="Total decisions"><div className="text-3xl font-bold">{total}</div></Card>{data.stats.rows.slice(0, 3).map((row) => <Card key={row.status} title={row.status}><div className="text-3xl font-bold">{row.count}</div></Card>)}</div>
     <Card title="Filter decisions"><form method="get" className="grid gap-3 md:grid-cols-[1fr_240px_auto]"><input aria-label="Search decision register" className={inputClass} name="q" defaultValue={q} placeholder="Search ID, document, or description" /><select aria-label="Filter decision status" className={inputClass} name="status" defaultValue={status}><option value="">All statuses</option>{['open','management_selected','pending_counsel','pending_accounting','resolved','deferred','not_applicable'].map((value) => <option key={value} value={value}>{value}</option>)}</select><button className={buttonClass} type="submit">Filter</button></form></Card>
     <Card title={`Decision rows (${data.decisions.rows.length}${data.decisions.rows.length === 200 ? ' maximum shown' : ''})`} subtitle="Interactive register with local saved views; execution-blocking meaning remains visible and server-enforced">
-      <InteractiveTable tableKey="management-decisions" caption="Management decision register" headers={['ID', 'Decision', 'Required evidence', 'Status', 'Resolution update']} rows={decisionRows} emptyMessage="No decisions match the current view" />
+      <InteractiveTable tableKey="management-decisions" caption="Management decision register" headers={['ID', 'Decision', 'Required evidence', 'Status', 'Resolution update']} rows={decisionRows} totalCount={data.totalCount} emptyMessage="No decisions match the current view" />
     </Card>
   </div>;
 }

@@ -31,6 +31,11 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
          from escrow_transactions et join escrow_accounts ea on ea.id=et.escrow_account_id and ea.organization_id=et.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id
         where et.organization_id=$1 order by et.transaction_date desc,et.sequence_number desc limit 200`, [context.organizationId]
     );
+    const transactionsCount = await db.query(
+      `select count(*)::text as total
+         from escrow_transactions et join escrow_accounts ea on ea.id=et.escrow_account_id and ea.organization_id=et.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id
+        where et.organization_id=$1`, [context.organizationId]
+    );
     const rates = await db.query(`select id,auction_date::text,security_term,yield_percent::text,source_record_identifier,source_url,retrieval_date::text from treasury_rate_records where organization_id=$1 order by auction_date desc limit 50`, [context.organizationId]);
     const periods = await db.query(`select p.id,p.escrow_account_id,c.legal_name,ea.account_type,p.period_start::text,p.period_end::text,p.applicable_rate_percent::text,p.interest_cents::text,p.methodology_status,p.day_count_convention from escrow_interest_periods p join escrow_accounts ea on ea.id=p.escrow_account_id and ea.organization_id=p.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where p.organization_id=$1 order by p.period_end desc limit 100`, [context.organizationId]);
     const reconciliations = await db.query(`select reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status from reconciliation_records where organization_id=$1 and reconciliation_type ilike '%escrow%' order by created_at desc limit 50`, [context.organizationId]);
@@ -42,7 +47,8 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
       `select id,contractor_id,original_filename,created_at::text from document_objects where organization_id=$1 and owner_type='contractor' and contractor_id is not null and malware_scan_status in ('clean','not_required') order by created_at desc limit 100`,
       [context.organizationId]
     );
-    return { accounts, transactions, rates, periods, reconciliations, postingUsers, supportingDocuments };
+    const parsedTransactionsTotal = Number(transactionsCount.rows[0]?.total ?? 0);
+    return { accounts, transactions, rates, periods, reconciliations, postingUsers, supportingDocuments, transactionsTotalCount: parsedTransactionsTotal > 0 || transactions.rows.length === 0 ? parsedTransactionsTotal : undefined };
   });
   const totals = data.accounts.rows.reduce((acc, row) => ({
     principal: acc.principal + Number(row.principal_cents),
@@ -161,6 +167,6 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
 
     <Card title="Escrow reconciliation status"><DataTable headers={['Type', 'Period', 'Subledger source', 'General ledger', 'Variance', 'Status']} rows={data.reconciliations.rows.length ? data.reconciliations.rows.map((row) => [row.reconciliation_type, `${row.period_start} – ${row.period_end}`, money(row.source_control_total_cents), money(row.ledger_control_total_cents), money(row.variance_cents), row.status]) : [['—', 'No escrow reconciliation records yet', '—', '—', '—', '—']]} /></Card>
 
-    <Card title="Account transaction history" subtitle="Search, filter, sort, paginate and review correction controls without hiding financial detail"><InteractiveTable tableKey="escrow-transactions" caption="Escrow account transaction history" headers={['Contractor', 'Account', 'Date', 'Type', 'Amount', 'Principal effect', 'Interest effect', 'Description', 'Correction']} rows={transactionRows} emptyMessage="No escrow transactions match the current view" /></Card>
+    <Card title="Account transaction history" subtitle="Search, filter, sort, paginate and review correction controls without hiding financial detail"><InteractiveTable tableKey="escrow-transactions" caption="Escrow account transaction history" headers={['Contractor', 'Account', 'Date', 'Type', 'Amount', 'Principal effect', 'Interest effect', 'Description', 'Correction']} rows={transactionRows} totalCount={data.transactionsTotalCount} emptyMessage="No escrow transactions match the current view" /></Card>
   </div>;
 }
