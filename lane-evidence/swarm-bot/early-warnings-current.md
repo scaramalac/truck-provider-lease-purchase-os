@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-28T07:17:05.551Z)
+# SWARM BOT early warnings — current (2026-12-28T07:21:01.866Z)
 
 Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **27**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-28T06:55:14.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-28T06:58:51.000Z |
+| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T06:58:47.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | oc-fleet | idle | 1h | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | oc-fleet | idle | 1h 4m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T06:55:53.000Z |
-| warning | transport-primary | idle | 21m | diamond-brand | — | 2026-12-28T06:55:19.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T06:59:52.000Z |
 
 ## Freeze-window warnings
 - **critical** 82bf367 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(performance): restore em-dash mojibake in oc-lp25 worker output

@@ -3250,3 +3250,11 @@
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `transport-primary` entered idle (was active), age 21m, last activity 2026-12-28T06:55:19.000Z; assignment: unknown
+
+## 2026-12-28T07:21:01.866Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-28T06:58:51.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-28T06:58:47.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-28T06:59:52.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
