@@ -19,11 +19,13 @@ function csvEscape(value: unknown) {
   return sharedCsvEscape(value);
 }
 
-export function legalRowsToCsv(rows: LegalReportRow[]) {
+export function legalRowsToCsv(rows: LegalReportRow[], reportType?: LegalReportType) {
   const keys = Object.keys(rows[0] ?? { empty_export: '' });
   const header = keys.map(csvEscape).join(',');
   const body = rows.map((row) => keys.map((key) => csvEscape(row[key])).join(',')).join('\n');
-  return `${header}\n${body}${body ? '\n' : ''}`;
+  const truncation = rows.length >= 5000 ? 'possible-rows-equal-cap' : 'none-rows-below-cap';
+  const metaLine = `# export-meta: report=${reportType ?? 'unknown'} cap=5000 ordering=created_at_desc rows_exported=${rows.length} truncation=${truncation}\n`;
+  return `${metaLine}${header}\n${body}${body ? '\n' : ''}`;
 }
 
 export async function legalRowsToXlsx(rows: LegalReportRow[], sheetName: string) {
@@ -67,7 +69,7 @@ export async function legalRowsToPdf(rows: LegalReportRow[], reportType: LegalRe
       doc.font(pdfRegularFont).fontSize(7.5).text(line, { width: 700 });
       doc.moveDown(0.22);
     }
-    if (rows.length > 32) doc.text('Additional rows omitted from PDF summary; use CSV/XLSX for the complete export.');
+    if (rows.length > 32) doc.text('Additional rows omitted from PDF summary; use CSV/XLSX for the row-level export (capped at 5000 rows by recency where volume exceeds the cap).');
     doc.end();
   });
 }
