@@ -4224,3 +4224,11 @@
 - INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-28T17:57:02.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `transport-primary` entered idle (was active), age 23m, last activity 2026-12-28T17:57:43.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 24m, last activity 2026-12-28T17:57:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T18:31:03.015Z
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-28T18:08:16.000Z; assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `local-security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T18:09:00.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-28T18:07:26.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T18:08:41.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-28T18:08:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

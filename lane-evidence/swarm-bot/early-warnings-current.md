@@ -1,31 +1,35 @@
-# SWARM BOT early warnings — current (2026-12-28T18:26:03.619Z)
+# SWARM BOT early warnings — current (2026-12-28T18:31:03.015Z)
 
-Fleet alerts: **1**; lane alerts: **20**; freeze alerts: **60**.
+Fleet alerts: **1**; lane alerts: **24**; freeze alerts: **60**.
 
-- **CRITICAL** fleet-wide session silence: 17/32 local sessions idle >20m; possible rate-limit/process death recurrence
+- **CRITICAL** fleet-wide session silence: 21/32 local sessions idle >20m; possible rate-limit/process death recurrence
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 25m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
-| warning | avatar | idle | 35m | young-peace | Merge-train regression watch | 2026-12-28T17:50:05.000Z |
-| warning | ci-doctor | idle | 37m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T17:49:02.000Z |
-| warning | code-reaper | idle | 36m | adjoining-fanatic | — | 2026-12-28T17:49:16.000Z |
-| warning | cto | idle | 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T17:48:38.000Z |
-| warning | dana | idle | 28m | silk-field | — | 2026-12-28T17:57:59.000Z |
-| warning | data-analyst | idle | 29m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T17:57:02.000Z |
-| warning | latency-optimizer | idle | 28m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-28T17:57:27.000Z |
-| warning | metric | idle | 37m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T17:49:01.000Z |
+| warning | anomaly-watcher | idle | 30m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
+| warning | ariel | idle | 22m | round-scabiosa | — | 2026-12-28T18:08:16.000Z |
+| warning | avatar | idle | 40m | young-peace | Merge-train regression watch | 2026-12-28T17:50:05.000Z |
+| warning | ci-doctor | idle | 42m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T17:49:02.000Z |
+| warning | code-reaper | idle | 41m | adjoining-fanatic | — | 2026-12-28T17:49:16.000Z |
+| warning | dana | idle | 33m | silk-field | — | 2026-12-28T17:57:59.000Z |
+| warning | data-analyst | idle | 34m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T17:57:02.000Z |
+| warning | latency-optimizer | idle | 33m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-28T17:57:27.000Z |
+| warning | local-security-reviewer | idle | 22m | necessary-chord | — | 2026-12-28T18:09:00.000Z |
+| warning | metric | idle | 42m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T17:49:01.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 12h 9m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
-| warning | pablo | idle | 27m | repeated-petalite | — | 2026-12-28T17:58:44.000Z |
-| warning | pat | idle | 29m | foremost-balance | V5 conformance review | 2026-12-28T17:57:02.000Z |
+| critical | oc-fleet | dead | 12h 14m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pablo | idle | 32m | repeated-petalite | — | 2026-12-28T17:58:44.000Z |
+| warning | pat | idle | 34m | foremost-balance | V5 conformance review | 2026-12-28T17:57:02.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | pr-shepherd | idle | 29m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T17:57:02.000Z |
-| info | qa-engineer | idle | 29m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
-| warning | release-tester | idle | 36m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T17:49:06.000Z |
-| warning | space | idle | 32m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
-| warning | transport-primary | idle | 28m | diamond-brand | — | 2026-12-28T17:57:43.000Z |
-| warning | viktor | idle | 29m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T17:57:02.000Z |
+| warning | pr-shepherd | idle | 34m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T17:57:02.000Z |
+| info | qa-engineer | idle | 34m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
+| warning | release-tester | idle | 41m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T17:49:06.000Z |
+| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T18:07:26.000Z |
+| warning | security-reviewer | idle | 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T18:08:41.000Z |
+| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-28T18:08:03.000Z |
+| warning | space | idle | 37m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
+| warning | transport-primary | idle | 33m | diamond-brand | — | 2026-12-28T17:57:43.000Z |
+| warning | viktor | idle | 34m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T17:57:02.000Z |
 
 ## Freeze-window warnings
 - **critical** 0fbe939 landed on a frozen product surface after HARD FREEZE with no exemption channel: 0287 actor-class unclassified-provenance repair (certification-blocking, adjudication lane-evidence/cto/adjudication-0225-728)
