@@ -1,4 +1,5 @@
 import { requireManagementContext } from '@/lib/auth/guard';
+import { isUuidString } from '@/lib/validation-guards';
 import { getSessionTokenHash } from '@/lib/auth/session';
 import { identityFullNameMap, listIdentityUserProjection } from '@/lib/auth/identity-projection';
 import { withDbContext } from '@/lib/db';
@@ -91,18 +92,21 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
       if (supplementalKey === 'ifta-event') {
         const ref = typeof params.iftaEventId === 'string' ? params.iftaEventId : null;
         if (!ref) return { state: 'lineage_incomplete' as const };
+        if (!isUuidString(ref)) return { state: 'none' as const };
         const row = await db.query<{ id: string }>(`select id from ifta_compliance_events where id=$1 and organization_id=$2 limit 1`, [ref, context.organizationId]);
         return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
       }
       if (supplementalKey === 'insurance-cancelled') {
         const ref = typeof params.insuranceEnrollmentId === 'string' ? params.insuranceEnrollmentId : null;
         if (!ref) return { state: 'lineage_incomplete' as const };
+        if (!isUuidString(ref)) return { state: 'none' as const };
         const row = await db.query<{ id: string }>(`select id from supplemental_insurance_enrollments where id=$1 and organization_id=$2 and status='cancelled' limit 1`, [ref, context.organizationId]);
         return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
       }
       if (supplementalKey === 'relocation-updated') {
         const ref = typeof params.relocationTaskId === 'string' ? params.relocationTaskId : null;
         if (!ref) return { state: 'lineage_incomplete' as const };
+        if (!isUuidString(ref)) return { state: 'none' as const };
         const row = await db.query<{ id: string }>(`select id from business_relocation_tasks where id=$1 and organization_id=$2 and status='not_applicable' limit 1`, [ref, context.organizationId]);
         return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
       }
@@ -113,18 +117,21 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
       if (governanceKey === 'updated') {
         const ref = typeof params.controlId === 'string' ? params.controlId : null;
         if (!ref) return { state: 'lineage_incomplete' as const };
+        if (!isUuidString(ref)) return { state: 'none' as const };
         const row = await db.query<{ id: string }>(`select id from governance_controls where id=$1 and organization_id=$2 limit 1`, [ref, context.organizationId]);
         return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
       }
       if (governanceKey === 'corrective-created' || governanceKey === 'corrective-updated') {
         const ref = typeof params.correctiveActionId === 'string' ? params.correctiveActionId : null;
         if (!ref) return { state: 'lineage_incomplete' as const };
+        if (!isUuidString(ref)) return { state: 'none' as const };
         const row = await db.query<{ id: string }>(`select id from corrective_actions where id=$1 and organization_id=$2 limit 1`, [ref, context.organizationId]);
         return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
       }
       if (governanceKey === 'related-party-updated') {
         const ref = typeof params.conflictId === 'string' ? params.conflictId : null;
         if (!ref) return { state: 'lineage_incomplete' as const };
+        if (!isUuidString(ref)) return { state: 'none' as const };
         const row = await db.query<{ id: string }>(`select id from conflict_of_interest_register where id=$1 and organization_id=$2 limit 1`, [ref, context.organizationId]);
         return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
       }
@@ -135,6 +142,7 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
       if (workflowKey === 'created' || workflowKey === 'updated') {
         const ref = typeof params.workflowInstanceId === 'string' ? params.workflowInstanceId : null;
         if (!ref) return { state: 'lineage_incomplete' as const };
+        if (!isUuidString(ref)) return { state: 'none' as const };
         const row = await db.query<{ id: string }>(`select wi.id from workflow_instances wi join workflow_definitions wd on wd.id=wi.workflow_definition_id and wd.organization_id=wi.organization_id where wi.id=$1 and wi.organization_id=$2 limit 1`, [ref, context.organizationId]);
         return row.rows[0] ? { state: 'verified' as const } : { state: 'lineage_incomplete' as const };
       }
