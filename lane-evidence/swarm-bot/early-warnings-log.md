@@ -4158,3 +4158,13 @@
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 20m, last activity 2026-12-28T17:15:45.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-28T17:41:01.675Z
+- WARNING: `alva` entered idle (was active), age 22m, last activity 2026-12-28T17:18:43.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-28T17:18:56.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-28T17:20:15.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 23m, last activity 2026-12-28T17:17:33.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
