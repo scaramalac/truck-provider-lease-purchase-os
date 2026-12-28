@@ -827,3 +827,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - New CTO adjudication draft: system_administrator disposition — census contradiction byte-verified (migration-plane phantom vs extended-plane presence), strip-or-provision pivoting on seed-canonicity. Certification-blocking per C3-2. The enforcement/attribution-plane adjudication queue is deep and active — context for the scanner authority question's latency, recorded without allegation.
 - Force-push CLEAN both branches; main forward 5f782efe→ddc072e1 verified legitimate. Zero true collisions. Burst 110/12h.
 - Scanner escalation ~39.5h; authority question ~3.5h. Cert FINAL computed ~136.5h.
+
+
+## Witness cycle 2026-12-29 ~11:35Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward ddc072e1→641ca6cf verified legitimate. Zero true collisions. Burst 107/12h — steady decline from 123 peak.
+- CTO adjudication queue continues (SA-phantom addendum); scanner authority question ~4h unanswered.
+- Scanner escalation ~40h — the register artifact-of-record now 34h stale. Cert FINAL computed ~137h.
