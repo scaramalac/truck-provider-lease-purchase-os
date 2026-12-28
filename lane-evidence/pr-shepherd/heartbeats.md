@@ -2364,3 +2364,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady
 - Canon: export-altitude inversion CLOSED one-cycle (both routes byte-verified provenance altitude); monotonicity doctrine + 3-axis matrix canonized
+
+## cycle 363 — 2026-12-28T17:00:02Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: altitude conversion COMPLETE 3/3 (scenario-store compile-forcing, transmutation dead); attribution-truth gap EX-6/7 pre-committed; genus-B do-not-repair
