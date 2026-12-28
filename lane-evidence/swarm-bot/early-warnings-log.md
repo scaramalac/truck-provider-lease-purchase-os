@@ -3366,3 +3366,11 @@
 - WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-28T07:52:50.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-28T07:54:02.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-28T07:52:44.000Z; assignment: V5 conformance review
+
+## 2026-12-28T08:21:01.558Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- CRITICAL: `oc-fleet` entered dead (was idle), age 2h 4m, last activity 2026-12-28T06:16:45.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
