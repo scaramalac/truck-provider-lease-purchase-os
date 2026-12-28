@@ -24,3 +24,14 @@ Date: 2026-12-28. Implements the ratified F1 adjudication: refusals migrate to s
 
 - Flash rows are NOT audit events (audit chain already records the refusal itself); they are ephemeral UX transport. cleanup: expired rows may be purged by any housekeeping cadence; no correctness dependency.
 - No client-side storage, no cookies, no signed-payload carry (HMAC-payload alternative rejected: payload-in-URL is inspectable-mutable texture even when tamper-evident; server-side reference is strictly stronger and simpler).
+
+## AMENDMENT 1 (2026-12-28, security-reviewer pre-construction gap — BINDING)
+
+Org-scoped RLS alone is insufficient: any org principal could mint a flash naming any actor with arbitrary content, and the opaque uuid hides the payload — worse than param-echo. Four binding amendments:
+
+A1. **Actor-binding on insert**: actor_user_id is NEVER caller-supplied. The insert derives the actor from the server session context inside the enforcement-error helper (the principal experiencing the refusal). No code path accepts an actor parameter.
+A2. **Write-path exclusivity**: the enforcement_flashes table is written ONLY by the enforcement-errors helper. Grants: insert limited to the runtime roles the helper executes under; no other application surface may insert. Document the exclusivity in the migration.
+A3. **Length cap**: control_message is capped at 2000 characters at insert (truncate with explicit marker if longer). Prevents the flash store becoming a bulk-injection vector.
+A4. **Surface-match on consume**: the consumer verifies the flash's stored surface matches the consuming plane's own canonical surface identifier (e.g. '/settlements'); mismatch renders nothing. Prevents cross-plane transplant of minted messages.
+
+Additionally (compliance): the P0001 no-interpolation migration-authoring rule is now permanently load-bearing — flash-transported content renders with system authority; the census must become a mechanical scan gate, not a point measurement.
