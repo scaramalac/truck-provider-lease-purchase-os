@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, firstUser, suffix } from './helpers';
+import { firstOrganization, firstUser, suffix, mirrorSeedContractTransactionInputs, expectEnforcementFlashRedirect } from './helpers';
 import { approveReconciliationExceptionAction, approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, transitionFloorDeferralDisputeAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
 
 const mocks = vi.hoisted(() => ({
@@ -21,8 +21,17 @@ vi.mock('next/navigation', () => ({
 
 let actorUserId = '';
 
+// Event-identity echo conversion (fixture-plane repair 2026-12-28): success echoes carry the
+// created/affected object uuid, not a literal suffix — the expectation matches the keyed shape
+// with a uuid-valued parameter. Keyed error literals still match exactly.
 async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
   actorUserId = userId;
+  const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException)=)/);
+  if (echoMatch) {
+    const prefix = echoMatch[1].replace(/[?/]/g, (c) => '\\' + c);
+    await expect(action(formData)).rejects.toThrow(new RegExp(`redirect:${prefix}[0-9a-f-]{36}`));
+    return;
+  }
   await expect(action(formData)).rejects.toThrow(`redirect:${path}`);
 }
 
@@ -62,21 +71,30 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
       [organizationId, contractorId, configVersion.rows[0]!.config_version_id]
     );
     const contractInstanceId = contract.rows[0]!.id;
+    await mirrorSeedContractTransactionInputs(db, organizationId, contractInstanceId, contractorId);
     await db.query(
       `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
        values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
       [organizationId, contractorId, contractInstanceId, `LIFECYCLE-FREIGHT-${tag}`, periodStart, freightAmountCents]
     );
     const actorIds: string[] = [];
+    // Ratified enumeration mapping (permission plane is mocked in this suite but the database
+    // enforcement plane is genuine): draft/post=accounting, approve/correct=financial_controller.
     for (const role of ['prepare', 'approve', 'correct']) {
+      const roleCode = role === 'prepare' ? 'accounting' : 'financial_controller';
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`${tag}-${role}@example.invalid`, `Synthetic ${role}`, ]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
-      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`, [organizationId, user.rows[0]!.id, roleCode]);
       for (const actionClass of ['financial_approval','legal_execution','administrative_configuration']) {
         await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
       }
       actorIds.push(user.rows[0]!.id);
     }
+    // Posting texture: several flows drive postSettlementAction with the corrector as session —
+    // settlement.post=accounting ratified while correct=financial_controller, and the journal
+    // poster must hold ledger.post. Dual-role (grantable production texture) arranged; the batch
+    // preparer remains the distinct prepare actor, satisfying SoD. Registered for redesign absorption.
+    await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, actorIds[2]!]);
     void ownerId;
     return { organizationId, contractInstanceId, contractorId, actorIds };
   });
@@ -447,7 +465,13 @@ describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal l
     // control fired), only the error rendering is converted. The atomicity assertions
     // below are the load-bearing regression content and are untouched.
     actorUserId = corrector!;
-    await expect(postSettlementAction(settlementForm({ settlementId: week2Id }))).rejects.toThrow(/redirect:\/settlements\?error=protected-floor%20recoupment%20exceeds%2025%20percent/);
+    await expectEnforcementFlashRedirect(
+      () => postSettlementAction(settlementForm({ settlementId: week2Id })),
+      '/settlements',
+      'protected-floor recoupment exceeds 25 percent',
+      { query: (sql, params) => systemDb(async (db) => db.query(sql, params)) }
+    );
+
     const after = await systemDb(async (db) => db.query<{ status: string; events: string }>(
       `select ss.status,
               (select count(*)::text from settlement_floor_deferral_events e
@@ -563,7 +587,13 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
     // activation-time trigger is the enforcement boundary. Nothing activates.
     await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week2Id }), approver!, '/settlements?approved=1');
     actorUserId = corrector!;
-    await expect(postSettlementAction(settlementForm({ settlementId: week2Id }))).rejects.toThrow(/frozen/);
+    await expectEnforcementFlashRedirect(
+      () => postSettlementAction(settlementForm({ settlementId: week2Id })),
+      '/settlements',
+      'remain frozen',
+      { query: (sql, params) => systemDb(async (db) => db.query(sql, params)) }
+    );
+
     const state = await systemDb(async (db) => db.query<{ status: string; events: string }>(
       `select ss.status,(select count(*)::text from settlement_floor_deferral_events where organization_id=$1 and settlement_statement_id=$2) events
          from settlement_statements ss where ss.organization_id=$1 and ss.id=$2`,
