@@ -4271,3 +4271,11 @@
 - CRITICAL: `qa-engineer` entered dead (was idle), age 2h 4m, last activity 2026-12-28T17:57:02.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - CRITICAL: `transport-primary` entered dead (was idle), age 2h 3m, last activity 2026-12-28T17:57:43.000Z; assignment: unknown
 - CRITICAL: `viktor` entered dead (was idle), age 2h 4m, last activity 2026-12-28T17:57:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T20:11:03.096Z
+- CRITICAL: `ariel` entered dead (was idle), age 2h 2m, last activity 2026-12-28T18:08:16.000Z; assignment: unknown
+- WARNING: `atlas` entered idle (was active), age 23m, last activity 2026-12-28T19:47:42.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- CRITICAL: `local-security-reviewer` entered dead (was idle), age 2h 2m, last activity 2026-12-28T18:09:00.000Z; assignment: unknown
+- CRITICAL: `rob` entered dead (was idle), age 2h 3m, last activity 2026-12-28T18:07:26.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `security-reviewer` entered dead (was idle), age 2h 2m, last activity 2026-12-28T18:08:41.000Z; assignment: Security review/verdict relay
+- CRITICAL: `software-factory` entered dead (was idle), age 2h 3m, last activity 2026-12-28T18:08:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
