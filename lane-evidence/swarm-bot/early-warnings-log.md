@@ -3536,3 +3536,9 @@
 - RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
 - WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-28T09:56:29.000Z; assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T10:26:01.836Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-28T10:04:30.000Z; assignment: CI-truth corroboration
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
