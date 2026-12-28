@@ -1,17 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-28T13:26:28.783Z)
+# SWARM BOT early warnings — current (2026-12-28T13:31:02.945Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **52**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **54**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T13:06:07.000Z |
-| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T12:59:31.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 7h 9m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 7h 14m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 24m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-28T13:01:44.000Z |
+| warning | space | idle | 21m | vanilla-router | — | 2026-12-28T13:10:00.000Z |
 
 ## Freeze-window warnings
+- **critical** 3dfb629 landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-4: escrow-interest-concurrency 8/8 green locally (was 5 failed) — payment/calculation echo keys distinguished (interest_payment vs interest uuid carriers), absorb-disclosure for exact-retry pins, source-code wiring pins updated to absorb shape; keyed idempotency-conflict literal retained (correct keyed refusal)
+- **critical** 35baa96 landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-3: escrow-disbursement-reversal 9/9 green locally (was 8 failed) — event-identity echoes + absorb-disclosure conversion: exact-retry and concurrent-reversal expectations now assert both redirects carry the SAME object uuid (single-write proven by uuid uniqueness), duplicate/already-exists literals retired by design
 - **critical** 0bce1ca landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-2: floor-lifecycle suite 16/16 green locally (was 10 failed) — mirrorSeedContractTransactionInputs variant for scratch-built contracts + expectEnforcementFlashRedirect genus-3 helper (verifies flash transport shape AND server-side control message content); three-genus replication pattern byte-exact
 - **critical** 38ed6e4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** acffb3a landed on a frozen product surface after HARD FREEZE with no exemption channel: 0286 ceremony predicate composition (angel negative-axis atom adjudicated): restore 0261 positive enumeration fail-closed-on-future-roles AND keep 0285 organization scope binding — the two strengthen independent axes; future-default now fail-closed on both; OTP/independence/atomicity byte-identical; applied clean against scratch chain, composed predicate byte-verified in live function. Diagnostic honesty: amendment-4 unreachable-since-0255 claim was byte-incomplete (0261 had already repaired the literal predicate); validate e2e mechanism more consistent with fixture-plane tripwire interaction
