@@ -3311,3 +3311,10 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T07:23:40.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T07:25:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-28T07:51:01.538Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-28T07:30:19.000Z; assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
