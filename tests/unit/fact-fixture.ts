@@ -102,6 +102,7 @@ export async function createFactFixture(tag: string, input: FactFixtureInput = {
     );
     const configId = config.rows[0]!.id;
     const programIds = new Map<string, string>();
+    const programMeta = new Map<string, { contractorPercent: number; grossPoolPercent: number }>();
     for (const [code, contractorPercent, grossPoolPercent] of [
       ['A_OWNER', 80, 20],
       ['B_STANDARD', 75, 25],
@@ -114,6 +115,7 @@ export async function createFactFixture(tag: string, input: FactFixtureInput = {
         [organizationId, configId, code, `Synthetic ${code} ${tag}`, contractorPercent, grossPoolPercent]
       );
       programIds.set(code, program.rows[0]!.id);
+      programMeta.set(code, { contractorPercent, grossPoolPercent });
     }
     const equipment = await db.query<{ id: string }>(
       `insert into equipment_units(organization_id,unit_type,unit_number,model_year,status,synthetic) values($1,'tractor',$2,2020,'assigned',true) returning id`,
@@ -153,16 +155,38 @@ export async function createFactFixture(tag: string, input: FactFixtureInput = {
         await db.query(
           `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents)
            values($1,$2,$3,$4,$5,$6,$7::jsonb,$8,1000000,0,25000,12,0)`,
-          [
-            organizationId,
-            contractId,
-            contractorId,
-            programOptionId ?? programIds.get('A_OWNER')!,
-            equipmentId,
-            `legal-facts-${tag}-${index}`,
-            JSON.stringify(contractInput.payload ?? {}),
-            sha256Hex(`payload-${tag}-${index}`)
-          ]
+          (() => {
+            // Generation-faithful frozen compensation snapshot (charge-vs-snapshot tripwire,
+            // settlements.ts): the immutable locked input must carry the percent the contractor
+            // signed, read from the genuine program row exactly as the real pipeline writes.
+            const effectiveProgramCode = contractInput.programCode ?? 'A_OWNER';
+            const meta = programMeta.get(effectiveProgramCode)!;
+            const payload = {
+              ...(contractInput.payload ?? {}),
+              businessConfigurationSnapshot: {
+                configVersionId: configId,
+                configVersion: `legal-facts-${tag}`,
+                configHash: sha256Hex(`config-${tag}`),
+                programCode: effectiveProgramCode,
+                programLabel: `Synthetic ${effectiveProgramCode} ${tag}`,
+                contractorPercent: meta.contractorPercent,
+                grossPoolPercent: meta.grossPoolPercent,
+                weeklyTrailerRentCents: 0,
+                ordinaryTrailerTiresIncluded: false,
+                tractorTiresIncluded: false
+              }
+            };
+            return [
+              organizationId,
+              contractId,
+              contractorId,
+              programOptionId ?? programIds.get('A_OWNER')!,
+              equipmentId,
+              `legal-facts-${tag}-${index}`,
+              JSON.stringify(payload),
+              sha256Hex(`payload-${tag}-${index}`)
+            ];
+          })()
         );
       }
     }

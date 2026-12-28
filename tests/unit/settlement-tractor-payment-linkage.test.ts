@@ -117,6 +117,17 @@ async function createTractorFixture(tag: string, options: { inHouseFinancing?: b
       [organizationId, source.rows[0]!.id, contractorId]
     );
     const contractInstanceId = contract.rows[0]!.id;
+    // Clone the immutable locked transaction input with its frozen compensation snapshot:
+    // the charge-vs-snapshot tripwire (settlements) refuses draft creation when the contract
+    // lineage lacks the percent the contractor signed. A cloned contract without its input is
+    // unverifiable by construction — the clone must carry the genuine frozen terms.
+    await db.query(
+      `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents,created_by)
+       select organization_id,$2,$3,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents,created_by
+         from contract_transaction_inputs
+        where organization_id=$1 and contract_instance_id=$4`,
+      [organizationId, contractInstanceId, contractorId, source.rows[0]!.id]
+    );
     const inHouseFinancing = options.inHouseFinancing ?? true;
     let financingProviderEntityId: string;
     if (inHouseFinancing) {
