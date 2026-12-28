@@ -3561,3 +3561,10 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-28T10:18:08.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T10:46:01.885Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-28T10:25:23.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T10:25:23.000Z; assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-28T10:24:54.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-28T10:25:31.000Z; assignment: Independent wave verification; note stale heavy-green caveat
