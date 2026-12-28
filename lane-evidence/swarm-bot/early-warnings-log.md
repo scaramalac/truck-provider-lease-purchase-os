@@ -2921,3 +2921,12 @@
 - INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-27T23:35:37.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-27T23:35:47.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T00:01:01.584Z
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-27T23:39:21.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-27T23:39:24.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-27T23:40:33.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-27T23:39:10.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-27T23:38:54.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
