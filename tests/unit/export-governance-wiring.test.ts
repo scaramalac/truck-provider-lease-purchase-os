@@ -138,7 +138,7 @@ describe('controlled-export route wiring pins', () => {
     'app/api/finance/general-ledger.csv/route.ts': ['map(csvEscape)'],
     'app/api/audit/export/route.ts': ['map(csvEscape)'],
     'app/api/reports/ancillary/route.ts': ['map(csvEscape)'],
-    'app/api/legal-workflows/[report]/[format]/route.ts': ['legalRowsToCsv(rows)', 'legalRowsToXlsx(rows', 'legalRowsToPdf(rows'],
+    'app/api/legal-workflows/[report]/[format]/route.ts': ['legalRowsToCsv(rows, report)', 'legalRowsToXlsx(rows, legalReportTitle(report))', 'legalRowsToPdf(rows, report)'],
     'app/api/finance/profitability-pdf/route.ts': ['new PDFDocument('],
     'app/api/reports/performance.csv/route.ts': ['performanceRowsToCsv(rows)'],
     'app/api/reports/performance.pdf/route.ts': ['performanceRowsToPdf(rows)'],

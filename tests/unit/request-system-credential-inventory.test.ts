@@ -29,7 +29,7 @@ const approvedAuditFallbacks = [
   ['lib/actions/legal-workflow.ts', 520, 'management', 'legal.manual_execution_verified'],
   ['lib/actions/lifecycle.ts', 74, 'management', 'contractor.application_submitted'],
   ['lib/actions/lifecycle.ts', 154, 'management', 'contractor.compliance_record_created'],
-  ['lib/actions/lifecycle.ts', 388, 'management', 'purchase.payment_conflict_rejected'],
+  ['lib/actions/lifecycle.ts', 389, 'management', 'purchase.payment_conflict_rejected'],
   ['lib/actions/performance-operations.ts', 44, 'management', 'performance.violation_updated'],
   ['lib/actions/performance-operations.ts', 72, 'management', 'performance.equipment_incident_adjudicated'],
   ['lib/actions/performance-operations.ts', 98, 'management', 'performance.complaint_investigated'],
