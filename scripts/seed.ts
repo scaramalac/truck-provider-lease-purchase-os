@@ -49,7 +49,7 @@ const rolePermissionMap: Record<string, string[]> = {
   // owner-operational texture and deliberately NOT excised pending that adjudication.
   // pilot owner-operator staff-hat question rides the phase-40 open item — neither
   // expansion nor contraction by silent assumption.
-  company_owner: permissions.filter((code) => !['equipment.write','equipment.assign','equipment.maintenance.write','operations.kpi.manage','governance.manage','decisions.manage','ancillary.manage'].includes(code)),
+  company_owner: permissions.filter((code) => !['equipment.write','equipment.assign','equipment.maintenance.write','operations.kpi.manage','governance.manage','decisions.manage','ancillary.manage','integrations.manage'].includes(code)),
   executive_management: ['decisions.manage','ancillary.read','ancillary.consent.approve','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','config.read','equipment.read','title.read','governance.read','launch_gate.read'],
   financial_controller: ['performance.analytics.read','ancillary.read','ancillary.consent.approve','ancillary.consent.correct','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','config.read','launch_gate.read','launch_gate.approve_financial'],
   accounting: ['ancillary.read','ancillary.manage','launch_gate.read'],
@@ -60,7 +60,7 @@ const rolePermissionMap: Record<string, string[]> = {
   equipment_management: ['performance.read','ancillary.read','ancillary.manage','equipment.read','equipment.write','equipment.assign','title.read','launch_gate.read'],
   independent_auditor: ['performance.read','ancillary.read','ancillary.consent.verify','performance.analytics.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','config.read','equipment.read','launch_gate.read'],
   contractor: ['performance.read_self','legal.workflow.read_self','ancillary.elect_self','dispute.create_self'],
-  system_administrator: ['integrations.manage','launch_gate.read','launch_gate.approve_technical']
+  system_administrator: ['launch_gate.approve_technical']
 };
 
 function sha256(value: unknown) {

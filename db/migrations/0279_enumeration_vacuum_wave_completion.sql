@@ -59,10 +59,12 @@ from (values
   -- authority; executive inclusion mirrors the wave's manage-plane texture.
   ('compliance','governance.manage'),
   ('executive_management','governance.manage'),
-  -- integrations.manage: SA platform administration + owner operational texture
-  -- (PROPOSED, adjudication-flagged — see header reasoning).
-  ('system_administrator','integrations.manage'),
-  ('company_owner','integrations.manage'),
+  -- integrations.manage: {EX} interim per security-reviewer spot-adjudication B1/B3 —
+  -- SA grants deleted (re-creates special-user-outside-enumeration texture; FK-necessity
+  -- explains the role birth, not the grants); CO excluded per conservative-default doctrine
+  -- pending phase-40 — adding later is free, revoking later is corrective-delete cost.
+  -- SA birth left empty-but-born (harmless if grantless, W4 disposition pending).
+  ('executive_management','integrations.manage'),
   -- launch_gate.read: gate visibility is broad-operational — every plane that acts under
   -- gate control needs to read gate state; mirrors the seed-era universal spread.
   ('executive_management','launch_gate.read'),
@@ -72,7 +74,6 @@ from (values
   ('legal_counsel','launch_gate.read'),
   ('equipment_management','launch_gate.read'),
   ('independent_auditor','launch_gate.read'),
-  ('system_administrator','launch_gate.read'),
   ('company_owner','launch_gate.read'),
   -- decisions.manage: management-decision register is staff authority; owner excluded.
   ('executive_management','decisions.manage'),
