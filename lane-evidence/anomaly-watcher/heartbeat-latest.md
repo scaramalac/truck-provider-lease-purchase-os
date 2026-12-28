@@ -661,3 +661,13 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Historical adjudicated items are tracked as such rather than re-escalated as new: main duplicate 0136/static manifest are accepted pre-convergence transient state; #140 collapse shape is CTO-adjudicated; z-paired legacy migrations are not exact numeric-token collisions.
 - Financial scanning is a targeted ratchet for adjudicated escrow/PF shapes plus the known G2 sequence-allocation residual, not a complete MC-02 implementation.
 - Validation-evidence scanning is a tripwire for known forbidden/pass-vacuity shapes and currently open certification-boundary defects; it does not prove semantic correctness of scanner implementations.
+
+
+## Witness cycle 2026-12-29 ~01:30Z — financial-invariance byte-verification + collision-repair texture (shallow era, scan-outage day 2)
+
+**Mission-item-2 verification executed byte-level this cycle:**
+- Charge-snapshot comparison logic byte-verified present in `lib/actions/settlements.ts`: frozen_percent read from locked-payload snapshot, keyed refusals on `compensation-snapshot-missing` (null/empty) and `compensation-snapshot-divergence` (>1e-9 tolerance); freight rows locked `for update` in the same transaction. The amendment-not-mutation doctrine is executing in production code as registered.
+- **Migration-number collision CAUGHT AND REPAIRED in-flight**: 0268/0269 (enforcement_flashes, program-option immutability) landed at 08:40Z, then ap-w2 branch was found occupying 0268-0280 for the authority-provisioning chain; commit `579b665bc` (08:59Z) renumbered both to 0281/0282 pre-merge with explicit "canon sequence must remain collision-free" rationale. Byte-verified: 0281/0282 present in tree, 0268/0269 absent, both landing commits ancestors. This is exactly the collision discipline mission item 1 exists to verify — a genuine cross-branch parallel-allocation collision, detected and repaired within 19 minutes, fully disclosed in the commit message. Positive evidence, not anomaly.
+- Minor canon texture: CTO registration references "migration 0269" — stale pre-renumber numbering; the enforceable artifact is 0282. Recorded as texture only (canon written pre-renumber, no consumer-facing ambiguity since the discharge note byte-verifies the landing).
+- Force-push CLEAN both branches; main static at 313f50fba3a8; zero new migration collisions (z-suffix pairs stable); merge burst 107/12h.
+- Scanner escalation ~29.5h unrepaired; count-driven verdict in canon. Cert FINAL computed ~127h.
