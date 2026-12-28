@@ -306,8 +306,9 @@ export async function advanceAncillaryConsentVerificationAction(formData: FormDa
   const verificationPermission = { prepared: 'ancillary.consent.prepare', reviewed: 'ancillary.consent.review', approved: 'ancillary.consent.approve', verified: 'ancillary.consent.verify' }[eventType] as string;
   const context = await requirePermission(verificationPermission);
   if (['reviewed','approved','verified'].includes(eventType) && !optionalString(formData, 'verificationDecisionReason')) ancillaryError('verification-decision-reason-required');
+  let verificationEventId: string | undefined;
   try {
-    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    verificationEventId = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
       const evidence = await db.query<{ id: string }>(
         `select id from evidence_references where organization_id=$1 and id=$2 and evidence_type in ('contractor_consent','disclosure_acknowledgment') and source_system='management_intake'`,
         [context.organizationId, evidenceReferenceId]
@@ -339,6 +340,7 @@ export async function advanceAncillaryConsentVerificationAction(formData: FormDa
         decisionReason: optionalString(formData, 'verificationDecisionReason')
       });
       if (approval.status === 'conflict') ancillaryError('duplicate-verification-key-conflict');
+      return approval.id;
     });
   } catch (error) {
     const message = String(error instanceof Error ? error.message : error);
@@ -350,7 +352,8 @@ export async function advanceAncillaryConsentVerificationAction(formData: FormDa
     throw error;
   }
   revalidatePath('/ancillary-revenue');
-  redirect('/ancillary-revenue?consent_verification=recorded');
+  if (!verificationEventId) ancillaryError('verification-outcome-missing');
+  redirect(`/ancillary-revenue?consentVerification=${encodeURIComponent(verificationEventId)}`);
 }
 
 export async function recordContractorServiceElectionAction(formData: FormData) {
