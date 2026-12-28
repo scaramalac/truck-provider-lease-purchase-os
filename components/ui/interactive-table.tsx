@@ -40,13 +40,14 @@ function normalizePersistedView(value: Partial<PersistedView>): PersistedView {
   };
 }
 
-export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessage = 'No records match the current view', totalCount }: {
+export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessage = 'No records match the current view', totalCount, orderingDescription = 'by recency' }: {
   tableKey: string;
   headers: string[];
   rows: InteractiveTableRow[];
   caption: string;
   emptyMessage?: string;
   totalCount?: number;
+  orderingDescription?: string;
 }) {
   const storageKey = `tp-table-view-${tableKey}`;
   const [view, setView] = useState<PersistedView>(defaultView);
@@ -107,7 +108,7 @@ export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessag
     ? `${filteredRows.length} of ${rows.length} loaded records`
     : `${filteredRows.length} of ${rows.length} records`;
 const footerPrefix = bounded
-    ? `showing first ${rows.length} by recency of ${totalCount} organizational records - ${footerCountText}`
+    ? `showing first ${rows.length} ${orderingDescription} of ${totalCount} organizational records - ${footerCountText}`
     : footerCountText;
   const searchPlaceholder = bounded ? `Search first ${rows.length} of ${totalCount} records` : 'Search visible records';
   const boundedEmptyMessage = bounded && activeFilter
