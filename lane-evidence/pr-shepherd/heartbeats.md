@@ -2204,3 +2204,7 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. BOOTSTR
 ## 2026-12-28T01:15:14Z — post-terminal watch 329: unseedable positive inversion
 
 Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens (curl transport). SEED-COHERENCE REPAIR DISCHARGED — 276/276 + seed green; UNSEEDABLE TEXTURE positive inversion — states unseedable BY CONSTRUCTION, dissolution-by-construction at fixture plane. Legal-plane honest disclosure write paths structurally fixture-blocked. Performance-plane restructuring three-option menu owner-as-final-appeal honest framing. Round-11 capacity-plane 17x saturation collapse eliminated. Cert FINAL 119.3h computed. Drift-watch c524 zero repairs.
+
+## 2026-12-28T01:49:08Z — post-terminal watch 330: fabricated-readiness forward-liability inversion
+
+Status: POST-TERMINAL WATCH. Closed state persists 9/9 — zero reopens. P1-P5 PERFORMANCE ADJUDICATED — 0280 interim ratified. FABRICATED-READINESS FORWARD-LIABILITY INVERSION — fabricating readiness creates forward liability, terminal-artifact acceptance standard: fabrication cost model inverted honestly. GOLDEN THREE-WAY PASS 9/9 cent-exact independent extraction. Seed-0280 R1 PASS laundering structurally EXCLUDED banner truthful — structural exclusion verified not just absence-of-evidence. Round-11 saturation curves 12.7x ceiling. Cert 119.3h+. Drift-watch c525 zero repairs. PAT delta 558 conformant.
