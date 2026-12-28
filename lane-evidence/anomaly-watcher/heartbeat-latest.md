@@ -763,3 +763,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Merge-estate failure texture: CI baseline after canon→ap-w2 merge composition is 73 failed unit tests across ~20 suites, but CTO taxonomy attributes them to exactly THREE genera, each with byte-exact repair templates already landed in canon. Failure-volume high but failure-DIVERSITY low and templated — the composition adjudication appears to have been executed with repair templates pre-staged. Disciplined merge execution texture.
 - Force-push CLEAN both branches; main forward 6df651c3→0f70ad4e verified legitimate. Zero true collisions. Burst 120/12h — era peak still climbing.
 - Scanner escalation ~35h unrepaired. Cert FINAL computed ~132h.
+
+
+## Witness cycle 2026-12-29 ~07:05Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward 0f70ad4e→64c74125 verified legitimate. Zero true collisions. Burst 119/12h plateau.
+- Canon scanner-signal check: recent "scanner-resolvable"/"scanner self-match" references concern the static-SQL enforcement scanner, NOT this lane's anomaly-watcher scanner — no repair signal for the oversize regression. Escalation ~35.5h unrepaired.
+- Cert FINAL computed ~132.5h.
