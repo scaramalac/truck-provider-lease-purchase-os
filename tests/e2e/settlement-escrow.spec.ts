@@ -190,7 +190,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await freightForm.locator('input[name="emptyMiles"]').fill('100');
   await freightForm.locator('input[name="deliveryDocumentsSubmittedAt"]').fill('2026-12-10');
   await freightForm.getByRole('button', { name: 'Record freight' }).click();
-  await page.waitForURL(/freight=created/);
+  await page.waitForURL(/freight=[0-9a-f-]{36}/);
   await expect(page.getByText('Synthetic freight transaction recorded for settlement review.')).toBeVisible();
 
   const draftForm = page.locator('form:has(input[name="periodStart"])');
@@ -207,7 +207,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await draftForm.locator('select[name="authorizedDeductionProtectionClass"]').selectOption('carrier_controlled_market_driven');
   await draftForm.locator('select[name="adjustmentDebitProtectionClass"]').selectOption('carrier_controlled_market_driven');
   await draftForm.getByRole('button', { name: 'Create draft' }).click();
-  await page.waitForURL(/draft=created/);
+  await page.waitForURL(/draft=[0-9a-f-]{36}/);
   await expect(page.getByText('Synthetic settlement draft created and reconciled to source freight.')).toBeVisible();
   await expect(page.locator('tr', { hasText: contractorName }).first()).toContainText('draft');
   const settlementSearch = page.getByLabel('Search Settlement statements');
@@ -222,7 +222,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await signIn(approverPage, approverEmail);
   await approverPage.goto('/settlements');
   await approverPage.locator('tr', { hasText: contractorName }).first().getByRole('button', { name: 'Approve' }).click();
-  await approverPage.waitForURL(/approved=1/);
+  await approverPage.waitForURL(/approved=[0-9a-f-]{36}/);
   await expect(approverPage.getByText('Settlement approved.')).toBeVisible();
   await approverContext.close();
 
@@ -231,7 +231,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await signIn(posterPage, posterEmail);
   await posterPage.goto('/settlements');
   await posterPage.locator('tr', { hasText: contractorName }).first().getByRole('button', { name: 'Post ledger' }).click();
-  await posterPage.waitForURL(/posted=1/);
+  await posterPage.waitForURL(/posted=[0-9a-f-]{36}/);
   await expect(posterPage.getByText('Settlement posted to the balanced synthetic ledger.')).toBeVisible();
   await expect(posterPage.locator('tr', { hasText: contractorName }).first()).toContainText('posted');
   await expect(posterPage.getByText('settlement_journal_control').first()).toBeVisible();
@@ -333,7 +333,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await calculationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await calculationForm.locator('input[name="periodEnd"]').fill('2026-04-01');
   await calculationForm.getByRole('button', { name: 'Calculate interest' }).click();
-  await escrowPage.waitForURL(/interest=calculated/);
+  await escrowPage.waitForURL(/interest=[0-9a-f-]{36}/);
   await expect(escrowPage.locator('tr', { hasText: contractorName }).filter({ hasText: 'maintenance_reserve' }).first()).toBeVisible();
   await expect(escrowPage.getByText('provisional').first()).toBeVisible();
   await escrowPage.waitForLoadState('networkidle');
@@ -359,7 +359,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await interestForm.locator('input[aria-label="Interest payment cents"]').fill('1233');
   await interestForm.locator('input[aria-label="Interest payment date"]').fill('2026-01-20');
   await interestForm.getByRole('button', { name: 'Pay interest' }).click();
-  await escrowPage.waitForURL(/interest=paid/);
+  await escrowPage.waitForURL(/interest=[0-9a-f-]{36}/);
   await expect(escrowPage.getByText('Synthetic interest payment recorded; no real funds moved.')).toBeVisible();
   const refundForm = escrowPage.locator(`form[data-action="refund"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
   await refundForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${drafterEmail}` });
@@ -367,7 +367,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await refundForm.locator('input[aria-label="Refund cents"]').fill('100000');
   await refundForm.locator('input[aria-label="Refund date"]').fill('2026-01-20');
   await refundForm.getByRole('button', { name: 'Record refund' }).click();
-  await escrowPage.waitForURL(/refund=recorded/);
+  await escrowPage.waitForURL(/refund=[0-9a-f-]{36}/);
   await expect(escrowPage.getByText('Synthetic escrow refund recorded; no real funds moved.')).toBeVisible();
   await expect(reserveRow).toContainText('closed');
   await escrowPage.waitForLoadState('networkidle');

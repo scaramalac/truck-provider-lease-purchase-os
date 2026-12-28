@@ -93,17 +93,17 @@ test('interactive management UAT walkthrough covers twenty controlled lifecycle 
   await page.waitForURL(/integrations\?batch=/);
   await expect(page.getByText('imported_needs_review').first()).toBeVisible();
   await page.getByRole('button', { name: 'Process validated import' }).first().click();
-  await page.waitForURL(/processed=1/);
+  await page.waitForURL(/processed=[0-9a-f-]{36}/);
   await page.context().clearCookies();
   await signInUser(page, reviewerEmail);
   await page.goto('/integrations');
   await page.getByRole('button', { name: 'Record independent review' }).first().click();
-  await page.waitForURL(/reviewed=1/);
+  await page.waitForURL(/reviewed=[0-9a-f-]{36}/);
   await page.context().clearCookies();
   await signInUser(page, approverEmail);
   await page.goto('/integrations');
   await page.getByRole('button', { name: 'Record final approval' }).first().click();
-  await page.waitForURL(/approved=1/);
+  await page.waitForURL(/approved=[0-9a-f-]{36}/);
   const evidence = await systemDb(async (db) => db.query<{ freight: string; contractor: string }>(
     `select count(distinct ft.id)::text freight,count(distinct c.id)::text contractor from freight_transactions ft join contractors c on c.id=ft.contractor_id and c.organization_id=ft.organization_id where ft.external_record_id like $1 and c.legal_name='UAT Synthetic Carrier 101 LLC'`,
     [`uat-${unique}-freight-%`]

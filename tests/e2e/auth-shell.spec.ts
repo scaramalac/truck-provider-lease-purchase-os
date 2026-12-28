@@ -236,7 +236,7 @@ test('compliance officer can upload/download a private document and executive ma
   await page.getByLabel('transactional_email configuration').fill(JSON.stringify({ mode: 'adapter_interface_only', deliveryOperational: false, productionClaim: false }));
   const emailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
   await emailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
-  await page.waitForURL(/configured=1/);
+  await page.waitForURL(/configured=[0-9a-f-]{36}/);
   await expect(page.getByText('Development adapter configuration saved; production activation remains disabled.')).toBeVisible();
   const malformedCsv = 'entity_type,external_record_id,legal_name\ncontractor,bad-1,"Unclosed name\ncontractor,bad-2,Valid Name\n';
   await page.locator('input[name="file"]').setInputFiles({ name: 'malformed.csv', mimeType: 'text/csv', buffer: Buffer.from(malformedCsv) });
@@ -274,17 +274,17 @@ test('compliance officer can upload/download a private document and executive ma
   await page.waitForURL(/integrations\?batch=/);
   await expect(page.getByText('imported_needs_review').first()).toBeVisible();
   await page.getByRole('button', { name: 'Process validated import' }).first().click();
-  await page.waitForURL(/processed=1/);
+  await page.waitForURL(/processed=[0-9a-f-]{36}/);
   await page.context().clearCookies();
   await signInManagementUser(page, reviewerEmail);
   await page.goto('/integrations');
   await page.getByRole('button', { name: 'Record independent review' }).first().click();
-  await page.waitForURL(/reviewed=1/);
+  await page.waitForURL(/reviewed=[0-9a-f-]{36}/);
   await page.context().clearCookies();
   await signInManagementUser(page, approverEmail);
   await page.goto('/integrations');
   await page.getByRole('button', { name: 'Record final approval' }).first().click();
-  await page.waitForURL(/approved=1/);
+  await page.waitForURL(/approved=[0-9a-f-]{36}/);
   await expect(page.getByText('approved').first()).toBeVisible();
   await page.context().clearCookies();
   await signInOwner(page);
@@ -468,7 +468,7 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await launchApprovalForm.locator('input[name="evidenceDocumentId"]').fill(evidence.rows[0]!.id);
   await launchApprovalForm.locator('input[name="artifactHash"]').fill(evidence.rows[0]!.sha256);
   await launchApprovalForm.getByRole('button', { name: 'Record approval' }).click();
-  await page.waitForURL(/approval=submitted/);
+  await page.waitForURL(/approval=[0-9a-f-]{36}/);
   const gateStatus = await systemDb(async (db) => db.query<{ status: string }>(`select status from launch_gates where organization_id=$1 and code='contract_execution'`, [organizationId]));
   expect(gateStatus.rows[0]!.status).toBe('evidence_submitted');
   const workflowCount = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from workflow_instances wi join launch_gates lg on lg.id=wi.launch_gate_id and lg.organization_id=wi.organization_id where wi.organization_id=$1 and lg.code='contract_execution' and wi.status='completed'`, [organizationId]));

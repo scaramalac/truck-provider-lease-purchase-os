@@ -76,7 +76,7 @@ test('compliance can manage ancillary catalog, economics, compliance and profita
   const catalogForm = page.locator('input[name="serviceKey"][value="oversize_overweight_permits"]').locator('xpath=ancestor::form[1]');
   await catalogForm.locator('input[name="requiredLegalApproval"]').uncheck();
   await catalogForm.getByRole('button', { name: 'Save service' }).click();
-  await page.waitForURL(/service=saved/);
+  await page.waitForURL(/service=[0-9a-f-]{36}/);
   const uncheckedRequired = await systemDb(async (db) => db.query<{ required: boolean }>(`select required_legal_approval required from ancillary_service_catalog where service_key='oversize_overweight_permits' limit 1`));
   expect(uncheckedRequired.rows[0]?.required).toBe(false);
   await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=true where service_key='oversize_overweight_permits'`));
@@ -99,7 +99,7 @@ test('compliance can manage ancillary catalog, economics, compliance and profita
   await filingForm.locator('input[name="periodQuarter"]').fill('4');
   await filingForm.locator('input[name="appliesToOperations"]').uncheck();
   await filingForm.getByRole('button', { name: 'Record filing' }).click();
-  await page.waitForURL(/tax=recorded/);
+  await page.waitForURL(/tax=[0-9a-f-]{36}/);
   const filing = await systemDb(async (db) => db.query<{ applies: boolean }>(`select applies_to_operations applies from tax_compliance_filings where jurisdiction_code=$2 and program_type='other_state_permit' and period_year=$1 order by created_at desc limit 1`, [filingYear, filingJurisdiction]));
   expect(filing.rows[0]?.applies).toBe(false);
   const exportResponse = await page.request.get('/api/reports/ancillary');
