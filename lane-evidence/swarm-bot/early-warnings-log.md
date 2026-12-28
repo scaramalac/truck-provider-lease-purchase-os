@@ -4043,3 +4043,10 @@
 - RESOLVED: `ariel` returned to active (was idle); assignment: unknown
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-28T16:00:49.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-28T15:58:17.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T16:26:02.410Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-28T16:05:31.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T16:05:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
