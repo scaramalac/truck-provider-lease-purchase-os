@@ -24,8 +24,9 @@ export default async function LeaseAgreementsPage() {
         where cpa.organization_id=$1 order by cpa.created_at desc limit 25`,
       [context.organizationId]
     );
+    const assembliesCountResult = await db.query(`select count(*)::text count from contract_package_assemblies where organization_id=$1`, [context.organizationId]);
     const blockers = await db.query(`select count(*)::text count from management_decisions where organization_id=$1 and execution_blocking=true and status not in ('resolved','not_applicable')`, [context.organizationId]);
-    return { options: optionsResult, contractors: contractorsResult, contracts: contractsResult, assemblies: assembliesResult, blockers };
+    return { options: optionsResult, contractors: contractorsResult, contracts: contractsResult, assemblies: assembliesResult, assembliesTotalCount: assembliesCountResult.rows[0]!.count, blockers };
   });
   const canDraft = context.permissions.has('contracts.draft');
   const canGenerate = context.permissions.has('contracts.generate');
@@ -39,7 +40,7 @@ export default async function LeaseAgreementsPage() {
     <div className="grid gap-4 sm:grid-cols-3">
       <MetricCard label="Execution blockers" value={data.blockers.rows[0]?.count ?? '0'} detail="unresolved decision-register items" tone="red" icon={<ShieldAlert className="h-5 w-5" />} />
       <MetricCard label="Contract instances" value={data.contracts.rows.length} detail="synthetic drafts and lifecycle records" tone="violet" icon={<FileSignature className="h-5 w-5" />} />
-      <MetricCard label="Package assemblies" value={data.assemblies.rows.length} detail="hash-manifest ZIP assemblies" tone="cyan" icon={<FileArchive className="h-5 w-5" />} />
+      <MetricCard label="Package assemblies" value={data.assembliesTotalCount} detail={`hash-manifest ZIP assemblies; archive table shows most recent ${data.assemblies.rows.length}`} tone="cyan" icon={<FileArchive className="h-5 w-5" />} />
     </div>
     <Card title="Guided generation workflow" subtitle="A linear transaction workflow with immutable checkpoints; authorization controls remain enforced server-side">
       <ol className="grid gap-3 md:grid-cols-4">
