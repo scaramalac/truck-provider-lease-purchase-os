@@ -1,0 +1,18 @@
+{
+  "audit": "cross-plane-money-symmetry",
+  "surface": "/settlements/[id] vs /portal/settlements/[id] \u2014 management vs contractor planes",
+  "date": "2026-12-28",
+  "lane": "transport-primary",
+  "verdict": "PASS \u2014 10/10, truth-in-leasing symmetry byte-verified",
+  "subject_statement": "a5414756-e3ab-439d-9e0a-647543794f98 (posted, contractor1-owned)",
+  "passes": [
+    "contractor-plane exactness: net / gross / compensation / deductions / accessorial all cent-exact vs truth",
+    "cross-plane symmetry: all five headline money figures byte-identical between management and contractor renderings",
+    "protected-party completeness: contractor sees the full dense line detail \u2014 every deduction and basis visible",
+    "cross-contractor isolation: foreign statement money invisible to contractor1; proper 404 texture \u2014 no leakage, no fabrication, no error",
+    "zero page errors"
+  ],
+  "mechanism": "both planes render through the same SettlementStatementDocument projection component \u2014 symmetry is architectural, not coincidental; the contractor plane adds contractor_id scoping and omits the management-only reconciliation feed (intentional control-plane asymmetry, correctly excluded from the protected-party view)",
+  "mission_significance": "truth-in-leasing symmetry is the regulatory heartland \u2014 the protected party sees the identical money truth the carrier computes, including every deduction line and its documented basis. Combined with the settlement-detail PASS, the money-document plane is the program's strongest truth region: exact arithmetic, symmetric projection, correct isolation.",
+  "program_hypothesis_strengthened": "document-plane truth hypothesis third instance \u2014 every document-plane audit has passed, every list-plane audit has failed"
+}
