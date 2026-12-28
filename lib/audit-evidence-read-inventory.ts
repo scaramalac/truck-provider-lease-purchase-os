@@ -60,6 +60,19 @@ export const auditEvidenceReadRegistrations: AuditEvidenceReadRegistration[] = [
     laneEvidence: 'withDbContext actorType management organizationId context.organizationId after session/MFA/permission checks.'
   },
   {
+    id: 'audit-evidence-export-universe-count',
+    file: 'app/api/audit/export/route.ts',
+    functionName: 'GET',
+    requestPaths: ['GET /api/audit/export'],
+    lane: 'management',
+    classification: 'sensitive evidence-metadata, non-credential',
+    selectedColumnsOrAggregateShape: 'count(*)::text total',
+    sqlShapeEvidence: ["count(*)::text total", "audit_events where organization_id=$1"],
+    organizationScopingPredicateEvidence: ['organization_id=$1'],
+    organizationParameterEvidence: '$1 is the session-selected context.organizationId after audit.read_scoped and reports.export_scoped permission checks; the count discloses boundedness posture for the export meta line only.',
+    laneEvidence: 'withDbContext actorType management organizationId context.organizationId after session/MFA/permission checks; added by the export-plane boundedness-disclosure repair.'
+  },
+  {
     id: 'datatruck-process-uploader-lineage',
     file: 'lib/integrations/datatruck-import.ts',
     functionName: 'processDatatruckImportBatchInternal',
