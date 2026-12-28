@@ -4232,3 +4232,12 @@
 - WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-28T18:07:26.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-28T18:08:41.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-28T18:08:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T18:36:02.902Z
+- WARNING: `alva` entered idle (was active), age 22m, last activity 2026-12-28T18:13:54.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-28T18:13:01.000Z; assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 22m, last activity 2026-12-28T18:13:59.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-28T18:14:50.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-28T18:14:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-28T18:12:53.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-28T18:13:26.000Z; assignment: Traceability union repair plus architecture current-state documentation
