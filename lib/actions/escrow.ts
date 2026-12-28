@@ -575,7 +575,13 @@ export async function reverseEscrowTransactionAction(formData: FormData) {
   const context = await requirePermission('escrow.post_draft');
   const transactionId = requiredString(formData, 'transactionId');
   if (!isUuidString(transactionId)) redirect('/escrow-reserves?error=transaction-not-found');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  // R1 census-obligation discharge (same-wave repair as the settlement-correction conversion):
+  // escrow.post_draft = accounting+financial_controller while post_journal_entry requires
+  // ledger.post = accounting-only — an FC corrector structurally cannot post the reversal
+  // journal. the enforcement refusal must convert to the graceful banner idiom, never an
+  // application crash in the money plane.
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const original = await db.query<{ escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; transaction_type: string; source_reference: string | null; reversal_of_id: string | null }>(
       `select escrow_account_id,amount_cents::text,principal_effect_cents::text,interest_effect_cents::text,transaction_type,source_reference,reversal_of_id from escrow_transactions where id=$1 and organization_id=$2`,
       [transactionId, context.organizationId]
@@ -612,7 +618,10 @@ export async function reverseEscrowTransactionAction(formData: FormData) {
       reversalJournalEntryId = await postEscrowReversalJournal(db, context, { originalTransactionId: transactionId, originalSourceReference: row.source_reference, reversalTransactionId: result.rows[0]!.id, reversalDate: result.rows[0]!.transaction_date });
     }
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.transaction_reversed', entityType: 'escrow_transaction', entityId: result.rows[0]!.id, beforeHash: objectHash(row), afterHash: objectHash({ reversalJournalEntryId }) }, db);
-  });
+    });
+  } catch (error) {
+    redirectOnEnforcementError(error, '/escrow-reserves');
+  }
   revalidatePath('/escrow-reserves');
   redirect('/escrow-reserves?reversal=recorded');
 }
