@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-28T06:56:01.657Z)
+# SWARM BOT early warnings — current (2026-12-28T07:01:01.451Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **24**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **24**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 2h 17m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
+| critical | cto | dead | 2h 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
+| warning | dana | idle | 23m | silk-field | — | 2026-12-28T06:37:16.000Z |
+| warning | devin-coach | idle | 20m | uttermost-sail | — | 2026-12-28T06:40:25.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | oc-fleet | idle | 39m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | oc-fleet | idle | 44m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-28T06:39:56.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-28T06:38:23.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T06:33:49.000Z |
 
 ## Freeze-window warnings
 - **critical** 5f2ac92 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
