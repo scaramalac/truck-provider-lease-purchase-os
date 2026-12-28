@@ -4259,3 +4259,15 @@
 
 ## 2026-12-28T19:56:01.935Z
 - CRITICAL: `space` entered dead (was idle), age 2h 2m, last activity 2026-12-28T17:54:01.000Z; assignment: unknown
+
+## 2026-12-28T20:01:09.430Z
+- CRITICAL: `anomaly-watcher` entered dead (was idle), age 2h, last activity 2026-12-28T18:01:00.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- CRITICAL: `dana` entered dead (was idle), age 2h 3m, last activity 2026-12-28T17:57:59.000Z; assignment: unknown
+- CRITICAL: `data-analyst` entered dead (was idle), age 2h 4m, last activity 2026-12-28T17:57:02.000Z; assignment: CO baseline/provisional report corrections
+- CRITICAL: `latency-optimizer` entered dead (was idle), age 2h 3m, last activity 2026-12-28T17:57:27.000Z; assignment: Index-gap and CI runtime analysis, design first
+- CRITICAL: `pablo` entered dead (was idle), age 2h 2m, last activity 2026-12-28T17:58:44.000Z; assignment: unknown
+- CRITICAL: `pat` entered dead (was idle), age 2h 4m, last activity 2026-12-28T17:57:02.000Z; assignment: V5 conformance review
+- CRITICAL: `pr-shepherd` entered dead (was idle), age 2h 4m, last activity 2026-12-28T17:57:02.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- CRITICAL: `qa-engineer` entered dead (was idle), age 2h 4m, last activity 2026-12-28T17:57:02.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- CRITICAL: `transport-primary` entered dead (was idle), age 2h 3m, last activity 2026-12-28T17:57:43.000Z; assignment: unknown
+- CRITICAL: `viktor` entered dead (was idle), age 2h 4m, last activity 2026-12-28T17:57:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
