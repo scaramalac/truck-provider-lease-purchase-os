@@ -735,6 +735,12 @@ export async function reverseSettlementAction(formData: FormData) {
   const settlementId = requiredString(formData, 'settlementId');
   if (!isUuidString(settlementId)) redirect('/settlements?error=not-reversible');
   const reason = requiredString(formData, 'reversalReason');
+  // R1 conversion repair (CTO adjudication-reversal-enforcement-escape-and-selfpost):
+  // enforcement-correct refusals in the reversal chain must never surface as application
+  // crashes — in the money plane a crash leaves the operator uncertain whether the refusal
+  // executed. enforcement species convert to the graceful banner idiom carrying the
+  // requirement-informative message R3(c) mandates; non-enforcement errors rethrow.
+  try {
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const statementResult = await db.query<{ contractor_id: string; period_end: string; journal_entry_id: string | null; status: string }>(
       `select contractor_id,period_end::text,journal_entry_id,status from settlement_statements where id=$1 and organization_id=$2 for update`,
@@ -1096,6 +1102,13 @@ export async function reverseSettlementAction(formData: FormData) {
     await db.query(`update settlement_statements set status='corrected' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reversed_corrected', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversalJournalEntryId: posted.rows[0]!.post_journal_entry, paymentReversals, reason }) }, db);
   });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (/separation of duties|lacks ledger\.|lacks ledger |only an approved posting batch/.test(message)) {
+      redirect('/settlements?error=reversal-posting-requires-distinct-principal');
+    }
+    throw error;
+  }
   redirect('/settlements?reversed=1');
 }
 

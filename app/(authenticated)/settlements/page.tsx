@@ -65,6 +65,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'disputed-chargeback-frozen': 'Disputed chargeback rejected: collection remains frozen while the good-faith dispute is pending.',
     'not-approvable': 'Only draft or pending-review settlements can be approved.',
     'separation-of-duties': 'The preparer cannot approve the same settlement.',
+    'reversal-posting-requires-distinct-principal': 'Correction reversal refused by ledger controls: a second distinct control-plane principal holding ledger posting authority must post this reversal. No financial record was changed. This is the honest separation-of-duties floor — the correcting principal cannot also post the reversal.',
     'negative-handling-required': 'Negative settlements require an approved handling method before approval.',
     'not-postable': 'Only approved unposted settlements can be posted.',
     'closed-or-missing-period': 'Posting blocked because the accounting period is missing or closed.',
