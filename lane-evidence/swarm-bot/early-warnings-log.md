@@ -3776,3 +3776,9 @@
 - WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T12:29:50.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T12:28:12.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-28T12:29:32.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T12:56:02.305Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
