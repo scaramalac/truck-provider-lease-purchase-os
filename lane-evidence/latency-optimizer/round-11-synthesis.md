@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 66 (GUC-key erratum)**: harness bug — wrong GUC keys meant NULL actor context throughout in-session measurement; impact measured directly at nil (correct-key leverage 71-180x brackets wrong-key 136x); fourth self-correction, canon intact.
+
 **Artifact 65 (plan-byte hot paths)**: settlement input shape byte-cited in both textures — baseline Filter carries per-row probe chain, hoisted shows four one-time InitPlans + parameter comparisons; mechanism verifiable from bytes alone; window-leverage dependency byte-explained.
 
 **Artifact 64 (period aggregation)**: rows-examined law validated PREDICTIVELY — settlement input-loading shape at 6-10x, exactly interpolated; leverage spectrum complete at five points; canon is now a predictive model.
