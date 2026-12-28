@@ -1,18 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-28T17:01:01.432Z)
+# SWARM BOT early warnings — current (2026-12-28T17:26:01.482Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **59**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **60**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 22m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T16:38:40.000Z |
-| warning | cto | idle | 1h 18m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 10h 44m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 11h 9m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | release-tester | idle | 22m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T16:38:37.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-28T17:05:17.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T17:05:46.000Z |
 
 ## Freeze-window warnings
-- **critical** 02733e9 landed on a frozen product surface after HARD FREEZE with no exemption channel: scenario-store write-path conversion: union-permission residual closed — ScenarioStoreContext now requires managementPermissions (compile-forcing rename), write authority over scenario version history evaluates the management-provenance set only; contractor-role grants can no longer transmute into versioning authority; suite 12/12 green on isolated repro estate
+- **critical** 0fbe939 landed on a frozen product surface after HARD FREEZE with no exemption channel: 0287 actor-class unclassified-provenance repair (certification-blocking, adjudication lane-evidence/cto/adjudication-0225-728)
+- **critical** 7ba582a landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** 1000748 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** c551940 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** 3914ae7 landed on a frozen product surface after HARD FREEZE with no exemption channel: gate-c matrix re-pin round 2: pure line drift from wave-9/10 fixture arrangements (floor -1 from lambda retirement, ancillary-charge +5 from characterization-document arrangement, settlement-permission +1 from mirror line); call surface and arrangement semantics unchanged — 26/26 green on merged estate

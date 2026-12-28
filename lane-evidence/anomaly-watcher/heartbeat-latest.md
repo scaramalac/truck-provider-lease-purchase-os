@@ -813,3 +813,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Force-push CLEAN both branches; main forward d39784b4→5f782efe verified legitimate. Zero true collisions. Burst 111/12h — continuing decline off the 123 peak.
 - Scanner escalation ~38.5h; authority question ~2.5h unanswered — approaching the longer end of observed adjudication latencies, recorded as measurement.
 - Cert FINAL computed ~135.5h.
+
+
+## Witness cycle 2026-12-29 ~10:35Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main static 5f782efe; zero true collisions; burst 109/12h continuing decline.
+- Authority question ~3h unanswered; scanner escalation ~39h. Decision-latency measurement continues — no allegation, prioritization is legitimate, but the register artifact-of-record now 33h stale and aging.
+- Cert FINAL computed ~136h.
