@@ -3617,3 +3617,14 @@
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T10:48:33.000Z; assignment: unknown
 - WARNING: `transport-primary` entered idle (was active), age 20m, last activity 2026-12-28T10:50:59.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-28T10:50:15.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T11:16:01.894Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T10:54:34.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T10:55:40.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
