@@ -3414,3 +3414,12 @@
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-28T08:26:11.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T08:56:01.703Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-28T08:34:59.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-28T08:34:27.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-28T08:33:35.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T08:34:01.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T08:35:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path

@@ -1,16 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-28T08:51:01.969Z)
+# SWARM BOT early warnings — current (2026-12-28T08:56:01.703Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **47**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **49**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-28T08:31:00.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-28T08:34:59.000Z |
+| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-28T08:34:27.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T08:33:35.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 2h 34m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 2h 39m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-28T08:34:01.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 24m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-28T08:26:11.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T08:35:27.000Z |
 
 ## Freeze-window warnings
+- **critical** 57dc9b6 landed on a frozen product surface after HARD FREEZE with no exemption channel: lp32 partial: ancillary service/price/financial event-identity conversion — catalog and financial-event affirmations verify object existence
+- **critical** 0730681 landed on a frozen product surface after HARD FREEZE with no exemption channel: lp32 partial: ancillary consent-reconciliation + verification event-identity conversion — four-stage consent pipeline affirmations now verify evidence/approval object existence
 - **critical** cabe60c landed on a frozen product surface after HARD FREEZE with no exemption channel: lp32 partial: ancillary election record/cancel + consent-evidence event-identity conversion — cancel is state-discriminating, absorb paths disclose the genuine existing object
 - **critical** 5a80e7f landed on a frozen product surface after HARD FREEZE with no exemption channel: lp32 partial: ancillary charge create/authorize event-identity conversion — money-plane affirmations verify org-scoped object existence and authorization state
 - **critical** 4736cc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Synthetic estate generation-fidelity repair: seed and lifecycle-simulation contract transaction inputs now carry the frozen businessConfigurationSnapshot compensation terms the charge-vs-snapshot tripwire verifies — estate shape matches the real generation pipeline
