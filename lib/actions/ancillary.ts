@@ -8,6 +8,7 @@ import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
 import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
+import { redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
 import { requireWritableContractorStatus } from '@/lib/contractor-write-gate';
 import { calculateAncillaryServiceEconomics, type AncillaryPricingMode } from '@/lib/finance/ancillary';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
@@ -110,6 +111,7 @@ export async function upsertAncillaryServiceAction(formData: FormData) {
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('activation_requires_approval')) ancillaryError('activation-approval-control');
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-service-key');
+    redirectOnEnforcementError(error, '/ancillary-revenue');
     throw error;
   }
   revalidatePath('/ancillary-revenue');
@@ -231,6 +233,7 @@ export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-consent-evidence');
+    redirectOnEnforcementError(error, '/ancillary-revenue');
     throw error;
   }
   revalidatePath('/ancillary-revenue');
@@ -281,6 +284,7 @@ export async function recordAncillaryConsentReconciliationAction(formData: FormD
   } catch (error) {
     const message = String(error instanceof Error ? error.message : error);
     if (message.includes('external reconciliation')) ancillaryError('reconciliation-evidence-invalid');
+    redirectOnEnforcementError(error, '/ancillary-revenue');
     throw error;
   }
   revalidatePath('/ancillary-revenue');
@@ -339,6 +343,7 @@ export async function advanceAncillaryConsentVerificationAction(formData: FormDa
     if (message.includes('exact') || message.includes('lineage')) ancillaryError('verification-lineage-invalid');
     if (message.includes('circular proof')) ancillaryError('verification-circular-evidence-prohibited');
     if (message.includes('reconciliation evidence') || message.includes('external reconciliation')) ancillaryError('verification-reconciliation-evidence-invalid');
+    redirectOnEnforcementError(error, '/ancillary-revenue');
     throw error;
   }
   revalidatePath('/ancillary-revenue');
@@ -402,6 +407,7 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-service-or-included-service-election');
+    redirectOnEnforcementError(error, '/ancillary-revenue');
     throw error;
   }
   revalidatePath('/ancillary-revenue');
@@ -483,6 +489,7 @@ export async function electOptionalServiceAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/portal?ancillary_error=duplicate-service-or-included-service-election');
+    redirectOnEnforcementError(error, '/portal/agreements');
     throw error;
   }
   revalidatePath('/portal');
@@ -572,6 +579,7 @@ export async function createAncillaryChargeEventAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-charge-or-invoice');
+    redirectOnEnforcementError(error, '/ancillary-revenue');
     throw error;
   }
   revalidatePath('/ancillary-revenue');
@@ -669,6 +677,7 @@ export async function assignRentalEquipmentAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('no_overlapping')) ancillaryError('duplicate-overlapping-rental-assignment');
+    redirectOnEnforcementError(error, '/ancillary-revenue');
     throw error;
   }
   revalidatePath('/ancillary-revenue');
@@ -730,6 +739,7 @@ export async function recordTaxComplianceFilingAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-tax-compliance-filing');
+    redirectOnEnforcementError(error, '/ancillary-revenue');
     throw error;
   }
   revalidatePath('/ancillary-revenue');
@@ -810,6 +820,7 @@ export async function upsertInsuranceCoverageDetailAction(formData: FormData) {
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-overlapping-insurance-coverage');
+    redirectOnEnforcementError(error, '/ancillary-revenue');
     throw error;
   }
   revalidatePath('/ancillary-revenue');
