@@ -250,7 +250,7 @@ test('equipment management can review Equipment Group acquisition financing port
   await page.locator('input[name="valuationDate"]').fill('2026-01-08');
   await page.locator('input[name="auctionSource"]').fill(`Synthetic browser auction ${Date.now()}`);
   await page.getByRole('button', { name: 'Record acquisition' }).click();
-  await expect(page.getByText('Synthetic Equipment Group workflow record saved.')).toBeVisible();
+  await expect(page.getByText('Synthetic acquisition record saved at documented landed cost.')).toBeVisible();
   await expect(page.getByRole('columnheader', { name: 'FMV less landed cost' })).toBeVisible();
   await expect(page.getByText(/Application error|ERROR \d+/)).toHaveCount(0);
 });

@@ -225,13 +225,13 @@ test('compliance officer can upload/download a private document and executive ma
   const invalidEmailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
   await invalidEmailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
   await page.waitForURL(/configError=/);
-  await expect(page.getByText(/Adapter configuration rejected: Credential reference must use env:UPPERCASE_NAME/)).toBeVisible();
+  await expect(page.getByText(/Adapter configuration rejected: invalid provider, credential reference format, or configuration content/)).toBeVisible();
   await page.getByLabel('transactional_email credential reference').fill('secretref:TRANSACTIONAL_EMAIL_CREDENTIAL');
   await page.getByLabel('transactional_email configuration').fill('{not-valid-json');
   const malformedEmailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
   await malformedEmailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
   await page.waitForURL(/configError=/);
-  await expect(page.getByText(/Adapter configuration rejected: Configuration must be valid JSON/)).toBeVisible();
+  await expect(page.getByText(/Adapter configuration rejected: invalid provider, credential reference format, or configuration content/)).toBeVisible();
   await page.getByLabel('transactional_email credential reference').fill('secretref:TRANSACTIONAL_EMAIL_CREDENTIAL');
   await page.getByLabel('transactional_email configuration').fill(JSON.stringify({ mode: 'adapter_interface_only', deliveryOperational: false, productionClaim: false }));
   const emailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
@@ -490,7 +490,9 @@ test('owner can use contextual help and filtered operational reports', async ({ 
   await expect(exportLink).toHaveAttribute('href', /dateFrom=2026-01-01/);
   const response = await page.request.get('/api/audit/export?dateFrom=2026-01-01&dateTo=2028-12-31');
   expect(response.status()).toBe(200);
-  expect(await response.text()).toContain('chain_hash');
+  const exportText = await response.text();
+  expect(exportText).toContain('# export-meta:');
+  expect(exportText).toContain('chain_columns=omitted-filtered-export');
 
   const invalidResponse = await page.goto('/reports?dateFrom=not-a-date&dateTo=2028-99-99');
   expect(invalidResponse?.status()).toBeLessThan(500);

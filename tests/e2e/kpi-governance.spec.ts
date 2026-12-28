@@ -86,7 +86,7 @@ test('executive management can compute KPI snapshots and operate evidence-gated 
   const governanceForm = page.locator('form').filter({ has: page.locator('input[name="controlId"]') }).first();
   await governanceForm.locator('select[name="verificationStatus"]').selectOption('verified');
   await governanceForm.getByRole('button', { name: 'Save control' }).click();
-  await expect(page.getByText(/verification-evidence-required/)).toBeVisible();
+  await expect(page.getByText('Verified control status requires an evidence document.')).toBeVisible();
 
   const createWorkflow = page.locator('form').filter({ has: page.locator('select[name="workflowDefinitionId"]') }).first();
   await createWorkflow.locator('input[name="triggerDescription"]').fill(`playwright synthetic workflow ${Date.now()}`);
