@@ -1,16 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-28T11:06:02.065Z)
+# SWARM BOT early warnings — current (2026-12-28T11:11:02.072Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **47**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **47**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ci-doctor | idle | 21m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T10:44:54.000Z |
-| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T10:36:28.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T10:44:56.000Z |
+| warning | alva | idle | 24m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T10:46:46.000Z |
+| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T10:50:15.000Z |
+| warning | local-security-reviewer | idle | 24m | necessary-chord | — | 2026-12-28T10:46:51.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 4h 49m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 4h 54m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T10:45:35.000Z |
+| warning | security-reviewer | idle | 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T10:46:39.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-28T10:48:33.000Z |
+| warning | transport-primary | idle | 20m | diamond-brand | — | 2026-12-28T10:50:59.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T10:50:15.000Z |
 
 ## Freeze-window warnings
 - **critical** 8240893 landed on a frozen product surface after HARD FREEZE with no exemption channel: assemblies metric-card falsification repair (metric-plane census singular instance): card now shows true universe count with capped-table disclosure — reference shape per performance filtered-metric disclosure; falsification topologies census-complete ALL planes
