@@ -1,16 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-28T08:11:01.784Z)
+# SWARM BOT early warnings — current (2026-12-28T08:16:01.572Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **29**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **32**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T07:50:45.000Z |
+| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-28T07:55:02.000Z |
+| warning | cto | idle | 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T07:52:50.000Z |
+| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-28T07:54:02.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | oc-fleet | idle | 1h 54m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | oc-fleet | idle | 1h 59m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pat | idle | 23m | foremost-balance | V5 conformance review | 2026-12-28T07:52:44.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T07:42:51.000Z |
+| warning | security-reviewer | idle | 33m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T07:42:51.000Z |
 
 ## Freeze-window warnings
+- **critical** 1d9c137 landed on a frozen product surface after HARD FREEZE with no exemption channel: Close reversal conversion-escape: reverseSettlementAction enforcement errors convert to graceful surface (F2 byte-reproducer)
+- **critical** 6b5cc59 landed on a frozen product surface after HARD FREEZE with no exemption channel: Convert ancillary enforcement-error escapes: 10 catch boundaries wired to redirectOnEnforcementError (contractor plane to portal surface)
+- **critical** 43a052c landed on a frozen product surface after HARD FREEZE with no exemption channel: Export-plane integrity R1-R4: in-band boundedness disclosure, decorative chain-columns dead, honest cap copy
 - **critical** e08e4b7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Guard approvalRef uuid-shape before query (22P02 differential closure)
 - **critical** f284e72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Kill matrix_error raw interpolation: keyed literal producer + closed-map consumer rendering
 - **critical** 82bf367 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(performance): restore em-dash mojibake in oc-lp25 worker output
