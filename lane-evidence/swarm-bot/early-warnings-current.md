@@ -1,16 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-28T17:06:01.492Z)
+# SWARM BOT early warnings — current (2026-12-28T17:11:01.463Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **59**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **60**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 23m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
+| warning | cto | idle | 1h 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 10h 49m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 10h 54m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-28T16:48:14.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T16:42:51.000Z |
+| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-28T16:47:18.000Z |
 
 ## Freeze-window warnings
+- **critical** 0fbe939 landed on a frozen product surface after HARD FREEZE with no exemption channel: 0287 actor-class unclassified-provenance repair (certification-blocking, adjudication lane-evidence/cto/adjudication-0225-728)
 - **critical** 7ba582a landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** 1000748 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** c551940 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
