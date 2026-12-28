@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 61 (system estate scan)**: even the cheapest actor path pays 40-60x estate-wide; per-row probe cost is actor-path-dependent (~8µs system short-circuit vs ~150-200µs full chain) — refinement to role-invariance registered; shape coverage complete.
+
 **Artifact 60 (freight three-way)**: capture share genus-generalized 99.5-99.8%; freight total-cost 289x — ~7.9s of an 8s scan is enforcement overhead; residue stable 1.65-1.75x across genera.
 
 **Artifact 59 (three-way decomposition)**: THE closing number — repair captures 99.5% of all enforcement cost; residue 1.75x is inherent RLS floor; artifact 14 vs 53 discrepancy reconciled (total-cost vs capture ratios answer different questions, both true). Canon internally closed.
