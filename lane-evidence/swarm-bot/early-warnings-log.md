@@ -2998,3 +2998,9 @@
 ## 2026-12-28T00:36:01.618Z
 - WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-28T00:13:20.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-28T00:13:15.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T00:41:01.867Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-28T00:20:14.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-28T00:20:35.000Z; assignment: unknown
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
