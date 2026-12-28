@@ -22,7 +22,7 @@ export async function updateManagementDecisionAction(formData: FormData) {
     const row = existing.rows[0];
     if (!row) return { error: 'not-found' as const };
     const legalDecision = row.category.toLowerCase().includes('legal');
-    if ((status === 'resolved' || status === 'not_applicable') && legalDecision && !context.permissions.has('decisions.legal_resolve')) {
+    if ((status === 'resolved' || status === 'not_applicable') && legalDecision && !context.managementPermissions.has('decisions.legal_resolve')) {
       return { error: 'legal-resolution-requires-legal-approval-authority' as const };
     }
     if ((status === 'resolved' || status === 'not_applicable') && legalDecision && !/counsel|attorney|legal/i.test(resolutionText)) {

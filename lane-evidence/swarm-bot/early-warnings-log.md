@@ -3392,3 +3392,41 @@
 - WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-28T08:19:51.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T08:19:47.000Z; assignment: unknown
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-28T08:18:02.000Z; assignment: Security review/verdict relay
+
+## 2026-12-28T08:46:01.814Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-28T08:24:04.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-28T08:23:04.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-28T08:22:49.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-28T08:26:00.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-28T08:24:12.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-28T08:51:01.969Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-28T08:31:00.000Z; assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-28T08:26:11.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T08:56:01.703Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-28T08:34:59.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-28T08:34:27.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-28T08:33:35.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T08:34:01.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T08:35:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T09:01:01.668Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path

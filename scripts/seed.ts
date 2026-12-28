@@ -543,6 +543,38 @@ async function main() {
       }
       const contractId = contract.rows[0]!.id;
       await db.query(`update contract_instances set program_option_code='B_STANDARD' where id=$1 and organization_id=$2 and program_option_code is null`, [contractId, organizationId]);
+      // Generation-faithful frozen compensation snapshot: the charge-vs-snapshot fail-closed
+      // tripwire (settlements) refuses draft creation when the immutable transaction input lacks
+      // the percent the contractor signed. Synthetic estate must carry the same shape the real
+      // generation pipeline writes — seeded contracts without it are unverifiable by design.
+      const standardOption = await db.query<{ id: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number }>(`select id,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents from program_options where organization_id=$1 and config_version_id=$2 and code='B_STANDARD'`, [organizationId, configForContract.rows[0]!.id]);
+      const seedConfigRow = await db.query<{ version: string; config_hash: string | null }>(`select version,config_hash from business_config_versions where organization_id=$1 and id=$2`, [organizationId, configForContract.rows[0]!.id]);
+      if (standardOption.rows[0] && seedConfigRow.rows[0]) {
+        const inputExists = await db.query(`select id from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`, [organizationId, contractId]);
+        if (!inputExists.rows[0]) {
+          const seedPayload = {
+            syntheticOnly: true,
+            programCode: 'B_STANDARD',
+            businessConfigurationSnapshot: {
+              configVersionId: configForContract.rows[0]!.id,
+              configVersion: seedConfigRow.rows[0]!.version,
+              configHash: seedConfigRow.rows[0]!.config_hash ?? '',
+              programCode: 'B_STANDARD',
+              programLabel: 'Standard rental',
+              contractorPercent: Number(standardOption.rows[0]!.contractor_percent),
+              grossPoolPercent: Number(standardOption.rows[0]!.gross_pool_percent),
+              weeklyTrailerRentCents: Number(standardOption.rows[0]!.weekly_trailer_rent_cents ?? 0),
+              ordinaryTrailerTiresIncluded: false,
+              tractorTiresIncluded: false
+            }
+          };
+          await db.query(
+            `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents,created_by)
+             values($1,$2,$3,$4,$5,'synthetic-seed-v1',$6::jsonb,$7,5000000,0,65000,18,0,$8)`,
+            [organizationId, contractId, contractors[0], standardOption.rows[0]!.id, tractorOne.rows[0]!.id, JSON.stringify(seedPayload), crypto.createHash('sha256').update(JSON.stringify(seedPayload)).digest('hex'), ownerId]
+          );
+        }
+      }
       let schedule = await db.query<{ id: string }>(`select id from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and equipment_unit_id=$3`, [organizationId, contractId, tractorOne.rows[0]!.id]);
       if (!schedule.rows[0]) {
         schedule = await db.query<{ id: string }>(

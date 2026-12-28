@@ -124,6 +124,8 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'step-up-enrollment-missing': 'Multifactor enrollment is required before privileged verification.',
     'duplicate-freight': 'Freight transaction rejected: this external record/revision already exists for the contractor.',
     'duplicate-settlement': 'Settlement rejected: a statement or deduction source reference already exists.',
+    'compensation-snapshot-missing': 'Settlement refused: the signed contract\'s frozen compensation snapshot could not be found, so the compensation terms cannot be verified. No draft was created.',
+    'compensation-snapshot-divergence': 'Settlement refused: the current compensation configuration diverges from the percent frozen in the signed contract. Corrections require a contract amendment with fresh disclosure and consent — never in-place mutation. No draft was created.',
     'no-approved-freight': 'No approved unallocated freight transactions exist for that contractor, contract, and period.',
     'deduction-basis-required': 'Deduction rejected: documented contractual or legal basis is required.',
     'invalid-chargeback-protection-class': 'Chargeback-like debit rejected: the submitted protection classification is not recognized.',

@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 51 (freight in-session)**: true freight scan leverage 136x — pairs agree within 1% despite host load tripling mid-experiment, the interleave doctrine proven load-bearing; scan canon final: statements 76-108x, freight ~136x.
+
 **Artifact 50 (in-session scan validation)**: connection-floor discovery — fresh-connection ratios are compressed lower bounds; true in-session scan leverage 76-108x on settlement_statements; methodology doctrine complete at five rules.
 
 **Artifact 49 (scan interleave-validated)**: core leverage doctrine-compliant — 16x serial scan pairs (16.5/15.6), drift check 0.97 dead stable; drift anatomy sharpened (warm-up transient, not ongoing noise); leverage map now fully doctrine-compliant end to end.

@@ -108,6 +108,23 @@ export async function createSettlementDraftAction(formData: FormData) {
       );
       const program = contract.rows[0];
       if (!program) redirect('/settlements?error=contract-not-found');
+      // Charge-vs-snapshot fail-closed tripwire (CTO P1 adjudication: the frozen execution-time
+      // snapshot is the contractual truth; amendment-not-mutation). The compensation percent the
+      // settlement engine applies must equal the percent frozen into the immutable locked
+      // contract transaction input at generation time. Divergence means the live program_options
+      // row no longer represents what the contractor signed — refuse loudly rather than settle
+      // on unverifiable terms. Absence of the snapshot means the contract lineage cannot be
+      // verified at all — same refusal posture. Migration 0269 makes divergence unreachable
+      // going forward; this comparison remains as the application-plane witness.
+      const frozenSnapshot = await db.query<{ frozen_percent: string | null }>(
+        `select payload->'businessConfigurationSnapshot'->>'contractorPercent' as frozen_percent
+           from contract_transaction_inputs
+          where organization_id=$1 and contract_instance_id=$2`,
+        [context.organizationId, contractInstanceId]
+      );
+      const frozenPercent = frozenSnapshot.rows[0]?.frozen_percent;
+      if (frozenPercent == null || frozenPercent === '') redirect('/settlements?error=compensation-snapshot-missing');
+      if (Math.abs(Number(frozenPercent) - Number(program.contractor_percent)) > 1e-9) redirect('/settlements?error=compensation-snapshot-divergence');
       const freight = await db.query<{ id: string; linehaul_cents: string; accessorial_cents: string; delivery_documents_submitted_at: string }>(
         `select id,linehaul_cents::text,accessorial_cents::text,delivery_documents_submitted_at::text
            from freight_transactions

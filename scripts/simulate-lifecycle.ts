@@ -489,7 +489,7 @@ async function main() {
     const organization = await one<{ id: string; legal_name: string }>(db, `select id,legal_name from organizations order by created_at limit 1`, []);
     const organizationId = organization.id;
     await db.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
-    const config = await one<{ id: string; version: string }>(db, `select id,version from business_config_versions where organization_id=$1 order by created_at desc limit 1`, [organizationId]);
+    const config = await one<{ id: string; version: string; configHash: string | null }>(db, `select id,version,config_hash as "configHash" from business_config_versions where organization_id=$1 order by created_at desc limit 1`, [organizationId]);
     const truckProvider = await one<{ id: string }>(db, `select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC'`, [organizationId]);
     const equipmentEntity = await one<{ id: string }>(db, `select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC'`, [organizationId]);
 
@@ -593,7 +593,19 @@ async function main() {
           commencementDate: START,
           commencementEvidence: `Synthetic lifecycle execution package ${spec.index}; original lease commencement explicitly recorded for ownership KPI measurement`,
           programCode: spec.program,
-          syntheticOnly: true
+          syntheticOnly: true,
+          businessConfigurationSnapshot: {
+            configVersionId: config.id,
+            configVersion: config.version,
+            configHash: config.configHash ?? '',
+            programCode: spec.program,
+            programLabel: spec.program,
+            contractorPercent: programTerms[spec.program].contractorPercent,
+            grossPoolPercent: 100 - programTerms[spec.program].contractorPercent,
+            weeklyTrailerRentCents: programTerms[spec.program].trailerRentalCents,
+            ordinaryTrailerTiresIncluded: programTerms[spec.program].tireIncluded,
+            tractorTiresIncluded: false
+          }
         };
         await db.query(
           `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents,created_by)

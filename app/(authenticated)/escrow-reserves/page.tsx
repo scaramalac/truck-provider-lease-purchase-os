@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
+import { consumeEnforcementFlash } from '@/lib/actions/enforcement-errors';
 import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { calculateEscrowInterestAction, closeEscrowAccountAction, payEscrowInterestAction, processEscrowRefundAction, processMaintenanceDisbursementAction, reconcileEscrowAction, recordTreasuryRateAction, reverseEscrowTransactionAction } from '@/lib/actions/escrow';
@@ -15,6 +16,7 @@ function money(value: unknown) {
 export default async function EscrowPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('escrow.read');
+  const flashMessage = await consumeEnforcementFlash(typeof params.flash === 'string' ? params.flash : null, '/escrow-reserves', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -136,7 +138,7 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error && errorMessages[params.error] ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error]}</p> : null}{successMessage ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
+    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error && errorMessages[params.error] ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error]}</p> : null}{flashMessage ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{flashMessage}</p> : null}{successMessage ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
 
     <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
       <Card title="Escrow principal"><div className="text-2xl font-bold">{money(totals.principal)}</div><p className="text-xs text-muted">synthetic contractor liability</p></Card>
