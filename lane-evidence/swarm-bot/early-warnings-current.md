@@ -1,16 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-28T06:51:49.078Z)
+# SWARM BOT early warnings — current (2026-12-28T06:56:01.657Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **23**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **24**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 2h 13m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
+| critical | cto | dead | 2h 17m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T04:38:18.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| warning | oc-fleet | idle | 35m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | oc-fleet | idle | 39m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-28T06:28:40.000Z |
+| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T06:33:49.000Z |
 
 ## Freeze-window warnings
+- **critical** 5f2ac92 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** 7626967 landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(compliance): uuid-shape guards before verification queries — malformed ids render silent not 500 (security minor)
 - **critical** 5cd7f38 landed on a frozen product surface after HARD FREEZE with no exemption channel: Compliance plane: multi-vector error keyed-maps + governance/workflow/supplemental event-identity conversions
 - **critical** a27fd5e landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(prepare): restore em-dash mojibake in oc-lp20 worker output
