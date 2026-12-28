@@ -88,6 +88,15 @@ async function createIsolatedSettlementFixture(tag: string) {
       [organizationId, source.rows[0]!.id, contractorId]
     );
     const contractInstanceId = contract.rows[0]!.id;
+    // Clone the immutable locked transaction input with its frozen compensation snapshot —
+    // a cloned contract without it is unverifiable by construction (charge-vs-snapshot tripwire).
+    await db.query(
+      `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents,created_by)
+       select organization_id,$2,$3,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents,created_by
+         from contract_transaction_inputs
+        where organization_id=$1 and contract_instance_id=$4`,
+      [organizationId, contractInstanceId, contractorId, source.rows[0]!.id]
+    );
     await db.query(
       `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,weekly_payment_cents,term_weeks,purchase_option_cents,prepayment_penalty_cents,status,initial_payment_cents,deferred_payment_weeks,financing_charge_cents,residual_obligation_cents,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,actual_payoff_at,lien_released_at,title_transfer_status,synthetic,original_purchase_schedule_id,contract_outcome_type,outcome_recorded_at,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing)
        select organization_id,$2,equipment_unit_id,agreed_equipment_value_cents,weekly_payment_cents,term_weeks,purchase_option_cents,prepayment_penalty_cents,status,initial_payment_cents,deferred_payment_weeks,financing_charge_cents,residual_obligation_cents,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,actual_payoff_at,lien_released_at,title_transfer_status,synthetic,original_purchase_schedule_id,contract_outcome_type,outcome_recorded_at,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing
@@ -162,7 +171,7 @@ describe('settlement posting and reversal permission boundaries', () => {
       contractInstanceId: fixture.contractInstanceId,
       periodStart: fixture.periodStart,
       periodEnd: fixture.periodEnd
-    }))).rejects.toThrow('redirect:/settlements?draft=created');
+    }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
 
     const statement = await systemDb(async (db) => db.query<{ id: string; status: string }>(
       `select id,status from settlement_statements where organization_id=$1 and contract_instance_id=$2 and period_start=$3::date and period_end=$4::date order by created_at desc limit 1`,
@@ -177,7 +186,7 @@ describe('settlement posting and reversal permission boundaries', () => {
     expect(ancillaryLines.rows[0]!.count).toBe('0');
 
     useSession(actors.approver.token);
-    await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
+    await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
 
     useSession(actors.postDenied.token);
     const beforePostDenied = await settlementSnapshot(fixture.organizationId, settlementId);
@@ -186,7 +195,7 @@ describe('settlement posting and reversal permission boundaries', () => {
     expect(beforePostDenied).toMatchObject({ status: 'approved', journal_entry_id: null, posting_batches: '0', journal_entries: '0', reconciliation_records: '1', escrow_transactions: '0', financial_audit_events: '0' });
 
     useSession(actors.poster.token);
-    await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?posted=1');
+    await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?posted=[0-9a-f-]{36}/);
     const posted = await settlementSnapshot(fixture.organizationId, settlementId);
     expect(posted).toMatchObject({ status: 'posted', posting_batches: '1', journal_entries: '1', reconciliation_records: '2', linked_freight: '1', settled_freight: '1', financial_audit_events: '1' });
     expect(posted.journal_entry_id).toBeTruthy();
@@ -198,7 +207,7 @@ describe('settlement posting and reversal permission boundaries', () => {
     expect(beforeReverseDenied).toMatchObject({ status: 'posted', reversal_entries: '0' });
 
     useSession(actors.corrector.token);
-    await expect(reverseSettlementAction(form({ settlementId, reversalReason: 'permission boundary validation reversal' }))).rejects.toThrow('redirect:/settlements?reversed=1');
+    await expect(reverseSettlementAction(form({ settlementId, reversalReason: 'permission boundary validation reversal' }))).rejects.toThrow(/redirect:\/settlements\?reversed=[0-9a-f-]{36}/);
     const reversed = await settlementSnapshot(fixture.organizationId, settlementId);
     expect(reversed).toMatchObject({ status: 'corrected', posting_batches: '2', journal_entries: '2', reversal_entries: '1', financial_audit_events: '2' });
     useSession(null);

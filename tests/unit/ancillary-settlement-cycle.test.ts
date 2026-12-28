@@ -23,9 +23,9 @@ vi.mock('next/navigation', () => ({
 
 let actorUserId = '';
 
-async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
+async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string | RegExp) {
   actorUserId = userId;
-  await expect(action(formData)).rejects.toThrow(`redirect:${path}`);
+  await expect(action(formData)).rejects.toThrow(typeof path === 'string' ? `redirect:${path}` : path);
 }
 
 function settlementForm(input: Record<string, string>) {
@@ -153,15 +153,15 @@ describe('ancillary charge settlement ledger cycles', () => {
       periodStart,
       periodEnd
     };
-    await expectActionRedirect(createSettlementDraftAction, settlementForm(draftInput), preparer!, '/settlements?draft=created');
+    await expectActionRedirect(createSettlementDraftAction, settlementForm(draftInput), preparer!, /redirect:\/settlements\?draft=[0-9a-f-]{36}/);
 
     const firstStatement = await systemDb(async (db) => db.query<{ id: string; source_reference: string }>(
       `select id,source_reference from settlement_statements where organization_id=$1 and contractor_id=$2 and period_start=$3::date and period_end=$4::date order by created_at desc limit 1`,
       [organizationId, setup.contractorId, periodStart, periodEnd]
     ));
     const firstSettlementId = firstStatement.rows[0]!.id;
-    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: firstSettlementId }), approver!, '/settlements?approved=1');
-    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: firstSettlementId }), poster!, '/settlements?posted=1');
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: firstSettlementId }), approver!, /redirect:\/settlements\?approved=[0-9a-f-]{36}/);
+    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: firstSettlementId }), poster!, /redirect:\/settlements\?posted=[0-9a-f-]{36}/);
 
     const firstLinkage = await systemDb(async (db) => db.query<{ status: string; settlement_line_id: string; journal_entry_id: string; reversal_journal_entry_id: string | null; links: string }>(
       `select charge.status,charge.settlement_line_id::text,charge.journal_entry_id::text,charge.reversal_journal_entry_id::text,
@@ -222,15 +222,15 @@ describe('ancillary charge settlement ledger cycles', () => {
 
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic unapproved pass-through reversal validation' }), poster!, '/settlements?error=pass-through-lineage-required');
     const correctionInput = { chargeEventId: setup.passThroughChargeId, cycleNumber: '1', settlementStatementId: firstSettlementId };
-    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-prepare-first-${tag}` }), preparer!, '/settlements?correctionApproval=recorded');
-    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-review-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction reviewed' }), approver!, '/settlements?correctionApproval=recorded');
-    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-approve-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction approved' }), poster!, '/settlements?correctionApproval=recorded');
+    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-prepare-first-${tag}` }), preparer!, /redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
+    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-review-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction reviewed' }), approver!, /redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
+    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-approve-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction approved' }), poster!, /redirect:\/settlements\?correctionApproval=[0-9a-f-]{36}/);
     const approvedArtifact = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from ancillary_charge_correction_artifacts where organization_id=$1 and charge_event_id=$2 and artifact_type='pass_through_reopening' and cycle_number=1`,
       [organizationId, setup.passThroughChargeId]
     ));
     expect(approvedArtifact.rows[0]?.count).toBe('1');
-    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic exact reversal cycle validation' }), poster!, '/settlements?reversed=1');
+    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic exact reversal cycle validation' }), poster!, /redirect:\/settlements\?reversed=[0-9a-f-]{36}/);
 
     const reopened = await systemDb(async (db) => db.query<{ status: string; settlement_line_id: string; journal_entry_id: string; reversal_journal_entry_id: string; reversal_links: string }>(
       `select charge.status,charge.settlement_line_id::text,charge.journal_entry_id::text,charge.reversal_journal_entry_id::text,
@@ -259,7 +259,7 @@ describe('ancillary charge settlement ledger cycles', () => {
        values($1,$2,$3,'synthetic',$4,$5::date,500000,0,2100,100,$5::date,'approved_for_settlement',true)`,
       [organizationId, setup.contractorId, setup.contractInstanceId, `CYCLE-FREIGHT-${tag}`, addDays(periodStart, 3)]
     ));
-    await expectActionRedirect(createSettlementDraftAction, settlementForm(draftInput), preparer!, '/settlements?draft=created');
+    await expectActionRedirect(createSettlementDraftAction, settlementForm(draftInput), preparer!, /redirect:\/settlements\?draft=[0-9a-f-]{36}/);
 
     const secondStatement = await systemDb(async (db) => db.query<{ id: string; source_reference: string }>(
       `select id,source_reference from settlement_statements where organization_id=$1 and contractor_id=$2 and period_start=$3::date and period_end=$4::date order by created_at desc limit 1`,
@@ -276,8 +276,8 @@ describe('ancillary charge settlement ledger cycles', () => {
       { external_record_id: `CYCLE-INITIAL-FREIGHT-${tag}-0`, revision_identifier: 'revised' },
       { external_record_id: `CYCLE-INITIAL-FREIGHT-${tag}-1`, revision_identifier: 'original' }
     ]);
-    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: secondSettlementId }), approver!, '/settlements?approved=1');
-    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: secondSettlementId }), poster!, '/settlements?posted=1');
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: secondSettlementId }), approver!, /redirect:\/settlements\?approved=[0-9a-f-]{36}/);
+    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: secondSettlementId }), poster!, /redirect:\/settlements\?posted=[0-9a-f-]{36}/);
 
     await expect(systemDb(async (db) => db.query(
       `update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`,
@@ -326,7 +326,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       approvedBy: poster!,
       tag: `second-${tag}`
     }));
-    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: secondSettlementId, reversalReason: 'synthetic reissue reversal validation' }), poster!, '/settlements?reversed=1');
+    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: secondSettlementId, reversalReason: 'synthetic reissue reversal validation' }), poster!, /redirect:\/settlements\?reversed=[0-9a-f-]{36}/);
     const revisionState = await systemDb(async (db) => db.query<{ revision_identifier: string; status: string; settlement_statement_id: string | null }>(
       `select revision_identifier,status,settlement_statement_id::text from freight_transactions
         where organization_id=$1 and external_record_id=$2 order by revision_application_sequence`,
@@ -424,9 +424,9 @@ describe('ancillary charge settlement ledger cycles', () => {
     ), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/management-approved classification confirmation/);
 
     const confirmationInput = { chargeEventId: fixture.chargeId };
-    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-prepare-${tag}` }), preparer!, '/settlements?classificationConfirmation=recorded');
-    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptcc-review-${tag}`, correctionDecisionReason: 'legacy classification reviewed' }), approver!, '/settlements?classificationConfirmation=recorded');
-    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-approve-${tag}`, correctionDecisionReason: 'legacy classification confirmed' }), poster!, '/settlements?classificationConfirmation=recorded');
+    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-prepare-${tag}` }), preparer!, /redirect:\/settlements\?classificationConfirmation=[0-9a-f-]{36}/);
+    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptcc-review-${tag}`, correctionDecisionReason: 'legacy classification reviewed' }), approver!, /redirect:\/settlements\?classificationConfirmation=[0-9a-f-]{36}/);
+    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-approve-${tag}`, correctionDecisionReason: 'legacy classification confirmed' }), poster!, /redirect:\/settlements\?classificationConfirmation=[0-9a-f-]{36}/);
     await systemDb(async (db) => db.query(
       `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
        values($1,$2,1,'pass_through_reopening','government_pass_through',$3::jsonb,'synthetic confirmed legacy correction',$4,$5,true)`,

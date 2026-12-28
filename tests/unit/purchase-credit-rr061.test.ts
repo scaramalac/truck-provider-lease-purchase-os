@@ -353,7 +353,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       maintenanceReserveContributionCents: '5000',
       maintenanceReserveBasis: 'Synthetic maintenance reserve contribution authorization',
       finalSettlement: 'on'
-    }))).rejects.toThrow('redirect:/settlements?draft=created');
+    }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
     sessionState.token = null;
     const settlement = await systemDb(async (db) => db.query<{ id: string; net: string }>(`select id,net_settlement_cents::text net from settlement_statements where organization_id=$1 and contract_instance_id=$2 order by created_at desc limit 1`, [fixture.organizationId, fixture.contractInstanceId]));
     const settlementId = settlement.rows[0]!.id;
@@ -362,9 +362,9 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     expect(draftLines.rows).toContainEqual({ line_type: 'maintenance_reserve_contribution', amount_cents: '-5000' });
 
     sessionState.token = actors.approver.token;
-    await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
+    await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     sessionState.token = actors.poster.token;
-    await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?posted=1');
+    await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?posted=[0-9a-f-]{36}/);
     sessionState.token = null;
 
     const resolution = await systemDb(async (db) => db.query<{ id: string; amount: string; journal_entry_id: string; count: string }>(
@@ -460,7 +460,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     expect(resolutionJournalCountAfter.rows[0]!.count).toBe(resolutionJournalCountBefore.rows[0]!.count);
 
     sessionState.token = actors.corrector.token;
-    await expect(reverseSettlementAction(form({ settlementId, reversalReason: 'RR-061 final settlement correction validation' }))).rejects.toThrow('redirect:/settlements?reversed=1');
+    await expect(reverseSettlementAction(form({ settlementId, reversalReason: 'RR-061 final settlement correction validation' }))).rejects.toThrow(/redirect:\/settlements\?reversed=[0-9a-f-]{36}/);
     sessionState.token = null;
     const correction = await systemDb(async (db) => db.query<{ reversal_count: string; open: string; resolution_count: string }>(
       `select count(*) filter (where events.resolution_event_type='resolution_reversal')::text reversal_count,
@@ -488,7 +488,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       periodStart: fixture.periodStart,
       periodEnd: fixture.periodEnd,
       finalSettlement: 'on'
-    }))).rejects.toThrow('redirect:/settlements?draft=created');
+    }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
     sessionState.token = null;
     const result = await systemDb(async (db) => db.query<{ forfeiture_count: string; open: string; resolution_count: string }>(
       `select count(*) filter (where sl.line_type='purchase_credit_forfeiture')::text forfeiture_count,
@@ -517,7 +517,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       periodStart: fixture.periodStart,
       periodEnd: fixture.periodEnd,
       finalSettlement: 'on'
-    }))).rejects.toThrow('redirect:/settlements?draft=created');
+    }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
     sessionState.token = null;
     const result = await systemDb(async (db) => db.query<{ amount: string; count: string }>(
       `select sl.amount_cents::text amount,count(*) over()::text count
