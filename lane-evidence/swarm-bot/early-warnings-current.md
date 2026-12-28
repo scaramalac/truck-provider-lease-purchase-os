@@ -1,20 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-28T13:56:02.450Z)
+# SWARM BOT early warnings — current (2026-12-28T14:01:03.644Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **57**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **58**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 21m | round-scabiosa | — | 2026-12-28T13:34:47.000Z |
-| warning | cto | idle | 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
+| warning | cto | idle | 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T13:33:53.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 7h 39m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 7h 44m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-28T13:39:46.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T13:35:26.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T13:34:00.000Z |
-| warning | space | idle | 22m | vanilla-router | — | 2026-12-28T13:33:42.000Z |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T13:34:03.000Z |
 
 ## Freeze-window warnings
+- **critical** 8453068 landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-9: hidden-residual suites green locally — escrow-permission-boundary 2/2, settlement-permission-boundary 1/1 (genus-1 mirror + echoes), ancillary-charge-permission-boundary 1/1 (0284 exemption gate legitimately bites fixture: characterization-evidence document arranged, generation-faithful legitimate-exemption path; echo keys distinguished chargeCreated/chargeAuthorized/financial); gate-c-parameter-matrix 26/26 re-pinned after adjudicated drift (mirror-call body strengthening + pure line drift, call surface unchanged)
 - **critical** 4c74ba1 landed on a frozen product surface after HARD FREEZE with no exemption channel: SECURITY HIGH repair: export-meta newline injection — audit export filter descriptor now structure-escaped via JSON.stringify (was raw searchParams interpolation into hash-authenticated artifact bytes; injected lines positionally indistinguishable from audit rows, hash covering the forgery); verification atom pins the escaped composition and refuses raw-interpolation shape; legal-workflow route confirmed enumeration-validated (z.enum), general-ledger static
 - **critical** 46fe3df landed on a frozen product surface after HARD FREEZE with no exemption channel: strict-null guards in echo-conversion test helpers (noUncheckedIndexedAccess composition) — waves 5/7 carried unguarded split/match indexing; tsc zero-error verified on merged estate
 - **critical** 9856e4f landed on a frozen product surface after HARD FREEZE with no exemption channel: fixture-plane repair wave-8: final 4 censused suites green — inventory registrations completed, performance unknown-code fallback repaired, verified-render idiom pinned
