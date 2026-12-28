@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 62 (contractor detail view)**: noise-level leverage ~1.1x — rows-examined law exact; portal spectrum final at three points (detail ~1.1x / list ~1.2-1.5x / aggregation 73-90x); per-row cost anatomy tension registered openly.
+
 **Artifact 61 (system estate scan)**: even the cheapest actor path pays 40-60x estate-wide; per-row probe cost is actor-path-dependent (~8µs system short-circuit vs ~150-200µs full chain) — refinement to role-invariance registered; shape coverage complete.
 
 **Artifact 60 (freight three-way)**: capture share genus-generalized 99.5-99.8%; freight total-cost 289x — ~7.9s of an 8s scan is enforcement overhead; residue stable 1.65-1.75x across genera.
