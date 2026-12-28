@@ -5,6 +5,7 @@ import { beginSyntheticSigningAction, grantElectronicConsentAction } from '@/lib
 import { recordFinancingElectionAction } from '@/lib/actions/financing-elections';
 import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
 import { withDbContext } from '@/lib/db';
+import { isUuidString } from '@/lib/validation-guards';
 import { buttonClass, Card, DataTable, inputClass, MetricCard, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 
 function tone(status: string) {
@@ -13,6 +14,20 @@ function tone(status: string) {
   if (['declined', 'voided', 'expired', 'disputed'].includes(status)) return 'red' as const;
   return 'blue' as const;
 }
+
+const electionErrorMessages: Record<string, string> = {
+  'affirmation-text-required': 'Election not recorded (affirmation text required). Correct the entries and resubmit; nothing was saved.',
+  'affirmative-election-required': 'Election not recorded (affirmative election required). Correct the entries and resubmit; nothing was saved.',
+  'contract-not-found': 'Election not recorded (contract not found). Correct the entries and resubmit; nothing was saved.',
+  'contractor-context-required': 'Election not recorded (contractor context required). Correct the entries and resubmit; nothing was saved.',
+  'duplicate-election-key-conflict': 'Election not recorded (duplicate election key conflict). Correct the entries and resubmit; nothing was saved.',
+  'exactly-one-structure-required': 'Election not recorded (exactly one structure required). Correct the entries and resubmit; nothing was saved.',
+  'idempotency-key-invalid': 'Election not recorded (idempotency key invalid). Correct the entries and resubmit; nothing was saved.',
+  'in-house-must-name-equipment-group': 'Election not recorded (in house must name equipment group). Correct the entries and resubmit; nothing was saved.',
+  'independent-cannot-name-equipment-group': 'Election not recorded (independent cannot name equipment group). Correct the entries and resubmit; nothing was saved.',
+  'provider-identity-required': 'Election not recorded (provider identity required). Correct the entries and resubmit; nothing was saved.',
+  'superseded-artifact-not-found': 'Election not recorded (superseded artifact not found). Correct the entries and resubmit; nothing was saved.'
+};
 
 function stageSort(stageCode: string) {
   const order = ['application_screening', 'program_selection', 'equipment_assignment', 'precontract_disclosures', 'binding_agreements', 'optional_services', 'insurance_authority', 'equipment_delivery', 'activation_ongoing', 'incident_default', 'payoff_transfer', 'termination_closeout'];
@@ -25,6 +40,7 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
   const intentInvalid = params.signing_error === 'signature-intent-required';
   const inputInvalid = params.signing_error === 'signing-input-invalid';
   const errorAssociation = signingErrorMessage ? 'signing-error-feedback' : undefined;
+  const electionErrorMessage = params.election_error && Object.prototype.hasOwnProperty.call(electionErrorMessages, params.election_error) ? electionErrorMessages[params.election_error] : null;
   const context = await requireContractorContext('legal.workflow.read_self');
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     const workflows = await db.query<{ id: string; status: string; current_stage: string; blocking_reason: string; transaction_facts: Record<string, unknown>; updated_at: string }>(
@@ -84,7 +100,16 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
       `select id,structure,affirmed_at::text,provider_legal_name from contractor_financing_election_artifacts where organization_id=$1 and contract_instance_id=$2 order by created_at desc limit 1`,
       [context.organizationId, contractInstanceId]
     )).rows[0] ?? null : null;
-    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]!, consent: consent.rows[0] ?? null, packages: packages.rows, contractInstanceId, election };
+    const recordedElection = params.election && isUuidString(params.election) && contractInstanceId
+      ? (await db.query<{ id: string; structure: string; affirmed_at: string }>(
+          `select id,structure,affirmed_at::text
+             from contractor_financing_election_artifacts
+            where organization_id=$1 and id=$2 and contract_instance_id=$3 and contractor_id=$4
+            limit 1`,
+          [context.organizationId, params.election, contractInstanceId, context.contractorId]
+        )).rows[0] ?? null
+      : null;
+    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]!, consent: consent.rows[0] ?? null, packages: packages.rows, contractInstanceId, election, recordedElection };
   });
 
   const required = Number(data.counts?.required ?? 0);
@@ -112,9 +137,9 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
         </section>
 
         {data.contractInstanceId ? <Card title="Financing election" subtitle="TP-LP-040 requires your affirmative election of exactly one financing structure. Nothing is pre-selected; corrections before signing supersede the prior election and keep the full lineage.">
-          {data.election ? <p className="mb-3 text-sm">Current election: <strong>{data.election.structure.replaceAll('_', ' ')}</strong>{data.election.provider_legal_name ? ` — ${data.election.provider_legal_name}` : ''} affirmed {data.election.affirmed_at.slice(0, 10)}. Submitting again supersedes this election with a correction.</p> : <p className="mb-3 text-sm text-muted">No financing election recorded yet. Generation of your contract package is blocked until exactly one affirmative election exists.</p>}
-          {params.election_error ? <p className="mb-3 rounded-xl border border-danger/30 bg-danger/10 p-2 text-sm" role="alert">Election not recorded ({params.election_error.replaceAll('-', ' ')}). Correct the entries and resubmit; nothing was saved.</p> : null}
-          {params.election === 'recorded' ? <p className="mb-3 rounded-xl border border-green-500/30 bg-green-500/10 p-2 text-sm">Your financing election was recorded with actor, session, timestamp and canonical hash evidence.</p> : null}
+          {data.election ? <p className="mb-3 text-sm">Current election: <strong>{data.election.structure.replaceAll('_', ' ')}</strong>{data.election.provider_legal_name ? ` - ${data.election.provider_legal_name}` : ''} affirmed {data.election.affirmed_at.slice(0, 10)}. Submitting again supersedes this election with a correction.</p> : <p className="mb-3 text-sm text-muted">No financing election recorded yet. Generation of your contract package is blocked until exactly one affirmative election exists.</p>}
+          {electionErrorMessage ? <p className="mb-3 rounded-xl border border-danger/30 bg-danger/10 p-2 text-sm" role="alert">{electionErrorMessage}</p> : null}
+          {data.recordedElection ? <p className="mb-3 rounded-xl border border-green-500/30 bg-green-500/10 p-2 text-sm">Your financing election ({data.recordedElection.structure.replaceAll('_', ' ')}, affirmed {data.recordedElection.affirmed_at.slice(0, 10)}, record {data.recordedElection.id.slice(0, 8)}) was recorded with actor, session, timestamp and canonical hash evidence.</p> : null}
           <form action={recordFinancingElectionAction} className="grid gap-3">
             <input type="hidden" name="contractInstanceId" value={data.contractInstanceId} />
             {data.election ? <input type="hidden" name="supersedesId" value={data.election.id} /> : null}
