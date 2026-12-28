@@ -4050,3 +4050,11 @@
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T16:05:16.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T16:31:02.502Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-28T16:09:37.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-28T16:08:30.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-28T16:08:39.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-28T16:07:55.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path

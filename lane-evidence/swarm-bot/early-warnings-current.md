@@ -1,15 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-28T16:26:02.410Z)
+# SWARM BOT early warnings — current (2026-12-28T16:31:02.502Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **58**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **58**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-28T16:05:31.000Z |
-| warning | cto | idle | 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
+| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T16:09:37.000Z |
+| warning | angel | idle | 22m | mildly-darkness | CI-truth corroboration | 2026-12-28T16:08:30.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T16:08:39.000Z |
+| warning | cto | idle | 48m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T15:42:43.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 10h 9m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 10h 14m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T16:05:16.000Z |
+| warning | pr-shepherd | idle | 23m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T16:07:55.000Z |
 
 ## Freeze-window warnings
 - **critical** 03f52fe landed on a frozen product surface after HARD FREEZE with no exemption channel: export-plane third-altitude conversion: getApiManagementContext positive-provenance admission helper — both audit and ancillary export routes converted from raw-session union-permission altitude to canonical management-provenance altitude (positive nine-role enumeration + managementPermissions, never union); closes the enforcement-altitude inversion where the evidence-of-evidence plane was more weakly gated than the plane it authenticates
