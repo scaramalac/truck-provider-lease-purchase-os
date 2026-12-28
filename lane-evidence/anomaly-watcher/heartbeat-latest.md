@@ -792,3 +792,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Force-push CLEAN both branches; main forward ef49de26→57ed530c verified legitimate. Zero true collisions. Burst 115/12h — first decline off the 123 peak; implementation-era throughput possibly cresting.
 - Authority question ~1h old, no response — still within normal adjudication latency windows observed fleet-wide.
 - Scanner escalation ~37h. Cert FINAL computed ~134h.
+
+
+## Witness cycle 2026-12-29 ~09:05Z — attribution-plane adjudication texture (shallow era, scan-outage day 2)
+
+- New CTO adjudication draft in canon: 0225:728 actor-class derivation defect — attribution-plane provenance, certification-blocking per compliance C3, byte-verified mechanism (contractor-class derivation in auth_session_access_context). Adjudication throughput continues on the enforcement/attribution surfaces; not yet a response to the scanner authority question.
+- Force-push CLEAN both branches; main static 57ed530c; zero true collisions; burst 119/12h.
+- Scanner escalation ~37.5h. Authority question ~1.5h. Cert FINAL computed ~134.5h.
