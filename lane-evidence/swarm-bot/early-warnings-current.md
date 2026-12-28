@@ -1,20 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-28T08:46:01.814Z)
+# SWARM BOT early warnings — current (2026-12-28T08:51:01.969Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **43**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **47**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T08:24:04.000Z |
-| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T08:19:51.000Z |
-| warning | dana | idle | 22m | silk-field | — | 2026-12-28T08:23:04.000Z |
-| warning | data-analyst | idle | 23m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T08:22:49.000Z |
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-28T08:26:00.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T08:24:12.000Z |
+| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-28T08:31:00.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 2h 29m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 2h 34m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| info | product-engineer | idle | 24m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-28T08:26:11.000Z |
 
 ## Freeze-window warnings
+- **critical** cabe60c landed on a frozen product surface after HARD FREEZE with no exemption channel: lp32 partial: ancillary election record/cancel + consent-evidence event-identity conversion — cancel is state-discriminating, absorb paths disclose the genuine existing object
+- **critical** 5a80e7f landed on a frozen product surface after HARD FREEZE with no exemption channel: lp32 partial: ancillary charge create/authorize event-identity conversion — money-plane affirmations verify org-scoped object existence and authorization state
+- **critical** 4736cc4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Synthetic estate generation-fidelity repair: seed and lifecycle-simulation contract transaction inputs now carry the frozen businessConfigurationSnapshot compensation terms the charge-vs-snapshot tripwire verifies — estate shape matches the real generation pipeline
+- **critical** f99d193 landed on a frozen product surface after HARD FREEZE with no exemption channel: Charge-vs-snapshot fail-closed: settlement draft creation refuses when the frozen contract compensation snapshot is missing or diverges from the live program percent — amendment-not-mutation enforced at the money plane
 - **critical** 2b6e184 landed on a frozen product surface after HARD FREEZE with no exemption channel: Flash consumer wave-2: escrow-reserves, ancillary-revenue, legal-workflows, portal/agreements verify and render server-minted enforcement flashes — silent-swallow scissors state closed on all wave-1 producer surfaces
 - **critical** 00e95f0 landed on a frozen product surface after HARD FREEZE with no exemption channel: AUTH-C3 type repair: assertCanAssignRole context annotation narrowed to managementPermissions provenance set
 - **critical** 6aa8d86 landed on a frozen product surface after HARD FREEZE with no exemption channel: AUTH-C3 repair: management-surface admission and action-level authorization evaluate management-provenance permissions only — contractor-role grants no longer transmute into org-wide management authority for dual-role users
