@@ -1,15 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-28T11:21:02.142Z)
+# SWARM BOT early warnings — current (2026-12-28T11:26:01.961Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **47**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **47**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-28T10:59:38.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 5h 4m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 5h 9m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | pr-shepherd | idle | 21m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T10:59:51.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-28T10:59:50.000Z |
 
 ## Freeze-window warnings
 - **critical** 8240893 landed on a frozen product surface after HARD FREEZE with no exemption channel: assemblies metric-card falsification repair (metric-plane census singular instance): card now shows true universe count with capped-table disclosure — reference shape per performance filtered-metric disclosure; falsification topologies census-complete ALL planes
