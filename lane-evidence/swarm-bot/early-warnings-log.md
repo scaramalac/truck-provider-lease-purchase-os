@@ -3338,3 +3338,14 @@
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T07:40:59.000Z; assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T08:06:01.558Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-28T07:43:47.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-28T07:45:17.000Z; assignment: unknown
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-28T07:44:36.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-28T07:44:31.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-28T07:45:54.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-28T07:42:45.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-28T07:44:02.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-28T07:42:51.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
