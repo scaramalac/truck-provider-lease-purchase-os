@@ -87,6 +87,25 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await expect(page.getByText('Optional supplemental insurance control status')).toBeVisible();
   await expect(page.getByText('Effective-dated Illinois/Indiana location records')).toBeVisible();
   await expect(page.getByText('Indiana relocation activation checklist')).toBeVisible();
+  // wave-completion cascade segment split: the supplemental-control write acts
+  // (IFTA event recording, insurance modeling cancellation) gate governance.manage =
+  // compliance+executive_management post-0279 — owner deliberately excluded from
+  // governance-register administration. the read-plane assertions above remain owner
+  // measurements; the write segment hands off to a compliance officer.
+  const shellComplianceWriteEmail = `shell-compliance-write-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Shell Compliance Writer',password_hash,'active',true from users where email=$2 returning id`,
+      [shellComplianceWriteEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
+  await page.context().clearCookies();
+  await signInManagementUser(page, shellComplianceWriteEmail, /\/contractors/);
+  await page.goto('/compliance');
   const iftaEventForm = page.locator('form:has(select[name="iftaEnrollmentId"])');
   await iftaEventForm.locator('select[name="eventType"]').selectOption('additional_permit');
   await iftaEventForm.locator('input[name="eventSubtype"]').fill(`pw-permit-${Date.now()}`);
@@ -101,6 +120,10 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await insuranceCancelForm.getByRole('button', { name: 'Record modeling cancellation' }).click();
   await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
   await expect(page.getByText('All relocation checklist tasks are already documented not_applicable; no checklist update is available.')).toBeVisible();
+  // plane boundary: the write segment ends here — owner resumes for the remaining
+  // shell walkthrough (read-plane href sweep + integrations enforcement honesty).
+  await page.context().clearCookies();
+  await signInOwner(page);
 
   // post-adjudication-B3 enforcement honesty: integrations.manage is EX-only — the
   // Integrations nav label is genuinely absent from the owner shell. measured positively.
