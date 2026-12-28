@@ -51,6 +51,60 @@ export function hash64(value: string) {
 // requires. Records are append-only evidence rows in the disposable verify database.
 // P1-SEC-1 cascade: invoke ONLY with a migration-owner fixture client — runtime lanes
 // hold no evidence-insert authority post-repair.
+// Compensation-snapshot fixture mirror (fixture-plane tripwire repair, 2026-12-28): the
+// charge-vs-snapshot fail-closed control (CS-1) refuses settlement creation when the contract's
+// frozen compensation snapshot is absent — correct production enforcement. Fixtures that clone a
+// seed contract instance must mirror the source contract's transaction-inputs row onto the clone,
+// because the frozen snapshot is part of the contract's truth exactly as generated. This mirrors
+// what genuine contract generation persists; it never weakens or bypasses the control.
+export async function mirrorContractTransactionInputs(db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, sourceContractInstanceId: string, targetContractInstanceId: string, targetContractorId: string) {
+  await db.query(
+    `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,trailer_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,startup_deferral_weeks,residual_amount_cents,locked_at,created_by)
+     select organization_id,$3,$4,program_option_id,tractor_equipment_unit_id,trailer_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,startup_deferral_weeks,residual_amount_cents,locked_at,created_by
+       from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`,
+    [organizationId, sourceContractInstanceId, targetContractInstanceId, targetContractorId]
+  );
+}
+
+// Seed-shaped variant for fixtures that construct a contract instance from scratch rather
+// than cloning one: mirrors the seed estate's generation-faithful transaction-inputs row
+// (program B_STANDARD snapshot) onto the new contract. Same doctrine as
+// mirrorContractTransactionInputs — arrangement mirrors what genuine generation persists.
+export async function mirrorSeedContractTransactionInputs(db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, targetContractInstanceId: string, targetContractorId: string) {
+  await db.query(
+    `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,trailer_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,startup_deferral_weeks,residual_amount_cents,locked_at,created_by)
+     select organization_id,$2,$3,program_option_id,tractor_equipment_unit_id,trailer_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,startup_deferral_weeks,residual_amount_cents,locked_at,created_by
+       from contract_transaction_inputs where organization_id=$1 order by created_at limit 1`,
+    [organizationId, targetContractInstanceId, targetContractorId]
+  );
+}
+
+// Flash-transport expectation helper (fixture-plane genus-3 repair, 2026-12-28): enforcement
+// refusals now surface as redirect:<path>?flash=<uuid> carrying a server-minted enforcement_flashes
+// row — the keyed-literal and raw-message param shapes are dead by design. The strong expectation
+// verifies BOTH the transport shape AND the control message content server-side, so the test still
+// discriminates which enforcement fired. Never weaken to a bare flash-shape match: the message
+// content is the substance of the refusal.
+export async function expectEnforcementFlashRedirect(
+  action: () => Promise<void>,
+  basePath: string,
+  messageFragment: string,
+  db: { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }
+) {
+  let message = '';
+  try {
+    await action();
+  } catch (error) {
+    message = error instanceof Error ? error.message : String(error);
+  }
+  const flashMatch = message.match(new RegExp(`redirect:${basePath.replace(/[?/]/g, (c) => '\\' + c)}\\?flash=([0-9a-f-]{36})`));
+  if (!flashMatch) throw new Error(`expected enforcement flash redirect on ${basePath} carrying '${messageFragment}', got: ${message || 'no error (action fulfilled)'}`);
+  const rows = await db.query(`select control_message from enforcement_flashes where id=$1`, [flashMatch[1]]);
+  const controlMessage = String((rows.rows[0] ?? {}).control_message ?? '');
+  if (!controlMessage.includes(messageFragment)) throw new Error(`enforcement flash ${flashMatch[1]} message '${controlMessage}' does not carry expected fragment '${messageFragment}'`);
+  return flashMatch[1];
+}
+
 export async function recordStepUpFixture(db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, userId: string, actionClasses: string[]) {
   for (const actionClass of actionClasses) {
     await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, userId, actionClass, 'totp']);
