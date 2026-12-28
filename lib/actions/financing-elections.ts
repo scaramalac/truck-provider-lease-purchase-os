@@ -95,6 +95,16 @@ export async function recordFinancingElectionAction(formData: FormData) {
         actorType: 'contractor'
       });
       if (evidence.status === 'conflict') redirect('/portal/agreements?election_error=duplicate-election-key-conflict');
+      if (evidence.status === 'duplicate') {
+        const existing = await db.query<{ id: string }>(
+          `select id from contractor_financing_election_artifacts where organization_id=$1 and contract_instance_id=$2 and contractor_id=$3 and evidence_reference=$4 order by created_at desc limit 1`,
+          [context.organizationId, contractInstanceId, context.contractorId, idempotencyKey]
+        );
+        if (existing.rows[0]) {
+          savedId = existing.rows[0].id;
+          return;
+        }
+      }
       const saved = await persistFinancingElection(db, {
         organizationId: context.organizationId,
         content,
@@ -113,7 +123,7 @@ export async function recordFinancingElectionAction(formData: FormData) {
     throw error;
   }
   revalidatePath('/portal/agreements');
-  redirect(`/portal/agreements?election=recorded&artifact=${savedId}`);
+  redirect(`/portal/agreements?election=${encodeURIComponent(savedId ?? '')}`);
 }
 
 export async function authorMatrixArtifactAction(formData: FormData) {
