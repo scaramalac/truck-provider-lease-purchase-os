@@ -3384,3 +3384,11 @@
 
 ## 2026-12-28T08:36:02.558Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T08:41:02.029Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-28T08:17:41.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-28T08:20:40.000Z; assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-28T08:20:55.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-28T08:19:51.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T08:19:47.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-28T08:18:02.000Z; assignment: Security review/verdict relay
