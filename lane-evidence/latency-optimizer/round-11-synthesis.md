@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 65 (plan-byte hot paths)**: settlement input shape byte-cited in both textures — baseline Filter carries per-row probe chain, hoisted shows four one-time InitPlans + parameter comparisons; mechanism verifiable from bytes alone; window-leverage dependency byte-explained.
+
 **Artifact 64 (period aggregation)**: rows-examined law validated PREDICTIVELY — settlement input-loading shape at 6-10x, exactly interpolated; leverage spectrum complete at five points; canon is now a predictive model.
 
 **Artifact 63 (contractor scan anatomy)**: contractor-path scan 78-84x; per-row anatomy uniform at ~20µs/row across non-system paths/tables, system ~8.7µs — R11-L132 tension RESOLVED; prior 150-200µs narrative figure corrected (ratios unaffected).
