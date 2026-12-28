@@ -720,3 +720,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Full arc now complete end-to-end: adversarial discovery (arsen) → proportionate adjudication (CTO) → application-plane repair within the hour → data-plane structural control following as registered. Both layers byte-verified by this lane.
 - Force-push CLEAN both branches; main static e832ff34; zero true collisions; burst 115/12h — new era peak.
 - Scanner escalation ~32.5h unrepaired. Cert FINAL computed ~129.5h.
+
+
+## Witness cycle 2026-12-29 ~04:35Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main static e832ff34; zero true migration collisions; migration sequence advancing healthily at tip (0284/0285 — collision-free continuation post-renumber discipline).
+- Merge burst 116/12h — still climbing, new era peak. Merge-shape stress correlation watch continues; shallow merge-parent structure remains train-consistent in spot checks.
+- Scanner escalation ~33h unrepaired. Cert FINAL computed ~130h.
