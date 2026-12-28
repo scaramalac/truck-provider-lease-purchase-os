@@ -207,7 +207,9 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
-**Artifact 40 (write concurrency)**: write-path scaling curve — saturates at ~3.6x/~460-490 rows/s beyond 4 lanes on 8 cores; caps but does not invalidate the artifact-23 compound projection; no collapse regime on writes.
+**Artifact 41 (CORRECTION)**: artifact 40 retracted — harness validity failure (permission-denied writers, swallowed errors) measured process-spawn noise. Corrected curve: 5.0x scaling at 8 writers, no knee yet; harness doctrine hardened (effect verification mandatory).
+
+**Artifact 40 (write concurrency)**: RETRACTED — see artifact 41. Numbers invalid (harness artifact), retained in history per correct-forward doctrine.
 
 **Artifact 39 (concurrency sweep)**: saturation curves fitted — baseline ceiling ~2 q/s vs hoisted ~25 q/s flat plateau (12.7x), oversubscription degrades baseline but not hoisted; floor species quantitatively isolated.
 
