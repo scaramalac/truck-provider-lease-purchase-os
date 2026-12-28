@@ -5,9 +5,8 @@ import { createDraftContractAction } from '@/lib/actions/contracts';
 import { Card, DataTable, Pill, inputClass, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
 import { FileArchive, FileSignature, ShieldAlert } from 'lucide-react';
 
-export default async function LeaseAgreementsPage({ searchParams }: { searchParams: Promise<{ created?: string; assembled?: string; documents?: string; error?: string }> }) {
+export default async function LeaseAgreementsPage() {
   const context = await requireManagementContext('contracts.read');
-  const params = await searchParams;
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const optionsResult = await db.query(`select po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,po.ordinary_trailer_tires_included,po.tractor_tires_included from program_options po where po.config_version_id=(select id from business_config_versions where organization_id=$1 order by created_at desc limit 1) order by po.code`, [context.organizationId]);
     const contractorsResult = await db.query(`select id,legal_name,status from contractors where synthetic=true order by legal_name`);
@@ -37,9 +36,6 @@ export default async function LeaseAgreementsPage({ searchParams }: { searchPara
       description="Guided synthetic drafting and package assembly for workflow validation. Generated packages are populated transaction-specific synthetic drafts, never executable production agreements."
       actions={<Link className={secondaryButtonClass} href="/legal-documents">Open legal library</Link>}
     />
-    {params.created ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic draft contract instance created.</div> : null}
-    {params.assembled ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic transaction-specific contract package assembled into immutable private storage{params.documents ? ` with ${params.documents} applicable populated documents` : ''}.</div> : null}
-    {params.error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Contract workflow input was invalid or unauthorized.</div> : null}
     <div className="grid gap-4 sm:grid-cols-3">
       <MetricCard label="Execution blockers" value={data.blockers.rows[0]?.count ?? '0'} detail="unresolved decision-register items" tone="red" icon={<ShieldAlert className="h-5 w-5" />} />
       <MetricCard label="Contract instances" value={data.contracts.rows.length} detail="synthetic drafts and lifecycle records" tone="violet" icon={<FileSignature className="h-5 w-5" />} />
