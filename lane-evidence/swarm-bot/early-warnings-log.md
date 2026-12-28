@@ -3470,3 +3470,10 @@
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-28T09:14:50.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-28T09:15:06.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T09:41:01.800Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-28T09:20:53.000Z; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat

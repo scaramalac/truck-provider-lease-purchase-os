@@ -1,18 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-28T09:36:01.782Z)
+# SWARM BOT early warnings — current (2026-12-28T09:41:01.800Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **42**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **43**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T09:04:52.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 3h 19m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 3h 24m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-28T09:20:53.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-28T09:15:38.000Z |
-| warning | space | idle | 21m | vanilla-router | — | 2026-12-28T09:14:50.000Z |
-| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T09:15:06.000Z |
 
 ## Freeze-window warnings
+- **critical** 0cf0541 landed on a frozen product surface after HARD FREEZE with no exemption channel: vestigial-election copy repair per atlas adjudication: portal disclosure now states activation is never automatic — requires the independent verification chain with operative election recorded citing verified intent; charges impossible before chain completion
 - **critical** a019013 landed on a frozen product surface after HARD FREEZE with no exemption channel: transport-primary: repair enforcement_flashes migration chain blocking incompleteness + escalation
 - **critical** 4e6225f landed on a frozen product surface after HARD FREEZE with no exemption channel: LP16 refinement: correction idempotency-conflict throws converted to keyed refusal redirects — rollback-then-redirect propagates through withDbContext rethrow; absorb-disclosure already correct at primitive (duplicate returns existing object id); three banner keys added
 - **critical** db53027 landed on a frozen product surface after HARD FREEZE with no exemption channel: D1 adjudication: flash-insert failure degrades to keyed fault-independent literal, never bare redirect — silence is not success; enforcement-notice-unavailable key rendered on all six flash-consuming surfaces; key asserts nothing about success/state so fabrication launders nothing
