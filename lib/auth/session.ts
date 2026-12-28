@@ -134,8 +134,26 @@ export async function getUserContext(userId: string, selectedOrganizationId?: st
   };
 }
 
+// Positive enumeration of management-class role codes, mirroring the canonical
+// data-plane enumeration (migration 0261/0286 step-up ceremony provenance predicate).
+// Positive shape is deliberate: phantom, typo'd or future role codes fail CLOSED
+// (no management admission, no management landing) instead of inheriting authority
+// from what the role is not. A future legitimate management role must be added here
+// and in the data-plane enumeration in the same change.
+export const MANAGEMENT_ROLE_CODES: ReadonlySet<string> = new Set([
+  'executive_management',
+  'company_owner',
+  'financial_controller',
+  'accounting',
+  'compliance',
+  'dispatcher',
+  'equipment_management',
+  'independent_auditor',
+  'legal_counsel'
+]);
+
 export function landingPathForAccess(roles: string[], permissions: Set<string>) {
-  const managementRole = roles.some((role) => role !== 'contractor');
+  const managementRole = roles.some((role) => MANAGEMENT_ROLE_CODES.has(role));
   if (!managementRole && roles.includes('contractor')) return '/portal';
   const candidates: [string, string][] = [
     ['dashboard.executive.read', '/dashboard'],
