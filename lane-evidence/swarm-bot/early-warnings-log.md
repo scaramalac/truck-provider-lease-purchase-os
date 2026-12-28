@@ -3546,3 +3546,10 @@
 ## 2026-12-28T10:31:04.135Z
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-28T10:08:50.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T10:36:01.810Z
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-28T10:15:39.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-28T10:14:05.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-28T10:15:02.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-28T10:13:35.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
