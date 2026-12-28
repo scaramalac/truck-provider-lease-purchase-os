@@ -3898,3 +3898,13 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-28T14:15:21.000Z; assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-28T14:14:46.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T14:41:02.295Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-28T14:18:31.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
