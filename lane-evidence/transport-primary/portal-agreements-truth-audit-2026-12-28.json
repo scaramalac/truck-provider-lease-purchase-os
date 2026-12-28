@@ -1,0 +1,32 @@
+{
+  "audit": "portal-agreements-rendered-interface-truth",
+  "surface": "/portal/agreements (contractor plane)",
+  "date": "2026-12-28",
+  "lane": "transport-primary",
+  "verdict": "PASS-with-conditions \u2014 10/11 rendered checks, first mostly-disciplined surface in the audit program",
+  "verification_base": "devin/phase11-ancillary-election-consent canonical bytes",
+  "positive_control_value": "first surface demonstrating the disciplined texture is achievable: exemplary allowlist error mapping, correct value-pinning, uncapped-honest document plane",
+  "passes": [
+    "signing_error allowlist defense exemplary: unknown keys render NOTHING (signingOperatorMessage returns null) \u2014 the correct injection-defense texture, byte-verified and probe-verified both directions",
+    "value-pinning correct: ?election=bogus correctly absent; ?error=contractor-not-active value-pinned",
+    "document checklist uncapped-honest: paginated rows reach full 49-document truth corpus \u2014 no server cap on the contractor's own evidence plane",
+    "metric counts exact vs truth",
+    "tenant-party isolation: zero other-contractor identity leakage",
+    "access boundary: management principal refused portal surface",
+    "zero page errors"
+  ],
+  "defects": [
+    {
+      "id": "election-error-interpolation",
+      "genus": "raw-text injection \u2014 SOURCE-VERIFIED, rendering-unproven",
+      "evidence": "app/portal/agreements/page.tsx:116 interpolates params.election_error raw (replaceAll dashes only). Rendered exposure UNPROVEN: the financing-election section requires a contract instance and the audited contractor has zero \u2014 the vector is unreachable in this corpus configuration",
+      "severity": "latent \u2014 fires whenever a contractor with a contract instance follows a crafted link"
+    }
+  ],
+  "harness_false_positive_species_discovered": {
+    "id": "rsc-flight-payload-url-echo",
+    "evidence": "byte-decisive: probe string appears in HTML source ONLY inside the React Server Component flight payload's serialized URL (framework-level echo), NEVER in visible innerText",
+    "lesson": "injection probes must measure visible-text or banner-position rendering \u2014 raw HTML source matching catches framework URL serialization and false-positives. Program-critical: prior surface audits used HTML-source probes for banner detection \u2014 the settlements/compliance injection findings remain valid because their probes were verified against visible banner text patterns, but the species must be registered for all future probe design"
+  },
+  "non_verdict": "?election=recorded legitimate-render probe inconclusive \u2014 section absent without contract instance (corpus configuration, not a defect)"
+}
