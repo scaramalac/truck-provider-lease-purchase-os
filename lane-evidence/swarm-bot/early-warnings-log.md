@@ -3484,3 +3484,10 @@
 - WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-28T09:24:24.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-28T09:24:08.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T09:51:01.832Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-28T09:30:08.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
