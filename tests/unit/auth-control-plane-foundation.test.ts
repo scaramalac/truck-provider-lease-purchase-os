@@ -775,3 +775,123 @@ describe("migration 0225 auth control-plane foundation", () => {
   }, 60_000);
 
 });
+
+describe("migration 0287 actor-class unclassified-provenance", () => {
+  async function createClassifiedFixture(options: {
+    roles: string[];
+    contractorMapping: boolean;
+  }): Promise<Fixture> {
+    const unique = suffix();
+    const email = `synthetic.auth.cls.${unique}@example.invalid`;
+    return migrationFixtureDb(async (db) => {
+      const organization = await db.query<{ id: string }>(
+        `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
+        [`Synthetic Auth Cls Org ${unique}`],
+      );
+      const user = await db.query<{ id: string }>(
+        `insert into users(email,full_name,status,mfa_required,mfa_enabled,password_hash) values($1,'Synthetic Auth Cls User','active',false,false,$2) returning id`,
+        [email, passwordHash],
+      );
+      await db.query(
+        `insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`,
+        [organization.rows[0]!.id, user.rows[0]!.id],
+      );
+      for (const role of options.roles) {
+        await db.query(
+          `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`,
+          [organization.rows[0]!.id, user.rows[0]!.id, role],
+        );
+      }
+      if (options.contractorMapping) {
+        const contractorRow = await db.query<{ id: string }>(
+          `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
+          [organization.rows[0]!.id, `Synthetic Cls Contractor ${unique}`],
+        );
+        await db.query(
+          `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`,
+          [organization.rows[0]!.id, contractorRow.rows[0]!.id, user.rows[0]!.id],
+        );
+      }
+      return {
+        organizationId: organization.rows[0]!.id,
+        userId: user.rows[0]!.id,
+        email,
+      };
+    });
+  }
+
+  async function classificationAtBothSites(fixture: Fixture) {
+    const begin = await anonymous<{ login_challenge_token: string }>(
+      `select * from auth_begin_password_login($1,$2,null)`,
+      [fixture.email, password],
+    );
+    const sessionHash = randomBytes(32).toString("hex");
+    const complete = await anonymous<{ actor_hint: string }>(
+      `select * from auth_complete_password_login($1,$2,false,null,null,'synthetic-probe')`,
+      [begin.rows[0]!.login_challenge_token, sessionHash],
+    );
+    const context = await anonymous<{ actor_hint: string }>(
+      `select * from auth_session_access_context($1,$2)`,
+      [sessionHash, fixture.organizationId],
+    );
+    return {
+      login: complete.rows[0]?.actor_hint ?? null,
+      context: context.rows[0]?.actor_hint ?? null,
+    };
+  }
+
+  it("classifies canonical management provenance as management at both surfaces", async () => {
+    const fixture = await createClassifiedFixture({ roles: ["company_owner"], contractorMapping: false });
+    const result = await classificationAtBothSites(fixture);
+    expect(result.login).toBe("management");
+    expect(result.context).toBe("management");
+  });
+
+  it("records ambiguity as unclassified for contractor-role-only provenance without a portal mapping (the false-management genus)", async () => {
+    const fixture = await createClassifiedFixture({ roles: ["contractor"], contractorMapping: false });
+    const result = await classificationAtBothSites(fixture);
+    expect(result.login).toBe("unclassified");
+    expect(result.context).toBe("unclassified");
+  });
+
+  it("records ambiguity as unclassified for zero-role provenance", async () => {
+    const fixture = await createClassifiedFixture({ roles: [], contractorMapping: false });
+    const result = await classificationAtBothSites(fixture);
+    expect(result.login).toBe("unclassified");
+    expect(result.context).toBe("unclassified");
+  });
+
+  it("classifies contractor-only portal provenance as contractor", async () => {
+    const fixture = await createClassifiedFixture({ roles: ["contractor"], contractorMapping: true });
+    const result = await classificationAtBothSites(fixture);
+    expect(result.login).toBe("contractor");
+    expect(result.context).toBe("contractor");
+  });
+
+  it("classifies dual-hat provenance as management (authority-bearing identity dominates)", async () => {
+    const fixture = await createClassifiedFixture({ roles: ["contractor", "company_owner"], contractorMapping: true });
+    const result = await classificationAtBothSites(fixture);
+    expect(result.login).toBe("management");
+    expect(result.context).toBe("management");
+  });
+
+  it("pins the shared-vocabulary drift atom: all three derivation sites enumerate the canonical nine roles byte-identically", async () => {
+    await systemDb(async (db) => {
+      const canonical = [
+        "executive_management", "company_owner", "financial_controller",
+        "accounting", "compliance", "dispatcher", "equipment_management",
+        "independent_auditor", "legal_counsel",
+      ];
+      for (const fn of ["auth_complete_password_login", "auth_select_session_organization", "auth_session_access_context"]) {
+        const def = await db.query<{ def: string }>(
+          `select pg_get_functiondef(oid) def from pg_proc where proname=$1`,
+          [fn],
+        );
+        const match = def.rows[0]!.def.match(/role_code in \(([^)]+)\)/);
+        expect(match, `${fn} must positively enumerate management provenance`).not.toBeNull();
+        const roles = match![1]!.split(",").map((r) => r.trim().replace(/^'|'$/g, ""));
+        expect(roles.slice().sort()).toEqual(canonical.slice().sort());
+      }
+    });
+  });
+});
