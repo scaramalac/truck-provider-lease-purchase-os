@@ -3850,3 +3850,16 @@
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-28T13:34:00.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T13:33:42.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-28T13:34:03.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T14:01:03.644Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T13:39:46.000Z; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T14:06:02.417Z
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-28T13:44:19.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-28T13:44:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path

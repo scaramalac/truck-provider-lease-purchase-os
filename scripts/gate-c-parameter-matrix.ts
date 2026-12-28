@@ -114,8 +114,8 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       { line: 328, enclosingFunction: null },
       { line: 350, enclosingFunction: null },
       { line: 414, enclosingFunction: null },
-      { line: 508, enclosingFunction: null },
-      { line: 531, enclosingFunction: null }
+      { line: 507, enclosingFunction: null },
+      { line: 530, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
@@ -156,8 +156,8 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createSessionUser',
     bodySha256: 'b2847066de96af9e0408f592299815ad370c9ae49ddb445199765dd36bdb2195',
     approvedCallSites: [
-      { line: 120, enclosingFunction: null },
-      { line: 121, enclosingFunction: null }
+      { line: 125, enclosingFunction: null },
+      { line: 126, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'executive_management'],
@@ -388,11 +388,11 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createSessionUser',
     bodySha256: '6e8ba14a9f74211e7ae456ce1976d02885134291fc83b335536002f1e6c8e90f',
     approvedCallSites: [
-      { line: 145, enclosingFunction: null },
       { line: 146, enclosingFunction: null },
       { line: 147, enclosingFunction: null },
       { line: 148, enclosingFunction: null },
-      { line: 149, enclosingFunction: null }
+      { line: 149, enclosingFunction: null },
+      { line: 150, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'executive_management', 'financial_controller'],
