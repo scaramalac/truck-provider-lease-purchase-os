@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 50 (in-session scan validation)**: connection-floor discovery — fresh-connection ratios are compressed lower bounds; true in-session scan leverage 76-108x on settlement_statements; methodology doctrine complete at five rules.
+
 **Artifact 49 (scan interleave-validated)**: core leverage doctrine-compliant — 16x serial scan pairs (16.5/15.6), drift check 0.97 dead stable; drift anatomy sharpened (warm-up transient, not ongoing noise); leverage map now fully doctrine-compliant end to end.
 
 **Artifact 48 (leverage map revision)**: interleaved re-validation — settlement-list 5.2x claim fails interleaving (true 1.2-1.5x); leverage map sharpened: repair leverage concentrates in scans/writes/concurrency (12-65x), selective portal queries were never RLS-dominated. The case sharpens rather than weakens.

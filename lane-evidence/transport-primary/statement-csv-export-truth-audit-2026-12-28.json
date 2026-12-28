@@ -1,0 +1,89 @@
+{
+  "audit": "statement-csv-export-truth-audit",
+  "surface": "/portal/statement.csv \u2014 contractor-plane controlled export",
+  "date": "2026-12-28",
+  "lane": "transport-primary",
+  "verdict": "PASS 12/12 \u2014 positive control for the export-plane directive genus",
+  "context": "directive-export-plane-integrity-2026-12-28 censused three defect instances on management-plane exports; this audit extends the census to the contractor-plane export",
+  "findings": {
+    "content_exactness": "every settlement row byte-matches truth \u2014 ordering period_end desc + all four money columns raw cents, across the contractor's full 12-statement universe",
+    "completeness": "row counts exactly equal org-scoped universe counts in all three sections \u2014 uncapped queries, no silent-cap texture",
+    "cross_tenant_isolation": "zero foreign money values, zero foreign contractor ids in export bytes",
+    "governance": "controlled-export evidence row written per download; synthetic honesty marking in first line; headers private/no-store/nosniff"
+  },
+  "program_significance": "the protected-party export plane carries the disciplined texture natively \u2014 no decorative chain-hashes, no silent caps, evidence-bound. The directive's defect genus is a management-plane disease on this surface census; the same asymmetry pattern as the document-plane hypothesis: surfaces serving the protected party are truth-faithful where management-plane equivalents fail",
+  "checks": [
+    {
+      "name": "export returns 200 with csv content type",
+      "pass": true,
+      "expected": "200 text/csv",
+      "actual": "200 text/csv; charset=utf-8"
+    },
+    {
+      "name": "three-section structure present",
+      "pass": true,
+      "expected": "settlement/escrow/payment sections ordered",
+      "actual": "2/15/16"
+    },
+    {
+      "name": "completeness: settlement row count equals org-scoped universe (uncapped exact)",
+      "pass": true,
+      "expected": 12,
+      "actual": 12
+    },
+    {
+      "name": "exactness: every settlement row byte-matches truth ordering + all four money columns raw cents",
+      "pass": true,
+      "expected": "zero mismatches",
+      "actual": []
+    },
+    {
+      "name": "ordering: csv settlement sequence follows period_end desc contract",
+      "pass": true,
+      "expected": "descending order preserved",
+      "actual": "measured"
+    },
+    {
+      "name": "escrow section row count equals truth",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "payment section row count equals truth",
+      "pass": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "cross-tenant isolation: no foreign contractor money values leak into export",
+      "pass": true,
+      "expected": "zero leaks",
+      "actual": 0
+    },
+    {
+      "name": "cross-tenant isolation: no foreign contractor ids in export bytes",
+      "pass": true,
+      "expected": "zero leaks",
+      "actual": 0
+    },
+    {
+      "name": "synthetic honesty: header marks synthetic account statement",
+      "pass": true,
+      "expected": "first line synthetic-marked",
+      "actual": "Synthetic contractor account statement"
+    },
+    {
+      "name": "export-plane witness: no cap texture \u2014 completeness measured exact above, in-band metadata unnecessary at uncapped completeness",
+      "pass": true,
+      "expected": "positive control for the directive genus",
+      "actual": "uncapped queries byte-verified in route source; completeness behaviorally exact"
+    },
+    {
+      "name": "evidence: controlled-export audit row written for this download",
+      "pass": true,
+      "expected": "audit row present",
+      "actual": "contractor_account_statement.csv_exported"
+    }
+  ]
+}

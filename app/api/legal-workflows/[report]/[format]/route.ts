@@ -30,7 +30,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ repo
   let content: string | Uint8Array<ArrayBuffer>;
   let contentType: string;
   if (format === 'csv') {
-    content = legalRowsToCsv(rows);
+    content = legalRowsToCsv(rows, report);
     contentType = 'text/csv';
   } else if (format === 'xlsx') {
     content = new Uint8Array(await legalRowsToXlsx(rows, legalReportTitle(report)));
