@@ -3078,3 +3078,11 @@
 
 ## 2026-12-28T01:26:01.726Z
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-28T01:04:47.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T02:24:52.833Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 22m, last activity 2026-12-28T02:02:23.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `cto` entered idle (was active), age 1h 6m, last activity 2026-12-28T01:18:32.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-28T02:03:41.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `security-reviewer` entered idle (was active), age 32m, last activity 2026-12-28T01:52:09.000Z; assignment: Security review/verdict relay
+- WARNING: `transport-primary` entered idle (was active), age 20m, last activity 2026-12-28T02:04:14.000Z; assignment: unknown
