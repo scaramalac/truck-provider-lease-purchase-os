@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 39 (concurrency sweep)**: saturation curves fitted — baseline ceiling ~2 q/s vs hoisted ~25 q/s flat plateau (12.7x), oversubscription degrades baseline but not hoisted; floor species quantitatively isolated.
+
 **Artifact 38 (concurrency throughput)**: capacity-plane dimension opened — 17x aggregate throughput leverage under 8-worker parallel load, baseline saturation-collapse regime (rep walls degrade 3x) eliminated by hoisted texture.
 
 **Artifact 37 (performance-portal anatomy)**: surface coverage complete — every user-facing query

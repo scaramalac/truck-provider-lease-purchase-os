@@ -3075,3 +3075,6 @@
 - RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-28T01:26:01.726Z
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-28T01:04:47.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
