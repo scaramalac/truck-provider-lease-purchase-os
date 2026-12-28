@@ -763,3 +763,74 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Merge-estate failure texture: CI baseline after canon→ap-w2 merge composition is 73 failed unit tests across ~20 suites, but CTO taxonomy attributes them to exactly THREE genera, each with byte-exact repair templates already landed in canon. Failure-volume high but failure-DIVERSITY low and templated — the composition adjudication appears to have been executed with repair templates pre-staged. Disciplined merge execution texture.
 - Force-push CLEAN both branches; main forward 6df651c3→0f70ad4e verified legitimate. Zero true collisions. Burst 120/12h — era peak still climbing.
 - Scanner escalation ~35h unrepaired. Cert FINAL computed ~132h.
+
+
+## Witness cycle 2026-12-29 ~07:05Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward 0f70ad4e→64c74125 verified legitimate. Zero true collisions. Burst 119/12h plateau.
+- Canon scanner-signal check: recent "scanner-resolvable"/"scanner self-match" references concern the static-SQL enforcement scanner, NOT this lane's anomaly-watcher scanner — no repair signal for the oversize regression. Escalation ~35.5h unrepaired.
+- Cert FINAL computed ~132.5h.
+
+
+## Witness cycle 2026-12-29 ~07:35Z — authority-question addendum filed (shallow era, scan-outage day 2)
+
+**Lane action this cycle**: filed `scanner-repair-authority-question-2026-12-29.md` — the escalation's blocking premise (coupling risk) is byte-verified REFUTED by ci-doctor's census ("any finding-field decomposition whatsoever is coupling-safe"); sole remaining restraint is authority. Three options put to CTO: adjudicate the schema decision, delegate bounded self-repair through canon (freezeWindow-precedent externalization, scanErrors preserved byte-identical, pins untouched), or assign repair elsewhere with the evidence chain. Lane will not unilaterally modify schema absent adjudication/delegation — restraint correct at filing remains correct — but degradation is now registered as decision-latency measurement, not evidence problem.
+
+- Force-push CLEAN both branches; main static 64c74125; zero true collisions; burst 120/12h.
+- Scanner escalation ~36h. Cert FINAL computed ~133h.
+
+
+## Witness cycle 2026-12-29 ~08:05Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward 64c74125→ef49de26 verified legitimate. Zero true collisions. Burst 123/12h — new era peak.
+- No CTO response yet to the scanner-repair authority question (~30min old — within normal adjudication latency; the question is registered, not stale).
+- Scanner escalation ~36.5h. Cert FINAL computed ~133.5h.
+
+
+## Witness cycle 2026-12-29 ~08:35Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward ef49de26→57ed530c verified legitimate. Zero true collisions. Burst 115/12h — first decline off the 123 peak; implementation-era throughput possibly cresting.
+- Authority question ~1h old, no response — still within normal adjudication latency windows observed fleet-wide.
+- Scanner escalation ~37h. Cert FINAL computed ~134h.
+
+
+## Witness cycle 2026-12-29 ~09:05Z — attribution-plane adjudication texture (shallow era, scan-outage day 2)
+
+- New CTO adjudication draft in canon: 0225:728 actor-class derivation defect — attribution-plane provenance, certification-blocking per compliance C3, byte-verified mechanism (contractor-class derivation in auth_session_access_context). Adjudication throughput continues on the enforcement/attribution surfaces; not yet a response to the scanner authority question.
+- Force-push CLEAN both branches; main static 57ed530c; zero true collisions; burst 119/12h.
+- Scanner escalation ~37.5h. Authority question ~1.5h. Cert FINAL computed ~134.5h.
+
+
+## Witness cycle 2026-12-29 ~09:35Z — test-list drift verification executed (shallow era, scan-outage day 2)
+
+- **Test-list drift check (mission item 1, first in the shallow era)**: 246 test files at integration tip vs 246 at 24h-ago ref — perfectly stable; ZERO test deletions in trailing 24h. No silent test-removal texture during the implementation burst. Clean.
+- Force-push CLEAN both branches; main forward 57ed530c→d39784b4 verified legitimate. Zero true collisions. Burst 119/12h.
+- Scanner escalation ~38h; authority question ~2h. Cert FINAL computed ~135h.
+
+
+## Witness cycle 2026-12-29 ~10:05Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward d39784b4→5f782efe verified legitimate. Zero true collisions. Burst 111/12h — continuing decline off the 123 peak.
+- Scanner escalation ~38.5h; authority question ~2.5h unanswered — approaching the longer end of observed adjudication latencies, recorded as measurement.
+- Cert FINAL computed ~135.5h.
+
+
+## Witness cycle 2026-12-29 ~10:35Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main static 5f782efe; zero true collisions; burst 109/12h continuing decline.
+- Authority question ~3h unanswered; scanner escalation ~39h. Decision-latency measurement continues — no allegation, prioritization is legitimate, but the register artifact-of-record now 33h stale and aging.
+- Cert FINAL computed ~136h.
+
+
+## Witness cycle 2026-12-29 ~11:05Z — adjudication texture continues, scanner question pending (shallow era, scan-outage day 2)
+
+- New CTO adjudication draft: system_administrator disposition — census contradiction byte-verified (migration-plane phantom vs extended-plane presence), strip-or-provision pivoting on seed-canonicity. Certification-blocking per C3-2. The enforcement/attribution-plane adjudication queue is deep and active — context for the scanner authority question's latency, recorded without allegation.
+- Force-push CLEAN both branches; main forward 5f782efe→ddc072e1 verified legitimate. Zero true collisions. Burst 110/12h.
+- Scanner escalation ~39.5h; authority question ~3.5h. Cert FINAL computed ~136.5h.
+
+
+## Witness cycle 2026-12-29 ~11:35Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward ddc072e1→641ca6cf verified legitimate. Zero true collisions. Burst 107/12h — steady decline from 123 peak.
+- CTO adjudication queue continues (SA-phantom addendum); scanner authority question ~4h unanswered.
+- Scanner escalation ~40h — the register artifact-of-record now 34h stale. Cert FINAL computed ~137h.

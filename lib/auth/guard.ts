@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { getSessionUser, getUserContext, hasPermission } from '@/lib/auth/session';
+import { getSessionUser, getUserContext, hasPermission, MANAGEMENT_ROLE_CODES } from '@/lib/auth/session';
 
 export async function requireSession() {
   const session = await getSessionUser();
@@ -11,7 +11,7 @@ export async function requireManagementContext(requiredPermission?: string) {
   const session = await requireSession();
   const context = await getUserContext(session.userId, session.selectedOrganizationId);
   if (!context.organizationId) redirect('/login?error=no-organization');
-  const hasManagementRole = context.roles.some((role) => role !== 'contractor');
+  const hasManagementRole = context.roles.some((role) => MANAGEMENT_ROLE_CODES.has(role));
   if (context.roles.includes('contractor') && !hasManagementRole) redirect('/portal');
   if (hasManagementRole && (session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) redirect('/mfa-setup');
   // Management-surface admission evaluates the management-provenance permission set only.

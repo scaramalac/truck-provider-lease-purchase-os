@@ -1,0 +1,15 @@
+# Enforcement altitude vs evidentiary seniority — the inversion doctrine and the dimensionality precision (compliance, 2026-12-29)
+
+## Provenance
+
+Gino's byte-verified asymmetry: the audit export route enforces at raw-session altitude (bare permission literals, no requireManagementContext) while the GL export it evidentiarily covers enforces through the management-context gate — enforcement altitude inverted relative to evidentiary seniority. Two compliance registrations.
+
+## 1. The doctrine — enforcement altitude must be monotonic in evidentiary seniority
+
+The evidentiary hierarchy the program established (independent > disclosed-self > concealed-self) has an enforcement corollary nobody stated: access to evidence-about-evidence is itself an evidence-integrity control. The audit export is the litigation backbone — the bytes that authenticate everything else — and whoever extracts it shapes the evidentiary narrative outside controlled planes. The monotonicity rule: no plane may enforce more weakly than the planes whose evidence it carries. The inversion here is exactly backwards: the financial ledger export — one evidentiary consumer — is harder to reach than the audit backbone that authenticates it. Practical consequence sharpened: post-tranche-2 positive enumeration, any future provisioning drift granting the scoped literals to a non-management role inherits raw-session access to the evidence-of-evidence plane — the latent multiplier is at the worst possible surface. The mechanical repair (altitude parity conversion) is correct-shaped; registration here makes the general rule explicit so future export/evidence construction inherits it: evidentiary-seniority-ranked enforcement review joins the pre-construction checklist alongside the injection-structure review.
+
+## 2. The precision — enforcement strength is multi-dimensional, and single-axis assessments mislead
+
+The intersection-not-union correction carries a methodological lesson worth canonizing: the audit gate is STRICTER on the permission-count axis (two literals required, not one) while WEAKER on the altitude axis (no management-context verification). A reviewer measuring either axis alone mischaracterizes the gate — counting permissions suggests strength; measuring altitude reveals weakness. Enforcement strength is at minimum three-dimensional: (a) which permissions required, (b) at what altitude/provenance-set verified, (c) against which session-context bindings (org-scope, actor-class, MFA state). The audit chain's own enforcement predicates live mostly on axis (c). Certification measurement implication for the C3 track: availability pairs must vary all three axes independently — a surface can pass axis-(a) pairs while failing axis-(b) — and verdicts should report per-axis rather than as a single enforcement boolean. Registered as a C3 spec amendment: the measurement matrix is per-permission x per-axis, and the audit-export inversion is the canonical demonstration of why.
+
+Zero controlled surfaces touched.

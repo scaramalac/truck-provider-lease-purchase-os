@@ -207,6 +207,20 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 67 (window scaling)**: cost law strongest form — baseline linear in window rows (4.9/11/31ms), hoisted flat ~1ms, leverage 2.9x/12x/29x controlled single-parameter variation; doctrine stack fully stabilized, pair agreement 4-7%.
+
+**Artifact 66 (GUC-key erratum)**: harness bug — wrong GUC keys meant NULL actor context throughout in-session measurement; impact measured directly at nil (correct-key leverage 71-180x brackets wrong-key 136x); fourth self-correction, canon intact.
+
+**Artifact 65 (plan-byte hot paths)**: settlement input shape byte-cited in both textures — baseline Filter carries per-row probe chain, hoisted shows four one-time InitPlans + parameter comparisons; mechanism verifiable from bytes alone; window-leverage dependency byte-explained.
+
+**Artifact 64 (period aggregation)**: rows-examined law validated PREDICTIVELY — settlement input-loading shape at 6-10x, exactly interpolated; leverage spectrum complete at five points; canon is now a predictive model.
+
+**Artifact 63 (contractor scan anatomy)**: contractor-path scan 78-84x; per-row anatomy uniform at ~20µs/row across non-system paths/tables, system ~8.7µs — R11-L132 tension RESOLVED; prior 150-200µs narrative figure corrected (ratios unaffected).
+
+**Artifact 62 (contractor detail view)**: noise-level leverage ~1.1x — rows-examined law exact; portal spectrum final at three points (detail ~1.1x / list ~1.2-1.5x / aggregation 73-90x); per-row cost anatomy tension registered openly.
+
+**Artifact 61 (system estate scan)**: even the cheapest actor path pays 40-60x estate-wide; per-row probe cost is actor-path-dependent (~8µs system short-circuit vs ~150-200µs full chain) — refinement to role-invariance registered; shape coverage complete.
+
 **Artifact 60 (freight three-way)**: capture share genus-generalized 99.5-99.8%; freight total-cost 289x — ~7.9s of an 8s scan is enforcement overhead; residue stable 1.65-1.75x across genera.
 
 **Artifact 59 (three-way decomposition)**: THE closing number — repair captures 99.5% of all enforcement cost; residue 1.75x is inherent RLS floor; artifact 14 vs 53 discrepancy reconciled (total-cost vs capture ratios answer different questions, both true). Canon internally closed.
