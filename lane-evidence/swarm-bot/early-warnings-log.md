@@ -3224,3 +3224,17 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-28T06:45:40.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-28T07:11:01.947Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-28T06:49:51.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 21m, last activity 2026-12-28T06:49:25.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `local-security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T06:49:36.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-28T06:49:25.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-28T06:50:22.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-28T06:49:25.000Z; assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-28T06:49:25.000Z; assignment: Traceability union repair plus architecture current-state documentation
