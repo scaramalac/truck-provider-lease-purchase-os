@@ -3984,3 +3984,10 @@
 - RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-28T15:18:30.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-28T15:46:02.388Z
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-28T15:23:59.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-28T15:25:10.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-28T15:25:57.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-28T15:25:13.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
