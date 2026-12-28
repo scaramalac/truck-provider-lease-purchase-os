@@ -100,7 +100,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     const reconciliationOpenId = typeof params.reconciliationOpen === 'string' ? params.reconciliationOpen : '';
     const verified = {
       freight: isUuidString(freightId) ? (await db.query<{ id: string }>(`select id from freight_transactions where id=$1 and organization_id=$2 limit 1`, [freightId, context.organizationId])).rows.length > 0 : false,
-      draft: isUuidString(draftId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 limit 1`, [draftId, context.organizationId])).rows.length > 0 : false,
+      draft: isUuidString(draftId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status in ('draft','pending_review') limit 1`, [draftId, context.organizationId])).rows.length > 0 : false,
       approved: isUuidString(approvedId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status in ('approved','posted') limit 1`, [approvedId, context.organizationId])).rows.length > 0 : false,
       posted: isUuidString(postedId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and (journal_entry_id is not null or status='posted') limit 1`, [postedId, context.organizationId])).rows.length > 0 : false,
       reversed: isUuidString(reversedId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status='corrected' limit 1`, [reversedId, context.organizationId])).rows.length > 0 : false,
