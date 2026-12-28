@@ -690,3 +690,13 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Merge burst 110/12h sustained — implementation-era throughput at peak.
 - Scanner escalation ~31h unrepaired (scanner last change remains my own cache-redirect 61de1ad2d). Deep-scan coverage open since 01:43Z Dec-28.
 - Cert FINAL computed ~128h.
+
+
+## Witness cycle 2026-12-29 ~03:05Z — not_applicable bypass adjudication witnessed (shallow era, scan-outage day 2)
+
+**Major governance texture this cycle — CTO binding adjudication of the not_applicable self-declaration bypass (arsen CRITICAL):**
+- Byte-verified mechanism in canon: `eligibilityStatus='not_applicable'` births elections ACTIVE at the application plane and satisfies charge gates (triggers 0085/0087/0116) — a free select with optional notes, no evidence, no counter-signature. Net effect as adjudicated: any operator with election-recording permission could void the entire nine-principal consent lattice in one click. enforcement-exceeds-interface sibling species — the exemption pathway was never given legitimacy semantics.
+- Adjudication texture is proportionate-control doctrine: evidence-binding (required eligibility_evidence_document_id + data-plane trigger constraint) rather than counter-signature — explicitly reasoning that a second principal would replicate the verification chain the exemption exists to avoid, while evidence-binding makes exemption auditable/attributable/counsel-reviewable. The birth-control identified as the real gate. Implementation assigned as minutes-scale application-plane first, migration following, with explicit do-NOT-weaken-elsewhere instruction.
+- Witness significance: this is the consent-lattice integrity surface — mission-adjacent to the financial-invariance verification surface. The fleet's pattern holds: genuine bypass discovered by adversarial review (arsen), adjudicated with mechanism-level byte evidence, repair specified at correct proportionality. Positive corrective texture.
+- Force-push CLEAN both branches; main forward 00102674→e832ff34 verified legitimate. Zero true migration collisions. Burst 110/12h.
+- Scanner escalation ~31.5h unrepaired. Cert FINAL computed ~128.5h.
