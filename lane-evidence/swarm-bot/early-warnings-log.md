@@ -4007,3 +4007,6 @@
 - RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-28T16:01:02.343Z
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-28T15:38:17.000Z; assignment: unknown
