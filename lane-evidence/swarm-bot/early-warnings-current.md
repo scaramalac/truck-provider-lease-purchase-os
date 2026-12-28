@@ -1,20 +1,23 @@
-# SWARM BOT early warnings — current (2026-12-28T08:41:02.029Z)
+# SWARM BOT early warnings — current (2026-12-28T08:46:01.814Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **40**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **43**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 23m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T08:17:41.000Z |
-| warning | arman | idle | 20m | lovely-fruitadens | — | 2026-12-28T08:20:40.000Z |
-| warning | ci-doctor | idle | 20m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T08:20:55.000Z |
-| warning | cto | idle | 21m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T08:19:51.000Z |
-| warning | local-security-reviewer | idle | 21m | necessary-chord | — | 2026-12-28T08:19:47.000Z |
+| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T08:24:04.000Z |
+| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-28T08:19:51.000Z |
+| warning | dana | idle | 22m | silk-field | — | 2026-12-28T08:23:04.000Z |
+| warning | data-analyst | idle | 23m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T08:22:49.000Z |
+| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-28T08:26:00.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-28T08:24:12.000Z |
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 2h 24m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 2h 29m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-28T08:18:02.000Z |
 
 ## Freeze-window warnings
+- **critical** 2b6e184 landed on a frozen product surface after HARD FREEZE with no exemption channel: Flash consumer wave-2: escrow-reserves, ancillary-revenue, legal-workflows, portal/agreements verify and render server-minted enforcement flashes — silent-swallow scissors state closed on all wave-1 producer surfaces
+- **critical** 00e95f0 landed on a frozen product surface after HARD FREEZE with no exemption channel: AUTH-C3 type repair: assertCanAssignRole context annotation narrowed to managementPermissions provenance set
+- **critical** 6aa8d86 landed on a frozen product surface after HARD FREEZE with no exemption channel: AUTH-C3 repair: management-surface admission and action-level authorization evaluate management-provenance permissions only — contractor-role grants no longer transmute into org-wide management authority for dual-role users
 - **critical** 9701e72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Immutability trigger: program_options rows referenced by executed contract_instances refuse update/delete at the data plane
 - **critical** f8a4929 landed on a frozen product surface after HARD FREEZE with no exemption channel: Flash wave-1: server-verified enforcement-flash transport (migration 0268, security-definer write path, settlements consumer) + block-scoping defect repairs across tonight's conversion wave
 - **critical** 2874b5b landed on a frozen product surface after HARD FREEZE with no exemption channel: Equipment plane echo conversion: history-event affirmation verifies org-scoped object existence
