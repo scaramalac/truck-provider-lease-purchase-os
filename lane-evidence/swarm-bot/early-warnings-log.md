@@ -3738,3 +3738,12 @@
 - WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-28T12:05:54.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T12:31:02.001Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-28T12:10:15.000Z; assignment: CI-truth matrix/pin procedure verification
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-28T12:09:33.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-28T12:08:52.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-28T12:10:01.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
