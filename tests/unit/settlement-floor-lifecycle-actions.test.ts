@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, firstUser, suffix } from './helpers';
+import { firstOrganization, firstUser, suffix, insertGenerationFaithfulTransactionInput, expectEnforcementFlashMessage } from './helpers';
 import { approveReconciliationExceptionAction, approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, transitionFloorDeferralDisputeAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
 
 const mocks = vi.hoisted(() => ({
@@ -21,9 +21,9 @@ vi.mock('next/navigation', () => ({
 
 let actorUserId = '';
 
-async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
+async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string | RegExp) {
   actorUserId = userId;
-  await expect(action(formData)).rejects.toThrow(`redirect:${path}`);
+  await expect(action(formData)).rejects.toThrow(typeof path === 'string' ? `redirect:${path}` : path);
 }
 
 function settlementForm(input: Record<string, string>) {
@@ -62,6 +62,7 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
       [organizationId, contractorId, configVersion.rows[0]!.config_version_id]
     );
     const contractInstanceId = contract.rows[0]!.id;
+    await insertGenerationFaithfulTransactionInput(db, { organizationId, contractInstanceId, contractorId, configVersionId: configVersion.rows[0]!.config_version_id, programCode: 'B_STANDARD', tag });
     await db.query(
       `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
        values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
@@ -117,7 +118,7 @@ describe('PF-RES-1 lifecycle-aware ledger effects (posting activation)', () => {
       periodStart: start,
       periodEnd: end,
       ...extra
-    }), preparer, '/settlements?draft=created');
+    }), preparer, /redirect:\/settlements\?draft=[0-9a-f-]{36}/);
     const statement = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from settlement_statements where organization_id=$1 and contractor_id=$2 and period_start=$3::date and status='draft'`,
       [fixture.organizationId, fixture.contractorId, start]
@@ -126,8 +127,8 @@ describe('PF-RES-1 lifecycle-aware ledger effects (posting activation)', () => {
   }
 
   async function approveAndPost(statementId: string, approver: string, poster: string) {
-    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: statementId }), approver, '/settlements?approved=1');
-    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: statementId }), poster, '/settlements?posted=1');
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: statementId }), approver, /redirect:\/settlements\?approved=[0-9a-f-]{36}/);
+    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: statementId }), poster, /redirect:\/settlements\?posted=[0-9a-f-]{36}/);
   }
 
   async function viewTotal(organizationId: string, contractorId: string) {
@@ -171,11 +172,11 @@ describe('PF-RES-1 lifecycle-aware ledger effects (posting activation)', () => {
     expect(draftEvents.rows[0]?.count).toBe('0');
 
     // approval alone must not activate anything either.
-    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: statementId }), approver!, '/settlements?approved=1');
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: statementId }), approver!, /redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     expect((await viewTotal(fixture.organizationId, fixture.contractorId)).total).toBe(0);
 
     // posting is the activation boundary.
-    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: statementId }), corrector!, '/settlements?posted=1');
+    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: statementId }), corrector!, /redirect:\/settlements\?posted=[0-9a-f-]{36}/);
     const activated = await viewTotal(fixture.organizationId, fixture.contractorId);
     expect(activated.total).toBe(originalTotal);
   });
@@ -247,7 +248,7 @@ describe('PF-RES-1 lifecycle-aware ledger effects (posting activation)', () => {
     await expectActionRedirect(voidSettlementAction, settlementForm({
       settlementId: statementId,
       voidReason: 'synthetic lifecycle void of an unposted draft'
-    }), corrector!, '/settlements?voided=1');
+    }), corrector!, /redirect:\/settlements\?voided=[0-9a-f-]{36}/);
 
     // originated deferral intent is cancelled exactly — and because nothing ever
     // activated, no recoupment or reversal events exist anywhere.
@@ -289,7 +290,7 @@ describe('PF-RES-1 lifecycle-aware ledger effects (posting activation)', () => {
       contractInstanceId: fixture.contractInstanceId,
       periodStart: week1Start,
       periodEnd: week1End
-    }), preparer!, '/settlements?draft=created');
+    }), preparer!, /redirect:\/settlements\?draft=[0-9a-f-]{36}/);
   });
 
   it('void refuses posted/journal-linked statements', async () => {
@@ -360,7 +361,7 @@ describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal l
     await expectActionRedirect(reverseSettlementAction, settlementForm({
       settlementId: week2Id,
       reversalReason: 'synthetic correction pairing probe'
-    }), corrector!, '/settlements?reversed=1');
+    }), corrector!, /redirect:\/settlements\?reversed=[0-9a-f-]{36}/);
 
     // every reversal written for this correction pairs exactly back to a week-2 recoupment
     const correctionReversals = await systemDb(async (db) => db.query<{ count: string }>(
@@ -380,7 +381,7 @@ describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal l
     await expectActionRedirect(reverseSettlementAction, settlementForm({
       settlementId: week1Id,
       reversalReason: 'synthetic origin correction after unwind'
-    }), corrector!, '/settlements?reversed=1');
+    }), corrector!, /redirect:\/settlements\?reversed=[0-9a-f-]{36}/);
 
     const netRecouped = await systemDb(async (db) => db.query<{ total: string }>(
       `select coalesce(sum(case when e.event_type='recoupment' then e.amount_cents when e.event_type='recoupment_reversal' then -e.amount_cents else 0 end),0)::text total
@@ -410,7 +411,7 @@ describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal l
       [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `CAPORDER-FREIGHT-W2-${tag}`, week2Start, 600_000]
     ));
     const week2Id = await draftWeek(fixture, week2Start, week2End, preparer!);
-    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week2Id }), approver!, '/settlements?approved=1');
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week2Id }), approver!, /redirect:\/settlements\?approved=[0-9a-f-]{36}/);
 
     // inflate the draft's recoupment lines beyond the weekly cap through the
     // bypass lane the trigger exists to close: duplicate the generated lines.
@@ -447,7 +448,11 @@ describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal l
     // control fired), only the error rendering is converted. The atomicity assertions
     // below are the load-bearing regression content and are untouched.
     actorUserId = corrector!;
-    await expect(postSettlementAction(settlementForm({ settlementId: week2Id }))).rejects.toThrow(/redirect:\/settlements\?error=protected-floor%20recoupment%20exceeds%2025%20percent/);
+    // Flash-transport conversion (wave-1): enforcement messages now travel through the
+    // server-verified enforcement_flashes store, never the URL — the assertion verifies the
+    // database genuinely holds the control message.
+    const capRejection = await postSettlementAction(settlementForm({ settlementId: week2Id })).then(() => null, (error: unknown) => error);
+    await expectEnforcementFlashMessage(capRejection, currentOrganizationId, 'protected-floor recoupment exceeds 25 percent');
     const after = await systemDb(async (db) => db.query<{ status: string; events: string }>(
       `select ss.status,
               (select count(*)::text from settlement_floor_deferral_events e
@@ -517,13 +522,13 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
       authorizedDeductionCents: '500000',
       authorizedDeductionBasis: 'synthetic freeze-at-activation deduction authorization',
       authorizedDeductionProtectionClass: 'carrier_controlled_market_driven'
-    }), preparer!, '/settlements?draft=created');
+    }), preparer!, /redirect:\/settlements\?draft=[0-9a-f-]{36}/);
     const week1 = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from settlement_statements where organization_id=$1 and contractor_id=$2 and period_start=$3::date and status='draft'`,
       [fixture.organizationId, fixture.contractorId, week1Start]
     ));
-    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week1.rows[0]!.id }), approver!, '/settlements?approved=1');
-    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: week1.rows[0]!.id }), corrector!, '/settlements?posted=1');
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week1.rows[0]!.id }), approver!, /redirect:\/settlements\?approved=[0-9a-f-]{36}/);
+    await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: week1.rows[0]!.id }), corrector!, /redirect:\/settlements\?posted=[0-9a-f-]{36}/);
 
     // week 2 draft sweeps the activated deferral into a recoupment line.
     await systemDb(async (db) => db.query(
@@ -536,7 +541,7 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
       contractInstanceId: fixture.contractInstanceId,
       periodStart: week2Start,
       periodEnd: week2End
-    }), preparer!, '/settlements?draft=created');
+    }), preparer!, /redirect:\/settlements\?draft=[0-9a-f-]{36}/);
     const week2 = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from settlement_statements where organization_id=$1 and contractor_id=$2 and period_start=$3::date and status='draft'`,
       [fixture.organizationId, fixture.contractorId, week2Start]
@@ -561,9 +566,10 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
 
     // posting must fail closed: a frozen amount must never be collected, and the
     // activation-time trigger is the enforcement boundary. Nothing activates.
-    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week2Id }), approver!, '/settlements?approved=1');
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week2Id }), approver!, /redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     actorUserId = corrector!;
-    await expect(postSettlementAction(settlementForm({ settlementId: week2Id }))).rejects.toThrow(/frozen/);
+    const frozenRejection = await postSettlementAction(settlementForm({ settlementId: week2Id })).then(() => null, (error: unknown) => error);
+    await expectEnforcementFlashMessage(frozenRejection, currentOrganizationId, 'frozen');
     const state = await systemDb(async (db) => db.query<{ status: string; events: string }>(
       `select ss.status,(select count(*)::text from settlement_floor_deferral_events where organization_id=$1 and settlement_statement_id=$2) events
          from settlement_statements ss where ss.organization_id=$1 and ss.id=$2`,
@@ -764,7 +770,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
       `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
       [organizationId, userId]
     ));
-    await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
+    await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, /redirect:\/settlements\?reconciliationOpen=[0-9a-f-]{36}/);
     const state = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null; approved_exception_reason: string | null; approved_exception_at: string | null }>(
       `select status,approved_by,approved_exception_reason,approved_exception_at::text from reconciliation_records where organization_id=$1 and id=$2`,
       [organizationId, reconciliationId]
@@ -779,7 +785,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
     await expectActionRedirect(approveReconciliationExceptionAction, settlementForm({
       reconciliationId,
       dispositionReason: 'synthetic disposition of a triaged reconciliation exception'
-    }), userId, '/settlements?reconciliationException=approved');
+    }), userId, /redirect:\/settlements\?reconciliationException=[0-9a-f-]{36}/);
     const disposed = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null }>(
       `select status,approved_by from reconciliation_records where organization_id=$1 and id=$2`,
       [organizationId, reconciliationId]
@@ -800,7 +806,7 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
       `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
       [organizationId, userId]
     ));
-    await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
+    await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, /redirect:\/settlements\?reconciliationOpen=[0-9a-f-]{36}/);
     // second triage attempt: the row is now exception, not open — refused.
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?error=reconciliation-not-triagable');
   });
