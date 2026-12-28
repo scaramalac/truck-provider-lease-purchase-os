@@ -3374,3 +3374,6 @@
 - CRITICAL: `oc-fleet` entered dead (was idle), age 2h 4m, last activity 2026-12-28T06:16:45.000Z; assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-28T08:26:01.617Z
+- WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-28T08:03:54.000Z; assignment: unknown

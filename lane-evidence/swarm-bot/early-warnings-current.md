@@ -1,14 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-28T08:21:01.558Z)
+# SWARM BOT early warnings — current (2026-12-28T08:26:01.617Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **31**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **36**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
 | critical | noe | dead | 10d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | dead | 2h 4m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
+| critical | oc-fleet | dead | 2h 9m | cloud/evidence-only | — | 2026-12-28T06:16:45.000Z |
 | critical | pluto | dead | 4d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-28T08:03:54.000Z |
 
 ## Freeze-window warnings
+- **critical** d6f5035 landed on a frozen product surface after HARD FREEZE with no exemption channel: Delete legal-workflows raw error interpolation: zero legitimate producers, pure injection texture (closure via removal)
+- **critical** ad30d1f landed on a frozen product surface after HARD FREEZE with no exemption channel: Decisions plane conversion: updated echo verifies object existence, error echo closed-map keyed
+- **critical** 3abd0c3 landed on a frozen product surface after HARD FREEZE with no exemption channel: Equipment-financing plane event-identity conversion: 4 affirmations verify org-scoped object existence, catch-all fabrication dead (contractor-equity plane)
+- **critical** d88f4a4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Performance portal dispute echo conversion: contractor-scoped object verification
+- **critical** fd0e0fd landed on a frozen product surface after HARD FREEZE with no exemption channel: Portal plane event-identity conversion: dispute+election banners verify contractor-scoped object existence, absorb redirects with existing election id, ancillary_error closed-map (LP26 scope, direct implementation)
 - **critical** 79c428d landed on a frozen product surface after HARD FREEZE with no exemption channel: Ancillary param-plane conversion: catch-all success fabrication dead, error echo replaced with closed-map keyed refusals (success keys render silent pending event-identity wave)
 - **critical** 6dce77d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** e08e4b7 landed on a frozen product surface after HARD FREEZE with no exemption channel: Guard approvalRef uuid-shape before query (22P02 differential closure)
