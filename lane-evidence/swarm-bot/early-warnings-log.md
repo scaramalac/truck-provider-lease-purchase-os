@@ -4137,3 +4137,13 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T17:05:17.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-28T17:05:46.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T17:31:01.659Z
+- WARNING: `dana` entered idle (was active), age 23m, last activity 2026-12-28T17:07:14.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 23m, last activity 2026-12-28T17:07:59.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-28T17:07:26.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-28T17:09:24.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-28T17:07:14.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-28T17:10:37.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
