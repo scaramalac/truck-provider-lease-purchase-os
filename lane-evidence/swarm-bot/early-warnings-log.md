@@ -3686,3 +3686,14 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-28T11:35:16.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-28T11:35:27.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T12:01:02.053Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-28T11:38:09.000Z; assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-28T11:37:11.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-28T11:39:17.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-28T11:37:06.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-28T11:36:50.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-28T11:39:25.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
