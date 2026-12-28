@@ -3880,3 +3880,10 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-28T14:04:12.000Z; assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `transport-primary` entered idle (was active), age 22m, last activity 2026-12-28T14:03:59.000Z; assignment: unknown
+
+## 2026-12-28T14:31:02.848Z
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-28T14:07:54.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-28T14:08:53.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
