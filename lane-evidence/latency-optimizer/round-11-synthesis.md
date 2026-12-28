@@ -207,7 +207,11 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
-**Artifact 46 (full-program gate)**: per-case compression table through the driver path (settlement list 5.2x, journal 2.6x) + the flaky-gate finding — baseline straddles the CI budget boundary (coin-flip red/green), repair moves distribution 3.3x clear. Supersedes artifact 45 binary framing.
+**Artifact 47 (CORRECTION — interleaved doctrine)**: drift confounding isolated — host drift reaches 2.86x within hours, exceeding gate-level effects; artifacts 45-46 gate claims downgraded to noise-level. Core thesis untouched: large within-run ratios (12-65x), plan bytes, correctness matrices are drift-immune. Interleave doctrine established.
+
+**Artifact 46 (full-program gate)**: DOWNGRADED per artifact 47 — cross-time small ratios unreliable on drifting host.
+
+**Artifact 46-real**: per-case compression table through the driver path (settlement list 5.2x, journal 2.6x) + the flaky-gate finding — baseline straddles the CI budget boundary (coin-flip red/green), repair moves distribution 3.3x clear. Supersedes artifact 45 binary framing.
 
 **Artifact 45 (performance gate closed-loop)**: THE decisive artifact — the repo-native performance gate FAILS unrepaired at synthetic-fleet scale (journal aggregation p95 1024/2096ms over budget) and PASSES with journal_lines alone hoisted; residual map orders remaining repair exactly as leverage map predicted.
 
