@@ -50,3 +50,23 @@ CTO/scanner-owner decision needed: (a) findings-array externalization schema rep
 (same content-addressed machinery, per-finding recurrence externalized); (b) scan-cache
 hygiene ruling for failed-scan residue; (c) interim cadence expectations while deep-scan
 coverage is down.
+
+## Update — cache hypothesis REFUTED (scanout310, same day)
+
+Controlled experiment executed: scanner cache redirected to a fresh path
+(`.anomaly-watcher-scan-cache-v2`; memoization-only layer, scan-semantics-neutral, this
+disclosure is the provenance). The v1 cache had exploded to **554,373 entries** and is
+OS-locked against rename/delete even with zero live scan processes.
+
+Result: the fresh-cache scan degenerated identically — merge-shape phase running 25+
+minutes (vs healthy 45-300s), same as the poisoned-cache scans. **The degeneracy is
+workload-real, not cache-residue**: the implementation-burst merge influx itself produces
+a merge-shape workload (merge-base x 872 in scanout308) far beyond the scanner's design
+envelope. Corollary: the 705KB scan-time findings measurement is likely genuine
+steady-state growth, not retry-compounded artifact — the findings array really has
+outgrown the 500KB evidence-artifact limit through implementation-era accumulation.
+
+The escalation therefore stands with sharpened evidence: findings-array externalization
+(schema decision) is the required repair, AND the merge-shape workload scaling defect is
+a second, independent scanner-envelope problem. Both are scanner-owner/CTO adjudications.
+The v1 cache runaway growth (554K entries) is a third, smaller defect noted for completeness.

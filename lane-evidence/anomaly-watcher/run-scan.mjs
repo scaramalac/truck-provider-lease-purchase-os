@@ -164,7 +164,7 @@ const readFileAtCache = new Map();
 const listFilesAtCache = new Map();
 const lastCommitTimeCache = new Map();
 const immutableShaRef = (ref) => /^[0-9a-f]{40}$/.test(ref || '');
-const diskCacheDir = path.join(repo, '.anomaly-watcher-scan-cache');
+const diskCacheDir = path.join(repo, '.anomaly-watcher-scan-cache-v2'); // oversize-regression hypothesis test 2026-12-28: v1 cache exploded to 554,373 entries (runaway growth) and is OS-locked; pure memoization layer — redirect is scan-semantics-neutral, disclosed in scanner-oversize-regression-escalation-2026-12-28.md
 function diskCachePath(namespace, key) {
   const digest = crypto.createHash('sha256').update(`${namespace}\0${key}`).digest('hex');
   return path.join(diskCacheDir, digest.slice(0, 2), `${digest}.json`);
