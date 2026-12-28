@@ -3022,3 +3022,9 @@
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-28T00:34:26.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-28T01:01:04.548Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-28T00:39:28.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-28T00:41:01.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
