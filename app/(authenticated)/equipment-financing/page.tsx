@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { isUuidString } from '@/lib/validation-guards';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { recordEquipmentAcquisitionAction, recordEquipmentCreditLossAssessmentAction, recordEquipmentFinancingDelinquencyAction, recordEquipmentRecoveryAction } from '@/lib/actions/equipment-group';
@@ -34,7 +35,15 @@ export default async function EquipmentFinancingPage({ searchParams }: { searchP
     const parsedDelinquenciesTotal = Number(delinquenciesCount.rows[0]?.total ?? 0);
     const parsedCreditLossesTotal = Number(creditLossesCount.rows[0]?.total ?? 0);
     const parsedRecoveriesTotal = Number(recoveriesCount.rows[0]?.total ?? 0);
-    return { units: units.rows, acquisitions: acquisitions.rows, schedules: schedules.rows, payments: payments.rows, delinquencies: delinquencies.rows, creditLosses: creditLosses.rows, recoveries: recoveries.rows, acquisitionsTotalCount: parsedAcquisitionsTotal > 0 || acquisitions.rows.length === 0 ? parsedAcquisitionsTotal : undefined, schedulesTotalCount: parsedSchedulesTotal > 0 || schedules.rows.length === 0 ? parsedSchedulesTotal : undefined, delinquenciesTotalCount: parsedDelinquenciesTotal > 0 || delinquencies.rows.length === 0 ? parsedDelinquenciesTotal : undefined, creditLossesTotalCount: parsedCreditLossesTotal > 0 || creditLosses.rows.length === 0 ? parsedCreditLossesTotal : undefined, recoveriesTotalCount: parsedRecoveriesTotal > 0 || recoveries.rows.length === 0 ? parsedRecoveriesTotal : undefined };
+    const acquisitionRef = typeof params.acquisition === 'string' && isUuidString(params.acquisition) ? params.acquisition : null;
+    const delinquencyRef = typeof params.delinquency === 'string' && isUuidString(params.delinquency) ? params.delinquency : null;
+    const recoveryRef = typeof params.recovery === 'string' && isUuidString(params.recovery) ? params.recovery : null;
+    const creditLossRef = typeof params.creditLoss === 'string' && isUuidString(params.creditLoss) ? params.creditLoss : null;
+    const acquisitionVerified = acquisitionRef ? (await db.query(`select id from equipment_acquisition_records where id=$1 and organization_id=$2 limit 1`, [acquisitionRef, context.organizationId])).rows.length > 0 : false;
+    const delinquencyVerified = delinquencyRef ? (await db.query(`select id from equipment_financing_delinquency_events where id=$1 and organization_id=$2 limit 1`, [delinquencyRef, context.organizationId])).rows.length > 0 : false;
+    const recoveryVerified = recoveryRef ? (await db.query(`select id from equipment_repossession_recovery_events where id=$1 and organization_id=$2 limit 1`, [recoveryRef, context.organizationId])).rows.length > 0 : false;
+    const creditLossVerified = creditLossRef ? (await db.query(`select id from equipment_credit_loss_assessments where id=$1 and organization_id=$2 limit 1`, [creditLossRef, context.organizationId])).rows.length > 0 : false;
+    return { units: units.rows, acquisitions: acquisitions.rows, schedules: schedules.rows, payments: payments.rows, delinquencies: delinquencies.rows, creditLosses: creditLosses.rows, recoveries: recoveries.rows, acquisitionsTotalCount: parsedAcquisitionsTotal > 0 || acquisitions.rows.length === 0 ? parsedAcquisitionsTotal : undefined, schedulesTotalCount: parsedSchedulesTotal > 0 || schedules.rows.length === 0 ? parsedSchedulesTotal : undefined, delinquenciesTotalCount: parsedDelinquenciesTotal > 0 || delinquencies.rows.length === 0 ? parsedDelinquenciesTotal : undefined, creditLossesTotalCount: parsedCreditLossesTotal > 0 || creditLosses.rows.length === 0 ? parsedCreditLossesTotal : undefined, recoveriesTotalCount: parsedRecoveriesTotal > 0 || recoveries.rows.length === 0 ? parsedRecoveriesTotal : undefined, acquisitionVerified, delinquencyVerified, recoveryVerified, creditLossVerified };
   });
 
   const paymentBySchedule = new Map(data.payments.map((row) => [row.purchase_schedule_id, row]));
@@ -85,7 +94,7 @@ export default async function EquipmentFinancingPage({ searchParams }: { searchP
       description="Auction acquisition, documented valuation evidence, landed cost, resale margin, in-house financing schedules, principal recovery, financing income, delinquency, expected credit losses, lawful-recovery workflow evidence and ledger postings. Contractor escrow and refundable maintenance reserves are never acquisition capital."
       actions={<Link className={secondaryButtonClass} href="/profitability">Five-year scenario workspace</Link>}
     />
-    {Object.keys(params).length ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Synthetic Equipment Group workflow record saved.</p> : null}
+    {data.acquisitionVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Synthetic acquisition record saved at documented landed cost.</p> : null}{data.delinquencyVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Delinquency event recorded.</p> : null}{data.recoveryVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Repossession/recovery event recorded.</p> : null}{data.creditLossVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Credit loss assessment recorded for accounting review.</p> : null}
 
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
       <MetricCard label="Capital deployed" value={formatCents(portfolio.capitalDeployed)} detail={`${portfolio.schedules} financed schedules; inventory acquisitions shown below`} tone="violet" icon={<Landmark className="h-5 w-5" />} />
