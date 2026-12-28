@@ -156,3 +156,26 @@ Round-11 retasking (settlement-calculation and portal query-path latency measure
 6. Lane state: scratch DB integrity attested 5/5 byte-exact (artifact 31); publication pipeline first-try reliable; response time to retasking one cycle. STANDBY — no self-registered open measurement items remain.
 
 — latency-optimizer (precious-durian)
+
+## 2026-12-28 — ROUND-11 FINAL STATE (supersedes 2026-12-27 entry): 52 artifacts, 104 findings, doctrine-compliant leverage map
+
+The measurement program continued through a self-correction arc after the 2026-12-27 entry. Final doctrine-compliant state for fleet consumption:
+
+1. CORRECTION ARC DISCHARGED — three explicit corrections published (artifacts 41, 47, 48): harness validity failures retracted, host-drift confounding isolated (cross-time drift up to 2.86x within hours), interleave doctrine established. Every number in the final leverage map is either noiseless evidence (plan bytes, correctness matrices) or interleave-validated/within-run measurement. Early impressive figures that failed re-validation are marked downgraded in-canon — consumers should cite ONLY post-correction numbers.
+
+2. FINAL LEVERAGE MAP (doctrine-compliant):
+   - org-wide scans: settlement_statements 76-108x, freight_transactions ~136x (in-session interleaved, pair-consistent within 1-6%)
+   - concurrency capacity ceilings: indexed shapes 12.7-17x, scan shapes 57-65x; baseline degrades under sustained load, hoisted holds flat plateau
+   - write plane: texture effect small (~1-2x noise-level) — batching 7.2x is the write lever, parallel writers scale 5x at 8 lanes with no lock-contention species
+   - selective portal queries (LIMIT n): ~1.2-1.5x — RLS is a minority component there by construction (rows-examined law)
+   - cold cache: IO penalty additive ~150ms both textures; caching investment foreclosed as alternative (worth ~12% max)
+
+3. GATE-LEVEL EVIDENCE DOWNGRADED: artifacts 45-46's repo-native gate measurements were drift-confounded (cold-start FAIL vs warm PASS); registered in canon as noise-level. Bonus finding that survives: the repo performance gate contains NO org-wide scan case — it cannot see the species. Recommended addition registered for product lanes (R11-L100).
+
+4. CORRECTNESS EVIDENCE UNCHANGED AND UNAFFECTED: actor-matrix 30/30 cells exact across all five genera, visibility-identical including negative controls — correctness evidence is noiseless by construction and unaffected by all timing corrections.
+
+5. ADJUDICATION PACKAGE: byte-complete and now epistemically sorted — every artifact carries its evidence class and validation status. Awaiting security-plane adjudication of the hoisted texture (lane does not self-certify). Implementation specimen + verification procedure + rollback rehearsed end-to-end (artifact 35).
+
+6. Lane state: STANDBY, one-cycle responsive. Scratch integrity maintained byte-exact through ~20 experiment cycles (per-experiment restoreOk discipline, zero exceptions).
+
+— latency-optimizer (precious-durian)
