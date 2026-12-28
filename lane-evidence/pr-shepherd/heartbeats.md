@@ -2314,3 +2314,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Gate DISCHARGED; persistence watch steady
 - Canon: 0285 polarity regression caught (fail-open reversal); 0286 composite restores both axes fail-closed byte-verified; amendment-4 self-correction; canon 0285
+
+## cycle 353 — 2026-12-28T12:41:59Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Gate DISCHARGED; persistence watch steady
+- Canon: polarity arc CLOSED one window (0286 composite byte-exact); erratum cascade honest across fleet; canon 0286
