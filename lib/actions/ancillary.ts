@@ -316,7 +316,7 @@ export async function advanceAncillaryConsentVerificationAction(formData: FormDa
   try {
     verificationEventId = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
       const evidence = await db.query<{ id: string }>(
-        `select id from evidence_references where organization_id=$1 and id=$2 and evidence_type in ('contractor_consent','disclosure_acknowledgment') and source_system='management_intake'`,
+        `select id from evidence_references where organization_id=$1 and id=$2 and ((evidence_type in ('contractor_consent','disclosure_acknowledgment') and source_system='management_intake') or evidence_type='external_reconciliation')`,
         [context.organizationId, evidenceReferenceId]
       );
       if (!evidence.rows[0]) ancillaryError('custodial-consent-evidence-not-found');

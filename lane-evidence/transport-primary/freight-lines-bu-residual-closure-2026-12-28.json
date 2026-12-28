@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "id": "auth.login",
+      "pass": true,
+      "detail": "owner session"
+    },
+    {
+      "id": "freight.footer-honest",
+      "pass": true,
+      "detail": "footer: first 100 of 3867"
+    },
+    {
+      "id": "lines.footer-honest",
+      "pass": true,
+      "detail": "footer: first 150 of 10623"
+    },
+    {
+      "id": "freight.placeholder-discloses",
+      "pass": true,
+      "detail": "Search first 100 of 339 records | Search first 100 of 3867 records | Search first 150 of 10623 records"
+    },
+    {
+      "id": "lines.placeholder-discloses",
+      "pass": true,
+      "detail": "lines placeholder among attrs"
+    },
+    {
+      "id": "freight.deep-search-honest",
+      "pass": true,
+      "detail": "disclosure present: true, row falsely rendered: false"
+    },
+    {
+      "id": "page-errors.zero",
+      "pass": true,
+      "detail": "0 errors"
+    }
+  ]
+}
