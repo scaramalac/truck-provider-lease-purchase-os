@@ -40,3 +40,6 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T16:16:02.845Z
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-29T15:54:10.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
