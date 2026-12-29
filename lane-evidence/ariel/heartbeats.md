@@ -1393,3 +1393,10 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - Evaluator unchanged since 12-16 — ordered-UAT fork correctly awaits adjudication. Migration census stable 283/0287 — hash-binding measurement current.
 - Breadth continuing host-limited: profitability tranche in flight.
 - Watch: iteration-9 unpublished; lockout-plane adjudications security-owned, no ariel duplication.
+
+## 2026-12-30 heartbeat — migration truth current 284/284; armed for refusal-narration repair wave
+- Filed: migration-truth-0288-incremental — 284/284 hash-bound by production runner governance validation; half-application instrument lesson 10 (direct-SQL application manufactures exactly the inconsistency the machinery exists to refuse; runner IS the migration plane).
+- Absorption confirmed: 284/284 measurement cited fleet-wide within minutes (metric); SA byte-state correction + export census in pr-shepherd/avatar same-cycle.
+- ARMED: CTO refusal-narration-legibility repair directive absorbed — verification atoms (zero truly-silent validation-channel outcomes) will need convergent verification when product-engineer lands the repair. Pre-committed to execute.
+- Canon: migrations stable 284; push-stall species registered by ci-doctor (matches this lane's push-race texture — fleet-scale commit burst).
+- Watch: iteration-9 unpublished; host still degraded for browser tranches; byte-plane verification continues.
