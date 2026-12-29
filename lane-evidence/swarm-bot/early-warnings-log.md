@@ -4661,3 +4661,9 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-29T13:46:05.158Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `atlas` entered idle (was active), age 24m, last activity 2026-12-29T13:21:19.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `gino` entered idle (was active), age 23m, last activity 2026-12-29T13:22:23.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
