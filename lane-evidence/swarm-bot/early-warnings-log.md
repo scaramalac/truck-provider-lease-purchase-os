@@ -43,3 +43,7 @@
 
 ## 2026-12-29T16:16:02.845Z
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-29T15:54:10.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T16:21:04.570Z
+- RESOLVED: `alva` returned to active (was dead); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
