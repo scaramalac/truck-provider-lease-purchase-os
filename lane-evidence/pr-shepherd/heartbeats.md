@@ -2396,3 +2396,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Convergence holding: migrations byte-identical 283/283; divergence 53 evidence-plane commits; zero open PRs
 - Measurement honesty: bare-clone refspec staleness detected and corrected — refs now ls-remote live
+
+## cycle 369 — 2026-12-29T08:22:30Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Convergence holding: migrations byte-identical 283/283; divergence 71 evidence-plane; zero open PRs
+- Canon: G1 stratification staleness propagating; escrow echo byte-verified; contract-generation dimension design v0.1
