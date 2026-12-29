@@ -4632,3 +4632,9 @@
 ## 2026-12-29T13:16:10.859Z
 - WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-29T12:55:46.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T13:26:10.099Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-29T13:05:22.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-29T13:05:23.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
