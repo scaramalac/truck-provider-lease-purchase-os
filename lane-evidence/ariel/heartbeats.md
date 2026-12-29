@@ -1352,3 +1352,5 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~23:05Z: wave-2c standing instrument re-executed post-merge — census 14/14 stable zero growth, performance descriptor byte-faithful survives merge, escrow recency-consistent; correct null verdict; warm-standing.
 
 - 2026-12-29 ~23:40Z: cross-lane species self-audit — pipe-masked exit-code zero instances in ariel harnesses, failure-direction census pass, instrument census now six rules; SA runway still pending; iteration-9 outstanding; G12 gap absorbed with correct fork framing; warm-standing.
+
+- 2026-12-30 ~00:15Z: EPSILON contamination census independently corroborated — money-movement paths byte-clean, precision refinement (write-plane disclosure persistence exists, consumers all read/disclosure), dual-carrier drift texture noted; instrument self-correction #7 (substring path-matching false-positive); warm-standing.
