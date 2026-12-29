@@ -896,3 +896,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Mission-2 finance surface: no new diffs — escrow.ts in-window commit remains the reviewed composition only.
 - Force-push CLEAN both branches; main forward 62de4499→cd841294 verified legitimate. Zero true collisions.
 - Scanner escalation ~43.5h; authority question ~7.5h. Cert FINAL computed ~140.5h.
+
+
+## Witness cycle 2026-12-29 ~16:10Z — zero delta; burst 149/12h (shallow era, scan-outage day 2)
+
+- Burst 149/12h — third consecutive era peak (139→145→149). New CTO directive in canon: refusal-narration legibility repair (enforcement-plane communication surface, consistent with flash-transport doctrine program).
+- Mission-2 finance surface: no new diffs. Force-push CLEAN both branches; main static cd841294. Zero true collisions.
+- Scanner escalation ~44h; authority question ~8h. Cert FINAL computed ~141h.
