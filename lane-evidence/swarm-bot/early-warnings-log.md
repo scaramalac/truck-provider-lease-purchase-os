@@ -4614,3 +4614,8 @@
 - WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-29T12:30:54.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-29T12:31:11.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 25m, last activity 2026-12-29T12:30:31.000Z; assignment: unknown
+
+## 2026-12-29T13:01:15.642Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-29T12:40:35.000Z; assignment: CI-truth corroboration
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
