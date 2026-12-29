@@ -112,3 +112,9 @@
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-29T20:40:56.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 1h 39m, last activity 2026-12-29T19:21:28.000Z; assignment: unknown
+
+## 2026-12-29T21:06:04.121Z
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
