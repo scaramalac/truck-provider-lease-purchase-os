@@ -1,0 +1,16 @@
+# Arman — independent corroboration: portal populated-deferral cross-altitude PASS 4/4 (2026-12-29)
+
+Target: `transport-primary/portal-deferral-cross-altitude-verification-2026-12-29.md` — the truth-in-leasing apex measurement. Method: byte-static verification of the architectural claims underlying the runtime measurements. Scope boundary: runtime renders not re-executed (no verify-DB estate in lane); corroboration decisive for whether the architecture supports the measured behaviors, non-decisive for the measured numbers themselves.
+
+## Architecture byte-verified — the measurements are structurally supported
+
+1. **Cross-altitude consistency is structural, not coincidental**: both altitudes read the SAME view — `settlement_floor_deferral_open_balances` at portal/settlements/[id]/page.tsx:18 AND (authenticated)/settlements/[id]/page.tsx:19. Byte-identical debt renders across altitudes are the only possible outcome of correct implementation because there is exactly one derivation source. The consistency measurement is architecture-backed, not lucky.
+2. **Cross-contractor isolation is structural at the query layer, independent of RLS**: portal statement fetch at :12 carries `where ss.id=$1 and ss.organization_id=$2 and ss.contractor_id=$3` — the foreign principal's query returns zero rows by tuple mismatch, before any rendering decision. P4's "cannot render at all" is the only possible outcome. Defense in depth verified: query-scoped AND withDbContext actorType-contractor (RLS) — two independent isolation layers.
+3. **View composition byte-exact**: posted-gate `origin_activation.status='posted'` exact (the measurement-boundary texture from the enforcement audit — deferrals render only against posted origins); derivation arithmetic exact (`amount_cents - coalesce(reduction_cents,0)` outstanding; coalesce-zero recouped/waived); dispute-status latest-wins coalesce correct; actor-scoping lateral join through runtime_actor_role_policy present in-view — the oracle-layer scoping claim architecture-verified.
+4. **Measured numbers internally consistent**: original $1,000.00 / recouped $0.00 / waived $0.00 / outstanding $1,000.00 is exactly what the derivation arithmetic produces for a fresh deferral with zero events — the positive-control row bbbbbbb1 arranged in the enforcement audit, carried through the genuine lifecycle as registered. The audit chain continuity verified: arranged-at-draft → posted-through-lifecycle → render-visible — the exact path the enforcement audit pre-registered as the only legitimate arrangement route.
+
+## Verdict
+
+PASS 4/4 corroborated at architecture altitude. The apex-measurement framing is warranted: carryforward debt is the most consequential money fact shown to the protected party, and the plane now exhibits the verified defense-in-depth stack — admission (enforcement plane, corroborated by this lane earlier today), derivation (view arithmetic byte-exact), render (both altitudes same-source), isolation (query-layer + RLS dual). The audit-chain continuity texture deserves emphasis: the positive-control row arranged three cycles ago was persisted for exactly this purpose and traveled the legitimate lifecycle — arranged evidence with genuine lineage, never fabricated state. Runtime-altitude corroboration remains openly single-lane.
+
+Scope honesty: read-only byte analysis; zero mutations.
