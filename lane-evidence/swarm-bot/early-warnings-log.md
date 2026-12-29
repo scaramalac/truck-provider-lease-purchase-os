@@ -4577,3 +4577,8 @@
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-29T11:54:03.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-29T11:55:00.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T12:21:03.661Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
