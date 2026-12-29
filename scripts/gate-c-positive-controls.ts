@@ -1,5 +1,7 @@
 import { validateGateCRegistry, type GateCRegistryEntry } from './gate-c-evidence-registry';
-import { analyzeQueryText, evaluateGateCRepositoryScan, evaluateGateCScan, evaluateMigrationFixtureCallbacks, gateCTargetTables } from './gate-c-evidence-scan';
+import fs from 'node:fs';
+import path from 'node:path';
+import { analyzeQueryText, evaluateGateCRepositoryScan, evaluateGateCScan, evaluateMigrationFixtureCallbacks, gateCTargetTables, readGitTreeScanInputs } from './gate-c-evidence-scan';
 
 export type GateCPositiveControlResult = {
   controls: Array<{
@@ -13,7 +15,45 @@ export type GateCPositiveControlResult = {
   staleEvaluation: ReturnType<typeof evaluateGateCScan>;
 };
 
-export function runGateCPositiveControls(): GateCPositiveControlResult {
+// H-4 (CTO adjudication-scanner-hermeticity-2026-12-27, SH-2 specification consequence):
+// the untracked-residue fixture positive control asserts ABSENT — a probe file written
+// into the working tree but absent from the git tree must be invisible to scan input
+// enumeration. This machine-pins the specification: git-tree scan ignores untracked files.
+export function runUntrackedResidueInputControl(root: string): { id: string; description: string; detected: boolean; detail: string } {
+  const probeRel = 'tests/generated/h4-untracked-residue-input-probe.ts';
+  const probeAbs = path.join(root, probeRel);
+  const probeContent = `
+    import { systemDb } from '@/lib/db';
+    export async function h4ResidueProbe() { await systemDb(async (db) => db.query('delete from users where id=$1', ['probe'])); }
+  `;
+  let preexisting = false;
+  try {
+    preexisting = fs.existsSync(probeAbs);
+    if (preexisting) {
+      return { id: 'untracked-residue-input-absent', description: 'untracked working-tree residue is invisible to git-tree scan input enumeration', detected: false, detail: `control cannot execute: ${probeRel} already exists in the working tree — refusing to overwrite foreign bytes (fail-loud)` };
+    }
+    fs.mkdirSync(path.dirname(probeAbs), { recursive: true });
+    fs.writeFileSync(probeAbs, probeContent, 'utf8');
+    const inputs = readGitTreeScanInputs(root);
+    const absent = !inputs.files.includes(probeRel);
+    return {
+      id: 'untracked-residue-input-absent',
+      description: 'untracked working-tree residue is invisible to git-tree scan input enumeration',
+      detected: absent,
+      detail: absent
+        ? `probe written to working tree, absent from ${inputs.files.length} git-tree inputs (census ${inputs.inputCensusSha256.slice(0, 12)})`
+        : `probe written to working tree but PRESENT in scan inputs — input surface is residue-controllable (specification violation)`
+    };
+  } catch (error) {
+    return { id: 'untracked-residue-input-absent', description: 'untracked working-tree residue is invisible to git-tree scan input enumeration', detected: false, detail: `control errored: ${String((error as Error)?.message ?? error).slice(0, 200)}` };
+  } finally {
+    if (!preexisting) {
+      try { fs.rmSync(probeAbs, { force: true }); } catch { /* cleanup best-effort; control outcome already fail-loud */ }
+    }
+  }
+}
+
+export function runGateCPositiveControls(options: { root?: string } = {}): GateCPositiveControlResult {
   const laneInfrastructure = {
     'lib/db.ts': `
       export function getPool() { return { connect: async () => ({ query: async () => ({ rows: [] }), release: () => undefined }) }; }
@@ -969,5 +1009,27 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       detail: 'unregistered arrangement insert must fire fixture access but not sensitive output'
     }
   ];
+  if (options.root) {
+    controls.push(runUntrackedResidueInputControl(options.root));
+    try {
+      const inputs = readGitTreeScanInputs(options.root);
+      const honesty = inputs.exclusionRegistryHonesty;
+      controls.push({
+        id: 'exclusion-registry-honesty',
+        description: 'scan-input exclusion list is registered, justified, and free of stale entries',
+        detected: honesty.honest,
+        detail: honesty.honest
+          ? `${inputs.excludedScannerFiles.length} registered exclusions, all justified and present in the scanned tree`
+          : `exclusion registry findings: ${honesty.findings.join('; ').slice(0, 300)}`
+      });
+    } catch (error) {
+      controls.push({
+        id: 'exclusion-registry-honesty',
+        description: 'scan-input exclusion list is registered, justified, and free of stale entries',
+        detected: false,
+        detail: `control errored: ${String((error as Error)?.message ?? error).slice(0, 200)}`
+      });
+    }
+  }
   return { controls, passed: controls.every((control) => control.detected), evaluation, staleEvaluation: stale };
 }

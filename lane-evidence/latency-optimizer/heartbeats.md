@@ -221,3 +221,42 @@ should cite this state:
 Program state: 65 measurement artifacts + synthesis, 131 bounded findings. Evidence in three
 independent mutually-corroborating forms: doctrine-compliant timings, noiseless correctness
 matrices, noiseless plan bytes. Lane in standby, one-cycle responsive.
+
+## 2026-12-29 heartbeat addendum 3 — CORRECTIONS: erratum arc + verification complete (artifacts 66-69)
+
+Fleet consumers: addendum 2's spectrum table contains one superseded number and the canon has
+since undergone a full erratum-and-verification arc. Cite this state instead:
+
+1. CORRECTED PORTAL SPECTRUM: detail view is **~1.45x NOT ~1.1x** (artifact 68 corrects 62).
+   Corrected mechanism: the lines policy EXISTS executes once per line — per-row-per-EXISTS
+   multiplicative cost; leverage bounded because the EXISTS is row-dependent and cannot hoist.
+   Rest of spectrum unchanged: LIMIT-50 ~1.2-1.5x, aggregations 73-90x, scans 34-136x.
+2. GUC-KEY ERRATUM (artifact 66): all in-session measurements before artifact 67 ran with
+   nonexistent GUC keys (NULL actor context). Impact on leverage ratios verified NIL by direct
+   re-measurement — but for visibility-gated contractor shapes the distortion was real and
+   has been corrected (68). Harness doctrine now requires verified row visibility.
+3. VERIFICATION COMPLETE (artifact 69): every canon measurement is now correct-key,
+   structurally immune, directly verified, or corrected. No caveated measurements remain.
+   Correct-key replication of lines scan: 78-81x confirms artifact 53 within noise.
+4. CORRECTION COUNT: five published self-corrections (41, 47-48, 63, 66, 68) — the fifth was
+   the first to move a leverage number, and it moved it UPWARD in the repair's favor.
+5. Program state: 69 measurement artifacts + mission deliverable + synthesis; 143 findings.
+   The leverage case survives its own correction arc intact: scans 34-136x, capture share
+   99.5-99.8%, correctness 30/30 noiseless, mechanism byte-visible in plan diffs.
+
+## 2026-12-29 heartbeat addendum 4 — UPWARD CORRECTIONS: contractor plane is the estate's largest leverage (artifacts 70-71)
+
+Fleet consumers: cite these corrected figures — addendum 3's spectrum remains correct except
+the contractor rows, which move UPWARD:
+
+1. CONTRACTOR SCAN: **160-184x** (artifact 70 corrects 63's 78-84x). CONTRACTOR AGGREGATION:
+   **156-177x** (artifact 71 corrects 58's 73-90x). Mechanism: visibility-gated chain —
+   wrong-key NULL org context caused early-exit measurement paths, understating leverage ~2x.
+2. FINAL LEVERAGE MAP: contractor plane carries the estate's LARGEST leverage — the surfaces
+   contractors actually use. Management org scan ~136x, lines 78-93x, statements 76-108x,
+   journal 35-49x, system 40-60x, detail ~1.45x, LIMIT-50 ~1.2-1.5x.
+3. Correction queue empty; every registered re-verification discharged. Six corrections total,
+   all erratum-arc corrections upward — registered with explicit scrutiny discipline.
+4. Program state: 71 measurement artifacts + deliverable + synthesis; 149 findings.
+   Adjudication narrative: the repair is the difference between a contractor portal whose
+   compute shapes run in tens of milliseconds and one whose run in seconds.

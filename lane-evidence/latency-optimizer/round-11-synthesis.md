@@ -207,6 +207,20 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 73 (genus two validated)**: inlining contractor_visible captures 20-21x on statements where genus one yields 1.3-1.5x — two-genus repair program with clean division of labor; adjudication surface now two distinct questions.
+
+**Artifact 72 (statements scan corrected DOWNWARD)**: correct-key direct verification — ~1.15x not 76-108x; contractor_visible residue dominates both textures; but mechanism reveals a second repair genus (manual inlining) with large upside exactly where genus-one fails; correction arc proven directionally honest.
+
+**Artifact 71 (contractor aggregation corrected UPWARD)**: queue discharged — 156-177x correct-key vs wrong-key 73-90x, exactly the predicted direction; corrected leverage map final; contractor portal compute shapes carry the estate's largest leverage.
+
+**Artifact 70 (contractor scan corrected UPWARD)**: correct-key verification 160-184x vs wrong-key 78-84x — visibility-gate distortion struck the contractor path; R11-L152 immunity analysis corrected in scope; every erratum-arc correction has moved numbers upward; contractor is the highest-leverage surface.
+
+**Artifact 69 (lines scan replication)**: correct-key replication 78-81x confirms artifact 53 within noise; management scans structurally distortion-immune (EXISTS short-circuits); distortion-risk map explicit — no caveated measurements remain.
+
+**Artifact 68 (detail view corrected)**: correct-key re-measurement revises detail view ~1.1x to ~1.45x — EXISTS-per-line multiplicative cost structure newly registered; wrong-key visibility-gate blindness upgraded to doctrine; fifth correction, first to move a leverage number.
+
+**Mission deliverable of record**: settlement-portal-latency-measurement.md published — consolidated file:line index-coverage analysis + all percentile/leverage tables + methodology citations; byte-level finding that the species defeats nominal composite-index coverage.
+
 **Artifact 67 (window scaling)**: cost law strongest form — baseline linear in window rows (4.9/11/31ms), hoisted flat ~1ms, leverage 2.9x/12x/29x controlled single-parameter variation; doctrine stack fully stabilized, pair agreement 4-7%.
 
 **Artifact 66 (GUC-key erratum)**: harness bug — wrong GUC keys meant NULL actor context throughout in-session measurement; impact measured directly at nil (correct-key leverage 71-180x brackets wrong-key 136x); fourth self-correction, canon intact.

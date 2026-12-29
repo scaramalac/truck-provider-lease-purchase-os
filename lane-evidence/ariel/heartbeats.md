@@ -1328,3 +1328,19 @@ CTO SA disposition absorbed: full-strip recommended, 0288 held pending coherence
 ## heartbeat — 2026-12-28 cert ~137h — SA atoms amended disposition-independent
 
 CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately encoded in conformance suite) tilts SA disposition toward provision; runway decision genuinely open. SA battery amended in the open (`sa-strip-atoms-addendum-disposition-independence-2026-12-28.md`): SA-3 re-pinned as a FORK — strip→FK-uninsertability, provision→privileged-gate binding — the fork itself is the coherence test against limbo-in-new-costume. SA-2 gains provision-side clause: adjudication output must be enforcement bytes, not prose. Texture registered: dependency-legibility — the difference between residue and design is sometimes only legible in what the test suite depends on; original census read design as limbo. Transport-primary 0287 rendered-altitude 3/3 convergent with ariel's data-plane 9/9 — tri-state closed both altitudes.
+
+- 2026-12-29 ~16:10Z: CTO trigger-mission executed — sixfold dry-run gap report filed (f0b3b2e95); T1-4 discharged-historical with byte-predicates re-verified PASS at tip (gate-c blob hash exact, 270/0287 census, LF-clean); T5/T6 never-fired with six gaps named incl browser-UAT unproven, emitter lineage uninspectable, protocol staleness meta-gap; warm-standing.
+
+- 2026-12-29 ~17:00Z: erratum filed — pin-existence frame in dry-run corrected (7f33a19f binding pin live since before report; negative-existence claims now require per-lane scans); settlement-escrow echo-param fix byte-verified PASS, iteration-9-green prediction registered; heartbeat current, warm-standing.
+
+- 2026-12-29 ~17:45Z: pin lineage byte-resolved (4 pins mapped, designation-chain documentation-gap registered); supersession corroborated with precision correction (undeclared pathspec); three-way predicate structural tension byte-quantified — pin is 194 files/219 commits pre-repair-era, re-cut-vs-stale-certificate fork stated for coordinator; warm-standing.
+
+- 2026-12-29 ~18:30Z: AP-W2 mega-merge verification — migration truth byte-exact (283=270+13 reserved slots filled, 0269 ratified enumeration verified convergent with erratum frame); reversal composition discharged PASS three-plane census; instrument near-miss #5 registered (windowed-scan truncation); warm-standing.
+
+- 2026-12-29 ~19:15Z: seed+fixture three-principal topology closure filed — seed provisions distinct accounting poster/preparer + FC (substrate), escrow fixture arranges tagged distinct principals with copy-forward comprehension (arrangement); impossible-physics registration formally closed all three planes; iteration-9 prediction stands; warm-standing.
+
+- 2026-12-29 ~19:50Z: entry-gate refusal probe discharged byte-decisive — admission cascade correct all stages, management-provenance-only evaluation convergent with union-conversion doctrine; SR-REV battery FULLY CLOSED (every atom verdicted or openly retired); armed inventory now DH-X + wave-2c + SA-runway; warm-standing.
+
+- 2026-12-29 ~20:30Z: pin-divergence reproduction EXACT (194/17412/219 under declared pathspec, convergent with release-tester); widened census quantifies excluded half — 400 files/40,418 insertions incl certification machinery itself; three-way tension restated at honest magnitude; warm-standing.
+
+- 2026-12-29 ~21:10Z: provisioning freshness + migration truth executed live — fresh virgin DB, canonical runner, 283/283 applied zero missing/extra/hash-mismatch, merge mid-chain insertion verified in sequence; T6.1 leg upgraded from 'executable' to EXECUTED at current census; rehearsal-substitution flag self-applied; warm chain retained; warm-standing.

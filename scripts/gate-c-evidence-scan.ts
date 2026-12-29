@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -130,12 +131,132 @@ export const gateCScannerImplementationFiles = [
   'scripts/generate-gate-c-scan-artifact.ts'
 ] as const;
 
-function scanInputFiles(root: string) {
+// H-3 (CTO adjudication-scanner-hermeticity-2026-12-27): exclusion-list registry honesty.
+// Every exclusion from scan inputs is a registered, justified, existence-verified entry —
+// an exclusion surface that could silently grow is exactly the input-manipulation attack
+// SH-2 closed at the enumeration plane, re-opening at the exclusion plane. The registry
+// is validated fail-loud on every scan: unknown-shape entries, entries that do not exist
+// in the scanned tree (stale exclusion hiding nothing — noise), and above all any entry
+// whose file carries query texture the scanner would otherwise measure are surfaced, so
+// the exclusion list can never launder a violation into invisibility.
+export const gateCScanExclusionRegistry = gateCScannerImplementationFiles.map((file) => ({
+  file,
+  justification: 'scanner self-exclusion: scanner implementation files legitimately carry SQL texture (positive-control fixtures, detection patterns) that is scan machinery, not application evidence',
+  registeredAt: '2026-12-29',
+  kind: 'scanner-self-exclusion' as const
+}));
+
+export function validateScanExclusionRegistry(treeFiles: string[]): { honest: boolean; findings: string[] } {
+  const findings: string[] = [];
+  const seen = new Set<string>();
+  for (const entry of gateCScanExclusionRegistry) {
+    if (seen.has(entry.file)) findings.push(`duplicate exclusion entry: ${entry.file}`);
+    seen.add(entry.file);
+    if (!entry.justification || entry.justification.length < 20) findings.push(`exclusion entry ${entry.file} carries no substantive justification — honesty requires the reason be legible`);
+  }
+  // An exclusion entry for a path that does not exist in the scanned tree is stale:
+  // it hides nothing, but its presence degrades the registry's legibility-as-inventory.
+  // treeFiles must be the PRE-exclusion git-tree listing so existence is measured
+  // against what canon contains, not against the post-exclusion input surface.
+  const treeSet = new Set(treeFiles);
+  for (const entry of gateCScanExclusionRegistry) {
+    if (treeFiles.length && !treeSet.has(entry.file)) findings.push(`stale exclusion entry: ${entry.file} absent from the scanned tree — remove or re-justify`);
+  }
+  return { honest: findings.length === 0, findings };
+}
+
+// H-1 (CTO adjudication-scanner-hermeticity-2026-12-27, SH-2 binding): scan input
+// enumeration is git-tree-derived at the scanned ref. The scanner measures the canon
+// tree, not the working tree — fs.readdirSync recursion made every comparative scan
+// claim void by construction (residue-controllable input surface).
+export type GitTreeScanInputs = {
+  ref: string;
+  files: string[];
+  treeFiles: string[];
+  contents: Map<string, string>;
+  blobShas: Map<string, string>;
+  inputCensusSha256: string;
+  excludedScannerFiles: string[];
+  exclusionRegistryHonesty: { honest: boolean; findings: string[] };
+  enumeration: 'git-tree';
+};
+
+function gitOutput(root: string, args: string[]): Buffer {
+  return execFileSync('git', ['-C', root, ...args], { maxBuffer: 512 * 1024 * 1024 }) as unknown as Buffer;
+}
+
+export function readGitTreeScanInputs(root: string, ref = 'HEAD'): GitTreeScanInputs {
+  let listing: string;
+  try {
+    listing = gitOutput(root, ['ls-tree', '-r', ref, '--', ...scanRoots]).toString('utf8');
+  } catch (error) {
+    throw new Error(`gate-c scan input enumeration failed: git ls-tree at ${ref} errored — working-tree scanning is not a ratified gating mode (CTO SH-2); the scan requires a git tree. (${String((error as Error)?.message ?? error).slice(0, 200)})`);
+  }
   const scannerFiles = new Set<string>(gateCScannerImplementationFiles);
-  return scanRoots.flatMap((dir) => sourceFiles(path.join(root, dir)))
-    .map((file) => path.relative(root, file).replace(/\\/g, '/'))
-    .filter((file) => !scannerFiles.has(file))
-    .sort();
+  const allTreeEntries = listing.split('\n')
+    .map((line) => line.trimEnd())
+    .filter((line) => line.length > 0)
+    .map((line) => {
+      const tab = line.indexOf('\t');
+      const meta = line.slice(0, tab).split(' ');
+      return { blobSha: meta[2]!, file: line.slice(tab + 1) };
+    })
+    .filter((entry) => /\.tsx?$/.test(entry.file));
+  const entries = allTreeEntries
+    .filter((entry) => !scannerFiles.has(entry.file))
+    .sort((left, right) => left.file.localeCompare(right.file));
+  if (!entries.length) {
+    throw new Error(`gate-c scan input enumeration failed: git ls-tree at ${ref} yielded zero TypeScript inputs under ${scanRoots.join('/')} — refusing to scan a vacuous input surface (fail-loud; a silent empty scan would fabricate green)`);
+  }
+  const blobs = new Map<string, string>();
+  const uniqueShas = [...new Set(entries.map((entry) => entry.blobSha))];
+  let batchOut: Buffer;
+  try {
+    batchOut = execFileSync('git', ['-C', root, 'cat-file', '--batch'], {
+      input: Buffer.from(`${uniqueShas.join('\n')}\n`, 'utf8'),
+      maxBuffer: 512 * 1024 * 1024
+    }) as unknown as Buffer;
+  } catch (error) {
+    throw new Error(`gate-c scan input read failed: git cat-file --batch errored at ${ref} — refusing partial input surface (fail-loud). (${String((error as Error)?.message ?? error).slice(0, 200)})`);
+  }
+  let offset = 0;
+  for (const sha of uniqueShas) {
+    const headerEnd = batchOut.indexOf(0x0a, offset);
+    if (headerEnd === -1) throw new Error(`gate-c scan input read failed: truncated cat-file batch header for ${sha} — refusing partial input surface`);
+    const header = batchOut.slice(offset, headerEnd).toString('utf8');
+    const parts = header.split(' ');
+    if (parts[1] !== 'blob') throw new Error(`gate-c scan input read failed: ${sha} is not a blob (${header}) at ${ref} — refusing partial input surface`);
+    const size = Number.parseInt(parts[2]!, 10);
+    const contentStart = headerEnd + 1;
+    const contentEnd = contentStart + size;
+    if (contentEnd > batchOut.length) throw new Error(`gate-c scan input read failed: truncated cat-file batch content for ${sha} — refusing partial input surface`);
+    blobs.set(sha, batchOut.slice(contentStart, contentEnd).toString('utf8'));
+    offset = contentEnd + 1; // trailing newline after each object payload
+  }
+  const contents = new Map<string, string>();
+  const blobShas = new Map<string, string>();
+  for (const entry of entries) {
+    const text = blobs.get(entry.blobSha);
+    if (text === undefined) throw new Error(`gate-c scan input read failed: blob ${entry.blobSha} for ${entry.file} absent from batch output — refusing partial input surface`);
+    contents.set(entry.file, text);
+    blobShas.set(entry.file, entry.blobSha);
+  }
+  // H-2: input-file census hash — comparative scan claims without matching input digests
+  // are void by construction, machine-checkable (CTO SH-2).
+  const inputCensusSha256 = sha256Text(entries.map((entry) => `${entry.file}:${entry.blobSha}`).join('\n'));
+  const treeFiles = allTreeEntries.map((entry) => entry.file).sort((left, right) => left.localeCompare(right));
+  const exclusionRegistryHonesty = validateScanExclusionRegistry(treeFiles);
+  return {
+    ref,
+    files: entries.map((entry) => entry.file),
+    treeFiles,
+    contents,
+    blobShas,
+    inputCensusSha256,
+    excludedScannerFiles: [...scannerFiles],
+    exclusionRegistryHonesty,
+    enumeration: 'git-tree'
+  };
 }
 
 function bindingNameContains(node: ts.BindingName | undefined, name: string): boolean {
@@ -1593,16 +1714,21 @@ export function evaluateGateCRepositoryScan(analyses: FileAnalysis[], registry: 
   return { ...evaluation, rows };
 }
 
-export function analyzeRepository(options: ScanOptions = {}) {
+export function analyzeRepository(options: ScanOptions & { contents?: Map<string, string> } = {}) {
   const root = options.root ?? process.cwd();
-  const files = options.files ?? scanInputFiles(root);
-  return files.map((file) => analyzeQueryText(file, fs.readFileSync(path.join(root, file), 'utf8')));
+  if (options.files) {
+    // Caller-controlled explicit file list: content reads follow the caller's paths. This
+    // escape hatch is not a ratified gating mode (CTO SH-2) — it exists for synthetic
+    // harnesses that construct their own input surface.
+    return options.files.map((file) => analyzeQueryText(file, options.contents?.get(file) ?? fs.readFileSync(path.join(root, file), 'utf8')));
+  }
+  const inputs = readGitTreeScanInputs(root);
+  return inputs.files.map((file) => analyzeQueryText(file, inputs.contents.get(file)!));
 }
 
 export function scanRepository(options: ScanOptions = {}) {
   const root = options.root ?? process.cwd();
-  const files = options.files ?? scanInputFiles(root);
-  const analyses = analyzeRepository({ root, files });
+  const analyses = options.files ? analyzeRepository({ root, files: options.files }) : analyzeRepository({ root });
   return scanProjectAnalyses(analyses);
 }
 
@@ -1610,7 +1736,17 @@ function main() {
   const analyses = analyzeRepository();
   const repositoryEvaluation = evaluateGateCRepositoryScan(analyses);
   const rows = repositoryEvaluation.rows;
+  const inputs = readGitTreeScanInputs(process.cwd());
   console.log(JSON.stringify({
+    inputCensus: {
+      enumeration: inputs.enumeration,
+      ref: inputs.ref,
+      fileCount: inputs.files.length,
+      inputCensusSha256: inputs.inputCensusSha256,
+      excludedScannerFiles: inputs.excludedScannerFiles,
+      exclusionRegistryHonest: inputs.exclusionRegistryHonesty.honest,
+      exclusionRegistryFindings: inputs.exclusionRegistryHonesty.findings
+    },
     queryCalls: rows.length,
     unresolved: rows.filter((row) => row.resolution === 'unresolved').length,
     targetRows: rows.filter((row) => row.targetTables.length).length,

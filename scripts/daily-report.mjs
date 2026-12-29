@@ -25,7 +25,10 @@ for (let i = 2; i < process.argv.length; i += 1) {
 const REPO = resolve(args.get('repo') ?? process.cwd());
 const BRANCH = args.get('branch') ?? 'devin/phase11-ancillary-election-consent';
 const HOURS = Number(args.get('hours') ?? 24);
-const v5DocsInput = args.get('v5-docs') ?? process.env.V5_DOCS_DIR ?? null;
+// Default fleet-host v5-docs location when present (design-note documented
+// default; previously unimplemented — CO register silently empty without it).
+const v5DocsInput = args.get('v5-docs') ?? process.env.V5_DOCS_DIR
+  ?? (existsSync('C:/Users/scara/v5-docs/change-orders') ? 'C:/Users/scara/v5-docs' : null);
 const V5_DOCS = v5DocsInput ? resolve(v5DocsInput) : null;
 const OUT_DIR = args.get('out') ? resolve(args.get('out')) : join(REPO, 'lane-evidence/metric/daily-reports');
 const STDOUT = args.has('stdout');
@@ -76,6 +79,20 @@ const tip = git('rev-parse', `origin/${BRANCH}`).trim();
 const tipInfo = git('show', '-s', '--format=%H%n%ci%n%s', tip).trim().split('\n');
 const sinceIso = new Date(Date.now() - HOURS * 3600000).toISOString();
 
+// Lane roster derived mechanically from the lane-evidence/ directory listing at
+// the branch tip — never hardcoded; new lanes are picked up automatically.
+// Read from git (not the working copy) so the report reflects canon state.
+const evidenceRoot = join(REPO, 'lane-evidence');
+const rosterDirs = (() => {
+  const listing = tryGit('ls-tree', '--name-only', `origin/${BRANCH}`, 'lane-evidence/').trim();
+  if (listing) return listing.split('\n').map((l) => l.replace(/\/$/, '').replace(/^lane-evidence\//, '')).filter(Boolean);
+  return existsSync(evidenceRoot)
+    ? readdirSync(evidenceRoot, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
+    : [];
+})();
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const rosterRe = rosterDirs.length ? new RegExp(`\\b(${rosterDirs.map(esc).join('|')})\\b`, 'i') : null;
+
 // --- Section: integration activity (commits = merged work under direct-push doctrine)
 const windowLog = git('log', `origin/${BRANCH}`, `--since=${sinceIso}`, '--format=%H%x09%s').trim().split('\n').filter(Boolean);
 const windowFiles = git('log', `origin/${BRANCH}`, `--since=${sinceIso}`, '--name-only', '--format=COMMIT %H').trim();
@@ -84,11 +101,35 @@ for (const line of windowFiles.split('\n')) {
   const m = line.match(/^lane-evidence\/([^/]+)\//);
   if (m) laneCounts.set(m[1], (laneCounts.get(m[1]) ?? 0) + 1);
 }
+// File-based attribution fallback: map each commit hash to the lane-evidence
+// dirs it touched (subjects often carry no lane mention for implementation work).
+const commitLaneDirs = new Map();
+let cfCommit = null;
+for (const line of windowFiles.split('\n')) {
+  if (line.startsWith('COMMIT ')) { cfCommit = line.slice(7).trim(); continue; }
+  const m = line.match(/^lane-evidence\/([^/]+)\//);
+  if (m && cfCommit) {
+    if (!commitLaneDirs.has(cfCommit)) commitLaneDirs.set(cfCommit, new Set());
+    commitLaneDirs.get(cfCommit).add(m[1]);
+  }
+}
 const laneCommits = new Map();
+let mergeCommitCount = 0;
+const bump = (lane) => laneCommits.set(lane, (laneCommits.get(lane) ?? 0) + 1);
 for (const line of windowLog) {
-  const m = line.match(/lane-evidence\(([^)]+)\)|\b(alva|angel|arsen|atlas|avatar|code-health|compliance|cto|data-analyst|devin-coach|gino|metric|noe|pat|pluto|product-engineer|qa-engineer|release-tester|rob|viktor)\b/i);
-  const lane = (m?.[1] ?? m?.[2] ?? 'shared/unknown').toLowerCase();
-  laneCommits.set(lane, (laneCommits.get(lane) ?? 0) + 1);
+  const [hash, ...rest] = line.split('\t');
+  const subject = rest.join('\t');
+  // Merge commits are integration operations, not lane work — counted separately.
+  if (/^Merge\b/i.test(subject)) { mergeCommitCount += 1; continue; }
+  if (/^m$/i.test(subject.trim())) { bump('trivial-checkpoint'); continue; }
+  const m = subject.match(/lane-evidence\(([^)]+)\)/) ?? (rosterRe ? subject.match(rosterRe) : null);
+  if (m) { bump((m[1]).toLowerCase()); continue; }
+  const dirs = commitLaneDirs.get(hash);
+  if (dirs && dirs.size === 1) { bump([...dirs][0]); continue; }
+  if (dirs && dirs.size > 1) { bump('multi-lane-evidence'); continue; }
+  // No lane mention and no lane-evidence files: implementation-surface work
+  // (product code, migrations, tests) — report it as what it is.
+  bump('implementation-surface');
 }
 
 // --- Section: independent verification artifacts added in window
@@ -102,25 +143,31 @@ for (const line of addedFiles.split('\n')) {
 }
 
 // --- Section: agent utilization — last heartbeat per lane
-const evidenceRoot = join(REPO, 'lane-evidence');
 const lanes = existsSync(evidenceRoot) ? readdirSync(evidenceRoot, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [];
 const now = Date.now();
+// Utilization honesty constraint: activity is the MAX of the heartbeat-file
+// timestamp and the lane's last evidence-commit time. A lane with a stale or
+// time-only-format heartbeat file but fresh evidence commits is ACTIVE — the
+// heartbeat file alone must never silence a working lane. Both signals are
+// measured independently and the fresher one wins.
 const laneStatus = lanes.map((lane) => {
   const hbPath = join(evidenceRoot, lane, 'heartbeats.md');
-  let last = null;
-  let source = 'none';
+  let hbLast = null;
   if (existsSync(hbPath)) {
     const lines = readFileSync(hbPath, 'utf8').split('\n').filter((l) => l.trim());
     const lastLine = [...lines].reverse().find((l) => firstTimestamp(l) !== null);
-    last = lastLine ? firstTimestamp(lastLine) : null;
-    source = 'heartbeat';
-    if (last === null) source = 'unparseable';
+    hbLast = lastLine ? firstTimestamp(lastLine) : null;
   }
-  if (last === null) {
-    // No heartbeat file / unparseable — fall back to last evidence commit time.
-    const ci = tryGit('log', `origin/${BRANCH}`, '-1', '--format=%cI', '--', `lane-evidence/${lane}`).trim();
-    last = ci ? Date.parse(ci) : null;
-    if (last !== null) source = 'evidence-commit';
+  const ci = tryGit('log', `origin/${BRANCH}`, '-1', '--format=%cI', '--', `lane-evidence/${lane}`).trim();
+  const commitLast = ci ? Date.parse(ci) : null;
+  let last = null;
+  let source = 'none';
+  if (hbLast !== null && (commitLast === null || hbLast >= commitLast)) {
+    last = hbLast;
+    source = 'heartbeat';
+  } else if (commitLast !== null) {
+    last = commitLast;
+    source = hbLast === null ? 'evidence-commit' : 'evidence-commit(heartbeat-stale)';
   }
   let age = last === null ? null : now - last;
   const futureDated = age !== null && age < 0;
@@ -142,6 +189,23 @@ for (const ls of laneStatus) {
   }
 }
 
+// --- Section: fleet orders — latest HALT/RESUME directive in CTO evidence.
+// Mechanically significant: a halt order is a fleet-wide blocker by definition.
+let fleetOrder = { state: 'unknown', file: null, date: null };
+const ctoOrderFiles = tryGit('log', `origin/${BRANCH}`, '-n', '400', '--name-only', '--format=', '--', 'lane-evidence/cto')
+  .split('\n').map((l) => l.trim()).filter((l) => /FLEET-(HALT|RESUME)-ORDER/i.test(l));
+if (ctoOrderFiles.length) {
+  // git log emits newest-first; first match is the latest order file.
+  const f = ctoOrderFiles[0];
+  const abs = join(REPO, f);
+  const dateMatch = existsSync(abs) ? readFileSync(abs, 'utf8').match(/\*\*Date:\*\*\s*([^\n]+)/) : null;
+  fleetOrder = {
+    state: /RESUME/i.test(f) ? 'operational (resume order latest)' : 'HALTED',
+    file: f.replace(/^lane-evidence\/cto\//, ''),
+    date: dateMatch ? dateMatch[1].trim() : null
+  };
+}
+
 // --- Section: gate progress — evidence mentions per gate in window
 const gateEvidence = GATE_PATTERNS.map((g) => {
   const matches = verifyArtifacts.filter((a) => g.re.test(a.file));
@@ -149,7 +213,9 @@ const gateEvidence = GATE_PATTERNS.map((g) => {
   return { ...g, artifacts: matches.slice(0, 4), mentions: matches.length + commits };
 });
 // Current gate: declared in the newest CTO posture/directive file that names one.
-let currentGate = 'G0';
+// Honesty constraint: if no declaration is found, report 'undeclared' — never
+// silently default to G0, which would fabricate a posture signal.
+let currentGate = null;
 const ctoDirPath = join(evidenceRoot, 'cto');
 const ctoRecent = tryGit('log', `origin/${BRANCH}`, '-n', '300', '--name-only', '--format=', '--', 'lane-evidence/cto')
   .split('\n').map((l) => l.trim()).filter((l) => l.endsWith('.md'));
@@ -197,6 +263,8 @@ const report = {
   integratedCommit: { sha: tip, date: tipInfo[1], subject: tipInfo[2] },
   integration: {
     commitsInWindow: windowLog.length,
+    mergeCommitsInWindow: mergeCommitCount,
+    contentCommitsInWindow: windowLog.length - mergeCommitCount,
     byLane: Object.fromEntries([...laneCommits.entries()].sort((a, b) => b[1] - a[1])),
     evidenceFilesByLane: Object.fromEntries([...laneCounts.entries()].sort((a, b) => b[1] - a[1])),
     openPrs: 'n/a — direct-push doctrine; no PR channel observable from clone'
@@ -205,7 +273,7 @@ const report = {
     artifactsInWindow: verifyArtifacts.length,
     artifacts: verifyArtifacts.slice(0, 20)
   },
-  gates: { current: currentGate, rows: gateEvidence },
+  gates: { current: currentGate ?? 'undeclared', rows: gateEvidence },
   changeOrders: coRows,
   utilization: {
     lanes: laneStatus.length,
@@ -214,7 +282,8 @@ const report = {
     silent: laneStatus.filter((l) => l.bucket === 'silent' || l.bucket === 'no-signal').length,
     detail: laneStatus.map((l) => ({ lane: l.lane, lastActivityUtc: l.last === null ? null : new Date(l.last).toISOString(), age: l.age === null ? null : relTime(l.age), bucket: l.bucket, source: l.source }))
   },
-  blockers
+  blockers,
+  fleetOrder
 };
 
 // --- markdown rendering
@@ -228,7 +297,7 @@ md.push(`- Tip: \`${tip.slice(0, 12)}\` — ${tipInfo[2]}`);
 md.push(`- Committed: ${tipInfo[1]}`);
 md.push('');
 md.push('## 2. Integration activity (PRs merged/remaining)');
-md.push(`- Changesets integrated in last ${HOURS}h: **${windowLog.length}** (direct-push doctrine: each landed commit ≈ merged work)`);
+md.push(`- Changesets integrated in last ${HOURS}h: **${windowLog.length - mergeCommitCount}** content commits + ${mergeCommitCount} merge/integration operations (direct-push doctrine: each landed content commit ≈ merged work)`);
 md.push(`- Open PRs: **not observable** — no PR channel; unmerged work is lane-local`);
 if (windowLog.length) {
   md.push('| Lane | Commits | Evidence files |');
@@ -247,7 +316,7 @@ if (verifyArtifacts.length) {
 }
 md.push('');
 md.push('## 4. Gate progress (G0–G5)');
-md.push(`- Current posture (CTO-declared): **${currentGate}**`);
+md.push(`- Current posture (CTO-declared): **${currentGate ?? 'undeclared — no gate declaration found in scanned CTO evidence; mention counts below are the only mechanical signal'}**`);
 md.push('| Gate | Deliverable | Exit evidence | Window mentions | Latest artifacts |');
 md.push('|---|---|---|---|---|');
 for (const g of GATE_TABLE) {
@@ -270,13 +339,23 @@ for (const l of report.utilization.detail.sort((a, b) => (a.lastActivityUtc ?? '
   md.push(`| ${l.lane} | ${l.lastActivityUtc ?? '—'} | ${l.age ?? '—'} | ${l.bucket} | ${l.source} |`);
 }
 md.push('');
-md.push('## 7. Critical blockers');
+md.push('## 7. Fleet orders');
+if (fleetOrder.file) {
+  md.push(`- Fleet state: **${fleetOrder.state}** — latest order \`${fleetOrder.file}\`${fleetOrder.date ? ` (${fleetOrder.date})` : ''}`);
+} else {
+  md.push('- No FLEET-HALT/RESUME orders found in scanned CTO evidence');
+}
+md.push('');
+md.push('## 7b. Critical blockers');
 if (blockers.length) for (const b of blockers.slice(0, 15)) md.push(`- **${b.lane}:** ${b.line}`);
 else md.push('- none detected in window heartbeats');
 md.push('');
 md.push('## 8. Launch readiness');
-md.push(`- Gates: currently at **${currentGate}** of G0–G5 (${GATE_TABLE.indexOf(GATE_TABLE.find((g) => g.gate === currentGate)) + 1}/6 in sequence)`);
-md.push(`- Fleet activity: ${report.integration.commitsInWindow} changesets/${HOURS}h; ${report.utilization.active}/${report.utilization.lanes} lanes heartbeating in <6h`);
+md.push(currentGate
+  ? `- Gates: currently at **${currentGate}** of G0–G5 (${GATE_TABLE.indexOf(GATE_TABLE.find((g) => g.gate === currentGate)) + 1}/6 in sequence)`
+  : '- Gates: **no CTO gate declaration detected** in scanned evidence — sequence position not computable from declarations');
+md.push(`- Fleet state: **${fleetOrder.state}**`);
+md.push(`- Fleet activity: ${report.integration.contentCommitsInWindow} content changesets + ${mergeCommitCount} merges/${HOURS}h; ${report.utilization.active}/${report.utilization.lanes} lanes heartbeating in <6h`);
 md.push(`- Blockers detected: ${blockers.length}; verification artifacts landed: ${verifyArtifacts.length}`);
 md.push('- Caveat: readiness is a measured-signal summary; launch authorization remains a CTO/owner decision, not a computed one.');
 md.push('');
