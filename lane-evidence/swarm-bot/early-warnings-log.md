@@ -4653,3 +4653,11 @@
 - RESOLVED: `arman` returned to active (was idle); assignment: unknown
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - WARNING: `local-security-reviewer` entered idle (was active), age 24m, last activity 2026-12-29T13:11:19.000Z; assignment: unknown
+
+## 2026-12-29T13:41:04.336Z
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-29T13:20:10.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
