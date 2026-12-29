@@ -9,3 +9,8 @@
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Convergence holding: migrations byte-identical 283/283; divergence 227; zero open PRs; main stable after atlas wave
 - Canon: CO21-A corroborated byte-exact (dropped-column mechanism); Mission-1 COMPLIANT formal; validity-bounded third axis named
+
+## cycle 375 — 2026-12-29T10:35:33Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Convergence holding: migrations byte-identical 283/283; atlas wave continuing (ancillary unwired write path found, settlement lifecycle byte-proven); divergence 246; zero open PRs
+- Canon: CO21-A repaired same-cycle; settlement document truth PASS 8/8 cross-altitude byte-identical money
