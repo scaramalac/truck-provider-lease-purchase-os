@@ -4480,3 +4480,11 @@
 - WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-29T09:57:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-29T10:26:08.071Z
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-29T10:03:08.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-29T10:04:45.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-29T10:05:44.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-29T10:05:51.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-29T10:05:41.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-29T10:03:45.000Z; assignment: unknown
