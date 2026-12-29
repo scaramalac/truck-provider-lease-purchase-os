@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 82 (genus-two specimen)**: byte-ready inlining DDL with rollback + noiseless verification procedure — both genera now implementation-ready pending adjudication.
+
 **Artifact 81 (genus-two alternative NEGATIVE)**: helper-rewrite shortcut measured at noise — genus two has exactly ONE realization (policy inlining); adjudication surface honestly closed to a binary choice.
 
 **Artifact 80 (security-plane coordination)**: AUTH-C3 vs two-genus repair coordination points — no measurement-validity conflict; genus-two alternative realization registered if inlining disfavored; convergent root-texture insight cross-registered.
