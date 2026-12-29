@@ -4681,3 +4681,15 @@
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-29T13:38:14.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pablo` entered idle (was active), age 26m, last activity 2026-12-29T13:34:10.000Z; assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T14:11:06.483Z
+- CRITICAL: `alva` entered dead (was idle), age 2h 1m, last activity 2026-12-29T12:09:27.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-29T13:48:16.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 27m, last activity 2026-12-29T13:43:16.000Z; assignment: unknown
+- WARNING: `local-security-reviewer` entered idle (was active), age 24m, last activity 2026-12-29T13:46:37.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 26m, last activity 2026-12-29T13:44:15.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 26m, last activity 2026-12-29T13:44:20.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
