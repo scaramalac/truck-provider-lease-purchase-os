@@ -4594,3 +4594,10 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-29T12:19:18.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-29T12:19:25.000Z; assignment: unknown
+
+## 2026-12-29T12:46:07.693Z
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-29T12:22:31.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-29T12:23:51.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-29T12:24:21.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-29T12:24:32.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-29T12:25:03.000Z; assignment: Independent wave verification; note stale heavy-green caveat
