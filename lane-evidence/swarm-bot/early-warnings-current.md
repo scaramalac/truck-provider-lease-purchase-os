@@ -1,22 +1,27 @@
-# SWARM BOT early warnings — current (2026-12-29T14:26:07.134Z)
+# SWARM BOT early warnings — current (2026-12-29T14:31:06.652Z)
 
-Fleet alerts: **0**; lane alerts: **13**; freeze alerts: **15**.
+Fleet alerts: **1**; lane alerts: **16**; freeze alerts: **15**.
+
+- **WARNING** elevated fleet idleness: 12/32 local sessions idle >20m; watch for rate-limit/process degradation
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 2h 16m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
-| critical | anomaly-watcher | dead | 4h 36m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| critical | compliance | dead | 4h 28m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 12h 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | data-analyst | idle | 27m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T13:58:33.000Z |
+| critical | alva | dead | 2h 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
+| critical | anomaly-watcher | dead | 4h 40m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| critical | compliance | dead | 4h 33m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 12h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | data-analyst | idle | 32m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T13:58:33.000Z |
+| warning | metric | idle | 23m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-29T14:07:23.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| warning | pat | idle | 1h 59m | foremost-balance | V5 conformance review | 2026-12-29T12:26:17.000Z |
+| critical | pat | dead | 2h 4m | foremost-balance | V5 conformance review | 2026-12-29T12:26:17.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 2h 37m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
-| critical | qa-engineer | dead | 2h 1m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T12:24:32.000Z |
-| warning | space | idle | 1h 55m | vanilla-router | — | 2026-12-29T12:30:31.000Z |
-| critical | viktor | dead | 2h 1m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T12:25:03.000Z |
+| critical | product-engineer | dead | 2h 42m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
+| critical | qa-engineer | dead | 2h 6m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T12:24:32.000Z |
+| critical | space | dead | 2h | vanilla-router | — | 2026-12-29T12:30:31.000Z |
+| warning | technical-writer | idle | 23m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-29T14:07:42.000Z |
+| warning | transport-primary | idle | 23m | diamond-brand | — | 2026-12-29T14:08:01.000Z |
+| critical | viktor | dead | 2h 6m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T12:25:03.000Z |
 
 ## Freeze-window warnings
 - **critical** e2fa8fd landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(metric): regression-of-repair — remove reintroduced host-specific v5-docs default

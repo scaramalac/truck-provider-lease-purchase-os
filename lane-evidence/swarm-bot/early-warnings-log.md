@@ -4713,3 +4713,10 @@
 - RESOLVED: `rob` returned to active (was dead); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - CRITICAL: `viktor` entered dead (was idle), age 2h 1m, last activity 2026-12-29T12:25:03.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T14:31:06.652Z
+- WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-29T14:07:23.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- CRITICAL: `pat` entered dead (was idle), age 2h 4m, last activity 2026-12-29T12:26:17.000Z; assignment: V5 conformance review
+- CRITICAL: `space` entered dead (was idle), age 2h, last activity 2026-12-29T12:30:31.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-29T14:07:42.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `transport-primary` entered idle (was active), age 23m, last activity 2026-12-29T14:08:01.000Z; assignment: unknown
