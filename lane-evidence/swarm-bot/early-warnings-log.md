@@ -4749,3 +4749,11 @@
 - WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-29T14:25:58.000Z; assignment: unknown
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-29T14:22:46.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-29T14:22:13.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-29T14:51:06.787Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-29T14:29:38.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
