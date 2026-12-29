@@ -18,3 +18,7 @@
 
 ## 2026-12-29T15:51:03.658Z
 - RESOLVED: `qa-engineer` returned to active (was dead); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T16:01:05.841Z
+- CRITICAL: `data-analyst` entered dead (was idle), age 2h 2m, last activity 2026-12-29T13:58:33.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-29T15:39:22.000Z; assignment: Independent wave verification; note stale heavy-green caveat
