@@ -4542,3 +4542,7 @@
 - WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-29T11:03:34.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `data-analyst` entered idle (was active), age 24m, last activity 2026-12-29T11:01:21.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-29T11:01:21.000Z; assignment: V5 conformance review
+
+## 2026-12-29T11:31:04.774Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-29T11:07:24.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
