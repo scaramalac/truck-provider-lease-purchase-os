@@ -99,3 +99,8 @@
 - RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-29T18:23:59.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-29T18:25:39.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T19:11:05.667Z
+- WARNING: `cto` entered idle (was active), age 39m, last activity 2026-12-29T18:31:34.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
