@@ -21,6 +21,7 @@
 
 | 2026-12-29 | pmr scan | 25.7x / 29.4x | **23-30x holds exactly** | original correct-key 23.1-29.7x same day; near-identical replication — LEDGER COMPLETE, all scan shapes covered |
 | 2026-12-29 | freight mgmt scan (post-churn in-session) | 201x / 168x server-side | **71-201x — envelope holds, upper edge extended** | harness-contamination incident; see R11-L198/L199 — server-side timing decisive |
+| 2026-12-29 | contractor scan (in-session methodology) | 142x / 133x server-side | **113-184x holds exactly** | first contractor replication under corrected server-side doctrine — zero broken classes stands |
 
 ## Findings
 
