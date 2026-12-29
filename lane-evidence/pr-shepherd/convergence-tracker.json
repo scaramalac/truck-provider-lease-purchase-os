@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T10:56:54Z",
+  "generatedAt": "2026-12-29T11:19:09Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "266deb633d4d",
+    "originIntegration": "ff46f9669c16",
     "originMain": "711b43aa55ba",
-    "note": "refs measured 10:56Z 2026-12-29 via ls-remote live"
+    "note": "refs measured 11:19Z 2026-12-29 via ls-remote live"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -487,28 +487,32 @@
       "timestamp": "2026-12-29T10:56:54Z",
       "verification": "curl live-verified 10:56Z \u2014 all nine CLOSED, zero reopens",
       "note": "Convergence holding \u2014 migrations byte-identical 283/283 hash-bound; atlas wave ancillary residue closure plane census finalized; divergence 282; zero open PRs; deferral enforcement PASS 7/7"
+    },
+    {
+      "cycle": 377,
+      "timestamp": "2026-12-29T11:19:09Z",
+      "verification": "curl live-verified 11:19Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Convergence holding \u2014 migrations byte-identical 283/283; divergence 306; zero open PRs; ALERT: G1 six-PR sequence staged for ratification \u2014 age register watch armed for incoming PRs; corruption-scan self-reference red-by-construction"
     }
   ],
-  "lastCycle": 376,
-  "lastVerified": "2026-12-29T10:56:54Z",
+  "lastCycle": 377,
+  "lastVerified": "2026-12-29T11:19:09Z",
   "convergence": {
-    "measuredAt": "2026-12-29T10:56:54Z",
-    "divergenceCountIntegrationAhead": 282,
+    "measuredAt": "2026-12-29T11:19:09Z",
+    "divergenceCountIntegrationAhead": 306,
     "divergenceCountMainAhead": 10,
     "migrationOverlap": {
       "mainCount": 283,
       "integrationCount": 283,
       "setsIdentical": true,
-      "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql",
-      "hashBound283": "viktor canon confirms 283/283 hash-bound"
+      "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql"
     },
-    "mainMovement": "atlas wave: ancillary residue closure \u2014 tax filing + coverage positives, plane census finalized (7th commit in 6 cycles)",
-    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283 hash-bound per fleet canon; divergence 246\u2192282; zero product divergence; canon: Mission-1 COMPLIANT formal ratified in viktor cycle-604, deferral enforcement PASS 7/7, violation-repair-velocity accountability maximum"
+    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283; divergence 282\u2192306 evidence-plane; zero product divergence; canon: corruption-scan self-reference finding CI stratum red-by-construction, G1 implementation six-PR dependency-ordered sequence STAGED FOR RATIFICATION \u2014 open PRs may appear soon, age register on watch"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T10:56:54Z",
+    "measuredAt": "2026-12-29T11:19:09Z",
     "openCount": 0,
     "register": [],
-    "note": "zero open PRs \u2014 no rotting possible"
+    "note": "zero open PRs \u2014 but G1 six-PR sequence staged for ratification per software-factory canon; register armed for incoming PRs"
   }
 }
