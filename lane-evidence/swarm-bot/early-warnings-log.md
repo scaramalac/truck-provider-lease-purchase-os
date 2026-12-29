@@ -4628,3 +4628,7 @@
 - RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-29T12:48:10.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T13:16:10.859Z
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-29T12:55:46.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
