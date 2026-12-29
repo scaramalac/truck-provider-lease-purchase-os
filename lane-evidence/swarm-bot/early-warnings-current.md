@@ -1,17 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-29T12:31:04.303Z)
+# SWARM BOT early warnings — current (2026-12-29T12:41:14.560Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **20**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **20**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
-| critical | anomaly-watcher | dead | 2h 40m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| critical | compliance | dead | 2h 33m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 10h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | alva | idle | 31m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
+| critical | anomaly-watcher | dead | 2h 51m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-29T12:19:18.000Z |
+| critical | compliance | dead | 2h 43m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 10h 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | dana | idle | 21m | silk-field | — | 2026-12-29T12:19:25.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 42m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
+| info | product-engineer | idle | 52m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
+| warning | rob | idle | 25m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T12:15:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 23bce0c landed on a frozen product surface after HARD FREEZE with no exemption channel: corruption scan self-reference repair: representation-escaped specimens — watcher does not exempt itself
