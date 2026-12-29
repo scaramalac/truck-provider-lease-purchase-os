@@ -877,3 +877,14 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Mission-2 finance surface: no NEW lib/finance-settlement-escrow diffs — the only in-window change remains `56248d8f4` escrow composition reviewed and cited benign-positive last cycle. Financial-invariance surface stable.
 - Force-push CLEAN both branches; main static a012df04; zero true collisions. Burst 139/12h — NEW ERA PEAK, exceeding the prior 123. Implementation throughput re-accelerating; the workload regime that defeated the scanner is intensifying, not abating — registered as continued decision-relevant input for the authority question.
 - Scanner escalation ~42.5h; authority question ~6.5h. Cert FINAL computed ~139.5h.
+
+
+## Witness cycle 2026-12-29 ~15:00Z — adjudication revision doctrine texture (shallow era, scan-outage day 2)
+
+**Significant canon texture — CTO lockout adjudication REVISION (erratum-2):**
+- The accepted-risk verdict on the lockout-state timing channel is narrowed, not inverted: byte-confirmed against migration 0225 that the throttle counts per-email, so under password spraying (the dominant real-world shape) per-email counts stay at 1, the throttle never engages, and the timing channel is UNREACHABLE under spraying — the channel exists only inside the per-account shape the throttle genuinely resists.
+- Doctrine ratified estate-wide: attack-shape decomposition as standing method — "a control is verdicted per attack-shape it engages, never generically"; documented acceptance framed otherwise "would have been laundering-by-omission, which is exactly what the estate's doctrine program exists to prevent."
+- Witness significance: the CTO revising its own accepted-risk adjudication within 24h on byte-confirmed erratum is the epistemic-honesty texture at the governance layer — same genus as the noiseless self-corrections witnessed in corrective arcs, now at the risk-acceptance layer. Positive evidence.
+- Mission-2 finance surface: no new diffs — same escrow composition commit in window, reviewed benign-positive.
+- Force-push CLEAN both branches; main forward a012df04→62de4499 verified legitimate. Zero true collisions. Burst 129/12h — sustained near era peak.
+- Scanner escalation ~43h; authority question ~7h. Cert FINAL computed ~140h.
