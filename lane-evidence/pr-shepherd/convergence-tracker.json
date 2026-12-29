@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T07:59:43Z",
+  "generatedAt": "2026-12-29T08:22:30Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "f56c0dd6b5d8bfc960f14ff4862b3755dd3e31d2",
-    "originMain": "64aec39f90da8f2c805f984ec8e9b1f1320bed65",
-    "note": "refs measured ~08:00Z 2026-12-29 via ls-remote"
+    "originIntegration": "b426c287496d",
+    "originMain": "64aec39f90da",
+    "note": "refs measured 08:22Z 2026-12-29 via ls-remote live"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -439,13 +439,19 @@
       "timestamp": "2026-12-29T07:59:43Z",
       "verification": "curl live-verified 07:59Z \u2014 all nine CLOSED, zero reopens",
       "note": "Convergence holding \u2014 migrations byte-identical 283/283; divergence 53 evidence-plane commits; zero open PRs; measurement-honesty note: bare-clone staleness detected and corrected to ls-remote live measurement"
+    },
+    {
+      "cycle": 369,
+      "timestamp": "2026-12-29T08:22:30Z",
+      "verification": "curl live-verified 08:22Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Convergence holding \u2014 migrations byte-identical 283/283; divergence 71 evidence-plane; zero open PRs; canon: G1 stratification, escrow echo byte-verified, contract-generation design v0.1"
     }
   ],
-  "lastCycle": 368,
-  "lastVerified": "2026-12-29T07:59:43Z",
+  "lastCycle": 369,
+  "lastVerified": "2026-12-29T08:22:30Z",
   "convergence": {
-    "measuredAt": "2026-12-29T07:59:43Z",
-    "divergenceCountIntegrationAhead": 53,
+    "measuredAt": "2026-12-29T08:22:30Z",
+    "divergenceCountIntegrationAhead": 71,
     "divergenceCountMainAhead": 3,
     "migrationOverlap": {
       "mainCount": 283,
@@ -453,10 +459,10 @@
       "setsIdentical": true,
       "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql"
     },
-    "assessment": "content convergence holding \u2014 migration sets byte-identical 283/283; evidence/verification-plane divergence growing (31\u219253) as fleet work accumulates on integration; zero product divergence; measurement note: bare-clone refspec staleness discovered and corrected this cycle \u2014 refs now measured via ls-remote live"
+    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283; divergence 53\u219271 evidence/verification-plane accumulation; zero product divergence; canon: G1 stratification staleness finding propagating, escrow echo fix byte-verified, contract-generation dimension design"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T07:59:43Z",
+    "measuredAt": "2026-12-29T08:22:30Z",
     "openCount": 0,
     "register": [],
     "note": "zero open PRs \u2014 no rotting possible"
