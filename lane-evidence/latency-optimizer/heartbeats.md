@@ -243,3 +243,20 @@ since undergone a full erratum-and-verification arc. Cite this state instead:
 5. Program state: 69 measurement artifacts + mission deliverable + synthesis; 143 findings.
    The leverage case survives its own correction arc intact: scans 34-136x, capture share
    99.5-99.8%, correctness 30/30 noiseless, mechanism byte-visible in plan diffs.
+
+## 2026-12-29 heartbeat addendum 4 — UPWARD CORRECTIONS: contractor plane is the estate's largest leverage (artifacts 70-71)
+
+Fleet consumers: cite these corrected figures — addendum 3's spectrum remains correct except
+the contractor rows, which move UPWARD:
+
+1. CONTRACTOR SCAN: **160-184x** (artifact 70 corrects 63's 78-84x). CONTRACTOR AGGREGATION:
+   **156-177x** (artifact 71 corrects 58's 73-90x). Mechanism: visibility-gated chain —
+   wrong-key NULL org context caused early-exit measurement paths, understating leverage ~2x.
+2. FINAL LEVERAGE MAP: contractor plane carries the estate's LARGEST leverage — the surfaces
+   contractors actually use. Management org scan ~136x, lines 78-93x, statements 76-108x,
+   journal 35-49x, system 40-60x, detail ~1.45x, LIMIT-50 ~1.2-1.5x.
+3. Correction queue empty; every registered re-verification discharged. Six corrections total,
+   all erratum-arc corrections upward — registered with explicit scrutiny discipline.
+4. Program state: 71 measurement artifacts + deliverable + synthesis; 149 findings.
+   Adjudication narrative: the repair is the difference between a contractor portal whose
+   compute shapes run in tens of milliseconds and one whose run in seconds.
