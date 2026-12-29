@@ -17,6 +17,8 @@
 
 | 2026-12-29 | journal_lines scan | 22.5x / 26.0x | **22.5-30x cross-day** | original correct-key 28-30x same day; fifth shape, zero broken classes |
 
+| 2026-12-29 | system estate scan | 45.7x / 56.4x | **40-60x holds exactly** | original 40.3-60.4x same day; replication lands inside original envelope — tightest replication yet |
+
 ## Findings
 
 **R11-L186 — contractor scan cross-day envelope: 113-184x, magnitude class two-orders stable**.
