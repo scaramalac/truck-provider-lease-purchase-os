@@ -4428,3 +4428,7 @@
 - RESOLVED: `atlas` returned to active (was dead); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - RESOLVED: `pat` returned to active (was dead); assignment: V5 conformance review
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-29T08:12:08.000Z; assignment: Security review/verdict relay
+
+## 2026-12-29T08:41:06.300Z
+- RESOLVED: `data-analyst` returned to active (was dead); assignment: CO baseline/provisional report corrections
+- RESOLVED: `viktor` returned to active (was dead); assignment: Independent wave verification; note stale heavy-green caveat

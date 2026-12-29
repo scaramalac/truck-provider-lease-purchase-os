@@ -1,22 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-29T08:36:05.533Z)
+# SWARM BOT early warnings — current (2026-12-29T08:41:06.300Z)
 
-Fleet alerts: **0**; lane alerts: **13**; freeze alerts: **30**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **28**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 14h 22m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
-| critical | anomaly-watcher | dead | 14h 35m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
-| critical | compliance | dead | 14h 19m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
-| critical | cto | dead | 6h 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| critical | data-analyst | dead | 14h 39m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T17:57:02.000Z |
+| critical | alva | dead | 14h 27m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
+| critical | anomaly-watcher | dead | 14h 40m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
+| critical | compliance | dead | 14h 24m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
+| critical | cto | dead | 6h 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 4h 37m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
-| critical | qa-engineer | dead | 14h 39m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
-| warning | security-reviewer | idle | 23m | cloud/evidence-only | Security review/verdict relay | 2026-12-29T08:12:08.000Z |
-| critical | space | dead | 14h 42m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
-| critical | viktor | dead | 14h 39m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T17:57:02.000Z |
+| critical | product-engineer | dead | 4h 42m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
+| critical | qa-engineer | dead | 14h 44m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
+| warning | security-reviewer | idle | 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-29T08:12:08.000Z |
+| critical | space | dead | 14h 47m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
 
 ## Freeze-window warnings
 - **critical** f7981d0 landed on a frozen product surface after HARD FREEZE with no exemption channel: metric: daily-report machinery v2 — mechanical roster, merge separation, max-signal utilization, fleet-order detection, CO register repaired
@@ -47,5 +45,3 @@ Fleet alerts: **0**; lane alerts: **13**; freeze alerts: **30**.
 - **critical** 4e6225f landed on a frozen product surface after HARD FREEZE with no exemption channel: LP16 refinement: correction idempotency-conflict throws converted to keyed refusal redirects — rollback-then-redirect propagates through withDbContext rethrow; absorb-disclosure already correct at primitive (duplicate returns existing object id); three banner keys added
 - **critical** db53027 landed on a frozen product surface after HARD FREEZE with no exemption channel: D1 adjudication: flash-insert failure degrades to keyed fault-independent literal, never bare redirect — silence is not success; enforcement-notice-unavailable key rendered on all six flash-consuming surfaces; key asserts nothing about success/state so fabrication launders nothing
 - **critical** 1d9ee2d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
-- **critical** 9701e72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Immutability trigger: program_options rows referenced by executed contract_instances refuse update/delete at the data plane
-- **critical** f8a4929 landed on a frozen product surface after HARD FREEZE with no exemption channel: Flash wave-1: server-verified enforcement-flash transport (migration 0268, security-definer write path, settlements consumer) + block-scoping defect repairs across tonight's conversion wave
