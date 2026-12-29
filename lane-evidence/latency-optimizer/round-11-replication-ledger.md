@@ -19,12 +19,16 @@
 
 | 2026-12-29 | system estate scan | 45.7x / 56.4x | **40-60x holds exactly** | original 40.3-60.4x same day; replication lands inside original envelope — tightest replication yet |
 
+| 2026-12-29 | pmr scan | 25.7x / 29.4x | **23-30x holds exactly** | original correct-key 23.1-29.7x same day; near-identical replication — LEDGER COMPLETE, all scan shapes covered |
+
 ## Findings
 
 **R11-L186 — contractor scan cross-day envelope: 113-184x, magnitude class two-orders stable**.
 Absolute baseline costs vary ~2x across days (6.6-13.5s for identical scans) purely with host
 state — reinforcing that absolute millisecond citations are measurement-day contingent while
 ratio envelopes are the durable evidence.
+
+**R11-L189 — LEDGER COMPLETE**: with pmr replicating at 25.7-29.4x against its same-day 23-30x, every scan shape in the canon now carries cross-day replication evidence. Seven shapes, zero broken magnitude classes, envelopes holding or widening slightly with host-state variance. The replication program's verdict: the leverage canon is a durable property of the system, not measurement-day accident. Future replications append as drift surveillance rather than gap-filling.
 
 **R11-L188 — third shape in the ledger, same verdict**: settlement_lines replicates at 94-107x against its same-day 78-81x — cross-day envelope 78-107x. Three shapes, three confirmations, zero broken classes. The ledger now covers management, contractor, and EXISTS-carrying genera.
 

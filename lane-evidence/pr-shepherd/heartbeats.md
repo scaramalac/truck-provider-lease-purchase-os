@@ -71,3 +71,8 @@
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Reconciliation rhythm holding: migrations byte-identical 283/283; divergence 133 fresh accumulation; zero open PRs
 - Canon: GAP-4 browser-plane closure — settlement-escrow e2e PASSED on ariel host; freight admission plane 5/5 PASS genuine calculation-plane unblock executed; PAT delta 606 consolidating refusal-narration + export four-genera closure + GAP-4
+
+## cycle 387 — 2026-12-29T15:50:17Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Reconciliation rhythm holding: migrations byte-identical 283/283; divergence 157 fresh accumulation; zero open PRs
+- Canon: calculation plane truth verification 7/7 PASS — first genuine origination cent-exact; SH-2 conversion verified PASS violation-surfacing as proof of value redness-routing gap registered; crypto arc complete DEF-EV census; drift-watch 584 zero repairs

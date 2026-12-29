@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Replication ledger COMPLETE (artifact 78+)**: pmr replication 25.7-29.4x closes coverage — all scan shapes cross-day replicated, zero broken magnitude classes; leverage canon is durable system property, replications continue as drift surveillance.
+
 **Artifact 78 (replication ledger — standing)**: contractor scan cross-day envelope 113-184x; no replication has broken a magnitude class; two-order claim now cross-day cross-shape stable.
 
 **Artifact 77 (temporal replication)**: cross-day replication 80-89x within envelope — magnitude classes temporally stable, point estimates host-dependent through denominator noise; cite envelopes not points; standing replication practice established.
