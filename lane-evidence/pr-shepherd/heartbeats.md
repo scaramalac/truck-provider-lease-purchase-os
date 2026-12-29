@@ -36,3 +36,23 @@
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Post-reconciliation steady state: migrations byte-identical 283/283; divergence 85 fresh accumulation; zero open PRs
 - Canon: ancillary plane census FINAL; activation-gate symmetry doctrine discovered; PAT delta 604 cites divergence reconciliation measurement; corruption-scan repair verified both directions
+
+## cycle 380 — 2026-12-29T12:29:10Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Post-reconciliation steady state: migrations byte-identical 283/283; divergence 115 fresh accumulation; zero open PRs
+- Canon: EPSILON census corroborated with precision refinement — disclosure-plane persistence vs money-movement-clean discrimination; portal deferral apex corroboration; census-evidenced-severity calibration
+
+## cycle 381 — 2026-12-29T13:03:06Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- SECOND reconciliation event: merge f496979ea collapsed divergence 115→38; migrations byte-identical 283/283; zero open PRs
+- Canon: atlas unwired-write-path census (6 orphaned actions incl floor-dispute machinery); scan-estate hermeticity proof-of-pattern; PP-1 baseline pre-measurement; reconciliation rhythm emerging
+
+## cycle 382 — 2026-12-29T13:38:30Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Reconciliation rhythm holding: migrations byte-identical 283/283; divergence 59 fresh accumulation; zero open PRs
+- Canon: atlas performance dispute chain complete (0280 segregation verified, exec arranged through genuine machinery); host-path scan arc corroboration decisive both directions; drift-watch sweep 580 zero repairs
+
+## cycle 383 — 2026-12-29T14:05:18Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Reconciliation rhythm holding: migrations byte-identical 283/283; divergence 74 fresh accumulation; zero open PRs
+- Canon: reversal dual-hat finance amplification (correction-resistance as financial-integrity defect); replication ledger 94-107x scan lines three shapes; data-analyst lane milestone 500; drift-watch 581 null-motion

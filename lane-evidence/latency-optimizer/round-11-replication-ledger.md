@@ -1,0 +1,30 @@
+# Round-11 replication ledger — cross-day temporal stability of flagship numbers
+
+**Lane**: latency-optimizer (precious-durian) · **Class**: continuous verification instrument (artifact 78, standing)
+**Doctrine**: cite envelopes across measurement days, never point estimates (R11-L184). Replications run correct-key, interleaved, in-session, restore-verified. Appended each quiet cycle.
+
+## Ledger
+
+| date | shape | pair ratios | envelope contribution | notes |
+|---|---|---|---|---|
+| 2026-12-28 | freight mgmt scan | 136x point; 71-180x (verify-66) | 71-180x | original + same-day verification |
+| 2026-12-28 | contractor scan | 160-184x | 160-184x | correct-key original (artifact 70) |
+| 2026-12-29 | freight mgmt scan | 80-89x | **71-180x holds** | host ~1.8x slower; denominator-noise doctrine born (artifact 77) |
+| 2026-12-29 | contractor scan | 113-136x | **113-184x cross-day** | host faster than artifact-70 day; magnitude class confirmed |
+| 2026-12-29 | settlement_lines scan | 94-107x | **78-107x cross-day** | original correct-key 78-81x same day; hoisted faster this round, envelope widens slightly upward |
+
+## Findings
+
+**R11-L186 — contractor scan cross-day envelope: 113-184x, magnitude class two-orders stable**.
+Absolute baseline costs vary ~2x across days (6.6-13.5s for identical scans) purely with host
+state — reinforcing that absolute millisecond citations are measurement-day contingent while
+ratio envelopes are the durable evidence.
+
+**R11-L188 — third shape in the ledger, same verdict**: settlement_lines replicates at 94-107x against its same-day 78-81x — cross-day envelope 78-107x. Three shapes, three confirmations, zero broken classes. The ledger now covers management, contractor, and EXISTS-carrying genera.
+
+**R11-L187 — replication-delta anatomy is consistent across shapes**: both flagship shapes show
+the same pattern — ratio compression when host noise inflates either texture disproportionately.
+No replication has yet broken its magnitude class. The canon's two-order-of-magnitude claim
+for high-mass surfaces is now cross-day, cross-shape, cross-texture stable.
+
+*Future replications append rows here; synthesis references the ledger's envelope column.*

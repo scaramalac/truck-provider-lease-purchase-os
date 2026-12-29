@@ -1352,3 +1352,11 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~23:05Z: wave-2c standing instrument re-executed post-merge — census 14/14 stable zero growth, performance descriptor byte-faithful survives merge, escrow recency-consistent; correct null verdict; warm-standing.
 
 - 2026-12-29 ~23:40Z: cross-lane species self-audit — pipe-masked exit-code zero instances in ariel harnesses, failure-direction census pass, instrument census now six rules; SA runway still pending; iteration-9 outstanding; G12 gap absorbed with correct fork framing; warm-standing.
+
+- 2026-12-30 ~00:15Z: EPSILON contamination census independently corroborated — money-movement paths byte-clean, precision refinement (write-plane disclosure persistence exists, consumers all read/disclosure), dual-carrier drift texture noted; instrument self-correction #7 (substring path-matching false-positive); warm-standing.
+
+- 2026-12-30 ~00:50Z: quiet vigil — canon stable 283/0287, zero new migrations since hash-bound verification; scan-estate hermeticity generalized (ci-doctor owner, release-tester verified PASS, correctly no ariel duplication); corruption-scan stratum CI-wired and verified — validate chain unblocked in principle, iteration-9 run outstanding with settlement-escrow prediction live; armed inventory unchanged (DH-X, SA-runway); continuous-verification posture, no manufactured work; warm-standing.
+
+- 2026-12-30 ~01:20Z: SR-REV ratified-enumeration operability measured 5/5 at migrations-only altitude — registry divergence formally closed; DUAL-HAT STRUCTURAL REQUIREMENT measured (entry-gate FC + poster accounting + SoD jointly unsatisfiable single-roled); seed default estate has no dual-hat principal — reversal impossible until org dual-roles someone; adjudication input filed; warm-standing.
+
+- 2026-12-30 ~01:55Z: export-surface spotcheck — general-ledger.csv sound all layers (governance-before-generation, vector structurally absent, formula-injection dead, evidence recording); doctrine propagation confirmed at 2/2 CSV routes; dual-hat measurement absorbed fleet-wide (avatar/metric); warm-standing.

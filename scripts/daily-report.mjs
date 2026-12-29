@@ -25,10 +25,12 @@ for (let i = 2; i < process.argv.length; i += 1) {
 const REPO = resolve(args.get('repo') ?? process.cwd());
 const BRANCH = args.get('branch') ?? 'devin/phase11-ancillary-election-consent';
 const HOURS = Number(args.get('hours') ?? 24);
-// Default fleet-host v5-docs location when present (design-note documented
-// default; previously unimplemented — CO register silently empty without it).
-const v5DocsInput = args.get('v5-docs') ?? process.env.V5_DOCS_DIR
-  ?? (existsSync('C:/Users/scara/v5-docs/change-orders') ? 'C:/Users/scara/v5-docs' : null);
+// v5-docs location comes ONLY from --v5-docs or V5_DOCS_DIR — never a hardcoded
+// host path. (Regression-of-repair guard: 4b0105f26 removed exactly such a
+// default; the v2 rewrite reintroduced it and the hermetic host-path scan
+// caught it red on canon. Host-specific paths do not belong in tree bytes —
+// the operator configures the path at invocation time.)
+const v5DocsInput = args.get('v5-docs') ?? process.env.V5_DOCS_DIR ?? null;
 const V5_DOCS = v5DocsInput ? resolve(v5DocsInput) : null;
 const OUT_DIR = args.get('out') ? resolve(args.get('out')) : join(REPO, 'lane-evidence/metric/daily-reports');
 const STDOUT = args.has('stdout');

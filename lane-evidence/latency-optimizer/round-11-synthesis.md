@@ -207,6 +207,10 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 78 (replication ledger — standing)**: contractor scan cross-day envelope 113-184x; no replication has broken a magnitude class; two-order claim now cross-day cross-shape stable.
+
+**Artifact 77 (temporal replication)**: cross-day replication 80-89x within envelope — magnitude classes temporally stable, point estimates host-dependent through denominator noise; cite envelopes not points; standing replication practice established.
+
 **Artifact 76 (pmr verified — canon verification 100% COMPLETE)**: 23-30x correct-key matches wrong-key within noise; no indirect numbers remain anywhere; measurement mission terminally discharged across three eras.
 
 **Artifact 75 (journal verified, matrix CLOSED)**: correct-key 28-30x within noise of wrong-key figure; scan-matrix correct-key verification complete — every genus direct-verified or confidence-registered; erratum arc fully discharged.
