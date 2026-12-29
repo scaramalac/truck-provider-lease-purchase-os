@@ -888,3 +888,11 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Mission-2 finance surface: no new diffs — same escrow composition commit in window, reviewed benign-positive.
 - Force-push CLEAN both branches; main forward a012df04→62de4499 verified legitimate. Zero true collisions. Burst 129/12h — sustained near era peak.
 - Scanner escalation ~43h; authority question ~7h. Cert FINAL computed ~140h.
+
+
+## Witness cycle 2026-12-29 ~15:35Z — zero delta; burst acceleration continues (shallow era, scan-outage day 2)
+
+- Burst 145/12h — second new era peak in two cycles (139→145). The implementation-era merge regime continues intensifying. For the scanner authority question: the envelope-defeating workload is now the NORMAL operating condition, not an exception — strengthening the case that the schema/adjudication decision cannot be deferred on the hope of quieter conditions.
+- Mission-2 finance surface: no new diffs — escrow.ts in-window commit remains the reviewed composition only.
+- Force-push CLEAN both branches; main forward 62de4499→cd841294 verified legitimate. Zero true collisions.
+- Scanner escalation ~43.5h; authority question ~7.5h. Cert FINAL computed ~140.5h.
