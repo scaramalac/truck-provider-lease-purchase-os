@@ -1,20 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-29T15:41:04.695Z)
+# SWARM BOT early warnings — current (2026-12-29T15:51:03.658Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 3h 31m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
-| critical | anomaly-watcher | dead | 5h 50m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| critical | compliance | dead | 5h 43m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 13h 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | data-analyst | idle | 1h 42m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T13:58:33.000Z |
+| critical | alva | dead | 3h 41m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
+| critical | anomaly-watcher | dead | 6h | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| critical | compliance | dead | 5h 53m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 13h 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | data-analyst | idle | 1h 52m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T13:58:33.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 3h 52m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
-| critical | qa-engineer | dead | 3h 16m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T12:24:32.000Z |
-| critical | space | dead | 3h 10m | vanilla-router | — | 2026-12-29T12:30:31.000Z |
+| critical | product-engineer | dead | 4h 2m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
+| critical | space | dead | 3h 20m | vanilla-router | — | 2026-12-29T12:30:31.000Z |
 
 ## Freeze-window warnings
 - **critical** 657e933 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: evidence-artifact-size-scan hermetic conversion (SH-2) + violation surfacing evidence
@@ -32,4 +31,3 @@ Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **16**.
 - **critical** 0fbe939 landed on a frozen product surface after HARD FREEZE with no exemption channel: 0287 actor-class unclassified-provenance repair (certification-blocking, adjudication lane-evidence/cto/adjudication-0225-728)
 - **critical** 7ba582a landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** 1000748 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
-- **critical** c551940 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent

@@ -15,3 +15,6 @@
 ## 2026-12-29T15:41:04.695Z
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-29T15:51:03.658Z
+- RESOLVED: `qa-engineer` returned to active (was dead); assignment: Seed/V5 fixture validation complete; await next assignment
