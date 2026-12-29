@@ -4601,3 +4601,16 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-29T12:24:21.000Z; assignment: unknown
 - INFO: `qa-engineer` entered idle (was active), age 21m, last activity 2026-12-29T12:24:32.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-29T12:25:03.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T12:56:07.297Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 24m, last activity 2026-12-29T12:32:06.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 24m, last activity 2026-12-29T12:31:08.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 28m, last activity 2026-12-29T12:27:10.000Z; assignment: unknown
+- WARNING: `local-security-reviewer` entered idle (was active), age 22m, last activity 2026-12-29T12:33:15.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 29m, last activity 2026-12-29T12:26:17.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-29T12:34:32.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-29T12:35:07.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-29T12:30:54.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-29T12:31:11.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 25m, last activity 2026-12-29T12:30:31.000Z; assignment: unknown
