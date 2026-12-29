@@ -1,17 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-29T16:21:04.570Z)
+# SWARM BOT early warnings — current (2026-12-29T16:31:09.273Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | anomaly-watcher | dead | 6h 30m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| critical | compliance | dead | 6h 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 14h 17m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| critical | anomaly-watcher | dead | 6h 41m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| critical | compliance | dead | 6h 33m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 14h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-29T16:10:17.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 4h 32m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
-| warning | rob | idle | 36m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T15:44:29.000Z |
+| critical | product-engineer | dead | 4h 42m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
+| warning | rob | idle | 46m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T15:44:29.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-29T16:10:10.000Z |
 
 ## Freeze-window warnings
 - **critical** 2fb4741 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: secret-scan hermetic conversion (SH-2), mutation-verified

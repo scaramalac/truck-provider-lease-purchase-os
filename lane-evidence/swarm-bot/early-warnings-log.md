@@ -47,3 +47,7 @@
 ## 2026-12-29T16:21:04.570Z
 - RESOLVED: `alva` returned to active (was dead); assignment: CI-truth matrix/pin procedure verification
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T16:31:09.273Z
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-29T16:10:17.000Z; assignment: V5 conformance review
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-29T16:10:10.000Z; assignment: unknown
