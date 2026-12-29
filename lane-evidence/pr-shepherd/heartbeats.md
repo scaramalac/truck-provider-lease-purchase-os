@@ -61,3 +61,8 @@
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Reconciliation rhythm holding: migrations byte-identical 283/283; divergence 95 fresh accumulation; zero open PRs
 - Canon: export-plane closure corroboration (security four-genera dead, residuals precisely bounded); replication ledger genus-two 17.6-30.2x four shapes with honest silent-no-op-edit correction; drift-watch c579-581 63rd replication census boundary
+
+## cycle 385 — 2026-12-29T15:08:30Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Reconciliation rhythm holding: migrations byte-identical 283/283; divergence 112 fresh accumulation; zero open PRs
+- Canon: refusal-narration census (enforcement must become legible); replication journal 22.5-30x five shapes zero broken classes; artifact #101 semantic-identity pinning design input + positional-pin tax ledger + generation-invariance parameter proposal; drift-watch c582 zero-drift
