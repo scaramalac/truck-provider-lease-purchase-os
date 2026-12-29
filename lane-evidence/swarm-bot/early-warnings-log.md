@@ -4446,3 +4446,7 @@
 
 ## 2026-12-29T09:06:05.404Z
 - RESOLVED: `space` returned to active (was dead); assignment: unknown
+
+## 2026-12-29T09:26:04.248Z
+- RESOLVED: `alva` returned to active (was dead); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `qa-engineer` returned to active (was dead); assignment: Seed/V5 fixture validation complete; await next assignment
