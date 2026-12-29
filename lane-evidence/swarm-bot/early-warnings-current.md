@@ -1,4 +1,4 @@
-# SWARM BOT early warnings — current (2026-12-29T07:41:06.141Z)
+# SWARM BOT early warnings — current (2026-12-29T07:46:06.884Z)
 
 Fleet alerts: **1**; lane alerts: **22**; freeze alerts: **41**.
 
@@ -6,28 +6,28 @@ Fleet alerts: **1**; lane alerts: **22**; freeze alerts: **41**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 13h 27m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
-| critical | anomaly-watcher | dead | 13h 40m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
-| critical | arsen | dead | 13h 26m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-28T18:14:50.000Z |
-| critical | atlas | dead | 3h 42m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-29T03:58:50.000Z |
-| critical | avatar | dead | 13h 51m | young-peace | Merge-train regression watch | 2026-12-28T17:50:05.000Z |
-| critical | ci-doctor | dead | 13h 52m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T17:49:02.000Z |
-| critical | compliance | dead | 13h 24m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
-| critical | cto | dead | 5h 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| critical | dana | dead | 13h 43m | silk-field | — | 2026-12-28T17:57:59.000Z |
-| critical | data-analyst | dead | 13h 44m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T17:57:02.000Z |
-| critical | devin-coach | dead | 13h 28m | uttermost-sail | — | 2026-12-28T18:12:53.000Z |
+| critical | alva | dead | 13h 32m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
+| critical | anomaly-watcher | dead | 13h 45m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
+| critical | arsen | dead | 13h 31m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-28T18:14:50.000Z |
+| critical | atlas | dead | 3h 47m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-29T03:58:50.000Z |
+| critical | avatar | dead | 13h 56m | young-peace | Merge-train regression watch | 2026-12-28T17:50:05.000Z |
+| critical | ci-doctor | dead | 13h 57m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-28T17:49:02.000Z |
+| critical | compliance | dead | 13h 29m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
+| critical | cto | dead | 5h 42m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| critical | dana | dead | 13h 48m | silk-field | — | 2026-12-28T17:57:59.000Z |
+| critical | data-analyst | dead | 13h 49m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T17:57:02.000Z |
+| critical | devin-coach | dead | 13h 33m | uttermost-sail | — | 2026-12-28T18:12:53.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| critical | pablo | dead | 13h 42m | repeated-petalite | — | 2026-12-28T17:58:44.000Z |
-| critical | pat | dead | 13h 44m | foremost-balance | V5 conformance review | 2026-12-28T17:57:02.000Z |
+| critical | pablo | dead | 13h 47m | repeated-petalite | — | 2026-12-28T17:58:44.000Z |
+| critical | pat | dead | 13h 49m | foremost-balance | V5 conformance review | 2026-12-28T17:57:02.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 3h 42m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
-| critical | qa-engineer | dead | 13h 44m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
-| critical | rob | dead | 13h 33m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T18:07:26.000Z |
-| critical | software-factory | dead | 13h 33m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-28T18:08:03.000Z |
-| critical | space | dead | 13h 47m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
-| critical | viktor | dead | 13h 44m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T17:57:02.000Z |
+| critical | product-engineer | dead | 3h 47m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
+| critical | qa-engineer | dead | 13h 49m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
+| critical | rob | dead | 13h 38m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-28T18:07:26.000Z |
+| critical | software-factory | dead | 13h 38m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-28T18:08:03.000Z |
+| critical | space | dead | 13h 52m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
+| critical | viktor | dead | 13h 49m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T17:57:02.000Z |
 
 ## Freeze-window warnings
 - **critical** f7981d0 landed on a frozen product surface after HARD FREEZE with no exemption channel: metric: daily-report machinery v2 — mechanical roster, merge separation, max-signal utilization, fleet-order detection, CO register repaired
