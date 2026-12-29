@@ -4671,3 +4671,13 @@
 ## 2026-12-29T13:51:07.199Z
 - CRITICAL: `product-engineer` entered dead (was idle), age 2h 2m, last activity 2026-12-29T11:48:42.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `technical-writer` entered idle (was active), age 24m, last activity 2026-12-29T13:26:57.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T14:01:07.051Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-29T13:40:49.000Z; assignment: unknown
+- WARNING: `arman` entered idle (was active), age 21m, last activity 2026-12-29T13:39:16.000Z; assignment: unknown
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-29T13:38:32.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-29T13:38:14.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 26m, last activity 2026-12-29T13:34:10.000Z; assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
