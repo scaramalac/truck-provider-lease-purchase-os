@@ -78,3 +78,54 @@ export function readGitTreeFiles(root: string, options: { ref?: string; pathspec
   }
   return { ref, files, contents, blobShas };
 }
+
+export type GitTreeListingEntry = {
+  file: string;
+  blobSha: string;
+  sizeBytes: number;
+};
+
+// Listing-with-sizes variant for scans that prefilter by size and read content only
+// for a small candidate set (e.g. artifact-size scans). One ls-tree spawn total —
+// replaces per-file cat-file stat spawns. Same fail-loud doctrine: enumeration
+// failure or vacuous surface throws.
+export function readGitTreeListing(root: string, options: { ref?: string; pathspec?: string[]; filter?: (file: string) => boolean } = {}): { ref: string; entries: GitTreeListingEntry[] } {
+  const ref = options.ref ?? 'HEAD';
+  const pathspec = options.pathspec ?? [];
+  const args = ['ls-tree', '-r', '-l', ref, ...(pathspec.length ? ['--', ...pathspec] : [])];
+  let listing: string;
+  try {
+    listing = gitOutput(root, args).toString('utf8');
+  } catch (error) {
+    throw new Error(`git-tree listing enumeration failed at ${ref} — scan requires a git tree (fail-loud; working-tree scanning is not a ratified gating mode). (${String((error as Error)?.message ?? error).slice(0, 200)})`);
+  }
+  const entries = listing.split('\n')
+    .map((line) => line.trimEnd())
+    .filter((line) => line.length > 0)
+    .map((line) => {
+      const tab = line.indexOf('\t');
+      // ls-tree -l right-aligns the size column with space padding — split on
+      // whitespace runs, not single spaces, or padded entries misalign.
+      const meta = line.slice(0, tab).trim().split(/\s+/);
+      return { blobSha: meta[2]!, sizeBytes: Number.parseInt(meta[3]!, 10), file: line.slice(tab + 1), type: meta[1]! };
+    })
+    .filter((entry) => entry.type === 'blob')
+    .filter((entry) => Number.isFinite(entry.sizeBytes))
+    .filter((entry) => (options.filter ? options.filter(entry.file) : true))
+    .map((entry) => ({ file: entry.file, blobSha: entry.blobSha, sizeBytes: entry.sizeBytes }))
+    .sort((left, right) => left.file.localeCompare(right.file));
+  if (!entries.length) {
+    throw new Error(`git-tree listing enumeration at ${ref} yielded zero inputs — refusing to scan a vacuous input surface (fail-loud; a silent empty scan would fabricate green)`);
+  }
+  return { ref, entries };
+}
+
+// Binary blob read by object sha — fail-loud: any read failure throws rather than
+// silently skipping the object (a skipped object is an unscanned input surface).
+export function readGitBlob(root: string, blobSha: string, maxBytes: number): Buffer {
+  try {
+    return execFileSync('git', ['-C', root, 'cat-file', 'blob', blobSha], { encoding: 'buffer', maxBuffer: maxBytes + 1024 }) as unknown as Buffer;
+  } catch (error) {
+    throw new Error(`git-tree blob read failed for ${blobSha} — refusing partial input surface (fail-loud). (${String((error as Error)?.message ?? error).slice(0, 200)})`);
+  }
+}

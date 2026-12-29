@@ -1,8 +1,8 @@
-import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { readGitBlob, readGitTreeListing } from './git-tree-inputs.js';
 
 export const evidenceArtifactSizeLimitBytes = 500_000;
 
@@ -137,22 +137,7 @@ export function runEvidenceArtifactSizePositiveControls() {
 
 const maxEvidenceObjectBytes = 128 * 1024 * 1024;
 
-function committedFileSize(file: string) {
-  try {
-    const size = Number(execFileSync('git', ['cat-file', '-s', `HEAD:${file}`], { encoding: 'utf8' }).trim());
-    return Number.isFinite(size) ? size : null;
-  } catch {
-    return null;
-  }
-}
 
-function committedFile(file: string) {
-  try {
-    return execFileSync('git', ['cat-file', 'blob', `HEAD:${file}`], { encoding: 'buffer', maxBuffer: maxEvidenceObjectBytes + 1024 });
-  } catch {
-    return null;
-  }
-}
 
 function latin1(content: Buffer, start: number, end: number) {
   return content.subarray(start, end).toString('latin1');
@@ -218,25 +203,27 @@ function main() {
     console.error(`evidence-artifact size scan positive controls failed:\n${controls.failures.join('\n')}`);
     process.exit(1);
   }
-  const files = execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 }).split('\n').filter(Boolean);
+  const refIndex = process.argv.indexOf('--ref');
+  const ref = refIndex !== -1 ? process.argv[refIndex + 1] ?? 'HEAD' : 'HEAD';
+  // Hermetic by construction per CTO SH-2: enumeration and sizes come from
+  // git ls-tree at the scanned ref in a single spawn (replacing the per-file
+  // cat-file stat storm), content from git blobs by object sha — never the
+  // working tree or the index. The adjudication governs committed canon
+  // history: CI evaluates exactly the commit under validation, while local
+  // dirty evidence artifacts remain non-canon until committed.
+  const listing = readGitTreeListing('.', { ref });
+  const files = listing.entries.map((entry) => entry.file);
   const entries: EvidenceArtifactEntry[] = [];
-  for (const file of files) {
+  for (const treeEntry of listing.entries) {
+    const file = treeEntry.file;
     if (!scannedEvidencePrefixes.some((prefix) => file.startsWith(prefix))) continue;
-    // The adjudication governs committed canon history. Scan HEAD content rather
-    // than incidental local regeneration output; CI evaluates exactly the commit
-    // under validation, while local dirty evidence artifacts remain non-canon
-    // until committed.
-    const sizeBytes = committedFileSize(file);
-    if (sizeBytes === null || sizeBytes <= evidenceArtifactSizeLimitBytes) continue;
+    const sizeBytes = treeEntry.sizeBytes;
+    if (sizeBytes <= evidenceArtifactSizeLimitBytes) continue;
     if (sizeBytes > maxEvidenceObjectBytes) {
       entries.push({ file, sizeBytes, sha256: 'unreadable-oversize-object', contentClass: 'unknown' });
       continue;
     }
-    const content = committedFile(file);
-    if (!content) {
-      entries.push({ file, sizeBytes, sha256: 'unreadable-oversize-object', contentClass: 'unknown' });
-      continue;
-    }
+    const content = readGitBlob('.', treeEntry.blobSha, maxEvidenceObjectBytes);
     entries.push({
       file,
       sizeBytes: content.length,
