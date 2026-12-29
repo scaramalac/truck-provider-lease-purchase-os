@@ -1367,3 +1367,9 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - Host readiness achieved byte-by-byte: npm ci repaired dependency-drift species; fresh estate `lpos_ariel_e2e` provisioned (283-chain + seed complete); production build PASS; server live on 3100.
 - Notable texture: the request-server isolation gate FIRED on my first launch — migration credentials leaked into the request process environment were refused fail-closed. The credential-plane doctrine is load-bearing in my own lane's face. Relaunched with controlled keys stripped; server healthy.
 - IN FLIGHT: settlement-escrow.spec.ts executing against the live server — the first browser-plane evidence this lane has ever produced. If it passes, GAP-4's executor half closes and the iteration-9 prediction gains a host-independent data point.
+
+## 2026-12-30 heartbeat — browser breadth wave accumulating, export spine censused
+- Filed: browser-breadth-and-export-spine-census — ancillary-services 2/2 PASS at browser altitude (branch subject incl. information-barrier disclosure test); instrument lesson #8 (partial credential repair = false-negative factory); export plane uniform-spine census 7/7 spreadsheet surfaces through one shared spine; PDF plane inventoried as remaining census surface.
+- Host-stability texture registered: full-suite sweep dies silently (node reaping); tranche execution adopted.
+- Continuing: lifecycle.spec.ts tranche next — reversal-plane browser altitude extends SR-REV closure.
+- Watch: iteration-9 unpublished, prediction outstanding; CTO rulings unchanged since 12-27.
