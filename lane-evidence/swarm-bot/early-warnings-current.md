@@ -1,26 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-29T08:16:05.169Z)
+# SWARM BOT early warnings — current (2026-12-29T08:51:05.943Z)
 
-Fleet alerts: **1**; lane alerts: **15**; freeze alerts: **39**.
-
-- **WARNING** elevated fleet idleness: 11/32 local sessions idle >20m; watch for rate-limit/process degradation
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **28**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 14h 2m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
-| critical | anomaly-watcher | dead | 14h 15m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
-| critical | atlas | dead | 4h 17m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-29T03:58:50.000Z |
-| critical | compliance | dead | 13h 59m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
-| critical | cto | dead | 6h 12m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | dana | idle | 20m | silk-field | — | 2026-12-29T07:55:47.000Z |
-| critical | data-analyst | dead | 14h 19m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-28T17:57:02.000Z |
+| critical | alva | dead | 14h 37m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
+| critical | anomaly-watcher | dead | 14h 50m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
+| critical | compliance | dead | 14h 34m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
+| critical | cto | dead | 6h 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| critical | pat | dead | 14h 19m | foremost-balance | V5 conformance review | 2026-12-28T17:57:02.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-29T08:30:41.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 4h 17m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
-| critical | qa-engineer | dead | 14h 19m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
-| critical | space | dead | 14h 22m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
-| critical | viktor | dead | 14h 19m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-28T17:57:02.000Z |
+| critical | product-engineer | dead | 4h 52m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
+| critical | qa-engineer | dead | 14h 54m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
+| critical | space | dead | 14h 57m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
 
 ## Freeze-window warnings
 - **critical** f7981d0 landed on a frozen product surface after HARD FREEZE with no exemption channel: metric: daily-report machinery v2 — mechanical roster, merge separation, max-signal utilization, fleet-order detection, CO register repaired
@@ -51,14 +45,3 @@ Fleet alerts: **1**; lane alerts: **15**; freeze alerts: **39**.
 - **critical** 4e6225f landed on a frozen product surface after HARD FREEZE with no exemption channel: LP16 refinement: correction idempotency-conflict throws converted to keyed refusal redirects — rollback-then-redirect propagates through withDbContext rethrow; absorb-disclosure already correct at primitive (duplicate returns existing object id); three banner keys added
 - **critical** db53027 landed on a frozen product surface after HARD FREEZE with no exemption channel: D1 adjudication: flash-insert failure degrades to keyed fault-independent literal, never bare redirect — silence is not success; enforcement-notice-unavailable key rendered on all six flash-consuming surfaces; key asserts nothing about success/state so fabrication launders nothing
 - **critical** 1d9ee2d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
-- **critical** 9701e72 landed on a frozen product surface after HARD FREEZE with no exemption channel: Immutability trigger: program_options rows referenced by executed contract_instances refuse update/delete at the data plane
-- **critical** f8a4929 landed on a frozen product surface after HARD FREEZE with no exemption channel: Flash wave-1: server-verified enforcement-flash transport (migration 0268, security-definer write path, settlements consumer) + block-scoping defect repairs across tonight's conversion wave
-- **critical** 2874b5b landed on a frozen product surface after HARD FREEZE with no exemption channel: Equipment plane echo conversion: history-event affirmation verifies org-scoped object existence
-- **critical** c17b2be landed on a frozen product surface after HARD FREEZE with no exemption channel: Integrations plane conversion: batch success echoes verify org-scoped batch existence, configured verifies connection row, csv/config error echoes keyed closed-map (raw csvError interpolation dead)
-- **critical** d6f5035 landed on a frozen product surface after HARD FREEZE with no exemption channel: Delete legal-workflows raw error interpolation: zero legitimate producers, pure injection texture (closure via removal)
-- **critical** ad30d1f landed on a frozen product surface after HARD FREEZE with no exemption channel: Decisions plane conversion: updated echo verifies object existence, error echo closed-map keyed
-- **critical** 3abd0c3 landed on a frozen product surface after HARD FREEZE with no exemption channel: Equipment-financing plane event-identity conversion: 4 affirmations verify org-scoped object existence, catch-all fabrication dead (contractor-equity plane)
-- **critical** d88f4a4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Performance portal dispute echo conversion: contractor-scoped object verification
-- **critical** fd0e0fd landed on a frozen product surface after HARD FREEZE with no exemption channel: Portal plane event-identity conversion: dispute+election banners verify contractor-scoped object existence, absorb redirects with existing election id, ancillary_error closed-map (LP26 scope, direct implementation)
-- **critical** 79c428d landed on a frozen product surface after HARD FREEZE with no exemption channel: Ancillary param-plane conversion: catch-all success fabrication dead, error echo replaced with closed-map keyed refusals (success keys render silent pending event-identity wave)
-- **critical** 6dce77d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work

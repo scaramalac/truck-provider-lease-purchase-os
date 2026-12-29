@@ -47,8 +47,8 @@ value at the noise floor.
 - **management list view** (org + period ordering): covered by `0069:5` — index drives the
   scan; RLS chain still evaluates per row as filter.
 - **contractor list view** (org + contractor + period): covered by `0069:8`.
-- **detail join** (statement → lines): covered by `0069:11` — measured negligible-leverage
-  shape regardless (artifact 62, ~1.1x, tens of rows).
+- **detail join** (statement → lines): covered by `0069:11` — measured at ~1.45x after correct-key
+  re-measurement (artifact 68 corrects 62; EXISTS-per-line structure bounds leverage).
 - **settlement input aggregation** (freight by org + window): nominally covered by `0041:39`
   but coverage defeated in practice as byte-cited above.
 - **no coverage gaps found in the chain for the mission shapes** — the latency problem is not
@@ -98,7 +98,7 @@ worst-case costs concentrate at peak load (R11-L118).
 
 | portal shape | rows examined | leverage | artifact |
 |---|---|---|---|
-| detail view (statement+lines join) | tens | ~1.1x | 62 |
+| detail view (statement+lines join) | tens | **~1.45x** (corrected; EXISTS-per-line floor) | 68 corrects 62 |
 | paginated list (LIMIT-50) | ~50 | 1.2-1.5x | 48 |
 | contractor full-history aggregation | thousands | 73-90x | 58/63 |
 | org-wide scans (5 genera) | 1k-153k | 34-136x | 51-54 |
