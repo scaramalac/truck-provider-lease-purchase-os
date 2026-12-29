@@ -4786,3 +4786,8 @@
 ## 2026-12-29T15:16:04.728Z
 - WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-29T14:52:21.000Z; assignment: Security review/verdict relay
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-29T15:21:05.645Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
