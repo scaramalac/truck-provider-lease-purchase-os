@@ -4589,3 +4589,8 @@
 ## 2026-12-29T12:36:05.894Z
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-29T12:15:26.000Z; assignment: CI-truth corroboration
 - WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-29T12:15:48.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-29T12:41:14.560Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-29T12:19:18.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-29T12:19:25.000Z; assignment: unknown
