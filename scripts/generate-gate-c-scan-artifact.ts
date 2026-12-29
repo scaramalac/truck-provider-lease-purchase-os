@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { analyzeRepository, evaluateGateCRepositoryScan, gateCFinalClosureReady, gateCScannerImplementationFiles, gateCTargetTables, readGitTreeScanInputs } from './gate-c-evidence-scan';
+import { analyzeRepository, evaluateGateCRepositoryScan, gateCFinalClosureReady, gateCScanExclusionRegistry, gateCScannerImplementationFiles, gateCTargetTables, readGitTreeScanInputs } from './gate-c-evidence-scan';
 import { gateCScanRegistry, validateGateCRegistry } from './gate-c-evidence-registry';
 import { runGateCPositiveControls } from './gate-c-positive-controls';
 
@@ -97,6 +97,9 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
       input_ref: gitInputs.ref,
       input_census_sha256: gitInputs.inputCensusSha256,
       excluded_scanner_files: gitInputs.excludedScannerFiles,
+      exclusion_registry: gateCScanExclusionRegistry,
+      exclusion_registry_honest: gitInputs.exclusionRegistryHonesty.honest,
+      exclusion_registry_findings: gitInputs.exclusionRegistryHonesty.findings,
       scope_manifest_sha256: sha256Text(scopeManifest.map((entry) => `${entry.path}:${entry.sha256}`).join('\n')),
       scope_manifest: scopeManifest
     },
