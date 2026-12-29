@@ -1,24 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-29T14:21:05.745Z)
+# SWARM BOT early warnings — current (2026-12-29T14:26:07.134Z)
 
-Fleet alerts: **0**; lane alerts: **15**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **13**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 2h 11m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
-| critical | anomaly-watcher | dead | 4h 30m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| critical | compliance | dead | 4h 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 12h 17m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T13:58:33.000Z |
+| critical | alva | dead | 2h 16m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
+| critical | anomaly-watcher | dead | 4h 36m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| critical | compliance | dead | 4h 28m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 12h 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | data-analyst | idle | 27m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T13:58:33.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| warning | pat | idle | 1h 54m | foremost-balance | V5 conformance review | 2026-12-29T12:26:17.000Z |
+| warning | pat | idle | 1h 59m | foremost-balance | V5 conformance review | 2026-12-29T12:26:17.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 2h 32m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
-| info | qa-engineer | idle | 1h 56m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T12:24:32.000Z |
-| critical | rob | dead | 2h 5m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T12:15:48.000Z |
-| warning | security-reviewer | idle | 36m | cloud/evidence-only | Security review/verdict relay | 2026-12-29T13:44:15.000Z |
-| warning | space | idle | 1h 50m | vanilla-router | — | 2026-12-29T12:30:31.000Z |
-| warning | viktor | idle | 1h 56m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T12:25:03.000Z |
+| critical | product-engineer | dead | 2h 37m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
+| critical | qa-engineer | dead | 2h 1m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T12:24:32.000Z |
+| warning | space | idle | 1h 55m | vanilla-router | — | 2026-12-29T12:30:31.000Z |
+| critical | viktor | dead | 2h 1m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T12:25:03.000Z |
 
 ## Freeze-window warnings
 - **critical** e2fa8fd landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(metric): regression-of-repair — remove reintroduced host-specific v5-docs default

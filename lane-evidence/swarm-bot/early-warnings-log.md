@@ -4707,3 +4707,9 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-29T13:58:33.000Z; assignment: CO baseline/provisional report corrections
+
+## 2026-12-29T14:26:07.134Z
+- CRITICAL: `qa-engineer` entered dead (was idle), age 2h 1m, last activity 2026-12-29T12:24:32.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was dead); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- CRITICAL: `viktor` entered dead (was idle), age 2h 1m, last activity 2026-12-29T12:25:03.000Z; assignment: Independent wave verification; note stale heavy-green caveat
