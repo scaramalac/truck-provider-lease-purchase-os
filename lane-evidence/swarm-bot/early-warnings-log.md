@@ -51,3 +51,10 @@
 ## 2026-12-29T16:31:09.273Z
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-29T16:10:17.000Z; assignment: V5 conformance review
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-29T16:10:10.000Z; assignment: unknown
+
+## 2026-12-29T16:36:03.821Z
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-29T16:13:23.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-29T16:15:33.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-29T16:14:30.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-29T16:14:37.000Z; assignment: Independent wave verification; note stale heavy-green caveat
