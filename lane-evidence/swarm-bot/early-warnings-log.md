@@ -4404,3 +4404,6 @@
 - RESOLVED: `arman` returned to active (was dead); assignment: unknown
 - RESOLVED: `local-security-reviewer` returned to active (was dead); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was dead); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T07:41:06.141Z
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
