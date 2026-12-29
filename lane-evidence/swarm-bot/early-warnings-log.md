@@ -4782,3 +4782,7 @@
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `transport-primary` entered idle (was active), age 20m, last activity 2026-12-29T14:50:52.000Z; assignment: unknown
+
+## 2026-12-29T15:16:04.728Z
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-29T14:52:21.000Z; assignment: Security review/verdict relay
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
