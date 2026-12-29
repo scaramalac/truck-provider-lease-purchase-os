@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T10:35:33Z",
+  "generatedAt": "2026-12-29T10:56:54Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "5baff89d285f",
-    "originMain": "50c606f33db6",
-    "note": "refs measured 10:35Z 2026-12-29 via ls-remote live \u2014 main wave continuing"
+    "originIntegration": "266deb633d4d",
+    "originMain": "711b43aa55ba",
+    "note": "refs measured 10:56Z 2026-12-29 via ls-remote live"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -481,25 +481,32 @@
       "timestamp": "2026-12-29T10:35:33Z",
       "verification": "curl live-verified 10:35Z \u2014 all nine CLOSED, zero reopens",
       "note": "Convergence holding \u2014 migrations byte-identical 283/283; atlas wave continuing (ancillary long tail, settlement lifecycle complete); divergence 246; zero open PRs; CO21-A repaired same-cycle"
+    },
+    {
+      "cycle": 376,
+      "timestamp": "2026-12-29T10:56:54Z",
+      "verification": "curl live-verified 10:56Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Convergence holding \u2014 migrations byte-identical 283/283 hash-bound; atlas wave ancillary residue closure plane census finalized; divergence 282; zero open PRs; deferral enforcement PASS 7/7"
     }
   ],
-  "lastCycle": 375,
-  "lastVerified": "2026-12-29T10:35:33Z",
+  "lastCycle": 376,
+  "lastVerified": "2026-12-29T10:56:54Z",
   "convergence": {
-    "measuredAt": "2026-12-29T10:35:33Z",
-    "divergenceCountIntegrationAhead": 246,
-    "divergenceCountMainAhead": 9,
+    "measuredAt": "2026-12-29T10:56:54Z",
+    "divergenceCountIntegrationAhead": 282,
+    "divergenceCountMainAhead": 10,
     "migrationOverlap": {
       "mainCount": 283,
       "integrationCount": 283,
       "setsIdentical": true,
-      "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql"
+      "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql",
+      "hashBound283": "viktor canon confirms 283/283 hash-bound"
     },
-    "mainMovement": "atlas round-11 wave continuing: ancillary long tail (estate only unwired write path found, security telemetry discovered) + settlement posting lifecycle complete (post/reverse/void byte-proven, SoD at reversal depth)",
-    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283; divergence 227\u2192246; atlas publication wave now 6 commits in 5 cycles; zero product divergence; canon: CO21-A repaired same-cycle, settlement document truth PASS 8/8 cross-altitude byte-identical money"
+    "mainMovement": "atlas wave: ancillary residue closure \u2014 tax filing + coverage positives, plane census finalized (7th commit in 6 cycles)",
+    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283 hash-bound per fleet canon; divergence 246\u2192282; zero product divergence; canon: Mission-1 COMPLIANT formal ratified in viktor cycle-604, deferral enforcement PASS 7/7, violation-repair-velocity accountability maximum"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T10:35:33Z",
+    "measuredAt": "2026-12-29T10:56:54Z",
     "openCount": 0,
     "register": [],
     "note": "zero open PRs \u2014 no rotting possible"
