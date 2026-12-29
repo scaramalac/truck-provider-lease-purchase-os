@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T16:54:42Z",
+  "generatedAt": "2026-12-29T17:32:58Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "92d0325d41d2",
+    "originIntegration": "fa12a96e7fd3",
     "originMain": "9a3a3c794b24",
-    "note": "refs measured 16:54Z 2026-12-29 via ls-remote live"
+    "note": "refs measured 17:32Z 2026-12-29 via ls-remote live"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -571,13 +571,19 @@
       "timestamp": "2026-12-29T16:54:42Z",
       "verification": "curl live-verified 16:54Z \u2014 all nine CLOSED, zero reopens",
       "note": "THIRD reconciliation event \u2014 merge fefee465e collapsed divergence 203\u219280 as rhythm predicted; atlas escrow plane part 1 direct-to-main; migrations byte-identical 283/283; zero open PRs; rhythm confirmed at 2-4h period"
+    },
+    {
+      "cycle": 391,
+      "timestamp": "2026-12-29T17:32:58Z",
+      "verification": "curl live-verified 17:32Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Reconciliation rhythm holding \u2014 migrations byte-identical 283/283; divergence 112 fresh post-third-merge; PAT delta 608 consolidating; brute-force census oracle-dead every plane lockout timing channel finding; zero open PRs; cycle-390 landing recovered after shell death (measurement-honesty note)"
     }
   ],
-  "lastCycle": 390,
-  "lastVerified": "2026-12-29T16:54:42Z",
+  "lastCycle": 391,
+  "lastVerified": "2026-12-29T17:32:58Z",
   "convergence": {
-    "measuredAt": "2026-12-29T16:54:42Z",
-    "divergenceCountIntegrationAhead": 80,
+    "measuredAt": "2026-12-29T17:32:58Z",
+    "divergenceCountIntegrationAhead": 112,
     "divergenceCountMainAhead": 21,
     "migrationOverlap": {
       "mainCount": 283,
@@ -585,11 +591,11 @@
       "setsIdentical": true,
       "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql"
     },
-    "mainMovement": "THIRD reconciliation event \u2014 merge fefee465e landed in main collapsing divergence 203\u219280 exactly as rhythm predicted; atlas escrow plane part 1 published direct-to-main (treasury-rate official-source gate verified, post_draft/ledger.approve lattice bifurcation at trigger depth, live-posture divergence registered)",
-    "assessment": "reconciliation rhythm now confirmed three times \u2014 merges at 306, 115, 203 divergence peaks each collapsing accumulation; period roughly 2-4 hours; migrations byte-identical 283/283 throughout; residual 80 fresh fleet work"
+    "mainMovement": "main stable post-third-reconciliation; integration divergence 80\u2192112 fresh accumulation",
+    "assessment": "reconciliation rhythm holding \u2014 migrations byte-identical 283/283; PAT delta 608 consolidating G1 blind verification 12/12 cent-exact + SH-2 five strata + brute-force census; brute-force resistance census reference-grade oracle-dead at every plane with lockout timing channel finding; watchdog hermetic activation doctrine coherent three planes; drift 588 zero repairs"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T16:54:42Z",
+    "measuredAt": "2026-12-29T17:32:58Z",
     "openCount": 0,
     "register": [],
     "note": "zero open PRs; G1 six-PR sequence still staged"
