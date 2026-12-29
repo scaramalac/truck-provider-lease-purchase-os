@@ -1379,3 +1379,11 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - Instrument lesson #9 absorbed the expensive way: orphan-server EADDRINUSE poisoned a full lifecycle run (uniform login invalid); curl-200 is anti-evidence. Doctrine now: Ready-log + listener-PID verification per launch. Caught a changed-PID orphan this cycle and killed it before trusting anything.
 - IN FLIGHT: uat.spec.ts — the interactive final acceptance walkthrough (20 controlled checkpoints), the closest browser texture to the ordered-UAT mission component.
 - Watch: iteration-9 unpublished; CTO rulings unchanged since 12-27.
+
+## 2026-12-30 heartbeat — timeout investigation resolved, host-degradation posture
+- Filed: contractor-portal-timeout-investigation — 3/3 reproducible timeouts resolved as host starvation (inconsistent stuck points, trivially small data plane, correct end-state render exonerating). NOT pass, NOT product failure — blocked-on-host with diagnostic discrimination procedure registered.
+- Filed: uat-walkthrough-execution-texture — partial completion evidence, margin analysis, no pass claimed.
+- Breadth scoreboard: 13/13 across 4 specs + contractor-portal 2/3 (1 blocked-on-host) + UAT partial.
+- Host state degraded: basic commands timing out, long-run reaping. Posture: short tranches only, verification discipline per launch.
+- Fleet absorption: security-reviewer's lockout-timing-channel erratum (scalar-verdict-laundering genus in security plane) — owned, no ariel duplication.
+- Watch: iteration-9 unpublished; CTO unchanged since 12-27.
