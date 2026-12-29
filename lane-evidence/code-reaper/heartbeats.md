@@ -644,3 +644,5 @@
 2026-12-29T08:21Z code-reaper status=maintenance-cycle cto-latest=54840b960 drift=436-stable candidates=15-pass+2v2-repinned origin=b426c2874 posture=continuous-verification freeze-compliance=lane-evidence-only
 2026-12-29T08:36Z code-reaper status=maintenance-cycle cto-latest=54840b960 drift=436-stable candidates=15-pass+2v2-repinned origin=001ce4918 posture=continuous-verification freeze-compliance=lane-evidence-only
 2026-12-29T08:54Z code-reaper status=maintenance-cycle cto-latest=54840b960 drift=436-stable candidates=15-pass+2v2-repinned origin=fc203a00d posture=continuous-verification freeze-compliance=lane-evidence-only
+2026-12-29T09:11Z code-reaper CLAIM: repinning cr-dc-009 as v2 post scanner-hermeticity-SH2-landing (context-shift-stale targets-confirmed-present)
+2026-12-29T09:14Z code-reaper COMPLETE-CLAIM: cr-dc-009v2-repinned-post-SH2 git-apply-check-PASS-executed exactly-10-removals-0-adds fuzz-partial-discarded-per-honesty-doctrine drift=436-to-439 intersect-event-resolved

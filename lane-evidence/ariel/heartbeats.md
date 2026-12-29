@@ -1334,3 +1334,5 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~17:00Z: erratum filed — pin-existence frame in dry-run corrected (7f33a19f binding pin live since before report; negative-existence claims now require per-lane scans); settlement-escrow echo-param fix byte-verified PASS, iteration-9-green prediction registered; heartbeat current, warm-standing.
 
 - 2026-12-29 ~17:45Z: pin lineage byte-resolved (4 pins mapped, designation-chain documentation-gap registered); supersession corroborated with precision correction (undeclared pathspec); three-way predicate structural tension byte-quantified — pin is 194 files/219 commits pre-repair-era, re-cut-vs-stale-certificate fork stated for coordinator; warm-standing.
+
+- 2026-12-29 ~18:30Z: AP-W2 mega-merge verification — migration truth byte-exact (283=270+13 reserved slots filled, 0269 ratified enumeration verified convergent with erratum frame); reversal composition discharged PASS three-plane census; instrument near-miss #5 registered (windowed-scan truncation); warm-standing.
