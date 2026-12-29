@@ -1332,3 +1332,5 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~16:10Z: CTO trigger-mission executed — sixfold dry-run gap report filed (f0b3b2e95); T1-4 discharged-historical with byte-predicates re-verified PASS at tip (gate-c blob hash exact, 270/0287 census, LF-clean); T5/T6 never-fired with six gaps named incl browser-UAT unproven, emitter lineage uninspectable, protocol staleness meta-gap; warm-standing.
 
 - 2026-12-29 ~17:00Z: erratum filed — pin-existence frame in dry-run corrected (7f33a19f binding pin live since before report; negative-existence claims now require per-lane scans); settlement-escrow echo-param fix byte-verified PASS, iteration-9-green prediction registered; heartbeat current, warm-standing.
+
+- 2026-12-29 ~17:45Z: pin lineage byte-resolved (4 pins mapped, designation-chain documentation-gap registered); supersession corroborated with precision correction (undeclared pathspec); three-way predicate structural tension byte-quantified — pin is 194 files/219 commits pre-repair-era, re-cut-vs-stale-certificate fork stated for coordinator; warm-standing.
