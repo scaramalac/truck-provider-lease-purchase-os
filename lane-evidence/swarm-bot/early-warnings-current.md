@@ -1,31 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-29T10:31:05.551Z)
+# SWARM BOT early warnings — current (2026-12-29T10:41:05.772Z)
 
-Fleet alerts: **1**; lane alerts: **20**; freeze alerts: **23**.
-
-- **WARNING** elevated fleet idleness: 15/32 local sessions idle >20m; watch for rate-limit/process degradation
+Fleet alerts: **0**; lane alerts: **13**; freeze alerts: **21**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 42m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T09:48:54.000Z |
-| warning | anomaly-watcher | idle | 40m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| warning | ariel | idle | 27m | round-scabiosa | — | 2026-12-29T10:03:08.000Z |
-| info | arsen | idle | 26m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-29T10:04:45.000Z |
-| warning | avatar | idle | 23m | young-peace | Merge-train regression watch | 2026-12-29T10:07:26.000Z |
-| warning | ci-doctor | idle | 25m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-29T10:05:44.000Z |
-| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-29T10:08:42.000Z |
-| warning | compliance | idle | 33m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 8h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | dana | idle | 22m | silk-field | — | 2026-12-29T10:08:12.000Z |
-| warning | devin-coach | idle | 25m | uttermost-sail | — | 2026-12-29T10:05:51.000Z |
+| warning | alva | idle | 52m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T09:48:54.000Z |
+| warning | anomaly-watcher | idle | 50m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| warning | ariel | idle | 37m | round-scabiosa | — | 2026-12-29T10:03:08.000Z |
+| info | arsen | idle | 36m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-29T10:04:45.000Z |
+| warning | compliance | idle | 43m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 8h 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| warning | pablo | idle | 27m | repeated-petalite | — | 2026-12-29T10:03:45.000Z |
+| warning | pablo | idle | 37m | repeated-petalite | — | 2026-12-29T10:03:45.000Z |
+| warning | pat | idle | 22m | foremost-balance | V5 conformance review | 2026-12-29T10:18:57.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 50m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T09:40:30.000Z |
-| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T10:07:19.000Z |
-| warning | security-reviewer | idle | 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-29T10:10:36.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-29T10:09:16.000Z |
-| warning | viktor | idle | 42m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T09:48:54.000Z |
+| info | product-engineer | idle | 1h | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T09:40:30.000Z |
+| warning | viktor | idle | 52m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T09:48:54.000Z |
 
 ## Freeze-window warnings
 - **critical** 28b0bc0 landed on a frozen product surface after HARD FREEZE with no exemption channel: CO21-A species-1/2 repair: expiry-aware compliance status + verification age at all three render surfaces
@@ -49,5 +40,3 @@ Fleet alerts: **1**; lane alerts: **20**; freeze alerts: **23**.
 - **critical** acffb3a landed on a frozen product surface after HARD FREEZE with no exemption channel: 0286 ceremony predicate composition (angel negative-axis atom adjudicated): restore 0261 positive enumeration fail-closed-on-future-roles AND keep 0285 organization scope binding — the two strengthen independent axes; future-default now fail-closed on both; OTP/independence/atomicity byte-identical; applied clean against scratch chain, composed predicate byte-verified in live function. Diagnostic honesty: amendment-4 unreachable-since-0255 claim was byte-incomplete (0261 had already repaired the literal predicate); validate e2e mechanism more consistent with fixture-plane tripwire interaction
 - **critical** 60df8f5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
 - **critical** a6d4201 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
-- **critical** 8240893 landed on a frozen product surface after HARD FREEZE with no exemption channel: assemblies metric-card falsification repair (metric-plane census singular instance): card now shows true universe count with capped-table disclosure — reference shape per performance filtered-metric disclosure; falsification topologies census-complete ALL planes
-- **critical** 0d16488 landed on a frozen product surface after HARD FREEZE with no exemption channel: not_applicable bypass repair (arsen CRITICAL): exemption now requires documented legal-characterization evidence at application plane — self-declared exemption voiding the nine-principal consent lattice dead; keyed refusal + refusal-map registration + option-label disclosure; data-plane constraint migration registered as follow-up structural control
