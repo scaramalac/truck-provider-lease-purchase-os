@@ -895,3 +895,70 @@ describe("migration 0287 actor-class unclassified-provenance", () => {
     });
   });
 });
+
+describe("migration 0288 throttled-attempt audit visibility", () => {
+  async function seedFailures(email: string, count: number, withinWindow: boolean) {
+    await migrationFixtureDb(async (db) => {
+      for (let i = 0; i < count; i += 1) {
+        await db.query(
+          `insert into auth_login_attempts(email,ip_address,success,created_at) values($1,null,false,now() - interval $2)`,
+          [email, withinWindow ? `${i + 1} minutes` : "20 minutes"],
+        );
+      }
+    });
+  }
+
+  it("records throttled attempts with throttled=true once the failure count reaches the lockout threshold (darkness closed)", async () => {
+    const fixture = await createFixture();
+    await seedFailures(fixture.email, 5, true);
+    const begin = await anonymous(
+      `select * from auth_begin_password_login($1,$2,null)`,
+      [fixture.email, "wrong-password"],
+    );
+    expect(begin.rows.length).toBe(0);
+    await migrationFixtureDb(async (db) => {
+      const rows = await db.query<{ throttled: boolean }>(
+        `select throttled from auth_login_attempts where email=$1 and success=false order by created_at desc`,
+        [fixture.email],
+      );
+      const throttledRows = rows.rows.filter((r) => r.throttled === true);
+      expect(throttledRows.length).toBe(1);
+    });
+  });
+
+  it("does not count throttled rows toward lockout anchoring — the window cannot self-sustain under throttled-only pressure (lockout-DoS bound preserved)", async () => {
+    const fixture = await createFixture();
+    await seedFailures(fixture.email, 5, true);
+    await anonymous(`select * from auth_begin_password_login($1,$2,null)`, [fixture.email, "wrong-password"]);
+    await anonymous(`select * from auth_begin_password_login($1,$2,null)`, [fixture.email, "wrong-password"]);
+    await migrationFixtureDb(async (db) => {
+      await db.query(
+        `update auth_login_attempts set created_at=now() - interval '20 minutes' where email=$1 and throttled=false`,
+        [fixture.email],
+      );
+    });
+    const begin = await anonymous<{ login_challenge_token: string }>(
+      `select * from auth_begin_password_login($1,$2,null)`,
+      [fixture.email, password],
+    );
+    expect(begin.rows.length).toBe(1);
+    await migrationFixtureDb(async (db) => {
+      const rows = await db.query<{ throttled: boolean; success: boolean }>(
+        `select throttled, success from auth_login_attempts where email=$1`,
+        [fixture.email],
+      );
+      const throttledCount = rows.rows.filter((r) => r.throttled).length;
+      expect(throttledCount).toBe(2);
+    });
+  });
+
+  it("pre-existing rows without the discriminator default to throttled=false (additive migration backward compatibility)", async () => {
+    await systemDb(async (db) => {
+      const def = await db.query<{ column_default: string; is_nullable: string }>(
+        `select column_default, is_nullable from information_schema.columns where table_name='auth_login_attempts' and column_name='throttled'`,
+      );
+      expect(def.rows[0]?.is_nullable).toBe("NO");
+      expect(def.rows[0]?.column_default).toBe("false");
+    });
+  });
+});

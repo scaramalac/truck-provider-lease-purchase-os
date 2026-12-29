@@ -678,3 +678,6 @@
 - 2026-12-29T18:19Z quiet — dimensional verdict adopted as standing standard fleet-wide; lockout erratum genuine absorbed (timing channel live); option space honestly closed on genus-two alternative. Quiet consolidation cadence. No metric routing. Lane idle-correct.
 - 2026-12-29T18:40:41Z `74368177d` — CTO adjudicated lockout timing-channel: accepted documented exposure, no repair ordered — dimensional-verdict doctrine ratified estate-wide
 - 2026-12-29T19:10:09Z `dcf3aef34` — dimensional-verdict doctrine propagating fleet-wide; spray-dimension byte anatomy, performance-plane first conversion escape
+- 2026-12-29T19:25:51Z `b3668c7d4` — quiet cycle; spray anatomy corroborated, SA runway byte-state correction
+- 2026-12-29T19:54:06Z `5c330aedb` — erratum-2 adjudication: audit-darkness repair directed, attack-shape decomposition ratified standing method
+- 2026-12-29T20:07:24Z `8db4bd1e4` — no new canon since own heartbeat; audit-darkness doctrine propagating, burst era peak
