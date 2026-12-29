@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { analyzeRepository, evaluateGateCRepositoryScan, gateCFinalClosureReady, gateCScannerImplementationFiles, gateCTargetTables } from './gate-c-evidence-scan';
+import { analyzeRepository, evaluateGateCRepositoryScan, gateCFinalClosureReady, gateCScannerImplementationFiles, gateCTargetTables, readGitTreeScanInputs } from './gate-c-evidence-scan';
 import { gateCScanRegistry, validateGateCRegistry } from './gate-c-evidence-registry';
 import { runGateCPositiveControls } from './gate-c-positive-controls';
 
@@ -21,21 +21,6 @@ function canonicalize(value: unknown): unknown {
 
 function canonicalJson(value: unknown) {
   return `${JSON.stringify(canonicalize(value), null, 2)}\n`;
-}
-
-function scanInputFiles(root: string) {
-  const excludedScannerFiles = new Set<string>(gateCScannerImplementationFiles);
-  const files: string[] = [];
-  const walk = (dir: string) => {
-    if (!fs.existsSync(dir)) return;
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (/\.tsx?$/.test(entry.name)) files.push(path.relative(root, full).replace(/\\/g, '/'));
-    }
-  };
-  for (const dir of ['app', 'lib', 'scripts', 'tests']) walk(path.join(root, dir));
-  return files.filter((file) => !excludedScannerFiles.has(file)).sort();
 }
 
 function git(root: string, args: string[]) {
@@ -60,18 +45,21 @@ function scannerRevisionHash(root: string) {
 function coreArtifact(rootInput: string, integrationBaselineSha: string, implementationCommitSha: string) {
   const root = path.resolve(rootInput);
   validateGateCRegistry();
-  const analyses = analyzeRepository({ root });
+  // H-1/H-2 (CTO SH-2 binding): inputs are the git tree at the scanned ref, enumerated
+  // once and shared across the scan and the scope manifest — one input surface, one census.
+  const gitInputs = readGitTreeScanInputs(root);
+  const analyses = analyzeRepository({ root, files: gitInputs.files, contents: gitInputs.contents });
   const evaluation = evaluateGateCRepositoryScan(analyses);
   const rows = evaluation.rows;
   const interestingRows = rows.filter((row) => row.targetTables.length > 0 || row.resolution === 'unresolved' || row.wrapperProof !== 'physical');
-  const scopeFiles = scanInputFiles(root);
+  const scopeFiles = gitInputs.files;
   const scopeManifest = scopeFiles.map((file) => ({
     path: file,
-    sha256: sha256Text(fs.readFileSync(path.join(root, file), 'utf8'))
+    sha256: sha256Text(gitInputs.contents.get(file)!)
   }));
   const status = git(root, ['status', '--porcelain']);
   const scriptPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
-  const positive = runGateCPositiveControls();
+  const positive = runGateCPositiveControls({ root });
   const scannerRevision = scannerRevisionHash(root);
   const externallyPendingRegistryIds = gateCScanRegistry.filter((entry) => entry.disposition.startsWith('external-pending-')).map((entry) => entry.id);
   const escalationResidualRegistryIds = gateCScanRegistry.filter((entry) => entry.disposition.startsWith('registered-escalation-pending-')).map((entry) => entry.id);
@@ -105,6 +93,10 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
     scope: {
       target_tables: gateCTargetTables,
       scanned_file_count: scopeFiles.length,
+      input_enumeration: gitInputs.enumeration,
+      input_ref: gitInputs.ref,
+      input_census_sha256: gitInputs.inputCensusSha256,
+      excluded_scanner_files: gitInputs.excludedScannerFiles,
       scope_manifest_sha256: sha256Text(scopeManifest.map((entry) => `${entry.path}:${entry.sha256}`).join('\n')),
       scope_manifest: scopeManifest
     },
