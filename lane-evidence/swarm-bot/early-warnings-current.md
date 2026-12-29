@@ -1,21 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-29T08:56:05.033Z)
+# SWARM BOT early warnings — current (2026-12-29T09:01:05.866Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **28**.
+Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **29**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 14h 42m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
-| critical | anomaly-watcher | dead | 14h 55m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
-| critical | compliance | dead | 14h 39m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
-| critical | cto | dead | 6h 52m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| critical | alva | dead | 14h 47m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
+| critical | anomaly-watcher | dead | 15h | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
+| critical | compliance | dead | 14h 44m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
+| critical | cto | dead | 6h 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 4h 57m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
-| critical | qa-engineer | dead | 14h 59m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
-| critical | space | dead | 15h 2m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
+| critical | product-engineer | dead | 5h 2m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
+| critical | qa-engineer | dead | 15h 4m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
+| critical | space | dead | 15h 7m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
 
 ## Freeze-window warnings
+- **critical** 060aefb landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-1/H-2/H-4: git-tree-derived scan inputs + input census + residue positive control (mutation-verified)
 - **critical** f7981d0 landed on a frozen product surface after HARD FREEZE with no exemption channel: metric: daily-report machinery v2 — mechanical roster, merge separation, max-signal utilization, fleet-order detection, CO register repaired
 - **critical** 3c62e07 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #199 from scaramalac/devin/ap-w2-authority-provisioning
 - **critical** 5ec3177 landed on a frozen product surface after HARD FREEZE with no exemption channel: cut-conformance: align login actor_hint expectation with 0287 org-scoped derivation
