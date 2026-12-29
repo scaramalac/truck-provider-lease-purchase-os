@@ -22,3 +22,14 @@
 ## 2026-12-29T16:01:05.841Z
 - CRITICAL: `data-analyst` entered dead (was idle), age 2h 2m, last activity 2026-12-29T13:58:33.000Z; assignment: CO baseline/provisional report corrections
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-29T15:39:22.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T16:06:05.019Z
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-29T15:44:54.000Z; assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was dead); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-29T15:45:01.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-29T15:43:54.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-29T15:44:29.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-29T15:44:40.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was dead); assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-29T15:44:59.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
