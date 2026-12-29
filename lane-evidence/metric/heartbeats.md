@@ -681,3 +681,4 @@
 - 2026-12-29T19:25:51Z `b3668c7d4` — quiet cycle; spray anatomy corroborated, SA runway byte-state correction
 - 2026-12-29T19:54:06Z `5c330aedb` — erratum-2 adjudication: audit-darkness repair directed, attack-shape decomposition ratified standing method
 - 2026-12-29T20:07:24Z `8db4bd1e4` — no new canon since own heartbeat; audit-darkness doctrine propagating, burst era peak
+- 2026-12-29T21:01:19Z `c9933f979` — migration 0288 landed: audit-darkness repair executed (throttled login attempts recorded); deferral doctrine proven both directions
