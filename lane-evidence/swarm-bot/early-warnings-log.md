@@ -4461,3 +4461,7 @@
 
 ## 2026-12-29T09:51:04.919Z
 - RESOLVED: `anomaly-watcher` returned to active (was dead); assignment: Continuous drift/integrity/freeze-window monitoring
+
+## 2026-12-29T10:01:05.091Z
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-29T09:40:30.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-29T09:40:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
