@@ -9,6 +9,7 @@
 //    same scan logic in a temp copy and requires each to produce findings - non-vacuous
 //    negative control proving the checks fire when the protected shape is removed.
 import fs from 'node:fs';
+import { readGitTreeFiles } from './git-tree-inputs';
 import path from 'node:path';
 import os from 'node:os';
 
@@ -36,24 +37,67 @@ const runtimeCore = ['harness2.mjs'];
 
 type Finding = { id: string; file: string; detail: string };
 
-function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } {
+// Input-provider abstraction (SH-2 hermeticity): the enforcement scan reads the
+// canon git tree at the scanned ref — never the working tree. The self-test
+// legitimately scans mutated temp-dir fixtures, so the fs provider is retained
+// for exactly that purpose. A missing file reads as '' in both providers,
+// preserving the original scan's missing-file semantics (UH-000 detects absence
+// separately and must not crash).
+type HarnessInputs = {
+  exists(file: string): boolean;
+  read(file: string): string;
+  list(): string[];
+};
+
+function fsHarnessInputs(dir: string): HarnessInputs {
+  return {
+    exists: (file) => fs.existsSync(path.join(dir, file)),
+    read: (file) => {
+      const p = path.join(dir, file);
+      if (!fs.existsSync(p)) return '';
+      return fs.readFileSync(p, 'utf8');
+    },
+    list: () => (fs.existsSync(dir) ? fs.readdirSync(dir) : []),
+  };
+}
+
+function gitTreeHarnessInputs(root: string, ref: string): HarnessInputs {
+  const inputs = readGitTreeFiles(root, { ref, pathspec: [harnessDir] });
+  const prefix = `${harnessDir}/`;
+  const byName = new Map<string, string>();
+  for (const file of inputs.files) {
+    if (!file.startsWith(prefix)) continue;
+    const base = file.slice(prefix.length);
+    if (base.includes('/')) continue; // harness surface is flat per wiring contract
+    byName.set(base, inputs.contents.get(file) ?? '');
+  }
+  if (!byName.size) {
+    throw new Error(`uat-harness scan input surface at ${ref} is empty — refusing vacuous scan (fail-loud)`);
+  }
+  return {
+    exists: (file) => byName.has(file),
+    read: (file) => byName.get(file) ?? '',
+    list: () => [...byName.keys()],
+  };
+}
+
+function scanHarness(dir: string, inputs?: HarnessInputs): { findings: Finding[]; checksRun: string[] } {
+  const surface = inputs ?? fsHarnessInputs(dir);
   const findings: Finding[] = [];
   const checksRun: string[] = [];
   function fail(id: string, file: string, detail: string) {
     findings.push({ id, file, detail });
   }
   function read(file: string): string {
-    const p = path.join(dir, file);
-    if (!fs.existsSync(p)) return '';
-    return fs.readFileSync(p, 'utf8');
+    return surface.read(file);
   }
   // a missing canonical file is itself a conformance failure - and must not crash the scan
   for (const file of canonical) {
-    if (!fs.existsSync(path.join(dir, file))) {
+    if (!surface.exists(file)) {
       fail('UH-000', file, 'canonical file missing from harness directory');
     }
   }
-  const harnessFiles = fs.readdirSync(dir).filter(f => f.endsWith('.mjs') || f.endsWith('.py'));
+  const harnessFiles = surface.list().filter(f => f.endsWith('.mjs') || f.endsWith('.py'));
 
   // UH-001: no executable file imports ./harness.mjs (v1)
   checksRun.push('UH-001');
@@ -391,6 +435,13 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
 }
 
 // ---------- self-test: deliberately malformed fixtures must each produce findings ----------
+let cachedSelfTestInputs: HarnessInputs | undefined;
+function selfTestInputs(): HarnessInputs {
+  if (!cachedSelfTestInputs) cachedSelfTestInputs = gitTreeHarnessInputs('.', selfTestRef);
+  return cachedSelfTestInputs;
+}
+let selfTestRef = 'HEAD';
+
 function selfTest(): boolean {
   const mutations: Array<{ name: string; mutate: (dir: string) => void; expectId: string }> = [
     {
@@ -520,9 +571,8 @@ function selfTest(): boolean {
   let ok = true;
   for (const m of mutations) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'uhscan-selftest-'));
-    for (const f of fs.readdirSync(harnessDir)) {
-      const src = path.join(harnessDir, f);
-      if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(tmp, f));
+    for (const f of selfTestInputs().list()) {
+      fs.writeFileSync(path.join(tmp, f), selfTestInputs().read(f));
     }
     m.mutate(tmp);
     const { findings } = scanHarness(tmp);
@@ -539,14 +589,18 @@ function selfTest(): boolean {
 }
 
 // ---------- main ----------
+const refIndexMain = process.argv.indexOf('--ref');
+const scanRef = refIndexMain !== -1 ? process.argv[refIndexMain + 1] ?? 'HEAD' : 'HEAD';
+
 if (process.argv.includes('--self-test')) {
+  selfTestRef = scanRef;
   const ok = selfTest();
   if (!ok) { console.error('scanner self-test FAILED'); process.exit(1); }
   console.log('scanner self-test clean: all mutations detected');
   process.exit(0);
 }
 
-const { findings, checksRun } = scanHarness(harnessDir);
+const { findings, checksRun } = scanHarness(harnessDir, gitTreeHarnessInputs('.', scanRef));
 if (findings.length) {
   console.error(`UAT harness scan FAILED - ${findings.length} finding(s) across checks ${checksRun.join(',')}:`);
   for (const f of findings) console.error(` ${f.id} ${f.file}: ${f.detail}`);
