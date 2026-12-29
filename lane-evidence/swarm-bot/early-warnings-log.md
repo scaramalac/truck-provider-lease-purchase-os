@@ -4380,3 +4380,7 @@
 - CRITICAL: `technical-writer` entered dead (was unseen), age 9h 52m, last activity 2026-12-28T18:13:26.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - CRITICAL: `transport-primary` entered dead (was unseen), age 10h 8m, last activity 2026-12-28T17:57:43.000Z; assignment: unknown
 - CRITICAL: `viktor` entered dead (was unseen), age 10h 9m, last activity 2026-12-28T17:57:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T04:26:03.664Z
+- WARNING: `atlas` entered idle (was active), age 27m, last activity 2026-12-29T03:58:50.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- INFO: `product-engineer` entered idle (was active), age 27m, last activity 2026-12-29T03:58:50.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
