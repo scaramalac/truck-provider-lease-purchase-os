@@ -4527,3 +4527,9 @@
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T11:06:10.706Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 1h 16m, last activity 2026-12-29T09:50:07.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 1h 8m, last activity 2026-12-29T09:57:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- INFO: `qa-engineer` entered idle (was active), age 44m, last activity 2026-12-29T10:21:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `security-reviewer` entered idle (was active), age 29m, last activity 2026-12-29T10:36:50.000Z; assignment: Security review/verdict relay
