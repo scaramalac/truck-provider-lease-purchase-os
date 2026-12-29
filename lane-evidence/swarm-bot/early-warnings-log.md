@@ -86,3 +86,10 @@
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-29T17:16:51.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-29T18:06:04.647Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 35m, last activity 2026-12-29T17:30:36.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 27m, last activity 2026-12-29T17:38:20.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- INFO: `product-engineer` entered idle (was active), age 33m, last activity 2026-12-29T17:32:46.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 35m, last activity 2026-12-29T17:30:36.000Z; assignment: Independent wave verification; note stale heavy-green caveat
