@@ -4623,3 +4623,8 @@
 ## 2026-12-29T13:06:05.200Z
 - RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-29T13:11:11.626Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-29T12:48:10.000Z; assignment: Traceability union repair plus architecture current-state documentation
