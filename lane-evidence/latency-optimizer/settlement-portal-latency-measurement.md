@@ -101,7 +101,9 @@ worst-case costs concentrate at peak load (R11-L118).
 | detail view (statement+lines join) | tens | **~1.45x** (corrected; EXISTS-per-line floor) | 68 corrects 62 |
 | paginated list (LIMIT-50) | ~50 | 1.2-1.5x | 48 |
 | contractor full-history aggregation | thousands | **156-177x** (correct-key corrected) | 71 corrects 58 |
-| org-wide scans (5 genera) | 1k-153k | 34-136x | 51-54 |
+| org-wide scans — freight/lines/journal | 1k-153k | 35-136x | 51-54 verified |
+| org-wide scan — settlement_statements | 338 | **~1.15x genus-one / 20-21x genus-two** (corrected) | 72 corrects 50; 73 |
+| contractor scan/aggregation | 153k | **156-184x** (correct-key corrected) | 70/71 correct 58/63 |
 | system estate-wide scan | 153k | 40-60x | 61 |
 
 ## 4. Host-saturation awareness — methodology of record
@@ -115,7 +117,7 @@ and published with impact assessments (artifacts 41/47-48/63/66); none affects l
 
 ## 5. Bottom line for adjudication
 
-**Note (2026-12-29 correction arc):** contractor-plane figures corrected upward — scan 160-184x (artifact 70 corrects 63), aggregation 156-177x (artifact 71 corrects 58). The visibility-gate mechanism: wrong-key early measurements measured cheap early-exit paths. All corrections moved leverage UPWARD.
+**Note (2026-12-29 correction arc, directionally honest both ways):** contractor-plane figures corrected UPWARD; statements-genus scan corrected DOWNWARD (artifact 72: cost lives in row-dependent-in-form contractor_visible which genus-one cannot hoist; genus-two inlining validated at 20-21x with 5/5 noiseless correctness, artifacts 73-74). Originally: contractor-plane figures corrected upward — scan 160-184x (artifact 70 corrects 63), aggregation 156-177x (artifact 71 corrects 58). The visibility-gate mechanism: wrong-key early measurements measured cheap early-exit paths. All corrections moved leverage UPWARD.
 
 - Unrepaired texture costs 185-289x total on scans (of which capture share 99.5-99.8% is
   removable — artifacts 59-60); per-row enforcement ~20µs uniform across non-system paths.
