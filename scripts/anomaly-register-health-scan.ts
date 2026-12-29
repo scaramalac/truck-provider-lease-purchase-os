@@ -1,6 +1,6 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readGitTreeFiles } from './git-tree-inputs';
 
 // Fail-loud CI pin for the anomaly register (CTO round-11 ci-doctor assignment):
 // the scanner-side pre-commit pin refuses to WRITE a poisoned register; this scan
@@ -70,17 +70,26 @@ export function anomalyRegisterHealthEntrypoint(scriptPath: string): string {
 }
 
 async function main() {
-  const registerPath = path.join(process.cwd(), 'lane-evidence', 'anomaly-watcher', 'anomaly-register.json');
   const controlFailures = runAnomalyRegisterHealthPositiveControls();
   if (controlFailures.length > 0) {
     console.error(`anomaly-register-health-scan positive controls FAILED — the pin itself is broken, failing closed: ${controlFailures.join(' | ')}`);
     process.exit(1);
   }
+  // Hermetic per CTO SH-2: the register bytes measured are the canon tree at the
+  // scanned ref, never the working tree — a locally regenerated or contaminated
+  // register cannot skew the verdict on the commit under validation. The pin's
+  // enforcement semantics (missing/oversize/scan-errors fail loud) are unchanged.
+  const refIndex = process.argv.indexOf('--ref');
+  const ref = refIndex !== -1 ? process.argv[refIndex + 1] ?? 'HEAD' : 'HEAD';
+  const registerRelPath = 'lane-evidence/anomaly-watcher/anomaly-register.json';
   let text: string;
   try {
-    text = fs.readFileSync(registerPath, 'utf8');
+    const inputs = readGitTreeFiles('.', { ref, filter: (file) => file === registerRelPath });
+    const content = inputs.contents.get(registerRelPath);
+    if (content === undefined) throw new Error('absent');
+    text = content;
   } catch {
-    console.error(`anomaly-register-health-scan: missing-register — lane-evidence/anomaly-watcher/anomaly-register.json absent from the tree`);
+    console.error(`anomaly-register-health-scan: missing-register — lane-evidence/anomaly-watcher/anomaly-register.json absent from the tree at ${ref}`);
     process.exit(1);
   }
   const findings = anomalyRegisterHealthFindings(text);

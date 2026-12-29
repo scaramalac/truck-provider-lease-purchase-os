@@ -1,6 +1,6 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readGitTreeFiles } from './git-tree-inputs';
 
 export interface CiConcurrencyShape {
   group?: string | undefined;
@@ -95,8 +95,21 @@ function main() {
     console.error(`ci-concurrency scan positive controls failed:\n${controls.failures.join('\n')}`);
     process.exit(1);
   }
+  // Hermetic per CTO SH-2: the workflow bytes measured are the canon tree at the
+  // scanned ref, never the working tree — a locally edited workflow cannot skew
+  // the verdict on the commit under validation.
   const workflowFile = '.github/workflows/ci.yml';
-  const findings = ciConcurrencyWorkflowFindings(fs.readFileSync(workflowFile, 'utf8'));
+  const refIndex = process.argv.indexOf('--ref');
+  const ref = refIndex !== -1 ? process.argv[refIndex + 1] ?? 'HEAD' : 'HEAD';
+  let workflowText: string;
+  try {
+    const inputs = readGitTreeFiles('.', { ref, filter: (file) => file === workflowFile });
+    workflowText = inputs.contents.get(workflowFile) ?? '';
+  } catch {
+    console.error(`ci-concurrency scan failed: ${workflowFile} absent from git tree at ${ref} — failing closed`);
+    process.exit(1);
+  }
+  const findings = ciConcurrencyWorkflowFindings(workflowText);
   if (findings.length) {
     console.error(`ci-concurrency scan failed:\n${findings.map((finding) => `${finding.reason}: ${finding.detail}`).join('\n')}`);
     process.exit(1);
