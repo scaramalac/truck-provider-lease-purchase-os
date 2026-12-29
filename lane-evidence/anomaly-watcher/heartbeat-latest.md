@@ -870,3 +870,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Also in canon: lockout-timing-channel adjudication — ACCEPTED-documented-no-repair verdict (~100x timing channel disclosing lockout state while content-plane refusal uniform). Risk-acceptance honestly documented rather than silently ignored or theater-repaired — doctrine texture worth recording.
 - Force-push CLEAN both branches; main forward e6ebcfcf→a012df04 verified legitimate. Zero true collisions. Burst 114/12h.
 - Scanner escalation ~42h; authority question ~6h. Cert FINAL computed ~139h.
+
+
+## Witness cycle 2026-12-29 ~14:30Z — zero delta; burst new era peak (shallow era, scan-outage day 2)
+
+- Mission-2 finance surface: no NEW lib/finance-settlement-escrow diffs — the only in-window change remains `56248d8f4` escrow composition reviewed and cited benign-positive last cycle. Financial-invariance surface stable.
+- Force-push CLEAN both branches; main static a012df04; zero true collisions. Burst 139/12h — NEW ERA PEAK, exceeding the prior 123. Implementation throughput re-accelerating; the workload regime that defeated the scanner is intensifying, not abating — registered as continued decision-relevant input for the authority question.
+- Scanner escalation ~42.5h; authority question ~6.5h. Cert FINAL computed ~139.5h.
