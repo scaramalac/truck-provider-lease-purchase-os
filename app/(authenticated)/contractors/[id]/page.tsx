@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
+import { effectiveComplianceStatus, verificationAgeText } from '@/lib/compliance-display';
 import { Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 import { AlertTriangle, Banknote, ClipboardCheck, FileText, ShieldCheck, Truck, UserRound, Wrench } from 'lucide-react';
 
@@ -14,7 +15,7 @@ function dateText(value: unknown) {
 
 function statusTone(status: string) {
   if (['active', 'executed', 'verified', 'completed', 'resolved', 'posted'].includes(status)) return 'green' as const;
-  if (['terminated', 'defaulted', 'void', 'rejected'].includes(status)) return 'red' as const;
+  if (['terminated', 'defaulted', 'void', 'rejected', 'expired'].includes(status)) return 'red' as const;
   if (['draft', 'pending_review', 'pending_counsel', 'submitted', 'under_review', 'onboarding', 'elected_pending_activation'].includes(status)) return 'amber' as const;
   return 'blue' as const;
 }
@@ -132,7 +133,7 @@ export default async function ContractorProfilePage({ params, searchParams }: { 
     </div> : <Card title="Restricted ownership ledger" subtitle="Financial permission required"><p className="text-sm text-muted">Purchase balances, payment history and financing allocation are restricted for this role.</p></Card> : null}
 
     {selectedTab === 'compliance' ? <div className="grid gap-5 xl:grid-cols-2">
-      <Card title="Compliance records" subtitle="Insurance, registration, authority, tax, safety and disclosures"><DataTable headers={['Type','Status','Identifier','Effective','Expires','Verified']} rows={data.compliance.length ? data.compliance.map((row) => [row.record_type,<Pill key={row.id} tone={statusTone(row.status)}>{row.status}</Pill>,row.identifier ?? '—',dateText(row.effective_date),dateText(row.expiration_date),dateText(row.verified_at)]) : [['No records','insufficient data','—','—','—','—']]} /></Card>
+      <Card title="Compliance records" subtitle="Insurance, registration, authority, tax, safety and disclosures"><DataTable headers={['Type','Status','Identifier','Effective','Expires','Verified']} rows={data.compliance.length ? data.compliance.map((row) => { const effective = effectiveComplianceStatus(row.status, row.expiration_date); return [row.record_type,<Pill key={row.id} tone={statusTone(effective)}>{effective}</Pill>,row.identifier ?? '—',dateText(row.effective_date),dateText(row.expiration_date),verificationAgeText(row.verified_at)]; }) : [['No records','insufficient data','—','—','—','—']]} /></Card>
       <Card title="Onboarding checklist" subtitle="Operational activation controls remain enforced"><DataTable headers={['Task','Type','Status','Due','Completed']} rows={data.tasks.length ? data.tasks.map((row) => [row.title,row.task_type,<Pill key={row.id} tone={statusTone(row.status)}>{row.status}</Pill>,dateText(row.due_at),dateText(row.completed_at)]) : [['No tasks','—','—','—','—']]} /></Card>
     </div> : null}
 

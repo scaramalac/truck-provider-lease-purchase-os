@@ -100,7 +100,7 @@ worst-case costs concentrate at peak load (R11-L118).
 |---|---|---|---|
 | detail view (statement+lines join) | tens | **~1.45x** (corrected; EXISTS-per-line floor) | 68 corrects 62 |
 | paginated list (LIMIT-50) | ~50 | 1.2-1.5x | 48 |
-| contractor full-history aggregation | thousands | 73-90x | 58/63 |
+| contractor full-history aggregation | thousands | **156-177x** (correct-key corrected) | 71 corrects 58 |
 | org-wide scans (5 genera) | 1k-153k | 34-136x | 51-54 |
 | system estate-wide scan | 153k | 40-60x | 61 |
 
@@ -114,6 +114,8 @@ agreement within 4-7% under stabilized doctrine (artifact 67). Four harness erra
 and published with impact assessments (artifacts 41/47-48/63/66); none affects leverage ratios.
 
 ## 5. Bottom line for adjudication
+
+**Note (2026-12-29 correction arc):** contractor-plane figures corrected upward — scan 160-184x (artifact 70 corrects 63), aggregation 156-177x (artifact 71 corrects 58). The visibility-gate mechanism: wrong-key early measurements measured cheap early-exit paths. All corrections moved leverage UPWARD.
 
 - Unrepaired texture costs 185-289x total on scans (of which capture share 99.5-99.8% is
   removable — artifacts 59-60); per-row enforcement ~20µs uniform across non-system paths.

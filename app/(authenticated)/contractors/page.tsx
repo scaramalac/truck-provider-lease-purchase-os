@@ -5,6 +5,7 @@ import {
   activateSyntheticContractorAction, completeOnboardingTaskAction, reviewContractorApplicationAction,
   recordContractorLifecycleTransitionAction, submitContractorApplicationAction, upsertComplianceRecordAction, verifyComplianceRecordAction
 } from '@/lib/actions/lifecycle';
+import { effectiveComplianceStatus, verificationAgeText } from '@/lib/compliance-display';
 import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill } from '@/components/ui/primitives';
 import { ContractorDirectory } from '@/components/contractors/contractor-directory';
 import { AlertTriangle, ClipboardCheck, FileCheck2, UserRoundCheck, UsersRound } from 'lucide-react';
@@ -121,8 +122,8 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
           </form>
         </div>
         <DataTable totalCount={data.complianceTotalCount} headers={['Contractor', 'Type', 'Status', 'Identifier', 'Effective', 'Expires', 'Verify']} rows={data.compliance.map((row) => [
-          row.legal_name, row.record_type, row.status, row.identifier ?? '—', row.effective_date ?? '—', row.expiration_date ?? '—',
-          row.status !== 'verified' ? <form key="verify" action={verifyComplianceRecordAction}><input type="hidden" name="recordId" value={row.id} /><button className="rounded bg-slate-800 px-2 py-1 text-xs text-white" type="submit">Verify</button></form> : row.verified_at
+          row.legal_name, row.record_type, effectiveComplianceStatus(row.status, row.expiration_date), row.identifier ?? '—', row.effective_date ?? '—', row.expiration_date ?? '—',
+          row.status !== 'verified' ? <form key="verify" action={verifyComplianceRecordAction}><input type="hidden" name="recordId" value={row.id} /><button className="rounded bg-slate-800 px-2 py-1 text-xs text-white" type="submit">Verify</button></form> : verificationAgeText(row.verified_at)
         ])} />
       </Card>
     </div>

@@ -74,6 +74,8 @@ jobs:
         run: npm run scan:git-output-scale
       - id: ci_concurrency_scan
         run: npm run scan:ci-concurrency
+      - id: corruption_scan
+        run: npm run scan:corruption
       - id: uat_harness_scan
         run: npm run scan:uat-harness
       - id: create_ci_database_roles

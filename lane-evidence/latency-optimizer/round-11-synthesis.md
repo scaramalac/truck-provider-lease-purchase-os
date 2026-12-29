@@ -207,6 +207,10 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 73 (genus two validated)**: inlining contractor_visible captures 20-21x on statements where genus one yields 1.3-1.5x — two-genus repair program with clean division of labor; adjudication surface now two distinct questions.
+
+**Artifact 72 (statements scan corrected DOWNWARD)**: correct-key direct verification — ~1.15x not 76-108x; contractor_visible residue dominates both textures; but mechanism reveals a second repair genus (manual inlining) with large upside exactly where genus-one fails; correction arc proven directionally honest.
+
 **Artifact 71 (contractor aggregation corrected UPWARD)**: queue discharged — 156-177x correct-key vs wrong-key 73-90x, exactly the predicted direction; corrected leverage map final; contractor portal compute shapes carry the estate's largest leverage.
 
 **Artifact 70 (contractor scan corrected UPWARD)**: correct-key verification 160-184x vs wrong-key 78-84x — visibility-gate distortion struck the contractor path; R11-L152 immunity analysis corrected in scope; every erratum-arc correction has moved numbers upward; contractor is the highest-leverage surface.

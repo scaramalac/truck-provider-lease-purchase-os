@@ -4455,3 +4455,63 @@
 - RESOLVED: `compliance` returned to active (was dead); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `product-engineer` returned to active (was dead); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-29T09:08:17.000Z; assignment: Security review/verdict relay
+
+## 2026-12-29T09:36:04.588Z
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-29T09:51:04.919Z
+- RESOLVED: `anomaly-watcher` returned to active (was dead); assignment: Continuous drift/integrity/freeze-window monitoring
+
+## 2026-12-29T10:01:05.091Z
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-29T09:40:30.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-29T09:40:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-29T10:06:04.944Z
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-29T10:11:06.146Z
+- WARNING: `alva` entered idle (was active), age 22m, last activity 2026-12-29T09:48:54.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-29T09:50:07.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-29T09:48:54.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-29T09:47:13.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-29T09:48:54.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T10:21:15.231Z
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-29T09:57:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-29T10:26:08.071Z
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-29T10:03:08.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 21m, last activity 2026-12-29T10:04:45.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-29T10:05:44.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-29T10:05:51.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-29T10:05:41.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-29T10:03:45.000Z; assignment: unknown
+
+## 2026-12-29T10:31:05.551Z
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-29T10:07:26.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-29T10:08:42.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-29T10:08:12.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-29T10:07:19.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-29T10:10:36.000Z; assignment: Security review/verdict relay
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-29T10:09:16.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T10:36:04.690Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T10:41:05.772Z
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-29T10:18:57.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-29T10:46:04.393Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-29T10:21:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment

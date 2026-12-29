@@ -834,3 +834,13 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Force-push CLEAN both branches; main forward ddc072e1→641ca6cf verified legitimate. Zero true collisions. Burst 107/12h — steady decline from 123 peak.
 - CTO adjudication queue continues (SA-phantom addendum); scanner authority question ~4h unanswered.
 - Scanner escalation ~40h — the register artifact-of-record now 34h stale. Cert FINAL computed ~137h.
+
+
+## Witness cycle 2026-12-29 ~12:10Z — mission-2 diff review + burst collapse (shallow era, scan-outage day 2)
+
+**Mission-2 financial-invariance diff review executed** (flag triggered by `lib/finance/scenario-store.ts` change in trailing 24h):
+- Exact citation: commit `02733e98e` (2026-12-28 16:44:37Z) — `ScenarioStoreContext.permissions` renamed to `managementPermissions` (compile-forcing), write authority over scenario version history now evaluates the management-provenance set only.
+- Verdict: NOT settlement posting logic, NOT escrow wiring — scenario version-history write path. Semantically the change is authority-NARROWING hardening: closes the union-permission residual where contractor-role grants could transmute into versioning authority (supersession retires prior versions in-transaction). Facts-at-post doctrine untouched; no settlement posting or escrow semantics modified. Reviewed benign-positive; cited here per mission-2 with exact diff reference for CTO visibility, no escalation required.
+- **Burst collapse: 123→38 merges/12h** — the implementation burst that drove the scanner's count-driven oversize is over. Significant era texture shift: the workload that defeated the scanner no longer exists — meaning a repaired scanner would now operate well within envelope, AND the findings-volume pressure on schema decisions is reduced. Registered as decision-relevant input for the pending authority question.
+- Force-push CLEAN both branches; main forward 641ca6cf→9cfc8fe9 verified legitimate. Zero true collisions.
+- Scanner escalation ~40.5h; authority question ~4.5h. Cert FINAL computed ~137.5h.
