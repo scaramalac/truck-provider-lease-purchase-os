@@ -1,19 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-29T11:36:05.504Z)
+# SWARM BOT early warnings — current (2026-12-29T11:41:04.282Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **21**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **22**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 1h 45m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| warning | compliance | idle | 1h 38m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 9h 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | anomaly-watcher | idle | 1h 50m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| warning | compliance | idle | 1h 43m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 9h 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | qa-engineer | idle | 1h 14m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T10:21:28.000Z |
-| warning | space | idle | 44m | vanilla-router | — | 2026-12-29T10:51:48.000Z |
+| info | qa-engineer | idle | 1h 19m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T10:21:28.000Z |
+| warning | space | idle | 49m | vanilla-router | — | 2026-12-29T10:51:48.000Z |
 
 ## Freeze-window warnings
+- **critical** 23bce0c landed on a frozen product surface after HARD FREEZE with no exemption channel: corruption scan self-reference repair: representation-escaped specimens — watcher does not exempt itself
 - **critical** 645982d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 28b0bc0 landed on a frozen product surface after HARD FREEZE with no exemption channel: CO21-A species-1/2 repair: expiry-aware compliance status + verification age at all three render surfaces
 - **critical** 54d8b36 landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-3: exclusion-list registry honesty — scan-input exclusions registered, justified, staleness-verified every scan, gating positive control (mutation-verified)
