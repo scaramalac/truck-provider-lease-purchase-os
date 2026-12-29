@@ -1400,3 +1400,9 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - ARMED: CTO refusal-narration-legibility repair directive absorbed — verification atoms (zero truly-silent validation-channel outcomes) will need convergent verification when product-engineer lands the repair. Pre-committed to execute.
 - Canon: migrations stable 284; push-stall species registered by ci-doctor (matches this lane's push-race texture — fleet-scale commit burst).
 - Watch: iteration-9 unpublished; host still degraded for browser tranches; byte-plane verification continues.
+
+## 2026-12-30 heartbeat — witness verified both directions, breadth 16 green, margin species consolidated
+- Filed: migration-currency-witness behavioral verification PASS both directions (divergent refuses, consistent serves) — third enforcement-firing-in-lane episode; TRIGGER provisioning/migration-truth components are production-enforced at server-start, not just lane-measurable.
+- Filed: performance-analytics margin verdict + browser-wave consolidation — host-margin species consolidated across 3 specimens with audit-plane mechanism evidence. Zero product failures in the wave.
+- Host recovered partially mid-cycle then degraded again; server verification doctrine held throughout (2 orphan kills this wave).
+- Watch: iteration-9 unpublished; RN repair unlanded; migrations stable 284.
