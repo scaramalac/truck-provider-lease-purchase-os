@@ -4533,3 +4533,7 @@
 - WARNING: `compliance` entered idle (was active), age 1h 8m, last activity 2026-12-29T09:57:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - INFO: `qa-engineer` entered idle (was active), age 44m, last activity 2026-12-29T10:21:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `security-reviewer` entered idle (was active), age 29m, last activity 2026-12-29T10:36:50.000Z; assignment: Security review/verdict relay
+
+## 2026-12-29T11:16:04.731Z
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 24m, last activity 2026-12-29T10:51:48.000Z; assignment: unknown
