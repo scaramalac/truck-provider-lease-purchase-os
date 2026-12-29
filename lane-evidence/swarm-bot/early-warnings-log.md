@@ -4740,3 +4740,12 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-29T14:46:06.306Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-29T14:23:00.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-29T14:25:58.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-29T14:22:46.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-29T14:22:13.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
