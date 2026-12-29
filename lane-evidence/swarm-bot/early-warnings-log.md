@@ -4344,3 +4344,39 @@
 - CRITICAL: `technical-writer` entered dead (was unseen), age 9h 42m, last activity 2026-12-28T18:13:26.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - CRITICAL: `transport-primary` entered dead (was unseen), age 9h 58m, last activity 2026-12-28T17:57:43.000Z; assignment: unknown
 - CRITICAL: `viktor` entered dead (was unseen), age 9h 59m, last activity 2026-12-28T17:57:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T04:06:05.307Z
+- CRITICAL: `alva` entered dead (was unseen), age 9h 52m, last activity 2026-12-28T18:13:54.000Z; assignment: CI-truth matrix/pin procedure verification
+- CRITICAL: `angel` entered dead (was unseen), age 9h 53m, last activity 2026-12-28T18:13:01.000Z; assignment: CI-truth corroboration
+- CRITICAL: `anomaly-watcher` entered dead (was unseen), age 10h 5m, last activity 2026-12-28T18:01:00.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- CRITICAL: `ariel` entered dead (was unseen), age 9h 57m, last activity 2026-12-28T18:08:16.000Z; assignment: unknown
+- CRITICAL: `arman` entered dead (was unseen), age 9h 52m, last activity 2026-12-28T18:13:59.000Z; assignment: unknown
+- CRITICAL: `arsen` entered dead (was unseen), age 9h 51m, last activity 2026-12-28T18:14:50.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- CRITICAL: `avatar` entered dead (was unseen), age 10h 16m, last activity 2026-12-28T17:50:05.000Z; assignment: Merge-train regression watch
+- CRITICAL: `ci-doctor` entered dead (was unseen), age 10h 17m, last activity 2026-12-28T17:49:02.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- CRITICAL: `code-health` entered dead (was unseen), age 9h 51m, last activity 2026-12-28T18:14:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- CRITICAL: `code-reaper` entered dead (was unseen), age 10h 16m, last activity 2026-12-28T17:49:16.000Z; assignment: unknown
+- CRITICAL: `compliance` entered dead (was unseen), age 9h 49m, last activity 2026-12-28T18:16:54.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- CRITICAL: `cto` entered dead (was unseen), age 2h 2m, last activity 2026-12-29T02:03:34.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- CRITICAL: `dana` entered dead (was unseen), age 10h 8m, last activity 2026-12-28T17:57:59.000Z; assignment: unknown
+- CRITICAL: `data-analyst` entered dead (was unseen), age 10h 9m, last activity 2026-12-28T17:57:02.000Z; assignment: CO baseline/provisional report corrections
+- CRITICAL: `devin-coach` entered dead (was unseen), age 9h 53m, last activity 2026-12-28T18:12:53.000Z; assignment: unknown
+- CRITICAL: `gino` entered dead (was unseen), age 9h 49m, last activity 2026-12-28T18:16:23.000Z; assignment: Probe-matrix/stem-identity corroboration
+- CRITICAL: `latency-optimizer` entered dead (was unseen), age 10h 8m, last activity 2026-12-28T17:57:27.000Z; assignment: Index-gap and CI runtime analysis, design first
+- CRITICAL: `local-security-reviewer` entered dead (was unseen), age 9h 57m, last activity 2026-12-28T18:09:00.000Z; assignment: unknown
+- CRITICAL: `metric` entered dead (was unseen), age 10h 17m, last activity 2026-12-28T17:49:01.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- CRITICAL: `noe` entered dead (was unseen), age 11d, last activity 2026-12-18T00:25:00.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- CRITICAL: `oc-fleet` entered dead (was unseen), age 21h 49m, last activity 2026-12-28T06:16:45.000Z; assignment: unknown
+- CRITICAL: `pablo` entered dead (was unseen), age 10h 7m, last activity 2026-12-28T17:58:44.000Z; assignment: unknown
+- CRITICAL: `pat` entered dead (was unseen), age 10h 9m, last activity 2026-12-28T17:57:02.000Z; assignment: V5 conformance review
+- CRITICAL: `pluto` entered dead (was unseen), age 5d, last activity 2026-12-24T03:32:00.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- CRITICAL: `pr-shepherd` entered dead (was unseen), age 10h 9m, last activity 2026-12-28T17:57:02.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- CRITICAL: `qa-engineer` entered dead (was unseen), age 10h 9m, last activity 2026-12-28T17:57:02.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- CRITICAL: `release-tester` entered dead (was unseen), age 10h 16m, last activity 2026-12-28T17:49:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- CRITICAL: `rob` entered dead (was unseen), age 9h 58m, last activity 2026-12-28T18:07:26.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- CRITICAL: `security-reviewer` entered dead (was unseen), age 9h 57m, last activity 2026-12-28T18:08:41.000Z; assignment: Security review/verdict relay
+- CRITICAL: `software-factory` entered dead (was unseen), age 9h 58m, last activity 2026-12-28T18:08:03.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- CRITICAL: `space` entered dead (was unseen), age 10h 12m, last activity 2026-12-28T17:54:01.000Z; assignment: unknown
+- CRITICAL: `technical-writer` entered dead (was unseen), age 9h 52m, last activity 2026-12-28T18:13:26.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- CRITICAL: `transport-primary` entered dead (was unseen), age 10h 8m, last activity 2026-12-28T17:57:43.000Z; assignment: unknown
+- CRITICAL: `viktor` entered dead (was unseen), age 10h 9m, last activity 2026-12-28T17:57:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
