@@ -4458,3 +4458,6 @@
 
 ## 2026-12-29T09:36:04.588Z
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-29T09:51:04.919Z
+- RESOLVED: `anomaly-watcher` returned to active (was dead); assignment: Continuous drift/integrity/freeze-window monitoring
