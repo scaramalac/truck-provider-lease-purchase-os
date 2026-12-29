@@ -8,6 +8,7 @@ import { logoutAction } from '@/lib/actions/auth';
 import { submitContractorDisputeAction } from '@/lib/actions/lifecycle';
 import { electOptionalServiceAction } from '@/lib/actions/ancillary';
 import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
+import { effectiveComplianceStatus, verificationAgeText } from '@/lib/compliance-display';
 import { calculateContractorWeeklyFinancialMeasures } from '@/lib/contractor-earnings';
 import { ancillaryTermsDisclosureHash, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
 import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, Pill, secondaryButtonClass } from '@/components/ui/primitives';
@@ -149,7 +150,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
             <DataTable headers={['Program', 'Contract status', 'Contractor share', 'Trailer rent/week', 'Tires', 'Executed']} rows={contractorData.contracts.length ? contractorData.contracts.map((row) => [row.program_label, row.status, `${row.contractor_percent}%`, formatCents(row.weekly_trailer_rent_cents), row.ordinary_trailer_tires_included ? 'included' : 'excluded', row.executed_at ?? 'not executed']) : [['No agreement', 'not yet created', '—', '—', '—', '—']]} /><p className="mt-2 text-xs text-muted">Contractor share is the stated percentage of documented linehaul revenue; documented customer-billed accessorials pass through at 100% and are not subject to the percentage split.</p>
           </Card>
           <Card title="Registration, insurance, authority, tax and safety records">
-            <DataTable headers={['Type', 'Status', 'Identifier', 'Effective', 'Expires', 'Verified']} rows={contractorData.compliance.length ? contractorData.compliance.map((row) => [row.record_type, row.status, row.identifier ?? '—', row.effective_date ?? '—', row.expiration_date ?? '—', row.verified_at ?? '—']) : [['No records yet', 'insufficient data', '—', '—', '—', '—']]} />
+            <DataTable headers={['Type', 'Status', 'Identifier', 'Effective', 'Expires', 'Verified']} rows={contractorData.compliance.length ? contractorData.compliance.map((row) => [row.record_type, effectiveComplianceStatus(row.status, row.expiration_date), row.identifier ?? '—', row.effective_date ?? '—', row.expiration_date ?? '—', verificationAgeText(row.verified_at)]) : [['No records yet', 'insufficient data', '—', '—', '—', '—']]} />
           </Card>
           <Card title="Optional IFTA and supplemental insurance disclosures">
             <DataTable headers={['Program/coverage', 'Status', 'Modeled monthly charge', 'Control']} rows={[
