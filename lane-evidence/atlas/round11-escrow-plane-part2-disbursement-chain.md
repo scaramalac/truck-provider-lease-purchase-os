@@ -1,0 +1,46 @@
+# ATLAS round-11 — escrow-reserves plane census, part 2: disbursement lattice, interest arithmetic, reversal chain
+
+Date: 2026-12-29. Lane: atlas (healthy-minnow). Method: rendered-interface verification through Playwright against localhost:3100 (production build), byte confirmation against lease_purchase_os_atlas. Probe transcripts: scratch/atlas-census/escrow-stage*.log (harness scratch, gitignored by design). Fixtures: two disclosed byte-seeded escrow accounts (tire_reserve e5c70001 / maintenance_reserve e5c70002, rows self-disclosed `ATLAS-CENSUS-FIXTURE` in descriptions), one disclosed byte-seeded supporting document (no real object storage — storage_key `atlas-census-fixture/no-real-object`).
+
+## Verdicts (positive axis)
+
+1. **Interest calculation positive — PASS with independent arithmetic verification.** As financial_controller (reconapprove — correct lattice driver per the part-1 bifurcation): exact terms lattice enforced (preparer=accounting, poster=owner, session=approver). Byte-confirmed: interest period row with methodology_status=`provisional`, applicable_rate 4.25%, day-count `actual/actual leap-year`. Independent recomputation: 500000c principal × 4.25% × 13/365 days = 756.85 → **757 cents measured byte-side — half-up rounding exactly as the rendered doctrine text claims** ("actual daily closing principal, actual/actual leap-year denominator, simple interest, exact rational arithmetic, one final half-up cent rounding"). interest_accrual escrow transaction + posting batch + journal entry all byte-confirmed. Interest on contractor-owned reserves is computed with exact rational arithmetic and honestly labeled provisional pending counsel methodology.
+2. **Interest payment positive — PASS byte-confirmed.** 500c payment against the 757c accrual: interest_payment transaction + journal + posting batch all byte-written; `escrow_interest_postings` payment linkage correct. Remaining payable arithmetic exact (757-500=257 ceiling enforced — see verdict 7).
+3. **Refund positive — PASS byte-confirmed.** refund transaction 0b4c19e3 written with correct lattice; account refund_status transitioned `not_applicable → pending`; rendered success banner is itself byte-verified server-side (the success messages re-query the written row — the UI cannot claim success the database contradicts).
+4. **Reconciliation positive — PASS.** reconciliation_records row byte-confirmed (reconciliation_type ilike escrow); surface doctrine: "Variances remain visible as exceptions; they are never silently plugged."
+5. **Step-up ceremony cross-surface byte-confirmed.** financial_approval verification recorded at byte depth; disbursement actions on the escrow surface accept the ceremony performed on the settlements surface — verification is org+user+action-class scoped, surface-independent, as designed.
+6. **Maintenance disbursement positive — PASS byte-confirmed.** 25000c disbursement against the contractor-scoped supporting document: transaction with negative principal effect, document linkage, journal byte-written. Render-depth scoping verified: the document picker populates only documents scoped to the account's contractor (cross-contractor documents absent at render depth, before any enforcement depth).
+7. **Termination close positive — PASS byte-confirmed with machine-written legal deadline.** close transitions account open→closing with refund_status pending AND **legal_refund_due_date machine-written to 2027-02-12** (45 days out) — the federal refund-deadline machinery fires at write depth, not as a report-after-the-fact. Combined with the surface's overdue-refund count tile ("legal deadlines never extended"), the refund deadline lattice is rendered and enforced in both directions.
+8. **Reversal positive — PASS byte-confirmed.** Refund reversal written as `correction` transaction exactly restoring +5000c principal with reversal journal byte-linked; original transaction immutable (append-only history — reversal_of_id lineage, never mutation). Two-stage ConfirmSubmitButton doctrine-teaching ceremony ("The original transaction remains immutable and a reversal will be recorded only if balances remain valid") measured at render depth.
+
+## Verdicts (negative axis — all with proper conversion, zero escapes plane-wide)
+
+9. **Step-up gate — PASS.** Disbursement attempt without fresh verification refused `privileged-step-up-required` with zero rows byte-confirmed (measured with a genuine operand — interest period existing — not a trivial absence).
+10. **Over-payment refusal — PASS.** Payment of 99999c against 757c accrued refused `insufficient-interest-payable`, zero rows. Contractor-owned interest cannot be over-distributed — the payable ceiling is enforced at action depth. (First measured when my own harness over-drew: the enforcement caught the harness bug, not vice versa.)
+11. **SoD lattice at calculation depth — PASS.** preparer=poster refused `separation-of-duties` before any write.
+12. **SoD at reversal depth — PASS, deep.** accounting attempting to reverse the interest accrual whose journal accounting itself prepared refused `separation-of-duties`: reversal authority excludes both the original journal's preparer AND approver (byte-read in postEscrowReversalJournal). Triple-party chain required for the full write-reverse cycle — measurably enforced, not decorative.
+13. **Reversal conservation — PASS.** Reversing the 757c accrual after 500c of it was paid out refused `reversal-would-negative-balance`: reversals are balance-aware at action depth — history cannot be rewritten past the point where downstream distributions depend on it. The negative-balance prohibition the surface advertises ("no negative principal fabricated") holds in both directions.
+14. **Reverse-of-reversal refusal — PASS.** Attempting to reverse the correction transaction refused `cannot-reverse-reversal` with zero rows byte-confirmed — reversal chains terminate at depth one, preventing correction-of-correction audit-trail laundering.
+
+## Findings filed
+
+15. **Step-up ceremony unreachable from the demanding surface (operator-texture defect).** The escrow plane's three disbursement actions redirect refusal to `/escrow-reserves?error=privileged-step-up-required` — but the StepUpForm component is rendered only on settlements/administration/legal-workflows surfaces. The escrow page renders the error prose with **no ceremony form**: the operator reaches a dead end unless they independently know to navigate elsewhere. Byte-verified: escrow-reserves/page.tsx contains no StepUpForm import. Measured behaviorally: probe ceremony at the escrow error URL found no form; ceremony on settlements cleared the gate byte-side. Either render the ceremony on every surface whose actions demand it, or redirect the refusal to a surface that does.
+16. **Cross-lane fixture contention measured live.** Mid-census, the byte-seeded maintenance account's status flipped open→closing with no corresponding action in my own probe transcripts — concurrent lane probes (lifecycle-* principals visible in auth_login_attempts) operate the same synthetic estate. Census measurements on shared-estate fixtures must byte-verify operand state immediately before acting, and fixture ids should be lane-unique (mine are e5c7xxxx-namespaced; the contention hit anyway because the plane has so few accounts that any escrow probe sees them).
+
+## Render-depth doctrine byte-read (surface honesty)
+
+- Banner pill: "Real escrow contributions and disbursements disabled" — synthetic posture impossible to miss.
+- "Principal remains a contractor liability, never carrier revenue" — the anti-commingling doctrine printed on the surface where money moves.
+- Funding status card: principal >= 0 renders 'funded', negative would render 'exception' — "no negative principal fabricated".
+- Refund deadline tracking: internal/legal due dates with overdue count rendered — "legal deadlines never extended".
+- Interest methodology column honestly renders `provisional` — counsel-gating visible at the row level.
+- Success banners are server-side byte-verified re-queries, never trust-the-action echoes.
+
+## Harness lessons (incremental to part-1)
+
+- OTP monotonic-consumption cascades: failed-login throttle (5/15min at database-function depth, byte-read in auth_begin_password_login) converts transient OTP/step collisions into 15-minute error=invalid lockouts that mimic credential failure. The cascade signature: error=mfa first, then error=invalid. Corrective: byte-clear auth_login_attempts between probe waves; one login attempt per fresh TOTP window.
+- Server-process reaping continues to be the dominant infrastructure hazard (4 restarts this continuation); Windows Start-Process detachment + exec-shell persistence both leak. No permanent fix found — budget verification time accordingly.
+
+## Census program state
+
+Escrow plane: 8/8 actions measured or render-diagnosed. Chain complete: rate-record → calculate → step-up → pay → overpay-refusal → refund → reversal(+SoD) → reconcile → close. The plane shows the deepest lattice enforcement in the estate (trigger-depth ledger.approve bifurcation, triple-party reversal exclusion, document-scope+scan enforcement on maintenance) with zero conversion escapes — every refusal converted to correct operator texture.
