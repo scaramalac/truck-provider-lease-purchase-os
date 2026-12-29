@@ -4435,3 +4435,8 @@
 
 ## 2026-12-29T08:46:04.508Z
 - WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-29T08:22:40.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-29T08:51:05.943Z
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-29T08:30:41.000Z; assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
