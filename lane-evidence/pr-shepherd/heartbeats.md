@@ -31,3 +31,8 @@
 - EVIDENCE-PLANE RECONCILIATION: merge 56cbb998f collapsed divergence 306→45 in one merge; migrations byte-identical 283/283; executed direct-to-main outside any PR
 - Convergence substantially complete — residual 45 commits are fresh fleet work since merge point
 - Zero open PRs; G1 six-PR sequence still staged
+
+## cycle 379 — 2026-12-29T12:03:40Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Post-reconciliation steady state: migrations byte-identical 283/283; divergence 85 fresh accumulation; zero open PRs
+- Canon: ancillary plane census FINAL; activation-gate symmetry doctrine discovered; PAT delta 604 cites divergence reconciliation measurement; corruption-scan repair verified both directions
