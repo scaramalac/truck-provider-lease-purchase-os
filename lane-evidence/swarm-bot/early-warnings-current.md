@@ -1,23 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-29T10:46:04.393Z)
+# SWARM BOT early warnings — current (2026-12-29T10:51:04.459Z)
 
-Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **21**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **22**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 57m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T09:48:54.000Z |
-| warning | anomaly-watcher | idle | 55m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| info | arsen | idle | 41m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-29T10:04:45.000Z |
-| warning | compliance | idle | 48m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 8h 42m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | alva | idle | 1h 2m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T09:48:54.000Z |
+| warning | anomaly-watcher | idle | 1h | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| warning | compliance | idle | 53m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 8h 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| warning | pablo | idle | 42m | repeated-petalite | — | 2026-12-29T10:03:45.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 1h 5m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T09:40:30.000Z |
-| info | qa-engineer | idle | 24m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T10:21:28.000Z |
-| warning | viktor | idle | 57m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T09:48:54.000Z |
+| info | product-engineer | idle | 1h 10m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T09:40:30.000Z |
+| info | qa-engineer | idle | 29m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T10:21:28.000Z |
 
 ## Freeze-window warnings
+- **critical** e48668e landed on a frozen product surface after HARD FREEZE with no exemption channel: corruption scan: worker-output corruption detection as CI lint stratum — four byte-exact species tests, hermetic git-tree inputs, mutation-verified
 - **critical** 28b0bc0 landed on a frozen product surface after HARD FREEZE with no exemption channel: CO21-A species-1/2 repair: expiry-aware compliance status + verification age at all three render surfaces
 - **critical** 54d8b36 landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-3: exclusion-list registry honesty — scan-input exclusions registered, justified, staleness-verified every scan, gating positive control (mutation-verified)
 - **critical** 060aefb landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-1/H-2/H-4: git-tree-derived scan inputs + input census + residue positive control (mutation-verified)

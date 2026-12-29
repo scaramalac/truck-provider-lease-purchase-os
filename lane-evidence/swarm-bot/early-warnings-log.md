@@ -4515,3 +4515,8 @@
 - RESOLVED: `ariel` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-29T10:21:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T10:51:04.459Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
