@@ -1340,3 +1340,5 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~19:15Z: seed+fixture three-principal topology closure filed — seed provisions distinct accounting poster/preparer + FC (substrate), escrow fixture arranges tagged distinct principals with copy-forward comprehension (arrangement); impossible-physics registration formally closed all three planes; iteration-9 prediction stands; warm-standing.
 
 - 2026-12-29 ~19:50Z: entry-gate refusal probe discharged byte-decisive — admission cascade correct all stages, management-provenance-only evaluation convergent with union-conversion doctrine; SR-REV battery FULLY CLOSED (every atom verdicted or openly retired); armed inventory now DH-X + wave-2c + SA-runway; warm-standing.
+
+- 2026-12-29 ~20:30Z: pin-divergence reproduction EXACT (194/17412/219 under declared pathspec, convergent with release-tester); widened census quantifies excluded half — 400 files/40,418 insertions incl certification machinery itself; three-way tension restated at honest magnitude; warm-standing.
