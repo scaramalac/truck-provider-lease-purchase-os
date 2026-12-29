@@ -258,8 +258,11 @@ describe('CUT-core governed authentication conformance', () => {
       [sessionHash, fixture.organizationId]
     );
     expect(context.rows[0]!.roles).toEqual(expect.arrayContaining(['contractor', 'dispatcher']));
-    expect(context.rows[0]!.permissions).toContain('documents.download');
-    expect(context.rows[0]!.management_permissions).not.toContain('documents.download');
+    // provenance probe re-vehicled per adjudication-ap-enumeration-ratification-2026-12-27 §2:
+    // documents.download was dead authority on contractor; performance.read_self is contractor-constitutive
+    // and enters the union only via the contractor row — a strictly stronger provenance separation probe.
+    expect(context.rows[0]!.permissions).toContain('performance.read_self');
+    expect(context.rows[0]!.management_permissions).not.toContain('performance.read_self');
     expect(context.rows[0]!.actor_hint).toBe('management');
   });
 

@@ -63,9 +63,19 @@ async function createActors(organizationId: string, tag: string) {
     const approver = await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
     const poster = await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' });
     const corrector = await createSessionUser(db, { organizationId, tag, label: 'corrector', roleCode: 'financial_controller' });
-    const paymentRecorder = await createSessionUser(db, { organizationId, tag, label: 'paymentrecorder', roleCode: 'company_owner' });
+    const paymentRecorder = await createSessionUser(db, { organizationId, tag, label: 'paymentrecorder', roleCode: 'financial_controller' });
     // P1-SEC-3 fixture modernization: actors performing gated financial actions carry
     // valid step-up evidence in arrangement — enforcement unchanged, exactly as production.
+    // Reversal-poster arrangement-of-necessity (pre-terminal texture): reverseSettlementAction
+    // hard-codes the session user as reversal journal poster, requiring ledger.post (AC), while the
+    // correction gate requires settlement.correct (FC) — no single ratified role holds both. Dual-role
+    // assignment is a grantable production texture; the escrow/systemic two-step redesign (E4:
+    // symmetric reversal chain) re-shapes this surface atomically. Registered for redesign absorption.
+    await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, corrector.userId]);
+    // 0024's enforce_noncontractor_role_mfa trigger resets session mfa_verified on any non-contractor
+    // role grant — correct production texture (privilege change forces re-verification). The arrangement
+    // models the corrector's post-MFA-authentication state, exactly as if the grant preceded login.
+    await db.query(`update auth_sessions set mfa_verified=true where user_id=$1 and revoked_at is null`, [corrector.userId]);
     for (const actor of [preparer, approver, poster, corrector, paymentRecorder]) {
       await recordStepUpFixture(db, organizationId, actor.userId, ['financial_approval']);
     }

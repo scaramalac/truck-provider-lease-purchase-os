@@ -24,34 +24,43 @@ const roles = [
 ] as const;
 
 const permissions = [
-  'dashboard.executive.read', 'finance.profitability.read', 'finance.scenario.create', 'finance.scenario.update', 'finance.scenario.approve', 'finance.scenario.archive', 'finance.scenario.delete', 'operations.kpi.read', 'operations.kpi.manage', 'contractor.read', 'contractor.write',
-  'contractor.financial_sensitive.read', 'contractor.onboarding.manage', 'config.read', 'config.propose',
+  'dashboard.executive.read', 'finance.profitability.read', 'finance.scenario.create', 'finance.scenario.update', 'finance.scenario.approve', 'finance.scenario.archive', 'finance.scenario.delete', 'operations.kpi.read', 'operations.kpi.manage',  
+    'config.read', 'config.propose',
   'config.approve',
   'contracts.execute', 'equipment.read', 'equipment.write', 'equipment.assign',
   'equipment.maintenance.write',
-  'purchase.read', 'purchase.manage', 'title.read', 'title.manage', 'dispute.read',
-  'dispute.create_self', 'dispute.manage', 'governance.read', 'governance.manage', 'risk.manage',
-  'litigation_hold.manage', 'users.manage', 'users.assign_privileged', 'integrations.manage', 'audit.read_scoped',
-  'documents.read', 'documents.write', 'documents.download', 'decisions.manage', 'decisions.legal_resolve', 'launch_gate.read', 'launch_gate.approve_business',
+    'title.read',  
+  'dispute.create_self',  'governance.read', 'governance.manage', 'risk.manage',
+  'litigation_hold.manage',   'integrations.manage', 
+     'decisions.manage', 'decisions.legal_resolve', 'launch_gate.read', 'launch_gate.approve_business',
   'launch_gate.approve_financial', 'launch_gate.approve_legal', 'launch_gate.approve_technical',
-  'ledger.prepare', 'ledger.approve', 'ledger.post', 'ancillary.read', 'ancillary.manage', 'ancillary.consent.prepare', 'ancillary.consent.review', 'ancillary.consent.approve', 'ancillary.consent.verify', 'ancillary.consent.reconcile', 'ancillary.consent.correct', 'performance.read', 'performance.analytics.read', 'performance.manage', 'performance.coach', 'performance.dispute.review', 'performance.read_self', 'performance.screening.review',
-  'legal.workflow.read', 'legal.workflow.manage', 'legal.signature.manage', 'legal.evidence.read', 'legal.workflow.read_self',
-  'financial.approval.prepare', 'financial.approval.review', 'financial.approval.approve'
+     'ancillary.read', 'ancillary.manage', 'ancillary.consent.prepare', 'ancillary.consent.review', 'ancillary.consent.approve', 'ancillary.consent.verify', 'ancillary.consent.reconcile', 'ancillary.consent.correct', 'performance.read', 'performance.analytics.read', 'performance.manage', 'performance.coach', 'performance.dispute.review', 'performance.read_self', 'performance.screening.review',
+      'legal.workflow.read_self'
 ] as const;
 
 const rolePermissionMap: Record<string, string[]> = {
-  company_owner: [...permissions],
-  executive_management: ['decisions.manage','ancillary.read','ancillary.consent.approve','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','legal.workflow.read','legal.workflow.manage','legal.signature.manage','legal.evidence.read','contractor.read','config.read','equipment.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','documents.read','launch_gate.read'],
-  financial_controller: ['performance.analytics.read','ancillary.read','ancillary.consent.approve','ancillary.consent.correct','financial.approval.prepare','financial.approval.review','financial.approval.approve','ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','contractor.read','config.read','purchase.read','audit.read_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
-  accounting: ['ancillary.read','ancillary.manage','financial.approval.prepare','financial.approval.review','ledger.prepare','ledger.post','contractor.read','purchase.read','documents.read','documents.write','launch_gate.read'],
-  compliance: ['ancillary.read','ancillary.manage','ancillary.consent.prepare','ancillary.consent.review','ancillary.consent.reconcile','ancillary.consent.correct','decisions.manage','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','legal.workflow.read','legal.workflow.manage','legal.signature.manage','legal.evidence.read','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
-  legal_counsel: ['decisions.manage','decisions.legal_resolve','governance.read','litigation_hold.manage','legal.workflow.read','legal.evidence.read','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
-  dispatcher: ['contractor.read','equipment.read','performance.read'],
+  // AP-W2 equipment enumeration (0278, CTO escalation-equipment-permission-enumeration-gap
+  // E1): owner is EXCLUDED from the equipment write/assign/maintenance plane consistent with
+  // the staff-plane separation doctrine — read-plane visibility preserved. without this
+  // excision the synthetic estate would contradict the migration-plane enumeration the
+  // e2e plane measures against. 0279 wave completion extends the excision to the vacuum
+  // families' staff-authority write planes (kpi.manage, governance.manage, decisions.manage,
+  // ancillary.manage); integrations.manage owner-inclusion is adjudication-proposed as
+  // owner-operational texture and deliberately NOT excised pending that adjudication.
+  // pilot owner-operator staff-hat question rides the phase-40 open item — neither
+  // expansion nor contraction by silent assumption.
+  company_owner: permissions.filter((code) => !['equipment.write','equipment.assign','equipment.maintenance.write','operations.kpi.manage','governance.manage','decisions.manage','ancillary.manage','integrations.manage','performance.dispute.review'].includes(code)),
+  executive_management: ['decisions.manage','ancillary.read','ancillary.consent.approve','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.analytics.read','performance.dispute.review','performance.screening.review','config.read','equipment.read','title.read','governance.read','launch_gate.read'],
+  financial_controller: ['performance.analytics.read','ancillary.read','ancillary.consent.approve','ancillary.consent.correct','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','config.read','launch_gate.read','launch_gate.approve_financial'],
+  accounting: ['ancillary.read','ancillary.manage','launch_gate.read'],
+  compliance: ['ancillary.read','ancillary.manage','ancillary.consent.prepare','ancillary.consent.review','ancillary.consent.reconcile','ancillary.consent.correct','decisions.manage','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.screening.review','config.read','equipment.read','governance.read','governance.manage','risk.manage','launch_gate.read'],
+  legal_counsel: ['decisions.manage','decisions.legal_resolve','governance.read','litigation_hold.manage','launch_gate.read','launch_gate.approve_legal'],
+  dispatcher: ['equipment.read','performance.read'],
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
-  equipment_management: ['performance.read','ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
-  independent_auditor: ['performance.read','ancillary.read','ancillary.consent.verify','performance.analytics.read','legal.workflow.read','legal.evidence.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','equipment.read','purchase.read','audit.read_scoped','documents.read','launch_gate.read'],
-  contractor: ['performance.read_self','legal.workflow.read_self','ancillary.elect_self','contractor.read','purchase.read','dispute.create_self','documents.read','documents.download'],
-  system_administrator: ['users.manage','integrations.manage','launch_gate.read','launch_gate.approve_technical']
+  equipment_management: ['performance.read','ancillary.read','ancillary.manage','equipment.read','equipment.write','equipment.assign','title.read','launch_gate.read'],
+  independent_auditor: ['performance.read','ancillary.read','ancillary.consent.verify','performance.analytics.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','config.read','equipment.read','launch_gate.read'],
+  contractor: ['performance.read_self','legal.workflow.read_self','ancillary.elect_self','dispute.create_self'],
+  system_administrator: ['launch_gate.approve_technical']
 };
 
 function sha256(value: unknown) {
@@ -113,9 +122,10 @@ async function main() {
       values($1,$2,'company_owner','organization',$1) on conflict do nothing`, [organizationId, ownerId]);
 
     const financeUsers: Record<string, string> = {};
-    for (const [email, fullName, role] of [
-      ['synthetic.controller@example.invalid', 'Synthetic Financial Controller', 'financial_controller'],
-      ['synthetic.accounting@example.invalid', 'Synthetic Accounting Poster', 'accounting']
+    for (const [email, fullName, role, key] of [
+      ['synthetic.controller@example.invalid', 'Synthetic Financial Controller', 'financial_controller', 'financial_controller'],
+      ['synthetic.accounting@example.invalid', 'Synthetic Accounting Poster', 'accounting', 'accounting'],
+      ['synthetic.accounting.preparer@example.invalid', 'Synthetic Accounting Preparer', 'accounting', 'accounting_preparer']
     ] as const) {
       const user = await db.query<{ id: string }>(
         `insert into users(email,full_name,password_hash,status,mfa_required)
@@ -124,7 +134,7 @@ async function main() {
          returning id`, [email, fullName, await bcrypt.hash(crypto.randomBytes(18).toString('base64url'), 12)]
       );
       const userId = user.rows[0]!.id;
-      financeUsers[role] = userId;
+      financeUsers[key] = userId;
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, userId]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
         values($1,$2,$3,'organization',$1) on conflict do nothing`, [organizationId, userId, role]);
@@ -988,7 +998,7 @@ async function main() {
         const batch = await db.query<{ id: string }>(
           `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
            values($1,$2,'escrow_opening_balance',$3,'approved',$4,$5,true) on conflict do nothing returning id`,
-          [organizationId, legalEntityId, sourceReference, financeUsers.financial_controller, ownerId]
+          [organizationId, legalEntityId, sourceReference, financeUsers.accounting_preparer, financeUsers.financial_controller]
         );
         if (!batch.rows[0] || !period.rows[0]) return;
         await db.query(`select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null)`, [organizationId, legalEntityId, batch.rows[0].id, period.rows[0].id, date, memo, JSON.stringify(lines), financeUsers.accounting]);

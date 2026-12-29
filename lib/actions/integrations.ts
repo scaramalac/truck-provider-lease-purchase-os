@@ -6,6 +6,7 @@ import { withDbContext } from '@/lib/db';
 import { auditLog } from '@/lib/audit';
 import { approveDatatruckImportBatch, processDatatruckImportBatch, reviewDatatruckImportBatch, uploadDatatruckCsvImport, type DatatruckUploadResult } from '@/lib/integrations/datatruck-import';
 import { PrivilegedStepUpRequiredError, requirePrivilegedStepUp } from '@/lib/step-up';
+import { redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
 
 export async function uploadDatatruckCsvAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
@@ -43,20 +44,30 @@ export async function processDatatruckImportAction(formData: FormData) {
 export async function reviewDatatruckImportAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
   const batchId = String(formData.get('batchId') ?? '');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
-    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
-    return reviewDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId });
-  });
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return reviewDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId });
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/integrations?error=privileged-step-up-required');
+    await redirectOnEnforcementError(error, '/integrations', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
   redirect(`/integrations?reviewed=${encodeURIComponent(batchId)}`);
 }
 
 export async function approveDatatruckImportAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
   const batchId = String(formData.get('batchId') ?? '');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
-    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
-    return approveDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId });
-  });
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return approveDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId });
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/integrations?error=privileged-step-up-required');
+    await redirectOnEnforcementError(error, '/integrations', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
   redirect(`/integrations?approved=${encodeURIComponent(batchId)}`);
 }
 

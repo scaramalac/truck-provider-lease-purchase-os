@@ -67,8 +67,14 @@ async function signInCounsel(page: Page, email: string, secret: string) {
   await page.waitForURL(/\/(dashboard|contractors|equipment|lease-agreements|ownership-progress|profitability|settlements|escrow-reserves|operating-kpis|compliance|disputes|legal-documents|reports|integrations|administration|portal)(\?|$)/);
 }
 
-test('owner can search, preview, download, assemble, and inspect legal decision register', async ({ page }) => {
-  await signInOwner(page);
+test('counsel can search, preview, download, assemble, and inspect legal decision register', async ({ page }) => {
+  // wave-completion cascade re-personaing: the Management Decisions register requires
+  // decisions.manage (EX+CP+LC post-0279, owner excluded staff plane). counsel covers every
+  // plane in this test — documents.read+download plus decisions.manage — coherent single
+  // persona; assertions byte-unchanged.
+  const counselEmail = `legal-decisions-counsel-${suffix()}@example.invalid`;
+  const counselSecret = await createCounselUser(counselEmail);
+  await signInCounsel(page, counselEmail, counselSecret);
   await page.goto('/legal-documents');
   await expect(page.getByRole('heading', { name: 'Legal document workspace' })).toBeVisible();
   await expect(page.getByText(/document authoritative legal package/)).toBeVisible();
@@ -244,7 +250,7 @@ test('counsel can prepare transaction inputs and generate a populated applicable
   await page.getByRole('button', { name: 'Validate and save transaction input' }).click();
   await expect(page.getByText('Transaction input validated and saved.')).toBeVisible();
   await page.getByRole('button', { name: 'Generate populated applicable package' }).click();
-  await page.waitForURL(/\/lease-agreements\?assembled=1/);
+  await page.waitForURL(/\/lease-agreements\?assembled=[0-9a-f-]{36}/);
   const packageWitness = await systemDb(async (db) => db.query<{
     assembly_id: string;
     document_count: number;

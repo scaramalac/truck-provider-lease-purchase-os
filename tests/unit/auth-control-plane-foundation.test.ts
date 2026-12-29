@@ -39,7 +39,7 @@ async function createFixture(): Promise<Fixture> {
       [organization.rows[0]!.id, user.rows[0]!.id],
     );
     await db.query(
-      `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`,
+      `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`,
       [organization.rows[0]!.id, user.rows[0]!.id],
     );
     return {
@@ -398,7 +398,7 @@ describe("migration 0225 auth control-plane foundation", () => {
       fixture.organizationId,
     ]);
     expect(context.rows[0]!.organization_id).toBe(fixture.organizationId);
-    expect(context.rows[0]!.roles).toContain("company_owner");
+    expect(context.rows[0]!.roles).toContain("executive_management"); // follows the fixture role — roundtrip texture, not role semantics
     expect(context.rows[0]!.actor_hint).toBe("management");
     expect(context.rows[0]).not.toHaveProperty("session_token_hash");
     expect(context.rows[0]).not.toHaveProperty("password_hash");

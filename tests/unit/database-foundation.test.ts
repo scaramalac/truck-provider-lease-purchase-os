@@ -441,7 +441,17 @@ describe('PostgreSQL foundation controls', () => {
 
   it('prevents the same user from preparing and approving a posting batch', async () => {
     const organizationId = await firstOrganization();
-    const userId = await firstUser();
+    const tag = suffix();
+    // Defense-in-depth probe: the ratified enumeration (AP-W2 D2 — ledger.prepare/post accounting,
+    // ledger.approve financial_controller) makes the permission layer fire first for any single-role
+    // user. To measure the inner separation-of-duties trigger itself, arrange past the outer layer
+    // with a dual-role user (accounting + financial controller) — a grantable production texture the
+    // database must still refuse to self-prepare/approve even when both permissions resolve.
+    const userId = await migrationFixtureDb(async (db) => {
+      const actors = await financialActors(db, organizationId, `sod-${tag}`);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'financial_controller') on conflict do nothing`, [organizationId, actors.preparer]);
+      return actors.preparer;
+    });
     await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       await expect(db.query(
@@ -641,6 +651,11 @@ describe('PostgreSQL foundation controls', () => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const actors = await financialActors(db, organizationId, tag);
+      // Defense-in-depth arrangement (AP-W2 D2 texture): the approver role canonically lacks
+      // ledger.post, so the permission layer would fire before the posting-identity layer this test
+      // measures. Dual-roleing the approver past the outer layer keeps the approver-cannot-post
+      // trigger itself under measurement.
+      await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, actors.approver]);
       const draft = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by) values($1,$2,'test',$3,'prepared',$4) returning id`, [organizationId, entity.rows[0]!.id, `draft-control-${tag}`, actors.preparer]);
       const approvedId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `approved-control-${tag}`, actors);
       return { entityId: entity.rows[0]!.id, periodId: period.rows[0]!.id, actors, draftId: draft.rows[0]!.id, approvedId };
@@ -659,13 +674,13 @@ describe('PostgreSQL foundation controls', () => {
 
   it('blocks a directly inserted posted journal entry with no balanced lines', async () => {
     const organizationId = await firstOrganization();
-    const userId = await firstUser();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, `direct-${tag}`);
     await expect(systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
-      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,prepared_by) values($1,$2,'test',$3,$4) returning id`, [organizationId, entity.rows[0]!.id, `direct-unbalanced-${tag}`, userId]);
-      await db.query(`insert into journal_entries(organization_id,legal_entity_id,posting_batch_id,accounting_period_id,entry_date,status,memo,posted_by,posted_at) values($1,$2,$3,$4,current_date,'posted','direct unbalanced',$5,now())`, [organizationId, entity.rows[0]!.id, batch.rows[0]!.id, period.rows[0]!.id, userId]);
+      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,prepared_by) values($1,$2,'test',$3,$4) returning id`, [organizationId, entity.rows[0]!.id, `direct-unbalanced-${tag}`, actors.preparer]);
+      await db.query(`insert into journal_entries(organization_id,legal_entity_id,posting_batch_id,accounting_period_id,entry_date,status,memo,posted_by,posted_at) values($1,$2,$3,$4,current_date,'posted','direct unbalanced',$5,now())`, [organizationId, entity.rows[0]!.id, batch.rows[0]!.id, period.rows[0]!.id, actors.poster]);
     })).rejects.toThrow(/must balance/);
   });
 
@@ -789,10 +804,13 @@ describe('PostgreSQL foundation controls', () => {
 
 
   it('keeps privileged role assignment permission away from system administrator', async () => {
+    // Oracle re-pinned per adjudication-ap-enumeration-ratification-2026-12-27 (adopted rule 5):
+    // users.assign_privileged is executive_management-ONLY — neither company_owner nor
+    // system_administrator may hold it, and the canonical holder set is exactly one role.
     const rows = await migrationFixtureDb(async (db) => db.query<{ role_code: string; count: string }>(
-      `select role_code,count(*)::text count from role_permissions where permission_code='users.assign_privileged' and role_code in ('company_owner','system_administrator') group by role_code`
+      `select role_code,count(*)::text count from role_permissions where permission_code='users.assign_privileged' group by role_code order by role_code`
     ));
-    expect(rows.rows).toEqual([{ role_code: 'company_owner', count: '1' }]);
+    expect(rows.rows).toEqual([{ role_code: 'executive_management', count: '1' }]);
   });
 
 

@@ -480,10 +480,16 @@ async function ensureEquipmentFinancingPortfolioSnapshot(db: PoolClient, input: 
 }
 
 async function main() {
-  const { owner, controller, poster } = await migrationFixtureDb(async (fixtureDb) => ({
+  // Convergent permission matrix arrangement (0269): ledger.prepare = {accounting},
+  // ledger.approve = {financial_controller}, ledger.post = {accounting}, with database-enforced
+  // SoD (preparer/approver cannot post the same batch). Three distinct principals are therefore
+  // required and two of them must be accounting-role holders: the preparer is the dedicated
+  // synthetic accounting-preparer, approval is the controller, posting is the accounting poster.
+  const { owner, controller, poster, accountingPreparer } = await migrationFixtureDb(async (fixtureDb) => ({
     owner: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.owner@example.invalid'`, []),
     controller: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.controller@example.invalid'`, []),
-    poster: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.accounting@example.invalid'`, [])
+    poster: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.accounting@example.invalid'`, []),
+    accountingPreparer: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.accounting.preparer@example.invalid'`, [])
   }));
   const output = await systemDb(async (db) => {
     const organization = await one<{ id: string; legal_name: string }>(db, `select id,legal_name from organizations order by created_at limit 1`, []);
@@ -688,8 +694,8 @@ async function main() {
           { accountCode: '1300', debitCents: acquisitionLandedCost, memo: 'Equipment inventory at documented landed cost' },
           { accountCode: '1000', creditCents: acquisitionLandedCost, memo: 'Acquisition capital deployment; never contractor escrow or refundable reserves' }
         ],
-        preparedBy: controller.id,
-        approvedBy: owner.id,
+        preparedBy: accountingPreparer.id,
+        approvedBy: controller.id,
         postedBy: poster.id
       }));
       journalEntryIds.push(await postJournal(db, {
@@ -705,8 +711,8 @@ async function main() {
           { accountCode: '5200', debitCents: acquisitionLandedCost, memo: 'Equipment cost of sales at documented landed cost' },
           { accountCode: '1300', creditCents: acquisitionLandedCost, memo: 'Equipment inventory relief' }
         ],
-        preparedBy: controller.id,
-        approvedBy: owner.id,
+        preparedBy: accountingPreparer.id,
+        approvedBy: controller.id,
         postedBy: poster.id
       }));
 
@@ -753,8 +759,8 @@ async function main() {
               { accountCode: '1000', contractorId, debitCents: spec.weeklyPaymentCents, memo: 'Installment cash receipt' },
               { accountCode: '2320', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Deferred purchase-credit obligation accrual' }
             ],
-            preparedBy: controller.id,
-            approvedBy: owner.id,
+            preparedBy: accountingPreparer.id,
+            approvedBy: controller.id,
             postedBy: poster.id
           }));
         }
@@ -769,8 +775,8 @@ async function main() {
             { accountCode: '1000', contractorId, debitCents: spec.weeklyPaymentCents, memo: 'Installment cash receipt' },
             { accountCode: '2320', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Deferred purchase-credit obligation accrual' }
           ],
-          preparedBy: controller.id,
-          approvedBy: owner.id,
+          preparedBy: accountingPreparer.id,
+          approvedBy: controller.id,
           postedBy: poster.id
         }));
         await db.query(
@@ -813,8 +819,8 @@ async function main() {
               { accountCode: '1000', contractorId, debitCents: Number(remaining.amount), memo: 'Early payoff cash receipt' },
               { accountCode: '2320', contractorId, creditCents: Number(remaining.principal), memo: 'Deferred purchase-credit obligation accrual' }
             ],
-            preparedBy: controller.id,
-            approvedBy: owner.id,
+            preparedBy: accountingPreparer.id,
+            approvedBy: controller.id,
             postedBy: poster.id
           }));
         }
@@ -838,7 +844,7 @@ async function main() {
           resolutionType,
           entryDate: resolutionDate,
           sourceReference: `${SIM}-purchase-credit-${resolutionType}-${spec.index}`,
-          explicitActors: { preparedBy: controller.id, approvedBy: owner.id, postedBy: poster.id }
+          explicitActors: { preparedBy: accountingPreparer.id, approvedBy: controller.id, postedBy: poster.id }
         });
       }
 
@@ -931,8 +937,8 @@ async function main() {
             sourceType: 'settlement',
             sourceReference: `settlement-${settlementId}`,
             memo: `Synthetic lifecycle settlement ${spec.index} week ${week}`,
-            preparedBy: controller.id,
-            approvedBy: owner.id,
+            preparedBy: accountingPreparer.id,
+            approvedBy: controller.id,
             postedBy: poster.id,
             lines: [
               { accountCode: '5000', contractorId, debitCents: calculation.contractorCompensationCents, memo: 'Contractor compensation expense' },
@@ -1408,8 +1414,8 @@ async function main() {
         sourceType: 'escrow_refund',
         sourceReference: `${partialRefundSource}-journal`,
         memo: 'Synthetic partial escrow refund; not final completion',
-        preparedBy: controller.id,
-        approvedBy: owner.id,
+        preparedBy: accountingPreparer.id,
+        approvedBy: controller.id,
         postedBy: poster.id,
         lines: [
           { accountCode: '2120', contractorId: contractor4, debitCents: 5000, memo: 'Reduce contractor-owned reserve principal liability' },
@@ -1446,8 +1452,8 @@ async function main() {
         sourceType: 'maintenance_reserve_disbursement',
         sourceReference: `${maintenanceSource}-journal`,
         memo: 'Synthetic maintenance reserve disbursement; no real payment',
-        preparedBy: controller.id,
-        approvedBy: owner.id,
+        preparedBy: accountingPreparer.id,
+        approvedBy: controller.id,
         postedBy: poster.id,
         lines: [
           { accountCode: '2120', contractorId: contractor4, debitCents: 15000, memo: 'Reduce contractor-owned maintenance reserve liability' },
@@ -1511,8 +1517,8 @@ async function main() {
             sourceType: 'escrow_interest_accrual',
             sourceReference: `${sourceReference}-journal`,
             memo: 'Synthetic escrow interest accrual using exact daily principal',
-            preparedBy: controller.id,
-            approvedBy: owner.id,
+            preparedBy: accountingPreparer.id,
+            approvedBy: controller.id,
             postedBy: poster.id,
             lines: [
               { accountCode: '6000', debitCents: amount, memo: 'Synthetic escrow interest expense' },
@@ -1553,8 +1559,8 @@ async function main() {
           sourceType: 'escrow_interest_payment',
           sourceReference: `${refundSource}-interest-journal`,
           memo: 'Synthetic final escrow interest payment; no real funds moved',
-          preparedBy: controller.id,
-          approvedBy: owner.id,
+          preparedBy: accountingPreparer.id,
+          approvedBy: controller.id,
           postedBy: poster.id,
           lines: [
             { accountCode: '2110', contractorId: contractor3, debitCents: interestBalance, memo: 'Reduce contractor-owned interest payable' },
@@ -1577,8 +1583,8 @@ async function main() {
         sourceType: 'escrow_refund',
         sourceReference: `${refundSource}-journal`,
         memo: 'Synthetic final escrow principal refund; no real funds moved',
-        preparedBy: controller.id,
-        approvedBy: owner.id,
+        preparedBy: accountingPreparer.id,
+        approvedBy: controller.id,
         postedBy: poster.id,
         lines: [
           { accountCode: '2120', contractorId: contractor3, debitCents: principalBalance, memo: 'Reduce contractor-owned reserve principal liability' },

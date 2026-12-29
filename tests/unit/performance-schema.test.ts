@@ -172,7 +172,14 @@ describe('performance intelligence schema controls', () => {
       const contractorPermissions = await db.query<{ code: string }>(`select permission_code code from role_permissions where role_code='contractor' and permission_code like 'performance.%'`);
       expect(contractorPermissions.rows.map((row) => row.code)).toEqual(['performance.read_self']);
       const ownerPermissions = await db.query<{ count: string }>(`select count(*)::text count from role_permissions where role_code='company_owner' and permission_code in ('performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review')`);
-      expect(Number(ownerPermissions.rows[0]?.count)).toBe(6);
+      // 0280 segregation: company_owner retains manage/coach execution but loses dispute.review
+      // (adjudicator independence — CTO adjudication 2026-12-27); count drops 6 -> 5.
+      expect(Number(ownerPermissions.rows[0]?.count)).toBe(5);
+      const disputeReviewHolders = await db.query<{ role_code: string }>(`select role_code from role_permissions where permission_code='performance.dispute.review'`);
+      expect(disputeReviewHolders.rows.map((row) => row.role_code)).toEqual(['executive_management']);
+      const emStripped = await db.query<{ count: string }>(`select count(*)::text count from role_permissions where role_code='executive_management' and permission_code in ('performance.manage','performance.coach')`);
+      expect(Number(emStripped.rows[0]?.count)).toBe(0);
+      await expect(db.query(`insert into role_permissions(role_code,permission_code) values ('executive_management','performance.manage')`)).rejects.toThrow(/incompatible permission pairing/i);
     });
   });
 
