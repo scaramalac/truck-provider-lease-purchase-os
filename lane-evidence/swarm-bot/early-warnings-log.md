@@ -4551,3 +4551,7 @@
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-29T11:51:05.329Z
+- CRITICAL: `anomaly-watcher` entered dead (was idle), age 2h, last activity 2026-12-29T09:50:07.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
