@@ -869,7 +869,7 @@ function sleep(ms) {
 function runCycle() {
   try {
     const result = scanAndPublish(readState());
-    console.log(JSON.stringify({ generatedAt: result.report.generatedAt, lanes: result.report.summary, warnings: result.report.warnings.length, transitions: result.transitions.length, publish: result.publishResult.status, freeze: result.report.freezeWindow.status, phaseMs: result.phaseMs }));
+    console.log(JSON.stringify({ generatedAt: result.report.generatedAt, lanes: result.report.summary, warnings: result.report.warnings.length, transitions: result.transitions.length, publish: result.publishResult.status, publishError: result.publishResult.error ? String(result.publishResult.error).slice(0, 300) : undefined, publishAttempts: result.publishResult.attempts, freeze: result.report.freezeWindow.status, phaseMs: result.phaseMs }));
   } catch (error) {
     console.error(JSON.stringify({ at: iso(Date.now()), scanError: error?.message ?? String(error) }));
   } finally {

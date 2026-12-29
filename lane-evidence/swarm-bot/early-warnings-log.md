@@ -104,3 +104,11 @@
 - WARNING: `cto` entered idle (was active), age 39m, last activity 2026-12-29T18:31:34.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-29T21:01:03.665Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `arman` entered idle (was active), age 23m, last activity 2026-12-29T20:38:02.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 1h 2m, last activity 2026-12-29T19:58:50.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-29T20:40:56.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 1h 39m, last activity 2026-12-29T19:21:28.000Z; assignment: unknown
