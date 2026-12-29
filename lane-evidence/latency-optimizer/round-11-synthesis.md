@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 75 (journal verified, matrix CLOSED)**: correct-key 28-30x within noise of wrong-key figure; scan-matrix correct-key verification complete — every genus direct-verified or confidence-registered; erratum arc fully discharged.
+
 **Artifact 74 (genus-two correctness)**: 5/5 actor cells byte-identical visibility fingerprints including negative controls — noiseless; genus-two evidence package adjudication-complete.
 
 **Artifact 73 (genus two validated)**: inlining contractor_visible captures 20-21x on statements where genus one yields 1.3-1.5x — two-genus repair program with clean division of labor; adjudication surface now two distinct questions.
