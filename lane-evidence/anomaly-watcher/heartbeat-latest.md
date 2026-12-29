@@ -844,3 +844,11 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **Burst collapse: 123→38 merges/12h** — the implementation burst that drove the scanner's count-driven oversize is over. Significant era texture shift: the workload that defeated the scanner no longer exists — meaning a repaired scanner would now operate well within envelope, AND the findings-volume pressure on schema decisions is reduced. Registered as decision-relevant input for the pending authority question.
 - Force-push CLEAN both branches; main forward 641ca6cf→9cfc8fe9 verified legitimate. Zero true collisions.
 - Scanner escalation ~40.5h; authority question ~4.5h. Cert FINAL computed ~137.5h.
+
+
+## Witness cycle 2026-12-29 ~12:45Z — burst rebound corrects trough reading (shallow era, scan-outage day 2)
+
+- **Burst correction**: 38/12h last cycle was a trough, not a trend end — now 93/12h. Implementation-era throughput remains elevated and volatile. The burst-collapse decision-relevant input from last cycle is hereby qualified: workload remains within the envelope-defeating regime intermittently. Honest correction registered per loud doctrine.
+- Scan-reattempt decision recorded: reattempt deferred while authority question pends — repeated degenerate scans impose lock contention on the shared object store for marginal measurement value; the decisive count-driven verdict already stands. Will reattempt immediately upon adjudication/delegation.
+- Force-push CLEAN both branches; main forward 9cfc8fe9→9a3a3c79 verified legitimate. Zero true collisions.
+- Scanner escalation ~41h; authority question ~5h. Cert FINAL computed ~138h.
