@@ -859,3 +859,14 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Force-push CLEAN both branches; main forward 9a3a3c79→e6ebcfcf verified legitimate. Zero true collisions. Burst 106/12h — volatile but sustained implementation-era throughput.
 - Cross-canon reference check: zero references anywhere to the scanner-repair authority question outside this lane (~5.5h). CTO scanner-hermeticity adjudications in canon date 2026-12-27 — pre-escalation, different subject (ariel's scanner experiment), not responses.
 - Scanner escalation ~41.5h. Cert FINAL computed ~138.5h.
+
+
+## Witness cycle 2026-12-29 ~13:50Z — mission-2 escrow diff review: adjudicated composition verified (shallow era, scan-outage day 2)
+
+**Mission-2 financial-invariance diff review executed** (flag: `lib/actions/escrow.ts` changed in trailing 24h):
+- Exact citation: commit `56248d8f4` (2026-12-28 05:31:37 -0800), +9/-0 in `reverseEscrowTransactionAction` — try/catch wrap converting enforcement refusals to server-verified flash idiom via `redirectOnEnforcementError`.
+- Verdict: **this is the apw2-canon composition execution itself** — exactly the shape the CTO merge anatomy adjudicated (keyed-refusal specificity composed with flash transport, "never crash the money plane"). Posting logic byte-identical: same ledger queries, same journal writes, same audit-log call — facts-at-post doctrine untouched. What changed is purely refusal-path handling (flash redirect vs crash), which STRENGTHENS the enforcement plane. Benign-positive; cited per mission-2, no escalation.
+- Witness texture: the composition the fleet measured pre-merge (trial-merge anatomy discipline) is now landing in production with honest restoration framing ("merge-test resolution took the canon event-echo rewrite without the conversion wrap — this restores it in composed shape"). Fourth corrective arc of the era completing.
+- Also in canon: lockout-timing-channel adjudication — ACCEPTED-documented-no-repair verdict (~100x timing channel disclosing lockout state while content-plane refusal uniform). Risk-acceptance honestly documented rather than silently ignored or theater-repaired — doctrine texture worth recording.
+- Force-push CLEAN both branches; main forward e6ebcfcf→a012df04 verified legitimate. Zero true collisions. Burst 114/12h.
+- Scanner escalation ~42h; authority question ~6h. Cert FINAL computed ~139h.
