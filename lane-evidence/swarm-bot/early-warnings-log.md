@@ -4398,3 +4398,9 @@
 - CRITICAL: `product-engineer` entered dead (was idle), age 3h 12m, last activity 2026-12-29T03:58:50.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `release-tester` returned to active (was dead); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `transport-primary` returned to active (was dead); assignment: unknown
+
+## 2026-12-29T07:36:02.645Z
+- RESOLVED: `ariel` returned to active (was dead); assignment: unknown
+- RESOLVED: `arman` returned to active (was dead); assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was dead); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was dead); assignment: Traceability union repair plus architecture current-state documentation
