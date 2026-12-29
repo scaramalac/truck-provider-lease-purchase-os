@@ -4720,3 +4720,11 @@
 - CRITICAL: `space` entered dead (was idle), age 2h, last activity 2026-12-29T12:30:31.000Z; assignment: unknown
 - WARNING: `technical-writer` entered idle (was active), age 23m, last activity 2026-12-29T14:07:42.000Z; assignment: Traceability union repair plus architecture current-state documentation
 - WARNING: `transport-primary` entered idle (was active), age 23m, last activity 2026-12-29T14:08:01.000Z; assignment: unknown
+
+## 2026-12-29T14:36:06.824Z
+- WARNING: `ariel` entered idle (was active), age 20m, last activity 2026-12-29T14:15:42.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-29T14:12:52.000Z; assignment: Merge-train regression watch
+- WARNING: `code-reaper` entered idle (was active), age 21m, last activity 2026-12-29T14:14:34.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-29T14:13:08.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 24m, last activity 2026-12-29T14:11:17.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-29T14:13:41.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
