@@ -852,3 +852,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Scan-reattempt decision recorded: reattempt deferred while authority question pends — repeated degenerate scans impose lock contention on the shared object store for marginal measurement value; the decisive count-driven verdict already stands. Will reattempt immediately upon adjudication/delegation.
 - Force-push CLEAN both branches; main forward 9cfc8fe9→9a3a3c79 verified legitimate. Zero true collisions.
 - Scanner escalation ~41h; authority question ~5h. Cert FINAL computed ~138h.
+
+
+## Witness cycle 2026-12-29 ~13:15Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward 9a3a3c79→e6ebcfcf verified legitimate. Zero true collisions. Burst 106/12h — volatile but sustained implementation-era throughput.
+- Cross-canon reference check: zero references anywhere to the scanner-repair authority question outside this lane (~5.5h). CTO scanner-hermeticity adjudications in canon date 2026-12-27 — pre-escalation, different subject (ariel's scanner experiment), not responses.
+- Scanner escalation ~41.5h. Cert FINAL computed ~138.5h.
