@@ -69,7 +69,15 @@ and re-verified against ground truth:
    commit); the source column discloses which signal won and whether the
    heartbeat file is stale — itself a fleet-discipline measurement.
 4. **v5-docs default never implemented** — the documented default path existed
-   only in this note, not the code; CO register silently empty. Implemented.
+   only in this note, not the code; CO register silently empty. ~~Implemented~~
+   **REVERTED same-day as regression-of-repair**: implementing it as a hardcoded
+   host path reintroduced exactly the defect `4b0105f26` had repaired in v1 —
+   caught red on canon by the newly-hermetic host-absolute-path scan
+   (code-health artifact #100 byte-corroboration). Corrected shape: v5-docs
+   location comes ONLY from `--v5-docs`/`V5_DOCS_DIR` at invocation time;
+   host-specific paths never belong in tree bytes. Meta-lesson: repairs must be
+   test-shaped (mechanically forbidden), not just behavior-shaped, or the next
+   rewrite reintroduces them — here the scan stratum itself became the guard.
 
 Also added: file-based attribution fallback (commits touching exactly one
 lane-evidence dir attribute to that lane; product-surface-only commits report
