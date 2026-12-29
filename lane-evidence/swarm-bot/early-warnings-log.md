@@ -4417,3 +4417,6 @@
 - RESOLVED: `pablo` returned to active (was dead); assignment: unknown
 - RESOLVED: `rob` returned to active (was dead); assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was dead); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-29T08:16:05.169Z
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-29T07:55:47.000Z; assignment: unknown
