@@ -4585,3 +4585,7 @@
 
 ## 2026-12-29T12:31:04.303Z
 - WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-29T12:09:27.000Z; assignment: CI-truth matrix/pin procedure verification
+
+## 2026-12-29T12:36:05.894Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-29T12:15:26.000Z; assignment: CI-truth corroboration
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-29T12:15:48.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
