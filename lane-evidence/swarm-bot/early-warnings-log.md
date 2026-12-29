@@ -4455,3 +4455,6 @@
 - RESOLVED: `compliance` returned to active (was dead); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `product-engineer` returned to active (was dead); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-29T09:08:17.000Z; assignment: Security review/verdict relay
+
+## 2026-12-29T09:36:04.588Z
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
