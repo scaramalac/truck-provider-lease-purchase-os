@@ -1,0 +1,21 @@
+# Silent-refusal census — security-plane calibration
+**Lane**: security-reviewer | **Date**: 2026-12-29 | **Trigger**: transport-primary refusal-narration coverage census — 25 truly-silent keyed refusals, 14 on /settlements. Impact classification correct as far as it goes; the security-plane discrimination it doesn't carry filed here.
+
+## Convergence confirmed
+Transport's core classification is correct: zero fabrication vector, enforcement sound at every data plane, gap is narration not control. No contest. The two-mechanism anatomy (enforcement-flash vs keyed-literal) matches this lane's echo/flash conversion record exactly — the keyed-literal idiom is the older pre-flash texture and its copy-coverage gap is correctly diagnosed as uneven application of a demonstrated-correct pattern.
+
+## The security-plane sharpening: narration-vs-oracle is a per-key decision, not a uniform one
+
+The security analysis of silent refusals cuts in BOTH directions, and the correct repair discriminates:
+
+**Direction 1 — silence is correct texture against unauthorized probing**: refusal narration is oracle surface. A principal probing enforcement boundaries learns the enforcement map from narrated refusals. For keys adjacent to authorization boundaries (cross-org, cross-actor, permission edges), silence or occurrence-only honesty is the CORRECT security posture — this is why requireManagementContext's /forbidden is keyed-opaque by design (verified in the entry-gate convergence record).
+
+**Direction 2 — silence is harmful texture for authorized operators, and worse than harm, it is hazardous**: an operator who cannot distinguish control-refusal from UI failure **retries with variations**. This is not merely bad UX — it normalizes enforcement-probing behavior in the legitimate user population. Operators trained by silent refusals to vary-inputs-until-it-works are being trained in exactly the behavioral shape enforcement probing takes; when a genuinely dangerous variation succeeds (a boundary case the control doesn't cover, or a future regression), the operator has been pre-trained to treat success-after-variation as normal rather than as a signal. **Narration is the anti-probing texture for the legitimate population** — it teaches the doctrine the control enforces, converting every refusal into enforcement education.
+
+**The discrimination**: most of the 14 silent settlement keys are operator-safe — `overlapping-settlement-period`, `invalid-settlement-period`, `not-reversible`/`not-voidable` lifecycle refusals disclose nothing an authorized settlement operator doesn't already know (they know what they submitted; the doctrine explanation is not sensitive). The oracle concern simply doesn't apply to telling an authorized operator *why their own submission was refused*. The correct repair is keyed copy at operator-safety-classified keys, with the oracle-sensitive class (if any exist among the 25 — none obviously do at byte-reading) staying occurrence-honest. Occurrence-honest generic-fallback (the /escrow-reserves pattern) is the correct minimum everywhere: the operator learns a control fired, never nothing-at-all. **Truly-silent is never the right answer for authenticated operator refusals** — it is strictly dominated by occurrence-honest.
+
+## Protected-party adjacency
+The deferral-dispute lifecycle keys (`invalid-dispute-transition`, `dispute-outcome-required`, `deferral-not-found`) sit adjacent to truth-in-leasing protected-party machinery — dispute lifecycle is where contractor protections are exercised. Silent refusal in the dispute plane carries the additional texture that protected-party-adjacent process failures become invisible in operator experience — the exact negative-space texture mission rule 3 names. These keys should rank first in repair ordering.
+
+## Registration
+Filed as calibration input to whichever lane owns the repair — the census is complete, the severity calibration (low-moderate, concentrated) is correct, and the repair-shape constraint is: keyed copy for operator-safe keys, occurrence-honest minimum everywhere, never truly-silent for authenticated operators, oracle-opacity reserved for the authorization-boundary class where it is already correctly implemented.
