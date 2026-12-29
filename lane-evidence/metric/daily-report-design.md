@@ -51,3 +51,37 @@ Sample output committed at `lane-evidence/metric/daily-reports/daily-report-2026
 - 20 lanes: 9 active / 10 stale / 1 silent
 - 13 blocker mentions surfaced (owner pause, RC-G24 unsatisfied, dead-binding
   adjudication — matches hand-verification of the heartbeat files)
+
+## v2 corrections (2026-12-29, measured against live canon)
+
+Eleven days of canon evolution exposed four measurement defects, all repaired
+and re-verified against ground truth:
+
+1. **Lane roster hardcoding** — the attribution regex named 19 lanes; canon has
+   34. Roster is now derived mechanically from `git ls-tree lane-evidence/` at
+   the branch tip (basename-stripped — ls-tree emits full paths).
+2. **Merge-commit contamination** — swarm-bot merge operations inflated lane
+   commit counts (241 phantom "work" commits). Merges are now counted separately
+   as integration operations.
+3. **Utilization heartbeat short-circuit** — a parseable-but-stale heartbeat
+   file silenced lanes actively committing evidence (angel/gino reported silent
+   while committing minutes prior). Activity is now max(heartbeat, evidence-
+   commit); the source column discloses which signal won and whether the
+   heartbeat file is stale — itself a fleet-discipline measurement.
+4. **v5-docs default never implemented** — the documented default path existed
+   only in this note, not the code; CO register silently empty. Implemented.
+
+Also added: file-based attribution fallback (commits touching exactly one
+lane-evidence dir attribute to that lane; product-surface-only commits report
+as `implementation-surface`; trivial `m` checkpoints bucket separately) —
+`shared/unknown` eliminated entirely. Fleet-order detection surfaces the latest
+FLEET-HALT/RESUME directive (a halt is a fleet-wide blocker by definition).
+Gate posture honestly reports `undeclared` when no CTO gate declaration is
+found rather than silently defaulting to G0.
+
+**v2 verification evidence**: report regenerating against tip `d796dc975`
+measured 8 lanes active in-window (transport-primary 3m prior) — hand-verified
+against `git log --format=%cI` per-lane ground truth. The first v2 run also
+produced a true fleet finding: heartbeat files are stale fleet-wide
+(`evidence-commit(heartbeat-stale)` on nearly every active lane) — lanes
+commit evidence but no longer maintain heartbeat files.
