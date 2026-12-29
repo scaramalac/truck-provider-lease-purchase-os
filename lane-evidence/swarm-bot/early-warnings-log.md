@@ -4693,3 +4693,12 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - WARNING: `security-reviewer` entered idle (was active), age 26m, last activity 2026-12-29T13:44:15.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 26m, last activity 2026-12-29T13:44:20.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-29T14:16:04.532Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- CRITICAL: `rob` entered dead (was idle), age 2h, last activity 2026-12-29T12:15:48.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
