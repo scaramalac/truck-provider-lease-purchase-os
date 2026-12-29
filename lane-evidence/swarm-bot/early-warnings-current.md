@@ -1,32 +1,33 @@
-# SWARM BOT early warnings — current (2026-12-29T13:26:10.099Z)
+# SWARM BOT early warnings — current (2026-12-29T13:31:05.331Z)
 
-Fleet alerts: **1**; lane alerts: **21**; freeze alerts: **22**.
+Fleet alerts: **1**; lane alerts: **22**; freeze alerts: **22**.
 
 - **CRITICAL** fleet-wide session silence: 17/32 local sessions idle >20m; possible rate-limit/process death recurrence
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 1h 16m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
-| critical | anomaly-watcher | dead | 3h 36m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| warning | ariel | idle | 20m | round-scabiosa | — | 2026-12-29T13:05:22.000Z |
-| info | arsen | idle | 1h 6m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-29T12:19:18.000Z |
-| warning | ci-doctor | idle | 30m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-29T12:55:46.000Z |
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-29T13:05:23.000Z |
-| critical | compliance | dead | 3h 28m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 11h 22m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | dana | idle | 1h 6m | silk-field | — | 2026-12-29T12:19:25.000Z |
-| warning | data-analyst | idle | 55m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T12:31:08.000Z |
-| warning | devin-coach | idle | 59m | uttermost-sail | — | 2026-12-29T12:27:10.000Z |
+| warning | alva | idle | 1h 21m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
+| critical | anomaly-watcher | dead | 3h 40m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| warning | arman | idle | 24m | lovely-fruitadens | — | 2026-12-29T13:06:32.000Z |
+| info | arsen | idle | 1h 11m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-29T12:19:18.000Z |
+| critical | compliance | dead | 3h 33m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 11h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | dana | idle | 1h 11m | silk-field | — | 2026-12-29T12:19:25.000Z |
+| warning | data-analyst | idle | 59m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T12:31:08.000Z |
+| warning | devin-coach | idle | 1h 3m | uttermost-sail | — | 2026-12-29T12:27:10.000Z |
+| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-29T13:08:32.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| warning | pat | idle | 59m | foremost-balance | V5 conformance review | 2026-12-29T12:26:17.000Z |
+| warning | pat | idle | 1h 4m | foremost-balance | V5 conformance review | 2026-12-29T12:26:17.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 1h 37m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
-| info | qa-engineer | idle | 1h 1m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T12:24:32.000Z |
-| warning | rob | idle | 1h 10m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T12:15:48.000Z |
-| warning | software-factory | idle | 54m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-29T12:31:11.000Z |
-| warning | space | idle | 55m | vanilla-router | — | 2026-12-29T12:30:31.000Z |
-| warning | viktor | idle | 1h 1m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T12:25:03.000Z |
+| warning | pr-shepherd | idle | 22m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-29T13:08:21.000Z |
+| info | product-engineer | idle | 1h 42m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
+| info | qa-engineer | idle | 1h 6m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T12:24:32.000Z |
+| warning | rob | idle | 1h 15m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T12:15:48.000Z |
+| warning | security-reviewer | idle | 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-29T13:08:28.000Z |
+| warning | software-factory | idle | 59m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-29T12:31:11.000Z |
+| warning | space | idle | 1h | vanilla-router | — | 2026-12-29T12:30:31.000Z |
+| warning | viktor | idle | 1h 6m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T12:25:03.000Z |
 
 ## Freeze-window warnings
 - **critical** e2fa8fd landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(metric): regression-of-repair — remove reintroduced host-specific v5-docs default
