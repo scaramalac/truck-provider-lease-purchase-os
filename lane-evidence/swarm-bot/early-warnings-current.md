@@ -1,31 +1,23 @@
-# SWARM BOT early warnings — current (2026-12-29T10:31:05.551Z)
+# SWARM BOT early warnings — current (2026-12-29T10:36:04.690Z)
 
-Fleet alerts: **1**; lane alerts: **20**; freeze alerts: **23**.
-
-- **WARNING** elevated fleet idleness: 15/32 local sessions idle >20m; watch for rate-limit/process degradation
+Fleet alerts: **0**; lane alerts: **14**; freeze alerts: **23**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 42m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T09:48:54.000Z |
-| warning | anomaly-watcher | idle | 40m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| warning | ariel | idle | 27m | round-scabiosa | — | 2026-12-29T10:03:08.000Z |
-| info | arsen | idle | 26m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-29T10:04:45.000Z |
-| warning | avatar | idle | 23m | young-peace | Merge-train regression watch | 2026-12-29T10:07:26.000Z |
-| warning | ci-doctor | idle | 25m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-29T10:05:44.000Z |
-| warning | code-health | idle | 22m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-29T10:08:42.000Z |
-| warning | compliance | idle | 33m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 8h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | dana | idle | 22m | silk-field | — | 2026-12-29T10:08:12.000Z |
-| warning | devin-coach | idle | 25m | uttermost-sail | — | 2026-12-29T10:05:51.000Z |
+| warning | alva | idle | 47m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T09:48:54.000Z |
+| warning | anomaly-watcher | idle | 45m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| warning | ariel | idle | 32m | round-scabiosa | — | 2026-12-29T10:03:08.000Z |
+| info | arsen | idle | 31m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-29T10:04:45.000Z |
+| warning | compliance | idle | 38m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 8h 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| warning | pablo | idle | 27m | repeated-petalite | — | 2026-12-29T10:03:45.000Z |
+| warning | pablo | idle | 32m | repeated-petalite | — | 2026-12-29T10:03:45.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 50m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T09:40:30.000Z |
-| warning | rob | idle | 23m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T10:07:19.000Z |
-| warning | security-reviewer | idle | 20m | cloud/evidence-only | Security review/verdict relay | 2026-12-29T10:10:36.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-29T10:09:16.000Z |
-| warning | viktor | idle | 42m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T09:48:54.000Z |
+| info | product-engineer | idle | 55m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T09:40:30.000Z |
+| warning | rob | idle | 28m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T10:07:19.000Z |
+| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-29T10:10:36.000Z |
+| warning | viktor | idle | 47m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T09:48:54.000Z |
 
 ## Freeze-window warnings
 - **critical** 28b0bc0 landed on a frozen product surface after HARD FREEZE with no exemption channel: CO21-A species-1/2 repair: expiry-aware compliance status + verification age at all three render surfaces
