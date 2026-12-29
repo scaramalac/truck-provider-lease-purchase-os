@@ -118,3 +118,8 @@
 - FIRST genuine product-plane divergence of session: migration 0288_auth_throttled_attempt_audit_visibility.sql integration-only additive single-file; all 283 shared migrations byte-identical blob-by-blob verified; zero open PRs
 - Canon: 0288 audit-darkness repair byte-correct preservation honored (arman+angel dual-direction); migration truth 284/284 half-application instrument lesson 10; integration ahead 303 — fourth reconciliation overdue per rhythm now carrying genuine product content
 - Publish procedure upgraded to plumbing-based (read-tree/commit-tree/push) after worktree-corruption incident — first landing clean
+
+## cycle 396 — 2026-12-29T21:38:50Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Product-plane divergence steady at exactly one additive migration 0288 integration-only; divergence 345 highest since pre-reconciliation era; zero open PRs
+- Canon: SR-DP-1 contractor write depth probe-confirmed on settlement money plane hardening prioritization input; RN-PORTAL-1 silent refusal constructive-suppression byte-verified; fourth reconciliation merge increasingly overdue now carrying product + large evidence corpus
