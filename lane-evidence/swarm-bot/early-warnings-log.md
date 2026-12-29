@@ -4702,3 +4702,8 @@
 - RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
 - CRITICAL: `rob` entered dead (was idle), age 2h, last activity 2026-12-29T12:15:48.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-29T14:21:05.745Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 22m, last activity 2026-12-29T13:58:33.000Z; assignment: CO baseline/provisional report corrections
