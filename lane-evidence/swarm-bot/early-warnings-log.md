@@ -4619,3 +4619,7 @@
 - WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-29T12:40:35.000Z; assignment: CI-truth corroboration
 - RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-29T13:06:05.200Z
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
