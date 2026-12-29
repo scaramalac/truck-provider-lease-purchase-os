@@ -1350,3 +1350,5 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~22:35Z: ordered-UAT G12-last machinery gap registered — ordering procedural-only, no cross-script predicate, G12 block carries zero timestamps (enabling data half-collected); latent-not-live calibrated, amendment window noted open pre-first-run; ALL SIX trigger components now carry ariel measurements; warm-standing.
 
 - 2026-12-29 ~23:05Z: wave-2c standing instrument re-executed post-merge — census 14/14 stable zero growth, performance descriptor byte-faithful survives merge, escrow recency-consistent; correct null verdict; warm-standing.
+
+- 2026-12-29 ~23:40Z: cross-lane species self-audit — pipe-masked exit-code zero instances in ariel harnesses, failure-direction census pass, instrument census now six rules; SA runway still pending; iteration-9 outstanding; G12 gap absorbed with correct fork framing; warm-standing.
