@@ -99,6 +99,7 @@ worst-case costs concentrate at peak load (R11-L118).
 | portal shape | rows examined | leverage | artifact |
 |---|---|---|---|
 | detail view (statement+lines join) | tens | **~1.45x** (corrected; EXISTS-per-line floor) | 68 corrects 62 |
+| contractor statements full scan (genus-two) | hundreds | **26-29x** under genus-two inlining | 79 |
 | paginated list (LIMIT-50) | ~50 | 1.2-1.5x | 48 |
 | contractor full-history aggregation | thousands | **156-177x** (correct-key corrected) | 71 corrects 58 |
 | org-wide scans — freight/lines/journal | 1k-153k | 35-136x | 51-54 verified |

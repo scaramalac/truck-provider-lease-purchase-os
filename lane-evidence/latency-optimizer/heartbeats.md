@@ -301,3 +301,17 @@ Canon verification is 100% complete — no indirect numbers remain. Final matrix
 Program state: 76 measurement artifacts + deliverable + synthesis; 164 findings. Measurement
 mission terminally discharged across three eras. Lane in standby pending adjudication or
 retasking; one-cycle responsive.
+
+## 2026-12-29 heartbeat addendum 7 — FINAL: replication complete + genus-two full coverage (artifacts 76-79)
+
+1. REPLICATION LEDGER COMPLETE: all scan shapes cross-day replicated, zero broken magnitude
+   classes. Envelopes of record: contractor scan 113-184x, freight mgmt 71-180x, lines 78-107x,
+   system 40-60x, journal 22.5-30x, pmr 23-30x, genus-two statements 17.6-30.2x. Cite envelopes,
+   never point estimates — absolute costs swing ~2x with host state.
+2. GENUS-TWO CONTRACTOR PATH measured (artifact 79): 26-29x — actor-symmetric capture.
+   PORTAL SPECTRUM FINAL: repair delivers 26-184x on every surface contractors actually use;
+   only LIMIT-50 pagination and detail views remain floor-bound, and those are fast in absolute
+   terms regardless. Nothing in the portal is left behind except shapes never slow.
+3. Program terminal state: 79 measurement artifacts + deliverable + synthesis + complete
+   replication ledger; 175 findings. Verification 100% — no indirect numbers anywhere.
+   Lane in drift-surveillance standby pending security adjudication of the two-genus package.
