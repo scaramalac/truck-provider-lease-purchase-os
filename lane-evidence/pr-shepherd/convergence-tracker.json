@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T07:10:07Z",
+  "generatedAt": "2026-12-29T07:59:43Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "222907996d8c7721baf31fa37e8cbcf25cbf9f0f",
-    "originMain": "64aec39f90da",
-    "note": "refs measured 07:10Z 2026-12-29 via direct rev-parse"
+    "originIntegration": "f56c0dd6b5d8bfc960f14ff4862b3755dd3e31d2",
+    "originMain": "64aec39f90da8f2c805f984ec8e9b1f1320bed65",
+    "note": "refs measured ~08:00Z 2026-12-29 via ls-remote"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -427,31 +427,38 @@
       "timestamp": "2026-12-29T07:10:07Z",
       "verification": "curl live-verified 07:10Z \u2014 all nine CLOSED, zero reopens",
       "note": "MAJOR CONVERGENCE EVENT \u2014 PR#41 merged integration into main: migration sets byte-identical 283/283, divergence now evidence-plane noise only (14 lane-evidence commits). Zero open PRs \u2014 weekly-age register empty. Content-vs-main inventory stands: all nine CLOSE-AS-SUPERSEDED. Canon: SA design-intent reversal, 0287 GREEN exemplary."
+    },
+    {
+      "cycle": 367,
+      "timestamp": "2026-12-29T07:37:40Z",
+      "verification": "curl live-verified 07:37Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Convergence holding \u2014 migrations byte-identical 283/283 both branches; divergence 31 evidence/verification-plane commits; zero open PRs; continuous verification per lane role"
+    },
+    {
+      "cycle": 368,
+      "timestamp": "2026-12-29T07:59:43Z",
+      "verification": "curl live-verified 07:59Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Convergence holding \u2014 migrations byte-identical 283/283; divergence 53 evidence-plane commits; zero open PRs; measurement-honesty note: bare-clone staleness detected and corrected to ls-remote live measurement"
     }
   ],
-  "lastCycle": 366,
-  "lastVerified": "2026-12-29T07:10:07Z",
+  "lastCycle": 368,
+  "lastVerified": "2026-12-29T07:59:43Z",
   "convergence": {
-    "measuredAt": "2026-12-29T07:10:07Z",
-    "divergenceCountIntegrationAhead": 14,
+    "measuredAt": "2026-12-29T07:59:43Z",
+    "divergenceCountIntegrationAhead": 53,
     "divergenceCountMainAhead": 3,
-    "mergeBase": "61c8696dec9b",
-    "integrationAheadComposition": "14 commits ALL lane-evidence noise (12 swarm-bot fleet-health snapshots, 1 code-reaper sweep, 1 evidence merge) \u2014 zero product/content divergence",
-    "mainAheadComposition": "3 commits: merge PR#41 (integration branch ITSELF merged into main), merge PR#200 (0284 exemption evidence gate), test commit 74e2e554b",
     "migrationOverlap": {
       "mainCount": 283,
       "integrationCount": 283,
-      "inIntegrationNotMain": 0,
-      "inMainNotIntegration": 0,
       "setsIdentical": true,
       "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql"
     },
-    "assessment": "MAJOR CONVERGENCE EVENT: integration content is now contained in main via PR#41 merge \u2014 migration sets byte-identical 283/283, zero content divergence. Remaining divergence is evidence-plane noise only (lane-evidence commits). The integration-to-main convergence the fleet was preparing for has substantially occurred; residual work is evidence-plane reconciliation."
+    "assessment": "content convergence holding \u2014 migration sets byte-identical 283/283; evidence/verification-plane divergence growing (31\u219253) as fleet work accumulates on integration; zero product divergence; measurement note: bare-clone refspec staleness discovered and corrected this cycle \u2014 refs now measured via ls-remote live"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T07:10:07Z",
+    "measuredAt": "2026-12-29T07:59:43Z",
     "openCount": 0,
     "register": [],
-    "note": "zero open PRs in repository \u2014 weekly-age register trivially empty; no rotting possible"
+    "note": "zero open PRs \u2014 no rotting possible"
   }
 }

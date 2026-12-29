@@ -4398,3 +4398,22 @@
 - CRITICAL: `product-engineer` entered dead (was idle), age 3h 12m, last activity 2026-12-29T03:58:50.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `release-tester` returned to active (was dead); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `transport-primary` returned to active (was dead); assignment: unknown
+
+## 2026-12-29T07:36:02.645Z
+- RESOLVED: `ariel` returned to active (was dead); assignment: unknown
+- RESOLVED: `arman` returned to active (was dead); assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was dead); assignment: unknown
+- RESOLVED: `technical-writer` returned to active (was dead); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T07:41:06.141Z
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+
+## 2026-12-29T07:56:04.560Z
+- RESOLVED: `arsen` returned to active (was dead); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was dead); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was dead); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `dana` returned to active (was dead); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was dead); assignment: unknown
+- RESOLVED: `pablo` returned to active (was dead); assignment: unknown
+- RESOLVED: `rob` returned to active (was dead); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `software-factory` returned to active (was dead); assignment: G1 hybrid-operating-model domain contracts, design first
