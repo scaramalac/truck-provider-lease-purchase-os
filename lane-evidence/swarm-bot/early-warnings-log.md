@@ -4384,3 +4384,17 @@
 ## 2026-12-29T04:26:03.664Z
 - WARNING: `atlas` entered idle (was active), age 27m, last activity 2026-12-29T03:58:50.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - INFO: `product-engineer` entered idle (was active), age 27m, last activity 2026-12-29T03:58:50.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-29T07:11:03.000Z
+- RESOLVED: `angel` returned to active (was dead); assignment: CI-truth corroboration
+- CRITICAL: `atlas` entered dead (was idle), age 3h 12m, last activity 2026-12-29T03:58:50.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `code-health` returned to active (was dead); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was dead); assignment: unknown
+- RESOLVED: `gino` returned to active (was dead); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was dead); assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was dead); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- CRITICAL: `oc-fleet` entered no-signal (was dead), age 12d, last activity never observed; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was dead); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- CRITICAL: `product-engineer` entered dead (was idle), age 3h 12m, last activity 2026-12-29T03:58:50.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was dead); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `transport-primary` returned to active (was dead); assignment: unknown
