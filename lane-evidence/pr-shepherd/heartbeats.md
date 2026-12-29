@@ -25,3 +25,9 @@
 - Convergence holding: migrations byte-identical 283/283; divergence 306; zero open PRs
 - ALERT: G1 six-PR dependency-ordered sequence staged for ratification — age register armed for incoming PRs
 - Canon: corruption-scan self-reference finding CI stratum red-by-construction
+
+## cycle 378 — 2026-12-29T11:36:10Z — RECONCILIATION EVENT
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- EVIDENCE-PLANE RECONCILIATION: merge 56cbb998f collapsed divergence 306→45 in one merge; migrations byte-identical 283/283; executed direct-to-main outside any PR
+- Convergence substantially complete — residual 45 commits are fresh fleet work since merge point
+- Zero open PRs; G1 six-PR sequence still staged

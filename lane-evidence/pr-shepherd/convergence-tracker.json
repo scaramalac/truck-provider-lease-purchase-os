@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T11:19:09Z",
+  "generatedAt": "2026-12-29T11:36:10Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "ff46f9669c16",
-    "originMain": "711b43aa55ba",
-    "note": "refs measured 11:19Z 2026-12-29 via ls-remote live"
+    "originIntegration": "574bd2c413d8",
+    "originMain": "9a68225417a8",
+    "note": "refs measured 11:36Z 2026-12-29 via ls-remote live \u2014 EVIDENCE-PLANE RECONCILIATION EVENT"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -493,26 +493,33 @@
       "timestamp": "2026-12-29T11:19:09Z",
       "verification": "curl live-verified 11:19Z \u2014 all nine CLOSED, zero reopens",
       "note": "Convergence holding \u2014 migrations byte-identical 283/283; divergence 306; zero open PRs; ALERT: G1 six-PR sequence staged for ratification \u2014 age register watch armed for incoming PRs; corruption-scan self-reference red-by-construction"
+    },
+    {
+      "cycle": 378,
+      "timestamp": "2026-12-29T11:36:10Z",
+      "verification": "curl live-verified 11:36Z \u2014 all nine CLOSED, zero reopens",
+      "note": "EVIDENCE-PLANE RECONCILIATION EVENT \u2014 merge 56cbb998f collapsed divergence 306\u219245; migrations byte-identical 283/283; direct-to-main outside any PR; convergence substantially complete; residual 45 fresh fleet work"
     }
   ],
-  "lastCycle": 377,
-  "lastVerified": "2026-12-29T11:19:09Z",
+  "lastCycle": 378,
+  "lastVerified": "2026-12-29T11:36:10Z",
   "convergence": {
-    "measuredAt": "2026-12-29T11:19:09Z",
-    "divergenceCountIntegrationAhead": 306,
-    "divergenceCountMainAhead": 10,
+    "measuredAt": "2026-12-29T11:36:10Z",
+    "divergenceCountIntegrationAhead": 45,
+    "divergenceCountMainAhead": 12,
     "migrationOverlap": {
       "mainCount": 283,
       "integrationCount": 283,
       "setsIdentical": true,
       "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql"
     },
-    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283; divergence 282\u2192306 evidence-plane; zero product divergence; canon: corruption-scan self-reference finding CI stratum red-by-construction, G1 implementation six-PR dependency-ordered sequence STAGED FOR RATIFICATION \u2014 open PRs may appear soon, age register on watch"
+    "reconciliationEvent": "merge 56cbb998f landed in main: parent 711b43aa5 (prior main) + c26397236 (ci-doctor/work integration of the integration branch) \u2014 evidence-plane divergence collapsed 306\u219245 in one merge; executed as direct-to-main push outside any PR (zero open PRs throughout); atlas round-11 CO21-A compliance-display repair commit 9a6822541 layered on top",
+    "assessment": "convergence substantially complete \u2014 migrations byte-identical 283/283, evidence-plane divergence collapsed 306\u219245; residual 45 = fresh fleet work since the merge point; zero product divergence; the integration-to-main reconciliation the tracker was built to watch has now occurred at the evidence plane as well"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T11:19:09Z",
+    "measuredAt": "2026-12-29T11:36:10Z",
     "openCount": 0,
     "register": [],
-    "note": "zero open PRs \u2014 but G1 six-PR sequence staged for ratification per software-factory canon; register armed for incoming PRs"
+    "note": "zero open PRs \u2014 even during the reconciliation merge (direct-to-main push); G1 six-PR sequence still staged, not yet open"
   }
 }
