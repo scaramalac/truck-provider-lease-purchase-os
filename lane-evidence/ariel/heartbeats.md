@@ -1338,3 +1338,5 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~18:30Z: AP-W2 mega-merge verification — migration truth byte-exact (283=270+13 reserved slots filled, 0269 ratified enumeration verified convergent with erratum frame); reversal composition discharged PASS three-plane census; instrument near-miss #5 registered (windowed-scan truncation); warm-standing.
 
 - 2026-12-29 ~19:15Z: seed+fixture three-principal topology closure filed — seed provisions distinct accounting poster/preparer + FC (substrate), escrow fixture arranges tagged distinct principals with copy-forward comprehension (arrangement); impossible-physics registration formally closed all three planes; iteration-9 prediction stands; warm-standing.
+
+- 2026-12-29 ~19:50Z: entry-gate refusal probe discharged byte-decisive — admission cascade correct all stages, management-provenance-only evaluation convergent with union-conversion doctrine; SR-REV battery FULLY CLOSED (every atom verdicted or openly retired); armed inventory now DH-X + wave-2c + SA-runway; warm-standing.
