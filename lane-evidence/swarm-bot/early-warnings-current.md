@@ -1,21 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-29T10:11:06.146Z)
+# SWARM BOT early warnings — current (2026-12-29T10:21:15.231Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **23**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **23**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 22m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T09:48:54.000Z |
-| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| critical | cto | dead | 8h 7m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | alva | idle | 32m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T09:48:54.000Z |
+| warning | anomaly-watcher | idle | 31m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 8h 17m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 30m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T09:40:30.000Z |
-| info | qa-engineer | idle | 22m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T09:48:54.000Z |
-| warning | space | idle | 23m | vanilla-router | — | 2026-12-29T09:47:13.000Z |
-| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T09:48:54.000Z |
+| info | product-engineer | idle | 40m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T09:40:30.000Z |
+| warning | viktor | idle | 32m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T09:48:54.000Z |
 
 ## Freeze-window warnings
+- **critical** 28b0bc0 landed on a frozen product surface after HARD FREEZE with no exemption channel: CO21-A species-1/2 repair: expiry-aware compliance status + verification age at all three render surfaces
 - **critical** 54d8b36 landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-3: exclusion-list registry honesty — scan-input exclusions registered, justified, staleness-verified every scan, gating positive control (mutation-verified)
 - **critical** 060aefb landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-1/H-2/H-4: git-tree-derived scan inputs + input census + residue positive control (mutation-verified)
 - **critical** f7981d0 landed on a frozen product surface after HARD FREEZE with no exemption channel: metric: daily-report machinery v2 — mechanical roster, merge separation, max-signal utilization, fleet-order detection, CO register repaired
@@ -38,4 +38,3 @@ Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **23**.
 - **critical** a6d4201 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** 8240893 landed on a frozen product surface after HARD FREEZE with no exemption channel: assemblies metric-card falsification repair (metric-plane census singular instance): card now shows true universe count with capped-table disclosure — reference shape per performance filtered-metric disclosure; falsification topologies census-complete ALL planes
 - **critical** 0d16488 landed on a frozen product surface after HARD FREEZE with no exemption channel: not_applicable bypass repair (arsen CRITICAL): exemption now requires documented legal-characterization evidence at application plane — self-declared exemption voiding the nine-principal consent lattice dead; keyed refusal + refusal-map registration + option-label disclosure; data-plane constraint migration registered as follow-up structural control
-- **critical** 09a38ff landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent

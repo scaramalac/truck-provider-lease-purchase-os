@@ -4475,3 +4475,8 @@
 - INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-29T09:48:54.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-29T09:47:13.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-29T09:48:54.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T10:21:15.231Z
+- WARNING: `compliance` entered idle (was active), age 23m, last activity 2026-12-29T09:57:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
