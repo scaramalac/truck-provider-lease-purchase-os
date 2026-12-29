@@ -36,3 +36,8 @@
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Post-reconciliation steady state: migrations byte-identical 283/283; divergence 85 fresh accumulation; zero open PRs
 - Canon: ancillary plane census FINAL; activation-gate symmetry doctrine discovered; PAT delta 604 cites divergence reconciliation measurement; corruption-scan repair verified both directions
+
+## cycle 380 — 2026-12-29T12:29:10Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Post-reconciliation steady state: migrations byte-identical 283/283; divergence 115 fresh accumulation; zero open PRs
+- Canon: EPSILON census corroborated with precision refinement — disclosure-plane persistence vs money-movement-clean discrimination; portal deferral apex corroboration; census-evidenced-severity calibration
