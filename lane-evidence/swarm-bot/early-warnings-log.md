@@ -4468,3 +4468,10 @@
 
 ## 2026-12-29T10:06:04.944Z
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-29T10:11:06.146Z
+- WARNING: `alva` entered idle (was active), age 22m, last activity 2026-12-29T09:48:54.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-29T09:50:07.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-29T09:48:54.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-29T09:47:13.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-29T09:48:54.000Z; assignment: Independent wave verification; note stale heavy-green caveat
