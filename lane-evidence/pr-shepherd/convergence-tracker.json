@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T07:37:40Z",
+  "generatedAt": "2026-12-29T07:59:43Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "fbb0f5cb4372",
-    "originMain": "64aec39f90da",
-    "note": "refs measured 07:37Z 2026-12-29"
+    "originIntegration": "f56c0dd6b5d8bfc960f14ff4862b3755dd3e31d2",
+    "originMain": "64aec39f90da8f2c805f984ec8e9b1f1320bed65",
+    "note": "refs measured ~08:00Z 2026-12-29 via ls-remote"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -433,13 +433,19 @@
       "timestamp": "2026-12-29T07:37:40Z",
       "verification": "curl live-verified 07:37Z \u2014 all nine CLOSED, zero reopens",
       "note": "Convergence holding \u2014 migrations byte-identical 283/283 both branches; divergence 31 evidence/verification-plane commits; zero open PRs; continuous verification per lane role"
+    },
+    {
+      "cycle": 368,
+      "timestamp": "2026-12-29T07:59:43Z",
+      "verification": "curl live-verified 07:59Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Convergence holding \u2014 migrations byte-identical 283/283; divergence 53 evidence-plane commits; zero open PRs; measurement-honesty note: bare-clone staleness detected and corrected to ls-remote live measurement"
     }
   ],
-  "lastCycle": 367,
-  "lastVerified": "2026-12-29T07:37:40Z",
+  "lastCycle": 368,
+  "lastVerified": "2026-12-29T07:59:43Z",
   "convergence": {
-    "measuredAt": "2026-12-29T07:37:40Z",
-    "divergenceCountIntegrationAhead": 31,
+    "measuredAt": "2026-12-29T07:59:43Z",
+    "divergenceCountIntegrationAhead": 53,
     "divergenceCountMainAhead": 3,
     "migrationOverlap": {
       "mainCount": 283,
@@ -447,11 +453,10 @@
       "setsIdentical": true,
       "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql"
     },
-    "integrationAheadComposition": "31 commits \u2014 mostly lane-evidence noise; non-evidence stratum includes fleet verification-lane artifacts (daily-report machinery v2, escrow flash surface-binding verification, G1 blind-derivation corpus) \u2014 working artifacts of the post-convergence fleet, not product divergence",
-    "assessment": "content convergence holding \u2014 migration sets byte-identical 283/283; divergence count growing with continued fleet evidence/verification work on integration branch; zero product divergence"
+    "assessment": "content convergence holding \u2014 migration sets byte-identical 283/283; evidence/verification-plane divergence growing (31\u219253) as fleet work accumulates on integration; zero product divergence; measurement note: bare-clone refspec staleness discovered and corrected this cycle \u2014 refs now measured via ls-remote live"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T07:37:40Z",
+    "measuredAt": "2026-12-29T07:59:43Z",
     "openCount": 0,
     "register": [],
     "note": "zero open PRs \u2014 no rotting possible"
