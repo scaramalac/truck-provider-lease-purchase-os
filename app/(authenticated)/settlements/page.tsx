@@ -122,6 +122,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'step-up-enrollment-missing': 'Multifactor enrollment is required before privileged verification.',
     'duplicate-freight': 'Freight transaction rejected: this external record/revision already exists for the contractor.',
     'duplicate-settlement': 'Settlement rejected: a statement or deduction source reference already exists.',
+    'contract-percent-divergence': 'Settlement creation refused: the live program compensation percentage diverges from the executed contract frozen snapshot terms. A contract amendment with fresh consent is required before settlement.',
     'no-approved-freight': 'No approved unallocated freight transactions exist for that contractor, contract, and period.',
     'deduction-basis-required': 'Deduction rejected: documented contractual or legal basis is required.',
     'invalid-chargeback-protection-class': 'Chargeback-like debit rejected: the submitted protection classification is not recognized.',

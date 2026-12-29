@@ -100,14 +100,21 @@ export async function createSettlementDraftAction(formData: FormData) {
       if (overlappingPeriods.rows.length) redirect('/settlements?error=overlapping-settlement-period');
       const priorCount = Number(priorStatements.rows[0]?.total ?? 0);
       const sourceReference = priorCount === 0 ? baseSourceReference : `${baseSourceReference}-reissue-${priorCount + 1}`;
-      const contract = await db.query<{ contractor_percent: string; weekly_trailer_rent_cents: number; program_option_code: string | null }>(
-        `select po.contractor_percent::text,po.weekly_trailer_rent_cents,ci.program_option_code
-           from contract_instances ci join program_options po on po.config_version_id=ci.config_version_id and po.organization_id=ci.organization_id and po.code=ci.program_option_code
+      const contract = await db.query<{ contractor_percent: string; weekly_trailer_rent_cents: number; program_option_code: string | null; frozen_contractor_percent: string | null }>(
+        `select po.contractor_percent::text,po.weekly_trailer_rent_cents,ci.program_option_code,
+                cti.payload->'businessConfigurationSnapshot'->>'contractorPercent' as frozen_contractor_percent
+           from contract_instances ci
+           join program_options po on po.config_version_id=ci.config_version_id and po.organization_id=ci.organization_id and po.code=ci.program_option_code
+           left join contract_transaction_inputs cti on cti.contract_instance_id=ci.id and cti.organization_id=ci.organization_id
           where ci.id=$1 and ci.organization_id=$2 and ci.contractor_id=$3`,
         [contractInstanceId, context.organizationId, contractorId]
       );
       const program = contract.rows[0];
       if (!program) redirect('/settlements?error=contract-not-found');
+      const frozenContractorPercent = program.frozen_contractor_percent;
+      if (frozenContractorPercent === null || frozenContractorPercent === '' || Number(frozenContractorPercent) !== Number(program.contractor_percent)) {
+        redirect('/settlements?error=contract-percent-divergence');
+      }
       const freight = await db.query<{ id: string; linehaul_cents: string; accessorial_cents: string; delivery_documents_submitted_at: string }>(
         `select id,linehaul_cents::text,accessorial_cents::text,delivery_documents_submitted_at::text
            from freight_transactions
