@@ -112,3 +112,9 @@
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Reconciliation rhythm holding: migrations byte-identical 283/283; divergence 219 fresh accumulation — fourth merge approaching per rhythm; zero open PRs
 - Canon: SA runway input byte-state correction — operative grant is thin adjudicated shape, addendum censused superseded lineage; acceptance-challenged cycle premise dependency measured; drift c591 security atoms byte-verified + c592 zero repairs
+
+## cycle 395 — 2026-12-29T21:14:41Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- FIRST genuine product-plane divergence of session: migration 0288_auth_throttled_attempt_audit_visibility.sql integration-only additive single-file; all 283 shared migrations byte-identical blob-by-blob verified; zero open PRs
+- Canon: 0288 audit-darkness repair byte-correct preservation honored (arman+angel dual-direction); migration truth 284/284 half-application instrument lesson 10; integration ahead 303 — fourth reconciliation overdue per rhythm now carrying genuine product content
+- Publish procedure upgraded to plumbing-based (read-tree/commit-tree/push) after worktree-corruption incident — first landing clean
