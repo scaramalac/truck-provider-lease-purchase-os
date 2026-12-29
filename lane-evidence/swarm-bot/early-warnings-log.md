@@ -58,3 +58,9 @@
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-29T16:14:30.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-29T16:14:37.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T16:41:03.510Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
