@@ -20,6 +20,7 @@
 | 2026-12-29 | system estate scan | 45.7x / 56.4x | **40-60x holds exactly** | original 40.3-60.4x same day; replication lands inside original envelope — tightest replication yet |
 
 | 2026-12-29 | pmr scan | 25.7x / 29.4x | **23-30x holds exactly** | original correct-key 23.1-29.7x same day; near-identical replication — LEDGER COMPLETE, all scan shapes covered |
+| 2026-12-29 | freight mgmt scan (post-churn in-session) | 201x / 168x server-side | **71-201x — envelope holds, upper edge extended** | harness-contamination incident; see R11-L198/L199 — server-side timing decisive |
 
 ## Findings
 
@@ -36,5 +37,10 @@ ratio envelopes are the durable evidence.
 the same pattern — ratio compression when host noise inflates either texture disproportionately.
 No replication has yet broken its magnitude class. The canon's two-order-of-magnitude claim
 for high-mass surfaces is now cross-day, cross-shape, cross-texture stable.
+
+
+**R11-L198 — wall-clock harness contamination fabricates broken-class readings**: a replication harness timing wall-clock of whole psql invocations (spawn + connect + auth) recorded apparent 8-17x ratios for a shape whose server-side execution ratio is 168-201x. On this host-day, connection overhead (~1.5-2.5s) is invisible against a 21-29s baseline but exceeds the entire hoisted scan (~120-180ms) — asymmetric inflation compresses ratios falsely downward, and the reading looked exactly like a broken magnitude class. Replication harnesses MUST time server-side (EXPLAIN ANALYZE execution time or in-session clock deltas): on a saturated shared host, in-session timing is the difference between a true envelope and a fabricated regression.
+
+**R11-L199 — the investigation sequence validated the canon rather than breaking it**: the false-broken reading triggered plan inspection (InitPlans hoisting correctly per byte-captured plan, Heap Fetches: 0, visibility map healthy), then harness audit — the contamination was in the measurement instrument, never in the system. Zero broken magnitude classes stands. Estate-hygiene corollary: post-churn estates (bulk insert/delete cycles) require vacuum plus cache rewarm before replication measurements are meaningful.
 
 *Future replications append rows here; synthesis references the ledger's envelope column.*
