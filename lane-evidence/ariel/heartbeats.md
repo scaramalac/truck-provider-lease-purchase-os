@@ -1360,3 +1360,10 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-30 ~01:20Z: SR-REV ratified-enumeration operability measured 5/5 at migrations-only altitude — registry divergence formally closed; DUAL-HAT STRUCTURAL REQUIREMENT measured (entry-gate FC + poster accounting + SoD jointly unsatisfiable single-roled); seed default estate has no dual-hat principal — reversal impossible until org dual-roles someone; adjudication input filed; warm-standing.
 
 - 2026-12-30 ~01:55Z: export-surface spotcheck — general-ledger.csv sound all layers (governance-before-generation, vector structurally absent, formula-injection dead, evidence recording); doctrine propagation confirmed at 2/2 CSV routes; dual-hat measurement absorbed fleet-wide (avatar/metric); warm-standing.
+
+- 2026-12-30 ~02:40Z: GAP-4 browser-plane closure attempt in progress — production build hit documented dependency-drift species (aws-sdk/client-s3, AGENTS.md-predicted), npm ci running; fresh e2e estate lpos_ariel_e2e created, migration queued post-ci; target: settlement-escrow spec local execution as iteration-9 prediction pre-test; honest possibility of failure remains open; warm-standing.
+
+## 2026-12-30 heartbeat — GAP-4 browser-plane closure IN FLIGHT (first live e2e executing)
+- Host readiness achieved byte-by-byte: npm ci repaired dependency-drift species; fresh estate `lpos_ariel_e2e` provisioned (283-chain + seed complete); production build PASS; server live on 3100.
+- Notable texture: the request-server isolation gate FIRED on my first launch — migration credentials leaked into the request process environment were refused fail-closed. The credential-plane doctrine is load-bearing in my own lane's face. Relaunched with controlled keys stripped; server healthy.
+- IN FLIGHT: settlement-escrow.spec.ts executing against the live server — the first browser-plane evidence this lane has ever produced. If it passes, GAP-4's executor half closes and the iteration-9 prediction gains a host-independent data point.

@@ -13,6 +13,10 @@
 | 2026-12-29 | contractor scan | 113-136x | **113-184x cross-day** | host faster than artifact-70 day; magnitude class confirmed |
 | 2026-12-29 | settlement_lines scan | 94-107x | **78-107x cross-day** | original correct-key 78-81x same day; hoisted faster this round, envelope widens slightly upward |
 
+| 2026-12-29 | genus-two statements scan | 17.6x / 30.2x | **17.6-30.2x cross-day** | original 19.8-20.7x same day; small denominators (2.5-3.6ms) amplify denominator noise per R11-L183 |
+
+| 2026-12-29 | journal_lines scan | 22.5x / 26.0x | **22.5-30x cross-day** | original correct-key 28-30x same day; fifth shape, zero broken classes |
+
 ## Findings
 
 **R11-L186 — contractor scan cross-day envelope: 113-184x, magnitude class two-orders stable**.
