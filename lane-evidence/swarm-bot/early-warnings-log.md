@@ -4488,3 +4488,12 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-29T10:05:51.000Z; assignment: unknown
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-29T10:05:41.000Z; assignment: Probe-matrix/stem-identity corroboration
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-29T10:03:45.000Z; assignment: unknown
+
+## 2026-12-29T10:31:05.551Z
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-29T10:07:26.000Z; assignment: Merge-train regression watch
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-29T10:08:42.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-29T10:08:12.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-29T10:07:19.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-29T10:10:36.000Z; assignment: Security review/verdict relay
+- WARNING: `technical-writer` entered idle (was active), age 21m, last activity 2026-12-29T10:09:16.000Z; assignment: Traceability union repair plus architecture current-state documentation
