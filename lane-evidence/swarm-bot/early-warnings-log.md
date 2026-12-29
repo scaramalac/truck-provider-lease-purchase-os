@@ -4647,3 +4647,9 @@
 - WARNING: `metric` entered idle (was active), age 22m, last activity 2026-12-29T13:08:32.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-29T13:08:21.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-29T13:08:28.000Z; assignment: Security review/verdict relay
+
+## 2026-12-29T13:36:05.238Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-29T13:14:27.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `local-security-reviewer` entered idle (was active), age 24m, last activity 2026-12-29T13:11:19.000Z; assignment: unknown
