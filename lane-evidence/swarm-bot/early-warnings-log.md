@@ -73,3 +73,16 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-29T16:33:49.000Z; assignment: unknown
 - RESOLVED: `product-engineer` returned to active (was dead); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `security-reviewer` entered idle (was active), age 28m, last activity 2026-12-29T16:27:36.000Z; assignment: Security review/verdict relay
+
+## 2026-12-29T17:41:28.591Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was dead); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was dead); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 24m, last activity 2026-12-29T17:16:51.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
