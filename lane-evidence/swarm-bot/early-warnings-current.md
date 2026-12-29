@@ -1,17 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-29T18:06:04.647Z)
+# SWARM BOT early warnings — current (2026-12-29T18:46:05.042Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 35m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T17:30:36.000Z |
-| warning | compliance | idle | 27m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T17:38:20.000Z |
-| critical | cto | dead | 16h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| warning | alva | idle | 26m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T18:20:00.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 33m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T17:32:46.000Z |
-| warning | viktor | idle | 35m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T17:30:36.000Z |
+| info | product-engineer | idle | 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T18:23:59.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T18:25:39.000Z |
 
 ## Freeze-window warnings
 - **critical** e1af076 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: evidence-dependency-scan hermetic conversion (SH-2) + Windows entrypoint repair

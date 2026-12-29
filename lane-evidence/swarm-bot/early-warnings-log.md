@@ -93,3 +93,9 @@
 - INFO: `product-engineer` entered idle (was active), age 33m, last activity 2026-12-29T17:32:46.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 35m, last activity 2026-12-29T17:30:36.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T18:46:05.042Z
+- WARNING: `alva` entered idle (was active), age 26m, last activity 2026-12-29T18:20:00.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- INFO: `product-engineer` entered idle (was active), age 22m, last activity 2026-12-29T18:23:59.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-29T18:25:39.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
