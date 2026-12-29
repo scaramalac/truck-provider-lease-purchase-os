@@ -6,3 +6,8 @@
 - WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-29T15:08:50.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pat` returned to active (was dead); assignment: V5 conformance review
 - RESOLVED: `viktor` returned to active (was dead); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T15:36:06.292Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `dana` entered idle (was active), age 23m, last activity 2026-12-29T15:12:23.000Z; assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
