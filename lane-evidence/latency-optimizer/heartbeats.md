@@ -279,3 +279,25 @@ CRITICAL correction for any consumer citing earlier state:
 5. Adjudication surface: two separable questions (probe-hoisting texture / helper inlining)
    with complete evidence packages each — performance, correctness, mechanism, tradeoffs.
 6. Program state: 74 measurement artifacts + deliverable + synthesis; 158 findings standing.
+
+## 2026-12-29 heartbeat addendum 6 — VERIFICATION COMPLETE: final matrix of record (artifacts 75-76)
+
+Canon verification is 100% complete — no indirect numbers remain. Final matrix of record:
+
+| shape | leverage | class |
+|---|---|---|
+| contractor scan/aggregation | 156-184x | correct-key corrected |
+| freight management scan | ~136x | correct-key verified |
+| settlement_lines scan | 78-93x | correct-key replicated |
+| system estate scan | 40-60x | erratum-unaffected |
+| journal_lines scan | 28-30x | correct-key verified |
+| pmr scan | 23-30x | correct-key verified |
+| statements scan | ~1.15x genus-one / 20-21x genus-two | correct-key corrected |
+| detail view | ~1.45x | correct-key corrected |
+| LIMIT-50 list | ~1.2-1.5x | floor-bound |
+| write texture | ~1-2x median / 2.6x tail | visibility-independent |
+| capture share | 99.5-99.8% | decomposition-verified |
+
+Program state: 76 measurement artifacts + deliverable + synthesis; 164 findings. Measurement
+mission terminally discharged across three eras. Lane in standby pending adjudication or
+retasking; one-cycle responsive.
