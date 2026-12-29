@@ -4303,3 +4303,6 @@
 
 ## 2026-12-28T22:21:02.058Z
 - CRITICAL: `cto` entered dead (was idle), age 2h 3m, last activity 2026-12-28T20:17:18.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-29T02:31:10.714Z
+- WARNING: `cto` entered idle (was dead), age 27m, last activity 2026-12-29T02:03:34.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
