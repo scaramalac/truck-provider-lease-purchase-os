@@ -4763,3 +4763,9 @@
 - WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-29T14:34:42.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `gino` entered idle (was active), age 22m, last activity 2026-12-29T14:33:11.000Z; assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-29T15:01:15.450Z
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 23m, last activity 2026-12-29T14:37:19.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `rob` entered idle (was active), age 25m, last activity 2026-12-29T14:36:10.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
