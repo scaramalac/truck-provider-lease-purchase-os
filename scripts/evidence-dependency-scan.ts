@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import { readGitTreeFiles } from './git-tree-inputs';
 
 export type EvidenceDependencyFinding = {
   kind: 'evidence-import' | 'evidence-filesystem-read' | 'evidence-fixture-candidate' | 'evidence-process-invocation';
@@ -402,6 +404,34 @@ function listSourceFiles(root: string): string[] {
   return [...new Set(results)].sort();
 }
 
+// Hermetic enforcement surface per CTO SH-2: enumeration and content derive from
+// the git tree at the scanned ref — never the working tree. Filter semantics
+// replicate listSourceFiles byte-exactly, including the root-level .d.ts
+// exclusion quirk (walk-included .d.ts files under scan roots are scanned,
+// root-level ones are not) — conversion preserves behavior, quirks included.
+export function scanGitTreeForEvidenceDependencies(root: string, ref = 'HEAD'): EvidenceDependencyFinding[] {
+  const scanRoots = ['app', 'components', 'db', 'deploy', 'infra', 'lib', 'scripts', 'tests'];
+  const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs']);
+  const excludedDirs = new Set(['node_modules', '.next', 'build', 'coverage', 'lane-evidence']);
+  const filter = (file: string): boolean => {
+    const segments = file.split('/');
+    const isRootFile = segments.length === 1;
+    const underScanRoot = scanRoots.some((scanRoot) => file.startsWith(`${scanRoot}/`));
+    if (!isRootFile && !underScanRoot) return false;
+    if (segments.some((segment) => excludedDirs.has(segment))) return false;
+    if (!extensions.has(path.posix.extname(file))) return false;
+    if (isRootFile && file.endsWith('.d.ts')) return false;
+    return true;
+  };
+  const inputs = readGitTreeFiles(root, { ref, filter });
+  const findings: EvidenceDependencyFinding[] = [];
+  for (const file of [...new Set(inputs.files)].sort()) {
+    if (CERTIFICATION_EVIDENCE_CONSUMERS.has(file)) continue;
+    findings.push(...scanSourceForEvidenceDependencies(file, inputs.contents.get(file) ?? ''));
+  }
+  return findings;
+}
+
 export function scanTreeForEvidenceDependencies(root: string): EvidenceDependencyFinding[] {
   const findings: EvidenceDependencyFinding[] = [];
   for (const file of listSourceFiles(root)) {
@@ -412,7 +442,9 @@ export function scanTreeForEvidenceDependencies(root: string): EvidenceDependenc
 }
 
 function main(): void {
-  const findings = scanTreeForEvidenceDependencies(process.cwd());
+  const refIndex = process.argv.indexOf('--ref');
+  const ref = refIndex !== -1 ? process.argv[refIndex + 1] ?? 'HEAD' : 'HEAD';
+  const findings = scanGitTreeForEvidenceDependencies(process.cwd(), ref);
   const result = {
     schema: 'product-evidence-dependency-scan/v2',
     findingCount: findings.length,
@@ -423,6 +455,6 @@ function main(): void {
   if (findings.length > 0) process.exit(1);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   main();
 }
