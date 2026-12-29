@@ -592,6 +592,12 @@ export async function reverseEscrowTransactionAction(formData: FormData) {
   const transactionId = requiredString(formData, 'transactionId');
   if (!isUuidString(transactionId)) redirect('/escrow-reserves?error=transaction-not-found');
   let reversalId = '';
+  // R1 census-obligation discharge, restored post-merge (apw2-canon composition execution):
+  // escrow.post_draft holders structurally cannot complete the reversal posting chain under
+  // the post-0279 enumeration; enforcement refusals must convert to the server-verified
+  // flash idiom, never crash the money plane. the merge-test resolution took the canon
+  // event-echo rewrite without the conversion wrap -- this restores it in composed shape.
+  try {
   reversalId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const original = await db.query<{ escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; transaction_type: string; source_reference: string | null; reversal_of_id: string | null }>(
       `select escrow_account_id,amount_cents::text,principal_effect_cents::text,interest_effect_cents::text,transaction_type,source_reference,reversal_of_id from escrow_transactions where id=$1 and organization_id=$2`,
@@ -631,6 +637,9 @@ export async function reverseEscrowTransactionAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.transaction_reversed', entityType: 'escrow_transaction', entityId: result.rows[0]!.id, beforeHash: objectHash(row), afterHash: objectHash({ reversalJournalEntryId }) }, db);
     return result.rows[0]!.id;
   });
+  } catch (error) {
+    await redirectOnEnforcementError(error, '/escrow-reserves', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
   revalidatePath('/escrow-reserves');
   redirect(`/escrow-reserves?reversal=${encodeURIComponent(reversalId)}`);
 }

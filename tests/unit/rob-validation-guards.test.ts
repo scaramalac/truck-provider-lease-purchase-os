@@ -78,7 +78,12 @@ describe('validation guards — tier 1+2 worst-5 actions', () => {
       legalEntityId = entity.rows[0]!.id;
       const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organizationId]);
       contractorId = contractor.rows[0]!.id;
-      const filing = await db.query<{ id: string }>(`select id from tax_compliance_filings where organization_id=$1 order by created_at limit 1`, [organizationId]);
+      // seed-estate composition changed: the union seed carries no tax compliance filings,
+      // so the fixture arranges its own minimal row instead of reading seed state.
+      const filing = await db.query<{ id: string }>(
+        `insert into tax_compliance_filings(organization_id,contractor_id,responsible_legal_entity_id,jurisdiction_code,program_type,period_year,period_quarter,period_start,period_end,filing_frequency,status,synthetic) values($1,$2,$3,'NM','new_mexico_weight_distance',2026+(ascii($4)%20),1+(ascii($4)%4),date '2026-01-01'+(ascii($4)||' days')::interval,date '2026-01-02'+(ascii($4)||' days')::interval,'quarterly','not_started',true) returning id`,
+        [organizationId, contractorId, legalEntityId, tag]
+      );
       filingId = filing.rows[0]!.id;
       const doc = await db.query<{ id: string }>(`select id from document_objects where organization_id=$1 order by created_at limit 1`, [organizationId]);
       documentObjectId = doc.rows[0]!.id;
@@ -121,7 +126,7 @@ describe('validation guards — tier 1+2 worst-5 actions', () => {
   it('updateTaxComplianceFiling: real document id passes the guard', async () => {
     await expect(updateTaxComplianceFilingAction(form({
       taxFilingId: filingId, status: 'in_progress', filingEvidenceDocumentId: documentObjectId
-    }))).rejects.toThrow('redirect:/ancillary-revenue?tax=updated');
+    }))).rejects.toThrow(/redirect:\/ancillary-revenue\?taxUpdated=[0-9a-f-]{36}/);
   });
 
   it('recordTaxComplianceFiling: reversed period redirects instead of 23514', async () => {

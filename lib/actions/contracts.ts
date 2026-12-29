@@ -458,5 +458,5 @@ export async function assembleContractPackageAction(formData: FormData) {
     return null;
   });
   if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(contractPrepareErrorKey(failure) ?? 'generation-failed')}`);
-  redirect(`/lease-agreements?assembled=1&documents=${result.documentCount}`);
+  redirect(`/lease-agreements?assembled=${encodeURIComponent(result.assemblyId)}&documents=${result.documentCount}`);
 }

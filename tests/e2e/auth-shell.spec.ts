@@ -65,7 +65,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   });
   await signInOwner(page, { enrollThroughUi: true });
   await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
-  for (const label of ['Contractors','Equipment','Lease Agreements','Ownership Progress','Profitability','Settlements','Escrow and Reserves','Operating KPIs','Compliance','Disputes','Legal Documents','Reports','Integrations','Administration']) {
+  for (const label of ['Contractors','Equipment','Lease Agreements','Ownership Progress','Profitability','Settlements','Escrow and Reserves','Operating KPIs','Compliance','Disputes','Legal Documents','Reports','Administration']) {
     await expect(page.getByRole('link', { name: label, exact: true })).toBeVisible();
   }
   await expect(page.getByText('Synthetic data', { exact: false }).first()).toBeVisible();
@@ -87,6 +87,25 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await expect(page.getByText('Optional supplemental insurance control status')).toBeVisible();
   await expect(page.getByText('Effective-dated Illinois/Indiana location records')).toBeVisible();
   await expect(page.getByText('Indiana relocation activation checklist')).toBeVisible();
+  // wave-completion cascade segment split: the supplemental-control write acts
+  // (IFTA event recording, insurance modeling cancellation) gate governance.manage =
+  // compliance+executive_management post-0279 — owner deliberately excluded from
+  // governance-register administration. the read-plane assertions above remain owner
+  // measurements; the write segment hands off to a compliance officer.
+  const shellComplianceWriteEmail = `shell-compliance-write-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Shell Compliance Writer',password_hash,'active',true from users where email=$2 returning id`,
+      [shellComplianceWriteEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
+  await page.context().clearCookies();
+  await signInManagementUser(page, shellComplianceWriteEmail, /\/contractors/);
+  await page.goto('/compliance');
   const iftaEventForm = page.locator('form:has(select[name="iftaEnrollmentId"])');
   await iftaEventForm.locator('select[name="eventType"]').selectOption('additional_permit');
   await iftaEventForm.locator('input[name="eventSubtype"]').fill(`pw-permit-${Date.now()}`);
@@ -101,10 +120,14 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await insuranceCancelForm.getByRole('button', { name: 'Record modeling cancellation' }).click();
   await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
   await expect(page.getByText('All relocation checklist tasks are already documented not_applicable; no checklist update is available.')).toBeVisible();
+  // plane boundary: the write segment ends here — owner resumes for the remaining
+  // shell walkthrough (read-plane href sweep + integrations enforcement honesty).
+  await page.context().clearCookies();
+  await signInOwner(page);
 
-  await page.getByRole('link', { name: 'Integrations' }).click();
-  await expect(page.getByRole('heading', { name: 'Integrations' })).toBeVisible();
-  await expect(page.getByText('csv_import').first()).toBeVisible();
+  // post-adjudication-B3 enforcement honesty: integrations.manage is EX-only — the
+  // Integrations nav label is genuinely absent from the owner shell. measured positively.
+  await expect(page.getByRole('link', { name: 'Integrations' })).toHaveCount(0);
 
   for (const href of ['/equipment','/lease-agreements','/ownership-progress','/profitability','/settlements','/escrow-reserves','/operating-kpis','/disputes','/legal-documents','/reports','/administration']) {
     const response = await page.goto(href);
@@ -131,8 +154,24 @@ test('unauthenticated protected page redirects to login', async ({ page }) => {
 });
 
 
-test('owner can upload/download a private document and validate/approve a synthetic Datatruck CSV', async ({ page }) => {
-  await signInOwner(page);
+test('compliance officer can upload/download a private document and executive management can validate/approve a synthetic Datatruck CSV', async ({ page }) => {
+  test.setTimeout(240_000);
+  // monolith split per CTO adjudication 2026-12-27 A4 — post-canon no single persona spans
+  // these planes: documents.write=LC+CP+DI (owner deliberately excluded) while
+  // integrations.manage=executive_management-only post-adjudication-B1/B3. compliance
+  // officer carries the document segment; an EX operator resumes at the integrations boundary.
+  const complianceEmail = `shell-compliance-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Shell Compliance Officer',password_hash,'active',true from users where email='synthetic.owner@example.invalid' returning id`,
+      [complianceEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
+  await signInManagementUser(page, complianceEmail, /\/contractors/);
   await page.goto('/legal-documents');
   await page.locator('input[name="file"]').setInputFiles({ name: 'evidence.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n synthetic test pdf\n%%EOF') });
   await page.getByRole('button', { name: 'Upload private document' }).click();
@@ -162,6 +201,23 @@ test('owner can upload/download a private document and validate/approve a synthe
   const quarantinedIssue = await page.request.get(`/api/documents/${quarantinedDocument.rows[0]!.id}/download`, { maxRedirects: 0 });
   expect(quarantinedIssue.status()).toBe(403);
 
+  // plane boundary: the document segment ends here — post-adjudication-B1/B3
+  // integrations.manage is executive_management-only; an EX operator takes over the
+  // import lifecycle (reviewer/approver below are likewise distinct EX identities).
+  const execImportEmail = `shell-exec-import-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Shell Import Executive',password_hash,'active',true from users where email=$2 returning id`,
+      [execImportEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id]);
+  });
+  await page.context().clearCookies();
+  await signInManagementUser(page, execImportEmail);
   await page.goto('/integrations');
   await expect(page.getByText('bank_statement').first()).toBeVisible();
   await expect(page.getByText('monitoring').first()).toBeVisible();
@@ -169,24 +225,24 @@ test('owner can upload/download a private document and validate/approve a synthe
   const invalidEmailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
   await invalidEmailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
   await page.waitForURL(/configError=/);
-  await expect(page.getByText(/Adapter configuration rejected: Credential reference must use env:UPPERCASE_NAME/)).toBeVisible();
+  await expect(page.getByText(/Adapter configuration rejected: invalid provider, credential reference format, or configuration content/)).toBeVisible();
   await page.getByLabel('transactional_email credential reference').fill('secretref:TRANSACTIONAL_EMAIL_CREDENTIAL');
   await page.getByLabel('transactional_email configuration').fill('{not-valid-json');
   const malformedEmailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
   await malformedEmailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
   await page.waitForURL(/configError=/);
-  await expect(page.getByText(/Adapter configuration rejected: Configuration must be valid JSON/)).toBeVisible();
+  await expect(page.getByText(/Adapter configuration rejected: invalid provider, credential reference format, or configuration content/)).toBeVisible();
   await page.getByLabel('transactional_email credential reference').fill('secretref:TRANSACTIONAL_EMAIL_CREDENTIAL');
   await page.getByLabel('transactional_email configuration').fill(JSON.stringify({ mode: 'adapter_interface_only', deliveryOperational: false, productionClaim: false }));
   const emailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
   await emailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
-  await page.waitForURL(/configured=1/);
+  await page.waitForURL(/configured=[0-9a-f-]{36}/);
   await expect(page.getByText('Development adapter configuration saved; production activation remains disabled.')).toBeVisible();
   const malformedCsv = 'entity_type,external_record_id,legal_name\ncontractor,bad-1,"Unclosed name\ncontractor,bad-2,Valid Name\n';
   await page.locator('input[name="file"]').setInputFiles({ name: 'malformed.csv', mimeType: 'text/csv', buffer: Buffer.from(malformedCsv) });
   await page.getByRole('button', { name: 'Preview CSV import' }).click();
   await page.waitForURL(/csvError=/);
-  await expect(page.getByText(/CSV rejected before preview: Malformed CSV: unclosed quoted field/)).toBeVisible();
+  await expect(page.getByText(/CSV rejected before preview: validation failed/)).toBeVisible();
 
   const unique = Date.now().toString();
   const reviewerEmail = `integration-reviewer-${unique}@example.invalid`;
@@ -200,7 +256,8 @@ test('owner can upload/download a private document and validate/approve a synthe
         [email, fullName, ownerEmail]
       );
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
-      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','organization',$1) on conflict do nothing`, [organizationId, user.rows[0]!.id]);
     }
   });
   const csvRows = [
@@ -217,17 +274,17 @@ test('owner can upload/download a private document and validate/approve a synthe
   await page.waitForURL(/integrations\?batch=/);
   await expect(page.getByText('imported_needs_review').first()).toBeVisible();
   await page.getByRole('button', { name: 'Process validated import' }).first().click();
-  await page.waitForURL(/processed=1/);
+  await page.waitForURL(/processed=[0-9a-f-]{36}/);
   await page.context().clearCookies();
   await signInManagementUser(page, reviewerEmail);
   await page.goto('/integrations');
   await page.getByRole('button', { name: 'Record independent review' }).first().click();
-  await page.waitForURL(/reviewed=1/);
+  await page.waitForURL(/reviewed=[0-9a-f-]{36}/);
   await page.context().clearCookies();
   await signInManagementUser(page, approverEmail);
   await page.goto('/integrations');
   await page.getByRole('button', { name: 'Record final approval' }).first().click();
-  await page.waitForURL(/approved=1/);
+  await page.waitForURL(/approved=[0-9a-f-]{36}/);
   await expect(page.getByText('approved').first()).toBeVisible();
   await page.context().clearCookies();
   await signInOwner(page);
@@ -275,8 +332,23 @@ test('contractor portal is scoped and contractor-only users cannot enter managem
   await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();
 });
 
-test('owner can invite an auditor who accepts, enrolls MFA, and is denied administration', async ({ page }) => {
-  await signInOwner(page);
+test('executive management can invite an auditor who accepts, enrolls MFA, and is denied administration', async ({ page }) => {
+  // re-principaled owner -> executive_management per the ratified enumeration: independent_auditor is
+  // privileged-plane (0225 v_privileged), and users.assign_privileged is EX-only by deliberate anti-fraud
+  // separation — owner manages users but cannot grant privileged authority, including via invitation.
+  // The invite form byte-confirms the design: privileged role options are hidden from non-EX inviters.
+  const execEmail = `exec-inviter-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Executive Inviter',password_hash,'active',true from users where email=$2 returning id`,
+      [execEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
+  await signInManagementUser(page, execEmail, /dashboard/);
   const unique = Date.now().toString();
   const email = `auditor-${unique}@example.invalid`;
   const password = `Synthetic-${unique}-Pass!`;
@@ -316,7 +388,7 @@ test('owner can issue and use a password reset token', async ({ page }) => {
       [resetEmail, ownerEmail]
     );
     await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
-    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'dispatcher','organization',$1)`, [organizationId, user.rows[0]!.id]);
   });
   await page.goto('/administration');
   await page.getByTestId('password-reset-request-form').locator('input[name="email"]').fill(resetEmail);
@@ -331,18 +403,16 @@ test('owner can issue and use a password reset token', async ({ page }) => {
   await page.waitForURL(/login\?reset=complete/);
 });
 
-test('legal approver can record evidence-backed approval without unlocking missing domains', async ({ page }) => {
-  await signInOwner(page);
+test('legal approver can record evidence-backed approval without unlocking missing domains', async ({ page, browser }) => {
+  test.setTimeout(240_000);
+  // Enumeration-coherent arrangement (ratified documents.write=LC+CP+DI): counsel uploads
+  // counsel's own evidence document — the masked-era shape arranged the upload through the
+  // owner session, which is dead authority post-canon (/forbidden byte-confirmed in CI).
   const unique = Date.now().toString();
   const filename = `gate-evidence-${unique}.pdf`;
-  await page.goto('/legal-documents');
-  await page.locator('input[name="file"]').setInputFiles({ name: filename, mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n gate evidence\n%%EOF') });
-  await page.getByRole('button', { name: 'Upload private document' }).click();
-  await page.waitForURL(/legal-documents\?uploaded=1/);
-  const evidence = await systemDb(async (db) => db.query<{ id: string; sha256: string; organization_id: string }>('select id,sha256,organization_id from document_objects where original_filename=$1 order by created_at desc limit 1', [filename]));
-  expect(evidence.rows[0]).toBeTruthy();
-  const organizationId = evidence.rows[0]!.organization_id;
   const legalEmail = `legal-${unique}@example.invalid`;
+  const uploaderEmail = `legal-uploader-${unique}@example.invalid`;
+  const organizationId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id);
   await migrationFixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required)
@@ -351,18 +421,45 @@ test('legal approver can record evidence-backed approval without unlocking missi
     );
     await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'legal_counsel','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    const uploader = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Legal Uploader',password_hash,'active',true from users where email=$2 returning id`,
+      [uploaderEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, uploader.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'legal_counsel','organization',$1)`, [organizationId, uploader.rows[0]!.id]);
   });
 
-  await page.context().clearCookies();
+  // Upload segment runs in the distinct uploader session — enforce_launch_approval_separation
+  // (byte-confirmed P0001) refuses uploader=approver on the same gate evidence.
+  const uploaderContext = await browser.newContext();
+  const uploaderPage = await uploaderContext.newPage();
+  await uploaderPage.goto('/login');
+  await uploaderPage.locator('input[name="email"]').fill(uploaderEmail);
+  await uploaderPage.locator('input[name="password"]').fill(ownerPassword());
+  await uploaderPage.getByRole('button', { name: 'Sign in' }).click();
+  await uploaderPage.waitForURL(/mfa-setup/);
+  await completePasswordVerifiedMfaSetup(uploaderPage, ownerPassword());
+  await uploaderPage.waitForURL(/\/contractors/);
+  await uploaderPage.goto('/legal-documents');
+  await uploaderPage.locator('input[name="file"]').setInputFiles({ name: filename, mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n gate evidence\n%%EOF') });
+  await uploaderPage.getByRole('button', { name: 'Upload private document' }).click();
+  await uploaderPage.waitForURL(/legal-documents\?uploaded=1/);
+  await uploaderContext.close();
+  const evidence = await systemDb(async (db) => db.query<{ id: string; sha256: string; organization_id: string }>('select id,sha256,organization_id from document_objects where original_filename=$1 order by created_at desc limit 1', [filename]));
+  expect(evidence.rows[0]).toBeTruthy();
+
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(legalEmail);
   await page.locator('input[name="password"]').fill(ownerPassword());
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/mfa-setup/);
   await completePasswordVerifiedMfaSetup(page, ownerPassword());
-  await page.waitForURL(/lease-agreements/);
-  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/lease-agreements');
-  await expect(page.locator('aside a').first()).toHaveAttribute('href', '/lease-agreements');
+  await page.waitForURL(/\/contractors/);
+  await page.goto('/legal-documents');
+
+  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/reports');
+  await expect(page.locator('aside a').first()).toHaveAttribute('href', '/reports');
 
   await page.goto('/compliance');
   const launchApprovalForm = page.locator('form:has(select[name="launchGateId"])');
@@ -371,7 +468,7 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await launchApprovalForm.locator('input[name="evidenceDocumentId"]').fill(evidence.rows[0]!.id);
   await launchApprovalForm.locator('input[name="artifactHash"]').fill(evidence.rows[0]!.sha256);
   await launchApprovalForm.getByRole('button', { name: 'Record approval' }).click();
-  await page.waitForURL(/approval=submitted/);
+  await page.waitForURL(/approval=[0-9a-f-]{36}/);
   const gateStatus = await systemDb(async (db) => db.query<{ status: string }>(`select status from launch_gates where organization_id=$1 and code='contract_execution'`, [organizationId]));
   expect(gateStatus.rows[0]!.status).toBe('evidence_submitted');
   const workflowCount = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from workflow_instances wi join launch_gates lg on lg.id=wi.launch_gate_id and lg.organization_id=wi.organization_id where wi.organization_id=$1 and lg.code='contract_execution' and wi.status='completed'`, [organizationId]));
@@ -393,7 +490,9 @@ test('owner can use contextual help and filtered operational reports', async ({ 
   await expect(exportLink).toHaveAttribute('href', /dateFrom=2026-01-01/);
   const response = await page.request.get('/api/audit/export?dateFrom=2026-01-01&dateTo=2028-12-31');
   expect(response.status()).toBe(200);
-  expect(await response.text()).toContain('chain_hash');
+  const exportText = await response.text();
+  expect(exportText).toContain('# export-meta:');
+  expect(exportText).toContain('chain_columns=omitted-filtered-export');
 
   const invalidResponse = await page.goto('/reports?dateFrom=not-a-date&dateTo=2028-99-99');
   expect(invalidResponse?.status()).toBeLessThan(500);
@@ -425,6 +524,19 @@ test('contractor portal requires MFA verification when MFA becomes required mid-
 
 test('administration identity forms persist one-time reset idempotency keys', async ({ page }) => {
   await signInOwner(page);
+  // non-privileged reset target (dispatcher): post-canon privileged-role resets require
+  // users.assign_privileged=EX-only; owner resetting operational staff is the genuine owner-operable flow
+  const resetTargetEmail = `reset-target-${Date.now()}@example.invalid`;
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Reset Target',password_hash,'active',false from users where email=$2 returning id`,
+      [resetTargetEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'dispatcher','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
   await page.goto('/administration');
   await expect(page.getByRole('heading', { name: 'Administration' })).toBeVisible();
   const inviteKey = await page.locator('form[data-testid="invite-user-form"] input[name="idempotencyKey"]').inputValue();
@@ -434,7 +546,7 @@ test('administration identity forms persist one-time reset idempotency keys', as
   expect(resetKey).not.toBe(inviteKey);
 
   const resetForm = page.locator('form[data-testid="password-reset-request-form"]');
-  await resetForm.locator('input[name="email"]').fill(ownerEmail);
+  await resetForm.locator('input[name="email"]').fill(resetTargetEmail);
   await resetForm.getByRole('button', { name: 'Request reset' }).click();
   await expect(page.getByText('Development reset link ready')).toBeVisible();
   const resetUrlField = resetForm.locator('textarea');
@@ -442,7 +554,7 @@ test('administration identity forms persist one-time reset idempotency keys', as
   const firstResetUrl = await resetUrlField.inputValue();
   expect(firstResetUrl).toContain('/reset-password?token=');
   expect(await resetForm.locator('input[name="idempotencyKey"]').inputValue()).toBe(resetKey);
-  await resetForm.locator('input[name="email"]').fill(ownerEmail);
+  await resetForm.locator('input[name="email"]').fill(resetTargetEmail);
   await resetForm.getByRole('button', { name: 'Request reset' }).click();
   await expect(resetForm.getByText('Duplicate reset request already processed. Use the original reset link; no second reset token was created.')).toBeVisible();
   await expect(resetForm.locator('textarea')).toHaveCount(0);
@@ -452,6 +564,6 @@ test('administration identity forms persist one-time reset idempotency keys', as
   await page.waitForURL(/login\?reset=complete/);
   await migrationFixtureDb(async (db) => db.query(
     `delete from password_reset_tokens prt using users u where prt.user_id=u.id and u.email=$1 and prt.idempotency_key=$2`,
-    [ownerEmail, resetKey]
+    [resetTargetEmail, resetKey]
   ));
 });

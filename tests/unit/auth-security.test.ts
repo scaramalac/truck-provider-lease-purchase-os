@@ -148,8 +148,11 @@ describe('authentication and authorization controls', () => {
     const sessionHash = await insertContextSession(setup.userId, setup.organizationId);
     const context = await getUserContext(setup.userId, setup.organizationId, sessionHash);
     expect(context.roles).toEqual(expect.arrayContaining(['contractor', 'dispatcher']));
-    expect(context.permissions.has('documents.download')).toBe(true);
-    expect(context.managementPermissions.has('documents.download')).toBe(false);
+    // provenance probe re-vehicled per adjudication-ap-enumeration-ratification-2026-12-27 §2:
+    // documents.download was dead authority on contractor (management-plane-gating); performance.read_self
+    // is contractor-constitutive post-ratification and enters the union only via the contractor row.
+    expect(context.permissions.has('performance.read_self')).toBe(true);
+    expect(context.managementPermissions.has('performance.read_self')).toBe(false);
   });
 
 
@@ -276,7 +279,7 @@ describe('authentication and authorization controls', () => {
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, target.rows[0]!.id]);
       const admin = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Reset Admin','active',false) returning id`, [`synthetic-reset-admin-${Date.now()}@example.invalid`]);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, admin.rows[0]!.id]);
-      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'system_administrator','organization',$1)`, [organizationId, admin.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, admin.rows[0]!.id]);
       const token = randomToken(32);
       await db.query(`insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '2 hours',$3)`, [admin.rows[0]!.id, hashToken(token), organizationId]);
       return { organizationId, sessionTokenHash: hashToken(token) };
@@ -320,8 +323,9 @@ describe('authentication and authorization controls', () => {
   });
 
   it('contractor role has no administrative, approval, profitability, or cross-contractor permissions', async () => {
-    const grantedWitnesses = ['performance.read_self','legal.workflow.read_self','ancillary.elect_self','documents.download'];
-    const deniedPermissions = ['users.manage','settlement.approve','escrow.approve_disbursement','finance.profitability.read','config.approve','contracts.execute'];
+    // documents.download moved to denied per adjudication §2: dead authority affirmatively pinned dead
+    const grantedWitnesses = ['performance.read_self','legal.workflow.read_self','ancillary.elect_self'];
+    const deniedPermissions = ['users.manage','settlement.approve','escrow.approve_disbursement','finance.profitability.read','config.approve','contracts.execute','documents.download'];
     const fixture = await arrangeRolePermissionProbeUser('contractor', 'contractor');
     const probes = [...grantedWitnesses, ...deniedPermissions];
     const result = await probeUserPermissions(fixture.organizationId, fixture.userId, probes);

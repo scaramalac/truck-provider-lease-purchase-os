@@ -88,16 +88,22 @@ async function createFixture(tag: string) {
 async function createActors(organizationId: string, tag: string) {
   return migrationFixtureDb(async (db) => {
     const approver = await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
-    const approver2 = await createSessionUser(db, { organizationId, tag, label: 'approver2', roleCode: 'financial_controller' });
+    // Ratified enumeration texture: this actor is passed as preparedByUserId throughout — the
+    // preparation role in the ratified enumeration (ledger.prepare=accounting, D2). FC canonically
+    // cannot prepare; the pre-canon seed granted FC prepare+approve jointly, masking the genus.
+    const approver2 = await createSessionUser(db, { organizationId, tag, label: 'approver2', roleCode: 'accounting' });
     const calculator = await createSessionUser(db, { organizationId, tag, label: 'calculator', roleCode: ['accounting', 'financial_controller'] });
     const reversalActor = await createSessionUser(db, { organizationId, tag, label: 'reversal', roleCode: 'accounting' });
     const poster = await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' });
+    // Dedicated preparation principal: ledger.prepare=accounting ratified (D2); distinct user from
+    // poster per SoD. Neither approver (FC) nor approver2-as-session can coherently prepare.
+    const batchPreparer = await createSessionUser(db, { organizationId, tag, label: 'batchpreparer', roleCode: 'accounting' });
     // P1-SEC-3 fixture modernization: valid step-up evidence in arrangement for actors
     // performing gated financial actions — enforcement unchanged, exactly as production.
-    for (const actor of [approver, approver2, calculator, reversalActor, poster]) {
+    for (const actor of [approver, approver2, calculator, reversalActor, poster, batchPreparer]) {
       await recordStepUpFixture(db, organizationId, actor.userId, ['financial_approval']);
     }
-    return { approver, approver2, calculator, reversalActor, poster };
+    return { approver, approver2, calculator, reversalActor, poster, batchPreparer };
   });
 }
 
@@ -129,9 +135,9 @@ describe('escrow interest payment reversal netting', () => {
       treasuryRateRecordId: fixture.rateRecordId,
       periodStart: '2026-01-01',
       periodEnd: '2026-04-11',
-      preparedByUserId: actors.approver.userId,
+      preparedByUserId: actors.batchPreparer.userId,
       postingUserId: actors.poster.userId
-    }))).rejects.toThrow('redirect:/escrow-reserves?interest=calculated');
+    }))).rejects.toThrow(/redirect:\/escrow-reserves\?interest=[0-9a-f-]{36}/);
 
     const period = await systemDb(async (db) => db.query<{ id: string; interest_cents: string }>(
       `select id,interest_cents::text from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2`,
@@ -148,12 +154,12 @@ describe('escrow interest payment reversal netting', () => {
       amountCents,
       paymentDate: '2026-04-11',
       escrowInterestPeriodId: periodId,
-      preparedByUserId: actors.approver2.userId,
+      preparedByUserId: actors.batchPreparer.userId,
       postingUserId: actors.poster.userId,
       idempotencyKey: randomUUID()
     });
     setSession(actors.approver.token);
-    await expect(payEscrowInterestAction(form(payInput('2000')))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
+    await expect(payEscrowInterestAction(form(payInput('2000')))).rejects.toThrow(/redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/);
     expect(await accountInterestBalance(fixture.organizationId, fixture.accountId)).toBe('3000');
     expect((await postings(fixture.organizationId, periodId)).map((row) => `${row.posting_type}:${row.amount_cents}`)).toEqual(['accrual:5000', 'payment:2000']);
 
@@ -164,13 +170,13 @@ describe('escrow interest payment reversal netting', () => {
     expect(payment.rows).toHaveLength(1);
 
     setSession(actors.reversalActor.token);
-    await expect(reverseEscrowTransactionAction(form({ transactionId: payment.rows[0]!.id }))).rejects.toThrow('redirect:/escrow-reserves?reversal=recorded');
+    await expect(reverseEscrowTransactionAction(form({ transactionId: payment.rows[0]!.id }))).rejects.toThrow(/redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/);
     expect(await accountInterestBalance(fixture.organizationId, fixture.accountId)).toBe('5000');
     expect((await postings(fixture.organizationId, periodId)).map((row) => `${row.posting_type}:${row.amount_cents}`)).toEqual(['accrual:5000', 'payment:2000', 'reversal:2000']);
 
     // The reversed 2000 payment must not block re-paying the full accrued 5000.
     setSession(actors.approver.token);
-    await expect(payEscrowInterestAction(form(payInput('5000')))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
+    await expect(payEscrowInterestAction(form(payInput('5000')))).rejects.toThrow(/redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/);
     expect(await accountInterestBalance(fixture.organizationId, fixture.accountId)).toBe('0');
     expect((await postings(fixture.organizationId, periodId)).map((row) => `${row.posting_type}:${row.amount_cents}`)).toEqual(['accrual:5000', 'payment:2000', 'reversal:2000', 'payment:5000']);
   });
@@ -186,9 +192,9 @@ describe('escrow interest payment reversal netting', () => {
       treasuryRateRecordId: fixture.rateRecordId,
       periodStart: '2026-01-01',
       periodEnd: '2026-04-11',
-      preparedByUserId: actors.approver.userId,
+      preparedByUserId: actors.batchPreparer.userId,
       postingUserId: actors.poster.userId
-    }))).rejects.toThrow('redirect:/escrow-reserves?interest=calculated');
+    }))).rejects.toThrow(/redirect:\/escrow-reserves\?interest=[0-9a-f-]{36}/);
     const period = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2`,
       [fixture.organizationId, fixture.accountId]
@@ -200,18 +206,18 @@ describe('escrow interest payment reversal netting', () => {
       amountCents: '2000',
       paymentDate: '2026-04-11',
       escrowInterestPeriodId: periodId,
-      preparedByUserId: actors.approver2.userId,
+      preparedByUserId: actors.batchPreparer.userId,
       postingUserId: actors.poster.userId,
       idempotencyKey: randomUUID()
     };
     setSession(actors.approver.token);
-    await expect(payEscrowInterestAction(form(payInput))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
+    await expect(payEscrowInterestAction(form(payInput))).rejects.toThrow(/redirect:\/escrow-reserves\?interest_payment=[0-9a-f-]{36}/);
     const payment = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_type='interest_payment'`,
       [fixture.organizationId, fixture.accountId]
     ));
     setSession(actors.reversalActor.token);
-    await expect(reverseEscrowTransactionAction(form({ transactionId: payment.rows[0]!.id }))).rejects.toThrow('redirect:/escrow-reserves?reversal=recorded');
+    await expect(reverseEscrowTransactionAction(form({ transactionId: payment.rows[0]!.id }))).rejects.toThrow(/redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/);
     const paymentReversal = await systemDb(async (db) => db.query<{ id: string; transaction_type: string }>(
       `select id,transaction_type from escrow_transactions where organization_id=$1 and reversal_of_id=$2`,
       [fixture.organizationId, payment.rows[0]!.id]
@@ -224,7 +230,7 @@ describe('escrow interest payment reversal netting', () => {
       [fixture.organizationId, fixture.accountId]
     ));
     expect(accrual.rows).toHaveLength(1);
-    await expect(reverseEscrowTransactionAction(form({ transactionId: accrual.rows[0]!.id }))).rejects.toThrow('redirect:/escrow-reserves?reversal=recorded');
+    await expect(reverseEscrowTransactionAction(form({ transactionId: accrual.rows[0]!.id }))).rejects.toThrow(/redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/);
     const accrualReversal = await systemDb(async (db) => db.query<{ id: string; transaction_type: string }>(
       `select id,transaction_type from escrow_transactions where organization_id=$1 and reversal_of_id=$2`,
       [fixture.organizationId, accrual.rows[0]!.id]
@@ -236,7 +242,7 @@ describe('escrow interest payment reversal netting', () => {
       `select id from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_type='contribution'`,
       [fixture.organizationId, fixture.accountId]
     ));
-    await expect(reverseEscrowTransactionAction(form({ transactionId: contribution.rows[0]!.id }))).rejects.toThrow('redirect:/escrow-reserves?reversal=recorded');
+    await expect(reverseEscrowTransactionAction(form({ transactionId: contribution.rows[0]!.id }))).rejects.toThrow(/redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/);
     const correction = await systemDb(async (db) => db.query<{ id: string; transaction_type: string }>(
       `select id,transaction_type from escrow_transactions where organization_id=$1 and reversal_of_id=$2`,
       [fixture.organizationId, contribution.rows[0]!.id]

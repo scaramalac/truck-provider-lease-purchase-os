@@ -162,7 +162,7 @@ describe('escrow disbursement and reversal permission boundaries', () => {
     await expect(processEscrowRefundAction(form({ ...refundInput, postingUserId: actors.ledgerIneligible.userId }))).rejects.toThrow('redirect:/escrow-reserves?error=invalid-posting-user');
     expect(await escrowSnapshot(fixture.organizationId, fixture.accountId)).toEqual(beforeInvalidPoster);
 
-    await expect(processEscrowRefundAction(form(refundInput))).rejects.toThrow('redirect:/escrow-reserves?refund=recorded');
+    await expect(processEscrowRefundAction(form(refundInput))).rejects.toThrow(/redirect:\/escrow-reserves\?refund=[0-9a-f-]{36}/);
     const refunded = await escrowSnapshot(fixture.organizationId, fixture.accountId);
     expect(refunded).toMatchObject({ account_status: 'open', refund_status: 'pending', transaction_count: '2', principal_balance: '90000', posting_batches: '1', journal_entries: '1', escrow_audit_events: '1' });
 
@@ -179,7 +179,7 @@ describe('escrow disbursement and reversal permission boundaries', () => {
     expect(beforeReversalDenied).toMatchObject({ transaction_count: '2', reversal_count: '0', principal_balance: '90000' });
 
     useSession(actors.accountingActor.token);
-    await expect(reverseEscrowTransactionAction(form({ transactionId: refundTransactionId }))).rejects.toThrow('redirect:/escrow-reserves?reversal=recorded');
+    await expect(reverseEscrowTransactionAction(form({ transactionId: refundTransactionId }))).rejects.toThrow(/redirect:\/escrow-reserves\?reversal=[0-9a-f-]{36}/);
     const reversed = await escrowSnapshot(fixture.organizationId, fixture.accountId);
     expect(reversed).toMatchObject({ transaction_count: '3', reversal_count: '1', principal_balance: '100000', escrow_audit_events: '2' });
     useSession(null);

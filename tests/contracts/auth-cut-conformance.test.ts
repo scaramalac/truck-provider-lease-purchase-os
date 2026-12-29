@@ -308,7 +308,13 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
     const fixture = await createFixture({ multiOrganization: true });
     const { sessionTokenHash, complete } = await completeLogin(fixture);
     expect.soft(complete.selected_organization_id).toBe(fixture.organizationId);
-    expect.soft(complete.actor_hint).toBe('contractor');
+    // 0287 actor-class provenance: the login-time derivation is org-scoped to the selected
+    // (default) organization — the fixture principal is company_owner in fixture.organizationId,
+    // so the correct classification is 'management' (positive nine-role enumeration). The
+    // pre-0287 assertion pinned the org-less inverted derivation this migration repaired;
+    // the contractor arm is exercised below in the second-organization access context where
+    // the principal's portal mapping is actually active.
+    expect.soft(complete.actor_hint).toBe('management');
 
     const organizations = await anonymous<Row>(`select * from public.auth_list_session_organizations($1)`, [sessionTokenHash]);
     expect(organizations.rows).toHaveLength(2);

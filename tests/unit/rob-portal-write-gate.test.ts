@@ -126,7 +126,7 @@ describe('terminated/suspended contractor write gate', () => {
     ]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(submitContractorDisputeAction(form({ category: 'settlement', subject: 'allowed write probe', description: 'active contractors keep portal write access', priority: 'normal' })))
-      .rejects.toThrow('redirect:/portal?dispute=submitted');
+      .rejects.toThrow(/redirect:\/portal\?dispute=[A-Za-z0-9-]+/);
     expect(db.calls.some((sql) => /insert into contractor_disputes/i.test(sql))).toBe(true);
   });
 

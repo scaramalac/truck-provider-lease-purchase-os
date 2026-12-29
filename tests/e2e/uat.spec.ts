@@ -34,6 +34,16 @@ async function signInOwner(page: import('@playwright/test').Page) {
 }
 
 test('interactive management UAT walkthrough covers twenty controlled lifecycle and performance-intelligence steps without exposing credentials', async ({ page }) => {
+  // Owner staff-hat arrangement BEFORE sign-in: the owner-operator runs the integrations
+  // workflow wearing the executive staff hat, exactly as a small-fleet principal does in
+  // operation. The company_owner integrations.manage adjudication stays open (phase-40 item)
+  // — this grant does not presuppose it; it arranges the dual-hat principal explicitly.
+  // Arranged before session establishment because mid-session role expansion correctly
+  // resets mfa_verified under the 0024 enforcement, which would force re-verification.
+  await migrationFixtureDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) select $1,id,'executive_management','organization',$1 from users where email='synthetic.owner@example.invalid' on conflict do nothing`, [organizationId]);
+  });
   await signInUser(page, 'synthetic.owner@example.invalid');
   await page.goto('/uat');
   await expect(page.getByRole('heading', { name: 'Interactive final acceptance walkthrough' })).toBeVisible();
@@ -84,8 +94,16 @@ test('interactive management UAT walkthrough covers twenty controlled lifecycle 
         [email, fullName]
       );
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
-      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','organization',$1)`, [organizationId, user.rows[0]!.id]);
     }
+    // Independent review additionally requires the evidence-lifecycle review permission
+    // (ancillary.consent.review = {company_owner, compliance}) while the action surface is
+    // gated on integrations.manage = {executive_management} — the reviewer principal is
+    // dual-hatted by design, exactly as a small-fleet compliance officer wearing the
+    // executive staff hat would be. The approver's executive_management hat already covers
+    // ancillary.consent.approve. Arranged before session establishment (0024 mid-session
+    // expansion correctly resets mfa_verified).
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) select $1,id,'compliance','organization',$1 from users where email=$2 on conflict do nothing`, [organizationId, reviewerEmail]);
   });
   await page.goto('/integrations');
   await page.locator('input[name="file"]').setInputFiles({ name: `uat-freight-${unique}.csv`, mimeType: 'text/csv', buffer: Buffer.from(uploadText) });
@@ -93,17 +111,17 @@ test('interactive management UAT walkthrough covers twenty controlled lifecycle 
   await page.waitForURL(/integrations\?batch=/);
   await expect(page.getByText('imported_needs_review').first()).toBeVisible();
   await page.getByRole('button', { name: 'Process validated import' }).first().click();
-  await page.waitForURL(/processed=1/);
+  await page.waitForURL(/processed=[0-9a-f-]{36}/);
   await page.context().clearCookies();
   await signInUser(page, reviewerEmail);
   await page.goto('/integrations');
   await page.getByRole('button', { name: 'Record independent review' }).first().click();
-  await page.waitForURL(/reviewed=1/);
+  await page.waitForURL(/reviewed=[0-9a-f-]{36}/);
   await page.context().clearCookies();
   await signInUser(page, approverEmail);
   await page.goto('/integrations');
   await page.getByRole('button', { name: 'Record final approval' }).first().click();
-  await page.waitForURL(/approved=1/);
+  await page.waitForURL(/approved=[0-9a-f-]{36}/);
   const evidence = await systemDb(async (db) => db.query<{ freight: string; contractor: string }>(
     `select count(distinct ft.id)::text freight,count(distinct c.id)::text contractor from freight_transactions ft join contractors c on c.id=ft.contractor_id and c.organization_id=ft.organization_id where ft.external_record_id like $1 and c.legal_name='UAT Synthetic Carrier 101 LLC'`,
     [`uat-${unique}-freight-%`]

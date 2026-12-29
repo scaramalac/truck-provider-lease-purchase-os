@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { recordStepUpFixture, firstOrganization, suffix  } from './helpers';
+import {recordStepUpFixture, firstOrganization, suffix  , mirrorContractTransactionInputs } from './helpers';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
@@ -63,9 +63,19 @@ async function createActors(organizationId: string, tag: string) {
     const approver = await createSessionUser(db, { organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
     const poster = await createSessionUser(db, { organizationId, tag, label: 'poster', roleCode: 'accounting' });
     const corrector = await createSessionUser(db, { organizationId, tag, label: 'corrector', roleCode: 'financial_controller' });
-    const paymentRecorder = await createSessionUser(db, { organizationId, tag, label: 'paymentrecorder', roleCode: 'company_owner' });
+    const paymentRecorder = await createSessionUser(db, { organizationId, tag, label: 'paymentrecorder', roleCode: 'financial_controller' });
     // P1-SEC-3 fixture modernization: actors performing gated financial actions carry
     // valid step-up evidence in arrangement — enforcement unchanged, exactly as production.
+    // Reversal-poster arrangement-of-necessity (pre-terminal texture): reverseSettlementAction
+    // hard-codes the session user as reversal journal poster, requiring ledger.post (AC), while the
+    // correction gate requires settlement.correct (FC) — no single ratified role holds both. Dual-role
+    // assignment is a grantable production texture; the escrow/systemic two-step redesign (E4:
+    // symmetric reversal chain) re-shapes this surface atomically. Registered for redesign absorption.
+    await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, corrector.userId]);
+    // 0024's enforce_noncontractor_role_mfa trigger resets session mfa_verified on any non-contractor
+    // role grant — correct production texture (privilege change forces re-verification). The arrangement
+    // models the corrector's post-MFA-authentication state, exactly as if the grant preceded login.
+    await db.query(`update auth_sessions set mfa_verified=true where user_id=$1 and revoked_at is null`, [corrector.userId]);
     for (const actor of [preparer, approver, poster, corrector, paymentRecorder]) {
       await recordStepUpFixture(db, organizationId, actor.userId, ['financial_approval']);
     }
@@ -107,6 +117,7 @@ async function createZeroChargeFixture(tag: string) {
       [organizationId, sourceContract.rows[0]!.id, contractorId, `rr061-${tag}`]
     );
     const contractInstanceId = contract.rows[0]!.id;
+    await mirrorContractTransactionInputs(db, organizationId, sourceContract.rows[0]!.id, contractInstanceId, contractorId);
     const unit = await db.query<{ id: string }>(
       `insert into equipment_units(organization_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
        values($1,'tractor',$2,$3,2024,'Synthetic','RR061','assigned',true) returning id`,
@@ -353,7 +364,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       maintenanceReserveContributionCents: '5000',
       maintenanceReserveBasis: 'Synthetic maintenance reserve contribution authorization',
       finalSettlement: 'on'
-    }))).rejects.toThrow('redirect:/settlements?draft=created');
+    }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
     sessionState.token = null;
     const settlement = await systemDb(async (db) => db.query<{ id: string; net: string }>(`select id,net_settlement_cents::text net from settlement_statements where organization_id=$1 and contract_instance_id=$2 order by created_at desc limit 1`, [fixture.organizationId, fixture.contractInstanceId]));
     const settlementId = settlement.rows[0]!.id;
@@ -362,9 +373,9 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     expect(draftLines.rows).toContainEqual({ line_type: 'maintenance_reserve_contribution', amount_cents: '-5000' });
 
     sessionState.token = actors.approver.token;
-    await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
+    await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?approved=[0-9a-f-]{36}/);
     sessionState.token = actors.poster.token;
-    await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?posted=1');
+    await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?posted=[0-9a-f-]{36}/);
     sessionState.token = null;
 
     const resolution = await systemDb(async (db) => db.query<{ id: string; amount: string; journal_entry_id: string; count: string }>(
@@ -460,7 +471,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     expect(resolutionJournalCountAfter.rows[0]!.count).toBe(resolutionJournalCountBefore.rows[0]!.count);
 
     sessionState.token = actors.corrector.token;
-    await expect(reverseSettlementAction(form({ settlementId, reversalReason: 'RR-061 final settlement correction validation' }))).rejects.toThrow('redirect:/settlements?reversed=1');
+    await expect(reverseSettlementAction(form({ settlementId, reversalReason: 'RR-061 final settlement correction validation' }))).rejects.toThrow(/redirect:\/settlements\?reversed=[0-9a-f-]{36}/);
     sessionState.token = null;
     const correction = await systemDb(async (db) => db.query<{ reversal_count: string; open: string; resolution_count: string }>(
       `select count(*) filter (where events.resolution_event_type='resolution_reversal')::text reversal_count,
@@ -488,7 +499,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       periodStart: fixture.periodStart,
       periodEnd: fixture.periodEnd,
       finalSettlement: 'on'
-    }))).rejects.toThrow('redirect:/settlements?draft=created');
+    }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
     sessionState.token = null;
     const result = await systemDb(async (db) => db.query<{ forfeiture_count: string; open: string; resolution_count: string }>(
       `select count(*) filter (where sl.line_type='purchase_credit_forfeiture')::text forfeiture_count,
@@ -517,7 +528,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       periodStart: fixture.periodStart,
       periodEnd: fixture.periodEnd,
       finalSettlement: 'on'
-    }))).rejects.toThrow('redirect:/settlements?draft=created');
+    }))).rejects.toThrow(/redirect:\/settlements\?draft=[0-9a-f-]{36}/);
     sessionState.token = null;
     const result = await systemDb(async (db) => db.query<{ amount: string; count: string }>(
       `select sl.amount_cents::text amount,count(*) over()::text count

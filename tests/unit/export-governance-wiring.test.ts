@@ -138,7 +138,7 @@ describe('controlled-export route wiring pins', () => {
     'app/api/finance/general-ledger.csv/route.ts': ['map(csvEscape)'],
     'app/api/audit/export/route.ts': ['map(csvEscape)'],
     'app/api/reports/ancillary/route.ts': ['map(csvEscape)'],
-    'app/api/legal-workflows/[report]/[format]/route.ts': ['legalRowsToCsv(rows)', 'legalRowsToXlsx(rows', 'legalRowsToPdf(rows'],
+    'app/api/legal-workflows/[report]/[format]/route.ts': ['legalRowsToCsv(rows, report)', 'legalRowsToXlsx(rows', 'legalRowsToPdf(rows'],
     'app/api/finance/profitability-pdf/route.ts': ['new PDFDocument('],
     'app/api/reports/performance.csv/route.ts': ['performanceRowsToCsv(rows)'],
     'app/api/reports/performance.pdf/route.ts': ['performanceRowsToPdf(rows)'],
@@ -169,5 +169,18 @@ describe('controlled-export route wiring pins', () => {
     const source = routeSource(controlledExportRoutes[0]!.file);
     const mutated = source.replaceAll('enforceControlledExportGuard', 'voidControlledExportGuard');
     expect(mutated).not.toContain('enforceControlledExportGuard({');
+  });
+});
+
+describe('export-meta injection resistance', () => {
+  it('audit export filter descriptor is structure-escaped (JSON), never raw-interpolated request input', () => {
+    const source = routeSource('app/api/audit/export/route.ts');
+    // in-band metadata from request input must be structure-escaped: raw interpolation of
+    // searchParams into the hash-authenticated artifact bytes permits newline injection whose
+    // forged lines are positionally indistinguishable from audit rows.
+    expect(source).toContain('const filterDesc = JSON.stringify({');
+    expect(source).not.toMatch(/const filterDesc = `action=\$/);
+    // the meta line must consume only the escaped descriptor
+    expect(source).toContain('filters=${filterDesc}');
   });
 });

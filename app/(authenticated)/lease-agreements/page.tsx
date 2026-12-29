@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { requireManagementContext } from '@/lib/auth/guard';
+import { isUuidString } from '@/lib/validation-guards';
 import { withDbContext } from '@/lib/db';
 import { createDraftContractAction } from '@/lib/actions/contracts';
 import { Card, DataTable, Pill, inputClass, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
 import { FileArchive, FileSignature, ShieldAlert } from 'lucide-react';
 
-export default async function LeaseAgreementsPage() {
+export default async function LeaseAgreementsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const params = await searchParams;
   const context = await requireManagementContext('contracts.read');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const optionsResult = await db.query(`select po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,po.ordinary_trailer_tires_included,po.tractor_tires_included from program_options po where po.config_version_id=(select id from business_config_versions where organization_id=$1 order by created_at desc limit 1) order by po.code`, [context.organizationId]);
@@ -26,7 +28,9 @@ export default async function LeaseAgreementsPage() {
     );
     const assembliesCountResult = await db.query(`select count(*)::text count from contract_package_assemblies where organization_id=$1`, [context.organizationId]);
     const blockers = await db.query(`select count(*)::text count from management_decisions where organization_id=$1 and execution_blocking=true and status not in ('resolved','not_applicable')`, [context.organizationId]);
-    return { options: optionsResult, contractors: contractorsResult, contracts: contractsResult, assemblies: assembliesResult, assembliesTotalCount: assembliesCountResult.rows[0]!.count, blockers };
+    const assembledId = typeof params.assembled === 'string' ? params.assembled : '';
+    const assembledVerified = isUuidString(assembledId) ? (await db.query<{ id: string }>(`select id from contract_package_assemblies where id=$1 and organization_id=$2 limit 1`, [assembledId, context.organizationId])).rows.length > 0 : false;
+    return { options: optionsResult, contractors: contractorsResult, contracts: contractsResult, assemblies: assembliesResult, assembliesTotalCount: assembliesCountResult.rows[0]!.count, blockers, assembledVerified, assembledDocumentCount: typeof params.documents === 'string' && /^[0-9]{1,4}$/.test(params.documents) ? params.documents : '' };
   });
   const canDraft = context.permissions.has('contracts.draft');
   const canGenerate = context.permissions.has('contracts.generate');
@@ -37,6 +41,7 @@ export default async function LeaseAgreementsPage() {
       description="Guided synthetic drafting and package assembly for workflow validation. Generated packages are populated transaction-specific synthetic drafts, never executable production agreements."
       actions={<Link className={secondaryButtonClass} href="/legal-documents">Open legal library</Link>}
     />
+    {data.assembledVerified ? <p role="alert" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic transaction-specific contract package assembled{data.assembledDocumentCount ? ` with ${data.assembledDocumentCount} applicable populated documents` : ''}. Generated packages are populated transaction-specific synthetic drafts, never executable production agreements.</p> : null}
     <div className="grid gap-4 sm:grid-cols-3">
       <MetricCard label="Execution blockers" value={data.blockers.rows[0]?.count ?? '0'} detail="unresolved decision-register items" tone="red" icon={<ShieldAlert className="h-5 w-5" />} />
       <MetricCard label="Contract instances" value={data.contracts.rows.length} detail="synthetic drafts and lifecycle records" tone="violet" icon={<FileSignature className="h-5 w-5" />} />

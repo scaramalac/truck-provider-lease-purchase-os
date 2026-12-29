@@ -12,7 +12,7 @@ export async function saveFinancialScenarioAction(input: ScenarioInput) {
   if (!name) throw new Error('Scenario name is required');
   validateFinancialScenarioPayload(input);
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) =>
-    saveFinancialScenarioRecord(db, { organizationId: context.organizationId, userId: context.session.userId, permissions: context.permissions }, input, name)
+    saveFinancialScenarioRecord(db, { organizationId: context.organizationId, userId: context.session.userId, managementPermissions: context.managementPermissions }, input, name)
   );
   await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'finance.scenario_saved', entityType: 'financial_scenario', entityId: result.id, afterHash: result.scenarioHash, afterReference: { name, version: result.version, scenarioType: input.scenarioType } });
   return result;
