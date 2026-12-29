@@ -4423,3 +4423,8 @@
 
 ## 2026-12-29T08:21:04.169Z
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
+
+## 2026-12-29T08:36:05.533Z
+- RESOLVED: `atlas` returned to active (was dead); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `pat` returned to active (was dead); assignment: V5 conformance review
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-29T08:12:08.000Z; assignment: Security review/verdict relay
