@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T10:08:25Z",
+  "generatedAt": "2026-12-29T10:35:33Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "79990ab83849",
-    "originMain": "9cfc8fe9bac8",
-    "note": "refs measured 10:08Z 2026-12-29 via ls-remote live \u2014 main stable this cycle"
+    "originIntegration": "5baff89d285f",
+    "originMain": "50c606f33db6",
+    "note": "refs measured 10:35Z 2026-12-29 via ls-remote live \u2014 main wave continuing"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -475,24 +475,31 @@
       "timestamp": "2026-12-29T10:08:25Z",
       "verification": "curl live-verified 10:08Z \u2014 all nine CLOSED, zero reopens",
       "note": "Convergence holding \u2014 migrations byte-identical 283/283; divergence 227; zero open PRs; canon: CO21-A corroboration byte-exact, Mission-1 COMPLIANT formal, validity-bounded third axis"
+    },
+    {
+      "cycle": 375,
+      "timestamp": "2026-12-29T10:35:33Z",
+      "verification": "curl live-verified 10:35Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Convergence holding \u2014 migrations byte-identical 283/283; atlas wave continuing (ancillary long tail, settlement lifecycle complete); divergence 246; zero open PRs; CO21-A repaired same-cycle"
     }
   ],
-  "lastCycle": 374,
-  "lastVerified": "2026-12-29T10:08:25Z",
+  "lastCycle": 375,
+  "lastVerified": "2026-12-29T10:35:33Z",
   "convergence": {
-    "measuredAt": "2026-12-29T10:08:25Z",
-    "divergenceCountIntegrationAhead": 227,
-    "divergenceCountMainAhead": 7,
+    "measuredAt": "2026-12-29T10:35:33Z",
+    "divergenceCountIntegrationAhead": 246,
+    "divergenceCountMainAhead": 9,
     "migrationOverlap": {
       "mainCount": 283,
       "integrationCount": 283,
       "setsIdentical": true,
       "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql"
     },
-    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283; divergence 213\u2192227 evidence-plane; main stable this cycle after atlas wave; zero product divergence; canon: CO21-A corroborated dropped-column mechanism byte-exact, Mission-1 COMPLIANT formal, third boundedness axis validity-bounded named"
+    "mainMovement": "atlas round-11 wave continuing: ancillary long tail (estate only unwired write path found, security telemetry discovered) + settlement posting lifecycle complete (post/reverse/void byte-proven, SoD at reversal depth)",
+    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283; divergence 227\u2192246; atlas publication wave now 6 commits in 5 cycles; zero product divergence; canon: CO21-A repaired same-cycle, settlement document truth PASS 8/8 cross-altitude byte-identical money"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T10:08:25Z",
+    "measuredAt": "2026-12-29T10:35:33Z",
     "openCount": 0,
     "register": [],
     "note": "zero open PRs \u2014 no rotting possible"

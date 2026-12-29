@@ -1342,3 +1342,5 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~19:50Z: entry-gate refusal probe discharged byte-decisive — admission cascade correct all stages, management-provenance-only evaluation convergent with union-conversion doctrine; SR-REV battery FULLY CLOSED (every atom verdicted or openly retired); armed inventory now DH-X + wave-2c + SA-runway; warm-standing.
 
 - 2026-12-29 ~20:30Z: pin-divergence reproduction EXACT (194/17412/219 under declared pathspec, convergent with release-tester); widened census quantifies excluded half — 400 files/40,418 insertions incl certification machinery itself; three-way tension restated at honest magnitude; warm-standing.
+
+- 2026-12-29 ~21:10Z: provisioning freshness + migration truth executed live — fresh virgin DB, canonical runner, 283/283 applied zero missing/extra/hash-mismatch, merge mid-chain insertion verified in sequence; T6.1 leg upgraded from 'executable' to EXECUTED at current census; rehearsal-substitution flag self-applied; warm chain retained; warm-standing.
