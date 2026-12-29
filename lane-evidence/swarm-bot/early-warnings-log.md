@@ -4505,3 +4505,8 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-29T10:41:05.772Z
+- WARNING: `pat` entered idle (was active), age 22m, last activity 2026-12-29T10:18:57.000Z; assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
