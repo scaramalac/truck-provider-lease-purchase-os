@@ -1,23 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-29T16:06:05.019Z)
+# SWARM BOT early warnings — current (2026-12-29T16:11:04.440Z)
 
-Fleet alerts: **0**; lane alerts: **14**; freeze alerts: **16**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 3h 56m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
-| critical | anomaly-watcher | dead | 6h 15m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| critical | compliance | dead | 6h 8m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 14h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | dana | idle | 21m | silk-field | — | 2026-12-29T15:44:54.000Z |
-| warning | devin-coach | idle | 21m | uttermost-sail | — | 2026-12-29T15:45:01.000Z |
+| critical | alva | dead | 4h 1m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
+| critical | anomaly-watcher | dead | 6h 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| critical | compliance | dead | 6h 13m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 14h 7m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-29T15:43:54.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 4h 17m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
-| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T15:44:29.000Z |
-| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-29T15:44:40.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-29T15:44:59.000Z |
+| critical | product-engineer | dead | 4h 22m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
+| warning | rob | idle | 26m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-29T15:44:29.000Z |
 
 ## Freeze-window warnings
 - **critical** 2fb4741 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: secret-scan hermetic conversion (SH-2), mutation-verified
