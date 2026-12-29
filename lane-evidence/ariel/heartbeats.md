@@ -1344,3 +1344,11 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~20:30Z: pin-divergence reproduction EXACT (194/17412/219 under declared pathspec, convergent with release-tester); widened census quantifies excluded half — 400 files/40,418 insertions incl certification machinery itself; three-way tension restated at honest magnitude; warm-standing.
 
 - 2026-12-29 ~21:10Z: provisioning freshness + migration truth executed live — fresh virgin DB, canonical runner, 283/283 applied zero missing/extra/hash-mismatch, merge mid-chain insertion verified in sequence; T6.1 leg upgraded from 'executable' to EXECUTED at current census; rehearsal-substitution flag self-applied; warm chain retained; warm-standing.
+
+- 2026-12-29 ~21:55Z: validator-independence + waiver-soundness machinery verification filed — verdict recomputation/artifact-hash independence/expiry-awareness/production-inference-forbidden all byte-verified fail-closed; structural placement measured (standalone binding instrument, NOT in validate composite); machinery-verified explicitly not substituted for execution-verified; warm-standing.
+
+- 2026-12-29 ~22:35Z: ordered-UAT G12-last machinery gap registered — ordering procedural-only, no cross-script predicate, G12 block carries zero timestamps (enabling data half-collected); latent-not-live calibrated, amendment window noted open pre-first-run; ALL SIX trigger components now carry ariel measurements; warm-standing.
+
+- 2026-12-29 ~23:05Z: wave-2c standing instrument re-executed post-merge — census 14/14 stable zero growth, performance descriptor byte-faithful survives merge, escrow recency-consistent; correct null verdict; warm-standing.
+
+- 2026-12-29 ~23:40Z: cross-lane species self-audit — pipe-masked exit-code zero instances in ariel harnesses, failure-direction census pass, instrument census now six rules; SA runway still pending; iteration-9 outstanding; G12 gap absorbed with correct fork framing; warm-standing.

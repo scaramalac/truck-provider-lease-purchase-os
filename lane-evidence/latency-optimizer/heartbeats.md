@@ -260,3 +260,44 @@ the contractor rows, which move UPWARD:
 4. Program state: 71 measurement artifacts + deliverable + synthesis; 149 findings.
    Adjudication narrative: the repair is the difference between a contractor portal whose
    compute shapes run in tens of milliseconds and one whose run in seconds.
+
+## 2026-12-29 heartbeat addendum 5 — DIRECTIONALLY-HONEST ARC COMPLETE: genus-two program (artifacts 72-74)
+
+CRITICAL correction for any consumer citing earlier state:
+
+1. STATEMENTS SCAN CORRECTED DOWNWARD: ~1.15x NOT 76-108x (artifact 72 corrects 50). Mechanism:
+   cost lives in contractor_visible — row-dependent-in-form, genus-one hoisting can't capture it.
+   Wrong-key measurements never executed it (short-circuit phantom path).
+2. GENUS TWO DISCOVERED + VALIDATED + CORRECTNESS-VERIFIED: manual inlining of contractor_visible
+   yields 20-21x on statements (artifact 73), visibility byte-identical 5/5 actor cells noiseless
+   (artifact 74). The repair program is now two-genus with quantified stakes for each.
+3. FINAL SCAN MATRIX: freight ~136x, lines 78-93x, journal 35-49x (all genus-one captured);
+   statements ~1.15x genus-one but 20-21x genus-two; contractor shapes 156-184x — the estate's
+   largest leverage. EXISTS-per-line is the registered uncapturable structural residue.
+4. CORRECTION COUNT: seven, in BOTH directions — five up, one down by two orders of magnitude,
+   one nil-impact-verified. The canon corrects where evidence points.
+5. Adjudication surface: two separable questions (probe-hoisting texture / helper inlining)
+   with complete evidence packages each — performance, correctness, mechanism, tradeoffs.
+6. Program state: 74 measurement artifacts + deliverable + synthesis; 158 findings standing.
+
+## 2026-12-29 heartbeat addendum 6 — VERIFICATION COMPLETE: final matrix of record (artifacts 75-76)
+
+Canon verification is 100% complete — no indirect numbers remain. Final matrix of record:
+
+| shape | leverage | class |
+|---|---|---|
+| contractor scan/aggregation | 156-184x | correct-key corrected |
+| freight management scan | ~136x | correct-key verified |
+| settlement_lines scan | 78-93x | correct-key replicated |
+| system estate scan | 40-60x | erratum-unaffected |
+| journal_lines scan | 28-30x | correct-key verified |
+| pmr scan | 23-30x | correct-key verified |
+| statements scan | ~1.15x genus-one / 20-21x genus-two | correct-key corrected |
+| detail view | ~1.45x | correct-key corrected |
+| LIMIT-50 list | ~1.2-1.5x | floor-bound |
+| write texture | ~1-2x median / 2.6x tail | visibility-independent |
+| capture share | 99.5-99.8% | decomposition-verified |
+
+Program state: 76 measurement artifacts + deliverable + synthesis; 164 findings. Measurement
+mission terminally discharged across three eras. Lane in standby pending adjudication or
+retasking; one-cycle responsive.

@@ -4515,3 +4515,54 @@
 - RESOLVED: `ariel` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-29T10:21:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T10:51:04.459Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T10:56:04.281Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T11:06:10.706Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 1h 16m, last activity 2026-12-29T09:50:07.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 1h 8m, last activity 2026-12-29T09:57:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- INFO: `qa-engineer` entered idle (was active), age 44m, last activity 2026-12-29T10:21:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `security-reviewer` entered idle (was active), age 29m, last activity 2026-12-29T10:36:50.000Z; assignment: Security review/verdict relay
+
+## 2026-12-29T11:16:04.731Z
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 24m, last activity 2026-12-29T10:51:48.000Z; assignment: unknown
+
+## 2026-12-29T11:26:04.507Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-29T11:03:34.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `data-analyst` entered idle (was active), age 24m, last activity 2026-12-29T11:01:21.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-29T11:01:21.000Z; assignment: V5 conformance review
+
+## 2026-12-29T11:31:04.774Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-29T11:07:24.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-29T11:36:05.504Z
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-29T11:51:05.329Z
+- CRITICAL: `anomaly-watcher` entered dead (was idle), age 2h, last activity 2026-12-29T09:50:07.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T11:56:08.009Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-29T11:34:47.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-29T12:01:06.691Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- CRITICAL: `compliance` entered dead (was idle), age 2h 3m, last activity 2026-12-29T09:57:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-29T12:06:08.423Z
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-29T11:44:28.000Z; assignment: Security review/verdict relay
