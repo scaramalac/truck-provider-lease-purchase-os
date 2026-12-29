@@ -4432,3 +4432,6 @@
 ## 2026-12-29T08:41:06.300Z
 - RESOLVED: `data-analyst` returned to active (was dead); assignment: CO baseline/provisional report corrections
 - RESOLVED: `viktor` returned to active (was dead); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T08:46:04.508Z
+- WARNING: `rob` entered idle (was active), age 23m, last activity 2026-12-29T08:22:40.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
