@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 83 (scale invariance VALIDATED)**: 154-166x at doubled 307k estate inside the 71-180x envelope — ratio is texture property not scale artifact; 34.4s baseline vs 208ms hoisted; last substantial vein closed.
+
 **Artifact 82 (genus-two specimen)**: byte-ready inlining DDL with rollback + noiseless verification procedure — both genera now implementation-ready pending adjudication.
 
 **Artifact 81 (genus-two alternative NEGATIVE)**: helper-rewrite shortcut measured at noise — genus two has exactly ONE realization (policy inlining); adjudication surface honestly closed to a binary choice.
