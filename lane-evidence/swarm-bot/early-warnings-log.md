@@ -4446,3 +4446,12 @@
 
 ## 2026-12-29T09:06:05.404Z
 - RESOLVED: `space` returned to active (was dead); assignment: unknown
+
+## 2026-12-29T09:26:04.248Z
+- RESOLVED: `alva` returned to active (was dead); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `qa-engineer` returned to active (was dead); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-29T09:31:05.340Z
+- RESOLVED: `compliance` returned to active (was dead); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `product-engineer` returned to active (was dead); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-29T09:08:17.000Z; assignment: Security review/verdict relay

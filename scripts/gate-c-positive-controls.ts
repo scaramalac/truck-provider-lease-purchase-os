@@ -1009,6 +1009,27 @@ export function runGateCPositiveControls(options: { root?: string } = {}): GateC
       detail: 'unregistered arrangement insert must fire fixture access but not sensitive output'
     }
   ];
-  if (options.root) controls.push(runUntrackedResidueInputControl(options.root));
+  if (options.root) {
+    controls.push(runUntrackedResidueInputControl(options.root));
+    try {
+      const inputs = readGitTreeScanInputs(options.root);
+      const honesty = inputs.exclusionRegistryHonesty;
+      controls.push({
+        id: 'exclusion-registry-honesty',
+        description: 'scan-input exclusion list is registered, justified, and free of stale entries',
+        detected: honesty.honest,
+        detail: honesty.honest
+          ? `${inputs.excludedScannerFiles.length} registered exclusions, all justified and present in the scanned tree`
+          : `exclusion registry findings: ${honesty.findings.join('; ').slice(0, 300)}`
+      });
+    } catch (error) {
+      controls.push({
+        id: 'exclusion-registry-honesty',
+        description: 'scan-input exclusion list is registered, justified, and free of stale entries',
+        detected: false,
+        detail: `control errored: ${String((error as Error)?.message ?? error).slice(0, 200)}`
+      });
+    }
+  }
   return { controls, passed: controls.every((control) => control.detected), evaluation, staleEvaluation: stale };
 }

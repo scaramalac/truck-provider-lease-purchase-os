@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 71 (contractor aggregation corrected UPWARD)**: queue discharged — 156-177x correct-key vs wrong-key 73-90x, exactly the predicted direction; corrected leverage map final; contractor portal compute shapes carry the estate's largest leverage.
+
 **Artifact 70 (contractor scan corrected UPWARD)**: correct-key verification 160-184x vs wrong-key 78-84x — visibility-gate distortion struck the contractor path; R11-L152 immunity analysis corrected in scope; every erratum-arc correction has moved numbers upward; contractor is the highest-leverage surface.
 
 **Artifact 69 (lines scan replication)**: correct-key replication 78-81x confirms artifact 53 within noise; management scans structurally distortion-immune (EXISTS short-circuits); distortion-risk map explicit — no caveated measurements remain.

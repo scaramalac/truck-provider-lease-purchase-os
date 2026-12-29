@@ -1336,3 +1336,5 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - 2026-12-29 ~17:45Z: pin lineage byte-resolved (4 pins mapped, designation-chain documentation-gap registered); supersession corroborated with precision correction (undeclared pathspec); three-way predicate structural tension byte-quantified — pin is 194 files/219 commits pre-repair-era, re-cut-vs-stale-certificate fork stated for coordinator; warm-standing.
 
 - 2026-12-29 ~18:30Z: AP-W2 mega-merge verification — migration truth byte-exact (283=270+13 reserved slots filled, 0269 ratified enumeration verified convergent with erratum frame); reversal composition discharged PASS three-plane census; instrument near-miss #5 registered (windowed-scan truncation); warm-standing.
+
+- 2026-12-29 ~19:15Z: seed+fixture three-principal topology closure filed — seed provisions distinct accounting poster/preparer + FC (substrate), escrow fixture arranges tagged distinct principals with copy-forward comprehension (arrangement); impossible-physics registration formally closed all three planes; iteration-9 prediction stands; warm-standing.

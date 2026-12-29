@@ -1,20 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-29T09:06:05.404Z)
+# SWARM BOT early warnings — current (2026-12-29T09:31:05.340Z)
 
-Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **28**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **26**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 14h 52m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
-| critical | anomaly-watcher | dead | 15h 5m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
-| critical | compliance | dead | 14h 49m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
-| critical | cto | dead | 7h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| critical | anomaly-watcher | dead | 15h 30m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
+| critical | cto | dead | 7h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 5h 7m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
-| critical | qa-engineer | dead | 15h 9m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
+| warning | security-reviewer | idle | 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-29T09:08:17.000Z |
 
 ## Freeze-window warnings
+- **critical** 54d8b36 landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-3: exclusion-list registry honesty — scan-input exclusions registered, justified, staleness-verified every scan, gating positive control (mutation-verified)
 - **critical** 060aefb landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-1/H-2/H-4: git-tree-derived scan inputs + input census + residue positive control (mutation-verified)
 - **critical** f7981d0 landed on a frozen product surface after HARD FREEZE with no exemption channel: metric: daily-report machinery v2 — mechanical roster, merge separation, max-signal utilization, fleet-order detection, CO register repaired
 - **critical** 3c62e07 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #199 from scaramalac/devin/ap-w2-authority-provisioning
@@ -40,6 +38,3 @@ Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **28**.
 - **critical** 5818f96 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
 - **critical** 1767983 landed on a frozen product surface after HARD FREEZE with no exemption channel: ancillary interface repair (atlas enforcement-exceeds-interface genus): verification lifecycle now executable for reconciliation artifacts — target-evidence validation + UI lifecycle list widened to include external_reconciliation rows alongside custodial consent evidence; per security binding constraint the select does NOT pre-filter chain-independence — backend enforcement validates every transition and refuses invalid lineage loudly, flash transport teaches; previously zero application paths existed to advance a reconciliation artifact's own prepared/reviewed/approved chain, making the entire ancillary money path unexecutable at any population
 - **critical** 0cf0541 landed on a frozen product surface after HARD FREEZE with no exemption channel: vestigial-election copy repair per atlas adjudication: portal disclosure now states activation is never automatic — requires the independent verification chain with operative election recorded citing verified intent; charges impossible before chain completion
-- **critical** a019013 landed on a frozen product surface after HARD FREEZE with no exemption channel: transport-primary: repair enforcement_flashes migration chain blocking incompleteness + escalation
-- **critical** 4e6225f landed on a frozen product surface after HARD FREEZE with no exemption channel: LP16 refinement: correction idempotency-conflict throws converted to keyed refusal redirects — rollback-then-redirect propagates through withDbContext rethrow; absorb-disclosure already correct at primitive (duplicate returns existing object id); three banner keys added
-- **critical** db53027 landed on a frozen product surface after HARD FREEZE with no exemption channel: D1 adjudication: flash-insert failure degrades to keyed fault-independent literal, never bare redirect — silence is not success; enforcement-notice-unavailable key rendered on all six flash-consuming surfaces; key asserts nothing about success/state so fabrication launders nothing
