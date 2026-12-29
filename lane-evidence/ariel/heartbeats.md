@@ -1387,3 +1387,9 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - Host state degraded: basic commands timing out, long-run reaping. Posture: short tranches only, verification discipline per launch.
 - Fleet absorption: security-reviewer's lockout-timing-channel erratum (scalar-verdict-laundering genus in security plane) — owned, no ariel duplication.
 - Watch: iteration-9 unpublished; CTO unchanged since 12-27.
+
+## 2026-12-30 heartbeat — SA byte-state correction filed; breadth continuing host-limited
+- Filed: sa-runway-input-byte-state-correction — runway deliberating against superseded lineage bytes; SA operative grant is the thin security-adjudicated shape (launch_gate.approve_technical only); addendum's least-privilege-actor premise operates on bytes that lost the merge; oracle-misreading secondary correction (executive_management-ONLY, not company_owner). No disposition advocated.
+- Evaluator unchanged since 12-16 — ordered-UAT fork correctly awaits adjudication. Migration census stable 283/0287 — hash-binding measurement current.
+- Breadth continuing host-limited: profitability tranche in flight.
+- Watch: iteration-9 unpublished; lockout-plane adjudications security-owned, no ariel duplication.
