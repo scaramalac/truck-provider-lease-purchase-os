@@ -2406,3 +2406,8 @@ Status: POST-TERMINAL WATCH. Closed state persists 9/9 â€” zero reopens. FIRST D
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Convergence holding: migrations byte-identical 283/283; divergence 94 evidence-plane; zero open PRs
 - Canon: CO re-verification wave expanding; authority control closed; honest-absence register
+
+## cycle 371 — 2026-12-29T09:10:01Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- Convergence holding: migrations byte-identical 283/283; MAIN MOVED (atlas defect supplement direct-to-main, evidence-plane); divergence 134; zero open PRs
+- Canon: estate-wide admission sweep zero unguarded surfaces; oracle drift-proof 64/64; two-altitude protocol complete
