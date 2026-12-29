@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 69 (lines scan replication)**: correct-key replication 78-81x confirms artifact 53 within noise; management scans structurally distortion-immune (EXISTS short-circuits); distortion-risk map explicit — no caveated measurements remain.
+
 **Artifact 68 (detail view corrected)**: correct-key re-measurement revises detail view ~1.1x to ~1.45x — EXISTS-per-line multiplicative cost structure newly registered; wrong-key visibility-gate blindness upgraded to doctrine; fifth correction, first to move a leverage number.
 
 **Mission deliverable of record**: settlement-portal-latency-measurement.md published — consolidated file:line index-coverage analysis + all percentile/leverage tables + methodology citations; byte-level finding that the species defeats nominal composite-index coverage.
