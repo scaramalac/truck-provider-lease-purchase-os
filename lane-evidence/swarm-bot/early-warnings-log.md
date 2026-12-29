@@ -64,3 +64,12 @@
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-29T16:56:06.152Z
+- WARNING: `alva` entered idle (was active), age 22m, last activity 2026-12-29T16:33:24.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `arman` entered idle (was active), age 23m, last activity 2026-12-29T16:32:29.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-29T16:34:30.000Z; assignment: Merge-train regression watch
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-29T16:34:11.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-29T16:33:49.000Z; assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was dead); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `security-reviewer` entered idle (was active), age 28m, last activity 2026-12-29T16:27:36.000Z; assignment: Security review/verdict relay

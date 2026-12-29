@@ -1373,3 +1373,9 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - Host-stability texture registered: full-suite sweep dies silently (node reaping); tranche execution adopted.
 - Continuing: lifecycle.spec.ts tranche next — reversal-plane browser altitude extends SR-REV closure.
 - Watch: iteration-9 unpublished, prediction outstanding; CTO rulings unchanged since 12-27.
+
+## 2026-12-30 heartbeat — breadth wave 13/13, UAT-walkthrough tranche in flight
+- Scoreboard: 13/13 green across 4 specs (settlement-escrow 1/1, ancillary 2/2, lifecycle 4/4, phase12 refusal-plane 6/6). Zero product-plane failures after exonerations.
+- Instrument lesson #9 absorbed the expensive way: orphan-server EADDRINUSE poisoned a full lifecycle run (uniform login invalid); curl-200 is anti-evidence. Doctrine now: Ready-log + listener-PID verification per launch. Caught a changed-PID orphan this cycle and killed it before trusting anything.
+- IN FLIGHT: uat.spec.ts — the interactive final acceptance walkthrough (20 controlled checkpoints), the closest browser texture to the ordered-UAT mission component.
+- Watch: iteration-9 unpublished; CTO rulings unchanged since 12-27.
