@@ -4667,3 +4667,7 @@
 - WARNING: `atlas` entered idle (was active), age 24m, last activity 2026-12-29T13:21:19.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - WARNING: `gino` entered idle (was active), age 23m, last activity 2026-12-29T13:22:23.000Z; assignment: Probe-matrix/stem-identity corroboration
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-29T13:51:07.199Z
+- CRITICAL: `product-engineer` entered dead (was idle), age 2h 2m, last activity 2026-12-29T11:48:42.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `technical-writer` entered idle (was active), age 24m, last activity 2026-12-29T13:26:57.000Z; assignment: Traceability union repair plus architecture current-state documentation
