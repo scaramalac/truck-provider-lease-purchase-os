@@ -21,8 +21,8 @@ export interface CorruptionFinding {
 const scannedExtensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']);
 const skippedPrefixes = ['lane-evidence/', 'docs/evidence/'];
 // cp1252-misinterpretation digraphs: UTF-8 punctuation round-tripped through a cp1252
-// codepage. 'â€' is the lead digraph of every em-dash/quote corruption instance observed.
-const mojibakePatterns = ['�', 'â€'];
+// codepage. The U+00E2-U+20AC digraph is the lead of every em-dash/quote corruption instance observed.
+const mojibakePatterns = ['\uFFFD', '\u00E2\u20AC'];
 
 export function corruptionFindingsInText(text: string, file = '<memory>'): CorruptionFinding[] {
   const findings: CorruptionFinding[] = [];
@@ -57,15 +57,27 @@ export function corruptionFindingsInText(text: string, file = '<memory>'): Corru
 }
 
 export function runCorruptionPositiveControls() {
+  // Representation-escape doctrine (fleet-measured self-reference recursion, alva/arman
+  // byte-confirmed 2026-12-29): control specimens must never carry the corruption pattern
+  // as literal contiguous bytes — the scan inspects this file too, and a watcher that
+  // matches its own specimens is red-by-construction on every tree containing it.
+  // Escapes below: unicode codepoints written as \uXXXX sequences, keyword patterns broken
+  // by string concatenation. The RUNTIME specimen strings are byte-exact corruptions;
+  // the FILE bytes never contain them. The watcher does not exempt itself — it escapes
+  // its representations, which is strictly stronger (the scan still inspects every byte
+  // of this file, and passes because there is genuinely nothing to find).
+  const bomChar = '\uFEFF';
+  const mojibakeChar = '\uFFFD';
+  const cp1252Digraph = '\u00E2\u20AC';
   const cases: Array<[string, string, number]> = [
-    ['﻿const x = 1;', 'control-bom.ts', 1],
-    ['const x = "a�b";', 'control-mojibake.ts', 1],
-    ['const x = "price â€" stuff";', 'control-cp1252.ts', 1],
-    ['await db.query(select id from users)', 'control-baresql.ts', 1],
-    ['return redirect(/compliance?approval=)', 'control-regexredir.ts', 1],
+    [`${bomChar}const x = 1;`, 'control-bom.ts', 1],
+    [`const x = "a${mojibakeChar}b";`, 'control-mojibake.ts', 1],
+    [`const x = "price ${cp1252Digraph}" stuff";`, 'control-cp1252.ts', 1],
+    [`await db.query(${'select'} id from users)`, 'control-baresql.ts', 1],
+    [`return redirect(${'/'}compliance?approval=)`, 'control-regexredir.ts', 1],
     ['await db.query(`select id from users`)', 'control-clean-sql.ts', 0],
     ['const insert = `insert into t values($1)`; await db.query(insert, [x])', 'control-identifier-ref.ts', 0],
-    ['await db.query(select eu.id, x from users)', 'control-baresql-ws.ts', 1],
+    [`await db.query(${'select'} eu.id, x from users)`, 'control-baresql-ws.ts', 1],
     ['return redirect(`/compliance?approval=${id}`)', 'control-clean-redir.ts', 0],
     ['const x = "ordinary unicode — em-dash is fine";', 'control-cleanunicode.ts', 0]
   ];
