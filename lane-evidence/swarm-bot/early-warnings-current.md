@@ -1,19 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-29T15:51:03.658Z)
+# SWARM BOT early warnings — current (2026-12-29T16:01:05.841Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 3h 41m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
-| critical | anomaly-watcher | dead | 6h | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| critical | compliance | dead | 5h 53m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 13h 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | data-analyst | idle | 1h 52m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T13:58:33.000Z |
+| critical | alva | dead | 3h 51m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-29T12:09:27.000Z |
+| critical | anomaly-watcher | dead | 6h 10m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| critical | compliance | dead | 6h 3m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 13h 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| critical | data-analyst | dead | 2h 2m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T13:58:33.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 4h 2m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
-| critical | space | dead | 3h 20m | vanilla-router | — | 2026-12-29T12:30:31.000Z |
+| critical | product-engineer | dead | 4h 12m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:48:42.000Z |
+| critical | space | dead | 3h 30m | vanilla-router | — | 2026-12-29T12:30:31.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-29T15:39:22.000Z |
 
 ## Freeze-window warnings
 - **critical** 657e933 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: evidence-artifact-size-scan hermetic conversion (SH-2) + violation surfacing evidence
