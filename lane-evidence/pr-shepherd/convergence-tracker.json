@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T09:10:01Z",
+  "generatedAt": "2026-12-29T09:32:22Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "81c555fc4adb",
-    "originMain": "6f3f26e8577a",
-    "note": "refs measured 09:10Z 2026-12-29 via ls-remote live \u2014 main MOVED this cycle"
+    "originIntegration": "61360de9768b",
+    "originMain": "e2bfbabd0b3d",
+    "note": "refs measured 09:32Z 2026-12-29 via ls-remote live \u2014 main moved again"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -457,25 +457,31 @@
       "timestamp": "2026-12-29T09:10:01Z",
       "verification": "curl live-verified 09:10Z \u2014 all nine CLOSED, zero reopens",
       "note": "Convergence holding \u2014 migrations byte-identical 283/283; MAIN MOVED first time since convergence (atlas defect supplement, evidence-plane); divergence 134; zero open PRs; canon: estate-wide admission sweep zero unguarded, oracle 64/64"
+    },
+    {
+      "cycle": 372,
+      "timestamp": "2026-12-29T09:32:22Z",
+      "verification": "curl live-verified 09:32Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Convergence holding \u2014 migrations byte-identical 283/283; main moved second consecutive cycle (atlas consent lattice recursion discovery); divergence 174; zero open PRs"
     }
   ],
-  "lastCycle": 371,
-  "lastVerified": "2026-12-29T09:10:01Z",
+  "lastCycle": 372,
+  "lastVerified": "2026-12-29T09:32:22Z",
   "convergence": {
-    "measuredAt": "2026-12-29T09:10:01Z",
-    "divergenceCountIntegrationAhead": 134,
-    "divergenceCountMainAhead": 4,
+    "measuredAt": "2026-12-29T09:32:22Z",
+    "divergenceCountIntegrationAhead": 174,
+    "divergenceCountMainAhead": 5,
     "migrationOverlap": {
       "mainCount": 283,
       "integrationCount": 283,
       "setsIdentical": true,
       "tipMigrationBoth": "0287_actor_class_unclassified_provenance.sql"
     },
-    "mainMovement": "main advanced 64aec39f\u21926f3f26e8577a: atlas round11 step-up defect supplement \u2014 0286 adjudication premise byte-refuted (12-role registry, not 10): direct-to-main defect-supplement commit, first main movement since convergence event",
-    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283; divergence 94\u2192134 evidence-plane accumulation; main received direct defect supplement (evidence-plane); zero product divergence; canon: admission completeness sweep zero unguarded surfaces, oracle drift-proof 64/64, two-altitude protocol complete"
+    "mainMovement": "main advanced again 6f3f26e\u2192e2bfbabd0b3d: atlas round11 consent lattice recursion discovery \u2014 nine-principal algebra byte-mapped, 5 chain stages byte-confirmed; second consecutive direct-to-main atlas evidence commit",
+    "assessment": "content convergence holding \u2014 migrations byte-identical 283/283; divergence 134\u2192174 evidence-plane accumulation; atlas publishing round-11 findings directly to main in consecutive commits (evidence-plane, not product); zero product divergence"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T09:10:01Z",
+    "measuredAt": "2026-12-29T09:32:22Z",
     "openCount": 0,
     "register": [],
     "note": "zero open PRs \u2014 no rotting possible"
