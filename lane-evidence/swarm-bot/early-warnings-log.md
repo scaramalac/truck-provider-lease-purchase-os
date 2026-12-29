@@ -4546,3 +4546,8 @@
 ## 2026-12-29T11:31:04.774Z
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
 - INFO: `product-engineer` entered idle (was active), age 23m, last activity 2026-12-29T11:07:24.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-29T11:36:05.504Z
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work

@@ -1,20 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-29T11:31:04.774Z)
+# SWARM BOT early warnings — current (2026-12-29T11:36:05.504Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **22**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **21**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 1h 40m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
-| warning | compliance | idle | 1h 33m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
-| critical | cto | dead | 9h 27m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
-| warning | data-analyst | idle | 29m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-29T11:01:21.000Z |
+| warning | anomaly-watcher | idle | 1h 45m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T09:50:07.000Z |
+| warning | compliance | idle | 1h 38m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T09:57:26.000Z |
+| critical | cto | dead | 9h 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| warning | pat | idle | 29m | foremost-balance | V5 conformance review | 2026-12-29T11:01:21.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 23m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T11:07:24.000Z |
-| info | qa-engineer | idle | 1h 9m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T10:21:28.000Z |
-| warning | space | idle | 39m | vanilla-router | — | 2026-12-29T10:51:48.000Z |
+| info | qa-engineer | idle | 1h 14m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-29T10:21:28.000Z |
+| warning | space | idle | 44m | vanilla-router | — | 2026-12-29T10:51:48.000Z |
 
 ## Freeze-window warnings
 - **critical** 645982d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
@@ -38,4 +35,3 @@ Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **22**.
 - **critical** 10c7fde landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** acffb3a landed on a frozen product surface after HARD FREEZE with no exemption channel: 0286 ceremony predicate composition (angel negative-axis atom adjudicated): restore 0261 positive enumeration fail-closed-on-future-roles AND keep 0285 organization scope binding — the two strengthen independent axes; future-default now fail-closed on both; OTP/independence/atomicity byte-identical; applied clean against scratch chain, composed predicate byte-verified in live function. Diagnostic honesty: amendment-4 unreachable-since-0255 claim was byte-incomplete (0261 had already repaired the literal predicate); validate e2e mechanism more consistent with fixture-plane tripwire interaction
 - **critical** 60df8f5 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into devin/phase11-ancillary-election-consent
-- **critical** a6d4201 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
