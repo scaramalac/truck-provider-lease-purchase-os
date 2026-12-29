@@ -1,19 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-29T09:01:05.866Z)
+# SWARM BOT early warnings — current (2026-12-29T09:06:05.404Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **29**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **28**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | alva | dead | 14h 47m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
-| critical | anomaly-watcher | dead | 15h | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
-| critical | compliance | dead | 14h 44m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
-| critical | cto | dead | 6h 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
+| critical | alva | dead | 14h 52m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-28T18:13:54.000Z |
+| critical | anomaly-watcher | dead | 15h 5m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-28T18:01:00.000Z |
+| critical | compliance | dead | 14h 49m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-28T18:16:54.000Z |
+| critical | cto | dead | 7h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T02:03:34.000Z |
 | critical | noe | dead | 11d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| critical | product-engineer | dead | 5h 2m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
-| critical | qa-engineer | dead | 15h 4m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
-| critical | space | dead | 15h 7m | vanilla-router | — | 2026-12-28T17:54:01.000Z |
+| critical | product-engineer | dead | 5h 7m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-29T03:58:50.000Z |
+| critical | qa-engineer | dead | 15h 9m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-28T17:57:02.000Z |
 
 ## Freeze-window warnings
 - **critical** 060aefb landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-1/H-2/H-4: git-tree-derived scan inputs + input census + residue positive control (mutation-verified)
@@ -44,4 +43,3 @@ Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **29**.
 - **critical** a019013 landed on a frozen product surface after HARD FREEZE with no exemption channel: transport-primary: repair enforcement_flashes migration chain blocking incompleteness + escalation
 - **critical** 4e6225f landed on a frozen product surface after HARD FREEZE with no exemption channel: LP16 refinement: correction idempotency-conflict throws converted to keyed refusal redirects — rollback-then-redirect propagates through withDbContext rethrow; absorb-disclosure already correct at primitive (duplicate returns existing object id); three banner keys added
 - **critical** db53027 landed on a frozen product surface after HARD FREEZE with no exemption channel: D1 adjudication: flash-insert failure degrades to keyed fault-independent literal, never bare redirect — silence is not success; enforcement-notice-unavailable key rendered on all six flash-consuming surfaces; key asserts nothing about success/state so fabrication launders nothing
-- **critical** 1d9ee2d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
