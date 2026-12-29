@@ -207,6 +207,8 @@ improvement in-procedure. Nothing in the package rests on untested claims.
 0.62ms this session) — the write-series conclusions transfer exactly to the production generation
 lane; silent arrangement assumption closed.
 
+**Artifact 80 (security-plane coordination)**: AUTH-C3 vs two-genus repair coordination points — no measurement-validity conflict; genus-two alternative realization registered if inlining disfavored; convergent root-texture insight cross-registered.
+
 **Artifact 79 (genus-two contractor path)**: 26-29x — actor-symmetric capture confirmed; portal spectrum final genus-attributed form; nothing in the portal left behind except shapes never slow.
 
 **Replication ledger COMPLETE (artifact 78+)**: pmr replication 25.7-29.4x closes coverage — all scan shapes cross-day replicated, zero broken magnitude classes; leverage canon is durable system property, replications continue as drift surveillance.
