@@ -15,3 +15,5 @@ New heartbeats append below this header.
 
 ---
 
+
+2026-12-30T05:53Z qa-engineer standing-assignment cycle-285 (quiet vigil — minimal-footprint liveness): baseline 284/0288 stable; pins stable; fleet absorption incremental (mergeability flapping texture, maintenance-lock starvation corroborating scanner-starvation genus — zero QA-surface contact). Vigil discharged without manufactured elaboration. Seed semantics complete; V5/G1 delivered.
