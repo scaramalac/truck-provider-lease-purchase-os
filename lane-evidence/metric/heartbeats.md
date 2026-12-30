@@ -692,3 +692,4 @@
 - 2026-12-30T00:57:31Z `9bd99fae2` — first open PR #204 in age register (watch-400 milestone); DELETE-dimension flow census zero-flow verdict extends
 - 2026-12-30T01:17:53Z `8816eba77` — PR-observability defect repaired: refs/pull ancestry measurement + pr-shepherd cross-check now compiled (PR era live, #204 first open)
 - 2026-12-30T01:31:21Z `d8eb60091` — RD-1 rounding-doctrine divergence: verification reference sign-blind vs engine sign-aware; verifier-requires-verification genus live
+- 2026-12-30T01:38:43Z `02b25d036` — RD-1 compound defect (conversion species beyond sign-blindness); PR205 RN repair in flight; cert 157h
