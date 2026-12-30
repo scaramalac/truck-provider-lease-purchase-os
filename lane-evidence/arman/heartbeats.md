@@ -60,3 +60,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: round-11 signing-blockage anatomy byte-exact + fail-closed-correct composition registered
 - All four atoms exact (session call site, matrix error key + keyed copy, countersignature ownership, 300/600/900 window gradient). One citation-path precision registration (wrong file, right line). Beyond anatomy: blockage is authoring-gap species not enforcement-gap — enforcement byte present and firing, input plane missing; matrix repair unblocks four planes without enforcement weakening. Evidence: arman-round11-signing-blockage-corroboration-2026-12-30.md.
+
+## 2026-12-30 — BYTE REFINEMENT: visibility erratum direction-correct magnitude-overstated + self-absorption
+- Application events DO render generically on the contractor statement (sign-split, no type filter — narrated recovery copy reaches contractors). Genuine gaps exactly two: negative_balance_id dropped at the portal select list (lineage one column short); zero aggregate open-balances surface (position invisible — maximum-surprise texture survives in aggregate dimension). Compliance's repair shape correct but byte-scoped smaller. Self-absorption: my PR209 review's visibility registration was correct-but-unverified — the luck species. Evidence: arman-visibility-erratum-refinement-2026-12-30.md.
