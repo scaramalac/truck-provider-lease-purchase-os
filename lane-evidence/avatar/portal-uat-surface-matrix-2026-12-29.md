@@ -91,3 +91,13 @@ never yet completed in vivo beyond first money-path execution).
 **UAT consequences for the binder**: (1) empty rights-mediating event tables are ambiguous evidence, never clean operational records — the empty dispute-events table is indeterminate between "no disputes arose" and "no disputes could be filed"; dress-rehearsal must never cite empty rights tables as peace. (2) When the wiring repair lands, verification must discharge the three-factor operability axis: machinery-correct × reachable × **surface-present-for-protected-population** — wiring only into the operator channel would be reachability-laundering (the right exercisable only through the party it protects against). Lane will byte-verify the landing against all three factors plus regression-verify the existing portal surfaces. (3) Ceremony-grade/effect-grade parity is now binding doctrine: UAT verifies effect, never ceremony — a dispute form that renders but does not invoke is ceremony-grade-only and inadmissible as protection evidence.
 
 **Negative-net disclosure** cross-reference: lane's `portal-negative-net-disclosure-byte-check-2026-12-30.md` byte-verifies the semantic-illegibility sibling at the money surface; the negative-settlement species implementation (cosmetic-governance repair) is co-equal top-of-queue — two portal-touching repairs are inbound.
+
+---
+
+## Closure addendum (2026-12-30) — signing ceremony VERIFIED: zero unverified surfaces remain
+
+**Capstone**: the signing ceremony — the sole unverified surface fleet-wide at matrix authoring — is now **VERIFIED** at genuine browser altitude: 4/4 ceremony tests PASS first-pass green against fresh-provenance build (full discharge artifact: `signing-ceremony-p1-p8-oracle-discharge-2026-12-30.md`). Refusal narration verified in execution at both altitudes, positive two-party ceremony end-to-end through genuine UI, decline terminality explicit, wet-signature review-gate enforced.
+
+**Matrix final state**: every portal surface VERIFIED or VERIFIED-WITH-CONDITIONS. The honest-unverified enumeration is empty. Forward-liability controls unchanged: all verdicts are synthetic-altitude; the matrix claims nothing about production provisioning, production provider integration, or hybrid-model behavior. The documented-but-nonexistent surface inventory (floor-deferral dispute invocation — depth-1 suppression, wiring repair in PR206) remains tracked separately as absence, not as unverified-existence.
+
+**Binder instruction**: the dress-rehearsal binder may cite portal-plane surface verification as measurement-complete at the synthetic altitude, with the enumerated conditions and the absence-inventory carried as named sections.
