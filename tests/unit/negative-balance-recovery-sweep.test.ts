@@ -141,3 +141,99 @@ describe('negative-balance recovery sweep', () => {
     expect(recoveryLines[0]!.amountCents).toBe(-999);
   });
 });
+
+// CG-3 multi-week chain vectors (gino cg3-multiweek-chain-vectors-2026-12-30) — termination
+// arithmetic pre-discharged at the engine plane. The chain simulation iterates the genuine
+// engine week-over-week carrying the derived outstanding forward, exactly the composition
+// the DB plane executes through settlement posting. All arithmetic integer-exact — any
+// one-cent deviation is defect, no tolerance band exists.
+describe('CG-3 multi-week chain termination vectors', () => {
+  function simulateWeek(balanceOutstanding: number, deferralOutstanding = 0, revenueProducing = true) {
+    const result = calculateSettlement({
+      ...baseInput,
+      revenueProducingWorkAcceptedCompleted: revenueProducing,
+      priorNegativeBalances: balanceOutstanding > 0 ? [{ balanceId: 'aaaaaaaa-0000-4000-8000-000000000001', amountOutstandingCents: balanceOutstanding, negativeHandling: 'deduct_future_settlement' }] : [],
+      priorFloorDeferrals: deferralOutstanding > 0 ? [{ deferralId: 'bbbbbbbb-0000-4000-8000-000000000001', amountOutstandingCents: deferralOutstanding }] : []
+    }, `chain-week-${balanceOutstanding}-${deferralOutstanding}`);
+    const recovery = result.lines.filter((line) => line.lineType === 'negative_balance_recovery').reduce((sum, line) => sum + -line.amountCents, 0);
+    const recoupment = result.lines.filter((line) => line.lineType === 'protected_floor_recoupment').reduce((sum, line) => sum + -line.amountCents, 0);
+    return { recovery, recoupment };
+  }
+
+  it('V-CHAIN-1 — balance 50000 terminates cleanly in exactly 3 weeks with zero residue', () => {
+    let outstanding = 50_000;
+    const recovered: number[] = [];
+    for (let week = 0; week < 3; week++) {
+      const { recovery } = simulateWeek(outstanding);
+      recovered.push(recovery);
+      outstanding -= recovery;
+    }
+    expect(recovered).toEqual([16_750, 16_750, 16_500]);
+    expect(outstanding).toBe(0);
+    expect(recovered.reduce((sum, row) => sum + row, 0)).toBe(50_000);
+  });
+
+  it('V-CHAIN-2 — one-cent residue boundary: balance 16751 strands nothing across the week boundary', () => {
+    let outstanding = 16_751;
+    const week1 = simulateWeek(outstanding);
+    expect(week1.recovery).toBe(16_750);
+    outstanding -= week1.recovery;
+    expect(outstanding).toBe(1);
+    const week2 = simulateWeek(outstanding);
+    expect(week2.recovery).toBe(1);
+    outstanding -= week2.recovery;
+    expect(outstanding).toBe(0);
+  });
+
+  it('V-CHAIN-3 — shared cap composition: balance 50000 + deferral 8000 terminates week 4; combined recovery never exceeds 16750 in any week', () => {
+    let balance = 50_000;
+    let deferral = 8_000;
+    const weekly: Array<{ recovery: number; recoupment: number }> = [];
+    for (let week = 0; week < 4; week++) {
+      const result = simulateWeek(balance, deferral);
+      weekly.push(result);
+      expect(result.recovery + result.recoupment).toBeLessThanOrEqual(16_750);
+      balance -= result.recovery;
+      deferral -= result.recoupment;
+    }
+    expect(weekly[0]).toEqual({ recovery: 8_750, recoupment: 8_000 });
+    expect(weekly[1]).toEqual({ recovery: 16_750, recoupment: 0 });
+    expect(weekly[2]).toEqual({ recovery: 16_750, recoupment: 0 });
+    expect(weekly[3]).toEqual({ recovery: 7_750, recoupment: 0 });
+    expect(balance).toBe(0);
+    expect(deferral).toBe(0);
+  });
+
+  it('V-CHAIN-4 — stall-and-resume honesty: zero-capacity week recovers exactly zero and the chain terminates one week later', () => {
+    let outstanding = 30_000;
+    const stalled = simulateWeek(outstanding, 0, false);
+    expect(stalled.recovery).toBe(0);
+    outstanding -= stalled.recovery;
+    expect(outstanding).toBe(30_000);
+    const week2 = simulateWeek(outstanding);
+    expect(week2.recovery).toBe(16_750);
+    outstanding -= week2.recovery;
+    const week3 = simulateWeek(outstanding);
+    expect(week3.recovery).toBe(13_250);
+    outstanding -= week3.recovery;
+    expect(outstanding).toBe(0);
+  });
+
+  it('V-CHAIN-5 — species uniformity: identical chains under each species produce identical recovery amounts week-over-week', () => {
+    for (const species of ['deduct_future_settlement', 'carrier_receivable'] as const) {
+      let outstanding = 50_000;
+      const recovered: number[] = [];
+      while (outstanding > 0 && recovered.length < 10) {
+        const result = calculateSettlement({
+          ...baseInput,
+          priorNegativeBalances: [{ balanceId: 'aaaaaaaa-0000-4000-8000-000000000001', amountOutstandingCents: outstanding, negativeHandling: species }]
+        }, `species-chain-${species}-${outstanding}`);
+        const recovery = result.lines.filter((line) => line.lineType === 'negative_balance_recovery').reduce((sum, line) => sum + -line.amountCents, 0);
+        recovered.push(recovery);
+        outstanding -= recovery;
+      }
+      expect(recovered).toEqual([16_750, 16_750, 16_500]);
+      expect(outstanding).toBe(0);
+    }
+  });
+});

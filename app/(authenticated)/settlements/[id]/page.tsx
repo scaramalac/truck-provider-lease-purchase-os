@@ -29,8 +29,33 @@ export default async function SettlementStatementPage({ params }: { params: Prom
         order by event_row.created_at,event_row.id`,
       [context.organizationId, id]
     );
-    return { statement: statement.rows[0], lines: lines.rows, freight: freight.rows, reconciliation: reconciliation.rows, originatedFloorDeferrals: originatedFloorDeferrals.rows, floorRecoupments: floorRecoupments.rows };
+    const originatedNegativeBalances = await db.query(
+      `select b.id negative_balance_id,b.negative_handling,b.original_amount_cents::text,
+              coalesce((select sum(-sl.amount_cents) from settlement_lines sl join settlement_statements rs on rs.id=sl.settlement_statement_id and rs.organization_id=sl.organization_id where sl.organization_id=b.organization_id and sl.negative_balance_id=b.id and sl.line_type='negative_balance_recovery' and rs.status='posted'),0)::text recovered_cents,
+              coalesce((select sum(w.amount_cents) from settlement_negative_balance_write_offs w where w.organization_id=b.organization_id and w.negative_balance_id=b.id and w.status='completed'),0)::text written_off_cents,
+              settlement_negative_balance_outstanding(b.organization_id,b.id)::text amount_outstanding_cents,
+              case
+                when exists(select 1 from settlement_negative_balance_write_offs w where w.organization_id=b.organization_id and w.negative_balance_id=b.id and w.status='completed') then 'closed — documented write-off'
+                when exists(select 1 from settlement_negative_balance_write_offs w where w.organization_id=b.organization_id and w.negative_balance_id=b.id and w.status='prepared') then 'closure prepared — awaiting completion by a second principal'
+                when settlement_negative_balance_outstanding(b.organization_id,b.id) <= 0 then 'closed — fully recovered'
+                else 'open — recovering through future settlements'
+              end chain_state
+         from settlement_negative_balances b
+        where b.organization_id=$1 and b.origin_settlement_statement_id=$2
+        order by b.created_at,b.id`,
+      [context.organizationId, id]
+    );
+    const negativeBalanceRecoveries = await db.query(
+      `select sl.id,sl.negative_balance_id,-sl.amount_cents::text recovered_amount_cents,b.negative_handling,origin_ss.period_end::text origin_period_end
+         from settlement_lines sl
+         join settlement_negative_balances b on b.organization_id=sl.organization_id and b.id=sl.negative_balance_id
+         join settlement_statements origin_ss on origin_ss.organization_id=b.organization_id and origin_ss.id=b.origin_settlement_statement_id
+        where sl.organization_id=$1 and sl.settlement_statement_id=$2 and sl.line_type='negative_balance_recovery'
+        order by sl.created_at,sl.id`,
+      [context.organizationId, id]
+    );
+    return { statement: statement.rows[0], lines: lines.rows, freight: freight.rows, reconciliation: reconciliation.rows, originatedFloorDeferrals: originatedFloorDeferrals.rows, floorRecoupments: floorRecoupments.rows, originatedNegativeBalances: originatedNegativeBalances.rows, negativeBalanceRecoveries: negativeBalanceRecoveries.rows };
   });
   if (!data) notFound();
-  return <SettlementStatementDocument statement={data.statement} lines={data.lines} freight={data.freight} reconciliation={data.reconciliation} originatedFloorDeferrals={data.originatedFloorDeferrals} floorRecoupments={data.floorRecoupments} />;
+  return <SettlementStatementDocument statement={data.statement} lines={data.lines} freight={data.freight} reconciliation={data.reconciliation} originatedFloorDeferrals={data.originatedFloorDeferrals} floorRecoupments={data.floorRecoupments} originatedNegativeBalances={data.originatedNegativeBalances} negativeBalanceRecoveries={data.negativeBalanceRecoveries} />;
 }
