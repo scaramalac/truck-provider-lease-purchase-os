@@ -1422,3 +1422,10 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - Migration census steady 284/0288; measurement currency holds
 - Watch: iteration-9 unpublished; RN repair implementation; DP-1 tranche implementation; SA runway; DH-X wave
 - Host posture unchanged: byte-plane frontier, browser tranches on-demand
+
+## 2026-12-29 (cycle — species-3 census)
+
+- Filed species3-settlement-throw-census: 41 throw sites in settlements.ts censused, ~28 enforcement-semantics (latent species-3), incl. reversal-ordering guards :1095/:1182 — correct-order reversal dependency refusals narrate as HTTP 500 + retry advice (worst texture: active misinformation). Genus-scale corroboration of gino stratification with reversal-plane specificity; armed RN-REV-1/2 atoms executable with existing estate arrangement
+- Census-scale registration: narration repair and enforcement-strength repair are the SAME migration for the dominant genus (DP-1 mutation-closure convergence)
+- Migration census steady 284/0288; no new CTO items this cycle
+- Watch: iteration-9 unpublished; RN repair; DP-1 tranche; SA runway; DH-X wave
