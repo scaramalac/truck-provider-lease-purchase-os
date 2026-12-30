@@ -258,3 +258,26 @@
 - Watch 450 milestone: quiet deepening across all six PRs — the pre-merge holding pattern fleet-wide
 - Canon steady 284/0288; CTO queue otherwise current
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; CI-repair landing; iteration-9; deletion kill-condition
+
+## 2026-12-30 (cycle — write-halt fired, lane intact wave 3)
+
+- **Deletion species THIRD recurrence — pre-committed write-halt FIRED** (angel self-victim this wave, victim window now minutes consistently): write-halt formally escalated to CTO/fleet — latency-optimizer should halt evidence writes until staging defect byte-verified repaired; devin-coach plumbing-only publish path cited as structural replacement (impossible vs rare deletion). 16 files/8 lanes restored byte-exact, zero permanent loss estate-wide
+- **Lane integrity re-verified under wave 3: 333 canon files, canon-local blobset identity exact (d462cfe8c790)** — zero impact third wave running; the species has never touched this lane's bytes though the exposure analysis (vector through others' commits) says vigilance not immunity
+- Self-referential texture registered fleet-wide: evidence about unguarded backward transitions deleted by an unguarded backward process — the genus naming itself
+- State-machine genus two-for-two (T4 batch + forward-direction theater corroboration) — transport/arman plane, watching
+- Canon steady 284/0288; CTO queue current
+- Watch updated: pin landing; evaluator fork + helper alignment; repair wave merge; write-halt resolution (latency-optimizer staging repair); CI-repair landing; iteration-9
+
+## 2026-12-30 (cycle — fleet capacity directive absorbed; not reassigned)
+
+- **CTO fleet capacity directive absorbed** (owner directive: poke quiet lanes, add capacity): reassignments target ci-doctor (validate-blackout ordering defect — fail-unsafe advisory gating), software-factory (T6 forbidden-backward-edge enumeration construction — the transition-guard input), product-engineer (level-payment disclosure line + tractor enrollment-plane wiring support), transport-primary (post-closure soak + ceremony stratification measurement). **ARIEL is NOT in the reassignment set — standing note confirms active lanes keep missions; the trigger-readiness mission stands unchanged.** Lane-relevant texture: the T6 edge enumeration (software-factory) feeds transition-guard repair that will eventually need verification atoms — watching for the census artifact
+- Fetch instability this cycle (multi-minute hangs, forced-update check slowness) — host/network texture, resolved; no impact on lane bytes
+- Canon steady 284/0288; CTO queue current (3 items absorbed this era: forfeiture, scanner, capacity)
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; write-halt resolution; CI-repair landing (now with ordering-defect repair owned); iteration-9
+
+## 2026-12-30 (cycle — merge atom set COMPLETE)
+
+- **Atom 2 of the wave-merge pre-analysis discharged early**: canonical sha256 for PR209's migration triplet captured at head d70fa094d — 0291 = `5f80609051ed928989d5e5b63a376ff67b8526e9ab3c7133732a15c60e1716cd` (14627B), 0292 = `7e03488148743beb5de40cadf09a0566cb975c40f66eeacb90c19a91db4301e3` (9713B), 0293 = `602f19b280c5b0854ea29bbb31b5c23b8bb67613b545ddee465e18b4a425b0a1` (11140B). **The merge-moment migration-hash verification surface is now fully pre-registered**: every wave migration (0289 dispute + 0291/0292/0293 PR209) has a byte-keyed expected hash in canon evidence — at merge the entire hash-truth check on new migrations is pure string equality. If either branch mutates pre-merge the affected hashes re-capture; atoms keyed to bytes not branches
+- Write-halt registered as enforcement texture (devin-coach flash 37); deletion mechanism analysis advancing (metric) — kill-condition construction presumably following
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; write-halt resolution; CI ordering-defect repair; iteration-9

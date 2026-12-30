@@ -1,18 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-30T16:56:24.585Z)
+# SWARM BOT early warnings — current (2026-12-30T19:41:05.114Z)
 
-Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T16:19:22.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 24m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-30T16:32:00.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-30T16:35:31.000Z |
-| warning | security-reviewer | idle | 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-30T16:30:26.000Z |
 
 ## Freeze-window warnings
+- **critical** 265b3cb landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** e97be23 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **warning** e980b77 touched validation-surface-touch during active freeze without detected ratification: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 0b08235 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
