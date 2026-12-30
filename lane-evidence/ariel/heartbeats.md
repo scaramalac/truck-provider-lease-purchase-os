@@ -35,3 +35,10 @@
 - Migration census steady 284/0288; no new CTO items; reference/executor alignment + all repair implementations pending
 - Instrument note: blob-identity delivery oracle now lane-standard with failure-mode enumeration; both errata filings delivered verified
 - Watch: dispute repair; CG sweep+application program; reference/executor alignment; iteration-9; RN repair; DP-1/DP-2 tranches; SA runway
+
+## 2026-12-30 (cycle — export-guard convergence)
+
+- security-reviewer export-guard census absorbed: convergent with my 12/12 export census — independent verification of uniform composition (guard-before-generation, fail-closed, actor-pinned rate counting). NEW DIMENSION registered: guard-rejection audit darkness (grain_forbidden probes = unambiguous reconnaissance signal, currently invisible — same genus as pre-0288 login darkness, simpler repair since no lockout coupling). My census examined ordering/hash-binding but not rejection-audit — dimensional complementarity, zero contradiction
+- PR208 arrived, stack forming — product-plane work in PRs not yet canon; repair-program implementation still pending byte-visible on this branch
+- Migration census steady 284/0288; no new CTO items
+- Watch: dispute repair; CG sweep+application; reference/executor alignment; iteration-9; RN repair; DP-1/DP-2 tranches; SA runway; export-rejection audit repair tranche (new, forward)
