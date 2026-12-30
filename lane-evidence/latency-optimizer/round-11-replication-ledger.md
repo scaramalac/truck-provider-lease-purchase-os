@@ -25,6 +25,7 @@
 | 2026-12-29 | settlement_lines scan (in-session re-validation) | 69x / 40x server-side | magnitude class confirmed; below-envelope excursion is small-denominator noise — see R11-L200 | estate 10.6k rows — smallest scan shape, noise-dominated lower edge |
 | 2026-12-29 | contractor aggregation count+sum (first aggregation replication) | 41x / 37x server-side | **TENSION vs 156-177x original** — cost-species divergence mechanism identified, see R11-L201 | hoisted shape is heap seqscan (sum needs columns), memory-bound; baseline probe-chain CPU-bound; species scale differently with host contention |
 | 2026-12-29 | genus-two statements scan (in-session re-validation) | 27.6x / 26.3x / 26.6x server-side, n=3 | **17.6-30.2x holds — tightest replication in ledger** | three pairs within 5% spread; small-estate noise caveat (R11-L200) not triggered within-burst |
+| 2026-12-29 | journal_lines scan (in-session re-validation) | 23.6x / 20.8x server-side | magnitude class confirmed; pair2 touches soft lower edge per R11-L200 (small estate) | zero broken classes stands |
 
 ## Findings
 
