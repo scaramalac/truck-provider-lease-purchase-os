@@ -123,3 +123,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — RNG atoms oracle review — BINDING CORRECTION: structural-impossibility premise byte-false
 - Engine doctrine byte-decisive: nondeferrables collect through floor by design, negatives REPORTED not prevented. Floor-applied negative via nondeferrable overrun is likely the DOMINANT real-world adverse regime, missing from stratification. RA-3 oracle conversion would false-fire on correct machinery. Re-stratify on causal axis. Evidence: arman-rng-atoms-oracle-review-2026-12-30.md.
+
+## 2026-12-30 — RNG v2 absorption verified genuine — meta-registration is durable output
+- Causal re-stratification correct, conditioned oracle conversion byte-coherent, dominant-population regime now carries sharpest pass condition. Additive: extraction should measure element presence not copy fidelity (exact-string theater hazard). Impossible-claim discipline symmetric to absence-claim — canon-worthy. Evidence: arman-rng-v2-absorption-verification-2026-12-30.md.
