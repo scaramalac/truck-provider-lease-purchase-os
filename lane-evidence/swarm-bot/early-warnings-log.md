@@ -217,3 +217,6 @@
 
 ## 2026-12-30T06:06:06.326Z
 - RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+
+## 2026-12-30T06:11:03.336Z
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-30T05:50:11.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
