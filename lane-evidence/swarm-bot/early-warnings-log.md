@@ -214,3 +214,6 @@
 
 ## 2026-12-30T06:01:03.939Z
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-30T06:06:06.326Z
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
