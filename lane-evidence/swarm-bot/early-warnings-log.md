@@ -166,3 +166,10 @@
 - WARNING: `ariel` entered idle (was active), age 24m, last activity 2026-12-30T02:37:05.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 29m, last activity 2026-12-30T02:31:58.000Z; assignment: unknown
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-30T03:06:04.735Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
