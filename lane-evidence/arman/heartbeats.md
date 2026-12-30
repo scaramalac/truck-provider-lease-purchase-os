@@ -102,3 +102,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: forfeiture deadlock byte-exact + genus deepening to draft-pin/post-validate TOCTOU
 - Ordering + validator dual-requirement + arithmetic all exact. Deepening: not just intra-transaction ordering — line frozen at draft, validation at post, across human time and concurrent actors; ANY intervening mutation same mismatch class. Repair input: snapshot-validation-with-forced-redraft is the only shape satisfying all three doctrinal constraints (document never silently mutates; intervening state becomes explicit re-draft not posting failure). Evidence: arman-forfeiture-deadlock-corroboration-2026-12-30.md.
+
+## 2026-12-30 — ADJUDICATION ABSORBED: forfeiture input genuine-adopted, resolution sharper than input — lesson registered
+- Staleness-refusal §3 = my TOCTOU input verbatim; but projected-totality minting eliminates common-case friction my framing accepted unnecessarily — deterministic enumeration beats forced re-draft. Lesson generalized: check determinism-before-the-fact before concluding friction necessary. New doctrine absorbed: fifth operability species (self-contradictory), throw-plane boundary. Standing claim registered: pre-merge adversarial review of projection enumeration edge textures at repair-landing. Evidence: arman-forfeiture-adjudication-absorption-2026-12-30.md.
