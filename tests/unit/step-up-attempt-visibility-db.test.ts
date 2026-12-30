@@ -22,17 +22,17 @@ async function fixture(): Promise<Fixture> {
   });
 }
 
-async function recordAttempt(fx: Fixture, input: { success: boolean; throttled: boolean; species: string | null; userId?: string }) {
+async function recordAttempt(fx: Fixture, input: { success: boolean; throttled: boolean; species: string | null; userId?: string; actionClass?: string }) {
   return withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: input.userId ?? fx.managementUserId }, async (db) => {
     await db.query(`select public.step_up_record_attempt_scoped($1,$2,$3,$4,$5,$6)`, [
-      fx.organizationId, input.userId ?? fx.managementUserId, 'financial_approval', input.success, input.throttled, input.species
+      fx.organizationId, input.userId ?? fx.managementUserId, input.actionClass ?? 'financial_approval', input.success, input.throttled, input.species
     ]);
   });
 }
 
-async function failureCount(fx: Fixture): Promise<number> {
+async function failureCount(fx: Fixture, actionClass: string = 'financial_approval'): Promise<number> {
   return withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.managementUserId }, async (db) => {
-    const counted = await db.query<{ c: number }>(`select public.step_up_recent_failure_count_scoped($1,$2,$3) as c`, [fx.organizationId, fx.managementUserId, 15]);
+    const counted = await db.query<{ c: number }>(`select public.step_up_recent_failure_count_scoped($1,$2,$3,$4) as c`, [fx.organizationId, fx.managementUserId, actionClass, 15]);
     return Number(counted.rows[0]!.c);
   });
 }
@@ -116,6 +116,26 @@ describe('step-up attempt visibility — SR-SU atoms (0293)', () => {
     expect(await failureCount(fx)).toBe(5);
     await recordAttempt(fx, { success: true, throttled: false, species: null });
     expect(await failureCount(fx)).toBe(0);
+  });
+
+  it('fairness-of-enforcement genuine: grinding one action class never burns another class budget (0294)', async () => {
+    const fx = await fixture();
+    // sustained grinding pressure against financial_approval to exactly the throttle bound
+    for (let index = 0; index < 5; index += 1) {
+      await recordAttempt(fx, { success: false, throttled: false, species: 'invalid_code', actionClass: 'financial_approval' });
+    }
+    expect(await failureCount(fx, 'financial_approval')).toBe(5);
+    // the attack target's budget is exhausted — but unrelated senior acts are untouched:
+    // enforcement is attributable to the attack's actual target, never redistributed
+    // onto innocent ceremonies (arman refinement, compliance fairness endorsement).
+    expect(await failureCount(fx, 'legal_execution')).toBe(0);
+    expect(await failureCount(fx, 'administrative_configuration')).toBe(0);
+    // success in one class resets exactly that class's series and no other
+    await recordAttempt(fx, { success: false, throttled: false, species: 'invalid_code', actionClass: 'legal_execution' });
+    expect(await failureCount(fx, 'legal_execution')).toBe(1);
+    await recordAttempt(fx, { success: true, throttled: false, species: null, actionClass: 'legal_execution' });
+    expect(await failureCount(fx, 'legal_execution')).toBe(0);
+    expect(await failureCount(fx, 'financial_approval')).toBe(5);
   });
 
   it('governance genuine: actor pinning refuses impersonation and foreign-lane execution', async () => {

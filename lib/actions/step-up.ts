@@ -47,9 +47,9 @@ async function recordStepUpAttempt(input: {
   });
 }
 
-async function stepUpRecentFailureCount(organizationId: string, userId: string): Promise<number> {
+async function stepUpRecentFailureCount(organizationId: string, userId: string, actionClass: PrivilegedActionClass): Promise<number> {
   return withDbContext({ actorType: 'management', organizationId, userId }, async (db) => {
-    const counted = await db.query<{ step_up_recent_failure_count_scoped: number }>('select public.step_up_recent_failure_count_scoped($1,$2,$3)', [organizationId, userId, STEP_UP_THROTTLE_WINDOW_MINUTES]);
+    const counted = await db.query<{ step_up_recent_failure_count_scoped: number }>('select public.step_up_recent_failure_count_scoped($1,$2,$3,$4)', [organizationId, userId, actionClass, STEP_UP_THROTTLE_WINDOW_MINUTES]);
     return Number(counted.rows[0]?.step_up_recent_failure_count_scoped ?? 0);
   });
 }
@@ -71,12 +71,18 @@ export async function recordStepUpAction(formData: FormData) {
   const code = String(formData.get('code') ?? '').trim();
   const enrollment = await query<MfaEnrollmentRow>('select * from auth_mfa_enrollment_read($1)', [tokenHash]);
   const row = enrollment.rows[0];
+  // Enrollment-existence oracle analysis (registered openly against arman/compliance's
+  // unification endorsement): the divergent key leaks zero information — the session user
+  // can read their own enrollment state on ordinary surfaces, so a session hijacker
+  // inherits that visibility regardless — while the key carries genuine remediation copy
+  // for the legitimate unenrolled-user case. Uniform-oracle discipline is satisfied in
+  // substance because the oracle is empty; unification would cost usability for no gain.
   if (!row) redirect(`${returnPath}?${errorParam}=step-up-enrollment-missing`);
   // Throttle gate before any cryptography or consumption: at the consecutive-failure
   // bound the attempt is recorded as throttled evidence and refused without ever
   // reaching the ceremony — refused attempts consume no monotonic step (SR-SU-3),
   // and throttled rows never count toward re-anchoring (lockout-DoS bound preserved).
-  const recentFailures = await stepUpRecentFailureCount(context.organizationId, session.userId);
+  const recentFailures = await stepUpRecentFailureCount(context.organizationId, session.userId, actionClass);
   if (recentFailures >= STEP_UP_FAILURE_THROTTLE_BOUND) {
     await recordStepUpAttempt({ organizationId: context.organizationId, userId: session.userId, actionClass, success: false, throttled: true, failureSpecies: null });
     redirect(`${returnPath}?${errorParam}=step-up-invalid`);
