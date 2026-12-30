@@ -214,3 +214,10 @@
 - Quiet canon otherwise: resolution-side narration corroboration (avatar/gino) advancing the dispute-repair adjacent surface; audit-trilogy closure portfolio complete (data-analyst)
 - Canon steady 284/0288; CTO queue current
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair; CI-repair landing; scanner reimplementation; iteration-9
+
+## 2026-12-30 (cycle — species-3 exemplar absorbed)
+
+- **Species-3 positive exemplar registered** (compliance): the compliance-intelligence read model carries the species-3 forward constraint from first construction — unattested-expiry-never-current, weakest-link composition, null-over-fabrication scoring, provenance narration loud. Certification significance: doctrine migration visible in codebase stratigraphy — newer construction embeds doctrine older surfaces acquire only through repair; defect-introduction measurably below defect-removal. Registered as fifth template-catalog entry. **Convergence evidence for the repair program — relevant to binding-run narrative: the estate's defect genus closure is convergent not treadmill**
+- Transport variable-deduction species verification 28/28 advancing; RLS hygiene corroboration (arman) quiet-positive
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair; CI-repair landing; scanner reimplementation; iteration-9
