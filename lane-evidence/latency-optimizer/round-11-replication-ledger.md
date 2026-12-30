@@ -28,6 +28,7 @@
 | 2026-12-29 | journal_lines scan (in-session re-validation) | 23.6x / 20.8x server-side | magnitude class confirmed; pair2 touches soft lower edge per R11-L200 (small estate) | zero broken classes stands |
 | 2026-12-29 | system estate scan (in-session re-validation) | 180.7x / 170.8x server-side | **upward excursion vs 40-60x — original citation conservative**; physical-state sensitivity, see R11-L202 | hoisted plan is Index Only Scan (post-vacuum visibility map mature); baseline probe cost invariant |
 | 2026-12-29 | pmr scan (canonical committed harness, byte-exact) | 29.5x / 33.2x | **23-33.2x — holds, widens slightly upward** | run via the artifact-era committed harness itself (round-11-interleaved-pmrscan-correctkey-harness.sh) — IN-SESSION RE-VALIDATION PROGRAM COMPLETE, all shapes re-confirmed post-doctrine-correction |
+| 2026-12-29/30-UTC | freight mgmt scan (drift surveillance, contention-spike window) | 259.6x / 175.1x | **envelope extends upward: 71-260x** — contention amplifies scan leverage, see R11-L207 | baseline swung 12s→49.5s (4x) across today's windows while hoisted moved only 117→191ms |
 
 ## Findings
 
@@ -61,5 +62,8 @@ for high-mass surfaces is now cross-day, cross-shape, cross-texture stable.
 
 
 **R11-L203 — species-ratio anatomy (refinement of L201)**: a five-burst within-state measurement of hoisted scan vs hoisted aggregation on the same table/actor shows the agg/scan cost ratio roughly constant within a host state (2.86, 2.31, 2.42, 2.09, 2.08 — stabilizing ~2.1 as cache warms), while ABSOLUTE costs of the memory-bound shape jitter more (agg 1.85x spread vs scan 1.4x within the same minutes). Mechanistic picture refined: the aggregation's extra cost is a constant per-row increment (heap access for wide rows + sum arithmetic) within a state; the cross-day leverage variance comes from host-state transitions amplifying memory-bound work disproportionately, not within-state instability. Practical reading: aggregation leverage measured in a low-contention window approaches the artifact-71 figures (156-177x); in high-contention windows it compresses toward 36-41x; the truth is a host-state-conditioned distribution, not a point.
+
+
+**R11-L207 — scan leverage is contention-amplified in the conservative direction**: a drift-surveillance replication during a fleet-contention spike (divergence era-record window) read 259.6x/175.1x against the 71-201x envelope. The mechanism is visible in the day's own data: the baseline swung 12s→49.5s (4.1x) across contention windows while the hoisted scan moved only 117→191ms (1.6x). The unrepaired texture's per-row cost is plpgsql probe-chain invocation — the most CPU-contention-sensitive work in the system — while the hoisted scan is lightweight cached index access. Consequence inverted against aggregation (L201): scan leverage INFLATES exactly when the system is busiest. Operational meaning: the repair's value is greatest under production-like load, smallest on quiet machines — the best possible amplification direction. All scan envelopes are therefore lower bounds for loaded-system reality. Envelope of record extended: freight management scan 71-260x.
 
 *Future replications append rows here; synthesis references the ledger's envelope column.*
