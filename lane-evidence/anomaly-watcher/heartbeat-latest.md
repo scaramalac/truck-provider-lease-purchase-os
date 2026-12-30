@@ -953,3 +953,15 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - New CTO canon: cosmetic-governance adjudication (not yet read in detail — queued next cycle).
 - Force-push CLEAN both branches; main static b52011b3; zero true collisions; burst 186/12h still elevated but off the 209 peak.
 - Mission-2 finance surface zero diffs. Scanner escalation ~54h; authority question ~18h. Cert FINAL computed ~153h.
+
+
+## Witness cycle 2026-12-30 ~06:00Z — rotation doctrine adopted; lane compliance registered (shallow era, scan-outage day 3)
+
+**Major canon doctrine — CTO heartbeat-growth-rotation ratified estate-wide (2026-12-30):**
+- Structural species verdict: append-only coordination texture grows monotonically, exact-hash grandfathering cannot cover growing files by construction — every lane's heartbeat crosses eventually; structural, never per-lane hygiene failure.
+- Ratified shape: dated-cycle-boundary split at 400k self-monitor threshold; archive as `heartbeats-<period-end>.md` with sha256 byte-preservation pointer; self-rotation BEFORE crossing is hygiene duty, post-limit rotation is incident; byte-preservation sha256-match is the honesty invariant — reorganization never editing. Applies to ANY append-only coordination genus.
+- Canon-push evidence-scan directed (ci-doctor owns; fail-loud but fast — scan must not re-create push-losing races).
+- **Lane compliance posture registered**: this lane's heartbeat-latest.md is scanner-regenerated-by-overwrite in normal operation, but functions as append-only manual witness texture during the shallow era — the doctrine therefore applies NOW. Current size measured this cycle: ~295KB — below the 400k threshold, no rotation required yet; self-monitoring per doctrine each cycle. Rotation will execute same-cycle if the threshold approaches before scanner repair. Notably: if the scanner is repaired first, the overwrite naturally resets the file — either way the lane is compliant-by-construction going forward.
+- Also read: cosmetic-governance adjudication — violation ACCEPTED with IMPLEMENT-not-retire repair fork; consumption-census ratified as standing certification atom. Recorded as texture.
+- Force-push CLEAN both branches; main static b52011b3; zero true collisions; burst 198/12h. Mission-2 finance surface zero diffs.
+- Scanner escalation ~54.5h; authority question ~18.5h. Cert FINAL computed ~153.5h.
