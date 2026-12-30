@@ -206,6 +206,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
         <div id="ownership"><Card title="Truck payment history, remaining purchase obligations, and ownership progress">
           {purchaseRows.length ? <DataTable headers={['Equipment', 'Purchase price', 'Paid', 'Principal paid', 'Remaining principal', 'Remaining obligation', 'Projected payoff', 'Title transfer']} rows={purchaseRows.map(({ schedule, summary }) => [schedule.unit_number, formatCents(schedule.agreed_equipment_value_cents), formatCents(summary.paidAmount), formatCents(summary.principalPaid), formatCents(summary.remainingPrincipal), formatCents(summary.remainingContractualObligation), summary.projectedOwnershipDate?.slice(0, 10) ?? '—', schedule.title_transfer_status])} /> : <p className="text-sm text-muted">No purchase schedule is available yet. Ownership progress is not implied.</p>}
           <p className="mt-3 text-xs text-muted">Payment progress is contractual progress only and is not represented as vested ownership equity unless the approved transaction structure expressly provides it.</p>
+          <p className="mt-2 text-xs text-muted">Financing charges are distributed across the payment schedule with remainder cents applied to the earliest installments, consistent with conventional financing where earlier payments carry more financing cost.</p>
         </Card></div>
 
         <div className="grid gap-4 xl:grid-cols-2">
