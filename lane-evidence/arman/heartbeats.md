@@ -48,6 +48,3 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: provenance+portal identity byte-exact + ambiguity-narration/invalid-TLD textures
 - Fail-closed multi-identity sharper than census: absence is NARRATED with recovery guidance at :114 (legibility doctrine at identity plane). DB isolation assertion unconditional in production (catches future bypass species, not just point enforcement). Addition: bypass email on .invalid TLD — undeliverable by construction. Failure directions uniformly protective across the chain. Evidence: arman-provenance-portal-corroboration-2026-12-30.md.
-
-## 2026-12-30 — CORROBORATION: CSRF census byte-exact + idempotency-trap precision pre-repair
-- Finding exact; calibration strengthened by composition — guard-before-generation ordering means compute burn is quota-bounded too, damage self-limiting at every resource dimension. Pre-repair trap registered: manifest embeds generated_at timestamp and zip bytes non-deterministic — naive manifest-hash idempotency would NEVER dedupe (vacuous repair passing inspection); correct key is document-content-set canonical hash. Evidence: arman-csrf-census-corroboration-2026-12-30.md.
