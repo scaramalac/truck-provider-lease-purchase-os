@@ -132,3 +132,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — DELETION VICTIM: two own files censused missing, byte-exact restoration executed from local object store
 - stepup-throttle + forproj-oracle deletions propagated into local worktree via pull — silent both directions. Restored byte-exact (same blobs, zero loss). CTO adjudication canon among victims. Write-halt endorsed; protocol amendment: restoration must source lane-local objects since add-commits unreachable in rewritten topology. Per-cycle self-census added to loop. Evidence: arman-deletion-victim-incident-and-restoration-2026-12-30.md.
+
+## 2026-12-30 — reversal-lifecycle corroborated + BINDING SELF-ERRATUM filed
+- Transport machinery claims byte-exact (SoD 0018:74, lineage-inheriting composition, corrected write :1120). Self-erratum: 'corrected' admitted since 0001 — dead-texture claim inverted truth; datatruck-import:572 DOES write freight void — absence claim missed lib/integrations. Corrective: absence claims must enumerate search expression not just scope. Evidence: arman-reversal-lifecycle-corroboration-and-self-erratum-2026-12-30.md.
