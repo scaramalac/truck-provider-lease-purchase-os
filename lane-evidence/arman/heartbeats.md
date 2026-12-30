@@ -96,3 +96,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — ORIGIN-MOMENT closure byte-verified: era hazard THREADED — machinery-existence-keyed narration
 - Species-divergent narration exact; decisive atom: render branches on obligation-row EXISTENCE not election label — era rows get honest pre-dates-machinery copy, recovery narration impossible for unsweepable rows. My CG-7 hazard byte-avoided by construction. Lineage parity present. Era copy correctly conservative pending adjudication (neither promises nor excludes — the adjudication still owed). Arc residual inventory: era adjudication execution alone. Evidence: arman-origin-moment-closure-verification-2026-12-30.md.
+
+## 2026-12-30 — DISPUTE-WIRING convergence: head stability byte-verified (c1694fb1b unchanged — approval fresh), categorical audit separation confirmed additive
+- Zero drift since approval; compliance's verification convergent at every overlap with genuine additive depth (categorical initiation/resolution vocabulary separation byte-confirmed). Triple-grade coverage: most thoroughly verified repair in the program. Evidence: arman-dispute-wiring-convergence-note-2026-12-30.md.
