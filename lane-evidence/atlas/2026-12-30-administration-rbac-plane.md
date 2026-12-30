@@ -1,0 +1,16 @@
+# ATLAS census atom — administration RBAC plane: privileged-step-up ceremony gates role mutation (2026-12-30)
+
+Lane: ATLAS (healthy-minnow) · probes: `probe-admin.mjs`, `domcheck.mjs` · surface: `/administration` · actions: `assignUserRoleAction` / `revokeUserRoleAction` / `revokeUserSessionsAction` (admin-users.ts)
+
+## Byte-measured lattice — the session-contamination guard's write plane
+
+1. **No-ceremony negative PASS** — role assignment without privileged step-up refused with exact conversion `privileged-step-up-required`, zero drift. RBAC mutation is a privileged ceremony (`administrative_configuration` class), never a casual write — same ceremony doctrine as escrow money movement at a second independent plane.
+2. **REMEDIATION-IN-PLACE byte-proven** — the step-up ceremony form renders ON the refusing administration page itself (contrast with the escrow plane's remediation-gap finding: this surface carries the corrective affordance exactly where the refusal lands). Ceremony positive byte-confirmed via exact `step_up=recorded` conversion.
+3. **Assignment positive PASS** — `independent_auditor` assigned to chainreview user through the genuine rendered interface: row byte-written with `granted_by` machine-written from session, `granted_at` machine-written, scope_type `organization`. Mutation executed through `admin_assign_user_role` security-definer database function — the controlled-writer pattern whose ABSENCE killed the matrix plane is present and correct here; session token hash passed into function depth.
+4. **Revocation positive PASS** — full lifecycle with restoration: `revoked_at` machine-written on the same row; the role row persists as audit history (revocation is a state, never a deletion — append-only texture at the RBAC depth).
+5. **Contractor-exclusion lattice byte-proven at two depths** — per-user assign forms exclude `contractor` at render depth (byte-verified across all 21 per-user selects: none carries it); server independently throws on contractor assignment. Doctrine: portal access for contractors exists only through contractor-scoped invitation — the invitation surface legitimately carries the contractor option (the one aria-null select byte-identified as non-assign-form), which is correct separation not a leak.
+6. **Privilege-graduated assignment byte-read** — `users.assign_privileged` permission gates the privileged role set (owner/executive/controller/accounting/compliance/counsel/auditor/sysadmin); without it only operational roles are assignable. Privilege escalation is structurally bounded by the assigner's own authority.
+7. **Honest tri-state MFA rendering** — membership table renders `enabled` / `required-not-enabled` / absent as distinct visual states — never flattening an unenforced requirement into a false "enabled" or hiding it. Session-control surface renders active-session count and per-user revocation.
+
+## Census synthesis
+The administration plane is the second byte-proof of the privileged-ceremony doctrine (escrow money was first) and the first at the identity perimeter: the power to grant power is itself behind the ceremony. Write-path correctness (security-definer controlled writers) is present exactly where the signing plane lacked it — the estate knows the pattern; the defect inventory is wiring-completeness not knowledge.
