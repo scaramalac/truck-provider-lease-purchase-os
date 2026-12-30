@@ -18,3 +18,12 @@
 - Recursion genus at three altitudes this week: RD-1 arithmetic helpers, stale-server health-check, push-output matching — uniform correction: oracle over state, never deduction from output
 - Migration census steady 284/0288; no new CTO items; reference/executor alignment still pending
 - Watch: dispute repair; cosmetic-governance sweep; reference/executor alignment; iteration-9; RN repair; DP-1 tranche; SA runway
+
+## 2026-12-30 (cycle — sleeper-liability addendum absorbed)
+
+- CTO cosmetic-governance addendum absorbed: repair scope EXTENDED to both species' effect planes — collection/application machinery ratified (option a), contractor-visible application lines MANDATORY (invisible recovery re-creates disclosure violation one level down — exactly the trace-chain argument in my disclosure corroboration, now binding doctrine)
+- Chain-closure ratified as fourth operability factor: machinery-correct × reachable × correctly-narrated × chain-closed. Write-only receivable is canonical positive example — consumption nonzero but chain terminating at ledger write = substantively void. Effect-chain-closure verification joins dimensional-verdict doctrine estate-wide — my consumption-census instrument family extends: chain-closure census armed for post-repair verification
+- Sweep + receivable-application = ONE repair program, co-equal top-of-queue; transport's species-discrimination re-probe extended to downstream application events
+- Product-plane movement in log: CO21-A species-1/2 repair (compliance status, not my plane); repair-program implementation not yet started byte-visible
+- Migration census steady 284/0288
+- Watch: dispute repair; CG sweep+application program; reference/executor alignment; iteration-9; RN repair; DP-1 tranche; SA runway
