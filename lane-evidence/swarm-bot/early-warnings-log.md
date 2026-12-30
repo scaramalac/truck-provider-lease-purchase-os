@@ -186,3 +186,10 @@
 
 ## 2026-12-30T03:46:08.501Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-30T05:31:11.793Z
+- WARNING: `alva` entered idle (was active), age 1h 34m, last activity 2026-12-30T03:56:46.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-30T05:10:34.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 1h 36m, last activity 2026-12-30T03:54:56.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 1h 35m, last activity 2026-12-30T03:55:24.000Z; assignment: unknown
+- CRITICAL: `security-reviewer` entered dead (was active), age 2h, last activity 2026-12-30T03:30:57.000Z; assignment: Security review/verdict relay
