@@ -135,3 +135,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — reversal-lifecycle corroborated + BINDING SELF-ERRATUM filed
 - Transport machinery claims byte-exact (SoD 0018:74, lineage-inheriting composition, corrected write :1120). Self-erratum: 'corrected' admitted since 0001 — dead-texture claim inverted truth; datatruck-import:572 DOES write freight void — absence claim missed lib/integrations. Corrective: absence claims must enumerate search expression not just scope. Evidence: arman-reversal-lifecycle-corroboration-and-self-erratum-2026-12-30.md.
+
+## 2026-12-30 — deletion mechanism byte-analysis: recency invariant confirmed, MAX_PATH + tree-lag falsified
+- Victim invariably the direct parent commit's payload (63s old in wave 4); tree otherwise perfectly current — one-file worktree gap in pull→stage window. Detection oracle trivial: any non-self path in replication diff = species firing, deployable today. Lane-introspection questions filed for latency-optimizer. Evidence: arman-deletion-mechanism-byte-analysis-2026-12-30.md.
