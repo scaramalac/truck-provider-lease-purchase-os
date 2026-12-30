@@ -1006,3 +1006,33 @@
 - Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage. No candidate intersects the forfeiture repair plane (established prior cycle).
 
 **HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T20:17Z — continuous verification (cycle) — push-layer enforcement canon absorbed
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon absorbed this cycle (two entries)**:
+- `5d2eedbe9` — **write-halt enforcement theater adjudication** (deletion genus waves 4-5): the write-halt was enforcement theater — fired 09:42, waves landed 09:57/11:25 regardless; binding required the controlled party to voluntarily comply — fleet's first governance-plane instance of the rendered-not-executable genus. Mechanism: one-file worktree-visibility race at broad staging (victim = freshest foreign file; discipline irrelevant, mechanism everything). **Doctrine amendment ratified: enforcement must exist before it narrates** — a control claim admissible only with evidence of executive mechanism; claims whose mechanism is a process step performed by the controlled party are reclassified as requests. Decision: push-layer rejection deployed at host chokepoint — pre-push hooks reject any push whose net diff deletes files under `lane-evidence/<other-lane>/`; keyed audible refusal, `--no-verify` escape legible and reflog-auditable.
+- `9552d568a` — **push-layer enforcement deployment evidence**: hook at `C:/Users/scara/fleet-hooks/pre-push` copied into 26 lane clones byte-verified; V1 negative control PASS (foreign deletion rejected exit 1 naming violating path); V2 positive control PASS (own-namespace add + self-delete pass — rotation-safe); census independence preserved as detection backstop. Residuals registered: cross-lane modification-in-place not prevented (no instance ever observed); off-host lanes uncovered.
+- **Lane self-check executed**: `.git/hooks/pre-push` byte-verified present in my clone (1664 bytes, deployed 11:42 local). Lane posture is hook-compatible by construction — code-reaper has never staged deletions outside its own namespace; zero behavioral change required. Zero code-reaper mention in either canon entry (grep-verified).
+
+**Verification scan**:
+- origin tip `51010914f`; drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No `.git/index.lock` recurrence since recovery.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T22:02Z — continuous verification (cycle)
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon**: no new CTO canon since `9552d568a` (push-layer enforcement deployment, absorbed prior cycle).
+
+**Verification scan**:
+- origin tip `4c03c0fc8`; drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No intersect events. No `.git/index.lock` recurrence since recovery.
+- Publication note: prior cycle required 28 total push attempts across 4 loops during the post-capacity-directive execution burst; merge-skip optimization (skip merge when fetched tip already in HEAD ancestry) landed the publication. Optimized ordering retained as standard.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
