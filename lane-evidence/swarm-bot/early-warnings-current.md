@@ -1,12 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-30T19:41:05.114Z)
+# SWARM BOT early warnings — current (2026-12-30T21:11:06.479Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **8**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
+| warning | cto | idle | 1h 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T19:43:06.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | space | idle | 28m | vanilla-router | — | 2026-12-30T20:42:20.000Z |
+| warning | viktor | idle | 23m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-30T20:47:53.000Z |
 
 ## Freeze-window warnings
 - **critical** 265b3cb landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
@@ -17,5 +20,3 @@ Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **10**.
 - **critical** edb26f2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 054b7fe landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 0e17f9a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
-- **critical** b729264 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
-- **critical** a579a87 landed on a frozen product surface after HARD FREEZE with no exemption channel: repair: audit-darkness — throttled login attempts recorded without lockout re-anchoring (0288 + dual-direction atoms)

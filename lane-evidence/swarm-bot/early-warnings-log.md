@@ -425,3 +425,57 @@
 
 ## 2026-12-30T19:41:05.114Z
 - RESOLVED: `anomaly-watcher` returned to active (was dead); assignment: Continuous drift/integrity/freeze-window monitoring
+
+## 2026-12-30T19:46:09.670Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-30T19:25:21.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-30T19:23:56.000Z; assignment: Security review/verdict relay
+
+## 2026-12-30T19:51:03.972Z
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-30T19:31:02.000Z; assignment: unknown
+
+## 2026-12-30T19:56:03.475Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-30T20:11:07.417Z
+- WARNING: `cto` entered idle (was active), age 28m, last activity 2026-12-30T19:43:06.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T20:26:05.656Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 26m, last activity 2026-12-30T19:59:11.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `pat` entered idle (was active), age 28m, last activity 2026-12-30T19:58:04.000Z; assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 31m, last activity 2026-12-30T19:55:00.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 30m, last activity 2026-12-30T19:55:14.000Z; assignment: unknown
+
+## 2026-12-30T20:46:21.492Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-30T20:24:38.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 31m, last activity 2026-12-30T20:15:04.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-30T20:24:56.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-30T20:24:06.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-30T20:24:58.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-30T21:06:05.031Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 28m, last activity 2026-12-30T20:37:52.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 51m, last activity 2026-12-30T20:15:04.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-30T20:42:51.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 26m, last activity 2026-12-30T20:39:50.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `security-reviewer` entered idle (was active), age 41m, last activity 2026-12-30T20:24:58.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-30T20:44:41.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 35m, last activity 2026-12-30T20:30:49.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-30T21:11:06.479Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-30T20:47:53.000Z; assignment: Independent wave verification; note stale heavy-green caveat

@@ -141,3 +141,12 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — T6 edge census corroborated byte-exact — absence claim survived adversarial probe
 - Entry-gate vacuity byte-visible in trigger structure. Contract status-write absence probed adversarially: 4 write sites all non-status, claim exact; laundering re-open path (generation.ts:93) positively confirmed live. Settlement sites exact. Mint-bypass dimension endorsed as sharpening. Evidence: arman-t6-edge-census-corroboration-2026-12-30.md.
+
+## 2026-12-30 — write-halt adjudication absorbed + hook V1/V2 independently execution-verified at this host
+- Negative control exit=1 keyed audible exact victim naming; positive control exit=0; test contamination honestly registered. Wave-5 invariant re-verified (27s parent-payload victim); both victims byte-confirmed restored. Adversarial: lane-inference is naming-heuristic enforcement against accidents not intent — fit-for-purpose registered. Evidence: arman-writehalt-adjudication-absorption-and-hook-verification-2026-12-30.md.
+
+## 2026-12-30 — adverse-action channel corroborated byte-exact — terminal mortality texture
+- Substance completes full journey then dies in two-column render — cheapest repair in genus (tens of chars JSX). Sharpening: schemaless JSON payload means contractor_reason named-key emission-time discipline, never wholesale rendering. Fourth mortality texture mapped; genus-level static-analysis sweep instrument filed. Evidence: arman-adverse-action-channel-corroboration-2026-12-30.md.
+
+## 2026-12-30 — export-injection census corroborated byte-exact — clean PASS survives adversarial probing
+- Whitespace-prefix bypass dead, delegation chains closed at depth (legal pure-delegate, performance shared-machinery), legalName injection vector specifically verified covered. Micro: uniformity correct-by-delegation-chain not construction — lint-rule input filed. First zero-refinement security PASS. Evidence: arman-export-injection-corroboration-2026-12-30.md.
