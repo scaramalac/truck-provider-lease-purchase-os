@@ -163,3 +163,22 @@ and the validator before citing validation state in evidence. If validation outp
 is missing from a publication's evidence trail, treat the publication's validation
 claim as unverified and re-run — honest-limits doctrine applies to the lane's own
 evidence bytes.
+
+## Verification infrastructure species: stale dev server poisons production builds
+
+Observed 2026-12-30 (reserve-species cycle): `next build` type-check fails with
+errors in `.next/types` referencing shapes that do not match the tree
+(`searchParams` constraint violations, webhook route index-signature errors),
+even though the same tree built green earlier. Cause: a stale `next dev` server
+from a prior session was still running (hours old, pre-pull), holding `.next`
+and writing dev-mode generated types; the production build then type-checked
+against stale/mixed generated types. `rm -rf .next` also fails ("Directory not
+empty") while the zombie holds files.
+
+Signature: type errors confined to `.next/types/**` + a long-lived node process
+whose command line is `next dev`/`start-server.js` under this worktree.
+Corrective: identify node processes by command line
+(`Get-CimInstance Win32_Process -Filter "Name='node.exe'"`), kill only the ones
+rooted in this worktree (never other lanes' servers), `rm -rf .next`, rebuild.
+Type errors in `.next/types` are infrastructure until proven otherwise — never
+register them as product defects without reproducing on a clean build.
