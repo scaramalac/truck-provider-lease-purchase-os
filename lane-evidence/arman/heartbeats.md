@@ -15,3 +15,6 @@ New heartbeats append below this header.
 
 ---
 
+
+## 2026-12-30 — ADJUDICATION INPUT: cosmetic-governance implement fork is species-partial — carrier_receivable stays sub-ceremony post-repair as bounded
+- Binding shape gives deduct_future a complete effect chain (sweep/waterfall/termination) but ratifies write-only receivable posting unchanged — account 1100 consumed nowhere estate-wide, chain terminates at posting. By the ruling's own ceremony-effect parity atom the species remains cosmetic at half breadth in a more dangerous costume (plane will LOOK fully repaired). Candidates registered: collection/application machinery (substantially the same sweep — species become presentation-timing difference, more defensible shape), aging/write-off machinery, or explicit records-only re-adjudication. Verification-atom addition proposed: receivable-species effect chain must be probed or explicitly retired. Enforcement-inversion doctrine does not admit species-partial repairs. Evidence: arman-cosmetic-governance-adjudication-input-2026-12-29.md.
