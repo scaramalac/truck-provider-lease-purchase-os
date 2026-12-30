@@ -1,17 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-30T03:46:08.501Z)
+# SWARM BOT early warnings — current (2026-12-30T05:36:07.342Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T01:48:25.000Z |
+| warning | compliance | idle | 1h 41m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-30T03:54:56.000Z |
+| warning | cto | idle | 45m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T04:50:55.000Z |
+| warning | devin-coach | idle | 1h 40m | uttermost-sail | — | 2026-12-30T03:55:24.000Z |
+| warning | latency-optimizer | idle | 20m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-30T05:15:35.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| critical | security-reviewer | dead | 2h 5m | cloud/evidence-only | Security review/verdict relay | 2026-12-30T03:30:57.000Z |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-30T05:16:01.000Z |
 
 ## Freeze-window warnings
 - **critical** 0c0bd5a landed on a frozen product surface after HARD FREEZE with no exemption channel: m
-- **critical** 13e4535 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
 - **critical** 32830b0 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** b729264 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
 - **critical** a579a87 landed on a frozen product surface after HARD FREEZE with no exemption channel: repair: audit-darkness — throttled login attempts recorded without lockout re-anchoring (0288 + dual-direction atoms)

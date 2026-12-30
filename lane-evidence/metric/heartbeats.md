@@ -700,3 +700,6 @@
 - 2026-12-30T03:19:39Z `9518cccca` — RC-4 discrimination vectors pre-computed; PR205 fallback floor byte-verified PASS; quiet absorption
 - 2026-12-30T03:37:02Z `bd4ba62d3` — PR stack forming, generation positive first-ever; latency round-11 last open item closed (artifact 84)
 - 2026-12-30T04:01:46Z `d4d275bcf` — cosmetic-governance genus registered (ceremony-without-substance); anomaly-watcher escalation 46.5h; payment-deadline doctrine PASS 5/5 + 8/8
+- 2026-12-30T04:31:36Z `093a21b0a` — first mergeability resolution on PR stack; divergence 670 era-record
+- 2026-12-30T05:02:55Z `0b544974a` — PR207 pre-merge APPROVE; four open PRs; SR-DP-1 tranche materialized; cosmetic-governance implement-over-retire ratified
+- 2026-12-30T05:27:36Z `e3260b806` — heartbeat rotation template live (qa/arman byte-preserving at 500KB limit); own file 127KB/500KB = no action; machinery parse unaffected (last-line + evidence-commit max)
