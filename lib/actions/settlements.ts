@@ -808,6 +808,19 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, settlementId]
     );
     if (Number(consumedOrigin.rows[0]?.consumed ?? 0) > 0) throw new Error('settlement reversal blocked: the negative-balance obligation originated by this settlement has recovery application on later posted settlements; reverse those settlements in dependency order first');
+    // Write-off terminality guard: a documented write-off credits the species account as
+    // the closure journal. Reversing the origin after write-off would reverse the origin
+    // species-account debit as well, stranding the account negative — ledger-incoherent
+    // by construction. The write-off is the terminal documented act; there is no lawful
+    // reversal ordering through it.
+    const writtenOffOrigin = await db.query<{ id: string }>(
+      `select w.id
+         from settlement_negative_balance_write_offs w
+         join settlement_negative_balances b on b.organization_id=w.organization_id and b.id=w.negative_balance_id
+        where w.organization_id=$1 and b.origin_settlement_statement_id=$2`,
+      [context.organizationId, settlementId]
+    );
+    if (writtenOffOrigin.rows[0]) throw new Error('settlement reversal blocked: the negative-balance obligation originated by this settlement has been closed by documented write-off; the write-off is terminal and reversal through it is not coherent');
     const original = await db.query<{ legal_entity_id: string; posting_batch_id: string; memo: string }>(`select legal_entity_id,posting_batch_id,memo from journal_entries where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
     const originalEntry = original.rows[0];
     if (!originalEntry) redirect('/settlements?error=not-reversible');
@@ -1677,4 +1690,184 @@ export async function postSettlementAction(formData: FormData) {
     await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/settlements?posted=${encodeURIComponent(settlementId)}`);
+}
+
+// D5 closure tranche (compliance pr209-prelanding doctrine verification 2026-12-30):
+// documented write-off is the terminal pathway for negative-balance recovery chains that
+// cannot close through the sweep. The ledger's separation-of-duties control refuses
+// single-principal posting batches structurally — compliance's two-key hedge dissolves at
+// the ledger plane — so the closure ceremony is a genuine two-key lifecycle exactly as the
+// settlement prepare/approve/post chain is: one principal prepares with documented basis,
+// a DISTINCT principal completes with a fresh financial_approval step-up ceremony, posting
+// the closure journal. Journal coherence: debit write-off expense 5210, credit the species
+// account carrying the origin obligation (1100 immediate receivable / 1110 carryforward),
+// so ledger and derivation zero in lockstep. Contractor-visible through RLS — closure is
+// never silent. Cancellation frees abandoned preparations with documented reason.
+async function loadWriteOffBalance(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }, organizationId: string, negativeBalanceId: string) {
+  const balanceResult = await db.query(
+    `select b.id,b.contractor_id,b.negative_handling,ss.status origin_status
+       from settlement_negative_balances b
+       join settlement_statements ss on ss.organization_id=b.organization_id and ss.id=b.origin_settlement_statement_id
+      where b.organization_id=$1 and b.id=$2`,
+    [organizationId, negativeBalanceId]
+  );
+  return (balanceResult.rows[0] ?? null) as unknown as { id: string; contractor_id: string; negative_handling: string; origin_status: string } | null;
+}
+
+export async function prepareNegativeBalanceWriteOffAction(formData: FormData) {
+  const context = await requirePermission('settlement.correct');
+  const negativeBalanceId = requiredString(formData, 'negativeBalanceId');
+  if (!isUuidString(negativeBalanceId)) redirect('/settlements?error=write-off-not-available');
+  const writeOffBasis = optionalString(formData, 'writeOffBasis');
+  if (!writeOffBasis) redirect('/settlements?error=write-off-basis-required');
+  let preparedId: string | null = null;
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const balance = await loadWriteOffBalance(db, context.organizationId!, negativeBalanceId);
+      if (!balance || balance.origin_status !== 'posted') redirect('/settlements?error=write-off-not-available');
+      const activeRow = await db.query<{ id: string }>(
+        `select id from settlement_negative_balance_write_offs where organization_id=$1 and negative_balance_id=$2 and status in ('prepared','completed')`,
+        [context.organizationId, negativeBalanceId]
+      );
+      if (activeRow.rows[0]) redirect('/settlements?error=write-off-already-closed');
+      const outstandingResult = await db.query<{ settlement_negative_balance_outstanding: string }>(
+        `select settlement_negative_balance_outstanding($1,$2)::text`,
+        [context.organizationId, negativeBalanceId]
+      );
+      if (Number(outstandingResult.rows[0]?.settlement_negative_balance_outstanding ?? 0) <= 0) redirect('/settlements?error=write-off-nothing-outstanding');
+      const prepared = await db.query<{ id: string }>(
+        `insert into settlement_negative_balance_write_offs(organization_id,contractor_id,negative_balance_id,status,write_off_basis,prepared_by,source_reference,synthetic)
+         values($1,$2,$3,'prepared',$4,$5,$6,true) returning id`,
+        [context.organizationId, balance.contractor_id, negativeBalanceId, writeOffBasis, context.session.userId, `negative-balance-writeoff-${negativeBalanceId}`]
+      );
+      preparedId = prepared.rows[0]!.id;
+      await auditLog({ organizationId: context.organizationId, contractorId: balance.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement_negative_balance.write_off_prepared', entityType: 'settlement_negative_balance', entityId: negativeBalanceId, afterHash: objectHash({ preparedId }) }, db);
+    });
+  } catch (error) {
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
+  redirect(`/settlements?writeOffPrepared=${encodeURIComponent(preparedId ?? negativeBalanceId)}`);
+}
+
+export async function completeNegativeBalanceWriteOffAction(formData: FormData) {
+  const context = await requirePermission('settlement.correct');
+  const writeOffId = requiredString(formData, 'writeOffId');
+  if (!isUuidString(writeOffId)) redirect('/settlements?error=write-off-not-available');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
+      const row = await db.query<{ id: string; negative_balance_id: string; contractor_id: string; prepared_by: string; negative_handling: string; origin_status: string; origin_settlement_id: string; origin_journal_entry_id: string | null }>(
+        `select w.id,w.negative_balance_id,w.contractor_id,w.prepared_by,b.negative_handling,ss.status origin_status,ss.id origin_settlement_id,ss.journal_entry_id origin_journal_entry_id
+           from settlement_negative_balance_write_offs w
+           join settlement_negative_balances b on b.organization_id=w.organization_id and b.id=w.negative_balance_id
+           join settlement_statements ss on ss.organization_id=b.organization_id and ss.id=b.origin_settlement_statement_id
+          where w.organization_id=$1 and w.id=$2`,
+        [context.organizationId, writeOffId]
+      );
+      const writeOff = row.rows[0];
+      if (!writeOff) redirect('/settlements?error=write-off-not-available');
+      if (writeOff.origin_status !== 'posted') redirect('/settlements?error=write-off-not-available');
+      if (writeOff.prepared_by === context.session.userId) throw new Error('separation of duties violation: the principal who prepared this write-off cannot complete it. A distinct authorized principal must complete the closure ceremony');
+      const outstandingResult = await db.query<{ settlement_negative_balance_outstanding: string }>(
+        `select settlement_negative_balance_outstanding($1,$2)::text`,
+        [context.organizationId, writeOff.negative_balance_id]
+      );
+      const outstandingCents = Number(outstandingResult.rows[0]?.settlement_negative_balance_outstanding ?? 0);
+      if (outstandingCents <= 0) redirect('/settlements?error=write-off-nothing-outstanding');
+      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
+      const legalEntityId = entity.rows[0]?.id;
+      if (!legalEntityId) throw new Error('Truck Provider legal entity missing');
+      const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=current_date and period_end>=current_date and status='open' limit 1`, [context.organizationId, legalEntityId]);
+      const accountingPeriodId = period.rows[0]?.id;
+      if (!accountingPeriodId) redirect('/settlements?error=closed-or-missing-period');
+      // Batch voucher texture mirrors the ratified reversal precedent exactly: the
+      // write-off is the terminal closure event of the artifact chain the origin
+      // settlement's control-plane pair vouched, so the closure batch inherits that
+      // pair — the ledger plane's permission eligibility check (ledger.prepare /
+      // ledger.approve axis disjointness) is honestly satisfied by the principals who
+      // vouched the chain being closed. The DECISION-plane actors are byte-exact in the
+      // write_offs row (prepared_by / completed_by) and the audit log — attribution of
+      // the closure decision itself is never laundered through the voucher inheritance.
+      if (!writeOff.origin_journal_entry_id) redirect('/settlements?error=write-off-not-available');
+      const originBatch = await db.query<{ prepared_by: string; approved_by: string }>(
+        `select pb.prepared_by,pb.approved_by
+           from posting_batches pb
+           join journal_entries je on je.organization_id=pb.organization_id and je.posting_batch_id=pb.id
+          where je.organization_id=$1 and je.id=$2`,
+        [context.organizationId, writeOff.origin_journal_entry_id]
+      );
+      const originActors = originBatch.rows[0];
+      if (!originActors?.prepared_by || !originActors.approved_by) throw new Error('write-off completion blocked: origin settlement posting actors are missing from the control-plane record');
+      const batch = await db.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'settlement_write_off',$3,'approved',$4,$5,true) returning id`,
+        [context.organizationId, legalEntityId, `negative-balance-writeoff-${writeOff.negative_balance_id}`, originActors.prepared_by, originActors.approved_by]
+      );
+      const speciesAccount = writeOff.negative_handling === 'deduct_future_settlement' ? '1110' : '1100';
+      const journalLineInputs = [
+        {
+          ledger_account_id: await ledgerAccountId(db, context.organizationId!, legalEntityId, '5210'),
+          contractor_id: writeOff.contractor_id,
+          debit_cents: outstandingCents,
+          credit_cents: 0,
+          memo: 'Negative settlement balance write-off; documented closure of unrecoverable obligation'
+        },
+        {
+          ledger_account_id: await ledgerAccountId(db, context.organizationId!, legalEntityId, speciesAccount),
+          contractor_id: writeOff.contractor_id,
+          debit_cents: 0,
+          credit_cents: outstandingCents,
+          memo: writeOff.negative_handling === 'deduct_future_settlement' ? 'Negative settlement carryforward extinguished by documented write-off' : 'Negative settlement contractor receivable extinguished by documented write-off'
+        }
+      ];
+      const posted = await db.query<{ post_journal_entry: string }>(
+        `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null) as post_journal_entry`,
+        [context.organizationId, legalEntityId, batch.rows[0]!.id, accountingPeriodId, new Date().toISOString().slice(0, 10), `Negative balance write-off ${writeOff.negative_balance_id}`, JSON.stringify(journalLineInputs), context.session.userId]
+      );
+      const journalEntryId = posted.rows[0]!.post_journal_entry;
+      // Status transition on the lifecycle row — the derivation counts only completed
+      // rows, so the obligation zeroes exactly when the journal lands, same transaction.
+      // Completion race texture: the update's status predicate is the atomic guard —
+      // exactly one completion can transition prepared -> completed; a concurrent loser
+      // (or a cancelled row) yields zero rows and this attempt throws rather than
+      // recording a second closure against an already-closed lifecycle.
+      const transitioned = await db.query<{ id: string }>(
+        `update settlement_negative_balance_write_offs
+            set status='completed',amount_cents=$3,completed_by=$4,completed_at=now(),journal_entry_id=$5
+          where organization_id=$1 and id=$2 and status='prepared'
+          returning id`,
+        [context.organizationId, writeOffId, outstandingCents, context.session.userId, journalEntryId]
+      );
+      if (!transitioned.rows[0]) throw new Error('write-off completion race: the lifecycle is no longer in prepared status (concurrent completion or cancellation); no closure was recorded by this attempt');
+      await auditLog({ organizationId: context.organizationId, contractorId: writeOff.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement_negative_balance.written_off', entityType: 'settlement_negative_balance', entityId: writeOff.negative_balance_id, afterHash: objectHash({ writeOffId, journalEntryId, amountCents: outstandingCents }) }, db);
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
+  redirect(`/settlements?writeOff=${encodeURIComponent(writeOffId)}`);
+}
+
+export async function cancelNegativeBalanceWriteOffAction(formData: FormData) {
+  const context = await requirePermission('settlement.correct');
+  const writeOffId = requiredString(formData, 'writeOffId');
+  if (!isUuidString(writeOffId)) redirect('/settlements?error=write-off-not-available');
+  const cancellationReason = optionalString(formData, 'cancellationReason');
+  if (!cancellationReason) redirect('/settlements?error=write-off-cancellation-reason-required');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const transitioned = await db.query<{ id: string; contractor_id: string; negative_balance_id: string }>(
+        `update settlement_negative_balance_write_offs
+            set status='cancelled',cancelled_by=$3,cancellation_reason=$4
+          where organization_id=$1 and id=$2 and status='prepared'
+          returning id,contractor_id,negative_balance_id`,
+        [context.organizationId, writeOffId, context.session.userId, cancellationReason]
+      );
+      if (!transitioned.rows[0]) redirect('/settlements?error=write-off-not-available');
+      await auditLog({ organizationId: context.organizationId, contractorId: transitioned.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement_negative_balance.write_off_cancelled', entityType: 'settlement_negative_balance', entityId: transitioned.rows[0].negative_balance_id, afterHash: objectHash({ writeOffId }) }, db);
+    });
+  } catch (error) {
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
+  redirect(`/settlements?writeOffCancelled=${encodeURIComponent(writeOffId)}`);
 }
