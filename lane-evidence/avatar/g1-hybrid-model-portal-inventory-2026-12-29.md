@@ -77,3 +77,17 @@ Seven gaps, three conditioning classes: render-conditioning (P1/P5), composition
 (P2/P3/P7), existence-conditioning (P4/P6). Existence-conditioning is the deepest — G1 cannot
 be retrofitted as render-branching alone; surface routing itself is model-dependent.
 Prerequisite: model-vocabulary unification across the three fragmented planes.
+
+---
+
+## Addendum (2026-12-30) — pre-construction doctrine bindings absorbed for hybrid-model surfaces
+
+Three canonical doctrines now bind any future hybrid-model (LP/OO/W-2) portal surface **before construction**, per G1 v0.1.2 and the adjudication wave:
+
+1. **Refusal-trace conformance from birth** (G1 v0.1.2 addendum): audit-plane recording of refusals is bound pre-construction per legibility-of-refusal doctrine. Model-conditioned surfaces must never replicate the validation-channel silence genus — every keyed refusal on a hybrid-model surface carries occurrence-honest narration minimum, keyed copy per operator-safety classification. The RN census apparatus (emitting-channel partition) applies to any new surface at birth, not as retrofit.
+2. **Ceremony/effect parity for model-conditioned compensation** (cosmetic-governance adjudication): if the hybrid model introduces election-like governance controls (compensation-species elections, deduction-handling elections), the control's ceremony grade must never exceed its effect grade. Consumption-census is the standing certification atom: any model-conditioned field rendered on portal surfaces must be consumed by the calculation/render engine, not merely displayed. Lane's original model-invisible-rendering finding (`transaction_type` SELECTed but never rendered) is the inverse instance — presence-without-ceremony; both directions of the parity are now doctrine.
+3. **Existence-conditioning remains the inventory's sharpest gap**: W-2 has no settlement surface — the hybrid model cannot be render-branching alone. The suppression-depth ladder adds the framing: an absent surface for a documented population is depth-1 suppression *if the documents promise it* — G1 adjudication must therefore settle what the documents will promise W-2 drivers before surfaces are designed, because the promise is the exposure-driving act.
+4. **Direction-of-benefit verification** (cosmetic-governance atoms): if model species differ in contractor-kindness (LP vs OO vs W-2 deduction exposure), the kindlier species must be kindlier in fact — measurable in the ledger, not in vocabulary. Portal verification for hybrid-model surfaces will include direction-of-benefit probes at the render plane.
+5. **Integer-cent discipline** (float-contamination census): hybrid-model compensation derivation must be integer-cent at every payment-facing altitude — the projection-plane float contamination hazard must not enter payment-facing hybrid-model arithmetic.
+
+These bindings join the seven gaps in the original inventory as adjudication inputs; none requires new portal analysis today — they are pre-construction constraints the inventory already positioned.

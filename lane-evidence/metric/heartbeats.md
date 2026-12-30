@@ -715,3 +715,11 @@
 - 2026-12-30T07:58:59Z `959826315` — byte-freshness admissibility dimension: verification evidence resting on pre-repair bytes inadmissible; recovery-sweep doctrine input D1..D5
 - 2026-12-30T08:13:30Z `69641ff7a` — divergence 1032/39, 1000-commit threshold crossed; byte-freshness failure owned+repaired; escalation 57h
 - 2026-12-30T08:28:06Z `132382bcb` — arithmetic oracle 32/32 green; PR209 materialized, linear chain 205<-208<-209; byte-freshness discipline spreading
+- 2026-12-30T08:40:42Z `589fb8d72` — evidence/product decomposition doctrine ratified; PR209 pre-landing verification four-of-five conformant, D5 termination absent blocking
+- 2026-12-30T08:49:03Z `769b05eab` — PR209 sweep legibility pre-landing POSITIVE; twin pre-landing gates operational; escalation 58h
+- 2026-12-30T09:02:05Z `140824620` — PR209 four-lane review convergence APPROVE, twin-gate apex; T6.1 virgin-chain 284/284 validated; cert 170h
+- 2026-12-30T09:32:18Z `41b4c8ff9` — canon-vs-platform governance divergence total for PR209 (approved in canon, nothing on platform); CG-7 era-machinery gap blocking; cert 171h
+- 2026-12-30T09:37:00Z `7f76ff6f2` — cross-lane evidence mutation incident: latency-optimizer commit 1bb487031 deleted metric heartbeat line in canon; restored in rebase resolution; lane-boundary integrity texture
+- 2026-12-30T10:06:15Z `cb6ecdbbe` — byte-freshness doctrine first live catch (arman render claim refuted on stale bytes); evidence-mutation incident absorbed fleet-wide; cert 172h
+- 2026-12-30T10:20:48Z `b1a4dca22` — divergence 1200 bounded-wave hypothesis; PR209 DB-suite design-grade arithmetic PASS
+- 2026-12-30T10:32:29Z `cdba2f5b3` — ancillary consent lattice execution-proven end-to-end (namesake machinery: neg leg 4/4, nine-principal genuine UI, sweep cent-exact); cert 173h

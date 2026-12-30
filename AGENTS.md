@@ -182,3 +182,27 @@ Corrective: identify node processes by command line
 rooted in this worktree (never other lanes' servers), `rm -rf .next`, rebuild.
 Type errors in `.next/types` are infrastructure until proven otherwise — never
 register them as product defects without reproducing on a clean build.
+
+## Verification infrastructure species: lattice/multi-principal harness anatomy (ancillary consent chain cycle 2026-12-30)
+
+Four lessons canonized from the nine-principal consent lattice measurement:
+
+1. **mfa_enrollments insert parameter order**: the setup-all pattern's insert branch
+   (`insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at) values($1,$2,now())`)
+   takes `[uid, ciphertext]` — NOT `[ciphertext, uid]` as the update branch does. The update
+   branch masked this for all pre-seeded users; the first genuinely-new-user arrangement
+   fails with `invalid input syntax for type uuid` carrying the ciphertext.
+2. **HTML5 required fields block silently**: the consent-verification form's
+   decision-reason input is `required` even for `prepared` events the backend accepts
+   without one — empty-field submits never reach the server (no POST, no error, empty URL).
+   Signature: form submit produces zero network activity and zero state change. Always fill
+   every `required` input regardless of backend necessity.
+3. **ConfirmSubmitButton is a two-click React modal**: first click opens `section[role="dialog"]`,
+   the confirm button inside (`section[role="dialog"] button` matching the confirmLabel) fires
+   `form.requestSubmit()`. Single-click harnesses measure nothing.
+4. **Step-up ceremony + dev-compile latency = OTP step exhaustion**: the R-4 step-up POST
+   takes 10-50s under dev compile. Naive fixed waits resubmit while the first POST is in
+   flight — TOTP steps are monotonic-consumed, so the racing resubmission poisons the window
+   and every later attempt fails. Corrective: exactly one submit, then
+   `waitForURL(u => u.search.includes('step_up') ...)` with 150s timeout. Never loop-submit
+   inside the same TOTP window.
