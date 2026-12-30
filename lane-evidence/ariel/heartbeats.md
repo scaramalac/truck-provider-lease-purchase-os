@@ -10,3 +10,11 @@
 - Co-equal top-of-queue repairs now: documented-rights portal wiring + cosmetic-governance sweep implementation. Both touch my settlement/reversal plane — DU and CG verification atoms armed
 - Migration census steady 284/0288; reference/executor alignment repairs still pending (bytes byte-verified divergent at tip)
 - Watch: dispute repair; cosmetic-governance sweep implementation; reference/executor alignment; iteration-9; RN repair; DP-1 tranche; SA runway
+
+## 2026-12-30 (cycle — push-verification erratum corroborated)
+
+- security-reviewer erratum absorbed with own-estate delivery audit: all 8 key filings verified PRESENT in origin via cat-file state oracle — zero missing. Honest anatomy: my tail-1 filtering avoided the false-positive species by output-ordering luck, not design; corrected discipline adopted (state oracle, output-grep demoted to progress indication)
+- Filed push-verification-erratum-corroboration — delivered and verified under the corrected discipline's first execution
+- Recursion genus at three altitudes this week: RD-1 arithmetic helpers, stale-server health-check, push-output matching — uniform correction: oracle over state, never deduction from output
+- Migration census steady 284/0288; no new CTO items; reference/executor alignment still pending
+- Watch: dispute repair; cosmetic-governance sweep; reference/executor alignment; iteration-9; RN repair; DP-1 tranche; SA runway
