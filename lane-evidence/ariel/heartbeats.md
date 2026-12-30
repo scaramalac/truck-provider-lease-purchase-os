@@ -289,3 +289,12 @@
 - Doctrine amendment ratified (content truncated in scan — absorbing remainder next fetch)
 - Canon steady 284/0288
 - Watch updated: pin landing; evaluator fork + helper alignment; repair wave merge; hook-coverage observability (recurrence now mechanically impossible modulo --no-verify); CI ordering-defect repair; iteration-9
+
+## 2026-12-30 (cycle — write-halt arc complete)
+
+- Write-halt arc registered complete fleet-wide (PAT delta-672) — push-layer enforcement canonized in drift-watch documentation; deletion species mechanically contained
+- Divergence crosses 2000 — noise count now more than double the doctrine-era baseline while product surface holds 9+1 byte-verified; the inversion measurement continues to hold without maintenance
+- PR211 referenced in shepherd telemetry as adjudicated — details not yet scanned; watching for wave-vehicle significance
+- Definer body census corroboration 9/47 replicated (angel/security plane) — security-hygiene texture, no trigger-plane intersection
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; CI ordering-defect repair; iteration-9
