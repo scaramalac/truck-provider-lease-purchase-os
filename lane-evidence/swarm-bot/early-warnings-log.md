@@ -283,3 +283,6 @@
 
 ## 2026-12-30T09:46:03.672Z
 - RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+
+## 2026-12-30T09:51:27.578Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-30T09:30:52.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
