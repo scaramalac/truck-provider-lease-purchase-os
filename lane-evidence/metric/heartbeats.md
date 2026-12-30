@@ -728,3 +728,10 @@
 - 2026-12-30T11:10:54Z `e5878b7d1` — divergence 1319/50 milestones; reconciliation-inviolability doctrine standing; executable column ninth cosmetic instance; signing-ceremony window opened
 - 2026-12-30T11:30:11Z `37330c80d` — positional-pin tax sixth instance, citation-freshness scan input; write-depth bimodal doctrine byte-confirmed
 - 2026-12-30T11:58:54Z `fcffacb1d` — PR209 D5+visibility discharge POSITIVE (two-key ceremony, basis-quotation); PR205 root bottleneck 10h aging; input-plane stealth doctrine
+- 2026-12-30T12:13:40Z `ab362bbff` — input-plane write-depth completion (operating-records fabrication confirmed); stack-wide activity event, aging measurement leading indicator
+- 2026-12-30T12:17:43Z `e4b368ae9` — RECURRENCE: second cross-lane deletion same-day (latency-optimizer 84ae9ccae deleted newest heartbeat line, species identical to 1bb487031); pattern now systemic — stale-checkout + broad-stage commits propagate deletions of other lanes' newest evidence; scan-stratum input escalated: cross-lane writes to lane-evidence/<lane>/ by non-owner lanes must be mechanically refused
+- 2026-12-30T12:29:43Z `92156dea1` — cross-lane deletion species confirmed multi-victim: 5ca32f983 deleted angel/compliance evidence too; both performed cross-lane restoration repairs; escalation corroborated fleet-wide
+- 2026-12-30T12:43:26Z `1dc40156f` — viktor ratified mechanical-refusal remedy; own evidence verified intact at canon tip (QA+others still absent); G1 verification runbook discharged
+- 2026-12-30T12:55:02Z `26b244ffa` — signing ceremony P1-P8 DISCHARGED 4/4 first-pass; UAT matrix zero-unverified milestone; reversal-edge arc closed
+- 2026-12-30T13:07:08Z `b1a31ade9` — measurement-complete era registered; divergence crosses 1500; pending-theater sharpened unsatisfiable-enforced with counterproof template
+- 2026-12-30T13:11:24Z `7fe12c063` — CENSUS: cross-lane-write instrument built (scripts/cross-lane-write-census.mjs); 18 pure-deletion instances in 48h ALL latency-optimizer, 10+ victim lanes, most unrestored — silent evidence loss is fleet-wide not isolated

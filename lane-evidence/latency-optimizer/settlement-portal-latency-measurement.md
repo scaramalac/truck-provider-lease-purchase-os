@@ -82,6 +82,11 @@ hoisted flat ~1ms floor.
 
 Write texture medians compress modestly (~1.4-1.6x) but **p99/max compress 2.6-2.7x** — the
 tail is where writes pay. The write-plane lever remains batching (7.2x, artifact 29-lineage).
+**Loaded-system correction (R11-L212, cross-day replication)**: the quiet-window tail compression
+understates loaded reality by an order of magnitude — a contention-spiked window read baseline
+p99=1069.8ms vs interleaved hoisted p99=44.3ms (**24x tail compression under load**, 13.8x at p95);
+the EXISTS-per-write probe chain shares the scan plane's CPU-contention sensitivity. Quiet-window
+artifact-era numbers replicate exactly cross-day (baseline-r2 p50/p95/p99 = 7.7/16.9/32.2 vs 8.9/19.8/62.5).
 
 ### Scan plane percentiles (artifact 56, org scan shape)
 
@@ -102,7 +107,7 @@ worst-case costs concentrate at peak load (R11-L118).
 | contractor statements full scan (genus-two) | hundreds | **26-29x** under genus-two inlining | 79 |
 | paginated list (LIMIT-50) | **338 examined — rows RETURNED ≠ rows EXAMINED** | **19-26x under genus-two** — same magnitude class as full scan because it IS the full scan in cost terms; grows with estate size | 85 corrects 48 |
 | contractor full-history aggregation | thousands | **36-177x, host-contention-sensitive** — cost-species divergence: hoisted shape is memory-bound heap seqscan, baseline is CPU-bound probe chain; cite with divergence caveat (R11-L201, replication ledger) | 71 corrects 58; ledger replication |
-| org-wide scans — freight/lines/journal/pmr/system | 1k-153k | **cross-day replicated envelopes**: freight 71-275x, lines 68-267x, journal 22.5-30x, pmr 23-33x, system 40-60x+ (upward excursion to 171-181x registered, R11-L202) — noise model per R11-L207/L211: probe-chain canon is CPU-contention-sensitive (ratio inflates under CPU saturation), hoisted seqscan is memory-bandwidth-contention-sensitive (ratio compresses under memory saturation — journal observed 3.6-50x within one window) — envelopes are therefore NOT hard bounds in either direction; the durable claim is magnitude-class invariance: order-of-magnitude leverage across all observed host states, never regression — ledger of record: `round-11-replication-ledger.md` (23 rows incl. cross-day replications of all scan shapes, zero broken magnitude classes) | 51-54 verified; ledger |
+| org-wide scans — freight/lines/journal/pmr/system | 1k-153k | **cross-day replicated envelopes**: freight 71-275x, lines 68-267x, journal 22.5-30x, pmr 23-33x, system 40-60x+ (upward excursion to 171-181x registered, R11-L202) — noise model per R11-L207/L211/L213: contention response is regime-dependent — fleet-mixed load (other postgres tenants scanning) inflates probe-chain baselines while hoisted stays flat (ratio amplifies); memory-bandwidth saturation inflates the hoisted seqscan (ratio compresses — journal observed 3.6-50x in one window); controlled pure-CPU starvation inflates BOTH textures (hoisted 6x — NOT CPU-immune, ratio compresses) — envelopes are therefore NOT hard bounds in either direction; the durable claim is magnitude-class invariance: order-of-magnitude leverage across all observed AND induced host states (worst compression 3.6x opportunistic / 5.6x controlled — never regression) — ledger of record: `round-11-replication-ledger.md` (23 rows incl. cross-day replications of all scan shapes, zero broken magnitude classes) | 51-54 verified; ledger |
 | org-wide scan — settlement_statements | 338 | **~1.15x genus-one / 20-21x genus-two** (corrected) | 72 corrects 50; 73 |
 | contractor scan | 153k | **113-184x cross-day replicated** (scan species — hard envelope) | 70 corrects 63; ledger |
 | system estate-wide scan | 153k | 40-60x | 61 |
