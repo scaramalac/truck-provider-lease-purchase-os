@@ -1,21 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-30T11:56:08.473Z)
+# SWARM BOT early warnings — current (2026-12-30T12:01:02.283Z)
 
-Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **17**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | anomaly-watcher | idle | 26m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-30T11:30:08.000Z |
-| warning | arman | idle | 28m | lovely-fruitadens | — | 2026-12-30T11:27:20.000Z |
-| warning | atlas | idle | 40m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-30T11:15:32.000Z |
-| critical | cto | dead | 3h 48m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T08:07:30.000Z |
-| warning | devin-coach | idle | 24m | uttermost-sail | — | 2026-12-30T11:31:41.000Z |
+| critical | cto | dead | 3h 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T08:07:30.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
-| warning | pablo | idle | 25m | repeated-petalite | — | 2026-12-30T11:30:09.000Z |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-30T11:34:05.000Z |
-| warning | space | idle | 25m | vanilla-router | — | 2026-12-30T11:30:12.000Z |
-| warning | technical-writer | idle | 42m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-30T11:14:07.000Z |
 
 ## Freeze-window warnings
 - **critical** f1215f0 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(traceability): re-pin ci.yml citations in REQ-030/032/057/058 — cumulative step-insertion drift
