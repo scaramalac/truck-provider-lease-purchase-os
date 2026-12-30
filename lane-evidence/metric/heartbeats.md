@@ -694,3 +694,6 @@
 - 2026-12-30T01:31:21Z `d8eb60091` — RD-1 rounding-doctrine divergence: verification reference sign-blind vs engine sign-aware; verifier-requires-verification genus live
 - 2026-12-30T01:38:43Z `02b25d036` — RD-1 compound defect (conversion species beyond sign-blindness); PR205 RN repair in flight; cert 157h
 - 2026-12-30T01:52:09Z `eb7a1ee89` — RD-1 adjudicated: canonical rounding doctrine sign-aware half-away-from-zero binding estate-wide; pack-accumulation species explains push stalls (gc restored winnability)
+- 2026-12-30T02:07:19Z `e2c6a45f0` — RD-1 absorption cycle: arithmetic-helper census, defect-to-asset conversion; latency replication program complete all shapes
+- 2026-12-30T02:56:47Z `8a6821fc1` — PR205 absorbed byte-exact; all five arithmetic regimes genuine-verified; negative-settlement lifecycle PASS 11/11; RC-1..5 census armed
+- 2026-12-30T03:08:42Z `c1b584f86` — rounding arc culmination fifth corrective arc; product-plane divergence 551 era-max registered

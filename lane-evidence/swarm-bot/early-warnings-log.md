@@ -153,3 +153,23 @@
 
 ## 2026-12-30T01:51:05.617Z
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T02:51:07.931Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 1h 8m, last activity 2026-12-30T01:42:53.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `cto` entered idle (was active), age 1h 2m, last activity 2026-12-30T01:48:25.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 56m, last activity 2026-12-30T01:55:06.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 1h 2m, last activity 2026-12-30T01:48:25.000Z; assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-30T02:29:04.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-30T03:01:07.459Z
+- WARNING: `alva` entered idle (was active), age 24m, last activity 2026-12-30T02:36:08.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ariel` entered idle (was active), age 24m, last activity 2026-12-30T02:37:05.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 29m, last activity 2026-12-30T02:31:58.000Z; assignment: unknown
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-30T03:06:04.735Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
