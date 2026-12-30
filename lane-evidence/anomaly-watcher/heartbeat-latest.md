@@ -1090,3 +1090,9 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - Force-push CLEAN both branches; main forward 90df8e6d→3f204ddd verified legitimate. Zero true collisions. Burst 365/12h; 3h-rate 20.3/hour — oscillation band holding.
 - Mission-2 finance surface zero diffs. Scanner escalation ~63.5h; authority question ~27.5h. Cert FINAL computed ~162.5h.
+
+
+## Witness cycle 2026-12-30 ~17:05Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main static 3f204ddd. Zero true collisions. Burst 372/12h trailing average still climbing; 3h-rate 23.3/hour mid-band.
+- Mission-2 finance surface zero diffs. Scanner escalation ~64h; authority question ~28h. Cert FINAL computed ~163h.

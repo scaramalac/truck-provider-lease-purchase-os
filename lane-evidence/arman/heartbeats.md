@@ -84,3 +84,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — REVERSAL-EDGE ARC CLOSED byte-verified at all four surfaces + fleet-speed texture
 - Gino correct at census head; repair ad68a4601 verified complete — reversal branch precedes outstanding-zero everywhere incl. SQL-derived detail cases. Compliance registration benign stale-byte (repair outran documentation). Repair copy exceeds minimal fix: reversal+no-recovery+nothing-owed triple narration. Permanent-pending theater queued as next target. Evidence: arman-reversal-edge-repair-verification-2026-12-30.md.
+
+## 2026-12-30 — PENDING-THEATER byte verification: genus confirmed sharpened — unsatisfiable-ENFORCED at two money gates
+- legal_characterization/financing_disclosure: gate-consumed (settlements:158-159) with zero transition flows — actively-enforced unsatisfiable controls, the tractor dormancy mechanism itself. legal_review_status pure decoration. Counterproof: matrix plane HAS correct recording machinery (governance.ts) — repair is template-copy. Dead enum: independent_counsel_approved queried but schema-forbidden. Independent of matrix blockage — contract-arc completion inventory now four items. Evidence: arman-pending-theater-byte-verification-2026-12-30.md.
