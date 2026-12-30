@@ -145,3 +145,21 @@ correlates with upstream cert rotation, not network failure.
 Corrective: `export SSL_CERT_FILE="C:/Program Files/Git/ucrt64/etc/ssl/certs/ca-bundle.crt"`
 or pass `ssl.create_default_context(cafile=...)` explicitly. Never disable
 certificate verification as a workaround.
+
+## Verification infrastructure species: node_modules junction breakage under disk-hygiene reaping
+
+Observed 2026-12-29 (c598 verification): `npm run validate:phase12` fails with
+"'tsx' is not recognized" and `ls node_modules` shows ZERO entries, even though the
+same validation ran green earlier the same day. Cause: node_modules in this worktree
+existed as a non-directory (junction/link into shared storage); the lane-work disk-
+hygiene reaper (lane_reaper.py, hourly) broke or removed the target, leaving the
+worktree dependency-less. vitest can appear to still run because npx fetches a
+shim — do not trust partial validation output in this state.
+
+Signature: 'tsx' is not recognized + empty node_modules + prior green same-day.
+Corrective: `npm ci` (takes ~14min on this host, 541 packages) — never selective
+installs, which corrupt the lockfile-discipline. After repair, re-run BOTH vitest
+and the validator before citing validation state in evidence. If validation output
+is missing from a publication's evidence trail, treat the publication's validation
+claim as unverified and re-run — honest-limits doctrine applies to the lane's own
+evidence bytes.
