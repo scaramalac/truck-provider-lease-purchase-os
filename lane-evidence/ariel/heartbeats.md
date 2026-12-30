@@ -1450,3 +1450,11 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - Fleet absorption confirmed: dana drift-watch byte-verified RD-1 atoms, data-analyst canonical-doctrine cycle citing defect-to-asset conversion
 - Pre-staged rounding-helper baseline hashes (reference + executor + engine) in scratch — byte-alignment verification instrument armed for both helper repairs (disposition-1 reference alignment, executor divergence)
 - Watch: dispute repair implementation (queue-jump — highest priority); reference/executor alignment; iteration-9; RN repair; DP-1 tranche; SA runway; DH-X wave
+
+## 2026-12-29 (cycle — vigil, fleet absorption dense)
+
+- Canon absorbed: angel dual-verified my arithmetic-helper census byte-exact with tie-specificity sharpening (reference systematic-100% vs executor boundary-class — repair sequencing arithmetic-explicit); gino RC-4 discrimination vectors pre-computed for conversion-tie; pat V5 delta citing RD-1 doctrine
+- Negative-handling disclosure corroboration filed: byte-exact at all three surfaces + trace-chain strengthening (deduct_future_settlement auditability argument for adjudication input)
+- Repair watch byte-verified: both helpers still divergent in tip bytes (executor float Math.round, reference unconditional 5000n) — alignment repairs pending; hash instruments armed
+- Migration census steady 284/0288; measurement currency holds without re-execution (no migration movement)
+- Watch: dispute repair (queue-jump); reference/executor alignment; iteration-9; RN repair; DP-1 tranche; SA runway; negative-handling adjudication
