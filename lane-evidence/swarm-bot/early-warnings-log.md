@@ -437,3 +437,12 @@
 ## 2026-12-30T19:56:03.475Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-30T20:11:07.417Z
+- WARNING: `cto` entered idle (was active), age 28m, last activity 2026-12-30T19:43:06.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T20:26:05.656Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 26m, last activity 2026-12-30T19:59:11.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `pat` entered idle (was active), age 28m, last activity 2026-12-30T19:58:04.000Z; assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 31m, last activity 2026-12-30T19:55:00.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `space` entered idle (was active), age 30m, last activity 2026-12-30T19:55:14.000Z; assignment: unknown
