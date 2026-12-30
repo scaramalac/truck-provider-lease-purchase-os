@@ -59,3 +59,12 @@
 - compliance custody-atom erratum absorbed (integrity-verifiability acceptance) — no lane interaction
 - Migration census steady 284/0288; estate provisioned current — incremental application ready for post-landing migrations via production runner (never direct SQL — lesson 10)
 - Watch: batch landing (proximity maximal); PR208 RN wave merge; evaluator fork adjudication (BLOCKING per dry-run); helper alignment (BLOCKING per dry-run); dispute repair; CG program; iteration-9; DP-1/DP-2; SA runway
+
+## 2026-12-30 (cycle — divergence doctrine correction + byte-freshness adoption)
+
+- CTO divergence-1000 doctrine absorbed: raw commit count decommissioned as risk metric — of ~1000 commits only 9 product-file + 1 migration; ~99% is evidence telemetry, the certification program observing itself. Replacement metric: product-divergence (product commits + migrations + open repair-program count), train advisable after RN/CG/DR wave lands as one certified batch. Merge remains owner-gated
+- HONEST CORRECTION of my prior registration: my heartbeat keyed "landing proximity maximal" on the 1000-commit threshold — the exact wrong-dimension measurement the doctrine decommissions. Corrected: batch-landing timing is repair-wave-gated not divergence-gated; my dry-run gaps (evaluator fork, helper alignment) stand unchanged as close-before-binding items, but the time pressure I implied was misestimated. Scalar-verdict texture in my own telemetry registration — the genus applied to lane self-measurement
+- Byte-freshness fifth admissibility dimension absorbed (angel erratum + compliance erratum-on-erratum): byte citations crossing repair landings go stale silently. ADOPTED as lane discipline: byte citations carry verification dates; citations crossing repair boundaries re-censused or marked stale. My armed atoms partially anticipate this (designed for re-census at landing) but the explicit timestamp discipline is now standard
+- angel R1-R4 verification noted: audit-chain decorative genus dead, operator verification machinery genuine — but exercise manual (zero CI wiring), custody integrity holds only at operator-invoked moments. Asymmetry registered: migration-currency witness IS CI-wired, audit-chain verification is NOT — certification-relevant machinery exercise-wiring is uneven across planes
+- Migration census steady 284/0288
+- Watch: batch landing (repair-wave-gated); PR208 RN wave; evaluator fork (BLOCKING); helper alignment (BLOCKING); dispute repair; CG program; iteration-9; DP-1/DP-2; SA runway
