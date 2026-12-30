@@ -446,3 +446,29 @@ retasking; one-cycle responsive.
    negative on all five measured tables (byte-scan of migrations 0283-0288).
 5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (27 rows); 197 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 13 — controlled-experiment era: noise model fully experimental, triangle complete (ledger rows 28-29)
+
+1. R11-L213 — CONTROLLED PURE-CPU EXPERIMENT, a prediction-refuting negative result: 8
+   spinners on 8 cores, genus-two interleaved, recovery-verified. Hoisted inflated 6x
+   (7.2->43ms mean) — NOT CPU-immune; ratio COMPRESSED (5.6x worst) where naive R11-L207
+   predicted amplification. The simple amplification story is refuted as universal; causality
+   clean (genus2 snapped to 3.7ms on spinner death). Registered as the noise model's most
+   valuable negative result.
+2. R11-L214 — CONTROLLED MEMORY-BANDWIDTH EXPERIMENT completing the triangle: 4 workers
+   scanning 256MB cache-hostile regions each. Hoisted inflated 5.4x controlled (2.9->15.8ms),
+   canon 2x — compression arm confirmed experimentally, not just opportunistically. Bonus:
+   quiet canon 83-92ms matched artifact-era 74-81ms — the fleet contention era has COOLED,
+   independently validating the era's elevated baselines as environmental.
+3. TRIANGLE SYNTHESIS — contention hurts most when it competes for YOUR binding resource:
+   fleet-mixed load (neighbor postgres running the same CPU/plpgsql-per-row work) amplifies
+   the ratio — the production-like regime, hence the repair's value in production remains
+   amplified; memory-bandwidth and pure-CPU regimes compress. Magnitude-class invariance
+   held across ALL arms: worst compression 3.6x opportunistic / 5.6x controlled — leverage,
+   never regression. Deliverable propagated same-cycle.
+4. The lane can now INDUCE host states on demand — noise doctrine converted from
+   observational to experimental science; future contention hypotheses testable same-cycle.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (29 rows); 199 findings. Canon scan clean; migration drift negative at 0288; texture
+   drift negative on all five measured tables. Lane in drift-surveillance standby pending
+   security adjudication.

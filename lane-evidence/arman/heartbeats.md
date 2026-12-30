@@ -90,3 +90,9 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: management write-depth byte-exact + linkage-circumvention tranche refinement
 - Trigger anatomy exact (scoped conditional protection, doctrine-literate error). Refinement: allocation-intents linkage plane has NO append-only protection estate-wide — injection-depth circumvention: delete linkage row, protection predicate dissolves. Tranche input: generalize AND either protect linkage planes or invert predicate to posted-state lifecycle (stronger — artifact-local, cannot be circumvented through adjacent tables). 0139 maintenance hatch correctly closed — genus executed right. Evidence: arman-management-write-depth-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: invitation plane byte-exact + resurrection-through-invitation texture
+- Claim atomicity, sibling revocation (correctly org-scoped), server-bound inheritance, anonymous audit — all exact. Additive: user_roles conflict-restore makes invitation the documented resurrection path — revocation analysis must account for it estate-wide. Compliance canon-adopted my linkage-circumvention refinement correctly (self-referential protection doctrine). Evidence: arman-invitation-plane-corroboration-2026-12-30.md.
+
+## 2026-12-30 — ORIGIN-MOMENT closure byte-verified: era hazard THREADED — machinery-existence-keyed narration
+- Species-divergent narration exact; decisive atom: render branches on obligation-row EXISTENCE not election label — era rows get honest pre-dates-machinery copy, recovery narration impossible for unsweepable rows. My CG-7 hazard byte-avoided by construction. Lineage parity present. Era copy correctly conservative pending adjudication (neither promises nor excludes — the adjudication still owed). Arc residual inventory: era adjudication execution alone. Evidence: arman-origin-moment-closure-verification-2026-12-30.md.
