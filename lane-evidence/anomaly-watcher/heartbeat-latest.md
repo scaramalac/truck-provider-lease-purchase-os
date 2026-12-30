@@ -910,3 +910,9 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Force-push CLEAN both branches; main forward cd841294→f738188f verified legitimate. Zero true collisions. Burst 128/12h — first sustained decline off the 149 peak.
 - New CTO directive in canon: documented-rights-violation repair — enforcement-doctrine program continues at velocity. Scanner authority question ~8.5h unanswered amid a visibly deep adjudication queue; latency contextualized, measurement continues.
 - Mission-2 finance surface: no new diffs. Scanner escalation ~44.5h. Cert FINAL computed ~141.5h.
+
+
+## Witness cycle 2026-12-29 ~17:15Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward f738188f→d04ccb6e verified legitimate. Zero true collisions. Burst 136/12h — volatile in the 107-149 band, no sustained direction.
+- Mission-2 finance surface: no new diffs. Scanner escalation ~45h; authority question ~9h. Cert FINAL computed ~142h.
