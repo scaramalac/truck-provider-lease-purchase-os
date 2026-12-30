@@ -763,3 +763,4 @@
 - 2026-12-30T20:20:23Z `6ffaa3fae` — POST-ENFORCEMENT CENSUS: last pure-deletion 19:25 UTC, enforcement deployed 19:42 UTC, latency-optimizer commit 19:58 UTC is FIRST CLEAN commit in measurement history — census now standing effectiveness monitor
 - 2026-12-30T20:46:54Z `e856ad9be` — post-enforcement census absorbed fleet-wide (viktor/pat cite first-clean-commit); adverse-action notice mortality multi-lane corroborated; export-injection PASS uniform 8 surfaces
 - 2026-12-30T21:14:10Z `d76e30c79` — quiet consolidation: export-injection adversarially probed PASS, render-injection single-site static CSP-locked; injection-resistance verification wave complete
+- 2026-12-30T21:35:13Z `7ba81268a` — effectiveness UPGRADED: 0 cross-lane writes in 94 post-deployment commits incl 3 latency-optimizer replications (previously deletion-per-commit); PR210 MERGED closing CI-red blocker
