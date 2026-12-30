@@ -193,3 +193,8 @@
 - All nine orphan PRs CLOSED (authenticated-verified live), zero reopens
 - Four open PRs — ALL FOUR mergeable=True unstable: zero conflicts anywhere in register; unstable consistent with evidence-scan red decomposition canon; arsen heartbeat registers PR207 approve — review activity begun; #204 quiet 4h01m senior
 - Canon: CTO cosmetic-governance adjudication implement-over-retire ratified sweep semantics directed consumption-census standing atom; drift c603-604 70th replication full instrument independence execution-verified; divergence 697; product divergence steady one migration 0288
+
+## cycle 410 — 2026-12-30T05:31:07Z
+- All nine orphan PRs CLOSED (authenticated-verified live), zero reopens
+- Four open PRs — mergeability FLAPPING registered as measurement texture: 204/205/207 back to null after being True last cycle while 206 (quiet feature base) holds True stable — base-velocity hypothesis confirmed by register's own panel: GitHub invalidates mergeability on hyperactive bases; zero conflicts when computed
+- Canon: heartbeat-growth structural-species escalation — rotation pattern + canon-push scan for CTO adjudication; qa+arman rotation byte-preserving split under evidence-size limit validate-red critical-path relief; cosmetic-governance absorption; divergence 710; product divergence steady one migration 0288
