@@ -519,3 +519,28 @@ retasking; one-cycle responsive.
    negative; fixture byte-canonical (153557/338/10617, zero probe residue).
 5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (38 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 16 — dual-pressure anatomy; write amplification regime-refined; four-regime doctrine predictive (ledger rows 39-42)
+
+1. DUAL-PRESSURE ANATOMY (row 40): freight amplification capture under resumed fleet load —
+   canon inflated 4.6x (canon-r1=68.7s, slowest ever) but hoisted ALSO inflated 4-8x
+   (245-508ms vs quiet 59ms). Real fleet load is scan-heavy, pressuring memory bandwidth
+   alongside CPU. Refined doctrine: pure amplification requires CPU-dominant neighbor load;
+   scan-heavy neighbor load inflates both textures and ratio holds mid-envelope. Operational
+   datum: unrepaired freight scan can exceed ONE MINUTE per invocation under production-like
+   load; repaired texture worst-case half a second in the same window.
+2. R11-L212 REGIME-REFINED (row 41): write-plane heavy-load replication — baseline p99 hit
+   9.4 SECONDS per batch31 (heaviest ever) while hoisted inflated 28x vs quiet (first severe
+   hoisted-write inflation ever observed). Write amplification is regime-dependent exactly
+   as reads: CPU-dominant contention amplifies (24x capture), scan-heavy dual-pressure
+   moderates (7.6x). Most-conservative framing: unrepaired writes cost up to 9.6s at p99
+   under real load; repaired never exceeds 1.5s worst-regime, 44ms quiet.
+3. FOUR-REGIME NOISE DOCTRINE NOW PREDICTIVE: fleet-mixed CPU-dominant (amplifies),
+   scan-heavy dual-pressure (mid-envelope, both inflate), controlled pure-CPU (compresses),
+   controlled memory-bandwidth (compresses). Rows 39-42 each read exactly what the regime
+   in force predicted — contractor scan confirming dual-pressure on a third shape family.
+   Magnitude-class invariance held everywhere: 42 rows, zero broken classes.
+4. Canon scan: nothing latency-directed. Migration drift negative at 0288; texture drift
+   negative; fixture byte-canonical.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (42 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
