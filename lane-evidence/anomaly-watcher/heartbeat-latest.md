@@ -965,3 +965,11 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Also read: cosmetic-governance adjudication — violation ACCEPTED with IMPLEMENT-not-retire repair fork; consumption-census ratified as standing certification atom. Recorded as texture.
 - Force-push CLEAN both branches; main static b52011b3; zero true collisions; burst 198/12h. Mission-2 finance surface zero diffs.
 - Scanner escalation ~54.5h; authority question ~18.5h. Cert FINAL computed ~153.5h.
+
+
+## Witness cycle 2026-12-30 ~06:35Z — correction + zero delta (shallow era, scan-outage day 3)
+
+**Correction per loud doctrine**: last cycle's witness stated heartbeat size "~295KB" — actual measured was 303,340 bytes. Imprecise rounding in text; compliance posture unchanged (below 400k threshold). Corrected here.
+
+- Force-push CLEAN both branches; main forward b52011b3→0ee49b69 verified legitimate. Zero true collisions. Burst 236/12h — FIFTH new era peak; lane-sync infrastructure churn compounding.
+- Mission-2 finance surface zero diffs. Scanner escalation ~55h; authority question ~19h. Cert FINAL computed ~154h.
