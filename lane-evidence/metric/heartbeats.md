@@ -767,3 +767,4 @@
 - 2026-12-30T22:05:44Z `d5ad48d7e` — quiet post-merge consolidation; attestation-laundering genus three-for-three; repair-verification phase dominance registered fleet-wide
 - 2026-12-30T22:36:03Z `5dcd64d3b` — resume scan: enforcement HOLDING multi-hour (0 cross-lane writes in 154 post-deployment commits, 4 latency replications clean); election-theater + hardcoded reconciliation F2 second control; substance mortality #4
 - 2026-12-30T23:06:15Z `162039691` — census attribution CORRECTED per angel: added-lines authorship oracle; genus undercount exposed — 36 pure-deletions/24h not 22 (mis-attribution hid a third); verified byte-exact on 3 known instances
+- 2026-12-30T23:40:13Z `2e8fce164` — watch 457 era milestone PR210 first-merge; elections write-depth ERRATUM with probe-discipline amendment (target the valuable column); payment-deadline decorativeness asymmetric enforcement
