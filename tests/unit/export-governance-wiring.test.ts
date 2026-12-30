@@ -11,7 +11,11 @@ import { runtimeSourceFiles } from '@/lib/audit-evidence-read-inventory';
 // attachment dispositions and requires exact set equality with this
 // inventory: a new export route shipping without enforcement fails, a route
 // dropping enforcement fails, and an inventory entry outliving its route
-// fails.
+// fails. Legibility-of-refusal doctrine (CTO 2026-12-30): rejection no longer
+// leaves no trace — the enforcement path records an occurrence-exact refusal
+// audit event under the distinct controlled_export_refusal entity type, so the
+// ordering invariant now reads: a rejected export generates no bytes and records
+// no success evidence, but the refusal itself is always audit-legible.
 const controlledExportRoutes: ReadonlyArray<{ file: string; requestPath: string; grain: 'organization' | 'contractor' | 'record' }> = [
   { file: 'app/portal/statement.csv/route.ts', requestPath: 'GET /portal/statement.csv', grain: 'contractor' },
   { file: 'app/api/finance/general-ledger.csv/route.ts', requestPath: 'GET /api/finance/general-ledger.csv', grain: 'organization' },
@@ -55,6 +59,15 @@ describe('controlled-export route wiring pins', () => {
       expect(source, `${route.file} must record export evidence`).toContain('recordExportEvidence');
       expect(source, `${route.file} must sanitize export purpose`).toContain('exportPurpose');
       expect(source, `${route.file} must bind a content artifact hash`).toContain('artifactHash');
+    }
+  });
+
+  it('every controlled route guard call carries artifact and format identity for refusal recording', () => {
+    for (const route of controlledExportRoutes) {
+      const source = routeSource(route.file);
+      const guardCall = source.slice(source.indexOf('enforceControlledExportGuard({'), source.indexOf('enforceControlledExportGuard({') + 700);
+      expect(guardCall, `${route.file} guard must carry artifact identity so refusal audit events are occurrence-exact`).toMatch(/artifact:/);
+      expect(guardCall, `${route.file} guard must carry format identity so refusal audit events are occurrence-exact`).toMatch(/format:/);
     }
   });
 

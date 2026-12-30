@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   const programs = calculateAllPrograms(inputs);
   const fleet = fleetMix(body.fleetCounts ?? { contractor_owned: 0, standard_rental: 5, newer_rental: 5, all_inclusive: 5 }, inputs);
   // The guard runs before byte generation so a rejected export is never generated.
-  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1 });
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1, artifact: 'finance_profitability_scenario', format: 'pdf'});
   if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const pdf = await new Promise<Buffer>((resolve, reject) => {
     const doc = new PDFDocument({ size: 'letter', font: pdfRegularFont, margins: { top: 54, bottom: 54, left: 54, right: 54 } });
