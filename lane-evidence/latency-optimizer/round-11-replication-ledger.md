@@ -30,6 +30,7 @@
 | 2026-12-29 | pmr scan (canonical committed harness, byte-exact) | 29.5x / 33.2x | **23-33.2x — holds, widens slightly upward** | run via the artifact-era committed harness itself (round-11-interleaved-pmrscan-correctkey-harness.sh) — IN-SESSION RE-VALIDATION PROGRAM COMPLETE, all shapes re-confirmed post-doctrine-correction |
 | 2026-12-29/30-UTC | freight mgmt scan (drift surveillance, contention-spike window) | 259.6x / 175.1x | **envelope extends upward: 71-260x** — contention amplifies scan leverage, see R11-L207 | baseline swung 12s→49.5s (4x) across today's windows while hoisted moved only 117→191ms |
 | 2026-12-30-UTC | contractor scan (post-spike window) | 115.4x / 191.2x | **113-191x — holds, upper edge extended slightly** | honestly registered: baselines (19.8-24.5s) show contention had COOLED by measurement time — not a valid amplification test; amplification-shape-generality remains open |
+| 2026-12-30-UTC | detail view statement+lines join (floor-shape verification per R11-L210) | 1.59x / 2.03x / 1.59x / 1.62x / 1.50x, n=5 | **floor CONFIRMED 1.5-2.0x — the one true floor shape** | rows examined genuinely small (1 statement + 39 lines via indexed access); EXISTS-per-line residue uncapturable per artifact 68; absolute cost small (~9-12ms baseline) — the 'never slow' classification survives replication |
 
 ## Findings
 
