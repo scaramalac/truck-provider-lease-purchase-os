@@ -1,4 +1,4 @@
-# SWARM BOT early warnings — current (2026-12-30T06:21:04.034Z)
+# SWARM BOT early warnings — current (2026-12-30T06:19:50.308Z)
 
 Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **17**.
 
