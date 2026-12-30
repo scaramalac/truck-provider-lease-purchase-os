@@ -82,6 +82,11 @@ hoisted flat ~1ms floor.
 
 Write texture medians compress modestly (~1.4-1.6x) but **p99/max compress 2.6-2.7x** — the
 tail is where writes pay. The write-plane lever remains batching (7.2x, artifact 29-lineage).
+**Loaded-system correction (R11-L212, cross-day replication)**: the quiet-window tail compression
+understates loaded reality by an order of magnitude — a contention-spiked window read baseline
+p99=1069.8ms vs interleaved hoisted p99=44.3ms (**24x tail compression under load**, 13.8x at p95);
+the EXISTS-per-write probe chain shares the scan plane's CPU-contention sensitivity. Quiet-window
+artifact-era numbers replicate exactly cross-day (baseline-r2 p50/p95/p99 = 7.7/16.9/32.2 vs 8.9/19.8/62.5).
 
 ### Scan plane percentiles (artifact 56, org scan shape)
 

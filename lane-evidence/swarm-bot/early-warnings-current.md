@@ -1,18 +1,19 @@
-# SWARM BOT early warnings — current (2026-12-30T10:56:03.917Z)
+# SWARM BOT early warnings — current (2026-12-30T12:01:02.283Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **18**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **17**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 2h 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T08:03:00.000Z |
+| critical | cto | dead | 3h 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T08:07:30.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 
 ## Freeze-window warnings
-- **warning** 1289f58 touched validation-surface-touch during active freeze without detected ratification: ci-doctor: validate scan-starvation repair — scan battery upstream of advisory npm audit
-- **critical** 9c577fd landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: witness exit-code contract repair — mutation-discovered libuv teardown crash
-- **critical** c235dea landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: grandfathered-artifact integrity pass — size-independent mutation detection, mutation-verified
+- **critical** f1215f0 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(traceability): re-pin ci.yml citations in REQ-030/032/057/058 — cumulative step-insertion drift
+- **warning** e980b77 touched validation-surface-touch during active freeze without detected ratification: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** 0b08235 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** d03c206 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 0eb8e53 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** edb26f2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 054b7fe landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
@@ -26,5 +27,3 @@ Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **18**.
 - **critical** 657e933 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: evidence-artifact-size-scan hermetic conversion (SH-2) + violation surfacing evidence
 - **critical** e2fa8fd landed on a frozen product surface after HARD FREEZE with no exemption channel: fix(metric): regression-of-repair — remove reintroduced host-specific v5-docs default
 - **critical** 2882b30 landed on a frozen product surface after HARD FREEZE with no exemption channel: scan-estate hermeticity: shared git-tree-inputs module + host-absolute-path-scan conversion (proof-of-pattern)
-- **critical** 23bce0c landed on a frozen product surface after HARD FREEZE with no exemption channel: corruption scan self-reference repair: representation-escaped specimens — watcher does not exempt itself
-- **critical** 645982d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
