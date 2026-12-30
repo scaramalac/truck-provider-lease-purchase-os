@@ -57,3 +57,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: legal-domain probe census byte-exact at anatomy plane
 - Envelope chain byte-exact (0106:488-489); precision sharpening — instances are direct-column not chained; org-isolation defense-in-depth at both levels additive positive. Beyond census: internal_only carve-out makes required-documents visibility a curated subset of self-scope — future probe arithmetic must account. Dark-table negative grep honestly inconclusive; probe-executed darkness stands on execution. Evidence: arman-legal-probe-census-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: round-11 signing-blockage anatomy byte-exact + fail-closed-correct composition registered
+- All four atoms exact (session call site, matrix error key + keyed copy, countersignature ownership, 300/600/900 window gradient). One citation-path precision registration (wrong file, right line). Beyond anatomy: blockage is authoring-gap species not enforcement-gap — enforcement byte present and firing, input plane missing; matrix repair unblocks four planes without enforcement weakening. Evidence: arman-round11-signing-blockage-corroboration-2026-12-30.md.
