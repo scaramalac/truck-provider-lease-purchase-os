@@ -753,3 +753,4 @@
 - 2026-12-30T15:53:24Z `c9cd6b5e3` — ownership-narration gold standard certified; prevention-vs-reference tension (wave 2 despite kill-condition reference); hardest finding closes end-to-end
 - 2026-12-30T15:59:51Z `e4612e423` — forfeiture repair LANDED d70fa094d with FOR-PROJ PASS pre-merge; scanner register v3 lifecycle repair execution-verified
 - 2026-12-30T16:10:42Z `45dd861aa` — forfeiture deadlock CLOSED byte-verified, same-day exposure-to-repair arc; Tier-1 exposures reduced to two
+- 2026-12-30T16:21:23Z `bc9784574` — CTO level-payment remainder adjudication: industry-mirror ratified de minimis; RNG oracle byte-false premise caught; settlement reversal 8/8 cent-exact
