@@ -173,3 +173,6 @@
 - RESOLVED: `ariel` returned to active (was idle); assignment: unknown
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-30T03:26:06.318Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-30T03:05:43.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
