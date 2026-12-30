@@ -140,8 +140,8 @@ export async function createSettlementDraftAction(formData: FormData) {
       const latestDocs = freight.rows.map((row) => String(row.delivery_documents_submitted_at).slice(0, 10)).sort().at(-1) ?? periodEnd;
       const periodDays = inclusiveUtcDayCount(periodStart, periodEnd);
       const settlementWeeks = periodDays / 7;
-      const purchaseSchedules = await db.query<{ id: string; weekly_payment_cents: string; election_id: string }>(
-        `select ps.id,ps.weekly_payment_cents::text,latest_election.id election_id
+      const purchaseSchedules = await db.query<{ id: string; weekly_payment_cents: string; election_id: string; in_house_financing: boolean }>(
+        `select ps.id,ps.weekly_payment_cents::text,latest_election.id election_id,ps.in_house_financing
            from purchase_schedules ps
            join lateral (
              select election.id,election.election_event_type,election.effective_date
@@ -391,8 +391,26 @@ export async function createSettlementDraftAction(formData: FormData) {
         );
         for (const exitSchedule of exitSchedules.rows) {
           const openAccrualCents = Number(exitSchedule.open_accrual_cents);
-          if (openAccrualCents <= 0) continue;
           if (exitSchedule.continuation_permitted && exitSchedule.continuation_election_id && exitSchedule.continuation_election_type === 'direct_payment_elected') continue;
+          // Projected-totality minting (CTO forfeiture-deadlock adjudication 2026-12-30,
+          // binding): the line is minted at the deterministic projected total — open
+          // accrual at draft PLUS the principal accruals of exactly the installments this
+          // final settlement will itself sweep. The enumeration source is the same
+          // tractorInstallments array whose allocation intents were minted above and whose
+          // consumption at posting writes the accruals, so the projection is a pure
+          // function of draft-committed state — deterministic, not an estimate (FOR-PROJ-1).
+          // Posting then resolves against transaction-current state: constraint A holds
+          // because the sweep accrues exactly what the projection enumerated; constraint B
+          // holds because the line was minted at the same total. Any intervening
+          // purchase-credit-affecting event falsifies the equality and the keyed staleness
+          // refusal fires — ratified correct fail-closed texture, never rescued by
+          // recomputation. The accrual gate is byte-mirrored: only in-house schedules
+          // accrue at consumption, exactly as purchase-payment-allocation.ts writes.
+          const projectedSweepPrincipalCents = schedule && schedule.in_house_financing && exitSchedule.id === schedule.id
+            ? tractorInstallments.reduce((sum, installment) => sum + installment.principalCents, 0)
+            : 0;
+          const projectedTotalCents = openAccrualCents + projectedSweepPrincipalCents;
+          if (projectedTotalCents <= 0) continue;
           const forfeitureSourceReference = `purchase-credit-forfeiture-${exitSchedule.id}-${statementId}`;
           await db.query(
             `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,purchase_schedule_id)
@@ -400,8 +418,8 @@ export async function createSettlementDraftAction(formData: FormData) {
             [
               context.organizationId,
               statementId,
-              `Purchase credit forfeited on final equipment-transaction termination: $${(openAccrualCents / 100).toFixed(2)}; separate contractor-visible noncash ownership-credit loss line; no cash deduction, no settlement-net reduction, and never reduces escrow or reserve refunds.`,
-              -openAccrualCents,
+              `Purchase credit forfeited on final equipment-transaction termination: $${(projectedTotalCents / 100).toFixed(2)}; separate contractor-visible noncash ownership-credit loss line; no cash deduction, no settlement-net reduction, and never reduces escrow or reserve refunds.`,
+              -projectedTotalCents,
               forfeitureSourceReference,
               'Purchase-credit forfeiture on early exit is loss of ownership-path credit only; it is not liquidated damages, not a penalty, not an additional charge, and never reduces escrow or reserve refunds.',
               exitSchedule.id
