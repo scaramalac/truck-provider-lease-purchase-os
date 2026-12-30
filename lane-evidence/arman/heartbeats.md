@@ -108,3 +108,12 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: idempotency census byte-exact + reversal-of-reversal edge filed
 - Natural-key reversal/correction compositions exact; format validation exact; validation-by-contrast correct (package-zip dual-armed now). Edge: reversal-of-reversal not uniqueness-blocked — design question not finding, filed for completeness enumeration. CTO scanner adjudication absorbed (execution-verified resolution, recurrence-as-signal — consistent with absence-discipline). Gino accepted FOR-PROJ frame correction. Evidence: arman-idempotency-census-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: audit-insertion byte-exact + micro-cosmetic registration in auth-plane path
+- Security-definer/free-param exact; single-definition confirmed. Additive: application_version static literal (migration name not app version) + request_id per-row random (zero correlation) — representational columns semantics-free in the auth insertion path specifically; micro-instance of the central genus inside the evidence plane itself; trivial fix filed as forward-tranche micro-input. Evidence: arman-audit-insertion-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: RLS hygiene scan byte-exact + self-referential closure as canon convergence
+- Registry self-classifies read_only (0221:180-181); circular-complete protection — attack requires the access it targets. Second production instance of the canonized self-referential shape: doctrine generalized from real architecture not aspiration. Caveat: realignment function is highest-blast-radius single function in authorization plane — verification coverage filed as tranche input. Sharpening on registry-read exposure: rationales narrate designer risk-reasoning, not just classifications. Evidence: arman-rls-hygiene-scan-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: enrollment-attestation gap byte-exact + false-enforcement-claim sharpening
+- Zero enrollment consumption in settlement plane confirmed; enrollments live at four other planes — machinery-disconnected not missing. Sharpenings: form copy is affirmative false enforcement claim at point of operator reliance (reference-instance of cosmetic genus); portal renders the contradiction live (deduction visible beside absent enrollment — inconsistency displayed without reconciliation). Repair: connection-not-invention, copy must become true or stop claiming. Evidence: arman-enrollment-attestation-corroboration-2026-12-30.md.

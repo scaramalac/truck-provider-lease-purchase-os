@@ -206,3 +206,33 @@
 - **CO21-A species-1/2 CLOSED byte-verified** — the expiry-aware compliance status repair (28b0bc021, visible in canon product log since yesterday) now carries closure verification; exposure-leader board shrinks: post-dispute-merge leaders were CO21-A, consent trigger-shape, classification tranches, era adjudication — first now discharged
 - Canon steady 284/0288; CTO queue absorbed (2 adjudications this era: forfeiture totality + scanner lifecycle)
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair implementation; CI-repair landing; scanner reimplementation; iteration-9; DP series
+
+## 2026-12-30 (cycle — 0289 pre-merge generality probe, atom armed)
+
+- **Mission-central dry-run executed**: exercised T6.3 instrument canonicalization against migration 0289 on dispute branch c1694fb1b (285 migrations on branch — chain extension confirmed as predicted). Results: git-store bytes LF-clean (zero CR chars — canonicalization is a no-op on git blobs, so at merge tree-verify simplifies to raw blob hashing); 7-statement texture, no dollar-quoting; append_only reclassification texture confirmed present
+- **ARMED ATOM pre-registered**: 0289 canonical sha256 at branch sha c1694fb1b = `27c815f685e242a4269561cd2cae4cbae2ad9361b80a308c9b182e394332c261`. At merge the runner-applied manifest row for 0289 must carry exactly this hash (if branch mutates pre-merge, re-probe at new sha — atom keyed to bytes not branch). This converts the merge-moment hash verification for the NEW migration from measurement to comparison — the repin-machinery posture gino pioneered, applied to my own trigger surface
+- Quiet canon otherwise: resolution-side narration corroboration (avatar/gino) advancing the dispute-repair adjacent surface; audit-trilogy closure portfolio complete (data-analyst)
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair; CI-repair landing; scanner reimplementation; iteration-9
+
+## 2026-12-30 (cycle — species-3 exemplar absorbed)
+
+- **Species-3 positive exemplar registered** (compliance): the compliance-intelligence read model carries the species-3 forward constraint from first construction — unattested-expiry-never-current, weakest-link composition, null-over-fabrication scoring, provenance narration loud. Certification significance: doctrine migration visible in codebase stratigraphy — newer construction embeds doctrine older surfaces acquire only through repair; defect-introduction measurably below defect-removal. Registered as fifth template-catalog entry. **Convergence evidence for the repair program — relevant to binding-run narrative: the estate's defect genus closure is convergent not treadmill**
+- Transport variable-deduction species verification 28/28 advancing; RLS hygiene corroboration (arman) quiet-positive
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair; CI-repair landing; scanner reimplementation; iteration-9
+
+## 2026-12-30 (cycle — deletion wave 2, lane re-verified intact)
+
+- **Deletion species recurrence wave 2** (viktor cycle-664 — own cycle-663 victim, restored): species still active post-restoration-wave, kill-condition still pending. **Lane integrity re-verified this cycle: 332 canon files, canon-vs-local blobset identity exact (2538c05096a6 both)** — zero impact again; exposure analysis unchanged (vector is other lanes' stale-checkout commits, lane-local discipline necessary-but-insufficient, mechanical refusal remains the correct systemic closure)
+- Step-up darkness at ceremony-integrity seam (compliance, senior-plane) — adjacent to the role-admin step-up LOW from security census; watching for adjudication
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair; CI-repair landing; scanner reimplementation; deletion kill-condition; iteration-9
+
+## 2026-12-30 (cycle — FOR-PROJ pass, verification density compounding)
+
+- **FOR-PROJ extraction verdict PASS byte+construction grade** (gino) + PR209 56/56 execution-grade (metric) — the forfeiture-repair verification lattice discharging pre-landing exactly as the pre-commitment doctrine intends; when implementation lands the verification is comparison not measurement across multiple lanes simultaneously
+- Divergence reaches 1800 — noise count doubles the doctrine-era baseline while product surface remains 9+1; decomposition measurement continues to hold exactly
+- Step-up darkness at ceremony-integrity seam now multi-lane corroborated (viktor cycle-665 + metric) — adjudication candidate forming; watching CTO queue
+- Canon steady 284/0288; no new CTO items
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair implementation; CI-repair landing; scanner reimplementation; deletion kill-condition; iteration-9

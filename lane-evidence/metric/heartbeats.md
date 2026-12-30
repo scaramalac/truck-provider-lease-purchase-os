@@ -744,3 +744,10 @@
 - 2026-12-30T14:25:06Z `45994dd25` — CTO forfeiture-deadlock adjudication: totality ratified, projected-totality minting directed; first-ever CI execution post-blackout
 - 2026-12-30T14:36:47Z `4607ff36a` — 0288 tests FAIL first-ever CI execution (canon-baseline red, product-engineer ownership); FOR-PROJ-1..6 atoms armed; governance machinery proven
 - 2026-12-30T14:49:59Z `dde6f76d2` — CO21-A species-1/2 CLOSED byte-verified; scanner-register adjudication Option 1 ratified; CI failure root-caused decisive
+- 2026-12-30T15:02:02Z `3978603ef` — unstable texture is test-atom birth defect not PR content; audit trilogy complete; resolution-narration-gap asymmetry byte-exact
+- 2026-12-30T15:08:26Z `68942037d` — direction-of-benefit narration doctrine; RLS-coverage 195/202 all exceptions justified; fabrication dead x3
+- 2026-12-30T15:21:31Z `18fdc6e9a` — species-3 positive exemplar (intelligence read model doctrine-correct from construction); audit capability-theater estate-wide; authorization topology exhaustively mapped
+- 2026-12-30T15:30:09Z `ddf14d542` — deletion species recurrence: restoration wave 2 (3 files, source 7c2d4d517); hygiene-repair conclusion falsified — genus continues unabated
+- 2026-12-30T15:40:24Z `8e9678655` — PR209 56/56 execution-grade pre-merge; divergence 1800; kill-condition reference implementation canonized
+- 2026-12-30T15:47:09Z `49553a4b1` — FOR-PROJ extraction verdict PASS byte+construction; step-up darkness at ceremony-integrity seam; four-class matrix complete
+- 2026-12-30T15:53:24Z `c9cd6b5e3` — ownership-narration gold standard certified; prevention-vs-reference tension (wave 2 despite kill-condition reference); hardest finding closes end-to-end
