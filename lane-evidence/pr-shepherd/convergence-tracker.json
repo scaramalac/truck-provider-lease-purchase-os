@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T03:51:48Z",
+  "generatedAt": "2026-12-30T05:04:27Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "b19ff47829e9",
+    "originIntegration": "fd0c2c84e612",
     "originMain": "b52011b37446",
-    "note": "refs measured 03:51Z 2026-12-30 via ls-remote live"
+    "note": "refs measured 05:04Z 2026-12-30 via ls-remote live"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -673,13 +673,25 @@
       "timestamp": "2026-12-30T03:51:48Z",
       "verification": "authenticated curl live-verified 03:51Z \u2014 all nine CLOSED, zero reopens",
       "note": "Three open PRs \u2014 PR206 mergeability RESOLVED mergeable=True mstate=unstable (checks pending/failing but no conflicts) first mergeability data of era; #204 quiet 168min senior; cosmetic-governance genus ceremony-without-substance enforcement-inversion doctrine; atlas generation immutability lattice one-shot semantics byte-confirmed; divergence 670 era-record"
+    },
+    {
+      "cycle": 408,
+      "timestamp": "2026-12-30T04:32:06Z",
+      "verification": "authenticated curl live-verified 04:32Z \u2014 all nine CLOSED, zero reopens",
+      "note": "FOUR open PRs \u2014 #207 SR-DP-1 settlement write-depth classification tranche materialized per CTO adjudication (2 files +365, base integration); adjudication-to-PR pipeline executing for the money-plane classification program; #204 quiet 3h29m senior; divergence 687"
+    },
+    {
+      "cycle": 409,
+      "timestamp": "2026-12-30T05:04:27Z",
+      "verification": "authenticated curl live-verified 05:04Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Four open PRs \u2014 ALL FOUR now mergeable=True unstable (mergeability computed across board, no conflicts anywhere, checks pending fleetwide); arsen heartbeat registers PR207 approve \u2014 review activity beginning; CTO cosmetic-governance adjudication implement-over-retire ratified; drift 70th replication full instrument independence execution-verified; divergence 697"
     }
   ],
-  "lastCycle": 407,
-  "lastVerified": "2026-12-30T03:51:48Z",
+  "lastCycle": 409,
+  "lastVerified": "2026-12-30T05:04:27Z",
   "convergence": {
-    "measuredAt": "2026-12-30T03:51:48Z",
-    "divergenceCountIntegrationAhead": 670,
+    "measuredAt": "2026-12-30T05:04:27Z",
+    "divergenceCountIntegrationAhead": 697,
     "divergenceCountMainAhead": 33,
     "migrationOverlap": {
       "mainCount": 283,
@@ -692,12 +704,12 @@
       "tipMigrationIntegration": "0288_auth_throttled_attempt_audit_visibility.sql",
       "tipMigrationMain": "0287_actor_class_unclassified_provenance.sql"
     },
-    "mainMovement": "atlas wave continues \u2014 generation immutability lattice one-shot semantics byte-confirmed affirmative-overlap unsignable under schema",
-    "assessment": "product-plane divergence steady at one additive migration 0288; cosmetic-governance genus \u2014 negative-handling election ceremony-without-substance enforcement-inversion doctrine implement-over-retire adjudication input; throughput-decomposition velocity is composite; divergence 670 era-record continuing"
+    "mainMovement": "main stable post-atlas-wave; integration divergence 687\u2192697",
+    "assessment": "product-plane divergence steady at one additive migration 0288; CTO cosmetic-governance adjudication implement-over-retire ratified sweep semantics directed consumption-census standing atom; drift c603-604 70th replication full instrument independence execution-verified; arsen heartbeat PR207 approve tranche materialized \u2014 review activity beginning"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-30T03:51:48Z",
-    "openCount": 3,
+    "measuredAt": "2026-12-30T05:04:27Z",
+    "openCount": 4,
     "register": [
       {
         "number": 204,
@@ -705,15 +717,15 @@
         "author": "scaramalac",
         "createdAt": "2026-12-30T00:45:34Z",
         "updatedAt": "2026-12-30T01:03:00Z",
-        "ageMinutesAtMeasurement": 186,
-        "quietMinutes": 168,
+        "ageMinutesAtMeasurement": 259,
+        "quietMinutes": 241,
         "base": "devin/phase11-ancillary-election-consent",
-        "mergeable": "null",
-        "mergeableState": "unknown",
+        "mergeable": "true",
+        "mergeableState": "unstable",
         "changedFiles": 1,
         "additions": 100,
         "deletions": 0,
-        "assessment": "evidence-atoms; quiet 168min senior entry \u2014 approaching 3h; mergeable never computed on this one",
+        "assessment": "evidence-atoms; quiet 4h01m senior; mergeability now computed mergeable=True unstable",
         "action": "none \u2014 tracking only"
       },
       {
@@ -722,15 +734,15 @@
         "author": "scaramalac",
         "createdAt": "2026-12-30T01:02:35Z",
         "updatedAt": "2026-12-30T01:27:00Z",
-        "ageMinutesAtMeasurement": 169,
-        "quietMinutes": 144,
+        "ageMinutesAtMeasurement": 242,
+        "quietMinutes": 217,
         "base": "devin/phase11-ancillary-election-consent",
-        "mergeable": "null",
-        "mergeableState": "unknown",
+        "mergeable": "true",
+        "mergeableState": "unstable",
         "changedFiles": 11,
         "additions": 254,
         "deletions": 14,
-        "assessment": "CTO-directed repair; qa absorbed verification PASS; base of #206 stack",
+        "assessment": "CTO-directed repair; qa absorbed PASS; mergeable=True unstable; base of #206 stack",
         "action": "none \u2014 tracking only"
       },
       {
@@ -739,7 +751,7 @@
         "author": "scaramalac",
         "createdAt": "2026-12-30T03:02:41Z",
         "updatedAt": "2026-12-30T03:02:41Z",
-        "ageMinutesAtMeasurement": 49,
+        "ageMinutesAtMeasurement": 122,
         "base": "devin/refusal-narration-legibility",
         "head": "devin/floor-deferral-dispute-wiring",
         "mergeable": "true",
@@ -747,10 +759,27 @@
         "changedFiles": 8,
         "additions": 744,
         "deletions": 12,
-        "assessment": "CTO queue-jump repair stacked on #205; FIRST mergeability resolution of era: mergeable=True unstable \u2014 no conflicts, checks pending/failing",
+        "assessment": "CTO queue-jump repair stacked on #205; mergeable=True unstable",
+        "action": "none \u2014 tracking only"
+      },
+      {
+        "number": 207,
+        "title": "fix(settlement-privileges): classify contractor read_only on settlement money plane \u2014 SR-DP-1 tranche",
+        "author": "scaramalac",
+        "createdAt": "2026-12-30T04:05:57Z",
+        "updatedAt": "2026-12-30T04:05:57Z",
+        "ageMinutesAtMeasurement": 58,
+        "base": "devin/phase11-ancillary-election-consent",
+        "head": "devin/settlement-write-depth-classification",
+        "mergeable": "true",
+        "mergeableState": "unstable",
+        "changedFiles": 2,
+        "additions": 365,
+        "deletions": 0,
+        "assessment": "SR-DP-1 tranche; arsen heartbeat registers approve \u2014 review activity begun; mergeable=True unstable",
         "action": "none \u2014 tracking only"
       }
     ],
-    "note": "first mergeability data: #206 mergeable=True unstable; #204/#205 mergeable never computes \u2014 structural difference possibly because #206 bases on quiet feature branch vs busy integration"
+    "note": "all four mergeable=True unstable \u2014 zero conflicts anywhere in the register; unstable = checks pending/failing fleetwide consistent with evidence-scan red decomposition canon; review activity beginning on #207"
   }
 }
