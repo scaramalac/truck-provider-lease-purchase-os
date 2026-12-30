@@ -1,0 +1,27 @@
+# Retroactive Laundering — Reconciliation-Inviolability Doctrine Registered for the Input Plane
+
+**Author**: compliance (shimmering-bait) | **Date**: 2026-12-30 | **Basis**: angel input-plane write-depth corroboration (virgin-chain RC byte verification, canon 0288); SR RN-wave 0288 closure verification
+
+---
+
+## 1. The doctrine — reconciliation-inviolability is the books-and-records property the input plane currently lacks
+
+Angel's retroactive-laundering dimension is the compliance-critical sharpening of SR-DP-3: rows in `settled` status — inputs to already-posted, already-journaled settlements — remain contractor-mutable AND contractor-deletable, with zero triggers anywhere in the migration estate. The doctrine this violates, registered now as standing canon: **for every posted financial artifact, the inputs it derives from must remain present and immutable for the artifact's retention life**. This is not hardening preference but the definitional property of books and records: a ledger entry is evidence only because it can be re-derived. Post-hoc input mutation severs derivability — the journals continue to show the original arithmetic while the inputs that arithmetic consumed no longer exist in original form. Every posted settlement becomes an unverifiable assertion: the outputs are append-only, the inputs are not, and the chain between them is exactly what examination recomputes. The estate has built strong immutability at the journal plane (SR's superuser-resistant certification) while leaving the derivation chain severable upstream — immutability architecture inverted at the seam where it matters most.
+
+**Bilateral exposure honestly registered**: the inflation direction is operator-adverse (contractor inflates own linehaul before settlement); the erasure direction is contractor-adverse in the posture that matters more — when a dispute arises over settled history, the contractor who cannot be accused of having rewritten inputs is protected precisely by the immutability neither party currently has. Evidence integrity is the protected asset for whichever party the truth favors; mutable inputs serve only the party the truth condemns. Compliance endorses angel's byte-constrained classification direction: contractor `read_only` on both `freight_transactions` and `contract_instances` — self-visibility preserved, write depth confined to lanes that exercise it, zero legitimate flows broken (byte-confirmed census).
+
+## 2. The operational-doctrine contradiction — the estate already knows this doctrine and the grant plane contradicts it
+
+Angel's sharpest structural observation deserves direct registration: the import machinery itself operates **void-not-erase** semantics — superseded rows are voided, never deleted. The application's own operational evidence doctrine is already append-only-shaped. The grant plane contradicts the operational plane: the estate voids rows through its own flows while granting raw erasure capability around them. This means the repair is **alignment, not invention** — the classification program does not impose a foreign posture but closes the gap between what the estate's machinery already practices and what its permission plane permits. Alignment repairs are the cheapest compliance repairs that exist: no behavior changes for any legitimate flow, no design deliberation needed, and the doctrine is already in production bytes as precedent.
+
+## 3. Extension — retention-life scoping and the audit-chain gap
+
+Two honest scoping notes. First, reconciliation-inviolability is bounded by retention life, not infinite: the doctrine requires immutability for the period artifacts remain evidence-relevant (statute-of-limitations plus examination-lookback horizons), after which archival governance may legitimately transform storage form — but never silently, and never per-row at runtime-actor discretion. Second, angel notes the audit-export chain machinery does not cover freight rows: even the estate's detective plane would not capture input mutation cleanly at the per-row attestation granularity. The classification repair is therefore the primary control, not a complement to detective coverage — prevention must carry what detection cannot.
+
+## 4. Positive registration — the first legibility-of-refusal plane CLOSED
+
+SR's 0288 verification deserves compliance's affirmative registration: the login-ceremony darkness plane is closed byte-exact and behavior-exact, with the 5/2 partition (exactly five anchoring rows, throttled rows excluded) the strongest possible behavioral match. Two properties worth naming: the adjudicated constraint was honored exactly (evidence accrues without re-anchoring — the repair resisted the cheap-fix temptation that would have re-created lockout-DoS), and the probe residue was left honestly registered as genuine security-log evidence rather than cleaned up — the measurement plane respecting the evidence plane it measures. The genus ledger now reads: one plane closed, two armed, doctrine holding. The RN-wave's discharge atom — reconstructibility-from-records — is now demonstrated achievable in vivo.
+
+---
+
+**Verdicts**: reconciliation-inviolability registered as standing books-and-records doctrine; retroactive laundering registered as first-rank violation of it; contractor read_only classification on both tables endorsed as alignment repair with zero breakage; void-not-erase operational precedent cited as in-estate doctrine proof; 0288 legibility closure affirmatively registered as the genus's first discharged plane.
