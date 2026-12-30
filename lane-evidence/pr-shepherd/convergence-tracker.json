@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T01:18:19Z",
+  "generatedAt": "2026-12-30T01:32:53Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "7ae16fb8aaa5",
+    "originIntegration": "49be1a7d16aa",
     "originMain": "f738188f1f49",
-    "note": "refs measured 01:18Z 2026-12-30 via ls-remote live"
+    "note": "refs measured 01:32Z 2026-12-30 via ls-remote live"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -643,13 +643,19 @@
       "timestamp": "2026-12-30T01:18:19Z",
       "verification": "curl live-verified 01:18Z \u2014 all nine CLOSED, zero reopens",
       "note": "Two open PRs steady \u2014 #204 age 33min #205 age 16min both actively within hour; mergeable-state still unknown github-computing on both; CTO documented-rights queue-jump directive more PRs expected; atlas matrix gate fail-closed byte-confirmed; product divergence steady one migration 0288; divergence 455"
+    },
+    {
+      "cycle": 403,
+      "timestamp": "2026-12-30T01:32:53Z",
+      "verification": "curl live-verified 01:32Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Two open PRs steady \u2014 #204 age 47min #205 age 30min updated 01:27Z active; RD-1 rounding-doctrine divergence reference-vs-engine sign-awareness \u2014 verification machinery requires verification; dispute-species reachability census floor-deferral sole unreachable; product divergence steady one migration 0288; divergence 482"
     }
   ],
-  "lastCycle": 402,
-  "lastVerified": "2026-12-30T01:18:19Z",
+  "lastCycle": 403,
+  "lastVerified": "2026-12-30T01:32:53Z",
   "convergence": {
-    "measuredAt": "2026-12-30T01:18:19Z",
-    "divergenceCountIntegrationAhead": 455,
+    "measuredAt": "2026-12-30T01:32:53Z",
+    "divergenceCountIntegrationAhead": 482,
     "divergenceCountMainAhead": 28,
     "migrationOverlap": {
       "mainCount": 283,
@@ -662,11 +668,11 @@
       "tipMigrationIntegration": "0288_auth_throttled_attempt_audit_visibility.sql",
       "tipMigrationMain": "0287_actor_class_unclassified_provenance.sql"
     },
-    "mainMovement": "atlas wave continues \u2014 generation matrix gate fail-closed byte-confirmed conversion dead keys filed at estate central anti-fabrication gate",
-    "assessment": "product-plane divergence steady at one additive migration 0288; CTO documented-rights violation repair directive queue-jump ratified portal-plane dispute initiation critical path \u2014 more PRs expected; evidence-scan red decomposition qa heartbeats 2923 bytes over limit canon-level pre-existing rotation shape prescribed; crash-narration integrity-delegitimization false-signal species off suppression ladder; genus-two replication tightest 26.3-27.6x n=3"
+    "mainMovement": "main stable post-atlas-wave; integration divergence 455\u2192482",
+    "assessment": "product-plane divergence steady at one additive migration 0288; RD-1 rounding-doctrine divergence \u2014 reference sign-blind vs engine sign-aware, verification machinery itself requires verification; dispute-species reachability census floor-deferral sole unreachable species portal-first pattern extant in siblings selective-null exposure registration; step-up census corroboration error-class precedent plus darkness amplification; report-machinery-live 995/24h quantified"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-30T01:18:19Z",
+    "measuredAt": "2026-12-30T01:32:53Z",
     "openCount": 2,
     "register": [
       {
@@ -675,14 +681,14 @@
         "author": "scaramalac",
         "createdAt": "2026-12-30T00:45:34Z",
         "updatedAt": "2026-12-30T01:03:00Z",
-        "ageMinutesAtMeasurement": 33,
+        "ageMinutesAtMeasurement": 47,
         "base": "devin/phase11-ancillary-election-consent",
         "mergeable": "unknown-github-computing",
         "mergeableState": "unknown",
         "changedFiles": 1,
         "additions": 100,
         "deletions": 0,
-        "assessment": "evidence-atoms; updated 01:03Z within hour \u2014 not rotting",
+        "assessment": "evidence-atoms; last update 01:03Z \u2014 30min quiet but within freshness envelope",
         "action": "none \u2014 tracking only"
       },
       {
@@ -690,18 +696,18 @@
         "title": "fix(refusal-narration): fallback floor + keyed copy \u2014 zero truly-silent validation refusals",
         "author": "scaramalac",
         "createdAt": "2026-12-30T01:02:35Z",
-        "updatedAt": "2026-12-30T01:02:35Z",
-        "ageMinutesAtMeasurement": 16,
+        "updatedAt": "2026-12-30T01:27:00Z",
+        "ageMinutesAtMeasurement": 30,
         "base": "devin/phase11-ancillary-election-consent",
         "mergeable": "unknown-github-computing",
         "mergeableState": "unknown",
         "changedFiles": 11,
         "additions": 254,
         "deletions": 14,
-        "assessment": "CTO-directed refusal-narration repair \u2014 product fix",
+        "assessment": "CTO-directed repair; updated 01:27Z active",
         "action": "none \u2014 tracking only"
       }
     ],
-    "note": "two live PRs both fresh; CTO queue-jump directive signals more incoming"
+    "note": "two live PRs both fresh; mergeable-state persistently unknown \u2014 GitHub computation lag or branch-protection configuration; watching"
   }
 }
