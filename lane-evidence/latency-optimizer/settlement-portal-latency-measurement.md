@@ -101,10 +101,10 @@ worst-case costs concentrate at peak load (R11-L118).
 | detail view (statement+lines join) | tens | **~1.45x** (corrected; EXISTS-per-line floor) | 68 corrects 62 |
 | contractor statements full scan (genus-two) | hundreds | **26-29x** under genus-two inlining | 79 |
 | paginated list (LIMIT-50) | ~50 | 1.2-1.5x | 48 |
-| contractor full-history aggregation | thousands | **156-177x** (correct-key corrected) | 71 corrects 58 |
+| contractor full-history aggregation | thousands | **36-177x, host-contention-sensitive** — cost-species divergence: hoisted shape is memory-bound heap seqscan, baseline is CPU-bound probe chain; cite with divergence caveat (R11-L201, replication ledger) | 71 corrects 58; ledger replication |
 | org-wide scans — freight/lines/journal/pmr/system | 1k-153k | **cross-day replicated envelopes**: freight 71-201x, lines 78-107x, journal 22.5-30x, pmr 23-30x, system 40-60x — ledger of record: `round-11-replication-ledger.md` (9 rows, zero broken magnitude classes) | 51-54 verified; ledger |
 | org-wide scan — settlement_statements | 338 | **~1.15x genus-one / 20-21x genus-two** (corrected) | 72 corrects 50; 73 |
-| contractor scan/aggregation | 153k | **156-184x** (correct-key corrected) | 70/71 correct 58/63 |
+| contractor scan | 153k | **113-184x cross-day replicated** (scan species — hard envelope) | 70 corrects 63; ledger |
 | system estate-wide scan | 153k | 40-60x | 61 |
 
 ## 4. Host-saturation awareness — methodology of record
