@@ -942,3 +942,14 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - Force-push CLEAN both branches; main forward 82aaaa62→b52011b3 verified legitimate. Zero true collisions. Burst 208/12h sustained at spike level — infrastructure-churn texture confirmed stable.
 - Mission-2 finance surface zero diffs. Scanner escalation ~46.5h; authority question ~10.5h. Cert FINAL computed ~143.5h.
+
+
+## Witness cycle 2026-12-30 ~05:25Z — object-store maintenance starvation event documented (shallow era, scan-outage day 3)
+
+**Starvation event witnessed first-hand this cycle — same genus as the scanner starvation:**
+- This lane's own git operations starved ~40 minutes: fetch/rebase hung across multiple shells, `ps` itself slow. Root cause byte-verified: `maintenance.lock` present in the SHARED object store (`lane-work/metric/.git` — the linked-worktree common dir) — object-store-wide git maintenance blocking fleet-wide operations. Multiple cross-lane git processes observed queued 40+ minutes.
+- Event self-resolved: maintenance completed, lock released, operations recovered cleanly. No intervention taken (correctly — killing active maintenance risks object corruption).
+- Witness significance: the scanner's starvation failures (freeze-window ETIMEDOUT genus) are now directly corroborated as a fleet-infrastructure texture, not scanner fragility — the shared object store serializes ALL lanes behind maintenance windows. Decision-relevant for scanner repair adjudication: scan scheduling around maintenance windows, or object-store replication, are infrastructure-plane mitigations independent of the schema question.
+- New CTO canon: cosmetic-governance adjudication (not yet read in detail — queued next cycle).
+- Force-push CLEAN both branches; main static b52011b3; zero true collisions; burst 186/12h still elevated but off the 209 peak.
+- Mission-2 finance surface zero diffs. Scanner escalation ~54h; authority question ~18h. Cert FINAL computed ~153h.
