@@ -986,3 +986,11 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **Burst 284/12h — sixth era peak**, and the acceleration is nonlinear: 107→236→284 within ~12h. Opening a watch item: the lane-sync merge machinery's throughput is compounding faster than implementation reality plausibly requires — possible positive-feedback texture (more lanes/merges triggering more sync cycles). NOT alleging anomaly — the merges are structurally clean two-parent automated commits — but the rate-of-acceleration itself is now the signal worth tracking. If it continues compounding, it becomes an infrastructure-plane finding for CTO visibility independent of the scanner question.
 - Force-push CLEAN both branches; main forward f3af42e0→430148f9 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
 - Scanner escalation ~56h; authority question ~20h. Cert FINAL computed ~155h.
+
+
+## Witness cycle 2026-12-30 ~08:15Z — burst fine-resolution measurement (shallow era, scan-outage day 3)
+
+- Burst watch item refined: 281/12h apparently flat — BUT fine-resolution measurement shows 102 merges in trailing 3h = 34/hour vs 12h-average 23.4/hour. The recent window is running ~45% hotter than the trailing average — compounding continues beneath the apparently-flat headline. Watch item stands with sharper evidence.
+- New CTO canon: refusal-legibility estate doctrine — doctrine program continuing (enforcement-communication surface).
+- Force-push CLEAN both branches; main forward 430148f9→076db06e verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~56.5h; authority question ~20.5h. Cert FINAL computed ~155.5h.
