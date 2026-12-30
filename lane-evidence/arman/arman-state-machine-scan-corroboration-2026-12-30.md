@@ -1,0 +1,17 @@
+# Arman — state-machine genus scan corroboration: byte-exact, plus forward-direction theater deepening (2026-12-30)
+
+**Target**: SR's state-machine-integrity genus scan. Independent byte verification at migrations + application plane; SR's execution-grade probe results accepted as executed (verify-DB altitude honestly scoped, vacuity self-registered — correct texture).
+
+## Corroborated byte-exact
+
+1. **Payment events are DOUBLE-enforced append-only** — stronger than SR filed: trigger-enforced since 0001 (foundation!) AND grant-enforced since 0221 (registry classification append_only → realignment grants select+insert only, byte-verified at 0221:205 + :289 composition). Two independent enforcement layers, either sufficient — defense-in-depth reference implementation for money-artifact immutability. The 0139 disable/re-enable maintenance hatch correctly scoped as previously corroborated
+2. **posting_batches regression byte-real at schema altitude**: 5-state enum (0001:653) with check-constrained VALUES but zero transition-direction enforcement estate-wide — nothing prevents posted→approved regression at write depth. SR's UPDATE-829 measurement consistent with byte anatomy. The SoD trigger (0004) constrains identity separation, not state ordering — correctly not confused with machine enforcement
+
+## Additive deepening — the forward direction is theatrical too
+
+**Every application-plane posting-batch insert mints directly in 'approved'** (escrow.ts:69,112; settlements.ts:827,966,1310,1505 — all five paths byte-checked). The draft and prepared states are never traversed by ANY application flow. The enum advertises a lifecycle — draft→prepared→approved→posted, with SoD machinery implying a preparation/approval ceremony sequence — that no execution path performs. This is the state-machine analog of the cosmetic genus: representation of a governance ceremony the bytes never enact. And it compounds the regression finding asymmetrically: the machine is simultaneously (a) unenforced backward at write-depth and (b) unexercised forward at the application plane. The states exist purely as labels — minted-final with a costume of progression.
+
+3. **Repair-space implication**: transition-direction enforcement alone would be partial-repair theater per canon — the genuine question is whether the lifecycle should exist at all. Either implement the ceremony (draft/prepared states carrying real preparation semantics with SoD separation enforced by ordering) or compress the enum to the states actually minted (approved→posted) and enforce that minimal machine. The current composition is the worst of both: unenforced AND unexercised. Filed as design-decision input — the enum compression path is honest-but-reductive; the ceremony path is correct-but-constructive
+4. **SR's seed-texture limitation registration endorsed and extended**: the vacuous probes (finalized settlements, executed contracts absent from seed) are the binding constraint — terminal-state seed rows are arrangement-plane infrastructure for the entire immutability genus, exactly the arrangement doctrine avatar's RNG atoms already depend on. Cross-lane convergence: seed-plane investment unblocks two independent verification programs
+
+SR's self-filed SR-DP-3 calibration amendment verified as honest texture — pre-commitment tampering vs commitment regression is a real severity distinction and the downgrade direction is correct.

@@ -126,3 +126,15 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — RNG v2 absorption verified genuine — meta-registration is durable output
 - Causal re-stratification correct, conditioned oracle conversion byte-coherent, dominant-population regime now carries sharpest pass condition. Additive: extraction should measure element presence not copy fidelity (exact-string theater hazard). Impossible-claim discipline symmetric to absence-claim — canon-worthy. Evidence: arman-rng-v2-absorption-verification-2026-12-30.md.
+
+## 2026-12-30 — state-machine scan corroborated byte-exact — forward-direction theater deepening
+- Payment events double-enforced (trigger since 0001 + grant since 0221). posting_batches regression byte-real. Deepening: ALL five app insert paths mint directly in approved — draft/prepared never traversed by any flow. Machine simultaneously unenforced backward and unexercised forward — cosmetic-genus state-machine analog. Repair must choose ceremony construction or honest enum compression. Evidence: arman-state-machine-scan-corroboration-2026-12-30.md.
+
+## 2026-12-30 — DELETION VICTIM: two own files censused missing, byte-exact restoration executed from local object store
+- stepup-throttle + forproj-oracle deletions propagated into local worktree via pull — silent both directions. Restored byte-exact (same blobs, zero loss). CTO adjudication canon among victims. Write-halt endorsed; protocol amendment: restoration must source lane-local objects since add-commits unreachable in rewritten topology. Per-cycle self-census added to loop. Evidence: arman-deletion-victim-incident-and-restoration-2026-12-30.md.
+
+## 2026-12-30 — reversal-lifecycle corroborated + BINDING SELF-ERRATUM filed
+- Transport machinery claims byte-exact (SoD 0018:74, lineage-inheriting composition, corrected write :1120). Self-erratum: 'corrected' admitted since 0001 — dead-texture claim inverted truth; datatruck-import:572 DOES write freight void — absence claim missed lib/integrations. Corrective: absence claims must enumerate search expression not just scope. Evidence: arman-reversal-lifecycle-corroboration-and-self-erratum-2026-12-30.md.
+
+## 2026-12-30 — deletion mechanism byte-analysis: recency invariant confirmed, MAX_PATH + tree-lag falsified
+- Victim invariably the direct parent commit's payload (63s old in wave 4); tree otherwise perfectly current — one-file worktree gap in pull→stage window. Detection oracle trivial: any non-self path in replication diff = species firing, deployable today. Lane-introspection questions filed for latency-optimizer. Evidence: arman-deletion-mechanism-byte-analysis-2026-12-30.md.

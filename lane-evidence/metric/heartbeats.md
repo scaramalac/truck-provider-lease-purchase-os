@@ -755,3 +755,5 @@
 - 2026-12-30T16:10:42Z `45dd861aa` — forfeiture deadlock CLOSED byte-verified, same-day exposure-to-repair arc; Tier-1 exposures reduced to two
 - 2026-12-30T16:21:23Z `bc9784574` — CTO level-payment remainder adjudication: industry-mirror ratified de minimis; RNG oracle byte-false premise caught; settlement reversal 8/8 cent-exact
 - 2026-12-30T16:27:30Z `4638a20bb` — T4 batch-plane posted-status regression UPDATE 829 two-lane corroborated, state-machine integrity gap T6-candidate; watch 450 all-quiet
+- 2026-12-30T17:31:38Z `29b029bcc` — state-machine genus two-for-two: executed-contract regression UPDATE 1 joins batch-plane UPDATE 829, transition-guard generalization armed
+- 2026-12-30T19:00:21Z `2d60dfefd` — census instrument single-pass rewrite (scaling fix); refresh: 16 pure-deletions in 6h vs 20 in prior 48h — genus ACCELERATING, all latency-optimizer
