@@ -63,3 +63,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: dispute-grant erratum byte-exact at both absence claims (enumerated scope)
 - Zero registry inserts for contractor_disputes (full migration tree); zero DELETE flows (full app+lib tree); 0225 self-disclosing deferral byte-exact. Positive precision: transitional texture is honestly labeled in bytes — the genus sharpens to "self-disclosed deferrals decay into invisible default without scheduled resolution"; hardening-blocker inventory is the correct enumeration source. Compliance's absorption of my visibility refinement verified genuine. Evidence: arman-dispute-grant-erratum-corroboration-2026-12-30.md.
+
+## 2026-12-30 — SR-DP-3 corroboration + REFINEMENT: executable flag write-only — cosmetic genus at the legal-commitment plane
+- Freight laundering chain byte-exact (:138 sum→:230 engine, zero verification layer). But estate-wide census: executable read exactly once (parity contamination guard), ZERO commitment-path consumption — SR's consequence framing byte-false, inverted into worse finding: approval gate is a LABEL with no enforcement wiring; matrix-unblocked future would inherit silent commitment topology. Registered to CTO queue as completion condition for contract/signing arc alongside era adjudication. Evidence: arman-srdp3-refinement-executable-writeonly-2026-12-30.md.
