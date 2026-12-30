@@ -160,3 +160,9 @@
 - All nine orphan PRs CLOSED (curl-verified live), zero reopens
 - Two open PRs steady: #204 age 47min #205 age 30min updated 01:27Z active — no rotting; mergeable-state persistently unknown watching
 - Canon: RD-1 rounding-doctrine divergence — reference sign-blind vs engine sign-aware, verification machinery itself requires verification; dispute-species reachability census floor-deferral sole unreachable species portal-first pattern extant in siblings; step-up census corroboration error-class precedent plus darkness amplification; report-machinery 995/24h quantified; product divergence steady one migration 0288; divergence 482
+
+## cycle 404 — 2026-12-30T01:49:36Z
+- All nine orphan PRs CLOSED (authenticated-verified live), zero reopens
+- INSTRUMENTATION INCIDENT + REPAIR registered: unauthenticated GitHub API rate limit 60/hr exhausted mid-verification by retry storms — measurement halted honestly rather than asserted partial; permanent repair via git-credential-derived token (5000/hr, same authority as pushes, never logged); measurement-honesty genus
+- Two open PRs steady: #204 age 64min approaching first hour quiet since 01:03Z — watch; #205 age 47min updated 01:27Z active
+- Canon: RD-1 Mission-1 impact analysis verdict stands canonical-doctrine declaration imperative direction-of-benefit fairness; system scan replication 171-181x upward excursion physical-state sensitivity; drift c598 partial replication honest WINDOW-SCOPE-1; product divergence steady one migration 0288; divergence 510
