@@ -193,3 +193,9 @@
 - WARNING: `compliance` entered idle (was active), age 1h 36m, last activity 2026-12-30T03:54:56.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - WARNING: `devin-coach` entered idle (was active), age 1h 35m, last activity 2026-12-30T03:55:24.000Z; assignment: unknown
 - CRITICAL: `security-reviewer` entered dead (was active), age 2h, last activity 2026-12-30T03:30:57.000Z; assignment: Security review/verdict relay
+
+## 2026-12-30T05:36:07.342Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-30T05:15:35.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-30T05:16:01.000Z; assignment: Independent wave verification; note stale heavy-green caveat
