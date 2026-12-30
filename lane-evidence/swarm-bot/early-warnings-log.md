@@ -314,3 +314,6 @@
 ## 2026-12-30T10:16:03.646Z
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-30T11:21:08.421Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-30T11:01:07.000Z; assignment: Merge-train regression watch
