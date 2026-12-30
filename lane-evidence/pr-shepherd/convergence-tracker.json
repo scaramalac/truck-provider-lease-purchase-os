@@ -789,10 +789,10 @@
     "note": "mergeability texture: #206 (quiet base) holds mergeable=True stable while all integration-based PRs flap null — base-velocity hypothesis confirmed by the registers own panel; no conflicts anywhere when computed"
   },
   "measurement": {
-    "measured_at": "2026-12-30T16:02:18Z",
-    "measured_by": "pr-shepherd watch cycle 449",
-    "git_ahead_count": 1851,
-    "git_behind_count": 66,
+    "measured_at": "2026-12-30T16:22:37Z",
+    "measured_by": "pr-shepherd watch cycle 450",
+    "git_ahead_count": 1892,
+    "git_behind_count": 67,
     "migration_sets_identical": false,
     "migration_divergence": {
       "shape": "additive-single-file",
@@ -804,12 +804,12 @@
       "modified_or_deleted_in_main": [],
       "shared_blobs_differing": 0,
       "shared_blobs_identical": 283,
-      "significance": "divergence 1822->1851, behind 65->66 (atlas credential-envelope recovery PASS direct-to-main); product divergence steady 0288"
+      "significance": "divergence 1851->1892 approaching 1900; behind 66->67; product divergence steady 0288"
     },
     "reconciliation_status": {
       "merges_observed": 3,
       "last_merge": "b4dc8fe at 2026-12-22 (third)",
-      "fourth_merge_significance": "critically overdue"
+      "fourth_merge_significance": "critically overdue; divergence velocity sustained ~40 commits/cycle"
     },
     "open_pr_register": {
       "count": 6,
@@ -818,61 +818,61 @@
           "title": "test(ancillary): dual-layer verification atoms for the 0284 not_applicable evidence gate",
           "created": "2026-12-30T00:45Z",
           "updated": "2026-12-30T13:52Z",
-          "age_minutes": 917,
-          "quiet_minutes": 130,
+          "age_minutes": 937,
+          "quiet_minutes": 150,
           "age_state": "active",
           "mergeable": null,
           "mergeable_state": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "quiet 2h10m"
+          "note": "quiet 2h30m"
         },
         "205": {
           "title": "fix(refusal-narration): fallback floor + keyed copy — zero truly-silent validation refusals",
           "created": "2026-12-30T01:02Z",
           "updated": "2026-12-30T13:19Z",
-          "age_minutes": 900,
-          "quiet_minutes": 163,
+          "age_minutes": 920,
+          "quiet_minutes": 183,
           "age_state": "active",
           "mergeable": null,
           "mergeable_state": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "quiet 2h43m"
+          "note": "quiet 3h03m — 3h crossed"
         },
         "206": {
           "title": "fix(floor-deferral-disputes): wire protected-party initiation across three suppression layers",
           "created": "2026-12-30T03:02Z",
           "updated": "2026-12-30T03:02Z",
-          "age_minutes": 780,
-          "quiet_minutes": 780,
+          "age_minutes": 800,
+          "quiet_minutes": 800,
           "age_state": "in-normal-range",
           "mergeable": true,
           "mergeable_state": "unstable",
           "base": "devin/refusal-narration-legibility",
           "stacked_on": "205",
           "reviews": 0,
-          "note": "quiet 13h00m — 13h crossed, never updated since creation"
+          "note": "quiet 13h20m never-updated"
         },
         "207": {
           "title": "fix(settlement-privileges): classify contractor read_only on settlement money plane — SR-DP-1 tranche",
           "created": "2026-12-30T04:05Z",
           "updated": "2026-12-30T04:05Z",
-          "age_minutes": 717,
-          "quiet_minutes": 717,
+          "age_minutes": 737,
+          "quiet_minutes": 737,
           "age_state": "in-normal-range",
           "mergeable": null,
           "mergeable_state": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "quiet 11h57m"
+          "note": "quiet 12h17m — 12h crossed"
         },
         "208": {
           "title": "feat(refusal-narration): wave-2 tranche (c) keyed copy — validation-channel final tranche",
           "created": "2026-12-30T06:23Z",
           "updated": "2026-12-30T13:20Z",
-          "age_minutes": 579,
-          "quiet_minutes": 162,
+          "age_minutes": 599,
+          "quiet_minutes": 182,
           "age_state": "active",
           "mergeable": true,
           "mergeable_state": "unstable",
@@ -883,74 +883,75 @@
         "209": {
           "title": "feat(settlements): negative-handling election effect chains — species-divergent",
           "created": "2026-12-30T08:15Z",
-          "updated": "2026-12-30T15:25Z",
-          "age_minutes": 467,
-          "quiet_minutes": 37,
+          "updated": "2026-12-30T16:02Z",
+          "age_minutes": 487,
+          "quiet_minutes": 20,
           "age_state": "active",
           "mergeable": true,
           "mergeable_state": "unstable",
           "base": "devin/refusal-narration-tranche-c",
           "stacked_on": "208",
-          "reviews": 0
+          "reviews": 0,
+          "note": "updated 16:02Z — iteration cadence continues"
         }
       },
-      "notes": "base-velocity texture 36th consistent observation. #206 crossed 13h quiet. #207 approaching 12h. honest registration: the active/static partition is deepening — the four integration-base+stack PRs iterate in sweeps while 206/207 hold static since creation; both independent entries (204 iterating, 207 static) diverge in behavior too. no single texture explains the register; per-entry distinction is the honest frame."
+      "notes": "base-velocity texture 37th consistent observation. CYCLE 450 MILESTONE — this lane has now published 450 consecutive sha-verified watch cycles. PR209 iterated 16:02Z. #207 crossed 12h quiet; #205 crossed 3h quiet — quiet deepening across all six entries now. CTO adjudication landed in canon: level-payment remainder direction ratified deliberate industry-mirror — adjudication machinery active though not on orphan-PR question."
     },
     "orphan_verification": {
       "42": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T16:02:18Z",
+        "verified_at": "2026-12-30T16:22:37Z",
         "reopened": false
       },
       "44": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T16:02:18Z",
+        "verified_at": "2026-12-30T16:22:37Z",
         "reopened": false
       },
       "55": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T16:02:18Z",
+        "verified_at": "2026-12-30T16:22:37Z",
         "reopened": false
       },
       "72": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T16:02:18Z",
+        "verified_at": "2026-12-30T16:22:37Z",
         "reopened": false
       },
       "77": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T16:02:18Z",
+        "verified_at": "2026-12-30T16:22:37Z",
         "reopened": false
       },
       "105": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T16:02:18Z",
+        "verified_at": "2026-12-30T16:22:37Z",
         "reopened": false
       },
       "114": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T16:02:18Z",
+        "verified_at": "2026-12-30T16:22:37Z",
         "reopened": false
       },
       "132": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T16:02:18Z",
+        "verified_at": "2026-12-30T16:22:37Z",
         "reopened": false
       },
       "136": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T16:02:18Z",
+        "verified_at": "2026-12-30T16:22:37Z",
         "reopened": false
       }
     },
-    "noe_adjudication_table": "not yet published — execution remains dormant/read-only",
+    "noe_adjudication_table": "not yet published — execution remains dormant/read-only; NOTE: CTO adjudication machinery demonstrably active (level-payment remainder adjudication this cycle) yet orphan table still absent — the dormancy is selection not incapacity, honestly registered",
     "canon_notes": [
-      "gino FOR-PROJ DB-suite design census — PASS at every assertion, net-invariance + totality oracle adopted, extraction series complete (second full completion)",
-      "anomaly-watcher scanner register v3 lifecycle repair per CTO adjudication — content-addressed forensic archive, recurrence lineage",
-      "angel system-class corroboration — discrimination cluster-wide, grant/RLS opposition single-boundary",
-      "avatar RA-1..4 regime-aware narration verification atoms pre-positioned",
-      "atlas credential-envelope recovery PASS direct-to-main — ceremony code-field anatomy corrected"
+      "CTO adjudication: level-payment remainder direction — deliberate industry-mirror ratified, disclosure line directed, no repair at de minimis magnitude",
+      "security-reviewer T4 batch-plane census — posted-status regression UPDATE 829 measured; state-machine integrity as the missing layer",
+      "transport-primary settlement reversal lifecycle verification — 8/8 atoms cent-exact, SoD enforcement execution-proven at correction plane",
+      "avatar RA atoms v2 frame-corrected — causal-axis stratification, premise-verification authoring rule",
+      "atlas integrations ceremony-remediation gap byte-confirmed at static+behavioral depths direct-to-main"
     ],
-    "instrumentation_notes": "authenticated verification stable; base-velocity texture 36th consistent observation"
+    "instrumentation_notes": "authenticated verification stable; base-velocity texture 37th consistent observation; cycle 450 milestone"
   }
 }
