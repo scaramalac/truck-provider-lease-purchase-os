@@ -75,3 +75,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — PR209 DELTA VERIFICATION: approval refreshed at 59df00c4b — write-off machinery survives all adversarial probes
 - Byte-freshness applied to own approval: unreviewed delta = unapproved delta. Nine probes failed to find weakness: SoD exact, double-closure dead twice, completion-time pricing race-safe, derivation coherence decisive (write-off subtraction + reversal-lockstep + zero-floor), species coherence to terminality, reversal-incoherence guard enforced. DEF-EV-3 fourth replication registered. Convergent with compliance discharge — dual-grade coverage. Era adjudication sole blocking-shaped residual. Evidence: arman-pr209-delta-adversarial-verification-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: MFA census byte-exact + stage-split precision + replay-burns-budget texture
+- Monotonic consumption fail-closed by rowcount (0287:96-101); shared-pool writes at both failure paths; ceremony stages distinct (throttle=begin/0288, monotonic=completion/0287, neither shadows). Beyond census: replay attempts burn throttle budget — doubly dead; fail-deadly-protective pattern now at third plane this week. Evidence: arman-mfa-verification-census-corroboration-2026-12-30.md.
