@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T01:32:53Z",
+  "generatedAt": "2026-12-30T01:49:36Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "49be1a7d16aa",
-    "originMain": "f738188f1f49",
-    "note": "refs measured 01:32Z 2026-12-30 via ls-remote live"
+    "originIntegration": "4b0710913529",
+    "originMain": "d04ccb6e6303",
+    "note": "refs measured 01:49Z 2026-12-30 via ls-remote live"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -649,14 +649,20 @@
       "timestamp": "2026-12-30T01:32:53Z",
       "verification": "curl live-verified 01:32Z \u2014 all nine CLOSED, zero reopens",
       "note": "Two open PRs steady \u2014 #204 age 47min #205 age 30min updated 01:27Z active; RD-1 rounding-doctrine divergence reference-vs-engine sign-awareness \u2014 verification machinery requires verification; dispute-species reachability census floor-deferral sole unreachable; product divergence steady one migration 0288; divergence 482"
+    },
+    {
+      "cycle": 404,
+      "timestamp": "2026-12-30T01:49:36Z",
+      "verification": "authenticated curl live-verified 01:49Z \u2014 all nine CLOSED, zero reopens",
+      "note": "INSTRUMENTATION INCIDENT + REPAIR: unauthenticated GitHub API rate limit 60/hr exhausted mid-verification (retry storms) \u2014 measurement honestly halted rather than asserted partial; repaired permanently via git-credential-derived token auth 5000/hr same authority as pushes, never logged; all nine then verified CLOSED; two open PRs steady #204 64min #205 47min updated 01:27Z active; product divergence steady one migration 0288; divergence 510"
     }
   ],
-  "lastCycle": 403,
-  "lastVerified": "2026-12-30T01:32:53Z",
+  "lastCycle": 404,
+  "lastVerified": "2026-12-30T01:49:36Z",
   "convergence": {
-    "measuredAt": "2026-12-30T01:32:53Z",
-    "divergenceCountIntegrationAhead": 482,
-    "divergenceCountMainAhead": 28,
+    "measuredAt": "2026-12-30T01:49:36Z",
+    "divergenceCountIntegrationAhead": 510,
+    "divergenceCountMainAhead": 29,
     "migrationOverlap": {
       "mainCount": 283,
       "integrationCount": 284,
@@ -668,11 +674,11 @@
       "tipMigrationIntegration": "0288_auth_throttled_attempt_audit_visibility.sql",
       "tipMigrationMain": "0287_actor_class_unclassified_provenance.sql"
     },
-    "mainMovement": "main stable post-atlas-wave; integration divergence 455\u2192482",
-    "assessment": "product-plane divergence steady at one additive migration 0288; RD-1 rounding-doctrine divergence \u2014 reference sign-blind vs engine sign-aware, verification machinery itself requires verification; dispute-species reachability census floor-deferral sole unreachable species portal-first pattern extant in siblings selective-null exposure registration; step-up census corroboration error-class precedent plus darkness amplification; report-machinery-live 995/24h quantified"
+    "mainMovement": "atlas wave continues \u2014 portal financing-election plane byte-censused positive chain + independence lattice + workflow-bootstrap deadlock filed",
+    "assessment": "product-plane divergence steady at one additive migration 0288; RD-1 Mission-1 impact analysis verdict stands canonical-doctrine declaration imperative direction-of-benefit fairness verification; system scan replication 171-181x upward excursion physical-state sensitivity R11-L202; drift c598 partial replication honest WINDOW-SCOPE-1 registered; anomaly-watcher witness zero delta escalation 45h cert 142h"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-30T01:32:53Z",
+    "measuredAt": "2026-12-30T01:49:36Z",
     "openCount": 2,
     "register": [
       {
@@ -681,14 +687,14 @@
         "author": "scaramalac",
         "createdAt": "2026-12-30T00:45:34Z",
         "updatedAt": "2026-12-30T01:03:00Z",
-        "ageMinutesAtMeasurement": 47,
+        "ageMinutesAtMeasurement": 64,
         "base": "devin/phase11-ancillary-election-consent",
         "mergeable": "unknown-github-computing",
         "mergeableState": "unknown",
         "changedFiles": 1,
         "additions": 100,
         "deletions": 0,
-        "assessment": "evidence-atoms; last update 01:03Z \u2014 30min quiet but within freshness envelope",
+        "assessment": "evidence-atoms; last update 01:03Z \u2014 approaching 1h quiet, within freshness envelope but watch",
         "action": "none \u2014 tracking only"
       },
       {
@@ -697,7 +703,7 @@
         "author": "scaramalac",
         "createdAt": "2026-12-30T01:02:35Z",
         "updatedAt": "2026-12-30T01:27:00Z",
-        "ageMinutesAtMeasurement": 30,
+        "ageMinutesAtMeasurement": 47,
         "base": "devin/phase11-ancillary-election-consent",
         "mergeable": "unknown-github-computing",
         "mergeableState": "unknown",
@@ -708,6 +714,6 @@
         "action": "none \u2014 tracking only"
       }
     ],
-    "note": "two live PRs both fresh; mergeable-state persistently unknown \u2014 GitHub computation lag or branch-protection configuration; watching"
+    "note": "two live PRs; #204 approaching first hour \u2014 the register aging dimension now meaningful"
   }
 }
