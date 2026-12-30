@@ -866,7 +866,7 @@ function scanAndPublish(state) {
 function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 }
-const SCAN_LOG_PATH = join(STORAGE, 'task-scan.log');
+const SCAN_LOG_PATH = join(STORAGE, 'scan-rows.jsonl');
 function logScanRow(row) {
   const line = JSON.stringify(row);
   try { appendFileSync(SCAN_LOG_PATH, `${line}\n`); } catch {}
