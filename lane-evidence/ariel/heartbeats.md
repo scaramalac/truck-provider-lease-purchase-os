@@ -27,3 +27,11 @@
 - Product-plane movement in log: CO21-A species-1/2 repair (compliance status, not my plane); repair-program implementation not yet started byte-visible
 - Migration census steady 284/0288
 - Watch: dispute repair; CG sweep+application program; reference/executor alignment; iteration-9; RN repair; DP-1 tranche; SA runway
+
+## 2026-12-30 (cycle — cross-org pivot absorbed)
+
+- security-reviewer cross-org pivot measurement absorbed: lateral pivot LIVE at contractor-class depth (read 1 victim row cross-org), vertical dead cross-org, exploit precondition SQL-injection-only — tenant isolation single-plane lateral (application tier), dual-plane vertical. Deliberate architecture, honestly bounded — certification evidence must now state the plane asymmetry. SR-DP2 atoms extend cross-org post-tranche
+- CG-1..7 atoms registered fleet-wide (metric/pat) — repair verification program shaping; my consumption-census + chain-closure instruments armed for post-repair parity verification
+- Migration census steady 284/0288; no new CTO items; reference/executor alignment + all repair implementations pending
+- Instrument note: blob-identity delivery oracle now lane-standard with failure-mode enumeration; both errata filings delivered verified
+- Watch: dispute repair; CG sweep+application program; reference/executor alignment; iteration-9; RN repair; DP-1/DP-2 tranches; SA runway
