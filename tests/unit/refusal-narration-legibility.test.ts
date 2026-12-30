@@ -115,6 +115,77 @@ describe('wave-2 keyed copy — directive-ordered tranches (a) dispute-lifecycle
   });
 });
 
+describe('wave-2 tranche (c) keyed copy — validation-channel operator-safe keys', () => {
+  // Security framework per silent-refusal-calibration: validation-channel keys concern the
+  // operator's own submitted input — the oracle exemption never applies, keyed copy is the
+  // anti-probing texture. Authorization-adjacent keys stay fallback-only (opacity pin below).
+  // Tranche (c) keys are byte-verified input-validation / state-machine genus at their
+  // emission sites; oracle-boundary judgment keys (invalid-ledger-user, invalid-contractor-id,
+  // contract-not-found) deliberately excluded.
+
+  it('escrow validation keys render keyed copy on /escrow-reserves', () => {
+    const txt = readFileSync(join(process.cwd(), 'app/(authenticated)/escrow-reserves/page.tsx'), 'utf-8');
+    for (const key of ['invalid-interest-period', 'invalid-rate-dates', 'invalid-yield-percent',
+      'invalid-reconciliation-period', 'cannot-reverse-reversal', 'interest-payment-idempotency-conflict']) {
+      expect(txt, `escrow copy for ${key}`).toContain(`'${key}':`);
+    }
+  });
+
+  it('ownership validation keys render keyed copy on /ownership-progress', () => {
+    const txt = readFileSync(join(process.cwd(), 'app/(authenticated)/ownership-progress/page.tsx'), 'utf-8');
+    for (const key of ['duplicate-purchase-schedule', 'invalid-schedule-reference', 'nonzero-finance-charge-legacy-only']) {
+      expect(txt, `ownership copy for ${key}`).toContain(`'${key}':`);
+    }
+  });
+
+  it('settlements misc validation keys render keyed copy on /settlements', () => {
+    const txt = readFileSync(join(process.cwd(), 'app/(authenticated)/settlements/page.tsx'), 'utf-8');
+    for (const key of ['invalid-settlement-input', 'invalid-freight-input', 'invalid-correction-input',
+      'correction-cycle-invalid', 'reconciliation-not-triagable', 'purchase-payment-allocation-conflict']) {
+      expect(txt, `settlements copy for ${key}`).toContain(`'${key}':`);
+    }
+  });
+
+  it('compliance launch-gate keys render keyed copy on /compliance (inline shape)', () => {
+    const txt = readFileSync(join(process.cwd(), 'app/(authenticated)/compliance/page.tsx'), 'utf-8');
+    for (const key of ['launch-gate-not-found', 'evidence-document-not-found', 'indiana-relocation-not-used-illinois-permanent']) {
+      expect(txt, `compliance inline copy for ${key}`).toContain(`params.error === '${key}'`);
+    }
+    // and the fallback exclusion census carries them — never double-render, never nothing
+    for (const key of ['launch-gate-not-found', 'evidence-document-not-found', 'indiana-relocation-not-used-illinois-permanent']) {
+      expect(txt, `compliance coveredKeys carries ${key}`).toContain(`'${key}'`);
+    }
+  });
+
+  it('tranche (c) copy discloses operator-known texture only — no doctrine vocabulary', () => {
+    const checks: Array<[string, string[]]> = [
+      ['app/(authenticated)/escrow-reserves/page.tsx', ['invalid-interest-period', 'cannot-reverse-reversal', 'interest-payment-idempotency-conflict']],
+      ['app/(authenticated)/ownership-progress/page.tsx', ['duplicate-purchase-schedule', 'nonzero-finance-charge-legacy-only']],
+      ['app/(authenticated)/settlements/page.tsx', ['invalid-settlement-input', 'correction-cycle-invalid', 'purchase-payment-allocation-conflict']]
+    ];
+    for (const [surface, keys] of checks) {
+      const txt = readFileSync(join(process.cwd(), surface), 'utf-8');
+      for (const key of keys) {
+        const m = txt.match(new RegExp("'" + key + "':\\s*'([^']+)'"));
+        expect(m, `copy present for ${key} on ${surface}`).toBeTruthy();
+        expect(m![1]).not.toMatch(/permission|role code|control plane|enforcement doctrine/i);
+      }
+    }
+  });
+
+  it('oracle-boundary keys remain fallback-only after tranche (c) — opacity preserved', () => {
+    // invalid-ledger-user and invalid-contractor-id name actor/reference validity — probing
+    // texture. They must never receive keyed copy regardless of wave.
+    for (const surface of ['app/(authenticated)/escrow-reserves/page.tsx', 'app/(authenticated)/legal-documents/page.tsx']) {
+      const txt = readFileSync(join(process.cwd(), surface), 'utf-8');
+      for (const key of ['invalid-ledger-user', 'invalid-contractor-id']) {
+        const m = txt.match(new RegExp("'" + key + "':\\s*'"));
+        expect(m, `${key} must not carry keyed copy on ${surface}`).toBeNull();
+      }
+    }
+  });
+});
+
 describe('dedicated-interface key×surface cells — step-up emissions never silent', () => {
   // arman residual-1 atom: the DEDICATED_INTERFACE exclusion is correct only where the
   // surface renders the interface. Every surface that is an emission target of
