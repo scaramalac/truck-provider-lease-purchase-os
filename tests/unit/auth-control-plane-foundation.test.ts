@@ -901,7 +901,7 @@ describe("migration 0288 throttled-attempt audit visibility", () => {
     await migrationFixtureDb(async (db) => {
       for (let i = 0; i < count; i += 1) {
         await db.query(
-          `insert into auth_login_attempts(email,ip_address,success,created_at) values($1,null,false,now() - interval $2)`,
+          `insert into auth_login_attempts(email,ip_address,success,created_at) values($1,null,false,now() - ($2)::interval)`,
           [email, withinWindow ? `${i + 1} minutes` : "20 minutes"],
         );
       }

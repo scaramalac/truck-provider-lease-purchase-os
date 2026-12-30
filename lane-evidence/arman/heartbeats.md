@@ -147,3 +147,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — adverse-action channel corroborated byte-exact — terminal mortality texture
 - Substance completes full journey then dies in two-column render — cheapest repair in genus (tens of chars JSX). Sharpening: schemaless JSON payload means contractor_reason named-key emission-time discipline, never wholesale rendering. Fourth mortality texture mapped; genus-level static-analysis sweep instrument filed. Evidence: arman-adverse-action-channel-corroboration-2026-12-30.md.
+
+## 2026-12-30 — export-injection census corroborated byte-exact — clean PASS survives adversarial probing
+- Whitespace-prefix bypass dead, delegation chains closed at depth (legal pure-delegate, performance shared-machinery), legalName injection vector specifically verified covered. Micro: uniformity correct-by-delegation-chain not construction — lint-rule input filed. First zero-refinement security PASS. Evidence: arman-export-injection-corroboration-2026-12-30.md.
