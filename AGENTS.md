@@ -145,3 +145,29 @@ correlates with upstream cert rotation, not network failure.
 Corrective: `export SSL_CERT_FILE="C:/Program Files/Git/ucrt64/etc/ssl/certs/ca-bundle.crt"`
 or pass `ssl.create_default_context(cafile=...)` explicitly. Never disable
 certificate verification as a workaround.
+
+## psql URL extraction fragility on this host (probe rounds lost twice)
+
+grep multi-file output prefixes filenames; `sed 's/^[^:]*://'` strips `postgresql:` instead
+when only one file matches — and psql.exe on Windows mishandles URI positional args entirely
+("extra command-line argument" warnings, silent empty results). Reliable shape: extract with
+python regex, connect with explicit args:
+
+```python
+import re, subprocess, os
+txt = open('.env.operations', encoding='utf-8', errors='ignore').read()
+m = re.search(r'postgresql://lpos:([^@\s]+)@([^/\s]+)/lease_purchase_os\b', txt)
+env = dict(os.environ, PGPASSWORD=m.group(1))
+subprocess.run([psql, "-h", "localhost", "-U", "lpos", "-d", dbname, "-tA", "-c", sql], env=env)
+```
+
+## Refusal-narration verification harness notes (2026-12-29)
+
+- `npx vitest` hangs on this host — run vitest directly: `node node_modules/vitest/vitest.mjs run <testfile>`
+- the `timeout` command wrapper breaks node on Windows host (rc 124 even for `node -v`)
+- `--reporter=basic` does not exist in vitest 5.x — invalid reporter causes silent-exit confusion
+- never write parallel runs to the same log file
+- other lanes' dev servers (atlas:3137, transport-primary) run on this host — do NOT kill them
+- oxc parser rejects `/` unescaped inside regex character classes AND rejects `\/` — use
+  `new RegExp` string form for redirect-emission extraction regexes; remember `\(` `\s`
+  double-backslash in string form
