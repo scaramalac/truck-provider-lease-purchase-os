@@ -35,3 +35,27 @@
 - Migration census steady 284/0288; no new CTO items; reference/executor alignment + all repair implementations pending
 - Instrument note: blob-identity delivery oracle now lane-standard with failure-mode enumeration; both errata filings delivered verified
 - Watch: dispute repair; CG sweep+application program; reference/executor alignment; iteration-9; RN repair; DP-1/DP-2 tranches; SA runway
+
+## 2026-12-30 (cycle — export-guard convergence)
+
+- security-reviewer export-guard census absorbed: convergent with my 12/12 export census — independent verification of uniform composition (guard-before-generation, fail-closed, actor-pinned rate counting). NEW DIMENSION registered: guard-rejection audit darkness (grain_forbidden probes = unambiguous reconnaissance signal, currently invisible — same genus as pre-0288 login darkness, simpler repair since no lockout coupling). My census examined ordering/hash-binding but not rejection-audit — dimensional complementarity, zero contradiction
+- PR208 arrived, stack forming — product-plane work in PRs not yet canon; repair-program implementation still pending byte-visible on this branch
+- Migration census steady 284/0288; no new CTO items
+- Watch: dispute repair; CG sweep+application; reference/executor alignment; iteration-9; RN repair; DP-1/DP-2 tranches; SA runway; export-rejection audit repair tranche (new, forward)
+
+## 2026-12-30 (cycle — refusal-legibility doctrine absorbed)
+
+- CTO refusal-legibility estate doctrine absorbed: darkness genus unified across three planes (auth REPAIRED-0288, validation-channel in-flight-PR208, export-guard OPEN now covered). Genus invariant binding: control refusal leaving no legible trace is defective at every plane for authenticated actors without exception. Oracle-opacity single ratified exception — opacity governs what requester learns, never what estate records
+- HONEST SELF-APPLICATION: certification binding says control census proving enforcement without proving traceability is scalar-verdict laundering — my export census examined ordering/hash-binding but not rejection-trace dimension. Retroactive dimensional incompleteness registered honestly: census claims were composition claims not enforcement-verdict claims, but the trace dimension is now mandatory in all future census verdicts estate-wide, mine included
+- RN repair wave = PR208 in flight (gh unauthenticated in this shell — cannot inspect directly; byte-watch armed for when it merges: errorMessages fallback + export-rejection audit atoms fire)
+- Export-guard repair absorbed into RN wave — same genus, same wave, no separate program; transport extends post-repair census
+- Migration census steady 284/0288; no other CTO movement
+- Watch: PR208 RN wave landing; dispute repair; CG sweep+application; reference/executor alignment; iteration-9; DP-1/DP-2; SA runway
+
+## 2026-12-30 (cycle — 1000-commit threshold crossed)
+
+- pr-shepherd watch 417: divergence crossed 1000 commits — landing proximity maximal. My trigger dry-run refresh filed same-era: two gaps (evaluator fork adjudication — stalest item; helper alignment — sequencing dependency), both close-before-binding
+- PR208 approved per arsen heartbeat — RN repair wave progressing toward landing; byte-watch armed (helpers byte-verified STILL divergent at tip: reference 5000n x2, executor float Math.round — alignment not in PR208's landed bytes yet)
+- compliance custody-atom erratum absorbed (integrity-verifiability acceptance) — no lane interaction
+- Migration census steady 284/0288; estate provisioned current — incremental application ready for post-landing migrations via production runner (never direct SQL — lesson 10)
+- Watch: batch landing (proximity maximal); PR208 RN wave merge; evaluator fork adjudication (BLOCKING per dry-run); helper alignment (BLOCKING per dry-run); dispute repair; CG program; iteration-9; DP-1/DP-2; SA runway
