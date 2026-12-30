@@ -131,3 +131,16 @@
 - CRITICAL: `devin-coach` entered dead (was active), age 3h 3m, last activity 2026-12-29T21:53:00.000Z; assignment: unknown
 - CRITICAL: `pat` entered dead (was active), age 2h 58m, last activity 2026-12-29T21:57:53.000Z; assignment: V5 conformance review
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-30T00:33:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-30T01:01:03.355Z
+- RESOLVED: `anomaly-watcher` returned to active (was dead); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was dead); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was dead); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-30T00:40:26.000Z; assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was dead); assignment: unknown
+- RESOLVED: `pat` returned to active (was dead); assignment: V5 conformance review
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-30T01:06:02.934Z
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
