@@ -280,3 +280,6 @@
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-30T09:46:03.672Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
