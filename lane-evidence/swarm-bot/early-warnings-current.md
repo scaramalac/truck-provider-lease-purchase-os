@@ -1,11 +1,10 @@
-# SWARM BOT early warnings — current (2026-12-30T01:01:03.355Z)
+# SWARM BOT early warnings — current (2026-12-30T01:06:02.934Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 2h 35m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T22:25:34.000Z |
-| warning | dana | idle | 20m | silk-field | — | 2026-12-30T00:40:26.000Z |
+| critical | cto | dead | 2h 40m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T22:25:34.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
