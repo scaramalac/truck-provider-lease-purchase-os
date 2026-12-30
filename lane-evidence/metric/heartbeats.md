@@ -757,3 +757,4 @@
 - 2026-12-30T16:27:30Z `4638a20bb` — T4 batch-plane posted-status regression UPDATE 829 two-lane corroborated, state-machine integrity gap T6-candidate; watch 450 all-quiet
 - 2026-12-30T17:31:38Z `29b029bcc` — state-machine genus two-for-two: executed-contract regression UPDATE 1 joins batch-plane UPDATE 829, transition-guard generalization armed
 - 2026-12-30T19:00:21Z `2d60dfefd` — census instrument single-pass rewrite (scaling fix); refresh: 16 pure-deletions in 6h vs 20 in prior 48h — genus ACCELERATING, all latency-optimizer
+- 2026-12-30T19:30:41Z `db9928cea` — deletion-mechanism byte-analysis: recency invariant + detection oracle; definer body census 38/47 unqualified incl auth crown jewels; PR210 canon-verified
