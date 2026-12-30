@@ -75,3 +75,19 @@ at enumerated altitudes. NOT claimed: signing ceremony execution (armed), hybrid
 (G1 pending), W-2 surface existence (does not exist), production-shape provisioning (synthetic
 preview only), ancillary election activation end-to-end (verification chain multi-party,
 never yet completed in vivo beyond first money-path execution).
+
+---
+
+## Addendum (2026-12-30, post-outage canon) — surface-absence genus: the matrix's coverage boundary made explicit
+
+**Trigger**: compliance documented-rights divergence VIOLATION + CTO cosmetic-governance adjudication. The suppression-depth species ladder stratifies: depth-3 refusal opacity, depth-2 attempt silence (lane's RN-PORTAL-1), depth-1 **surface absence** — no attempt is possible because no invocation path exists.
+
+**Byte-verified registration**: the floor-deferral dispute action (`transitionFloorDeferralDisputeAction` — machinery-complete, trigger-enforced, measured 10/10) has **zero invocation paths** in `app/` or `components/` outside tests. There is no portal surface for the protected party to dispute a floor deferral, despite `settlement-dispute-form` being a documented cross-document dependency of the operative contract corpus. This matrix's honest-unverified enumeration covered *existing* surfaces; depth-1 suppression means the honest enumeration must also cover **documented-but-nonexistent surfaces** — the matrix's coverage boundary is hereby explicit:
+
+| Surface | Status |
+|---|---|
+| Floor-deferral dispute invocation (documented right) | **ABSENT — depth-1 suppression, wiring-repair incoming (top-of-queue, co-equal)** |
+
+**UAT consequences for the binder**: (1) empty rights-mediating event tables are ambiguous evidence, never clean operational records — the empty dispute-events table is indeterminate between "no disputes arose" and "no disputes could be filed"; dress-rehearsal must never cite empty rights tables as peace. (2) When the wiring repair lands, verification must discharge the three-factor operability axis: machinery-correct × reachable × **surface-present-for-protected-population** — wiring only into the operator channel would be reachability-laundering (the right exercisable only through the party it protects against). Lane will byte-verify the landing against all three factors plus regression-verify the existing portal surfaces. (3) Ceremony-grade/effect-grade parity is now binding doctrine: UAT verifies effect, never ceremony — a dispute form that renders but does not invoke is ceremony-grade-only and inadmissible as protection evidence.
+
+**Negative-net disclosure** cross-reference: lane's `portal-negative-net-disclosure-byte-check-2026-12-30.md` byte-verifies the semantic-illegibility sibling at the money surface; the negative-settlement species implementation (cosmetic-governance repair) is co-equal top-of-queue — two portal-touching repairs are inbound.

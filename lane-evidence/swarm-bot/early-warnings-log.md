@@ -186,3 +186,43 @@
 
 ## 2026-12-30T03:46:08.501Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-30T05:31:11.793Z
+- WARNING: `alva` entered idle (was active), age 1h 34m, last activity 2026-12-30T03:56:46.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-30T05:10:34.000Z; assignment: unknown
+- WARNING: `compliance` entered idle (was active), age 1h 36m, last activity 2026-12-30T03:54:56.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `devin-coach` entered idle (was active), age 1h 35m, last activity 2026-12-30T03:55:24.000Z; assignment: unknown
+- CRITICAL: `security-reviewer` entered dead (was active), age 2h, last activity 2026-12-30T03:30:57.000Z; assignment: Security review/verdict relay
+
+## 2026-12-30T05:36:07.342Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-30T05:15:35.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-30T05:16:01.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-30T05:46:08.457Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-30T05:24:17.000Z; assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-30T05:56:04.047Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 25m, last activity 2026-12-30T05:30:21.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-30T06:01:03.939Z
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+
+## 2026-12-30T06:06:06.326Z
+- RESOLVED: `security-reviewer` returned to active (was dead); assignment: Security review/verdict relay
+
+## 2026-12-30T06:11:03.336Z
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-30T05:50:11.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T06:21:04.034Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T06:19:50.308Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
