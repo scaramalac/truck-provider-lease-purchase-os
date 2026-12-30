@@ -1,0 +1,398 @@
+{
+ "artifact": "t6-transition-edge-census",
+ "version": "1.0",
+ "generated": "2026-12-30",
+ "generator": "software-factory",
+ "canon_tip": "0288/284",
+ "classification_doctrine": {
+  "forward": "progression along the lifecycle chain toward the commitment state (index-increasing)",
+  "pivot": "governed terminal exit or correction path out of a commitment state - legitimate only with ceremony (executed->terminated/void, posted->corrected/void)",
+  "forbidden-backward": "any edge regressing out of a state into an earlier-chain mutable state, and any non-pivot exit out of a commitment state - the edge class the transition guard must forbid explicitly",
+  "ungoverned-exit": "exit to a terminal state not sanctioned for the source state - ceremony bypass",
+  "mint-bypass": "insertion directly into a non-initial status - bypasses every intermediate ceremony by construction"
+ },
+ "entities": {
+  "contract_instances": {
+   "status_check": "0001_foundation.sql:299 - (draft,pending_counsel,approved_for_execution,executed,terminated,void)",
+   "chain": [
+    "draft",
+    "pending_counsel",
+    "approved_for_execution",
+    "executed"
+   ],
+   "terminal_exits": {
+    "executed": [
+     "terminated",
+     "void"
+    ],
+    "approved_for_execution": [
+     "void"
+    ],
+    "pending_counsel": [
+     "void"
+    ],
+    "draft": [
+     "void"
+    ]
+   },
+   "triggers": [
+    {
+     "name": "enforce_contract_execution_gate_trigger",
+     "migration": "0001_foundation.sql:312",
+     "behavior": "keys exclusively on NEW.status=executed - entry triple-gated (counsel-approval + executable + launch-gate); regression edges present NEW.status<>executed so guard passes vacuously - EXIT COMPLETELY UNGUARDED"
+    }
+   ],
+   "application_writes": {
+    "status_updates": [],
+    "mints": [
+     {
+      "file": "lib/actions/contracts.ts:394",
+      "status": "draft",
+      "note": "synthetic draft mint - the only production application write path; status never written by application code thereafter in synthetic posture"
+     }
+    ]
+   },
+   "observations": [
+    "application layer writes contract status nowhere - no execution/termination path exists in app code (synthetic posture); executed/terminated/void are ceremony-designed but application-unexercised",
+    "DB plane permits every directed edge - the single trigger gates entry-into-executed only; regression executed->draft writable by management-role SQL (angel UPDATE 1 replication)",
+    "re-execution laundering anatomy: executed->draft re-opens mutable-draft plane (terms editable via generation.ts transaction_type write keyed on status=draft), terms modifiable, re-execution possible - regress/modify/re-execute composite"
+   ]
+  },
+  "posting_batches": {
+   "status_check": "0001_foundation.sql:653 - (draft,prepared,approved,posted,rejected)",
+   "chain": [
+    "draft",
+    "prepared",
+    "approved",
+    "posted"
+   ],
+   "terminal_exits": {
+    "draft": [
+     "rejected"
+    ],
+    "prepared": [
+     "rejected"
+    ],
+    "approved": [
+     "rejected"
+    ]
+   },
+   "triggers": [
+    {
+     "name": "posting_batches_separation_of_duties",
+     "migration": "0004_separation_of_duties.sql",
+     "behavior": "separation-of-duties on write"
+    },
+    {
+     "name": "enforce_posting_batch_actor_permissions_trigger",
+     "migration": "0023_ledger_actor_permissions.sql",
+     "behavior": "actor-permission gate on write"
+    }
+   ],
+   "application_writes": {
+    "status_updates": [],
+    "mints": [
+     {
+      "file": "lib/actions/escrow.ts:69",
+      "status": "approved"
+     },
+     {
+      "file": "lib/actions/escrow.ts:112",
+      "status": "approved"
+     },
+     {
+      "file": "lib/actions/settlements.ts:827",
+      "status": "approved"
+     },
+     {
+      "file": "lib/actions/settlements.ts:966",
+      "status": "approved"
+     },
+     {
+      "file": "lib/actions/settlements.ts:1310",
+      "status": "approved"
+     },
+     {
+      "file": "lib/actions/settlements.ts:1505",
+      "status": "approved"
+     }
+    ]
+   },
+   "observations": [
+    "FORWARD-DIRECTION THEATER byte-confirmed: all six production insert paths mint directly at approved - draft/prepared stages never exercised by application code; ceremony vocabulary exists in schema but the application bypasses it by construction",
+    "zero application status updates - batches never transition post-insert in app code",
+    "UPDATE 829 batch-plane posted-status regression (viktor genus instance 1) - backward writability proven at DB plane"
+   ]
+  },
+  "settlement_statements": {
+   "status_check": "0001_foundation.sql:843 re-created 0040 - (draft,pending_review,approved,posted,corrected,void)",
+   "chain": [
+    "draft",
+    "pending_review",
+    "approved",
+    "posted"
+   ],
+   "terminal_exits": {
+    "posted": [
+     "corrected",
+     "void"
+    ],
+    "approved": [
+     "void"
+    ],
+    "pending_review": [
+     "void"
+    ],
+    "draft": [
+     "void"
+    ]
+   },
+   "triggers": [
+    {
+     "name": "enforce_settlement_posting_gate_trigger",
+     "migration": "0001_foundation.sql",
+     "behavior": "posting gate on write"
+    },
+    {
+     "name": "settlement_statements_separation_of_duties",
+     "migration": "0004_separation_of_duties.sql",
+     "behavior": "separation-of-duties on write"
+    }
+   ],
+   "application_writes": {
+    "status_updates": [
+     {
+      "file": "lib/actions/settlements.ts:470",
+      "edge": "->approved",
+      "note": "approval with negative_handling coalesce"
+     },
+     {
+      "file": "lib/actions/settlements.ts:1476",
+      "edge": "->posted",
+      "note": "posting with journal_entry linkage"
+     },
+     {
+      "file": "lib/actions/settlements.ts:1120",
+      "edge": "->corrected",
+      "note": "correction pivot"
+     },
+     {
+      "file": "lib/actions/settlements.ts:1224",
+      "edge": "->void",
+      "note": "void pivot"
+     }
+    ],
+    "mints": [
+     {
+      "file": "lib/actions/settlements.ts (2 sites)",
+      "status": "draft",
+      "note": "mint at chain origin - honest lifecycle entry"
+     }
+    ]
+   },
+   "observations": [
+    "the most lifecycle-honest entity in the census: mint at draft, forward writes to approved/posted, pivot writes to corrected/void - application exercises the chain as designed",
+    "backward edges (posted->approved/draft, approved->draft) remain writable at DB plane absent explicit backward-edge guard - same unguarded-exit genus even where the application never exercises them"
+   ]
+  },
+  "purchase_payment_events": {
+   "status_check": "NO STATUS COLUMN - append-only event ledger; update/delete forbidden by trigger; reversal semantics via reversal_of_id self-linkage",
+   "chain": [],
+   "terminal_exits": {},
+   "triggers": [
+    {
+     "name": "purchase_payment_events_append_only",
+     "migration": "0001_foundation.sql",
+     "behavior": "forbids update/delete outright - strongest immutability posture in the census"
+    },
+    {
+     "name": "purchase_payment_events_launch_gate",
+     "migration": "0007_production_activation_gates.sql",
+     "behavior": "launch-gate on insert"
+    }
+   ],
+   "application_writes": {
+    "status_updates": [],
+    "mints": [
+     {
+      "file": "(default-mint sites)",
+      "status": "n/a",
+      "note": "insert-only, reversal rows minted as new events"
+     }
+    ]
+   },
+   "observations": [
+    "the positive exemplar: no state machine means no backward-edge genus at all - immutability by shape rather than by guard; reversal-as-new-event is the reference pattern for governed correction"
+   ]
+  },
+  "supplemental_insurance_enrollments": {
+   "status_check": "0046 - (draft,insurer_counsel_licensing_review_required,approved_for_modeling,active_synthetic,cancelled,rejected)",
+   "chain": [
+    "draft",
+    "insurer_counsel_licensing_review_required",
+    "approved_for_modeling",
+    "active_synthetic"
+   ],
+   "terminal_exits": {
+    "active_synthetic": [
+     "cancelled"
+    ],
+    "approved_for_modeling": [
+     "cancelled",
+     "rejected"
+    ],
+    "insurer_counsel_licensing_review_required": [
+     "cancelled",
+     "rejected"
+    ],
+    "draft": [
+     "rejected"
+    ]
+   },
+   "triggers": [
+    {
+     "name": "increment_admin_row_version",
+     "migration": "0241",
+     "behavior": "optimistic-concurrency row versioning only - NO transition semantics enforced"
+    }
+   ],
+   "application_writes": {
+    "status_updates": [
+     {
+      "file": "lib/actions/supplemental.ts:70",
+      "edge": "->cancelled",
+      "note": "cancellation pivot with refund computation"
+     }
+    ],
+    "mints": []
+   },
+   "observations": [
+    "zero transition-semantics triggers - only optimistic concurrency; every directed edge DB-plane writable including active->draft regression",
+    "cancellation the only application-exercised transition; activation path unexercised in app code in synthetic posture"
+   ]
+  }
+ },
+ "edge_matrices": {
+  "contract_instances": {
+   "draft->pending_counsel": "forward",
+   "draft->approved_for_execution": "forward",
+   "draft->executed": "forward",
+   "draft->void": "pivot",
+   "draft->terminated": "ungoverned-exit",
+   "pending_counsel->draft": "forbidden-backward",
+   "pending_counsel->approved_for_execution": "forward",
+   "pending_counsel->executed": "forward",
+   "pending_counsel->void": "pivot",
+   "pending_counsel->terminated": "ungoverned-exit",
+   "approved_for_execution->draft": "forbidden-backward",
+   "approved_for_execution->pending_counsel": "forbidden-backward",
+   "approved_for_execution->executed": "forward",
+   "approved_for_execution->void": "pivot",
+   "approved_for_execution->terminated": "ungoverned-exit",
+   "executed->draft": "forbidden-backward",
+   "executed->pending_counsel": "forbidden-backward",
+   "executed->approved_for_execution": "forbidden-backward",
+   "executed->void": "pivot",
+   "executed->terminated": "pivot",
+   "void->draft": "forbidden-backward",
+   "void->pending_counsel": "forbidden-backward",
+   "void->approved_for_execution": "forbidden-backward",
+   "void->executed": "forbidden-backward",
+   "void->terminated": "ungoverned-exit",
+   "terminated->draft": "forbidden-backward",
+   "terminated->pending_counsel": "forbidden-backward",
+   "terminated->approved_for_execution": "forbidden-backward",
+   "terminated->executed": "forbidden-backward",
+   "terminated->void": "ungoverned-exit"
+  },
+  "posting_batches": {
+   "draft->prepared": "forward",
+   "draft->approved": "forward",
+   "draft->posted": "forward",
+   "draft->rejected": "pivot",
+   "prepared->draft": "forbidden-backward",
+   "prepared->approved": "forward",
+   "prepared->posted": "forward",
+   "prepared->rejected": "pivot",
+   "approved->draft": "forbidden-backward",
+   "approved->prepared": "forbidden-backward",
+   "approved->posted": "forward",
+   "approved->rejected": "pivot",
+   "posted->draft": "forbidden-backward",
+   "posted->prepared": "forbidden-backward",
+   "posted->approved": "forbidden-backward",
+   "posted->rejected": "forbidden-backward",
+   "rejected->draft": "forbidden-backward",
+   "rejected->prepared": "forbidden-backward",
+   "rejected->approved": "forbidden-backward",
+   "rejected->posted": "forbidden-backward"
+  },
+  "settlement_statements": {
+   "draft->pending_review": "forward",
+   "draft->approved": "forward",
+   "draft->posted": "forward",
+   "draft->void": "pivot",
+   "draft->corrected": "ungoverned-exit",
+   "pending_review->draft": "forbidden-backward",
+   "pending_review->approved": "forward",
+   "pending_review->posted": "forward",
+   "pending_review->void": "pivot",
+   "pending_review->corrected": "ungoverned-exit",
+   "approved->draft": "forbidden-backward",
+   "approved->pending_review": "forbidden-backward",
+   "approved->posted": "forward",
+   "approved->void": "pivot",
+   "approved->corrected": "ungoverned-exit",
+   "posted->draft": "forbidden-backward",
+   "posted->pending_review": "forbidden-backward",
+   "posted->approved": "forbidden-backward",
+   "posted->void": "pivot",
+   "posted->corrected": "pivot",
+   "void->draft": "forbidden-backward",
+   "void->pending_review": "forbidden-backward",
+   "void->approved": "forbidden-backward",
+   "void->posted": "forbidden-backward",
+   "void->corrected": "ungoverned-exit",
+   "corrected->draft": "forbidden-backward",
+   "corrected->pending_review": "forbidden-backward",
+   "corrected->approved": "forbidden-backward",
+   "corrected->posted": "forbidden-backward",
+   "corrected->void": "ungoverned-exit"
+  },
+  "purchase_payment_events": {
+   "note": "append-only, no state machine - no edges exist"
+  },
+  "supplemental_insurance_enrollments": {
+   "draft->insurer_counsel_licensing_review_required": "forward",
+   "draft->approved_for_modeling": "forward",
+   "draft->active_synthetic": "forward",
+   "draft->rejected": "pivot",
+   "draft->cancelled": "ungoverned-exit",
+   "insurer_counsel_licensing_review_required->draft": "forbidden-backward",
+   "insurer_counsel_licensing_review_required->approved_for_modeling": "forward",
+   "insurer_counsel_licensing_review_required->active_synthetic": "forward",
+   "insurer_counsel_licensing_review_required->rejected": "pivot",
+   "insurer_counsel_licensing_review_required->cancelled": "pivot",
+   "approved_for_modeling->draft": "forbidden-backward",
+   "approved_for_modeling->insurer_counsel_licensing_review_required": "forbidden-backward",
+   "approved_for_modeling->active_synthetic": "forward",
+   "approved_for_modeling->rejected": "pivot",
+   "approved_for_modeling->cancelled": "pivot",
+   "active_synthetic->draft": "forbidden-backward",
+   "active_synthetic->insurer_counsel_licensing_review_required": "forbidden-backward",
+   "active_synthetic->approved_for_modeling": "forbidden-backward",
+   "active_synthetic->rejected": "forbidden-backward",
+   "active_synthetic->cancelled": "pivot",
+   "rejected->draft": "forbidden-backward",
+   "rejected->insurer_counsel_licensing_review_required": "forbidden-backward",
+   "rejected->approved_for_modeling": "forbidden-backward",
+   "rejected->active_synthetic": "forbidden-backward",
+   "rejected->cancelled": "ungoverned-exit",
+   "cancelled->draft": "forbidden-backward",
+   "cancelled->insurer_counsel_licensing_review_required": "forbidden-backward",
+   "cancelled->approved_for_modeling": "forbidden-backward",
+   "cancelled->active_synthetic": "forbidden-backward",
+   "cancelled->rejected": "ungoverned-exit"
+  }
+ }
+}
