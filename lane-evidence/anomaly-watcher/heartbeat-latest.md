@@ -928,3 +928,17 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Mission-2 finance code surface: ZERO diffs in trailing 24h — the escrow composition commit aged out; financial-invariance surface completely quiet during the doctrine declaration.
 - Force-push CLEAN both branches; main forward d04ccb6e→0f47f510 verified legitimate. Zero true collisions. Burst 158/12h — FOURTH new era peak.
 - Scanner escalation ~45.5h; authority question ~9.5h. Cert FINAL computed ~142.5h.
+
+
+## Witness cycle 2026-12-29 ~18:25Z — structural check under extreme burst (shallow era, scan-outage day 2)
+
+- **Burst 209/12h — massive spike** (158→209, nearly double the prior peak). Structural integrity verified under load: ZERO octopus merges, ZERO self-merges, all two-parent. Merge messages predominantly terse automated lane-sync machinery commits — the spike is publishing-infrastructure throughput (lane-evidence synchronization), not semantic implementation velocity. Recorded as texture: the merge-count signal now measures infrastructure churn more than code change, which contextualizes the scanner workload framing — the scanner's merge-shape analysis treats all merges alike regardless of semantic weight.
+- Mission-2 finance surface: zero diffs in trailing 24h — completely quiet.
+- Force-push CLEAN both branches; main forward 0f47f510→82aaaa62 verified legitimate. Zero true collisions.
+- Scanner escalation ~46h; authority question ~10h. Cert FINAL computed ~143h.
+
+
+## Witness cycle 2026-12-29 ~19:00Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward 82aaaa62→b52011b3 verified legitimate. Zero true collisions. Burst 208/12h sustained at spike level — infrastructure-churn texture confirmed stable.
+- Mission-2 finance surface zero diffs. Scanner escalation ~46.5h; authority question ~10.5h. Cert FINAL computed ~143.5h.

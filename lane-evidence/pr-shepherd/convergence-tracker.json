@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T02:48:09Z",
+  "generatedAt": "2026-12-30T03:51:48Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "1c159279f327",
-    "originMain": "0f47f510fced",
-    "note": "refs measured 02:48Z 2026-12-30 via ls-remote live"
+    "originIntegration": "b19ff47829e9",
+    "originMain": "b52011b37446",
+    "note": "refs measured 03:51Z 2026-12-30 via ls-remote live"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -661,14 +661,26 @@
       "timestamp": "2026-12-30T02:48:09Z",
       "verification": "authenticated curl live-verified 02:48Z \u2014 all nine CLOSED, zero reopens",
       "note": "Two open PRs \u2014 #204 age 2h3min quiet 1h45m since 01:03Z update; #205 age 1h46min quiet 1h21m since 01:27Z; mergeable-state null/unknown for over an hour on both \u2014 structurally unusual, registered as observation; divergence 551 largest of watch era; pmr re-validation program COMPLETE all shapes; product divergence steady one migration 0288"
+    },
+    {
+      "cycle": 406,
+      "timestamp": "2026-12-30T03:26:30Z",
+      "verification": "authenticated curl live-verified 03:26Z \u2014 all nine CLOSED, zero reopens",
+      "note": "THREE open PRs \u2014 #206 floor-deferral-disputes documented-rights repair CTO queue-jump materialized 8 files +744/-12 base STACKED on devin/refusal-narration-legibility (PR205 branch) \u2014 PR stack forming; qa absorbing PR205 verification fallback floor PASS; atlas generation positive FIRST-EVER 27/27 hash-exact landmark; divergence 621 era-record"
+    },
+    {
+      "cycle": 407,
+      "timestamp": "2026-12-30T03:51:48Z",
+      "verification": "authenticated curl live-verified 03:51Z \u2014 all nine CLOSED, zero reopens",
+      "note": "Three open PRs \u2014 PR206 mergeability RESOLVED mergeable=True mstate=unstable (checks pending/failing but no conflicts) first mergeability data of era; #204 quiet 168min senior; cosmetic-governance genus ceremony-without-substance enforcement-inversion doctrine; atlas generation immutability lattice one-shot semantics byte-confirmed; divergence 670 era-record"
     }
   ],
-  "lastCycle": 405,
-  "lastVerified": "2026-12-30T02:48:09Z",
+  "lastCycle": 407,
+  "lastVerified": "2026-12-30T03:51:48Z",
   "convergence": {
-    "measuredAt": "2026-12-30T02:48:09Z",
-    "divergenceCountIntegrationAhead": 551,
-    "divergenceCountMainAhead": 30,
+    "measuredAt": "2026-12-30T03:51:48Z",
+    "divergenceCountIntegrationAhead": 670,
+    "divergenceCountMainAhead": 33,
     "migrationOverlap": {
       "mainCount": 283,
       "integrationCount": 284,
@@ -680,12 +692,12 @@
       "tipMigrationIntegration": "0288_auth_throttled_attempt_audit_visibility.sql",
       "tipMigrationMain": "0287_actor_class_unclassified_provenance.sql"
     },
-    "mainMovement": "atlas wave continues \u2014 TP-LP-048 matrix authoring byte-proven dead at grant+RLS depths signing-plane blockage root-caused",
-    "assessment": "product-plane divergence steady at one additive migration 0288; pmr replication 29.5-33.2x in-session re-validation program COMPLETE all shapes; drift c599 RD-1 atoms byte-verified inheritance census candidate; session lifecycle corroboration byte-verified plus cache precision; canonical-doctrine defect-to-asset conversion; divergence 551 \u2014 largest accumulation of the entire watch era"
+    "mainMovement": "atlas wave continues \u2014 generation immutability lattice one-shot semantics byte-confirmed affirmative-overlap unsignable under schema",
+    "assessment": "product-plane divergence steady at one additive migration 0288; cosmetic-governance genus \u2014 negative-handling election ceremony-without-substance enforcement-inversion doctrine implement-over-retire adjudication input; throughput-decomposition velocity is composite; divergence 670 era-record continuing"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-30T02:48:09Z",
-    "openCount": 2,
+    "measuredAt": "2026-12-30T03:51:48Z",
+    "openCount": 3,
     "register": [
       {
         "number": 204,
@@ -693,15 +705,15 @@
         "author": "scaramalac",
         "createdAt": "2026-12-30T00:45:34Z",
         "updatedAt": "2026-12-30T01:03:00Z",
-        "ageMinutesAtMeasurement": 123,
-        "quietMinutes": 105,
+        "ageMinutesAtMeasurement": 186,
+        "quietMinutes": 168,
         "base": "devin/phase11-ancillary-election-consent",
         "mergeable": "null",
         "mergeableState": "unknown",
         "changedFiles": 1,
         "additions": 100,
         "deletions": 0,
-        "assessment": "evidence-atoms; quiet 105min \u2014 within weekly-age envelope but now the senior entry; mergeable never computed \u2014 structural observation registered",
+        "assessment": "evidence-atoms; quiet 168min senior entry \u2014 approaching 3h; mergeable never computed on this one",
         "action": "none \u2014 tracking only"
       },
       {
@@ -710,18 +722,35 @@
         "author": "scaramalac",
         "createdAt": "2026-12-30T01:02:35Z",
         "updatedAt": "2026-12-30T01:27:00Z",
-        "ageMinutesAtMeasurement": 106,
-        "quietMinutes": 81,
+        "ageMinutesAtMeasurement": 169,
+        "quietMinutes": 144,
         "base": "devin/phase11-ancillary-election-consent",
         "mergeable": "null",
         "mergeableState": "unknown",
         "changedFiles": 11,
         "additions": 254,
         "deletions": 14,
-        "assessment": "CTO-directed repair; quiet 81min",
+        "assessment": "CTO-directed repair; qa absorbed verification PASS; base of #206 stack",
+        "action": "none \u2014 tracking only"
+      },
+      {
+        "number": 206,
+        "title": "fix(floor-deferral-disputes): wire protected-party initiation across three suppression layers",
+        "author": "scaramalac",
+        "createdAt": "2026-12-30T03:02:41Z",
+        "updatedAt": "2026-12-30T03:02:41Z",
+        "ageMinutesAtMeasurement": 49,
+        "base": "devin/refusal-narration-legibility",
+        "head": "devin/floor-deferral-dispute-wiring",
+        "mergeable": "true",
+        "mergeableState": "unstable",
+        "changedFiles": 8,
+        "additions": 744,
+        "deletions": 12,
+        "assessment": "CTO queue-jump repair stacked on #205; FIRST mergeability resolution of era: mergeable=True unstable \u2014 no conflicts, checks pending/failing",
         "action": "none \u2014 tracking only"
       }
     ],
-    "note": "both PRs in quiet period \u2014 no review activity visible; mergeable-state never resolving is structurally unusual (GitHub normally computes in seconds); possibly base-branch protection configuration or intense base-branch activity; honest registration"
+    "note": "first mergeability data: #206 mergeable=True unstable; #204/#205 mergeable never computes \u2014 structural difference possibly because #206 bases on quiet feature branch vs busy integration"
   }
 }
