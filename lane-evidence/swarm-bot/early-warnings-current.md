@@ -1,10 +1,10 @@
-# SWARM BOT early warnings — current (2026-12-30T08:46:04.828Z)
+# SWARM BOT early warnings — current (2026-12-30T09:06:04.847Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **19**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **18**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T08:07:30.000Z |
+| warning | cto | idle | 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T08:07:30.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
@@ -28,4 +28,3 @@ Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **19**.
 - **critical** 645982d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 28b0bc0 landed on a frozen product surface after HARD FREEZE with no exemption channel: CO21-A species-1/2 repair: expiry-aware compliance status + verification age at all three render surfaces
 - **critical** 54d8b36 landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-3: exclusion-list registry honesty — scan-input exclusions registered, justified, staleness-verified every scan, gating positive control (mutation-verified)
-- **critical** 060aefb landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-1/H-2/H-4: git-tree-derived scan inputs + input census + residue positive control (mutation-verified)
