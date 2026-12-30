@@ -472,3 +472,27 @@ retasking; one-cycle responsive.
    (29 rows); 199 findings. Canon scan clean; migration drift negative at 0288; texture
    drift negative on all five measured tables. Lane in drift-surveillance standby pending
    security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 14 — quiet-window series complete: the best case for the unrepaired texture still fails (ledger rows 30-34)
+
+1. THE QUIET SERIES: with the fleet contention era cooled, every portal shape replicated in
+   clean quiet conditions: freight 129-251x (hoisted 59ms — fastest ever, post-vacuum
+   physical state per R11-L202), contractor aggregation 84x clean pair (both textures
+   accelerated post-vacuum, hoisted proportionally more), lines 50-213x (intrinsic canon
+   variance on large estates registered), contractor scan 151-183x, pagination floor
+   correction CONFIRMED quiet (median 14.7x — never near the retired 1.2-1.5x floor claim).
+2. THE ADJUDICATION-RELEVANT SYNTHESIS: in a clean, well-maintained, quiet estate — the
+   BEST-case conditions for the unrepaired texture — leverage still spans 50-250x across
+   the portal surface. Contention only widens it (fleet-mixed amplification regime). There
+   is no favorable reading of the canon texture anywhere in 34 rows of replication evidence
+   covering every shape, both actor paths, both planes, quiet and contended hosts,
+   controlled induced states, multiple physical states, two cardinality scales, and one
+   database crash.
+3. Physical-state doctrine generalized: well-maintained estates (visibility maps current)
+   amplify the repair's value across scan AND aggregation species — production maintenance
+   posture works in the repair's favor.
+4. Canon scan: nothing latency-directed. Migration drift negative at 0288; texture drift
+   negative on measured tables.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (34 rows, zero broken magnitude classes); 199 findings. Lane in drift-surveillance
+   standby pending security adjudication.

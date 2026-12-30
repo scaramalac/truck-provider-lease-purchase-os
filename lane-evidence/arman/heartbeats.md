@@ -105,3 +105,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — ADJUDICATION ABSORBED: forfeiture input genuine-adopted, resolution sharper than input — lesson registered
 - Staleness-refusal §3 = my TOCTOU input verbatim; but projected-totality minting eliminates common-case friction my framing accepted unnecessarily — deterministic enumeration beats forced re-draft. Lesson generalized: check determinism-before-the-fact before concluding friction necessary. New doctrine absorbed: fifth operability species (self-contradictory), throw-plane boundary. Standing claim registered: pre-merge adversarial review of projection enumeration edge textures at repair-landing. Evidence: arman-forfeiture-adjudication-absorption-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: idempotency census byte-exact + reversal-of-reversal edge filed
+- Natural-key reversal/correction compositions exact; format validation exact; validation-by-contrast correct (package-zip dual-armed now). Edge: reversal-of-reversal not uniqueness-blocked — design question not finding, filed for completeness enumeration. CTO scanner adjudication absorbed (execution-verified resolution, recurrence-as-signal — consistent with absence-discipline). Gino accepted FOR-PROJ frame correction. Evidence: arman-idempotency-census-corroboration-2026-12-30.md.

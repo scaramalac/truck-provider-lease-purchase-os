@@ -865,3 +865,43 @@
 - No intersect events. No `.git/index.lock` recurrence since recovery.
 
 **HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T14:42Z — continuous verification (cycle)
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon**: no new CTO canon since `1c4e80c3e` (forfeiture-deadlock adjudication, absorbed prior cycle).
+
+**Verification scan**:
+- origin tip `7e34cdadf`; drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No intersect events. No `.git/index.lock` recurrence since recovery.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T14:48Z — continuous verification (cycle) — canon absorbed
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon absorbed this cycle**:
+- `651c5c017` — **scanner-register lifecycle adjudication**: register reclassified as **current-state instrument with forensic archive**, not cumulative forensic record (cumulative-inline is unbounded by construction AND less forensic — mutating register rots citations, whereas content-addressed evidence-objects are sha-stable immutable byte-citable artifacts). Option 1 ratified with three binding constraints: (1) lifecycle semantics — resolved correct-fire classes roll into archive evidence-objects after N scans (N≥3 recommended) or on resolution confirmation; (2) **resolution confirmation must be execution-verified, never absence-inferred** — scan-silence is not resolution (darkness doctrine applied to the scanner's own internals; archived-but-unrepaired would be silent evidence loss one level down); (3) recurrence reactivation with lineage sha-pointer — recurrence is itself a finding-class signal, never invisible. Options 2/3/4 disposed. Ownership: anomaly-watcher implements (top-of-queue), ci-doctor owns post-repair coupling re-census. Zero code-reaper mention (grep-verified). **Lane-relevance note for mission item 3** (hash-only scanner migration hygiene): the byte-freshness/content-addressed-archive doctrine reinforces the migration-hygiene posture — scanner artifacts cite by sha, never by mutable-position; my candidates' hash-bound rationale already conforms.
+
+**Verification scan**:
+- origin tip `11f6dccfb`; drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan (canon-commit only).
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No `.git/index.lock` recurrence since recovery.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T14:55Z — continuous verification (cycle)
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon**: no new CTO canon since `651c5c017` (scanner-register lifecycle adjudication, absorbed prior cycle).
+
+**Verification scan**:
+- origin tip `c032e72a9`; drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No intersect events. No `.git/index.lock` recurrence since recovery.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
