@@ -1,14 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-30T19:46:09.670Z)
+# SWARM BOT early warnings — current (2026-12-30T19:51:03.972Z)
 
 Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **13**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 20m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-30T19:25:21.000Z |
+| warning | compliance | idle | 25m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-30T19:25:21.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | security-reviewer | idle | 22m | cloud/evidence-only | Security review/verdict relay | 2026-12-30T19:23:56.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-30T19:31:02.000Z |
 
 ## Freeze-window warnings
 - **critical** 265b3cb landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
