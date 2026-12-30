@@ -129,3 +129,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — state-machine scan corroborated byte-exact — forward-direction theater deepening
 - Payment events double-enforced (trigger since 0001 + grant since 0221). posting_batches regression byte-real. Deepening: ALL five app insert paths mint directly in approved — draft/prepared never traversed by any flow. Machine simultaneously unenforced backward and unexercised forward — cosmetic-genus state-machine analog. Repair must choose ceremony construction or honest enum compression. Evidence: arman-state-machine-scan-corroboration-2026-12-30.md.
+
+## 2026-12-30 — DELETION VICTIM: two own files censused missing, byte-exact restoration executed from local object store
+- stepup-throttle + forproj-oracle deletions propagated into local worktree via pull — silent both directions. Restored byte-exact (same blobs, zero loss). CTO adjudication canon among victims. Write-halt endorsed; protocol amendment: restoration must source lane-local objects since add-commits unreachable in rewritten topology. Per-cycle self-census added to loop. Evidence: arman-deletion-victim-incident-and-restoration-2026-12-30.md.
