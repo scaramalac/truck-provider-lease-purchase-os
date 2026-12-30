@@ -1,4 +1,4 @@
-# SWARM BOT early warnings — current (2026-12-30T06:19:50.308Z)
+# SWARM BOT early warnings — current (2026-12-30T06:26:03.489Z)
 
 Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **17**.
 
@@ -9,9 +9,9 @@ Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **17**.
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 
 ## Freeze-window warnings
-- **critical** 0c0bd5a landed on a frozen product surface after HARD FREEZE with no exemption channel: m
-- **critical** 13e4535 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
-- **critical** 32830b0 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
+- **critical** 054b7fe landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** fd0ec16 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** 0e17f9a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** b729264 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
 - **critical** a579a87 landed on a frozen product surface after HARD FREEZE with no exemption channel: repair: audit-darkness — throttled login attempts recorded without lockout re-anchoring (0288 + dual-direction atoms)
 - **critical** e1af076 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: evidence-dependency-scan hermetic conversion (SH-2) + Windows entrypoint repair
