@@ -315,3 +315,109 @@ retasking; one-cycle responsive.
 3. Program terminal state: 79 measurement artifacts + deliverable + synthesis + complete
    replication ledger; 175 findings. Verification 100% — no indirect numbers anywhere.
    Lane in drift-surveillance standby pending security adjudication of the two-genus package.
+
+## 2026-12-29 heartbeat addendum 8 — replication era: instrument correction + noise-model maturation (artifacts 80-83, ledger rows 8-12)
+
+1. ARTIFACTS 80-83 (post-addendum-7): AUTH-C3 coordination analysis (no forward dependency —
+   guard repair changes admission texture not query texture); genus-two negative closure
+   (artifact 81: rewriting contractor_visible itself yields ~1x — InitPlan hoisting does not
+   reach inside helper bodies, so policy inlining is the ONLY realization; option space
+   honestly closed for the security plane); genus-two byte-ready specimen + rollback
+   (artifact 82 — both genera now implementation-ready); scale-invariance validated
+   (artifact 83: leverage 154-166x at doubled 307k-row estate, inside envelope — ratio is a
+   texture property; at scale the baseline scan cost reaches 34 SECONDS vs 208ms hoisted).
+2. HARNESS-CONTAMINATION INCIDENT (R11-L198/199): a quick wall-clock replication harness
+   fabricated an apparent broken magnitude class (8-17x vs 71-180x) — connection overhead
+   exceeded entire hoisted scan times. Server-side re-measurement: 168-201x, envelope extended.
+   In-session timing doctrine confirmed load-bearing with a live failure case.
+3. NOISE MODEL MATURED: R11-L200 — envelope width scales inversely with denominator magnitude
+   (small estates have soft lower edges). R11-L201 — COST-SPECIES DIVERGENCE: contractor
+   aggregation replicated at 36-41x vs original 156-177x because the hoisted shape is a
+   memory-bound heap seqscan while baseline is CPU-bound probe-chain; species scale differently
+   with host contention, breaking noise cancellation. Aggregation now cited 36-177x with the
+   divergence caveat — propagated to the deliverable rows. Scan envelopes remain hard
+   (species-homogeneous). Even the pessimistic aggregation edge is large leverage; repair
+   narrative unaffected in kind, only in citable precision.
+4. REPLICATION STATE: ledger at 12 rows across scan/aggregation/genus-two shapes, all
+   in-session re-validated. Zero broken magnitude classes (order-of-magnitude failures);
+   envelope-edge excursions registered with mechanism each time.
+5. Program state: 83 measurement artifacts + deliverable + synthesis + replication ledger;
+   187 findings. Lane in drift-surveillance standby pending security adjudication;
+   one-cycle responsive.
+
+## 2026-12-29 heartbeat addendum 9 — re-validation program COMPLETE + zero open items (ledger rows 13-14, artifact 84)
+
+1. IN-SESSION RE-VALIDATION PROGRAM COMPLETE: every shape in the canon re-confirmed under the
+   corrected server-side instrument. Final rows: system estate scan 171-181x (large UPWARD
+   excursion vs 40-60x — original citation conservative; mechanism R11-L202: post-vacuum
+   visibility map matured the hoisted Index Only Scan; scan envelopes are lower bounds);
+   pmr 29.5-33.2x via the byte-exact committed artifact-era harness. Historical note: the
+   committed harnesses were always in-session; the wall-clock contamination was introduced
+   only by improvised quick-replication scripts, never by the canon harnesses.
+2. NOISE MODEL COMPLETED: R11-L203 species-ratio anatomy (within-state agg/scan cost ratio
+   constant ~2.1; cross-state transitions drive the variance) — then CONFIRMED BY PREDICTION
+   in artifact 84 (R11-L204): same shape read 36-41x in a high-contention window and 57-74x
+   in a low-contention window same-day. Aggregation leverage is a host-state-conditioned
+   distribution — established by direct replication, not inference.
+3. ARTIFACT 84 — aggregation percentile anatomy correct-key: baseline p50 16.1s / p95 17.2s
+   (near-deterministic 16-second incident per invocation unrepaired) vs hoisted p50 244ms /
+   p95 266ms. Leverage p50 66.1x this window. Tails mild both textures — variance that matters
+   is across-window host state, not within-window tail risk. ARTIFACT 71's OPEN ITEM CLOSED.
+4. ZERO OPEN ITEMS (R11-L206): nothing registered remains unmeasured — measurement,
+   replication, mechanism, correctness, percentile anatomy, hygiene. Ledger at 14 rows,
+   zero broken magnitude classes, every excursion mechanism-registered.
+5. Program state: 84 measurement artifacts + deliverable + synthesis + replication ledger;
+   191 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 10 — floor-shape correction arc: pagination 19-26x, detail floor earned (artifact 85, ledger rows 15-17)
+
+1. CONTENTION AMPLIFICATION REGISTERED (R11-L207): drift replication during the fleet
+   divergence-record window read scan leverage 259.6x — baselines swing 4x with CPU contention
+   (plpgsql probe chain is the most contention-sensitive work in the system) while hoisted
+   moves 1.6x. Scan envelopes are LOWER BOUNDS for loaded-system reality — the repair's value
+   is greatest exactly when the system is busiest. Freight envelope of record: 71-260x.
+2. ARTIFACT 85 — LIMIT-50 FLOOR CORRECTED UPWARD: pagination carries 19-26x under genus-two,
+   not 1.2-1.5x. Byte-level: ORDER BY+LIMIT without filter-aligned access examines ALL 338
+   rows (sort cannot emit until the RLS chain evaluates everywhere) — the "~50 rows examined"
+   figure confused rows RETURNED with rows EXAMINED, violating the canon's own rows-examined
+   law in the canon's own table (R11-L208). Wrong-key-era classification that survived the
+   erratum arc because nobody re-measured shapes believed cheap. Pagination leverage grows
+   with estate cardinality — production estates widen this class.
+3. FLOOR NARRATIVE FINAL FORM (R11-L209): every list/scan/aggregation surface contractors use
+   carries leverage from high-teens to 260x. Exactly one floor shape remains — detail view —
+   and it is now EARNED rather than assumed: replication-era verification n=5 read 1.5-2.0x
+   (EXISTS-per-line residue genuinely uncapturable, rows examined genuinely small, absolute
+   cost ~9-12ms never slow). Meta-doctrine R11-L210: replication coverage must include shapes
+   believed cheap, not only shapes believed expensive — absence-of-cost reasoning is the most
+   fragile kind.
+4. Replication coverage now spans every portal shape: scans (7), aggregation, genus-two,
+   pagination, detail. Zero broken magnitude classes; corrections in both directions
+   registered with mechanism.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (17 rows); 195 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 11 — noise-model correction R11-L211: resource-specific contention, coverage complete (ledger rows 18-24)
+
+1. R11-L211 — NOISE-MODEL CORRECTION IN THE ANTI-CONSERVATIVE DIRECTION, superseding the
+   lower-bound language in addendum 10 item 1: the two textures contend for DIFFERENT
+   resources. Probe-chain canon is CPU-contention-sensitive (ratio inflates under CPU
+   saturation — R11-L207); hoisted seqscan is MEMORY-BANDWIDTH-contention-sensitive (ratio
+   COMPRESSES under memory saturation). Evidence: journal scan cross-day window read
+   16.1x / 3.6x / 50.3x / 7.5x against envelope 22.5-30x — breached in BOTH directions
+   within one window, hoisted swinging 12.6-116.7ms (9.3x) while canon swung 3x. Scan
+   envelopes are NOT hard bounds in either direction; the durable claim is MAGNITUDE-CLASS
+   INVARIANCE: order-of-magnitude leverage across all observed host states, never regression
+   (worst compression ever observed: 3.6x — still leverage). Deliverable corrected same-cycle;
+   addendum 10's 'lower bounds for loaded-system reality' is hereby withdrawn.
+2. CROSS-DAY REPLICATION COVERAGE COMPLETE: pmr (34.6x/18.2x, correct-key committed harness),
+   lines (267x/68.7x, envelope extended 68-267x), journal (above), genus-two management
+   (11.9-79.7x), freight (274.7x/99.1x) — every scan shape in the portal surface now carries
+   cross-day confirmation. 24 ledger rows, zero broken magnitude classes, both-direction
+   noise characterized and mechanized.
+3. Canon scan: nothing latency-directed. Migration drift negative at 0288. Fleet absorbed
+   in post-divergence-doctrine absorption, compliance visibility byte-refinement, consent
+   lattice execution-proven capstone — all orthogonal planes.
+4. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (24 rows); 196 findings. Correction arc count: ten public corrections, each registered
+   in whichever direction the evidence pointed. Lane in drift-surveillance standby pending
+   security adjudication.

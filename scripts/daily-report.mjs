@@ -134,6 +134,44 @@ for (const line of windowLog) {
   bump('implementation-surface');
 }
 
+// --- Open-PR measurement (mechanical, no gh/auth dependency): GitHub exposes
+// every PR head as refs/pull/N/head, fetchable with ordinary git credentials.
+// A PR head not contained in the canon tip is UNMERGED work. Honest method
+// disclosure: the ref channel cannot distinguish open from closed-unmerged,
+// and squash-merged PRs would false-positive — under this fleet's direct-push
+// doctrine neither species is dominant, and the count is cross-checkable
+// against pr-shepherd's age register.
+const unmergedPrs = (() => {
+  const listing = tryGit('ls-remote', 'origin', 'refs/pull/*/head');
+  if (!listing.trim()) return null;
+  if (!NO_FETCH) tryGit('fetch', '-q', 'origin', '+refs/pull/*/head:refs/remotes/pr/*/head');
+  const out = [];
+  for (const line of listing.trim().split('\n')) {
+    const [sha, ref] = line.split(/\s+/);
+    const n = ref.match(/refs\/pull\/(\d+)\/head/);
+    if (!n) continue;
+    let ancestor = false;
+    try { execFileSync('git', ['-C', REPO, 'merge-base', '--is-ancestor', sha, tip], { stdio: 'ignore' }); ancestor = true; } catch { /* exit 1 = not ancestor; other errors treated same, disclosed */ }
+    if (!ancestor) out.push(Number(n[1]));
+  }
+  return out.sort((a, b) => a - b);
+})();
+
+// Cross-reference: pr-shepherd maintains the live open/closed register (they
+// curl the API). Compile their most recent open-PR verdict from canon evidence
+// — disclosed as a lane-evidence cross-check, not an independent measurement.
+const shepherdOpenPrs = (() => {
+  const hbPath = join(evidenceRoot, 'pr-shepherd', 'heartbeats.md');
+  if (!existsSync(hbPath)) return null;
+  const lines = readFileSync(hbPath, 'utf8').split('\n');
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const l = lines[i];
+    const m = l.match(/(zero open PRs|no open PRs|(\d+|one|two|three|four|five) open PRs?|FIRST OPEN PR[^:]*:?\s*#(\d+))/i);
+    if (m) return { text: l.replace(/^[-\s]*/, '').trim().slice(0, 200), line: i + 1 };
+  }
+  return null;
+})();
+
 // --- Section: independent verification artifacts added in window
 const addedFiles = git('log', `origin/${BRANCH}`, `--since=${sinceIso}`, '--name-only', '--format=COMMIT %H', '--diff-filter=A', '--', 'lane-evidence').trim();
 const verifyArtifacts = [];
@@ -300,7 +338,17 @@ md.push(`- Committed: ${tipInfo[1]}`);
 md.push('');
 md.push('## 2. Integration activity (PRs merged/remaining)');
 md.push(`- Changesets integrated in last ${HOURS}h: **${windowLog.length - mergeCommitCount}** content commits + ${mergeCommitCount} merge/integration operations (direct-push doctrine: each landed content commit ≈ merged work)`);
-md.push(`- Open PRs: **not observable** — no PR channel; unmerged work is lane-local`);
+if (unmergedPrs === null) {
+  md.push(`- Open PRs: **not observable** — refs/pull channel unavailable`);
+} else if (unmergedPrs.length === 0) {
+  md.push(`- Open PRs: **0** — every PR head is contained in canon tip (method: refs/pull ancestry)`);
+} else {
+  const shown = unmergedPrs.slice(0, 30).map((n) => `#${n}`).join(', ');
+  md.push(`- Unmerged PR heads: **${unmergedPrs.length}** (${shown}${unmergedPrs.length > 30 ? ', …' : ''}) — measured via refs/pull/*/head ancestry vs canon tip; cannot distinguish open from closed-unmerged`);
+}
+if (shepherdOpenPrs) {
+  md.push(`- Open-PR cross-check (pr-shepherd evidence, not independent measurement): "${shepherdOpenPrs.text}"`);
+}
 if (windowLog.length) {
   md.push('| Lane | Commits | Evidence files |');
   md.push('|---|---|---|');

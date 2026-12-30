@@ -16,6 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # lane-log-growth-scan measures size deltas across a first-parent
+          # window (default 30 commits) — depth 1 cannot measure growth
+          fetch-depth: 60
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,3 +31,4 @@ jobs:
       - run: npm run scan:ci-concurrency
       - run: npm run scan:anomaly-register-health
       - run: npm run scan:uat-harness
+      - run: npm run scan:lane-log-growth

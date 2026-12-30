@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -866,12 +866,18 @@ function scanAndPublish(state) {
 function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 }
+const SCAN_LOG_PATH = join(STORAGE, 'scan-rows.jsonl');
+function logScanRow(row) {
+  const line = JSON.stringify(row);
+  try { appendFileSync(SCAN_LOG_PATH, `${line}\n`); } catch {}
+  return line;
+}
 function runCycle() {
   try {
     const result = scanAndPublish(readState());
-    console.log(JSON.stringify({ generatedAt: result.report.generatedAt, lanes: result.report.summary, warnings: result.report.warnings.length, transitions: result.transitions.length, publish: result.publishResult.status, publishError: result.publishResult.error ? String(result.publishResult.error).slice(0, 300) : undefined, publishAttempts: result.publishResult.attempts, freeze: result.report.freezeWindow.status, phaseMs: result.phaseMs }));
+    console.log(logScanRow({ generatedAt: result.report.generatedAt, lanes: result.report.summary, warnings: result.report.warnings.length, transitions: result.transitions.length, publish: result.publishResult.status, publishError: result.publishResult.error ? String(result.publishResult.error).slice(0, 300) : undefined, publishAttempts: result.publishResult.attempts, freeze: result.report.freezeWindow.status, phaseMs: result.phaseMs }));
   } catch (error) {
-    console.error(JSON.stringify({ at: iso(Date.now()), scanError: error?.message ?? String(error) }));
+    console.log(logScanRow({ at: iso(Date.now()), scanError: error?.message ?? String(error) }));
   } finally {
     flushImmutableCache();
   }
@@ -880,6 +886,7 @@ const SCAN_CHILD_TIMEOUT_MS = Number(process.env.SWARM_SCAN_TIMEOUT_MS ?? 480000
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 function runCycleInChild() {
   const childArgs = [SCRIPT_PATH, ...process.argv.slice(2).filter((a) => a !== '--supervised-once'), '--once'];
+  logScanRow({ at: iso(Date.now()), scanStart: true, pid: process.pid });
   try {
     const out = execFileSync(process.execPath, childArgs, {
       encoding: 'utf8',
@@ -889,11 +896,12 @@ function runCycleInChild() {
       env: process.env
     });
     if (out) process.stdout.write(out);
+    if (!out || !out.trim()) logScanRow({ at: iso(Date.now()), scanError: 'scan-child-silent: exited 0 with no output' });
   } catch (error) {
     if (error?.stdout) process.stdout.write(error.stdout);
     if (error?.stderr) process.stderr.write(typeof error.stderr === 'string' ? error.stderr : '');
     const kind = error?.killed || /timed out/i.test(error?.message ?? '') ? 'scan-child-timeout' : 'scan-child-exit';
-    console.error(JSON.stringify({ at: iso(Date.now()), scanError: `${kind}: ${error?.message ?? String(error)}` }));
+    console.error(logScanRow({ at: iso(Date.now()), scanError: `${kind}: ${error?.message ?? String(error)}` }));
   }
 }
 async function main() {
