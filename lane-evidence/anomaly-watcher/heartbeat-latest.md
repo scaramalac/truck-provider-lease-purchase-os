@@ -1047,3 +1047,9 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **Authority question crosses 24h unanswered** — a full day. Registered sharpened measurement: the CTO doctrine-production rate is visibly high (multiple artifacts daily) so the question is queue-positioned, not lost; but a full-day latency on a lane-blocking repair decision is itself a fleet-observability fact worth recording plainly. The anomaly-watcher lane has now been degraded for 2.5 days; the witness chain is the only continuous deep-adjacent coverage the estate has for this branch, and it is shallow.
 - Force-push CLEAN both branches; main forward 4d8ab7ee→8279c92e verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
 - Scanner escalation ~60h. Cert FINAL computed ~159h.
+
+
+## Witness cycle 2026-12-30 ~13:00Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main static 8279c92e. Zero true collisions. Burst 332/12h; 3h-rate 29.3/hour — oscillation band 21-49/hour established across six measurements; bounded-wave verdict firming.
+- Mission-2 finance surface zero diffs. Scanner escalation ~60.5h; authority question ~24.5h. Cert FINAL computed ~159.5h.
