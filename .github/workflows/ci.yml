@@ -62,8 +62,6 @@ jobs:
           cache: npm
       - id: npm_ci
         run: npm ci
-      - id: npm_audit
-        run: npm audit
       - id: secret_scan
         run: npm run scan:secrets
       - id: host_absolute_path_scan
@@ -78,6 +76,8 @@ jobs:
         run: npm run scan:corruption
       - id: uat_harness_scan
         run: npm run scan:uat-harness
+      - id: npm_audit
+        run: npm audit
       - id: create_ci_database_roles
         name: Create non-superuser CI migration database role
         run: |
