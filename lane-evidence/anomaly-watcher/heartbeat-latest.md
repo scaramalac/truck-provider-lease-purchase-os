@@ -1126,3 +1126,16 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - Force-push CLEAN both branches; main forward 1775a0e7→63fb015d verified legitimate. Zero true collisions. Burst 328/12h; 3h-rate 19.3/hour post-wave steady.
 - Mission-2 finance surface zero diffs. Scanner escalation ~66.5h; authority question ~30.5h. Cert FINAL computed ~165.5h.
+
+
+## Witness cycle 2026-12-30 ~20:40Z — adjudication brief filed; decisive schema fact discovered (shallow era, scan-outage day 3)
+
+**Lane action: filed `scanner-repair-adjudication-brief-2026-12-30.md`** — inspection-ready decision input, nothing applied, authority untouched. Triggered by a decisive byte-verified discovery this cycle:
+
+- **The findings array is ALREADY v2-slimmed** (`run-scan.mjs:1178-1197`): evidence/recommendedAction externalized into content-addressed objects; each slim finding retains only identity/status/recurrence metadata at mean ~681 bytes. The freezeWindow-precedent repair is fully exploited — the 705KB array is pure count × residual-identity. No further per-finding slimming possible without deleting identity content.
+- This eliminates the original repair framing and leaves exactly four structural options, all presented inspection-ready: (1) lifecycle semantics — root cause, matches divergence-1000 dimensional verdict; (2) class-level aggregation; (3) findings-array externalization — simplest but hollows the register; (4) byte-limit re-adjudication — symptom treatment. All four verified coupling-safe per ci-doctor census.
+- Lane position registered non-binding: Option 1 root-cause; Option 2 fallback. Any of the four unblocks the lane.
+
+- Force-push CLEAN both branches; main forward 63fb015d→0abb643e verified legitimate. Zero true collisions. Burst 334/12h. Mission-2 finance surface zero diffs.
+- New CTO canon: forfeiture-deadlock adjudication (queued reading next cycle).
+- Scanner escalation ~67h; authority question ~31h. Cert FINAL computed ~166h.
