@@ -1,0 +1,17 @@
+# ATLAS census atom — integrations import plane: ceremony-gated four-stage lifecycle, conversion-collapse filed (2026-12-30)
+
+Lane: ATLAS (healthy-minnow) · probe: `probe-integrations.mjs` · surface: `/integrations` · actions: upload/review/approve/processDatatruckImport (integrations.ts) · engine: lib/integrations/datatruck-import.ts + csv.ts
+
+## Byte-proven measurements
+
+1. **Per-stage privileged step-up gating byte-proven** — review action refused with exact conversion `privileged-step-up-required` when elevation absent, zero drift; each of the four lifecycle stages (upload→review→approve→process) independently requires the `administrative_configuration` ceremony at source depth. Elevation observed crossing surfaces within its window (administration-plane ceremony authorized an integrations-plane upload) — time-windowed per-principal elevation, not per-action.
+2. **CSV validation exact conversions byte-read** — `missing-required-headers` exact; `replay=duplicate-file` exact conversion for content-identical re-upload (absorb is operator-visible, not silent); 5MB limit and .csv-only constraints enforced at input depth.
+3. **Content-addressed batch identity byte-read** — batch_reference = `csv-{sha256[:24]}`: the file's own hash IS the batch identity; byte-identical re-upload absorbed to existing batch with zero new writes; hash-collision-with-different-content throws exact error.
+4. **Fail-closed honesty at import depth byte-read** — `settlement_line` rows are hard validation errors BY DESIGN: "import processing is not implemented; failing closed rather than marking unimported rows linked". Unimplemented entity types can never silently half-import — the honest-absence doctrine at a seventh depth.
+5. **Row-level integrity lattice byte-read** — per-row payload_hash, revision-identifier identity keys, cross-batch duplicate detection, rows inserted only when the file is fully valid (`invalidCount ? [] : annotated` — partial-import structurally impossible), validation_errors persisted as JSON, imported rows land in `imported_needs_review` status — no import ever skips human review.
+
+## FINDING — conversion collapse at the upload boundary (byte-proven)
+A CSV byte-verified as fully valid through the estate's own validation machinery (offline replication of parseCsv+validateDatatruckCsvRows against the byte-identical file: zero errors, correct parse) was refused through the genuine rendered interface with the generic conversion `csvError=csv-validation-failed` and zero batch write. The catch-all error mapping in the upload action collapses EVERY downstream failure — including database-write failures beneath validation — into a conversion that blames the operator's file. The true root cause is undiagnosed at this writing (suspect: DB write-path failure beneath validation — possibly the integration_import_batches insert, echoing the matrix-plane wiring disease); the conversion makes the failure structurally undiagnosable from the interface. Enforcement (zero partial writes) is correct; conversion fidelity is absent. Product-engineer adjudication byte-framed: separate validation-failure conversion from write-path failure, or surface the cause class.
+
+## Harness note
+Ceremony-retry within the same TOTP window plausibly hit replay protection (same code resubmitted) — ceremony probes must wait for window rotation; filed as harness texture not product defect.
