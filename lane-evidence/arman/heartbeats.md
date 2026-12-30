@@ -72,3 +72,21 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION+REFINEMENT: reconciliation-inviolability byte-grounded; void-not-erase is design-intent not practice
 - Trigger absence + audit-chain gap byte-confirmed. But full update census: zero flows ever write void — aspirational schema never populated; correction plane never built. Cost-framing corrected: reclassification is alignment-cheap, correction machinery is invention — friction cost registered (input errors become management-only correctable). Dead texture: 'corrected' status filtered but impossible-by-constraint estate-wide. Evidence: arman-reconciliation-inviolability-corroboration-2026-12-30.md.
+
+## 2026-12-30 — PR209 DELTA VERIFICATION: approval refreshed at 59df00c4b — write-off machinery survives all adversarial probes
+- Byte-freshness applied to own approval: unreviewed delta = unapproved delta. Nine probes failed to find weakness: SoD exact, double-closure dead twice, completion-time pricing race-safe, derivation coherence decisive (write-off subtraction + reversal-lockstep + zero-floor), species coherence to terminality, reversal-incoherence guard enforced. DEF-EV-3 fourth replication registered. Convergent with compliance discharge — dual-grade coverage. Era adjudication sole blocking-shaped residual. Evidence: arman-pr209-delta-adversarial-verification-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: MFA census byte-exact + stage-split precision + replay-burns-budget texture
+- Monotonic consumption fail-closed by rowcount (0287:96-101); shared-pool writes at both failure paths; ceremony stages distinct (throttle=begin/0288, monotonic=completion/0287, neither shadows). Beyond census: replay attempts burn throttle budget — doubly dead; fail-deadly-protective pattern now at third plane this week. Evidence: arman-mfa-verification-census-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: lateral-write matrix byte-exact + contractor-binding strengthening refinement
+- Composite FK + WITH CHECK exact; beyond framing: 0042 binds contractor identity in with-check — within-org peer fabrication dead at policy plane, residual narrower than framed. Precision: barriers mechanism-independent but input-shared (both consume contractor↔org coherence) — independence correctly scoped. Estate's single honest exposure unchanged. Evidence: arman-lateral-write-matrix-corroboration-2026-12-30.md.
+
+## 2026-12-30 — REVERSAL-EDGE ARC CLOSED byte-verified at all four surfaces + fleet-speed texture
+- Gino correct at census head; repair ad68a4601 verified complete — reversal branch precedes outstanding-zero everywhere incl. SQL-derived detail cases. Compliance registration benign stale-byte (repair outran documentation). Repair copy exceeds minimal fix: reversal+no-recovery+nothing-owed triple narration. Permanent-pending theater queued as next target. Evidence: arman-reversal-edge-repair-verification-2026-12-30.md.
+
+## 2026-12-30 — PENDING-THEATER byte verification: genus confirmed sharpened — unsatisfiable-ENFORCED at two money gates
+- legal_characterization/financing_disclosure: gate-consumed (settlements:158-159) with zero transition flows — actively-enforced unsatisfiable controls, the tractor dormancy mechanism itself. legal_review_status pure decoration. Counterproof: matrix plane HAS correct recording machinery (governance.ts) — repair is template-copy. Dead enum: independent_counsel_approved queried but schema-forbidden. Independent of matrix blockage — contract-arc completion inventory now four items. Evidence: arman-pending-theater-byte-verification-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: management write-depth byte-exact + linkage-circumvention tranche refinement
+- Trigger anatomy exact (scoped conditional protection, doctrine-literate error). Refinement: allocation-intents linkage plane has NO append-only protection estate-wide — injection-depth circumvention: delete linkage row, protection predicate dissolves. Tranche input: generalize AND either protect linkage planes or invert predicate to posted-state lifecycle (stronger — artifact-local, cannot be circumvented through adjacent tables). 0139 maintenance hatch correctly closed — genus executed right. Evidence: arman-management-write-depth-corroboration-2026-12-30.md.
