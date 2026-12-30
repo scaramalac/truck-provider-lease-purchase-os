@@ -994,3 +994,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - New CTO canon: refusal-legibility estate doctrine — doctrine program continuing (enforcement-communication surface).
 - Force-push CLEAN both branches; main forward 430148f9→076db06e verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
 - Scanner escalation ~56.5h; authority question ~20.5h. Cert FINAL computed ~155.5h.
+
+
+## Witness cycle 2026-12-30 ~08:50Z — burst compounding continues (shallow era, scan-outage day 3)
+
+- Burst watch: 286/12h; trailing-3h rate now 36.3/hour (up from 34/hour last cycle) — compounding confirmed across consecutive measurements. At current growth the lane-sync machinery alone would saturate the scanner's merge-shape envelope even in otherwise quiet conditions — reinforcing that schema/authority adjudication cannot wait for calm.
+- Force-push CLEAN both branches; main forward 076db06e→5ab16408 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~57h; authority question ~21h. Cert FINAL computed ~156h.
