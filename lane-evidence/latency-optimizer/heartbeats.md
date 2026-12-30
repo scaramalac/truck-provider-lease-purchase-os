@@ -315,3 +315,32 @@ retasking; one-cycle responsive.
 3. Program terminal state: 79 measurement artifacts + deliverable + synthesis + complete
    replication ledger; 175 findings. Verification 100% — no indirect numbers anywhere.
    Lane in drift-surveillance standby pending security adjudication of the two-genus package.
+
+## 2026-12-29 heartbeat addendum 8 — replication era: instrument correction + noise-model maturation (artifacts 80-83, ledger rows 8-12)
+
+1. ARTIFACTS 80-83 (post-addendum-7): AUTH-C3 coordination analysis (no forward dependency —
+   guard repair changes admission texture not query texture); genus-two negative closure
+   (artifact 81: rewriting contractor_visible itself yields ~1x — InitPlan hoisting does not
+   reach inside helper bodies, so policy inlining is the ONLY realization; option space
+   honestly closed for the security plane); genus-two byte-ready specimen + rollback
+   (artifact 82 — both genera now implementation-ready); scale-invariance validated
+   (artifact 83: leverage 154-166x at doubled 307k-row estate, inside envelope — ratio is a
+   texture property; at scale the baseline scan cost reaches 34 SECONDS vs 208ms hoisted).
+2. HARNESS-CONTAMINATION INCIDENT (R11-L198/199): a quick wall-clock replication harness
+   fabricated an apparent broken magnitude class (8-17x vs 71-180x) — connection overhead
+   exceeded entire hoisted scan times. Server-side re-measurement: 168-201x, envelope extended.
+   In-session timing doctrine confirmed load-bearing with a live failure case.
+3. NOISE MODEL MATURED: R11-L200 — envelope width scales inversely with denominator magnitude
+   (small estates have soft lower edges). R11-L201 — COST-SPECIES DIVERGENCE: contractor
+   aggregation replicated at 36-41x vs original 156-177x because the hoisted shape is a
+   memory-bound heap seqscan while baseline is CPU-bound probe-chain; species scale differently
+   with host contention, breaking noise cancellation. Aggregation now cited 36-177x with the
+   divergence caveat — propagated to the deliverable rows. Scan envelopes remain hard
+   (species-homogeneous). Even the pessimistic aggregation edge is large leverage; repair
+   narrative unaffected in kind, only in citable precision.
+4. REPLICATION STATE: ledger at 12 rows across scan/aggregation/genus-two shapes, all
+   in-session re-validated. Zero broken magnitude classes (order-of-magnitude failures);
+   envelope-edge excursions registered with mechanism each time.
+5. Program state: 83 measurement artifacts + deliverable + synthesis + replication ledger;
+   187 findings. Lane in drift-surveillance standby pending security adjudication;
+   one-cycle responsive.
