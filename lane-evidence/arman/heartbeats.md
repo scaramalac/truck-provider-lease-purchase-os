@@ -36,3 +36,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: export-guard byte-exact; darkness genus THIRD plane confirmed + quota-free-probing compounding texture
 - grain_forbidden structural (lookup-miss not zero-limit) byte-exact; header self-disclosure matches byte reality exactly — certification-grade self-knowledge. Addition: "only successful exports count" makes rejection probes economically FREE — unbounded AND invisible compounding within LOW-MODERATE calibration, strengthening 0288-transfer repair rationale. Genus now byte-stable across three planes (login/ceremony/export): correct control + invisible refusal + reconnaissance value. One-genus-one-tranche framing endorsed. Evidence: arman-export-guard-corroboration-2026-12-30.md.
+
+## 2026-12-30 — PRE-MERGE REVIEW: PR #208 RN final tranche APPROVE — copy byte-accurate at spot-checks, oracle boundary byte-preserved
+- Copy accuracy exact incl. strict-bound and equality nuance; oracle-opacity judgment keys zero-copy preserved; classification framework sound. Minor texture: duplicate-purchase-schedule emitted via duplicate-key string-sniffing without constraint-name discrimination — accurate today, schema-evolution fragile (error-discrimination genus, forward). RN arc complete end-to-end — cleanest doctrine execution in fleet canon. Evidence: arman-pr208-premerge-review-2026-12-30.md.

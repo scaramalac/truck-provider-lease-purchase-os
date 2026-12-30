@@ -229,3 +229,24 @@
 
 ## 2026-12-30T06:51:05.316Z
 - WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-30T06:26:33.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T07:11:04.110Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T07:26:09.758Z
+- WARNING: `arman` entered idle (was active), age 20m, last activity 2026-12-30T07:06:08.000Z; assignment: unknown
+
+## 2026-12-30T07:31:09.266Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-30T07:08:04.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-30T07:11:00.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `devin-coach` entered idle (was active), age 24m, last activity 2026-12-30T07:06:56.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-30T07:08:04.000Z; assignment: Security review/verdict relay
+
+## 2026-12-30T07:46:05.922Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat

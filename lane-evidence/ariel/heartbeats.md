@@ -42,3 +42,12 @@
 - PR208 arrived, stack forming — product-plane work in PRs not yet canon; repair-program implementation still pending byte-visible on this branch
 - Migration census steady 284/0288; no new CTO items
 - Watch: dispute repair; CG sweep+application; reference/executor alignment; iteration-9; RN repair; DP-1/DP-2 tranches; SA runway; export-rejection audit repair tranche (new, forward)
+
+## 2026-12-30 (cycle — refusal-legibility doctrine absorbed)
+
+- CTO refusal-legibility estate doctrine absorbed: darkness genus unified across three planes (auth REPAIRED-0288, validation-channel in-flight-PR208, export-guard OPEN now covered). Genus invariant binding: control refusal leaving no legible trace is defective at every plane for authenticated actors without exception. Oracle-opacity single ratified exception — opacity governs what requester learns, never what estate records
+- HONEST SELF-APPLICATION: certification binding says control census proving enforcement without proving traceability is scalar-verdict laundering — my export census examined ordering/hash-binding but not rejection-trace dimension. Retroactive dimensional incompleteness registered honestly: census claims were composition claims not enforcement-verdict claims, but the trace dimension is now mandatory in all future census verdicts estate-wide, mine included
+- RN repair wave = PR208 in flight (gh unauthenticated in this shell — cannot inspect directly; byte-watch armed for when it merges: errorMessages fallback + export-rejection audit atoms fire)
+- Export-guard repair absorbed into RN wave — same genus, same wave, no separate program; transport extends post-repair census
+- Migration census steady 284/0288; no other CTO movement
+- Watch: PR208 RN wave landing; dispute repair; CG sweep+application; reference/executor alignment; iteration-9; DP-1/DP-2; SA runway
