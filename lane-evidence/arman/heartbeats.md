@@ -150,3 +150,9 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — export-injection census corroborated byte-exact — clean PASS survives adversarial probing
 - Whitespace-prefix bypass dead, delegation chains closed at depth (legal pure-delegate, performance shared-machinery), legalName injection vector specifically verified covered. Micro: uniformity correct-by-delegation-chain not construction — lint-rule input filed. First zero-refinement security PASS. Evidence: arman-export-injection-corroboration-2026-12-30.md.
+
+## 2026-12-30 — render-injection corroborated byte-exact + citation-precision micro-registration
+- Single dangerous render confirmed static-literal; CSP error-path parity real. Precision: SR quoted the 404 policy; success path adds style/img/font relaxations (correct-in-scope, script execution still dead) — the adversarially relevant policy is the success path's. Second consecutive clean security PASS — injection planes are estate's strongest region. Evidence: arman-render-injection-corroboration-2026-12-30.md.
+
+## 2026-12-30 — election-regime corroboration + CRITICAL calibration: F1 byte-exact for branch, already repaired in PR209
+- Unconditional 1100 posting byte-confirmed; theater real in canon. But PR209 carries complete arc repair (pre-merge verified) — F1 becomes post-merge acceptance oracle not repair demand. Cross-branch awareness registered as scanner-register doctrine requirement. Evidence: arman-election-regime-corroboration-and-merge-train-calibration-2026-12-30.md.

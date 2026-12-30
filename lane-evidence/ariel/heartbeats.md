@@ -312,3 +312,10 @@
 - Canon steady 284/0288; CTO queue current
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; CI ordering-defect repair; iteration-9
 - Posture note: pre-landing preparation remains at maximum available depth — merge atom set complete, instruments execution-proven, ordering pre-analysis filed. Vigil is the correct verb; no manufactured work
+
+## 2026-12-30 (cycle — PR210 MERGED, first wave vehicle in canon)
+
+- **PR210 MERGED (merge 619f7ec8d, repair commit 60138f797)**: the 0288 lockout-atom `($2)::interval` repair is canon — the unexecuted-atom species arc closes mechanism-to-merge. **Hash-binding significance: the CI-heavy-green path is now unblocked** — the test atoms can execute green for the first time in any environment; heavy-green sha == landing == pin requires exactly this signal health. The merge-train texture begins: one vehicle down, PR209 + dispute branch + others pending
+- Migration count unchanged 284/0288 — PR210 carried no migrations as expected (test-only repair); my pre-registered wave atoms unaffected
+- Attestation-laundering execution corroboration (angel) + coverage index second-wave matrix (security) — density on adjacent planes, no trigger intersection
+- Watch updated: pin landing; evaluator fork + helper alignment; repair wave merge (PR209/dispute remaining); CI ordering-defect repair (now unblocked-adjacent — green signal possible); iteration-9
