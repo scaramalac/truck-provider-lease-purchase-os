@@ -903,3 +903,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Burst 149/12h — third consecutive era peak (139→145→149). New CTO directive in canon: refusal-narration legibility repair (enforcement-plane communication surface, consistent with flash-transport doctrine program).
 - Mission-2 finance surface: no new diffs. Force-push CLEAN both branches; main static cd841294. Zero true collisions.
 - Scanner escalation ~44h; authority question ~8h. Cert FINAL computed ~141h.
+
+
+## Witness cycle 2026-12-29 ~16:45Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward cd841294→f738188f verified legitimate. Zero true collisions. Burst 128/12h — first sustained decline off the 149 peak.
+- New CTO directive in canon: documented-rights-violation repair — enforcement-doctrine program continues at velocity. Scanner authority question ~8.5h unanswered amid a visibly deep adjudication queue; latency contextualized, measurement continues.
+- Mission-2 finance surface: no new diffs. Scanner escalation ~44.5h. Cert FINAL computed ~141.5h.
