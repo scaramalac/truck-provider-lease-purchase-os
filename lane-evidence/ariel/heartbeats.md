@@ -99,3 +99,11 @@
 - Divergence 1200 raw — noise per doctrine; product-divergence remains the metric and stays small (no product movement on branch this cycle)
 - Migration census steady 284/0288; no new CTO items
 - Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 wave; batch landing (wave-gated); dispute repair; CG program; iteration-9; DP-1/DP-2; SA runway
+
+## 2026-12-30 (cycle — T6.3 era, census verified)
+
+- T6.3 instrument cross-validation filed: 284/284 manifest hash-truth at maximum depth. Migration-truth component carries strongest-available pre-landing measurement; hash-binding component gains proven instrument
+- arman dispute-grant corroboration absorbed: contractor_disputes classification erratum byte-exact — parallel plane to my floor-deferral census, zero contradiction. Canon head verified 0288 (the 0290 in arman's arithmetic is forward-projection, not canon reference — census re-verified this cycle: 284 files, head 0288)
+- SR-DP-3 registered (freight money-input + contract-execution write-depth) — DP series continuing; my zero-flow census methodology remains the repair-safety instrument shape
+- Migration census steady 284/0288; no new CTO items
+- Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 wave; batch landing (wave-gated); dispute repair; CG program; iteration-9; DP-1/2/3 tranches; SA runway
