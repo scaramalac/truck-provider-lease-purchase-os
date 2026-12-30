@@ -580,7 +580,7 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
       deferralId: deferral.rows[0]!.id,
       disputeStatus: 'disputed_frozen',
       disputeReason: 'synthetic dispute freeze between draft and posting'
-    }), corrector!, '/settlements?dispute-transition=recorded');
+    }), corrector!, `/settlements?dispute-transition=${deferral.rows[0]!.id}`);
 
     // posting must fail closed: a frozen amount must never be collected, and the
     // activation-time trigger is the enforcement boundary. Nothing activates.
@@ -651,7 +651,7 @@ describe('PF-RES-3 dispute transition action', () => {
       deferralId: fixture.deferralId,
       disputeStatus: 'disputed_frozen',
       disputeReason: 'contractor good-faith dispute evidence received'
-    }), fixture.correctorId, '/settlements?dispute-transition=recorded');
+    }), fixture.correctorId, `/settlements?dispute-transition=${fixture.deferralId}`);
   }
 
   it('records freeze transitions idempotently through the governed action', async () => {
@@ -707,7 +707,7 @@ describe('PF-RES-3 dispute transition action', () => {
       disputeStatus: 'finally_determined',
       disputeReason: 'dispute finally determined contractor-caused under the contractual dispute process',
       disputeOutcome: 'contractor_caused'
-    }), fixture.correctorId, '/settlements?dispute-transition=recorded');
+    }), fixture.correctorId, `/settlements?dispute-transition=${fixture.deferralId}`);
     const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
       `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
       [fixture.organizationId, fixture.deferralId]
@@ -736,7 +736,7 @@ describe('PF-RES-3 dispute transition action', () => {
       disputeStatus: 'finally_determined',
       disputeReason: 'dispute finally determined not contractor-caused under the contractual dispute process',
       disputeOutcome: 'not_contractor_caused'
-    }), fixture.correctorId, '/settlements?dispute-transition=recorded');
+    }), fixture.correctorId, `/settlements?dispute-transition=${fixture.deferralId}`);
     const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
       `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
       [fixture.organizationId, fixture.deferralId]
