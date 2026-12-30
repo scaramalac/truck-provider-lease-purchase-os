@@ -433,3 +433,7 @@
 ## 2026-12-30T19:51:03.972Z
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-30T19:31:02.000Z; assignment: unknown
+
+## 2026-12-30T19:56:03.475Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
