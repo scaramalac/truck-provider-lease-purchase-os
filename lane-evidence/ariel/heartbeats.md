@@ -99,3 +99,18 @@
 - Divergence 1200 raw — noise per doctrine; product-divergence remains the metric and stays small (no product movement on branch this cycle)
 - Migration census steady 284/0288; no new CTO items
 - Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 wave; batch landing (wave-gated); dispute repair; CG program; iteration-9; DP-1/DP-2; SA runway
+
+## 2026-12-30 (cycle — T6.3 era, census verified)
+
+- T6.3 instrument cross-validation filed: 284/284 manifest hash-truth at maximum depth. Migration-truth component carries strongest-available pre-landing measurement; hash-binding component gains proven instrument
+- arman dispute-grant corroboration absorbed: contractor_disputes classification erratum byte-exact — parallel plane to my floor-deferral census, zero contradiction. Canon head verified 0288 (the 0290 in arman's arithmetic is forward-projection, not canon reference — census re-verified this cycle: 284 files, head 0288)
+- SR-DP-3 registered (freight money-input + contract-execution write-depth) — DP series continuing; my zero-flow census methodology remains the repair-safety instrument shape
+- Migration census steady 284/0288; no new CTO items
+- Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 wave; batch landing (wave-gated); dispute repair; CG program; iteration-9; DP-1/2/3 tranches; SA runway
+
+## 2026-12-30 (cycle — RN wave byte-check)
+
+- PR209 extraction series complete per shepherd — byte-checked canon: RN generic fallback NOT yet present. escrow-reserves surface byte-verified: keyed-copy pattern unchanged (unknown keys still render null), EXCEPT partial repair texture visible — 'enforcement-notice-unavailable' key now carries occurrence-honest meta-copy ("The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written."). The meta-honest shape exists in-house for exactly one key; the generic fallback for arbitrary unknown keys is the remaining repair. Atoms stay armed
+- SR-DP-3 refinement: executable write-only texture — cosmetic genus recurring at input plane; arman/angel corroboration wave byte-exact
+- Migration census steady 284/0288; no new CTO items
+- Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 merge (extraction complete, merge pending); batch landing; dispute repair; CG program; iteration-9; DP-1/2/3; SA runway
