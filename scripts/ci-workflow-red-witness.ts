@@ -53,10 +53,10 @@ async function main() {
       console.error('    (step detail unavailable — run-level failure stands)');
     }
   }
-  process.exit(1);
+  process.exitCode = 1;
 }
 
 main().catch((error) => {
   console.error(`ci-workflow-red-witness ERROR: ${String((error as Error)?.message ?? error).slice(0, 300)}`);
-  process.exit(1);
+  process.exitCode = 1;
 });
