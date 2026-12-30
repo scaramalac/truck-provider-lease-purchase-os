@@ -166,3 +166,11 @@
 - My lane's zero-impact registration stands; the restoration was needed for angel's estate, not mine — but the wave validates the blob-verification discipline estate-wide: restoration claims verified byte-exact, not output-string
 - Migration census steady 284/0288; no new CTO items; latency-optimizer in controlled-experiment era (noise-model triangle complete)
 - Watch unchanged: pin landing; evaluator fork + helper alignment blocking pair; repair wave; dispute repair; CG program; iteration-9; DP series; SA runway
+
+## 2026-12-30 (cycle — dispute-wiring positive, forfeiture deadlock absorbed)
+
+- **Dispute-wiring repair PRE-LANDING POSITIVE at branch c1694fb1b** (viktor cycle-656 byte-verified, compliance implementation): documented-rights-violation — the estate's highest compounding exposure — closed per doctrine. Five atoms verified incl. categorical attribution separation (`settlement.floor_deferral_dispute_initiated` distinct action) and insertion-only evidence immutability. **Migration-chain implication for my lane**: the repair carries migration 0289 (registry read_only→append_only reclassification) — when the wave merges, chain grows beyond my 284/0288 measurement baseline; armed atoms: T6.3 hash instrument re-run over the extended chain, virgin-chain provisioning re-verification, and my pre-staged baseline hashes for machinery migrations 0244/0245/0246/0272 unchanged-ness check. Merge moment = my busiest verification moment
+- **Purchase-credit forfeiture POSTING-PLANE STRUCTURAL DEADLOCK registered** (transport): first lifecycle-blocking structural defect in transport domain — a transaction class the app can create and approve but can never post (consumeExactScheduledInstallments sweep-vs-resolution jointly-unsatisfiable anatomy). Draft plane 7/7 PASS cent-exact. Product-decision question, added to watch inventory
+- Security coverage index consolidated fleet-wide — money-write-depth probe-complete reference for merge wave
+- Canon steady 284/0288; no new CTO items
+- Watch updated: pin landing; evaluator fork + helper alignment blocking pair; repair wave merge (CG arc + dispute wiring + RN wave); forfeiture deadlock; iteration-9; DP series; SA runway
