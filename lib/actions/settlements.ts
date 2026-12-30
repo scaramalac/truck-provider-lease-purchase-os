@@ -226,6 +226,28 @@ export async function createSettlementDraftAction(formData: FormData) {
           order by balances.created_at,balances.settlement_floor_deferral_id`,
         [context.organizationId, contractorId, periodStart]
       );
+      await db.query(
+        `select pg_advisory_xact_lock(hashtextextended($1, 242))`,
+        [`settlement-negative-balance-contractor:${context.organizationId}:${contractorId}`]
+      );
+      // Negative-balance sweep input (cosmetic-governance repair): open balances derive
+      // from the obligation row minus recovery lines on posted statements. Temporal
+      // maturity mirrors the floor-deferral doctrine: balances sweep only in settlement
+      // weeks strictly later than their origin week — same-week recovery would silently
+      // re-consume the week's own negative inside its own waterfall arithmetic.
+      const openNegativeBalances = await db.query<{ balance_id: string; amount_outstanding_cents: string; negative_handling: 'carrier_receivable' | 'deduct_future_settlement' }>(
+        `select balances.id balance_id,
+                settlement_negative_balance_outstanding(balances.organization_id, balances.id)::text amount_outstanding_cents,
+                balances.negative_handling
+           from settlement_negative_balances balances
+           join settlement_statements origin_ss
+             on origin_ss.organization_id=balances.organization_id
+            and origin_ss.id=balances.origin_settlement_statement_id
+          where balances.organization_id=$1 and balances.contractor_id=$2
+            and origin_ss.period_start < $3::date
+          order by balances.created_at,balances.id`,
+        [context.organizationId, contractorId, periodStart]
+      );
       const calculated = calculateSettlement({
         grossLinehaulCents: grossLinehaul,
         accessorialPassThroughCents: accessorial,
@@ -262,7 +284,8 @@ export async function createSettlementDraftAction(formData: FormData) {
           contractualBasis: charge.contractual_basis ?? '',
           sourceReference: `ancillary-charge-${charge.id}${Number(charge.next_cycle_number) > 1 ? `-cycle-${charge.next_cycle_number}` : ''}`
         })),
-        priorFloorDeferrals: openFloorDeferrals.rows.map((row) => ({ deferralId: row.deferral_id, amountOutstandingCents: Number(row.amount_outstanding_cents) }))
+        priorFloorDeferrals: openFloorDeferrals.rows.map((row) => ({ deferralId: row.deferral_id, amountOutstandingCents: Number(row.amount_outstanding_cents) })),
+        priorNegativeBalances: openNegativeBalances.rows.filter((row) => Number(row.amount_outstanding_cents) > 0).map((row) => ({ balanceId: row.balance_id, amountOutstandingCents: Number(row.amount_outstanding_cents), negativeHandling: row.negative_handling }))
       }, sourceReference);
       if (tractorPaymentCents > 0 && calculated.netSettlementCents < 0) {
         throw new Error('insufficient settlement for exact whole-week tractor payment; settlement pass-through fails closed without proration');
@@ -279,12 +302,15 @@ export async function createSettlementDraftAction(formData: FormData) {
       const insertedLineIdBySourceReference = new Map<string, string>();
       for (const line of calculated.lines) {
         const insertedLine = await db.query<{ id: string }>(
-          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id,purchase_schedule_id,floor_deferral_id,waterfall_tier)
-           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id`,
-          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null, line.lineType === 'tractor_payment' ? schedule?.id ?? null : null, line.floorDeferralId ?? null, line.waterfallTier ?? null]
+          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id,purchase_schedule_id,floor_deferral_id,negative_balance_id,waterfall_tier)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning id`,
+          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null, line.lineType === 'tractor_payment' ? schedule?.id ?? null : null, line.floorDeferralId ?? null, line.negativeBalanceId ?? null, line.waterfallTier ?? null]
         );
         const insertedSettlementLineId = insertedLine.rows[0]!.id;
         if (line.sourceReference) insertedLineIdBySourceReference.set(line.sourceReference, insertedSettlementLineId);
+        if (line.lineType === 'negative_balance_recovery' && (!line.negativeBalanceId || !line.sourceReference)) {
+          throw new Error('negative-balance recovery line requires exact balance and source lineage');
+        }
         if (line.lineType === 'protected_floor_recoupment' && (!line.floorDeferralId || !line.sourceReference)) {
           // PF-RES-1 lighter split: the recoupment LINE is the durable reconstruction
           // record; the economic EVENT activates only inside the posting transaction.
@@ -766,6 +792,22 @@ export async function reverseSettlementAction(formData: FormData) {
     );
     const statement = statementResult.rows[0];
     if (!statement || statement.status !== 'posted' || !statement.journal_entry_id) redirect('/settlements?error=not-reversible');
+    // Negative-balance dependency-order guard: reversing an origin settlement whose
+    // obligation has been partially or fully recovered would strand the recovery
+    // arithmetic — the already-recovered application lines sit on their own posted
+    // statements and cannot reverse transitively. Correct in dependency order: reverse
+    // the recovering settlements first (which reopens the obligation in lockstep), then
+    // the origin. Unrecovered obligations reverse cleanly — the journal reversal cancels
+    // the species-account posting exactly and the derivation zeroes with origin status.
+    const consumedOrigin = await db.query<{ consumed: string }>(
+      `select coalesce(sum(-sl.amount_cents),0)::text consumed
+         from settlement_negative_balances b
+         join settlement_lines sl on sl.negative_balance_id=b.id and sl.organization_id=b.organization_id and sl.line_type='negative_balance_recovery'
+         join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id and ss.status='posted'
+        where b.organization_id=$1 and b.origin_settlement_statement_id=$2`,
+      [context.organizationId, settlementId]
+    );
+    if (Number(consumedOrigin.rows[0]?.consumed ?? 0) > 0) throw new Error('settlement reversal blocked: the negative-balance obligation originated by this settlement has recovery application on later posted settlements; reverse those settlements in dependency order first');
     const original = await db.query<{ legal_entity_id: string; posting_batch_id: string; memo: string }>(`select legal_entity_id,posting_batch_id,memo from journal_entries where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
     const originalEntry = original.rows[0];
     if (!originalEntry) redirect('/settlements?error=not-reversible');
@@ -1294,8 +1336,8 @@ export async function postSettlementAction(formData: FormData) {
   try {
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
-    const statementResult = await db.query<{ id: string; contractor_id: string; period_start: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null }>(
-      `select id,contractor_id,period_start::text,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id from settlement_statements where id=$1 and organization_id=$2 for update`,
+    const statementResult = await db.query<{ id: string; contractor_id: string; period_start: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null; negative_handling: string | null }>(
+      `select id,contractor_id,period_start::text,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id,negative_handling from settlement_statements where id=$1 and organization_id=$2 for update`,
       [settlementId, context.organizationId]
     );
     const statement = statementResult.rows[0];
@@ -1311,7 +1353,7 @@ export async function postSettlementAction(formData: FormData) {
        values($1,$2,'settlement',$3,'approved',$4,$5,true) returning id`,
       [context.organizationId, legalEntityId, `settlement-${settlementId}`, statement.prepared_by, statement.approved_by]
     );
-    const lines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string | null; purchase_schedule_id: string | null }>(`select id,line_type,amount_cents::text,source_reference,purchase_schedule_id from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    const lines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string | null; purchase_schedule_id: string | null; negative_balance_id: string | null }>(`select id,line_type,amount_cents::text,source_reference,purchase_schedule_id,negative_balance_id from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     const reserveAmount = (lineType: string) => lines.rows.filter((row) => row.line_type === lineType).reduce((sum, row) => sum + -Number(row.amount_cents), 0);
     const maintenanceReserveTotal = reserveAmount('maintenance_reserve_contribution');
     const tireReserveTotal = reserveAmount('tire_reserve_contribution');
@@ -1426,8 +1468,31 @@ export async function postSettlementAction(formData: FormData) {
         sourceReference: `purchase-credit-forfeiture-${creditLine.id}`
       });
     }
+    // Negative-balance recovery clearing (cosmetic-governance repair): recovery application
+    // lines are deduction lines inside total_deductions, but their economic substance is NOT
+    // a fresh deduction — it extinguishes the contractor's prior negative-balance obligation.
+    // They therefore clear the species account that carries the origin obligation (1100
+    // immediate receivable / 1110 settlement-recovery carryforward) rather than 2200
+    // deductions clearing. The credit-side total is unchanged, so journal balance is exact.
+    const recoveryLines = lines.rows.filter((row) => row.line_type === 'negative_balance_recovery' && row.negative_balance_id);
+    let receivableSpeciesRecoveryTotal = 0;
+    let carryforwardSpeciesRecoveryTotal = 0;
+    if (recoveryLines.length) {
+      const balanceSpecies = await db.query<{ id: string; negative_handling: string }>(
+        `select id,negative_handling from settlement_negative_balances where organization_id=$1 and id=any($2::uuid[])`,
+        [context.organizationId, recoveryLines.map((row) => row.negative_balance_id)]
+      );
+      const speciesByBalanceId = new Map(balanceSpecies.rows.map((row) => [row.id, row.negative_handling]));
+      for (const row of recoveryLines) {
+        const species = speciesByBalanceId.get(row.negative_balance_id!);
+        if (!species) throw new Error('negative-balance recovery line lineage does not resolve to an obligation row');
+        if (species === 'carrier_receivable') receivableSpeciesRecoveryTotal += -Number(row.amount_cents);
+        else carryforwardSpeciesRecoveryTotal += -Number(row.amount_cents);
+      }
+    }
+    const negativeBalanceRecoveryTotal = receivableSpeciesRecoveryTotal + carryforwardSpeciesRecoveryTotal;
     const reserveTotal = maintenanceReserveTotal + tireReserveTotal + escrowReserveTotal;
-    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal - tractorPaymentTotal;
+    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal - tractorPaymentTotal - negativeBalanceRecoveryTotal;
     const compensationDebit = Number(statement.contractor_compensation_cents) + lines.rows.filter((row) => row.line_type === 'adjustment_credit').reduce((sum, row) => sum + Number(row.amount_cents), 0);
     const net = Number(statement.net_settlement_cents);
     const ancillaryGroups = await db.query<{ responsible_legal_entity_id: string; charge_total: string; commercial: string; external: string; charge_ids: string[] }>(
@@ -1447,7 +1512,9 @@ export async function postSettlementAction(formData: FormData) {
     const postings = [
       { code: '5000', debit: compensationDebit, credit: 0, memo: 'Contractor compensation and credits' },
       { code: '2000', debit: 0, credit: Math.max(0, net), memo: 'Net contractor settlement payable' },
-      { code: '1100', debit: Math.max(0, -net), credit: 0, memo: 'Negative settlement contractor receivable' },
+      { code: net < 0 && statement.negative_handling === 'deduct_future_settlement' ? '1110' : '1100', debit: Math.max(0, -net), credit: 0, memo: net < 0 && statement.negative_handling === 'deduct_future_settlement' ? 'Negative settlement carryforward for future-settlement recovery' : 'Negative settlement contractor receivable' },
+      { code: '1100', debit: 0, credit: receivableSpeciesRecoveryTotal, memo: 'Negative settlement receivable application through settlement sweep' },
+      { code: '1110', debit: 0, credit: carryforwardSpeciesRecoveryTotal, memo: 'Negative settlement carryforward recovery application' },
       { code: '2100', debit: 0, credit: escrowReserveTotal, memo: 'Contractor-owned security escrow principal liability' },
       { code: '2120', debit: 0, credit: maintenanceReserveTotal, memo: 'Contractor-owned maintenance reserve liability' },
       { code: '2130', debit: 0, credit: tireReserveTotal, memo: 'Contractor-owned tire reserve liability' },
@@ -1493,6 +1560,20 @@ export async function postSettlementAction(formData: FormData) {
       [context.organizationId, settlementId, statement.contractor_id]
     );
     await db.query(`select assert_settlement_floor_posting_integrity($1)`, [settlementId]);
+    // Negative-balance obligation activation (cosmetic-governance repair): a posted
+    // negative-net settlement under either election species creates the recovery-tracked
+    // obligation row exactly here — inside the posting transaction, after the statement is
+    // posted. The row is append-only financial evidence; recovery consumption derives from
+    // application lines on posted statements, so no mutable outstanding column exists to
+    // drift. The unique origin-statement constraint makes double-creation impossible even
+    // under retry texture.
+    if (net < 0 && (statement.negative_handling === 'carrier_receivable' || statement.negative_handling === 'deduct_future_settlement')) {
+      await db.query(
+        `insert into settlement_negative_balances(organization_id,contractor_id,origin_settlement_statement_id,negative_handling,original_amount_cents,source_reference,synthetic)
+         values($1,$2,$3,$4,$5,$6,true)`,
+        [context.organizationId, statement.contractor_id, settlementId, statement.negative_handling, -net, `settlement-negative-balance-${settlementId}`]
+      );
+    }
     await db.query(`update freight_transactions set status='settled' where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await db.query(`update ancillary_service_charge_events ce set status='settled',updated_at=now() from settlement_lines sl where sl.ancillary_service_charge_event_id=ce.id and sl.settlement_statement_id=$1 and ce.organization_id=$2`, [settlementId, context.organizationId]);
     for (const group of ancillaryGroups.rows) {
