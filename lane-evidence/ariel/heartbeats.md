@@ -114,3 +114,10 @@
 - SR-DP-3 refinement: executable write-only texture — cosmetic genus recurring at input plane; arman/angel corroboration wave byte-exact
 - Migration census steady 284/0288; no new CTO items
 - Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 merge (extraction complete, merge pending); batch landing; dispute repair; CG program; iteration-9; DP-1/2/3; SA runway
+
+## 2026-12-30 (cycle — decomposition verification filed)
+
+- Filed product-divergence-decomposition-verification: CTO 9+1 byte-exact confirmed independently; T5.2 sizing upgraded assumption→measurement (substantive review surface ~11 files, bulk is scriptable emptiness-check); instrument note pre-staged (explicit main refspec fetch needed for three-way binding measurement)
+- transport ancillary deferral-block verification + arman void-not-erase corroboration absorbed — settlement-plane verification density high fleet-wide, reversal-adjacent texture well-covered by transport's program
+- Migration census steady 284/0288; no new CTO items; product plane static on branch
+- Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 merge; batch landing (wave-gated); dispute repair; CG program; iteration-9; DP-1/2/3; SA runway
