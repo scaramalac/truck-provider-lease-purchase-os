@@ -1039,3 +1039,17 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Burst watch resolution forming: trailing-3h rate collapsed to 21.3/hour — HALF the prior cycle's 42.3, and below the 12h average (304/12h=25.3). The compounding wave is ending, not cresting. Watch item stays open one more cycle for confirmation; if sustained, the nonlinear-compounding hypothesis resolves as a bounded wave, not positive feedback — an important distinction for the scanner-envelope input.
 - Force-push CLEAN both branches; main forward 98e95331→4d8ab7ee verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
 - Scanner escalation ~59.5h; authority question ~23.5h. Cert FINAL computed ~158.5h.
+
+
+## Witness cycle 2026-12-30 ~12:25Z — burst oscillation; authority question crosses 24h (shallow era, scan-outage day 3)
+
+- Burst watch refinement: 3h-rate rebounded to 28.3/hour (from 21.3) — neither monotonic compounding nor clean collapse. Verdict forming: OSCILLATORY wave texture, not positive feedback. The envelope-relevant input for the scanner question is therefore the sustained high baseline (300+/12h now normal), not runaway growth.
+- **Authority question crosses 24h unanswered** — a full day. Registered sharpened measurement: the CTO doctrine-production rate is visibly high (multiple artifacts daily) so the question is queue-positioned, not lost; but a full-day latency on a lane-blocking repair decision is itself a fleet-observability fact worth recording plainly. The anomaly-watcher lane has now been degraded for 2.5 days; the witness chain is the only continuous deep-adjacent coverage the estate has for this branch, and it is shallow.
+- Force-push CLEAN both branches; main forward 4d8ab7ee→8279c92e verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~60h. Cert FINAL computed ~159h.
+
+
+## Witness cycle 2026-12-30 ~13:00Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main static 8279c92e. Zero true collisions. Burst 332/12h; 3h-rate 29.3/hour — oscillation band 21-49/hour established across six measurements; bounded-wave verdict firming.
+- Mission-2 finance surface zero diffs. Scanner escalation ~60.5h; authority question ~24.5h. Cert FINAL computed ~159.5h.

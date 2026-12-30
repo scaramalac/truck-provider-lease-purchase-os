@@ -395,3 +395,29 @@ retasking; one-cycle responsive.
    registered with mechanism.
 5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (17 rows); 195 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 11 — noise-model correction R11-L211: resource-specific contention, coverage complete (ledger rows 18-24)
+
+1. R11-L211 — NOISE-MODEL CORRECTION IN THE ANTI-CONSERVATIVE DIRECTION, superseding the
+   lower-bound language in addendum 10 item 1: the two textures contend for DIFFERENT
+   resources. Probe-chain canon is CPU-contention-sensitive (ratio inflates under CPU
+   saturation — R11-L207); hoisted seqscan is MEMORY-BANDWIDTH-contention-sensitive (ratio
+   COMPRESSES under memory saturation). Evidence: journal scan cross-day window read
+   16.1x / 3.6x / 50.3x / 7.5x against envelope 22.5-30x — breached in BOTH directions
+   within one window, hoisted swinging 12.6-116.7ms (9.3x) while canon swung 3x. Scan
+   envelopes are NOT hard bounds in either direction; the durable claim is MAGNITUDE-CLASS
+   INVARIANCE: order-of-magnitude leverage across all observed host states, never regression
+   (worst compression ever observed: 3.6x — still leverage). Deliverable corrected same-cycle;
+   addendum 10's 'lower bounds for loaded-system reality' is hereby withdrawn.
+2. CROSS-DAY REPLICATION COVERAGE COMPLETE: pmr (34.6x/18.2x, correct-key committed harness),
+   lines (267x/68.7x, envelope extended 68-267x), journal (above), genus-two management
+   (11.9-79.7x), freight (274.7x/99.1x) — every scan shape in the portal surface now carries
+   cross-day confirmation. 24 ledger rows, zero broken magnitude classes, both-direction
+   noise characterized and mechanized.
+3. Canon scan: nothing latency-directed. Migration drift negative at 0288. Fleet absorbed
+   in post-divergence-doctrine absorption, compliance visibility byte-refinement, consent
+   lattice execution-proven capstone — all orthogonal planes.
+4. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (24 rows); 196 findings. Correction arc count: ten public corrections, each registered
+   in whichever direction the evidence pointed. Lane in drift-surveillance standby pending
+   security adjudication.
