@@ -408,3 +408,11 @@
 ## 2026-12-30T18:01:08.933Z
 - RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+
+## 2026-12-30T19:22:15.963Z
+- CRITICAL: `anomaly-watcher` entered dead (was idle), age 2h 35m, last activity 2026-12-30T16:46:19.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 1h 18m, last activity 2026-12-30T18:03:30.000Z; assignment: Merge-train regression watch
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-30T19:00:45.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `space` entered idle (was active), age 1h 29m, last activity 2026-12-30T17:52:58.000Z; assignment: unknown
