@@ -1,17 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-30T10:46:03.604Z)
+# SWARM BOT early warnings — current (2026-12-30T10:56:03.917Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **18**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | cto | dead | 2h 38m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T08:07:30.000Z |
+| critical | cto | dead | 2h 53m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T08:03:00.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 
 ## Freeze-window warnings
-- **critical** d4aafd6 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
-- **critical** d03c206 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **warning** 1289f58 touched validation-surface-touch during active freeze without detected ratification: ci-doctor: validate scan-starvation repair — scan battery upstream of advisory npm audit
+- **critical** 9c577fd landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: witness exit-code contract repair — mutation-discovered libuv teardown crash
+- **critical** c235dea landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: grandfathered-artifact integrity pass — size-independent mutation detection, mutation-verified
 - **critical** 0eb8e53 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** edb26f2 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 054b7fe landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
