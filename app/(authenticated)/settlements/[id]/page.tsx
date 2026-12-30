@@ -36,6 +36,7 @@ export default async function SettlementStatementPage({ params }: { params: Prom
               settlement_negative_balance_outstanding(b.organization_id,b.id)::text amount_outstanding_cents,
               case
                 when exists(select 1 from settlement_negative_balance_write_offs w where w.organization_id=b.organization_id and w.negative_balance_id=b.id and w.status='completed') then 'closed — documented write-off'
+                when not exists(select 1 from settlement_statements oss where oss.organization_id=b.organization_id and oss.id=b.origin_settlement_statement_id and oss.status='posted') then 'cancelled — origin settlement reversed'
                 when exists(select 1 from settlement_negative_balance_write_offs w where w.organization_id=b.organization_id and w.negative_balance_id=b.id and w.status='prepared') then 'closure prepared — awaiting completion by a second principal'
                 when settlement_negative_balance_outstanding(b.organization_id,b.id) <= 0 then 'closed — fully recovered'
                 else 'open — recovering through future settlements'

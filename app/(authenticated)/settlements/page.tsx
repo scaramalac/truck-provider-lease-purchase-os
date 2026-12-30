@@ -94,7 +94,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           and not exists(select 1 from ancillary_charge_correction_artifacts artifact where artifact.organization_id=ce.organization_id and artifact.charge_event_id=ce.id and artifact.artifact_type='classification_confirmation')`, [context.organizationId]
     );
     const negativeBalances = await db.query(
-      `select b.id,c.legal_name,b.negative_handling,b.original_amount_cents::text,b.created_at::text,ss.period_end::text origin_period_end,
+      `select b.id,c.legal_name,b.negative_handling,b.original_amount_cents::text,b.created_at::text,ss.period_end::text origin_period_end,ss.status origin_status,
               settlement_negative_balance_outstanding(b.organization_id,b.id)::text outstanding_cents,
               w.id write_off_id,w.status write_off_status,w.amount_cents::text write_off_amount_cents,w.write_off_basis,w.created_at::text write_off_at,w.cancellation_reason
          from settlement_negative_balances b
@@ -266,7 +266,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
               const outstanding = Number(row.outstanding_cents);
               const completedWriteOff = row.write_off_status === 'completed';
               const preparedWriteOff = row.write_off_status === 'prepared';
-              const chainState = completedWriteOff ? 'closed — documented write-off' : preparedWriteOff ? 'closure prepared — awaiting distinct-principal completion' : outstanding <= 0 ? 'closed — fully recovered' : 'open — recovering through sweep';
+              const chainState = completedWriteOff ? 'closed — documented write-off' : row.origin_status !== 'posted' ? 'cancelled — origin settlement reversed' : preparedWriteOff ? 'closure prepared — awaiting distinct-principal completion' : outstanding <= 0 ? 'closed — fully recovered' : 'open — recovering through sweep';
               return <tr key={row.id} className="border-t border-border align-top">
                 <td className="py-2 pr-4">{row.legal_name}</td>
                 <td className="py-2 pr-4">{row.negative_handling === 'deduct_future_settlement' ? 'deduct future settlement' : 'carrier receivable'}</td>
