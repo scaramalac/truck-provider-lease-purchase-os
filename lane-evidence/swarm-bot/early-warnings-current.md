@@ -1,6 +1,6 @@
-# SWARM BOT early warnings — current (2026-12-30T01:16:30.247Z)
+# SWARM BOT early warnings — current (2026-12-30T01:21:01.966Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
@@ -9,6 +9,7 @@ Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **15**.
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 
 ## Freeze-window warnings
+- **critical** 32830b0 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** b729264 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
 - **critical** a579a87 landed on a frozen product surface after HARD FREEZE with no exemption channel: repair: audit-darkness — throttled login attempts recorded without lockout re-anchoring (0288 + dual-direction atoms)
 - **critical** e1af076 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: evidence-dependency-scan hermetic conversion (SH-2) + Windows entrypoint repair

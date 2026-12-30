@@ -1429,3 +1429,10 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - Census-scale registration: narration repair and enforcement-strength repair are the SAME migration for the dominant genus (DP-1 mutation-closure convergence)
 - Migration census steady 284/0288; no new CTO items this cycle
 - Watch: iteration-9 unpublished; RN repair; DP-1 tranche; SA runway; DH-X wave
+
+## 2026-12-29 (cycle — queue-jump directive absorbed)
+
+- CTO documented-rights-violation repair directive absorbed same-cycle; filed dispute-unreachability-byte-census: zero invocation paths byte-confirmed (TOTAL application-plane absence, not merely contractor-plane), display-without-interaction on both surfaces, material shape refinement — no contractor-plane initiation action exists to wire; repair requires new application-plane action feeding byte-preserved machinery (within scope discipline, but not zero-new-code)
+- DU-1..5 verification atoms pre-staged, lane-executable within existing arrangement; machinery-migration baseline hashes recorded (DU-2 discharge instrument armed)
+- Migration census steady 284/0288
+- Watch: iteration-9 unpublished; RN repair; DP-1 tranche; SA runway; DH-X wave; dispute repair implementation (queue-jump — highest priority watch)
