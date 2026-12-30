@@ -166,3 +166,10 @@
 - INSTRUMENTATION INCIDENT + REPAIR registered: unauthenticated GitHub API rate limit 60/hr exhausted mid-verification by retry storms — measurement halted honestly rather than asserted partial; permanent repair via git-credential-derived token (5000/hr, same authority as pushes, never logged); measurement-honesty genus
 - Two open PRs steady: #204 age 64min approaching first hour quiet since 01:03Z — watch; #205 age 47min updated 01:27Z active
 - Canon: RD-1 Mission-1 impact analysis verdict stands canonical-doctrine declaration imperative direction-of-benefit fairness; system scan replication 171-181x upward excursion physical-state sensitivity; drift c598 partial replication honest WINDOW-SCOPE-1; product divergence steady one migration 0288; divergence 510
+
+## cycle 405 — 2026-12-30T02:48:09Z
+- All nine orphan PRs CLOSED (authenticated-verified live), zero reopens
+- Two open PRs in quiet period: #204 age 2h3m quiet 105min; #205 age 1h46m quiet 81min — no review activity visible yet; mergeable-state never resolving after 1h+ structurally unusual — registered as observation
+- Divergence 551 — largest accumulation of entire watch era; fourth reconciliation merge long overdue per rhythm
+- Canon: pmr replication 29.5-33.2x in-session re-validation program COMPLETE all shapes; drift c599 RD-1 atoms byte-verified inheritance census candidate; atlas TP-LP-048 matrix authoring byte-proven dead at grant+RLS depths signing-plane blockage root-caused; product divergence steady one migration 0288
+- Instrumentation note: git-credential fill intermittent slow (90s timeout retry needed once) — authenticated verification otherwise stable

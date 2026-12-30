@@ -1,12 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-30T01:51:05.617Z)
+# SWARM BOT early warnings — current (2026-12-30T02:51:07.931Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **16**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
+| warning | anomaly-watcher | idle | 1h 8m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-30T01:42:53.000Z |
+| warning | cto | idle | 1h 2m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T01:48:25.000Z |
+| warning | devin-coach | idle | 56m | uttermost-sail | — | 2026-12-30T01:55:06.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | security-reviewer | idle | 1h 2m | cloud/evidence-only | Security review/verdict relay | 2026-12-30T01:48:25.000Z |
+| warning | software-factory | idle | 22m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-30T02:29:04.000Z |
 
 ## Freeze-window warnings
 - **critical** 13e4535 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
@@ -25,4 +30,3 @@ Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **17**.
 - **critical** 54d8b36 landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-3: exclusion-list registry honesty — scan-input exclusions registered, justified, staleness-verified every scan, gating positive control (mutation-verified)
 - **critical** 060aefb landed on a frozen product surface after HARD FREEZE with no exemption channel: scanner hermeticity H-1/H-2/H-4: git-tree-derived scan inputs + input census + residue positive control (mutation-verified)
 - **critical** f7981d0 landed on a frozen product surface after HARD FREEZE with no exemption channel: metric: daily-report machinery v2 — mechanical roster, merge separation, max-signal utilization, fleet-order detection, CO register repaired
-- **critical** 3c62e07 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #199 from scaramalac/devin/ap-w2-authority-provisioning
