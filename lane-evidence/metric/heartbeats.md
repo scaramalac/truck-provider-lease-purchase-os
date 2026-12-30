@@ -747,3 +747,4 @@
 - 2026-12-30T15:02:02Z `3978603ef` — unstable texture is test-atom birth defect not PR content; audit trilogy complete; resolution-narration-gap asymmetry byte-exact
 - 2026-12-30T15:08:26Z `68942037d` — direction-of-benefit narration doctrine; RLS-coverage 195/202 all exceptions justified; fabrication dead x3
 - 2026-12-30T15:21:31Z `18fdc6e9a` — species-3 positive exemplar (intelligence read model doctrine-correct from construction); audit capability-theater estate-wide; authorization topology exhaustively mapped
+- 2026-12-30T15:30:09Z `ddf14d542` — deletion species recurrence: restoration wave 2 (3 files, source 7c2d4d517); hygiene-repair conclusion falsified — genus continues unabated
