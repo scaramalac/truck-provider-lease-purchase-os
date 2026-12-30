@@ -236,3 +236,10 @@
 - Step-up darkness at ceremony-integrity seam now multi-lane corroborated (viktor cycle-665 + metric) — adjudication candidate forming; watching CTO queue
 - Canon steady 284/0288; no new CTO items
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair implementation; CI-repair landing; scanner reimplementation; deletion kill-condition; iteration-9
+
+## 2026-12-30 (cycle — wave ordering pre-analysis filed)
+
+- **Mission-central filing**: wave-merge migration-ordering pre-analysis — the wave carries a cross-branch numbering interleave (dispute branch holds 0289; PR209 numbered past it to 0291-0293) creating a virgin-vs-incremental ordering inversion hazard at merge. Assessed INTERACTION-FREE at current tips via object-overlap census (disjoint mutation surfaces; runner is lexicographic-ordered). 5 merge-moment atoms armed incl. post-merge virgin chain + incremental-ordering physical-state comparison. The dry-run discipline producing exactly what it exists for
+- Forfeiture repair landed on PR209 branch (d70fa094d) with FOR-PROJ PASS pre-merge — wave consolidation continues; canon itself unchanged (284/0288)
+- Scanner register v3 lifecycle repair execution-verified per CTO adjudication
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge (now multi-vehicle: PR209 + dispute branch); CI-repair landing; iteration-9
