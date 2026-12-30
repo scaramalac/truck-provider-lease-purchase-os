@@ -1,4 +1,4 @@
-# Reserve Skip-Threshold Species Verification — 6/6 PASS + render-plane byte-honesty verified
+# Reserve Skip-Threshold Species Verification — 6/6 + 4/4 PASS + render-plane byte-honesty verified
 
 **Date:** 2026-12-30 — **Lane:** transport-primary — **Branch:** devin/phase11-ancillary-election-consent
 **Altitude honesty:** measured against `next dev` server (production-build type-check breakage registered below — cross-lane infra texture, not product defect evidence). All money-plane measurements are DB/machine-proof/render bytes unaffected by dev-vs-prod minification.
@@ -46,9 +46,23 @@ In-vivo render measurement (owner altitude, genuine session) plus component byte
 - **Both altitudes share `SettlementStatementDocument`** byte-identically — `(authenticated)/settlements/[id]/page.tsx:4` and `portal/settlements/[id]/page.tsx:4` import the same component; the protected party receives the same skip disclosure.
 - **Occurrence-honest absence fallback** (`:47`): legacy statements without machine proof render "No machine waterfall proof is attached to this legacy statement" — missing data is never represented as confirmed compliance. Mission-doctrine-exemplary texture.
 
-## Registered texture (next measurement target)
+## Follow-on measurement (same session): per-line skip independence — 4/4 PASS
 
-**Per-line skip independence**: skip decisions are per-candidate independent in waterfall order — a large reserve can skip while a later smaller reserve collects in the same statement (the threshold test is re-evaluated per candidate against declining cash). Not yet measured; arrangement: high maintenance + low tire in a week where cash-between is exactly between the two amounts.
+The threshold test is re-evaluated per candidate against declining cash (`:253` inside the per-candidate loop) — so a large reserve can skip while a smaller later reserve collects **in the same statement**. Discriminating arrangement executed: week Oct 5-11, linehaul $1,000 (comp $770.00, floor $100.00). Cash reaching the reserve tier exactly $308.98 — deliberately between the two reserve amounts:
+
+- maintenance $300.00: $308.98 − $300.00 = $8.98 < $100.00 floor → **must SKIP entirely**
+- tire $100.00: $308.98 − $100.00 = $208.98 ≥ floor → **must COLLECT in full**
+
+Draft `efe71c3f`, freight `e622b3c6`. Results decisive:
+
+| # | Atom | Result |
+|---|------|--------|
+| I1 | Zero maintenance line exists while tire line is exactly −$100.00 — discrimination in the money plane itself | PASS |
+| I2 | Machine proof: maintenance `skippedAmountCents:30000, collectedAmountCents:0` byte-exact | PASS |
+| I3 | Machine proof: tire `collectedAmountCents:10000, skippedAmountCents:0` — independence is byte-real, never all-or-nothing-per-statement | PASS |
+| I4 | Skipped maintenance originates zero deferral texture even as tire collects | PASS |
+
+The skip species is now measured in all three positions: full collection, full skip, and intra-statement discrimination. Reserve arithmetic coverage is complete.
 
 ## Infrastructure observations (evidence-only registration)
 
@@ -58,4 +72,4 @@ In-vivo render measurement (owner altitude, genuine session) plus component byte
 
 ## Program position
 
-Waterfall species coverage now complete: deferrable partial-collect/defer (measured), nondeferrable full-collection (measured), reserve skip-not-defer (this cycle). Every arithmetic regime of the calculation engine has at least one execution-proven measurement. Fringe remainder: per-line skip independence, tractor pass-through fail-closed, reconciliation exceptions, final-settlement semantics.
+Waterfall species coverage now complete: deferrable partial-collect/defer (measured), nondeferrable full-collection (measured), reserve skip-not-defer (this cycle). Every arithmetic regime of the calculation engine has at least one execution-proven measurement. Fringe remainder: tractor pass-through fail-closed, reconciliation exceptions, final-settlement semantics.
