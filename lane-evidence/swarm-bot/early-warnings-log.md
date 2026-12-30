@@ -469,3 +469,13 @@
 - WARNING: `security-reviewer` entered idle (was active), age 41m, last activity 2026-12-30T20:24:58.000Z; assignment: Security review/verdict relay
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-30T20:44:41.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 35m, last activity 2026-12-30T20:30:49.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-30T21:11:06.479Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-30T20:47:53.000Z; assignment: Independent wave verification; note stale heavy-green caveat
