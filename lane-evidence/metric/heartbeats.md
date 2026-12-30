@@ -703,3 +703,4 @@
 - 2026-12-30T04:31:36Z `093a21b0a` — first mergeability resolution on PR stack; divergence 670 era-record
 - 2026-12-30T05:02:55Z `0b544974a` — PR207 pre-merge APPROVE; four open PRs; SR-DP-1 tranche materialized; cosmetic-governance implement-over-retire ratified
 - 2026-12-30T05:27:36Z `e3260b806` — heartbeat rotation template live (qa/arman byte-preserving at 500KB limit); own file 127KB/500KB = no action; machinery parse unaffected (last-line + evidence-commit max)
+- 2026-12-30T05:43:41Z `ecf1b362d` — mergeability flapping texture under observation; maintenance-lock starvation corroborates scanner starvation genus
