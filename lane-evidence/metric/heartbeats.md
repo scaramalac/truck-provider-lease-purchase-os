@@ -710,3 +710,4 @@
 - 2026-12-30T06:38:24Z `c8f9cf58f` — cross-org pivot measured live (lateral single-plane, vertical dual-plane); replication spans every portal shape
 - 2026-12-30T06:48:57Z `4c972d8a5` — PR208 arrival, stack 205<-{206,208}; reserve skip-species 6/6; verification saturation texture
 - 2026-12-30T07:05:15Z `d9da2292e` — quiet merge-heavy cycle; skip-threshold corroboration byte-exact; darkness-third-plane inversion systematic
+- 2026-12-30T07:25:53Z `c665b1c00` — CTO darkness-genus unification doctrine: legibility-of-refusal estate-wide, trace dimension binding, oracle-opacity bounded; cert 164h
