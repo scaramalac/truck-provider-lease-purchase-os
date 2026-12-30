@@ -99,3 +99,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — DISPUTE-WIRING convergence: head stability byte-verified (c1694fb1b unchanged — approval fresh), categorical audit separation confirmed additive
 - Zero drift since approval; compliance's verification convergent at every overlap with genuine additive depth (categorical initiation/resolution vocabulary separation byte-confirmed). Triple-grade coverage: most thoroughly verified repair in the program. Evidence: arman-dispute-wiring-convergence-note-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: forfeiture deadlock byte-exact + genus deepening to draft-pin/post-validate TOCTOU
+- Ordering + validator dual-requirement + arithmetic all exact. Deepening: not just intra-transaction ordering — line frozen at draft, validation at post, across human time and concurrent actors; ANY intervening mutation same mismatch class. Repair input: snapshot-validation-with-forced-redraft is the only shape satisfying all three doctrinal constraints (document never silently mutates; intervening state becomes explicit re-draft not posting failure). Evidence: arman-forfeiture-deadlock-corroboration-2026-12-30.md.
