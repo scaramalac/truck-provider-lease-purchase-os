@@ -23,6 +23,37 @@ function safeReturnPath(raw: string): string {
   return raw.split('?')[0] ?? '/dashboard';
 }
 
+// Step-up attempt evidence + throttle (0293 — CTO refusal-legibility doctrine,
+// SR-SU atoms): every ceremony outcome is recorded through the governed definers
+// on the management request-runtime lane. The throttle mirrors the ratified 0288
+// login anatomy: throttled rows never re-anchor the window (lockout-DoS bound
+// preserved), and a throttled attempt never reaches the ceremony, so the monotonic
+// OTP step is never consumed by a refused attempt (SR-SU-3 structural).
+const STEP_UP_FAILURE_THROTTLE_BOUND = 5;
+const STEP_UP_THROTTLE_WINDOW_MINUTES = 15;
+
+async function recordStepUpAttempt(input: {
+  organizationId: string;
+  userId: string;
+  actionClass: PrivilegedActionClass;
+  success: boolean;
+  throttled: boolean;
+  failureSpecies: 'invalid_code' | 'replayed_or_consumed' | 'ceremony_refused' | null;
+}) {
+  await withDbContext({ actorType: 'management', organizationId: input.organizationId, userId: input.userId }, async (db) => {
+    await db.query('select public.step_up_record_attempt_scoped($1,$2,$3,$4,$5,$6)', [
+      input.organizationId, input.userId, input.actionClass, input.success, input.throttled, input.failureSpecies
+    ]);
+  });
+}
+
+async function stepUpRecentFailureCount(organizationId: string, userId: string): Promise<number> {
+  return withDbContext({ actorType: 'management', organizationId, userId }, async (db) => {
+    const counted = await db.query<{ step_up_recent_failure_count_scoped: number }>('select public.step_up_recent_failure_count_scoped($1,$2,$3)', [organizationId, userId, STEP_UP_THROTTLE_WINDOW_MINUTES]);
+    return Number(counted.rows[0]?.step_up_recent_failure_count_scoped ?? 0);
+  });
+}
+
 export async function recordStepUpAction(formData: FormData) {
   const context = await requireManagementContext();
   const session = await getSessionUser();
@@ -41,8 +72,22 @@ export async function recordStepUpAction(formData: FormData) {
   const enrollment = await query<MfaEnrollmentRow>('select * from auth_mfa_enrollment_read($1)', [tokenHash]);
   const row = enrollment.rows[0];
   if (!row) redirect(`${returnPath}?${errorParam}=step-up-enrollment-missing`);
+  // Throttle gate before any cryptography or consumption: at the consecutive-failure
+  // bound the attempt is recorded as throttled evidence and refused without ever
+  // reaching the ceremony — refused attempts consume no monotonic step (SR-SU-3),
+  // and throttled rows never count toward re-anchoring (lockout-DoS bound preserved).
+  const recentFailures = await stepUpRecentFailureCount(context.organizationId, session.userId);
+  if (recentFailures >= STEP_UP_FAILURE_THROTTLE_BOUND) {
+    await recordStepUpAttempt({ organizationId: context.organizationId, userId: session.userId, actionClass, success: false, throttled: true, failureSpecies: null });
+    redirect(`${returnPath}?${errorParam}=step-up-invalid`);
+  }
   const step = verifyTotpStep(decryptSecret(row.secret_package), code);
-  if (step === null) redirect(`${returnPath}?${errorParam}=step-up-invalid`);
+  if (step === null) {
+    // SR-SU-1: failure evidence precedes the redirect — the null-step path is no
+    // longer evidence-silent.
+    await recordStepUpAttempt({ organizationId: context.organizationId, userId: session.userId, actionClass, success: false, throttled: false, failureSpecies: 'invalid_code' });
+    redirect(`${returnPath}?${errorParam}=step-up-invalid`);
+  }
   // P1-SEC-1 repair: evidence is written only through the controlled security-definer
   // ceremony — session-authenticated, membership-validated, otp-step-consuming, atomic.
   // The application tier verifies TOTP cryptography (AUTH-A residual: secrets are encrypted
@@ -51,6 +96,7 @@ export async function recordStepUpAction(formData: FormData) {
   // The ceremony executes on the management runtime lane (least-permissive execution
   // grant: management only) — never the anonymous pool.
   let evidenceId: string | null = null;
+  let ceremonyRejection: Error | null = null;
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: session.userId }, async (db) => {
       const ceremony = await db.query<{ record_privileged_step_up_ceremony: string }>(
@@ -62,9 +108,23 @@ export async function recordStepUpAction(formData: FormData) {
         await auditLog({ organizationId: context.organizationId, actorUserId: session.userId, actorType: 'management', action: 'auth.step_up_verified', entityType: 'user', entityId: session.userId }, db);
       }
     });
-  } catch {
+  } catch (error) {
     evidenceId = null;
+    ceremonyRejection = error instanceof Error ? error : new Error(String(error));
   }
-  if (!evidenceId) redirect(`${returnPath}?${errorParam}=step-up-invalid`);
+  if (!evidenceId) {
+    // SR-SU-4: ceremony rejections are species-discriminated evidence, never swallowed.
+    // Replay of a consumed step is unambiguous adversarial signal and carries its own
+    // species; every other refusal (stale session, membership, unknown class) is
+    // legitimate-cause dominated but still recorded — darkness is not justified by
+    // benign-majority traffic.
+    const message = ceremonyRejection?.message ?? '';
+    const failureSpecies = message.includes('replayed') ? 'replayed_or_consumed' as const : 'ceremony_refused' as const;
+    await recordStepUpAttempt({ organizationId: context.organizationId, userId: session.userId, actionClass, success: false, throttled: false, failureSpecies });
+    redirect(`${returnPath}?${errorParam}=step-up-invalid`);
+  }
+  // success row: resets the consecutive-failure series exactly as at login; the
+  // auth.step_up_verified audit shape above is unchanged byte-identical (SR-SU-5).
+  await recordStepUpAttempt({ organizationId: context.organizationId, userId: session.userId, actionClass, success: true, throttled: false, failureSpecies: null });
   redirect(`${returnPath}?step_up=recorded`);
 }
