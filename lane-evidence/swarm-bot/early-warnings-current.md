@@ -1,20 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-30T00:56:03.496Z)
+# SWARM BOT early warnings — current (2026-12-30T01:01:03.355Z)
 
-Fleet alerts: **0**; lane alerts: **11**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **15**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | anomaly-watcher | dead | 3h 15m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-29T21:40:13.000Z |
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-30T00:35:06.000Z |
-| critical | ci-doctor | dead | 2h 58m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-29T21:58:00.000Z |
-| critical | compliance | dead | 3h 32m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-29T21:23:34.000Z |
-| critical | cto | dead | 2h 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T22:25:34.000Z |
-| critical | devin-coach | dead | 3h 3m | uttermost-sail | — | 2026-12-29T21:53:00.000Z |
+| critical | cto | dead | 2h 35m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-29T22:25:34.000Z |
+| warning | dana | idle | 20m | silk-field | — | 2026-12-30T00:40:26.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
-| critical | pat | dead | 2h 58m | foremost-balance | V5 conformance review | 2026-12-29T21:57:53.000Z |
 | critical | pluto | dead | 5d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-30T00:33:28.000Z |
 
 ## Freeze-window warnings
 - **critical** b729264 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
