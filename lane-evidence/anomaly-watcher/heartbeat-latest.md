@@ -1032,3 +1032,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - Force-push CLEAN both branches; main forward 1ba42419→98e95331 verified legitimate. Zero true collisions. Burst 306/12h; 3h-rate 42.3/hour — first pullback off the 48.7 acceleration peak; compounding possibly cresting, one more measurement needed.
 - Mission-2 finance surface zero diffs. Scanner escalation ~59h; authority question ~23h. Cert FINAL computed ~158h.
+
+
+## Witness cycle 2026-12-30 ~11:50Z — burst collapse confirmed (shallow era, scan-outage day 3)
+
+- Burst watch resolution forming: trailing-3h rate collapsed to 21.3/hour — HALF the prior cycle's 42.3, and below the 12h average (304/12h=25.3). The compounding wave is ending, not cresting. Watch item stays open one more cycle for confirmation; if sustained, the nonlinear-compounding hypothesis resolves as a bounded wave, not positive feedback — an important distinction for the scanner-envelope input.
+- Force-push CLEAN both branches; main forward 98e95331→4d8ab7ee verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~59.5h; authority question ~23.5h. Cert FINAL computed ~158.5h.
