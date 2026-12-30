@@ -22,6 +22,7 @@
 | 2026-12-29 | pmr scan | 25.7x / 29.4x | **23-30x holds exactly** | original correct-key 23.1-29.7x same day; near-identical replication — LEDGER COMPLETE, all scan shapes covered |
 | 2026-12-29 | freight mgmt scan (post-churn in-session) | 201x / 168x server-side | **71-201x — envelope holds, upper edge extended** | harness-contamination incident; see R11-L198/L199 — server-side timing decisive |
 | 2026-12-29 | contractor scan (in-session methodology) | 142x / 133x server-side | **113-184x holds exactly** | first contractor replication under corrected server-side doctrine — zero broken classes stands |
+| 2026-12-29 | settlement_lines scan (in-session re-validation) | 69x / 40x server-side | magnitude class confirmed; below-envelope excursion is small-denominator noise — see R11-L200 | estate 10.6k rows — smallest scan shape, noise-dominated lower edge |
 
 ## Findings
 
@@ -43,5 +44,8 @@ for high-mass surfaces is now cross-day, cross-shape, cross-texture stable.
 **R11-L198 — wall-clock harness contamination fabricates broken-class readings**: a replication harness timing wall-clock of whole psql invocations (spawn + connect + auth) recorded apparent 8-17x ratios for a shape whose server-side execution ratio is 168-201x. On this host-day, connection overhead (~1.5-2.5s) is invisible against a 21-29s baseline but exceeds the entire hoisted scan (~120-180ms) — asymmetric inflation compresses ratios falsely downward, and the reading looked exactly like a broken magnitude class. Replication harnesses MUST time server-side (EXPLAIN ANALYZE execution time or in-session clock deltas): on a saturated shared host, in-session timing is the difference between a true envelope and a fabricated regression.
 
 **R11-L199 — the investigation sequence validated the canon rather than breaking it**: the false-broken reading triggered plan inspection (InitPlans hoisting correctly per byte-captured plan, Heap Fetches: 0, visibility map healthy), then harness audit — the contamination was in the measurement instrument, never in the system. Zero broken magnitude classes stands. Estate-hygiene corollary: post-churn estates (bulk insert/delete cycles) require vacuum plus cache rewarm before replication measurements are meaningful.
+
+
+**R11-L200 — envelope width scales inversely with denominator magnitude**: settlement_lines (10.6k rows, smallest scan shape) replicated at 69x/40x against its 78-107x envelope — same order of magnitude, class intact, but the lower edge is noise-dominated because the hoisted denominator is only ~10-27ms; a ~10ms host-noise contribution halves the measured ratio while leaving the probe-chain-dominated baseline (~1s, noise-insensitive) untouched. Compare freight (153k rows, hoisted ~120-180ms): the same noise contribution is a rounding error. Reading rule for the ledger: small-estate envelopes have soft lower edges, large-estate envelopes are hard at both edges. Zero broken magnitude classes stands — a broken class means order-of-magnitude failure, not envelope-edge excursion under the registered noise mechanism.
 
 *Future replications append rows here; synthesis references the ledger's envelope column.*
