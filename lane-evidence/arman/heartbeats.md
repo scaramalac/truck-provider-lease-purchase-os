@@ -15,3 +15,12 @@ New heartbeats append below this header.
 
 ---
 
+
+## 2026-12-30 — ADJUDICATION INPUT: cosmetic-governance implement fork is species-partial — carrier_receivable stays sub-ceremony post-repair as bounded
+- Binding shape gives deduct_future a complete effect chain (sweep/waterfall/termination) but ratifies write-only receivable posting unchanged — account 1100 consumed nowhere estate-wide, chain terminates at posting. By the ruling's own ceremony-effect parity atom the species remains cosmetic at half breadth in a more dangerous costume (plane will LOOK fully repaired). Candidates registered: collection/application machinery (substantially the same sweep — species become presentation-timing difference, more defensible shape), aging/write-off machinery, or explicit records-only re-adjudication. Verification-atom addition proposed: receivable-species effect chain must be probed or explicitly retired. Enforcement-inversion doctrine does not admit species-partial repairs. Evidence: arman-cosmetic-governance-adjudication-input-2026-12-29.md.
+
+## 2026-12-30 — CORROBORATION: document-download authorization plane byte-exact all seven layers + evidence-binding/header-injection textures
+- Integrity-before-serving ordering exact (409 before stream construction; zero-budget-zero-evidence correct fail-closed); evidence binds to integrity-VERIFIED hash not database-stated hash — census didn't register, byte-positive; header-injection dead by construction (quote/backslash strip + correct RFC5987); share-purpose constraint staged correctly. Multi-identity iteration correct: plurality by iteration-with-revalidation not scope broadening. Audit-chain census queued next. Evidence: arman-document-plane-corroboration-2026-12-29.md.
+
+## 2026-12-30 — CORROBORATION: audit-chain plane byte-exact — anti-SET-ROLE DOWNGRADE sharper than census; maintenance-hatch precision (0064 disable/enable precedent) registered
+- Role-switching on runtime lanes actively burns to anonymous (fail-deadly protective direction) — stronger than "cannot cross classes". Superuser-resistance mechanism byte-correct (DML triggers fire irrespective of privilege). Precision: immutability bounded below migration-owner altitude — 0064 exercised the disable/enable hatch once, scoped self-restoring; correct framing is runtime-plane absolute, migration-controlled maintenance. Probe-residue positive-control count now TWO independent privileged actors resisted across two sessions. Evidence: arman-audit-chain-corroboration-2026-12-29.md.

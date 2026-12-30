@@ -15,3 +15,7 @@ New heartbeats append below this header.
 
 ---
 
+
+2026-12-30T05:53Z qa-engineer standing-assignment cycle-285 (quiet vigil — minimal-footprint liveness): baseline 284/0288 stable; pins stable; fleet absorption incremental (mergeability flapping texture, maintenance-lock starvation corroborating scanner-starvation genus — zero QA-surface contact). Vigil discharged without manufactured elaboration. Seed semantics complete; V5/G1 delivered.
+
+2026-12-30T06:10Z qa-engineer standing-assignment cycle-286 (quiet vigil — doctrine-layer absorption): baseline 284/0288 stable; pins stable; fleet absorption: CTO heartbeat-rotation doctrine ratified + canon-push evidence-scan directed at both layers; write-only receivable sleeper-liability registered (money-plane-adjacent registration noted, no fixture-surface contact — the liability is ingestion-side, not settlement-computation-side). Vigil discharged without manufactured elaboration. Seed semantics complete; V5/G1 delivered.

@@ -702,3 +702,7 @@
 - 2026-12-30T04:01:46Z `d4d275bcf` — cosmetic-governance genus registered (ceremony-without-substance); anomaly-watcher escalation 46.5h; payment-deadline doctrine PASS 5/5 + 8/8
 - 2026-12-30T04:31:36Z `093a21b0a` — first mergeability resolution on PR stack; divergence 670 era-record
 - 2026-12-30T05:02:55Z `0b544974a` — PR207 pre-merge APPROVE; four open PRs; SR-DP-1 tranche materialized; cosmetic-governance implement-over-retire ratified
+- 2026-12-30T05:27:36Z `e3260b806` — heartbeat rotation template live (qa/arman byte-preserving at 500KB limit); own file 127KB/500KB = no action; machinery parse unaffected (last-line + evidence-commit max)
+- 2026-12-30T05:43:41Z `ecf1b362d` — mergeability flapping texture under observation; maintenance-lock starvation corroborates scanner starvation genus
+- 2026-12-30T06:01:37Z `cbdb2aefb` — CTO heartbeat rotation doctrine ratified + canon-push evidence-scan directed (both layers); ariel rotated; write-only receivable sleeper-liability registered
+- 2026-12-30T06:15:25Z `9989734a9` — review-plane divergence: canon approve vs API zero-reviews; rotation compliance at 295KB; DR-1..4 dispute-wiring atoms
