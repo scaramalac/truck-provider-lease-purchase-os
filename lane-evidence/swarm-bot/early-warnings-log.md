@@ -256,3 +256,14 @@
 
 ## 2026-12-30T08:26:04.946Z
 - WARNING: `cto` entered idle (was active), age 23m, last activity 2026-12-30T08:03:00.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T09:21:05.718Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 23m, last activity 2026-12-30T08:57:59.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-30T08:57:26.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 24m, last activity 2026-12-30T08:56:16.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 24m, last activity 2026-12-30T08:56:28.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-30T09:00:38.000Z; assignment: unknown
+- WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-30T08:57:06.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 23m, last activity 2026-12-30T08:58:00.000Z; assignment: V5 conformance review
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-30T08:56:44.000Z; assignment: Security review/verdict relay
+- WARNING: `viktor` entered idle (was active), age 25m, last activity 2026-12-30T08:55:34.000Z; assignment: Independent wave verification; note stale heavy-green caveat
