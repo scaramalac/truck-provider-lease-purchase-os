@@ -983,3 +983,26 @@
 - No intersect events. No `.git/index.lock` recurrence since recovery.
 
 **HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T19:30Z — continuous verification (cycle) — incident recovery + canon absorbed
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Incident — third stale `.git/index.lock` occurrence (documented species), recovered**:
+- Timeline: 17:06Z heartbeat committed `23c01fdff`; first push loop hit heaviest fleet contention of the session (8/8 attempts failed — tips churning every ~30s as the forfeiture repair wave + fleet-capacity reassignment landed). Lock file mtime 17:19Z — created mid-loop, 0 bytes, static ~1.8h. Shell-reaping hazard signature identical to prior occurrences.
+- Detection surface: SECOND push loop's attempt 4 aborted on nonlane=1 (see ordering note) and final lock check reported lock-present.
+- Live-writer verification: one orphaned `git push` process pair existed fleet-wide — but pushes never write the index; all my shells had exited; no index-writer alive in this tree. Lock stale by construction.
+- Recovery per documented procedure: lock removed; `git status`/`git diff --cached` both clean — **texture differs from first occurrence: index fully coherent, zero half-written staged entries** (the killed process died before or after the index write, not mid-write). No data loss; heartbeat commit `23c01fdff` verified in HEAD ancestry and tree; remote unaffected throughout.
+- No lock recurrence post-recovery.
+
+**Process correction — push-loop ordering defect fixed**: the legacy loop checked nonlane-drift BEFORE merging the new origin tip. That ordering false-aborts whenever fleet product churn lands mid-loop: the pre-merge diff HEAD-vs-origin shows upstream product changes by construction. Corrected to merge-first-then-check (post-merge diff is the only honest measurement); verified postmerge_nonlane=0 across all 6 attempts of the recovery loop. Publication `f3368ca5daa727efa7596b61a34beebf4b037aaf` (attempt 6) carried the 17:06Z heartbeat.
+
+**Canon absorbed this cycle**:
+- `0cf76028b` — **fleet capacity directive** (owner directive 2026-12-30 10:16 PT): quiet lanes reassigned onto highest-leverage runway — ci-doctor owns validate-blackout ordering defect + vitest error-reporter crash; software-factory constructs T6 forbidden-backward-edge enumeration for transition-guard generalization; product-engineer owns level-payment disclosure line (per `636b4b496`) + tractor pass-through enrollment-plane wiring support; transport-primary completes forfeiture post-closure soak + ceremony-stratification measurement. **Forfeiture repair is LANDED and CLOSED byte-verified** — the self-contradictory-operability repair executed per `1c4e80c3e`. **Code-reaper is NOT named — zero reassignment** (grep-verified); lane is not measured quiet (continuous 15-min heartbeat cadence) and continues its standing mission posture.
+
+**Verification scan**:
+- origin tip `f3368ca5d` (my own publication, ff-verified); drift since pin2 cc2577f8: 451 non-lane files — stable count.
+- Changed since pre-incident scan: `scripts/cross-lane-write-census.mjs` (scanner-infra, zero candidate overlap — verified prior cycle). The forfeiture repair wave touched files already inside the drift set; count stable.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage. No candidate intersects the forfeiture repair plane (established prior cycle).
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
