@@ -1436,3 +1436,10 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - DU-1..5 verification atoms pre-staged, lane-executable within existing arrangement; machinery-migration baseline hashes recorded (DU-2 discharge instrument armed)
 - Migration census steady 284/0288
 - Watch: iteration-9 unpublished; RN repair; DP-1 tranche; SA runway; DH-X wave; dispute repair implementation (queue-jump — highest priority watch)
+
+## 2026-12-29 (cycle — RD-1 corroboration)
+
+- Filed rd1-behavioral-corroboration: gino's byte claim confirmed exactly; behavioral discharge sharpens severity — reference manufactures 1-cent error on EXACT negative inputs (no rounding decision exists), not merely wrong tie direction. Second divergence dimension registered: reference carries conversion-tie genus too (*100 vs engine *10000 scale) — diverges even in positive space for fractional-percent inputs. Validator-independence leg wrong-by-construction in the reversal space
+- Absorbed compliance dispute-species reachability census: exactly ONE unreachable species (floor-deferral), sibling pattern exists in-house — corroborates my new-action shape registration (siblings each have contractor-plane initiation actions)
+- Migration census steady 284/0288; no new CTO items
+- Watch: dispute repair implementation (queue-jump); iteration-9; RN repair; DP-1 tranche; SA runway; DH-X wave; RD-1 reference alignment
