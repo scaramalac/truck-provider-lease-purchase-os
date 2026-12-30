@@ -916,3 +916,15 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - Force-push CLEAN both branches; main forward f738188f→d04ccb6e verified legitimate. Zero true collisions. Burst 136/12h — volatile in the 107-149 band, no sustained direction.
 - Mission-2 finance surface: no new diffs. Scanner escalation ~45h; authority question ~9h. Cert FINAL computed ~142h.
+
+
+## Witness cycle 2026-12-29 ~17:50Z — RD-1 canonical rounding doctrine declared (shallow era, scan-outage day 2)
+
+**Major mission-2 texture — CTO canonical rounding doctrine declared as a named estate artifact:**
+- Sign-aware half-away-from-zero, exact-integer arithmetic at every stage. Rationale byte-ratified: never overstates contractor compensation in either space, never rounds toward operator narrative; positive-space ties favor contractor (protected-party-safe), negative-space away-from-zero prevents residual over-exact compensation in reversal/correction shapes. Statistically symmetric.
+- Inheritance rule is the enforcement mechanism: NO money-plane surface may implement rounding locally — consume the canonical implementation or exact re-expression with doctrine comment; re-implementation is a certification violation BY CONSTRUCTION; divergence detection is byte-census not vigilance.
+- Scope honesty: explicitly does NOT ratify other arithmetic doctrines — PP-1 EPSILON-fudge incoherence remains open, declared outside scope. The artifact refuses silent scope-widening — doctrine-texture consistent with laundering-by-omission prohibition.
+- Witness significance: connects to the W10 discharge directive arc (percentOfCents tie-conversion) witnessed earlier this era — the rounding surface has now completed discovery → discharge → canonical declaration. Fifth corrective arc, and the first to culminate in a named estate artifact. Divergence ACCEPTED-as-registered with mission-1 verdict standing — latent-today structurally-decisive framing.
+- Mission-2 finance code surface: ZERO diffs in trailing 24h — the escrow composition commit aged out; financial-invariance surface completely quiet during the doctrine declaration.
+- Force-push CLEAN both branches; main forward d04ccb6e→0f47f510 verified legitimate. Zero true collisions. Burst 158/12h — FOURTH new era peak.
+- Scanner escalation ~45.5h; authority question ~9.5h. Cert FINAL computed ~142.5h.
