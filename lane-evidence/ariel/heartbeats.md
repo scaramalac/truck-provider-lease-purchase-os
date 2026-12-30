@@ -121,3 +121,10 @@
 - transport ancillary deferral-block verification + arman void-not-erase corroboration absorbed — settlement-plane verification density high fleet-wide, reversal-adjacent texture well-covered by transport's program
 - Migration census steady 284/0288; no new CTO items; product plane static on branch
 - Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 merge; batch landing (wave-gated); dispute repair; CG program; iteration-9; DP-1/2/3; SA runway
+
+## 2026-12-30 (cycle — waiver machinery census filed)
+
+- Filed waiver-soundness-machinery-census: IV-WAIVERS byte-verified machine-enforced (hash-bound decision refs with independent recomputation, expired-waiver fail-closed, waive-a-pass accounting-drift dead, exact reconciliation). Component 6 upgraded to machinery-anchored — third trigger component self-enforcing at certification altitude. Semantic residual mapped (artifact content/applicability/circularity = human-plane verification at binding). Board: 4/6 anchored, gaps unchanged
+- PR209 verification density high fleet-wide (shepherd sha-by-sha canon verification, gino visibility render census, angel disclosure-asymmetry corroboration) — merge pre-positioning thorough
+- Migration census steady 284/0288; no new CTO items
+- Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 merge; batch landing (wave-gated); dispute repair; CG program; iteration-9; DP-1/2/3; SA runway
