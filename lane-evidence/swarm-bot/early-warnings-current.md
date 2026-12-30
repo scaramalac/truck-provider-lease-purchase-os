@@ -1,14 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-30T05:56:04.047Z)
+# SWARM BOT early warnings — current (2026-12-30T06:01:03.939Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **17**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 25m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-30T05:30:21.000Z |
-| critical | security-reviewer | dead | 2h 25m | cloud/evidence-only | Security review/verdict relay | 2026-12-30T03:30:57.000Z |
+| critical | security-reviewer | dead | 2h 30m | cloud/evidence-only | Security review/verdict relay | 2026-12-30T03:30:57.000Z |
 
 ## Freeze-window warnings
 - **critical** 0c0bd5a landed on a frozen product surface after HARD FREEZE with no exemption channel: m
