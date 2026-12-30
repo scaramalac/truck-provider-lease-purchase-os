@@ -221,3 +221,10 @@
 - Transport variable-deduction species verification 28/28 advancing; RLS hygiene corroboration (arman) quiet-positive
 - Canon steady 284/0288; CTO queue current
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair; CI-repair landing; scanner reimplementation; iteration-9
+
+## 2026-12-30 (cycle — deletion wave 2, lane re-verified intact)
+
+- **Deletion species recurrence wave 2** (viktor cycle-664 — own cycle-663 victim, restored): species still active post-restoration-wave, kill-condition still pending. **Lane integrity re-verified this cycle: 332 canon files, canon-vs-local blobset identity exact (2538c05096a6 both)** — zero impact again; exposure analysis unchanged (vector is other lanes' stale-checkout commits, lane-local discipline necessary-but-insufficient, mechanical refusal remains the correct systemic closure)
+- Step-up darkness at ceremony-integrity seam (compliance, senior-plane) — adjacent to the role-admin step-up LOW from security census; watching for adjudication
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair; CI-repair landing; scanner reimplementation; deletion kill-condition; iteration-9
