@@ -1,6 +1,6 @@
-# SWARM BOT early warnings — current (2026-12-30T06:36:07.944Z)
+# SWARM BOT early warnings — current (2026-12-30T06:46:07.397Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **18**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
@@ -9,6 +9,7 @@ Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **18**.
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 
 ## Freeze-window warnings
+- **critical** bbf1f49 landed on a frozen product surface after HARD FREEZE with no exemption channel: lane-evidence(transport-primary): reserve skip-species verification 6/6 + render byte-honesty both altitudes
 - **critical** fbd9a49 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: lane-log-growth-scan — R-3 monitor-gap closure, mutation-verified early-warning floor
 - **critical** 1d2c1b5 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: ci-workflow-red-witness — CI-signal witness implemented, live-fired on qa-heartbeats incident
 - **critical** 13e4535 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
