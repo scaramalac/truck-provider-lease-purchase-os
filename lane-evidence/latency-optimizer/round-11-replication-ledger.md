@@ -27,6 +27,7 @@
 | 2026-12-29 | genus-two statements scan (in-session re-validation) | 27.6x / 26.3x / 26.6x server-side, n=3 | **17.6-30.2x holds — tightest replication in ledger** | three pairs within 5% spread; small-estate noise caveat (R11-L200) not triggered within-burst |
 | 2026-12-29 | journal_lines scan (in-session re-validation) | 23.6x / 20.8x server-side | magnitude class confirmed; pair2 touches soft lower edge per R11-L200 (small estate) | zero broken classes stands |
 | 2026-12-29 | system estate scan (in-session re-validation) | 180.7x / 170.8x server-side | **upward excursion vs 40-60x — original citation conservative**; physical-state sensitivity, see R11-L202 | hoisted plan is Index Only Scan (post-vacuum visibility map mature); baseline probe cost invariant |
+| 2026-12-29 | pmr scan (canonical committed harness, byte-exact) | 29.5x / 33.2x | **23-33.2x — holds, widens slightly upward** | run via the artifact-era committed harness itself (round-11-interleaved-pmrscan-correctkey-harness.sh) — IN-SESSION RE-VALIDATION PROGRAM COMPLETE, all shapes re-confirmed post-doctrine-correction |
 
 ## Findings
 
