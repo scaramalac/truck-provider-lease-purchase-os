@@ -42,7 +42,7 @@ export const instrumentSourceSizeLimitBytes = 4_000_000;
 // adjudication (lane-evidence/cto/routing-directives-2026-12-16.md). The exact
 // content hash is part of the exception: grandfathering preserves the existing
 // object only and never creates a mutable allowlist entry.
-const grandfatheredArtifacts = new Map<string, string>([
+export const grandfatheredArtifacts = new Map<string, string>([
   ['lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json', '5c0d55cd8e3272b662a721a57996b49cc0cec038da5160ac892b30918aab3251'],
   ['lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md', 'b67222aabf7057eb815689c54a71e3bb4967a973286e8d3e198a2083a231e077'],
   ['lane-evidence/release-tester/api-evidence/runs-branch-page2.json', 'fe25fb502d6d7475957721300fb63215831909c11090bf1a775743ddfd686650'],

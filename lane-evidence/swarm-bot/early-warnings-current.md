@@ -1,15 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-30T06:19:50.308Z)
+# SWARM BOT early warnings — current (2026-12-30T06:36:07.944Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **17**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **18**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
-| critical | oc-fleet | no-signal | 12d | cloud/evidence-only | — | never observed |
+| critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 
 ## Freeze-window warnings
-- **critical** 0c0bd5a landed on a frozen product surface after HARD FREEZE with no exemption channel: m
+- **critical** fbd9a49 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: lane-log-growth-scan — R-3 monitor-gap closure, mutation-verified early-warning floor
+- **critical** 1d2c1b5 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: ci-workflow-red-witness — CI-signal witness implemented, live-fired on qa-heartbeats incident
 - **critical** 13e4535 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
 - **critical** 32830b0 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
 - **critical** b729264 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
