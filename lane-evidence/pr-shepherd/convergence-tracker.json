@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T23:35:51Z",
+  "generatedAt": "2026-12-30T01:04:23Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "originIntegration": "d8eaf1fb62d5",
-    "originMain": "cd84129427bb",
-    "note": "refs measured 23:35Z 2026-12-29 via ls-remote live"
+    "originIntegration": "6cad4d7eaaa8",
+    "originMain": "b1ff3ad62726",
+    "note": "refs measured 01:04Z 2026-12-30 via ls-remote live"
   },
   "evidenceBaseline": {
     "orphanAdjudicationIntegrationRef": "c9d195d327a0cd18fadf41ca2087deb3fc44c1ad",
@@ -625,14 +625,26 @@
       "timestamp": "2026-12-29T23:35:51Z",
       "verification": "curl live-verified 23:35Z \u2014 all nine CLOSED after retry (transient network errors on 5 PRs first pass, all verified CLOSED on retry \u2014 measurement-honesty registration), zero reopens",
       "note": "Product divergence steady at one additive migration 0288; canon advanced to 0288; viktor c617 consolidating SR-DP-1 program opened + write-posture 3 tables + cert 151h; contractor scan replication 133-142x envelope holds; zero open PRs"
+    },
+    {
+      "cycle": 400,
+      "timestamp": "2026-12-30T00:49:43Z",
+      "verification": "curl live-verified 00:49Z \u2014 all nine CLOSED, zero reopens",
+      "note": "MILESTONE cycle 400 \u2014 FIRST OPEN PR of post-convergence era #204 ancillary dual-layer verification atoms base-integration age-minutes; age register non-trivial first use; product divergence steady one migration 0288; divergence 405; viktor c620 reaper infra incident same genus as pr-shepherd c394; canon 0288/284"
+    },
+    {
+      "cycle": 401,
+      "timestamp": "2026-12-30T01:04:23Z",
+      "verification": "curl live-verified 01:04Z \u2014 all nine CLOSED, zero reopens",
+      "note": "PR ERA UNDERWAY \u2014 two open PRs: #204 evidence-atoms (age 19min) + #205 refusal-narration legibility repair CTO-directed 11 files +254/-14 (age 2min); PAT delta 618 canon cites PR204 corroborating register; product divergence steady one migration 0288; divergence 432"
     }
   ],
-  "lastCycle": 399,
-  "lastVerified": "2026-12-29T23:35:51Z",
+  "lastCycle": 401,
+  "lastVerified": "2026-12-30T01:04:23Z",
   "convergence": {
-    "measuredAt": "2026-12-29T23:35:51Z",
-    "divergenceCountIntegrationAhead": 385,
-    "divergenceCountMainAhead": 26,
+    "measuredAt": "2026-12-30T01:04:23Z",
+    "divergenceCountIntegrationAhead": 432,
+    "divergenceCountMainAhead": 27,
     "migrationOverlap": {
       "mainCount": 283,
       "integrationCount": 284,
@@ -644,13 +656,50 @@
       "tipMigrationIntegration": "0288_auth_throttled_attempt_audit_visibility.sql",
       "tipMigrationMain": "0287_actor_class_unclassified_provenance.sql"
     },
-    "mainMovement": "main stable post-atlas-wave; integration divergence 379\u2192385",
-    "assessment": "product-plane divergence steady at one additive migration 0288; canon advanced to 0288 \u2014 viktor cycle 617 consolidating SR-DP-1 money-plane classification program opened contractor read_only money-plane-first + dispute-control render-plane unreachability + write-posture map complete 3 tables + cert 151h; contractor scan replication 133-142x in-session envelope holds"
+    "mainMovement": "main stable post-atlas-wave; integration divergence 405\u2192432",
+    "assessment": "product-plane divergence steady at one additive migration 0288; PAT delta 618 canon cites PR204 first open PR \u2014 fleet canon corroborating register; enforcement emission-altitude stratification P0001-only recognition byte-verified crash channel mapped RN-6..8 atoms; enforcement-species corroboration genus census 14+ specimens six planes; erasure-admissibility DELETE 364 live; cert 154h; PR ERA UNDERWAY two open PRs"
   },
   "openPrRegister": {
-    "measuredAt": "2026-12-29T23:35:51Z",
-    "openCount": 0,
-    "register": [],
-    "note": "zero open PRs; G1 six-PR sequence still staged"
+    "measuredAt": "2026-12-30T01:04:23Z",
+    "openCount": 2,
+    "register": [
+      {
+        "number": 204,
+        "title": "test(ancillary): dual-layer verification atoms for the 0284 not_applicable evidence gate",
+        "author": "scaramalac",
+        "draft": false,
+        "createdAt": "2026-12-30T00:45:34Z",
+        "updatedAt": "2026-12-30T01:03:00Z",
+        "ageMinutesAtMeasurement": 19,
+        "base": "devin/phase11-ancillary-election-consent",
+        "head": "devin/ancillary-evidence-gate-atoms-integration",
+        "mergeable": "unknown-github-computing",
+        "mergeableState": "unknown",
+        "changedFiles": 1,
+        "additions": 100,
+        "deletions": 0,
+        "assessment": "evidence-atoms test file; actively updated 01:03Z \u2014 not rotting; PAT delta 618 canon cites it",
+        "action": "none \u2014 tracking only per mission constraint"
+      },
+      {
+        "number": 205,
+        "title": "fix(refusal-narration): fallback floor + keyed copy \u2014 zero truly-silent validation refusals",
+        "author": "scaramalac",
+        "draft": false,
+        "createdAt": "2026-12-30T01:02:35Z",
+        "updatedAt": "2026-12-30T01:02:35Z",
+        "ageMinutesAtMeasurement": 2,
+        "base": "devin/phase11-ancillary-election-consent",
+        "head": "devin/refusal-narration-legibility",
+        "mergeable": "unknown-github-computing",
+        "mergeableState": "unknown",
+        "changedFiles": 11,
+        "additions": 254,
+        "deletions": 14,
+        "assessment": "CTO-directed refusal-narration legibility repair \u2014 genuine product fix (31 truly-silent keys byte-identified across 7 surfaces); first product-change PR of the era",
+        "action": "none \u2014 tracking only per mission constraint"
+      }
+    ],
+    "note": "register now carrying two live PRs \u2014 the PR era has begun; neither is the G1 six-PR implementation sequence yet"
   }
 }

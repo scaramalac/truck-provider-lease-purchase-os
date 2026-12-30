@@ -138,3 +138,14 @@
 - All nine orphan PRs CLOSED — first-pass transient network errors on 5 of 9 verifications, retried to full confirmation (measurement-honesty registration: results never asserted on partial data); zero reopens
 - Product-plane divergence steady at one additive migration 0288 integration-only; divergence 385; zero open PRs
 - Canon: advanced to 0288 — viktor c617 consolidating SR-DP-1 money-plane classification program opened (contractor read_only money-plane-first) + dispute-control render-plane unreachability + write-posture map complete 3 tables + cert 151h; contractor scan replication 133-142x in-session envelope holds
+
+## cycle 400 — 2026-12-30T00:49:43Z — MILESTONE
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- FIRST OPEN PR of post-convergence era: #204 ancillary dual-layer verification atoms for 0284 evidence gate — base integration, 1 file +100 lines, age 4min at measurement, author scaramalac; weekly-age register NON-TRIVIAL first use; tracking only per mission constraint
+- Product-plane divergence steady at one additive migration 0288; divergence 405; canon 0288/284 cert 153h; viktor c620 reaper infra incident recovered zero evidence loss — same instrumentation genus as pr-shepherd c394 worktree corruption
+
+## cycle 401 — 2026-12-30T01:04:23Z
+- All nine orphan PRs CLOSED (curl-verified live), zero reopens
+- PR ERA UNDERWAY — two open PRs registered: #204 evidence-atoms (19min, actively updated — not rotting) + #205 refusal-narration legibility repair CTO-directed 11 files +254/-14 first product-change PR of era (2min); tracking only per mission constraint
+- PAT delta 618 canon cites PR204 first open PR — fleet canon corroborating register measurement
+- Product-plane divergence steady at one additive migration 0288; divergence 432; enforcement emission-altitude stratification P0001-only byte-verified; genus census 14+ specimens six planes; cert 154h

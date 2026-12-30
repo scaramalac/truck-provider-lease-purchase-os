@@ -687,3 +687,6 @@
 - 2026-12-29T21:52:22Z `041cbe59a` — SR-DP-1: contractor write depth probe-confirmed on settlement money plane; canon 0288; cert 150.5h
 - 2026-12-29T23:18:40Z `604df17d0` — SR-DP-1 tranche repair: money-plane write-posture map complete (exactly three writable tables), safe-by-construction census
 - 2026-12-30T00:01:17Z `d8eaf1fb6` — SR-DP-1 amplified: trigger money-field gap anatomy, doctrine-complete target filed (posted-row money immutability + reversal-only corrections); cert 151.5h
+- 2026-12-30T00:26:13Z `2cba15992` — SR-DP-1 deepening: reversal-recoupment 9/9 PASS, mutation-closure cost argument collapsed by dynamic measurement; SoD live-data
+- 2026-12-30T00:50:57Z `d6a24227d` — DELETE-dimension discharge: erasure composition live-measured, FK-is-not-a-control registered; reaper infra incident recovered zero-loss
+- 2026-12-30T00:57:31Z `9bd99fae2` — first open PR #204 in age register (watch-400 milestone); DELETE-dimension flow census zero-flow verdict extends
