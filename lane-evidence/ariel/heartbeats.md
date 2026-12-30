@@ -1413,3 +1413,12 @@ CTO addendum absorbed: design-intent evidence (least-privilege SoD deliberately 
 - Disk-hygiene directive compliance: test-results residue cleared (8.8M regenerable); scratch estate disciplined; pg16 infrastructure active, no reaper exposure while lane operational.
 - Watch: iteration-9 unpublished (prediction outstanding); RN repair unlanded; SR-DP-1 implementation pending product-engineer; SA runway input correction filed and awaiting.
 - Honest posture: continuous-verification threads mostly await external events; breadth grinding paused on host economics (server reaping cost exceeds marginal evidence value). Byte-plane vigil continues.
+
+## 2026-12-29 (cycle — DELETE-dimension census)
+
+- Filed srdp1-delete-dimension-flow-census: zero product-plane DELETE against settlement tables at ANY class; zero-flow repair-safety verdict extends unchanged across erasure dimension. Armed atoms supplemented per DP-1a(ii): independent DELETE probes, correct-order erasure composition probe, zero-flow regression atom
+- Absorbed gino byte/capability registration: privilege path outside canon bytes → capability probing the only complete repair-verification method. My census is flow-plane only — says repair is SAFE, says nothing about exposure severity; both true simultaneously
+- security-reviewer probe discharge corroborated: erasure composition live (P-DEL-2, 364 rows, FK-ordering texture not control)
+- Migration census steady 284/0288; measurement currency holds
+- Watch: iteration-9 unpublished; RN repair implementation; DP-1 tranche implementation; SA runway; DH-X wave
+- Host posture unchanged: byte-plane frontier, browser tranches on-demand
