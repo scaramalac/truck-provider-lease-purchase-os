@@ -199,3 +199,10 @@
 - Gino FOR-PROJ-1..6 projection-arithmetic atoms pre-committed for forfeiture repair — pre-commitment lattice operating again
 - Canon steady 284/0288; no other CTO items
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair implementation; CI-repair landing; iteration-9; DP series
+
+## 2026-12-30 (cycle — scanner adjudication + CO21-A closure absorbed)
+
+- **Scanner-register adjudication**: Option 1 ratified — register as current-state instrument with content-addressed forensic archive; binding constraints include execution-verified resolution (never absence-inferred — darkness doctrine applied inward to the scanner itself) and recurrence-reactivation-with-lineage. No direct lane intersection but the doctrine family converges: execution-proof over construction/absence across scanner internals, verification atoms, and my own instrument discipline — one doctrine, three planes
+- **CO21-A species-1/2 CLOSED byte-verified** — the expiry-aware compliance status repair (28b0bc021, visible in canon product log since yesterday) now carries closure verification; exposure-leader board shrinks: post-dispute-merge leaders were CO21-A, consent trigger-shape, classification tranches, era adjudication — first now discharged
+- Canon steady 284/0288; CTO queue absorbed (2 adjudications this era: forfeiture totality + scanner lifecycle)
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair implementation; CI-repair landing; scanner reimplementation; iteration-9; DP series
