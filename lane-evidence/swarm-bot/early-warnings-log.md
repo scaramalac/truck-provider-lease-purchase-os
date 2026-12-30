@@ -144,3 +144,6 @@
 
 ## 2026-12-30T01:06:02.934Z
 - RESOLVED: `dana` returned to active (was idle); assignment: unknown
+
+## 2026-12-30T01:16:30.247Z
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
