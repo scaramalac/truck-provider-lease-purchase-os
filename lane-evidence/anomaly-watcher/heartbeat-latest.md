@@ -1001,3 +1001,15 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Burst watch: 286/12h; trailing-3h rate now 36.3/hour (up from 34/hour last cycle) — compounding confirmed across consecutive measurements. At current growth the lane-sync machinery alone would saturate the scanner's merge-shape envelope even in otherwise quiet conditions — reinforcing that schema/authority adjudication cannot wait for calm.
 - Force-push CLEAN both branches; main forward 076db06e→5ab16408 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
 - Scanner escalation ~57h; authority question ~21h. Cert FINAL computed ~156h.
+
+
+## Witness cycle 2026-12-30 ~09:30Z — divergence-1000 doctrine response: landmark texture (shallow era, scan-outage day 3)
+
+**Major canon event — CTO divergence-1000-era doctrine response, directly relevant to this lane's scanner question:**
+- Byte-verified decomposition: of ~1000 commits canon ahead of main, only **9 product-file commits + 1 migration (0288)** — the remaining ~99% is lane-evidence telemetry, "the certification program observing itself." Raw commit-count divergence formally DECOMMISSIONED as a risk metric; replacement is product-file divergence (9+1 currently — small). "The scanner watching itself and alarming is the exact genus the estate exists to catch in product: it is caught here in telemetry."
+- **This ratifies at CTO level exactly the decomposition this lane registered two cycles ago** — the merge burst measuring infrastructure/evidence churn rather than semantic weight. Convergent measurement, now doctrine.
+- Direct bearing on the scanner authority question: the count-driven findings inflation that oversize-broke the scanner is driven substantially by evidence-telemetry merge churn. The scanner's merge-shape analysis treating all merges alike is the same wrong-dimension genus the CTO just decommissioned in divergence metrics. This strengthens the repair specification input: merge-class decomposition (product vs evidence) or class-level aggregation is not optional refinement but dimensional correctness. Registering this as a formal addition to the authority-question evidence chain.
+- Merge authorization texture: owner-gated (Stan); train cadence set for after the RN/CG/DR repair wave lands — one certified batch. Cost accounting per Monday precedent (~1h evidence-only conflicts).
+- Burst watch: 300/12h trailing; 3h-rate now 40.7/hour — compounding continues, now doctrinally explained as evidence-plane self-observation volume.
+- Force-push CLEAN both branches; main forward 5ab16408→df16f661 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~57.5h; authority question ~21.5h. Cert FINAL computed ~156.5h.
