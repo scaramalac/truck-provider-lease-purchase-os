@@ -1,20 +1,20 @@
-# SWARM BOT early warnings — current (2026-12-30T06:56:06.312Z)
+# SWARM BOT early warnings — current (2026-12-30T07:06:04.139Z)
 
 Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **19**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T06:26:33.000Z |
+| warning | cto | idle | 45m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T06:20:24.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 
 ## Freeze-window warnings
-- **critical** 4b75ea4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
-- **critical** fbd9a49 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: lane-log-growth-scan — R-3 monitor-gap closure, mutation-verified early-warning floor
-- **critical** 1d2c1b5 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: ci-workflow-red-witness — CI-signal witness implemented, live-fired on qa-heartbeats incident
-- **critical** 13e4535 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into ci-doctor/work
-- **critical** 32830b0 landed on a frozen product surface after HARD FREEZE with no exemption channel: m
+- **critical** 0c041cd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
+- **critical** 68f9ce6 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
+- **critical** 054b7fe landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** fd0ec16 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** 0e17f9a landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** b729264 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge branch 'devin/phase11-ancillary-election-consent' of https://github.com/scaramalac/truck-provider-lease-purchase-os into compliance-canon-sync
 - **critical** a579a87 landed on a frozen product surface after HARD FREEZE with no exemption channel: repair: audit-darkness — throttled login attempts recorded without lockout re-anchoring (0288 + dual-direction atoms)
 - **critical** e1af076 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: evidence-dependency-scan hermetic conversion (SH-2) + Windows entrypoint repair
