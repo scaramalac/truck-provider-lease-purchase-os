@@ -120,3 +120,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — FORFEITURE REPAIR pre-merge verification APPROVE at d70fa094d — sweep-precondition edge resolved positive structurally
 - Three-part structural answer byte-verified: lattice-driven selection never cash-conditional; cash-insufficiency kills draft entirely (no document to diverge); posting consumes draft-minted intents not re-selection. Determinism structural not incidental. All divergence channels terminate at ratified staleness-refusal. Zero weakening. Fractional-week lattice-edge filed to termination inventory non-blocking. Evidence: arman-forfeiture-repair-premerge-verification-2026-12-30.md.
+
+## 2026-12-30 — RNG atoms oracle review — BINDING CORRECTION: structural-impossibility premise byte-false
+- Engine doctrine byte-decisive: nondeferrables collect through floor by design, negatives REPORTED not prevented. Floor-applied negative via nondeferrable overrun is likely the DOMINANT real-world adverse regime, missing from stratification. RA-3 oracle conversion would false-fire on correct machinery. Re-stratify on causal axis. Evidence: arman-rng-atoms-oracle-review-2026-12-30.md.

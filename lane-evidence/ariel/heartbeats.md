@@ -243,3 +243,10 @@
 - Forfeiture repair landed on PR209 branch (d70fa094d) with FOR-PROJ PASS pre-merge — wave consolidation continues; canon itself unchanged (284/0288)
 - Scanner register v3 lifecycle repair execution-verified per CTO adjudication
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge (now multi-vehicle: PR209 + dispute branch); CI-repair landing; iteration-9
+
+## 2026-12-30 (cycle — forfeiture closed end-to-end)
+
+- **Forfeiture deadlock CLOSED byte-verified** (viktor cycle-667, all 3 doctrine constraints) — the fifth-species self-contradictory operability instance completes the full lifecycle in same-day texture: measured → adjudicated → repaired → multi-lane byte-verified closure. Lifecycle complete before the wave even merges (branch-grade closure; canon persistence at merge)
+- Arsen independently registering merge atoms armed — convergent posture across lanes on comparison-not-measurement merge verification; my migration-ordering pre-analysis participates in the same lattice
+- Canon steady 284/0288; CTO queue current; no new items
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge (multi-vehicle); CI-repair landing; iteration-9; deletion kill-condition
