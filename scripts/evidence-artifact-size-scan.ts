@@ -96,6 +96,28 @@ export function evidenceArtifactSizeFindings(entries: EvidenceArtifactEntry[]): 
   return findings;
 }
 
+// Grandfathered-artifact integrity is size-independent: the exact-hash
+// exception is only meaningful if mutation fails loudly at ANY size. The
+// size pass alone cannot see a mutated grandfathered object that stays under
+// the hard ceiling — it is never even enumerated. This pass closes the hole
+// at constant cost: the grandfathered set is a small fixed registry, so
+// exactly those blobs are read and hashed regardless of the repo's size.
+export function grandfatheredIntegrityFindings(entries: EvidenceArtifactEntry[]): EvidenceArtifactSizeFinding[] {
+  const findings: EvidenceArtifactSizeFinding[] = [];
+  for (const entry of entries) {
+    const grandfatheredSha256 = grandfatheredArtifacts.get(entry.file);
+    if (!grandfatheredSha256) continue;
+    if (grandfatheredSha256 === entry.sha256) continue;
+    findings.push({
+      file: entry.file,
+      sizeBytes: entry.sizeBytes,
+      sha256: entry.sha256,
+      reason: 'grandfathered-artifact-mutated'
+    });
+  }
+  return findings;
+}
+
 export function runEvidenceArtifactSizePositiveControls() {
   const oversized = evidenceArtifactSizeLimitBytes + 1;
   const grandfatheredFile = 'lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json';
@@ -120,6 +142,16 @@ export function runEvidenceArtifactSizePositiveControls() {
     const actual = evidenceArtifactSizeFindings([entry]).length;
     return actual === expected ? [] : [`${description}: expected ${expected}, got ${actual}`];
   });
+  const integrityCases: Array<[EvidenceArtifactEntry, number, string]> = [
+    [{ file: grandfatheredFile, sizeBytes: 100, sha256: grandfatheredSha256 }, 0, 'exact grandfathered object at any size passes integrity'],
+    [{ file: grandfatheredFile, sizeBytes: 100, sha256: '7'.repeat(64) }, 1, 'mutated grandfathered object under the size limit fails integrity'],
+    [{ file: grandfatheredFile, sizeBytes: oversized, sha256: '8'.repeat(64) }, 1, 'mutated grandfathered object over the size limit fails integrity'],
+    [{ file: 'lane-evidence/not-grandfathered/file.json', sizeBytes: 100, sha256: '9'.repeat(64) }, 0, 'non-grandfathered path is outside integrity scope']
+  ];
+  failures.push(...integrityCases.flatMap(([entry, expected, description]) => {
+    const actual = grandfatheredIntegrityFindings([entry]).length;
+    return actual === expected ? [] : [`${description}: expected ${expected}, got ${actual}`];
+  }));
   const classificationCases: Array<[Buffer, EvidenceArtifactContentClass, string]> = [
     [gzipSync(Buffer.from('raw scan output')), 'compressed', 'valid gzip content is classified as compressed'],
     [Buffer.concat([Buffer.from([0x1f, 0x8b, 0x08, 0x00]), Buffer.from('not actually gzip')]), 'text', 'gzip magic prepended to raw text does not spoof compression'],
@@ -231,7 +263,30 @@ function main() {
       contentClass: classifyEvidenceArtifactContent(content)
     });
   }
-  const findings = evidenceArtifactSizeFindings(entries);
+  // Grandfathered-integrity pass: read exactly the registered paths (present
+  // in this tree) and hash them regardless of size — mutation of a frozen
+  // pre-policy object fails loudly even when it stays under the hard ceiling.
+  const integrityEntries: EvidenceArtifactEntry[] = [];
+  for (const [grandfatheredFile] of grandfatheredArtifacts) {
+    const treeEntry = listing.entries.find((entry) => entry.file === grandfatheredFile);
+    if (!treeEntry) continue; // absent from this ref — nothing to mutate
+    if (treeEntry.sizeBytes > maxEvidenceObjectBytes) {
+      integrityEntries.push({ file: grandfatheredFile, sizeBytes: treeEntry.sizeBytes, sha256: 'unreadable-oversize-object', contentClass: 'unknown' });
+      continue;
+    }
+    const content = readGitBlob('.', treeEntry.blobSha, maxEvidenceObjectBytes);
+    integrityEntries.push({
+      file: grandfatheredFile,
+      sizeBytes: content.length,
+      sha256: crypto.createHash('sha256').update(content).digest('hex'),
+      contentClass: 'unknown'
+    });
+  }
+  const sizeFindings = evidenceArtifactSizeFindings(entries);
+  const integrityFindings = grandfatheredIntegrityFindings(integrityEntries);
+  // Dedupe: a mutated oversize grandfathered artifact is one finding, not two.
+  const seen = new Set(sizeFindings.map((finding) => `${finding.file}:${finding.reason}`));
+  const findings = [...sizeFindings, ...integrityFindings.filter((finding) => !seen.has(`${finding.file}:${finding.reason}`))];
   if (findings.length) {
     console.error(`evidence-artifact size scan failed:\n${findings.map((finding) => `${finding.file}: ${finding.reason}: ${finding.sizeBytes} bytes sha256=${finding.sha256}`).join('\n')}`);
     process.exit(1);
