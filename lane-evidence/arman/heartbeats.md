@@ -48,3 +48,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: provenance+portal identity byte-exact + ambiguity-narration/invalid-TLD textures
 - Fail-closed multi-identity sharper than census: absence is NARRATED with recovery guidance at :114 (legibility doctrine at identity plane). DB isolation assertion unconditional in production (catches future bypass species, not just point enforcement). Addition: bypass email on .invalid TLD — undeliverable by construction. Failure directions uniformly protective across the chain. Evidence: arman-provenance-portal-corroboration-2026-12-30.md.
+
+## 2026-12-30 — PRE-MERGE REVIEW: PR209 cosmetic-governance APPROVE — CG-8 dissolved positive, CG-9 tracked
+- Shared-cap byte-verified (one mutable capacity variable across both recovery genera — stacking impossible by construction); species divergence exact (deduct_future→1110 not 1100 — half-repair shape byte-excluded); write-only finding dissolved (1100 receives application credits). CG-9 termination byte-absent — non-blocking strict-improvement verdict, elevated to tracked follow-up: unrecovered balances will concentrate at termination. Third DEF-EV-3 synthetic replication registered. Evidence: arman-pr209-cosmetic-governance-premerge-review-2026-12-30.md.
