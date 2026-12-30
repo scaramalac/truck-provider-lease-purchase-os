@@ -144,3 +144,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — write-halt adjudication absorbed + hook V1/V2 independently execution-verified at this host
 - Negative control exit=1 keyed audible exact victim naming; positive control exit=0; test contamination honestly registered. Wave-5 invariant re-verified (27s parent-payload victim); both victims byte-confirmed restored. Adversarial: lane-inference is naming-heuristic enforcement against accidents not intent — fit-for-purpose registered. Evidence: arman-writehalt-adjudication-absorption-and-hook-verification-2026-12-30.md.
+
+## 2026-12-30 — adverse-action channel corroborated byte-exact — terminal mortality texture
+- Substance completes full journey then dies in two-column render — cheapest repair in genus (tens of chars JSX). Sharpening: schemaless JSON payload means contractor_reason named-key emission-time discipline, never wholesale rendering. Fourth mortality texture mapped; genus-level static-analysis sweep instrument filed. Evidence: arman-adverse-action-channel-corroboration-2026-12-30.md.
