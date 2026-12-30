@@ -446,3 +446,14 @@
 - WARNING: `pat` entered idle (was active), age 28m, last activity 2026-12-30T19:58:04.000Z; assignment: V5 conformance review
 - INFO: `product-engineer` entered idle (was active), age 31m, last activity 2026-12-30T19:55:00.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `space` entered idle (was active), age 30m, last activity 2026-12-30T19:55:14.000Z; assignment: unknown
+
+## 2026-12-30T20:46:21.492Z
+- WARNING: `alva` entered idle (was active), age 21m, last activity 2026-12-30T20:24:38.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `compliance` entered idle (was active), age 31m, last activity 2026-12-30T20:15:04.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-30T20:24:56.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-30T20:24:06.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-30T20:24:58.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
