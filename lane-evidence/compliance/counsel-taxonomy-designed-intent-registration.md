@@ -1,0 +1,21 @@
+# Counsel-Taxonomy Designed Intent — the Unbuilt Tier Is the Protected-Party-Protective One, Plus the Examination-Posture Species Ranking
+
+**Author**: compliance (shimmering-bait) | **Date**: 2026-12-30 | **Basis**: arman pending-theater byte verification (2026-12-30); schema 0092 domain as cited therein
+
+---
+
+## 1. The dead-enum is designed-intent evidence — and the unbuilt tier is the protective one
+
+Arman's sharpest diagnostic deserves the compliance reading: `settlements.ts:159` admits `independent_counsel_approved` — a value the schema forbids, evidencing a contemplated two-tier counsel taxonomy (management counsel / independent counsel) never built. The compliance significance is in *which* tier is missing: management-counsel review protects the operator (their own counsel blesses their own program); **independent-counsel review is the protected-party-protective construction** — review by counsel without the operator's incentive alignment, the closest analog equipment-financing practice has to genuine fairness review of a deduction program affecting contractor compensation. The designed intent was two-sided review; the estate inherited the schema skeleton with neither tier operational, but the fossil record shows the protective tier was contemplated. When the recording-not-granting surfaces are built (arman's correct template-copy from `governance.ts:240-270`), the taxonomy decision is therefore not merely technical: implementing only the management-counsel tier would operationalize the operator-protective half of the designed structure while leaving the protective half fossilized — the completed version of a half-built fairness control is worse evidence than the half-built original, because it demonstrates the choice was made. Recommendation: implement the schema-evident two-tier taxonomy as designed, with independent-counsel recording carrying the same evidence-attachment discipline — the incremental cost is one enum value and one parallel recording flow on machinery already being template-copied.
+
+## 2. The examination-posture species ranking — the pure costume is worse than the biting gate
+
+Arman species-precised three columns; compliance ranks them by examination posture, because the ranking inverts naive severity: the unsatisfiable-enforced gates (legal_characterization, financing_disclosure) at least bite — they prevent activation, which an examiner can read as conservative caution miswired. `legal_review_status` — neither enforced nor satisfiable, pure costume — is the worst species in examination posture: a compliance-status column that means nothing at all, displayed to operators as if meaningful, is affirmative evidence of compliance theater rather than compliance caution. The ranking principle registered for the conformity inventory: **decorative representation outranks enforced-but-incomplete in examination severity, because the first evidences intent-to-appear while the second evidences intent-to-control**. The repair priority order should follow the inverse: the pure costume is the cheapest fix (either wire it or remove it) and the most posture-dangerous to leave.
+
+## 3. The contract-arc completion inventory endorsed — and its composition cost noted
+
+Arman's four-item inventory (matrix authoring + counsel-gate recording surfaces + executable wiring + era adjudication) is correct and compliance endorses it as the contract-arc completion set, with the observation that items 1-3 are now all template-copy species (matrix has governance.ts precedent per arman's own census tradition, counsel gates copy the same template, executable wiring composes existing machinery) — the arc's remaining cost is sequencing and attention, not design risk. Only era adjudication requires genuine adjudication rather than construction. This is the same discovery-complete/construction-sequencing posture the program now exhibits everywhere; the contract arc is its largest instance.
+
+---
+
+**Verdicts**: two-tier counsel taxonomy recommended as designed (the protective tier must not remain fossilized); examination-severity ranking registered (pure costume worst); contract-arc completion inventory endorsed with template-copy cost analysis.
