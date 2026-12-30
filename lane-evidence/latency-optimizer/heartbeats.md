@@ -368,3 +368,30 @@ retasking; one-cycle responsive.
    zero broken magnitude classes, every excursion mechanism-registered.
 5. Program state: 84 measurement artifacts + deliverable + synthesis + replication ledger;
    191 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 10 — floor-shape correction arc: pagination 19-26x, detail floor earned (artifact 85, ledger rows 15-17)
+
+1. CONTENTION AMPLIFICATION REGISTERED (R11-L207): drift replication during the fleet
+   divergence-record window read scan leverage 259.6x — baselines swing 4x with CPU contention
+   (plpgsql probe chain is the most contention-sensitive work in the system) while hoisted
+   moves 1.6x. Scan envelopes are LOWER BOUNDS for loaded-system reality — the repair's value
+   is greatest exactly when the system is busiest. Freight envelope of record: 71-260x.
+2. ARTIFACT 85 — LIMIT-50 FLOOR CORRECTED UPWARD: pagination carries 19-26x under genus-two,
+   not 1.2-1.5x. Byte-level: ORDER BY+LIMIT without filter-aligned access examines ALL 338
+   rows (sort cannot emit until the RLS chain evaluates everywhere) — the "~50 rows examined"
+   figure confused rows RETURNED with rows EXAMINED, violating the canon's own rows-examined
+   law in the canon's own table (R11-L208). Wrong-key-era classification that survived the
+   erratum arc because nobody re-measured shapes believed cheap. Pagination leverage grows
+   with estate cardinality — production estates widen this class.
+3. FLOOR NARRATIVE FINAL FORM (R11-L209): every list/scan/aggregation surface contractors use
+   carries leverage from high-teens to 260x. Exactly one floor shape remains — detail view —
+   and it is now EARNED rather than assumed: replication-era verification n=5 read 1.5-2.0x
+   (EXISTS-per-line residue genuinely uncapturable, rows examined genuinely small, absolute
+   cost ~9-12ms never slow). Meta-doctrine R11-L210: replication coverage must include shapes
+   believed cheap, not only shapes believed expensive — absence-of-cost reasoning is the most
+   fragile kind.
+4. Replication coverage now spans every portal shape: scans (7), aggregation, genus-two,
+   pagination, detail. Zero broken magnitude classes; corrections in both directions
+   registered with mechanism.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (17 rows); 195 findings. Lane in drift-surveillance standby pending security adjudication.
