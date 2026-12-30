@@ -416,3 +416,9 @@
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-30T19:00:45.000Z; assignment: CO baseline/provisional report corrections
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `space` entered idle (was active), age 1h 29m, last activity 2026-12-30T17:52:58.000Z; assignment: unknown
+
+## 2026-12-30T19:31:08.997Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
