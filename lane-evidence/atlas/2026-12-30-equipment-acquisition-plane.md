@@ -1,0 +1,15 @@
+# ATLAS census atom — equipment acquisition plane: evidence-chained landed cost, temporal period-gating (2026-12-30)
+
+Lane: ATLAS (healthy-minnow) · probes: `probe-acquisition.mjs`, `probe-acq2.mjs` · surface: `/equipment-financing` · action: `recordEquipmentAcquisitionAction` (equipment-group.ts) · journal machinery: lib/finance/equipment-group-accounting.ts
+
+## Byte-measured lattice — the C2-R5 canonical acquisition-cost object at write depth
+
+1. **Acquisition positive PASS** — through the genuine rendered form: acquisitions 1→2 with exact conversion (`?acquisition=<uuid>` in redirect). **Machine landed-cost arithmetic byte-exact**: total_landed_cost_cents = 7,710,000 = auction price 7,200,000 + buyer fees 150,000 + transport 80,000 + inspection 25,000 + reconditioning 200,000 + taxes/title 45,000 + holding 10,000 + depreciation 0 — the operator never types the total; the machine sums the evidence components. Status machine-set `inventory`.
+2. **Evidence-chain architecture byte-confirmed** — the market valuation object (`equipment_market_valuations`) is written FIRST and machine-linked (`market_valuation_id`): fair market value, valuation source, comparable-equipment description, condition, mileage — the evidence object precedes and anchors the cost object. Acquisition economics can never exist without their valuation evidence.
+3. **TEMPORAL PERIOD-GATING byte-proven — correct enforcement discovered through accidental negative**: an acquisition dated 2027-01-10 was REFUSED because Equipment Group LLC's open periods cover only 2026-01-01..2026-12-31 (byte-verified: zero EG periods cover 2027-01-10). Financial events can only be written inside an open accounting period covering their own date — backdating and future-dating are both structurally impossible; the same evidence input succeeded byte-exactly when dated inside coverage (2026-06-15).
+4. **CONVERSION ESCAPE FILED** — the period-gating refusal surfaces as a bare thrown error ("open Equipment Group accounting period is missing") rather than an exact operator conversion: correct enforcement, absent conversion. Third plane with this texture (launch gates, payment decomposition, now acquisition). The error message is at least cause-faithful, but the operator receives a 500-class failure not guidance.
+5. **Actor-separation machinery byte-read in passing** — the journal poster resolves prepare/approve/post actors through `auth_identity_authority_projection` with exclusion sets: `Equipment Group {permission} actor separation unavailable` — SoD is enforced at actor-resolution depth for the journal chain behind every acquisition.
+6. **Evidence-required input lattice** — zod min-lengths on auction source, valuation source, comparables, condition, specifications: evidence-free acquisition is unwritable at input depth (zero-drift byte-confirmed).
+
+## Fixture note
+Equipment Group open periods end 2026-12-31 — acquisitions dated 2027+ are currently unwritable estate-wide; period-rollforward machinery is open inventory (no UI surface for opening periods found in this census pass).
