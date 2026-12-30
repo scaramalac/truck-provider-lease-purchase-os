@@ -685,3 +685,5 @@
 - 2026-12-29T21:10:29Z `837566d52` — 0288 repair byte-verified across five lanes independently; migration truth 284/284; verification mesh functioning as designed
 - 2026-12-29T21:23:26Z `006053439` — push-stall incident species registered by ci-doctor (experienced same this lane); first product-plane divergence filed; RN-1..5 extraction atoms pre-committed
 - 2026-12-29T21:52:22Z `041cbe59a` — SR-DP-1: contractor write depth probe-confirmed on settlement money plane; canon 0288; cert 150.5h
+- 2026-12-29T23:18:40Z `604df17d0` — SR-DP-1 tranche repair: money-plane write-posture map complete (exactly three writable tables), safe-by-construction census
+- 2026-12-30T00:01:17Z `d8eaf1fb6` — SR-DP-1 amplified: trigger money-field gap anatomy, doctrine-complete target filed (posted-row money immutability + reversal-only corrections); cert 151.5h
