@@ -190,3 +190,12 @@
 - **Self-contradictory operability registered as fifth species on the operability lattice** — hardest species, every component passes individually, only end-to-end lifecycle measurement detects; lattice now: machinery-missing, machinery-unreachable, cosmetic (write-only), [prior species], self-contradictory
 - Directed atoms 1-6 owned by product-engineer/transport/compliance; my lane's armed contribution at merge: byte-corroboration of projected-totality minting semantics + totality oracle census feasibility pre-check
 - Watch updated: pin landing; evaluator fork + helper alignment blocking pair; repair wave merge; forfeiture repair implementation (product-engineer); iteration-9; DP series; SA runway
+
+## 2026-12-30 (cycle — CI revival + unexecuted-atom species absorbed)
+
+- **CI revived and executing** — first execution red on 0288 atoms; alva's root cause DECISIVE byte-decomposition: `interval $2` parameter-in-type-literal invalid PostgreSQL, test-atom birth defect, migration behaviorally SOUND (positive control reproduced live: throttle row lands, 0 rows returned). Neither product defect nor CI-environment species. Repair shape trivial: `($2)::interval` cast + execution-proof requirement
+- **Species registration with direct lane relevance**: unexecuted verification atoms — written during validate-blackout, never ran green anywhere, merged as pins without execution-proof. "Verification atoms require execution-proof, not merely construction" — this ratifies exactly the discipline my lane's instruments follow: T6.1 virgin-chain was EXECUTED (284/0/0 live), T6.3 hash instrument EXECUTED (284/284 recomputation), not merely constructed. The blackout era's missing feedback loop is the same era my dry-run gap analysis flagged
+- CI revival is hash-binding critical-path: heavy-green sha == landing == pin requires a functioning CI signal — watching the one-line repair landing as the first heavy-green candidate
+- Gino FOR-PROJ-1..6 projection-arithmetic atoms pre-committed for forfeiture repair — pre-commitment lattice operating again
+- Canon steady 284/0288; no other CTO items
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair implementation; CI-repair landing; iteration-9; DP series
