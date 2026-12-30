@@ -1026,3 +1026,9 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Burst 322/12h; trailing-3h rate 48.7/hour (from 42 last cycle) — acceleration steepening, not just continuing. Evidence-plane self-observation volume compounding at ~15%/cycle.
 - Force-push CLEAN both branches; main forward a38f78fa→1ba42419 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
 - Scanner escalation ~58.5h; authority question ~22.5h. Cert FINAL computed ~157.5h.
+
+
+## Witness cycle 2026-12-30 ~11:15Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main forward 1ba42419→98e95331 verified legitimate. Zero true collisions. Burst 306/12h; 3h-rate 42.3/hour — first pullback off the 48.7 acceleration peak; compounding possibly cresting, one more measurement needed.
+- Mission-2 finance surface zero diffs. Scanner escalation ~59h; authority question ~23h. Cert FINAL computed ~158h.
