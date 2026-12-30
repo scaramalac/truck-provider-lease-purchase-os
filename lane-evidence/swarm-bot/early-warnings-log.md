@@ -372,3 +372,13 @@
 
 ## 2026-12-30T16:21:03.694Z
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T16:41:09.030Z
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-30T16:19:22.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+
+## 2026-12-30T16:51:34.199Z
+- WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-30T16:30:26.000Z; assignment: Security review/verdict relay
+
+## 2026-12-30T16:56:24.585Z
+- INFO: `product-engineer` entered idle (was active), age 24m, last activity 2026-12-30T16:32:00.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-30T16:35:31.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

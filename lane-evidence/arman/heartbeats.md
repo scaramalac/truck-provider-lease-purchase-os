@@ -126,3 +126,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — RNG v2 absorption verified genuine — meta-registration is durable output
 - Causal re-stratification correct, conditioned oracle conversion byte-coherent, dominant-population regime now carries sharpest pass condition. Additive: extraction should measure element presence not copy fidelity (exact-string theater hazard). Impossible-claim discipline symmetric to absence-claim — canon-worthy. Evidence: arman-rng-v2-absorption-verification-2026-12-30.md.
+
+## 2026-12-30 — state-machine scan corroborated byte-exact — forward-direction theater deepening
+- Payment events double-enforced (trigger since 0001 + grant since 0221). posting_batches regression byte-real. Deepening: ALL five app insert paths mint directly in approved — draft/prepared never traversed by any flow. Machine simultaneously unenforced backward and unexercised forward — cosmetic-genus state-machine analog. Repair must choose ceremony construction or honest enum compression. Evidence: arman-state-machine-scan-corroboration-2026-12-30.md.
