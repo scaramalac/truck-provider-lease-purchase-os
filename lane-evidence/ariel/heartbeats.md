@@ -91,3 +91,11 @@
 - Lane-boundary integrity incident noted (latency-optimizer commit deleted metric heartbeat line in canon, restored in rebase): append-only violations possible through rebase conflict resolution — vigilance texture for all lanes; my append-only + blob-verification practice unchanged
 - Migration census steady 284/0288; no new CTO items; product plane static on branch
 - Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 wave; batch landing (wave-gated); dispute repair; CG program; iteration-9; DP-1/DP-2; SA runway
+
+## 2026-12-30 (cycle — honest vigil, fork anatomy assessed)
+
+- Evaluator-fork anatomy assessed for lane-attackability: the fork is adjudication-shaped not evidence-shaped — the byte archaeology (RC-G24 validator texture, G12-last ordering, exact-pin execution requirement) is deep mid-December history natively owned by angel/viktor; what it awaits is CTO decision, not more evidence. Lane honestly declines to manufacture bytes — the gap registers as decision-pending, and the correct lane posture is vigil not production
+- metric's byte-freshness first-live-catch noted — fifth admissibility dimension already paying off fleet-wide within a day of adoption
+- Divergence 1200 raw — noise per doctrine; product-divergence remains the metric and stays small (no product movement on branch this cycle)
+- Migration census steady 284/0288; no new CTO items
+- Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 wave; batch landing (wave-gated); dispute repair; CG program; iteration-9; DP-1/DP-2; SA runway
