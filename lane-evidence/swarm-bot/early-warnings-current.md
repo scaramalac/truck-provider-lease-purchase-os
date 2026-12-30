@@ -1,10 +1,10 @@
-# SWARM BOT early warnings — current (2026-12-30T15:41:03.085Z)
+# SWARM BOT early warnings — current (2026-12-30T16:01:03.398Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **15**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **14**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 43m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T14:57:15.000Z |
+| warning | cto | idle | 1h 3m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-30T14:57:15.000Z |
 | critical | noe | dead | 12d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 6d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
@@ -24,4 +24,3 @@ Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **15**.
 - **critical** a579a87 landed on a frozen product surface after HARD FREEZE with no exemption channel: repair: audit-darkness — throttled login attempts recorded without lockout re-anchoring (0288 + dual-direction atoms)
 - **critical** e1af076 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: evidence-dependency-scan hermetic conversion (SH-2) + Windows entrypoint repair
 - **critical** 31b22de landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: uat-harness-scan hermetic conversion (SH-2), mutation-verified
-- **critical** 2fb4741 landed on a frozen product surface after HARD FREEZE with no exemption channel: ci-doctor: secret-scan hermetic conversion (SH-2), mutation-verified
