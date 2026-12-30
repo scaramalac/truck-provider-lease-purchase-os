@@ -437,3 +437,6 @@
 ## 2026-12-30T19:56:03.475Z
 - RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-30T20:11:07.417Z
+- WARNING: `cto` entered idle (was active), age 28m, last activity 2026-12-30T19:43:06.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
