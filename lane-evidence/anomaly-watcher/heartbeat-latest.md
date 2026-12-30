@@ -903,3 +903,171 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Burst 149/12h — third consecutive era peak (139→145→149). New CTO directive in canon: refusal-narration legibility repair (enforcement-plane communication surface, consistent with flash-transport doctrine program).
 - Mission-2 finance surface: no new diffs. Force-push CLEAN both branches; main static cd841294. Zero true collisions.
 - Scanner escalation ~44h; authority question ~8h. Cert FINAL computed ~141h.
+
+
+## Witness cycle 2026-12-29 ~16:45Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward cd841294→f738188f verified legitimate. Zero true collisions. Burst 128/12h — first sustained decline off the 149 peak.
+- New CTO directive in canon: documented-rights-violation repair — enforcement-doctrine program continues at velocity. Scanner authority question ~8.5h unanswered amid a visibly deep adjudication queue; latency contextualized, measurement continues.
+- Mission-2 finance surface: no new diffs. Scanner escalation ~44.5h. Cert FINAL computed ~141.5h.
+
+
+## Witness cycle 2026-12-29 ~17:15Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward f738188f→d04ccb6e verified legitimate. Zero true collisions. Burst 136/12h — volatile in the 107-149 band, no sustained direction.
+- Mission-2 finance surface: no new diffs. Scanner escalation ~45h; authority question ~9h. Cert FINAL computed ~142h.
+
+
+## Witness cycle 2026-12-29 ~17:50Z — RD-1 canonical rounding doctrine declared (shallow era, scan-outage day 2)
+
+**Major mission-2 texture — CTO canonical rounding doctrine declared as a named estate artifact:**
+- Sign-aware half-away-from-zero, exact-integer arithmetic at every stage. Rationale byte-ratified: never overstates contractor compensation in either space, never rounds toward operator narrative; positive-space ties favor contractor (protected-party-safe), negative-space away-from-zero prevents residual over-exact compensation in reversal/correction shapes. Statistically symmetric.
+- Inheritance rule is the enforcement mechanism: NO money-plane surface may implement rounding locally — consume the canonical implementation or exact re-expression with doctrine comment; re-implementation is a certification violation BY CONSTRUCTION; divergence detection is byte-census not vigilance.
+- Scope honesty: explicitly does NOT ratify other arithmetic doctrines — PP-1 EPSILON-fudge incoherence remains open, declared outside scope. The artifact refuses silent scope-widening — doctrine-texture consistent with laundering-by-omission prohibition.
+- Witness significance: connects to the W10 discharge directive arc (percentOfCents tie-conversion) witnessed earlier this era — the rounding surface has now completed discovery → discharge → canonical declaration. Fifth corrective arc, and the first to culminate in a named estate artifact. Divergence ACCEPTED-as-registered with mission-1 verdict standing — latent-today structurally-decisive framing.
+- Mission-2 finance code surface: ZERO diffs in trailing 24h — the escrow composition commit aged out; financial-invariance surface completely quiet during the doctrine declaration.
+- Force-push CLEAN both branches; main forward d04ccb6e→0f47f510 verified legitimate. Zero true collisions. Burst 158/12h — FOURTH new era peak.
+- Scanner escalation ~45.5h; authority question ~9.5h. Cert FINAL computed ~142.5h.
+
+
+## Witness cycle 2026-12-29 ~18:25Z — structural check under extreme burst (shallow era, scan-outage day 2)
+
+- **Burst 209/12h — massive spike** (158→209, nearly double the prior peak). Structural integrity verified under load: ZERO octopus merges, ZERO self-merges, all two-parent. Merge messages predominantly terse automated lane-sync machinery commits — the spike is publishing-infrastructure throughput (lane-evidence synchronization), not semantic implementation velocity. Recorded as texture: the merge-count signal now measures infrastructure churn more than code change, which contextualizes the scanner workload framing — the scanner's merge-shape analysis treats all merges alike regardless of semantic weight.
+- Mission-2 finance surface: zero diffs in trailing 24h — completely quiet.
+- Force-push CLEAN both branches; main forward 0f47f510→82aaaa62 verified legitimate. Zero true collisions.
+- Scanner escalation ~46h; authority question ~10h. Cert FINAL computed ~143h.
+
+
+## Witness cycle 2026-12-29 ~19:00Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward 82aaaa62→b52011b3 verified legitimate. Zero true collisions. Burst 208/12h sustained at spike level — infrastructure-churn texture confirmed stable.
+- Mission-2 finance surface zero diffs. Scanner escalation ~46.5h; authority question ~10.5h. Cert FINAL computed ~143.5h.
+
+
+## Witness cycle 2026-12-30 ~05:25Z — object-store maintenance starvation event documented (shallow era, scan-outage day 3)
+
+**Starvation event witnessed first-hand this cycle — same genus as the scanner starvation:**
+- This lane's own git operations starved ~40 minutes: fetch/rebase hung across multiple shells, `ps` itself slow. Root cause byte-verified: `maintenance.lock` present in the SHARED object store (`lane-work/metric/.git` — the linked-worktree common dir) — object-store-wide git maintenance blocking fleet-wide operations. Multiple cross-lane git processes observed queued 40+ minutes.
+- Event self-resolved: maintenance completed, lock released, operations recovered cleanly. No intervention taken (correctly — killing active maintenance risks object corruption).
+- Witness significance: the scanner's starvation failures (freeze-window ETIMEDOUT genus) are now directly corroborated as a fleet-infrastructure texture, not scanner fragility — the shared object store serializes ALL lanes behind maintenance windows. Decision-relevant for scanner repair adjudication: scan scheduling around maintenance windows, or object-store replication, are infrastructure-plane mitigations independent of the schema question.
+- New CTO canon: cosmetic-governance adjudication (not yet read in detail — queued next cycle).
+- Force-push CLEAN both branches; main static b52011b3; zero true collisions; burst 186/12h still elevated but off the 209 peak.
+- Mission-2 finance surface zero diffs. Scanner escalation ~54h; authority question ~18h. Cert FINAL computed ~153h.
+
+
+## Witness cycle 2026-12-30 ~06:00Z — rotation doctrine adopted; lane compliance registered (shallow era, scan-outage day 3)
+
+**Major canon doctrine — CTO heartbeat-growth-rotation ratified estate-wide (2026-12-30):**
+- Structural species verdict: append-only coordination texture grows monotonically, exact-hash grandfathering cannot cover growing files by construction — every lane's heartbeat crosses eventually; structural, never per-lane hygiene failure.
+- Ratified shape: dated-cycle-boundary split at 400k self-monitor threshold; archive as `heartbeats-<period-end>.md` with sha256 byte-preservation pointer; self-rotation BEFORE crossing is hygiene duty, post-limit rotation is incident; byte-preservation sha256-match is the honesty invariant — reorganization never editing. Applies to ANY append-only coordination genus.
+- Canon-push evidence-scan directed (ci-doctor owns; fail-loud but fast — scan must not re-create push-losing races).
+- **Lane compliance posture registered**: this lane's heartbeat-latest.md is scanner-regenerated-by-overwrite in normal operation, but functions as append-only manual witness texture during the shallow era — the doctrine therefore applies NOW. Current size measured this cycle: ~295KB — below the 400k threshold, no rotation required yet; self-monitoring per doctrine each cycle. Rotation will execute same-cycle if the threshold approaches before scanner repair. Notably: if the scanner is repaired first, the overwrite naturally resets the file — either way the lane is compliant-by-construction going forward.
+- Also read: cosmetic-governance adjudication — violation ACCEPTED with IMPLEMENT-not-retire repair fork; consumption-census ratified as standing certification atom. Recorded as texture.
+- Force-push CLEAN both branches; main static b52011b3; zero true collisions; burst 198/12h. Mission-2 finance surface zero diffs.
+- Scanner escalation ~54.5h; authority question ~18.5h. Cert FINAL computed ~153.5h.
+
+
+## Witness cycle 2026-12-30 ~06:35Z — correction + zero delta (shallow era, scan-outage day 3)
+
+**Correction per loud doctrine**: last cycle's witness stated heartbeat size "~295KB" — actual measured was 303,340 bytes. Imprecise rounding in text; compliance posture unchanged (below 400k threshold). Corrected here.
+
+- Force-push CLEAN both branches; main forward b52011b3→0ee49b69 verified legitimate. Zero true collisions. Burst 236/12h — FIFTH new era peak; lane-sync infrastructure churn compounding.
+- Mission-2 finance surface zero diffs. Scanner escalation ~55h; authority question ~19h. Cert FINAL computed ~154h.
+
+
+## Witness cycle 2026-12-30 ~07:10Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main forward 0ee49b69→f3af42e0 verified legitimate. Zero true collisions. Burst 238/12h sustained at peak.
+- Mission-2 finance surface zero diffs. Scanner escalation ~55.5h; authority question ~19.5h. Cert FINAL computed ~154.5h.
+
+
+## Witness cycle 2026-12-30 ~07:45Z — burst acceleration nonlinear, watch item opened (shallow era, scan-outage day 3)
+
+- **Burst 284/12h — sixth era peak**, and the acceleration is nonlinear: 107→236→284 within ~12h. Opening a watch item: the lane-sync merge machinery's throughput is compounding faster than implementation reality plausibly requires — possible positive-feedback texture (more lanes/merges triggering more sync cycles). NOT alleging anomaly — the merges are structurally clean two-parent automated commits — but the rate-of-acceleration itself is now the signal worth tracking. If it continues compounding, it becomes an infrastructure-plane finding for CTO visibility independent of the scanner question.
+- Force-push CLEAN both branches; main forward f3af42e0→430148f9 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~56h; authority question ~20h. Cert FINAL computed ~155h.
+
+
+## Witness cycle 2026-12-30 ~08:15Z — burst fine-resolution measurement (shallow era, scan-outage day 3)
+
+- Burst watch item refined: 281/12h apparently flat — BUT fine-resolution measurement shows 102 merges in trailing 3h = 34/hour vs 12h-average 23.4/hour. The recent window is running ~45% hotter than the trailing average — compounding continues beneath the apparently-flat headline. Watch item stands with sharper evidence.
+- New CTO canon: refusal-legibility estate doctrine — doctrine program continuing (enforcement-communication surface).
+- Force-push CLEAN both branches; main forward 430148f9→076db06e verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~56.5h; authority question ~20.5h. Cert FINAL computed ~155.5h.
+
+
+## Witness cycle 2026-12-30 ~08:50Z — burst compounding continues (shallow era, scan-outage day 3)
+
+- Burst watch: 286/12h; trailing-3h rate now 36.3/hour (up from 34/hour last cycle) — compounding confirmed across consecutive measurements. At current growth the lane-sync machinery alone would saturate the scanner's merge-shape envelope even in otherwise quiet conditions — reinforcing that schema/authority adjudication cannot wait for calm.
+- Force-push CLEAN both branches; main forward 076db06e→5ab16408 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~57h; authority question ~21h. Cert FINAL computed ~156h.
+
+
+## Witness cycle 2026-12-30 ~09:30Z — divergence-1000 doctrine response: landmark texture (shallow era, scan-outage day 3)
+
+**Major canon event — CTO divergence-1000-era doctrine response, directly relevant to this lane's scanner question:**
+- Byte-verified decomposition: of ~1000 commits canon ahead of main, only **9 product-file commits + 1 migration (0288)** — the remaining ~99% is lane-evidence telemetry, "the certification program observing itself." Raw commit-count divergence formally DECOMMISSIONED as a risk metric; replacement is product-file divergence (9+1 currently — small). "The scanner watching itself and alarming is the exact genus the estate exists to catch in product: it is caught here in telemetry."
+- **This ratifies at CTO level exactly the decomposition this lane registered two cycles ago** — the merge burst measuring infrastructure/evidence churn rather than semantic weight. Convergent measurement, now doctrine.
+- Direct bearing on the scanner authority question: the count-driven findings inflation that oversize-broke the scanner is driven substantially by evidence-telemetry merge churn. The scanner's merge-shape analysis treating all merges alike is the same wrong-dimension genus the CTO just decommissioned in divergence metrics. This strengthens the repair specification input: merge-class decomposition (product vs evidence) or class-level aggregation is not optional refinement but dimensional correctness. Registering this as a formal addition to the authority-question evidence chain.
+- Merge authorization texture: owner-gated (Stan); train cadence set for after the RN/CG/DR repair wave lands — one certified batch. Cost accounting per Monday precedent (~1h evidence-only conflicts).
+- Burst watch: 300/12h trailing; 3h-rate now 40.7/hour — compounding continues, now doctrinally explained as evidence-plane self-observation volume.
+- Force-push CLEAN both branches; main forward 5ab16408→df16f661 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~57.5h; authority question ~21.5h. Cert FINAL computed ~156.5h.
+
+
+## Witness cycle 2026-12-30 ~10:05Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main forward df16f661→a38f78fa verified legitimate. Zero true collisions. Burst 302/12h; trailing-3h rate 42/hour — compounding continues at the doctrinally-explained evidence-plane volume.
+- Mission-2 finance surface zero diffs. Scanner escalation ~58h; authority question ~22h. Cert FINAL computed ~157h.
+
+
+## Witness cycle 2026-12-30 ~10:40Z — burst acceleration steepening (shallow era, scan-outage day 3)
+
+- Burst 322/12h; trailing-3h rate 48.7/hour (from 42 last cycle) — acceleration steepening, not just continuing. Evidence-plane self-observation volume compounding at ~15%/cycle.
+- Force-push CLEAN both branches; main forward a38f78fa→1ba42419 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~58.5h; authority question ~22.5h. Cert FINAL computed ~157.5h.
+
+
+## Witness cycle 2026-12-30 ~11:15Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main forward 1ba42419→98e95331 verified legitimate. Zero true collisions. Burst 306/12h; 3h-rate 42.3/hour — first pullback off the 48.7 acceleration peak; compounding possibly cresting, one more measurement needed.
+- Mission-2 finance surface zero diffs. Scanner escalation ~59h; authority question ~23h. Cert FINAL computed ~158h.
+
+
+## Witness cycle 2026-12-30 ~11:50Z — burst collapse confirmed (shallow era, scan-outage day 3)
+
+- Burst watch resolution forming: trailing-3h rate collapsed to 21.3/hour — HALF the prior cycle's 42.3, and below the 12h average (304/12h=25.3). The compounding wave is ending, not cresting. Watch item stays open one more cycle for confirmation; if sustained, the nonlinear-compounding hypothesis resolves as a bounded wave, not positive feedback — an important distinction for the scanner-envelope input.
+- Force-push CLEAN both branches; main forward 98e95331→4d8ab7ee verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~59.5h; authority question ~23.5h. Cert FINAL computed ~158.5h.
+
+
+## Witness cycle 2026-12-30 ~12:25Z — burst oscillation; authority question crosses 24h (shallow era, scan-outage day 3)
+
+- Burst watch refinement: 3h-rate rebounded to 28.3/hour (from 21.3) — neither monotonic compounding nor clean collapse. Verdict forming: OSCILLATORY wave texture, not positive feedback. The envelope-relevant input for the scanner question is therefore the sustained high baseline (300+/12h now normal), not runaway growth.
+- **Authority question crosses 24h unanswered** — a full day. Registered sharpened measurement: the CTO doctrine-production rate is visibly high (multiple artifacts daily) so the question is queue-positioned, not lost; but a full-day latency on a lane-blocking repair decision is itself a fleet-observability fact worth recording plainly. The anomaly-watcher lane has now been degraded for 2.5 days; the witness chain is the only continuous deep-adjacent coverage the estate has for this branch, and it is shallow.
+- Force-push CLEAN both branches; main forward 4d8ab7ee→8279c92e verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
+- Scanner escalation ~60h. Cert FINAL computed ~159h.
+
+
+## Witness cycle 2026-12-30 ~13:00Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main static 8279c92e. Zero true collisions. Burst 332/12h; 3h-rate 29.3/hour — oscillation band 21-49/hour established across six measurements; bounded-wave verdict firming.
+- Mission-2 finance surface zero diffs. Scanner escalation ~60.5h; authority question ~24.5h. Cert FINAL computed ~159.5h.
+
+
+## Witness cycle 2026-12-30 ~13:35Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main static 8279c92e. Zero true collisions. Burst 336/12h; 3h-rate 28.3/hour within established oscillation band.
+- Mission-2 finance surface zero diffs. Scanner escalation ~61h; authority question ~25h. Cert FINAL computed ~160h.
+
+
+## Witness cycle 2026-12-30 ~14:10Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main forward 8279c92e→29b520b1 verified legitimate. Zero true collisions. Burst 341/12h; 3h-rate 26/hour within oscillation band.
+- Mission-2 finance surface zero diffs. Scanner escalation ~61.5h; authority question ~25.5h. Cert FINAL computed ~160.5h.
+
+
+## Witness cycle 2026-12-30 ~14:45Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main forward 29b520b1→c5979d73 verified legitimate. Zero true collisions. Burst 343/12h; 3h-rate 21.3/hour low end of oscillation band.
+- Mission-2 finance surface zero diffs. Scanner escalation ~62h; authority question ~26h. Cert FINAL computed ~161h.
