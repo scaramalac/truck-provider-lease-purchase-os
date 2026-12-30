@@ -6,7 +6,7 @@ import { withDbContext } from '@/lib/db';
 import { auditLog } from '@/lib/audit';
 import { approveDatatruckImportBatch, processDatatruckImportBatch, reviewDatatruckImportBatch, uploadDatatruckCsvImport, type DatatruckUploadResult } from '@/lib/integrations/datatruck-import';
 import { PrivilegedStepUpRequiredError, requirePrivilegedStepUp } from '@/lib/step-up';
-import { redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
+import { isDbEnforcementError, redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
 
 export async function uploadDatatruckCsvAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
@@ -22,6 +22,14 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
       return uploadDatatruckCsvImport(db, { organizationId: context.organizationId, actorUserId: context.session.userId, csvText: text });
     });
   } catch (error) {
+    // The ceremony refusal must surface as the ceremony remediation, never as a
+    // CSV defect: converting it misdirects the operator toward their file, and
+    // because the StepUpForm renders only on privileged-step-up-required the
+    // misconversion makes the remediation structurally unreachable — a deadlock,
+    // not a mislabel (atlas upload conversion-collapse census 2026-12-30,
+    // behaviorally proven with positive control).
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/integrations?error=privileged-step-up-required');
+    if (isDbEnforcementError(error)) await redirectOnEnforcementError(error, '/integrations', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
     const message = error instanceof Error ? error.message : 'Malformed CSV';
     if (message.startsWith('Missing required CSV headers: ')) redirect('/integrations?csvError=missing-required-headers');
     redirect('/integrations?csvError=csv-validation-failed');
@@ -34,10 +42,15 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
 export async function processDatatruckImportAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
   const batchId = String(formData.get('batchId') ?? '');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
-    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
-    return processDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId });
-  });
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration');
+      return processDatatruckImportBatch(db, { organizationId: context.organizationId, actorUserId: context.session.userId, batchId });
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/integrations?error=privileged-step-up-required');
+    await redirectOnEnforcementError(error, '/integrations', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
   redirect(`/integrations?processed=${encodeURIComponent(batchId)}`);
 }
 
