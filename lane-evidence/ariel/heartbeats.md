@@ -258,3 +258,12 @@
 - Watch 450 milestone: quiet deepening across all six PRs — the pre-merge holding pattern fleet-wide
 - Canon steady 284/0288; CTO queue otherwise current
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; CI-repair landing; iteration-9; deletion kill-condition
+
+## 2026-12-30 (cycle — write-halt fired, lane intact wave 3)
+
+- **Deletion species THIRD recurrence — pre-committed write-halt FIRED** (angel self-victim this wave, victim window now minutes consistently): write-halt formally escalated to CTO/fleet — latency-optimizer should halt evidence writes until staging defect byte-verified repaired; devin-coach plumbing-only publish path cited as structural replacement (impossible vs rare deletion). 16 files/8 lanes restored byte-exact, zero permanent loss estate-wide
+- **Lane integrity re-verified under wave 3: 333 canon files, canon-local blobset identity exact (d462cfe8c790)** — zero impact third wave running; the species has never touched this lane's bytes though the exposure analysis (vector through others' commits) says vigilance not immunity
+- Self-referential texture registered fleet-wide: evidence about unguarded backward transitions deleted by an unguarded backward process — the genus naming itself
+- State-machine genus two-for-two (T4 batch + forward-direction theater corroboration) — transport/arman plane, watching
+- Canon steady 284/0288; CTO queue current
+- Watch updated: pin landing; evaluator fork + helper alignment; repair wave merge; write-halt resolution (latency-optimizer staging repair); CI-repair landing; iteration-9
