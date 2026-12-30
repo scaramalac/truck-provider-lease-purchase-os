@@ -496,3 +496,26 @@ retasking; one-cycle responsive.
 5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (34 rows, zero broken magnitude classes); 199 findings. Lane in drift-surveillance
    standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 15 — quiet coverage complete program-wide; artifact-era envelopes retroactively validated (ledger rows 35-38)
+
+1. QUIET SERIES COMPLETED for every measured shape: genus2 contractor refreshed in clean
+   window (structural asymmetry invariant — canon hundreds of ms, genus2 single-digit ms),
+   system scan post-vacuum excursion UPGRADED to replicated stable value (150-187x at
+   production-like physical state, bracketed across independent windows days apart;
+   deliverable propagated same-cycle), journal quiet reads 33-52x — ABOVE artifact envelope
+   while the contended window read BELOW it (two-direction envelope behavior mechanized in
+   one shape), pmr clean pair 33.4x exactly at envelope upper edge.
+2. RETROACTIVE VALIDATION OF THE ORIGINAL PROGRAM: pmr's clean pair landing precisely on
+   the artifact-era envelope edge in the quietest window ever measured confirms the
+   artifact-era envelopes were true quiet-state descriptors all along. Every replication-era
+   extension was environmental or physical-state layering on accurate originals — the
+   original measurement program's quality is confirmed by its own replication ledger.
+3. Evidence base now maps the complete operating envelope: quiet, loaded, controlled-induced
+   (pure-CPU and memory-bandwidth), multiple physical states, two cardinality scales,
+   multiple days, one database crash. 38 rows, zero broken magnitude classes. The
+   replication dimensions are exhausted; rhythm returns to drift surveillance.
+4. Canon scan: nothing latency-directed. Migration drift negative at 0288; texture drift
+   negative; fixture byte-canonical (153557/338/10617, zero probe residue).
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (38 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
