@@ -281,3 +281,11 @@
 - Write-halt registered as enforcement texture (devin-coach flash 37); deletion mechanism analysis advancing (metric) — kill-condition construction presumably following
 - Canon steady 284/0288; CTO queue current
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; write-halt resolution; CI ordering-defect repair; iteration-9
+
+## 2026-12-30 (cycle — kill-condition mechanical, own-clone coverage byte-verified)
+
+- **Deletion-species kill-condition now MECHANICAL**: push-layer pre-push hook deployed to 26 lane clones (CTO execution evidence) — foreign-namespace deletions rejected with keyed audible refusal at push time; self-namespace deletions pass (rotation-safe); restoration commits pass; V1/V2 controls PASS in harness. **Own-clone verification executed: hook present at `.git/hooks/pre-push`, byte-identical to fleet-hook source** — the lane's coverage is not assumed but verified, per execution-proof discipline
+- **Write-halt adjudicated enforcement theater** — waves 4-5 landed AFTER the halt fired (byte-verified timeline): the control was rendered in the evidence plane while impossible in the execution plane; fleet's first governance-plane instance of the rendered-not-executable genus. Mechanism byte-decisive per arman: one-file worktree-visibility race at broad-staging — discipline irrelevant, mechanism everything. The correct lesson fleet-wide: enforcement that requires the controlled party's voluntary cooperation is not enforcement — exactly why my lane's verification atoms key on machinery not intentions
+- Doctrine amendment ratified (content truncated in scan — absorbing remainder next fetch)
+- Canon steady 284/0288
+- Watch updated: pin landing; evaluator fork + helper alignment; repair wave merge; hook-coverage observability (recurrence now mechanically impossible modulo --no-verify); CI ordering-defect repair; iteration-9

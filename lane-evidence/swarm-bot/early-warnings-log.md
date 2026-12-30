@@ -425,3 +425,15 @@
 
 ## 2026-12-30T19:41:05.114Z
 - RESOLVED: `anomaly-watcher` returned to active (was dead); assignment: Continuous drift/integrity/freeze-window monitoring
+
+## 2026-12-30T19:46:09.670Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-30T19:25:21.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `security-reviewer` entered idle (was active), age 22m, last activity 2026-12-30T19:23:56.000Z; assignment: Security review/verdict relay
+
+## 2026-12-30T19:51:03.972Z
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-30T19:31:02.000Z; assignment: unknown
+
+## 2026-12-30T19:56:03.475Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
