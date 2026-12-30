@@ -115,6 +115,47 @@ describe('wave-2 keyed copy — directive-ordered tranches (a) dispute-lifecycle
   });
 });
 
+describe('dedicated-interface key×surface cells — step-up emissions never silent', () => {
+  // arman residual-1 atom: the DEDICATED_INTERFACE exclusion is correct only where the
+  // surface renders the interface. Every surface that is an emission target of
+  // privileged-step-up-required / step-up-invalid MUST render StepUpForm — otherwise the
+  // exclusion re-opens silence. Census pinned byte-exactly.
+  const stepUpSurfaces: Array<[string, string]> = [
+    ['app/(authenticated)/settlements/page.tsx', '/settlements'],
+    ['app/(authenticated)/escrow-reserves/page.tsx', '/escrow-reserves'],
+    ['app/(authenticated)/integrations/page.tsx', '/integrations'],
+    ['app/(authenticated)/administration/page.tsx', '/administration']
+  ];
+
+  for (const [file, surface] of stepUpSurfaces) {
+    it(`${surface} renders StepUpForm for privileged-step-up-required/step-up-invalid`, () => {
+      const txt = readFileSync(join(process.cwd(), file), 'utf-8');
+      expect(txt).toContain('StepUpForm');
+      expect(txt).toContain('privileged-step-up-required');
+      expect(txt).toContain('step-up-invalid');
+    });
+  }
+
+  it('emission census: no lib/actions step-up emission targets a surface lacking StepUpForm', () => {
+    const actionFiles = readdirSync(join(process.cwd(), 'lib/actions')).filter((f) => f.endsWith('.ts'));
+    const targets = new Set<string>();
+    for (const f of actionFiles) {
+      const txt = readFileSync(join(process.cwd(), 'lib/actions', f), 'utf-8');
+      for (const m of txt.matchAll(new RegExp("redirect\\(\\s*[`'](/[a-z0-9/-]*)[?]error=(privileged-step-up-required|step-up-invalid)", "g"))) {
+        targets.add(m[1]!);
+      }
+    }
+    const surfaceFiles: Record<string, string> = Object.fromEntries(stepUpSurfaces.map(([f, s2]) => [s2, f]));
+    for (const target of targets) {
+      const file = surfaceFiles[target];
+      expect(file, `emission target ${target} is in the step-up surface census`).toBeTruthy();
+      const txt = readFileSync(join(process.cwd(), file!), 'utf-8');
+      expect(txt.includes('StepUpForm'), `${target} renders StepUpForm`).toBe(true);
+    }
+    expect(targets.size).toBeGreaterThan(0);
+  });
+});
+
 describe('oracle-boundary opacity pins', () => {
   it('authorization-adjacent keys carry no keyed copy in the escrow map (fallback only)', () => {
     // invalid-ledger-user is a permission-edge probe surface: keyed copy would disclose
