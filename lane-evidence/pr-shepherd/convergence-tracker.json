@@ -789,10 +789,10 @@
     "note": "mergeability texture: #206 (quiet base) holds mergeable=True stable while all integration-based PRs flap null — base-velocity hypothesis confirmed by the registers own panel; no conflicts anywhere when computed"
   },
   "measurement": {
-    "measured_at": "2026-12-30T13:01:56Z",
-    "measured_by": "pr-shepherd watch cycle 436",
-    "git_ahead_count": 1503,
-    "git_behind_count": 54,
+    "measured_at": "2026-12-30T19:17:18Z",
+    "measured_by": "pr-shepherd watch cycle 452",
+    "git_ahead_count": 1964,
+    "git_behind_count": 68,
     "migration_sets_identical": false,
     "migration_divergence": {
       "shape": "additive-single-file",
@@ -804,149 +804,169 @@
       "modified_or_deleted_in_main": [],
       "shared_blobs_differing": 0,
       "shared_blobs_identical": 283,
-      "significance": "divergence 1473->1503 — crossed 1500, fourth round-number in three days (1000/1200/1400/1500); main tip unchanged; product divergence steady 0288"
+      "significance": "divergence 1934->1964 approaching 2000; behind 67->68; product divergence steady 0288"
     },
     "reconciliation_status": {
       "merges_observed": 3,
       "last_merge": "b4dc8fe at 2026-12-22 (third)",
-      "fourth_merge_significance": "critically overdue; 1500 crossed — divergence now ~5x the largest pre-reconciliation accumulation of the first era"
+      "fourth_merge_significance": "critically overdue"
     },
     "open_pr_register": {
-      "count": 6,
+      "count": 7,
       "prs": {
         "204": {
           "title": "test(ancillary): dual-layer verification atoms for the 0284 not_applicable evidence gate",
           "created": "2026-12-30T00:45Z",
-          "updated": "2026-12-30T09:28Z",
-          "age_minutes": 737,
-          "quiet_minutes": 213,
-          "age_state": "in-normal-range",
-          "mergeable": null,
-          "mergeable_state": "unknown",
-          "base": "integration",
-          "reviews": 0
-        },
-        "205": {
-          "title": "fix(refusal-narration): fallback floor + keyed copy — zero truly-silent validation refusals",
-          "created": "2026-12-30T01:02Z",
-          "updated": "2026-12-30T12:00Z",
-          "age_minutes": 719,
-          "quiet_minutes": 61,
+          "updated": "2026-12-30T13:52Z",
+          "age_minutes": 1112,
+          "quiet_minutes": 325,
           "age_state": "active",
           "mergeable": null,
           "mergeable_state": "unknown",
           "base": "integration",
-          "reviews": 0
+          "reviews": 0,
+          "note": "quiet 5h25m"
+        },
+        "205": {
+          "title": "fix(refusal-narration): fallback floor + keyed copy — zero truly-silent validation refusals",
+          "created": "2026-12-30T01:02Z",
+          "updated": "2026-12-30T13:19Z",
+          "age_minutes": 1095,
+          "quiet_minutes": 358,
+          "age_state": "active",
+          "mergeable": null,
+          "mergeable_state": "unknown",
+          "base": "integration",
+          "reviews": 0,
+          "note": "quiet 5h58m"
         },
         "206": {
           "title": "fix(floor-deferral-disputes): wire protected-party initiation across three suppression layers",
           "created": "2026-12-30T03:02Z",
           "updated": "2026-12-30T03:02Z",
-          "age_minutes": 599,
-          "quiet_minutes": 599,
+          "age_minutes": 975,
+          "quiet_minutes": 975,
           "age_state": "in-normal-range",
           "mergeable": true,
           "mergeable_state": "unstable",
           "base": "devin/refusal-narration-legibility",
           "stacked_on": "205",
           "reviews": 0,
-          "note": "quiet crossed 10h (9h59m at measurement) — second PR to cross the threshold; whether activity follows as it did for #205 is the register's live test of the leading-indicator pattern"
+          "note": "quiet 16h15m never-updated — 16h crossed"
         },
         "207": {
           "title": "fix(settlement-privileges): classify contractor read_only on settlement money plane — SR-DP-1 tranche",
           "created": "2026-12-30T04:05Z",
           "updated": "2026-12-30T04:05Z",
-          "age_minutes": 536,
-          "quiet_minutes": 536,
+          "age_minutes": 912,
+          "quiet_minutes": 912,
           "age_state": "in-normal-range",
           "mergeable": null,
           "mergeable_state": "unknown",
           "base": "integration",
-          "reviews": 0
+          "reviews": 0,
+          "note": "quiet 15h12m — 15h crossed"
         },
         "208": {
           "title": "feat(refusal-narration): wave-2 tranche (c) keyed copy — validation-channel final tranche",
           "created": "2026-12-30T06:23Z",
-          "updated": "2026-12-30T12:01Z",
-          "age_minutes": 398,
-          "quiet_minutes": 60,
+          "updated": "2026-12-30T13:20Z",
+          "age_minutes": 774,
+          "quiet_minutes": 357,
           "age_state": "active",
           "mergeable": true,
           "mergeable_state": "unstable",
           "base": "devin/refusal-narration-legibility",
           "stacked_on": "205",
-          "reviews": 0
+          "reviews": 0,
+          "note": "quiet 5h57m"
         },
         "209": {
           "title": "feat(settlements): negative-handling election effect chains — species-divergent",
           "created": "2026-12-30T08:15Z",
-          "updated": "2026-12-30T12:40Z",
-          "age_minutes": 286,
-          "quiet_minutes": 21,
+          "updated": "2026-12-30T16:02Z",
+          "age_minutes": 662,
+          "quiet_minutes": 195,
           "age_state": "active",
           "mergeable": true,
           "mergeable_state": "unstable",
           "base": "devin/refusal-narration-tranche-c",
           "stacked_on": "208",
-          "reviews": 0
+          "reviews": 0,
+          "note": "quiet 3h15m"
+        },
+        "210": {
+          "title": "test(auth): repair 0288 lockout-atom seed helper — CI baseline unblock",
+          "created": "2026-12-30T17:49Z",
+          "updated": "2026-12-30T17:49Z",
+          "age_minutes": 88,
+          "quiet_minutes": 88,
+          "age_state": "active",
+          "mergeable": null,
+          "mergeable_state": "unknown",
+          "base": "integration",
+          "reviews": 0,
+          "note": "canon-verified byte-exact + parameterized-execution-proven (viktor c672) but NO platform events since creation — the decisive experiment awaiting its first platform iteration"
         }
       },
-      "notes": "base-velocity texture 24th consistent observation. #206 quiet crossing 10h — second threshold crossing; the leading-indicator pattern (quiet-10h precedes activity resumption) now under live test. zero platform reviews; no merges."
+      "notes": "base-velocity texture 39th consistent observation. #206 crossed 16h quiet never-updated; #207 crossed 15h; the entire pre-210 register now 3+ hours quiet. PR210 canon-verified byte-exact already but zero platform iteration — the experiment is staged but not running. honest registration: canon verification continues outpacing platform execution across the board."
     },
     "orphan_verification": {
       "42": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T13:01:56Z",
+        "verified_at": "2026-12-30T19:17:18Z",
         "reopened": false
       },
       "44": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T13:01:56Z",
+        "verified_at": "2026-12-30T19:17:18Z",
         "reopened": false
       },
       "55": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T13:01:56Z",
+        "verified_at": "2026-12-30T19:17:18Z",
         "reopened": false
       },
       "72": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T13:01:56Z",
+        "verified_at": "2026-12-30T19:17:18Z",
         "reopened": false
       },
       "77": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T13:01:56Z",
+        "verified_at": "2026-12-30T19:17:18Z",
         "reopened": false
       },
       "105": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T13:01:56Z",
+        "verified_at": "2026-12-30T19:17:18Z",
         "reopened": false
       },
       "114": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T13:01:56Z",
+        "verified_at": "2026-12-30T19:17:18Z",
         "reopened": false
       },
       "132": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T13:01:56Z",
+        "verified_at": "2026-12-30T19:17:18Z",
         "reopened": false
       },
       "136": {
         "state": "CLOSED",
-        "verified_at": "2026-12-30T13:01:56Z",
+        "verified_at": "2026-12-30T19:17:18Z",
         "reopened": false
       }
     },
     "noe_adjudication_table": "not yet published — execution remains dormant/read-only",
     "canon_notes": [
-      "arman: pending-theater byte verification — unsatisfiable-enforced species + counterproof template",
-      "ariel: evidence integrity verified zero-impact; measurement-complete era registered with honest scoping",
-      "arsen heartbeat: actor-class immovability, polarity fork recurs",
-      "latency-optimizer: R11-L213 regime-dependent noise model refinement"
+      "viktor c672: PR210 repair byte-exact + parameterized-execution-proven — the decisive experiment canon-verified before platform execution",
+      "viktor c672: pg_temp shadowing live-verified — 46/47 definers temp-first, owner-power misdirection amplification",
+      "viktor c672: CTO fleet capacity directive — T6 census to software-factory, ceremony-vs-compression to transport",
+      "software-factory T6 transition-edge census — 111 directed edges classified across five entity families",
+      "angel deletion wave 4 — post-escalation recurrence, genus accelerating per arsen",
+      "atlas step-up evidence architecture census direct-to-main — append-only verification records, absence-vs-staleness oracle"
     ],
-    "instrumentation_notes": "authenticated verification stable; base-velocity texture 24th consistent observation"
+    "instrumentation_notes": "authenticated verification stable; base-velocity texture 39th consistent observation"
   }
 }
