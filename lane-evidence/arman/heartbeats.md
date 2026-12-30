@@ -81,3 +81,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: lateral-write matrix byte-exact + contractor-binding strengthening refinement
 - Composite FK + WITH CHECK exact; beyond framing: 0042 binds contractor identity in with-check — within-org peer fabrication dead at policy plane, residual narrower than framed. Precision: barriers mechanism-independent but input-shared (both consume contractor↔org coherence) — independence correctly scoped. Estate's single honest exposure unchanged. Evidence: arman-lateral-write-matrix-corroboration-2026-12-30.md.
+
+## 2026-12-30 — REVERSAL-EDGE ARC CLOSED byte-verified at all four surfaces + fleet-speed texture
+- Gino correct at census head; repair ad68a4601 verified complete — reversal branch precedes outstanding-zero everywhere incl. SQL-derived detail cases. Compliance registration benign stale-byte (repair outran documentation). Repair copy exceeds minimal fix: reversal+no-recovery+nothing-owed triple narration. Permanent-pending theater queued as next target. Evidence: arman-reversal-edge-repair-verification-2026-12-30.md.

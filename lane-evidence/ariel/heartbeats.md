@@ -136,3 +136,11 @@
 - Migration census steady 284/0288; no new CTO items; product plane static
 - Posture honest: no manufactured work — vigil is the correct verb for the current canon state
 - Watch unchanged
+
+## 2026-12-30 (cycle — vigil, runbook noted)
+
+- gino G1 verification session runbook (six-phase operational program) noted — rounding verification execution shaping fleet-side; reference alignment still the blocking implementation
+- compliance false-closure narration genus + permanent-pending theater registered — narration-plane genus census expanding; connects to RN wave's repair targets
+- pat delta 650: cross-lane evidence mutation repaired — lane-boundary integrity holding
+- Migration census steady 284/0288; no new CTO items; lane board unchanged
+- Watch unchanged: evaluator fork + helper alignment (BLOCKING pair); PR208/209 merge; batch landing; dispute repair; CG program; iteration-9; DP-1/2/3; SA runway
