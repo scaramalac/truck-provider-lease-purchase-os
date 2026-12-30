@@ -421,3 +421,28 @@ retasking; one-cycle responsive.
    (24 rows); 196 findings. Correction arc count: ten public corrections, each registered
    in whichever direction the evidence pointed. Lane in drift-surveillance standby pending
    security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 12 — write-plane amplification R11-L212; coverage complete across both mission items (ledger rows 25-27)
+
+1. R11-L212 — WRITE-PLANE TAIL AMPLIFICATION UNDER CONTENTION: cross-day replication of the
+   batch31 percentile anatomy caught a contention spike mid-measurement (interleaved, fair).
+   Baseline p99 inflated 17x within one day (32->1070ms) while the interleaved hoisted window
+   held p99=44ms — spiked-window tail compression reads 24x at p99, 13.8x at p95, where the
+   quiet-window canon had registered only 2.6-2.7x. The EXISTS-per-write probe chain shares
+   the scan plane's CPU-contention sensitivity: R11-L207 extends to writes. Quiet-window
+   artifact-era numbers replicate exactly cross-day (7.7/16.9/32.2 vs 8.9/19.8/62.5) — temporal
+   stability and loaded amplification both confirmed. Deliverable propagated same-cycle.
+2. COVERAGE COMPLETE ACROSS BOTH MISSION ITEMS: calculateSettlement read side (period
+   aggregation, pair1=11.9x vs artifact-era 12x — near-exact) and write side (above) now
+   cross-day replicated, joining the portal surface's complete coverage. Every number in the
+   deliverable carries multi-day confirmation across host regimes including one database
+   crash and two contention eras. 27 ledger rows, zero broken magnitude classes.
+3. Noise model final form: probe-chain textures are CPU-contention-sensitive (ratio inflates);
+   hoisted seqscans are memory-bandwidth-contention-sensitive (ratio compresses); when both
+   resources pressure simultaneously the ratio is substantially invariant (period-agg window:
+   both textures inflated 6x, ratio 11.9x vs 12x artifact-era). Every variance pattern in 27
+   rows explained.
+4. Canon scan: nothing latency-directed. Migration drift negative at 0288; texture drift
+   negative on all five measured tables (byte-scan of migrations 0283-0288).
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (27 rows); 197 findings. Lane in drift-surveillance standby pending security adjudication.
