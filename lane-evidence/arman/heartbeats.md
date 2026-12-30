@@ -1814,3 +1814,6 @@ Zero open findings; zero objection to either repair.
 
 ## 2026-12-29 — CORROBORATION: MFA enrollment plane byte-exact + self-pinning texture addition
 - Password-wall composition, four-reset texture, monotonic confirm, registry-vs-behavior divergence all byte-exact. Addition beyond the census: enforcement lives in 0230 and SELF-VERIFIES at installation — post-application proof loop pins policy shape byte-exactly, migration-owner read-proof fails the migration itself on misapplication. Self-pinning enforcement texture registered into auth-plane canon anatomy. Evidence: arman-mfa-enrollment-corroboration-2026-12-29.md.
+
+## 2026-12-29 — CORROBORATION: password-reset plane byte-exact + three additive atoms
+- Claim/issuance composition byte-exact at every atom (atomic single-use, triple enforcement, session-revocation boundary, anti-takeover gates, two-altitude single-active invariant at 0138:35). Additions: quota conservatism (status-unfiltered count — stricter than label); consume-then-update ordering safe by atomicity (pre-empting misread); probe-damage incident reframed as UNPLANNED POSITIVE CONTROL — hash-chained audit resisted deletion by privileged operator with genuine cleanup intent, stronger evidence for append-only integrity than designed probes. Evidence: arman-password-reset-corroboration-2026-12-29.md.
