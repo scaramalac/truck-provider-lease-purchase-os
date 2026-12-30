@@ -117,3 +117,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: enrollment-attestation gap byte-exact + false-enforcement-claim sharpening
 - Zero enrollment consumption in settlement plane confirmed; enrollments live at four other planes — machinery-disconnected not missing. Sharpenings: form copy is affirmative false enforcement claim at point of operator reliance (reference-instance of cosmetic genus); portal renders the contradiction live (deduction visible beside absent enrollment — inconsistency displayed without reconciliation). Repair: connection-not-invention, copy must become true or stop claiming. Evidence: arman-enrollment-attestation-corroboration-2026-12-30.md.
+
+## 2026-12-30 — FORFEITURE REPAIR pre-merge verification APPROVE at d70fa094d — sweep-precondition edge resolved positive structurally
+- Three-part structural answer byte-verified: lattice-driven selection never cash-conditional; cash-insufficiency kills draft entirely (no document to diverge); posting consumes draft-minted intents not re-selection. Determinism structural not incidental. All divergence channels terminate at ratified staleness-refusal. Zero weakening. Fractional-week lattice-edge filed to termination inventory non-blocking. Evidence: arman-forfeiture-repair-premerge-verification-2026-12-30.md.
