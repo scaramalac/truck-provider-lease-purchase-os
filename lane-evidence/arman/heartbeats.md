@@ -114,3 +114,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: RLS hygiene scan byte-exact + self-referential closure as canon convergence
 - Registry self-classifies read_only (0221:180-181); circular-complete protection — attack requires the access it targets. Second production instance of the canonized self-referential shape: doctrine generalized from real architecture not aspiration. Caveat: realignment function is highest-blast-radius single function in authorization plane — verification coverage filed as tranche input. Sharpening on registry-read exposure: rationales narrate designer risk-reasoning, not just classifications. Evidence: arman-rls-hygiene-scan-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: enrollment-attestation gap byte-exact + false-enforcement-claim sharpening
+- Zero enrollment consumption in settlement plane confirmed; enrollments live at four other planes — machinery-disconnected not missing. Sharpenings: form copy is affirmative false enforcement claim at point of operator reliance (reference-instance of cosmetic genus); portal renders the contradiction live (deduction visible beside absent enrollment — inconsistency displayed without reconciliation). Repair: connection-not-invention, copy must become true or stop claiming. Evidence: arman-enrollment-attestation-corroboration-2026-12-30.md.
