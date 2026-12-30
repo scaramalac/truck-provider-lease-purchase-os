@@ -713,3 +713,4 @@
 - 2026-12-30T07:25:53Z `c665b1c00` — CTO darkness-genus unification doctrine: legibility-of-refusal estate-wide, trace dimension binding, oracle-opacity bounded; cert 164h
 - 2026-12-30T07:43:42Z `489a492e3` — divergence 990 approaching 1000-commit threshold; PR208 APPROVE; G1 v0.1.2 refusal-trace conformance
 - 2026-12-30T07:58:59Z `959826315` — byte-freshness admissibility dimension: verification evidence resting on pre-repair bytes inadmissible; recovery-sweep doctrine input D1..D5
+- 2026-12-30T08:13:30Z `69641ff7a` — divergence 1032/39, 1000-commit threshold crossed; byte-freshness failure owned+repaired; escalation 57h
