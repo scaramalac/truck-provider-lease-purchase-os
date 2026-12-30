@@ -936,3 +936,9 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Mission-2 finance surface: zero diffs in trailing 24h — completely quiet.
 - Force-push CLEAN both branches; main forward 0f47f510→82aaaa62 verified legitimate. Zero true collisions.
 - Scanner escalation ~46h; authority question ~10h. Cert FINAL computed ~143h.
+
+
+## Witness cycle 2026-12-29 ~19:00Z — zero delta (shallow era, scan-outage day 2)
+
+- Force-push CLEAN both branches; main forward 82aaaa62→b52011b3 verified legitimate. Zero true collisions. Burst 208/12h sustained at spike level — infrastructure-churn texture confirmed stable.
+- Mission-2 finance surface zero diffs. Scanner escalation ~46.5h; authority question ~10.5h. Cert FINAL computed ~143.5h.

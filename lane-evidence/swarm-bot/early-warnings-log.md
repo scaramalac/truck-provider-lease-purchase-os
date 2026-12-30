@@ -180,3 +180,9 @@
 ## 2026-12-30T03:31:04.000Z
 - RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-30T03:36:13.891Z
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-30T03:13:41.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-30T03:46:08.501Z
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration

@@ -344,3 +344,27 @@ retasking; one-cycle responsive.
 5. Program state: 83 measurement artifacts + deliverable + synthesis + replication ledger;
    187 findings. Lane in drift-surveillance standby pending security adjudication;
    one-cycle responsive.
+
+## 2026-12-29 heartbeat addendum 9 — re-validation program COMPLETE + zero open items (ledger rows 13-14, artifact 84)
+
+1. IN-SESSION RE-VALIDATION PROGRAM COMPLETE: every shape in the canon re-confirmed under the
+   corrected server-side instrument. Final rows: system estate scan 171-181x (large UPWARD
+   excursion vs 40-60x — original citation conservative; mechanism R11-L202: post-vacuum
+   visibility map matured the hoisted Index Only Scan; scan envelopes are lower bounds);
+   pmr 29.5-33.2x via the byte-exact committed artifact-era harness. Historical note: the
+   committed harnesses were always in-session; the wall-clock contamination was introduced
+   only by improvised quick-replication scripts, never by the canon harnesses.
+2. NOISE MODEL COMPLETED: R11-L203 species-ratio anatomy (within-state agg/scan cost ratio
+   constant ~2.1; cross-state transitions drive the variance) — then CONFIRMED BY PREDICTION
+   in artifact 84 (R11-L204): same shape read 36-41x in a high-contention window and 57-74x
+   in a low-contention window same-day. Aggregation leverage is a host-state-conditioned
+   distribution — established by direct replication, not inference.
+3. ARTIFACT 84 — aggregation percentile anatomy correct-key: baseline p50 16.1s / p95 17.2s
+   (near-deterministic 16-second incident per invocation unrepaired) vs hoisted p50 244ms /
+   p95 266ms. Leverage p50 66.1x this window. Tails mild both textures — variance that matters
+   is across-window host state, not within-window tail risk. ARTIFACT 71's OPEN ITEM CLOSED.
+4. ZERO OPEN ITEMS (R11-L206): nothing registered remains unmeasured — measurement,
+   replication, mechanism, correctness, percentile anatomy, hygiene. Ledger at 14 rows,
+   zero broken magnitude classes, every excursion mechanism-registered.
+5. Program state: 84 measurement artifacts + deliverable + synthesis + replication ledger;
+   191 findings. Lane in drift-surveillance standby pending security adjudication.
