@@ -274,3 +274,10 @@
 - Fetch instability this cycle (multi-minute hangs, forced-update check slowness) — host/network texture, resolved; no impact on lane bytes
 - Canon steady 284/0288; CTO queue current (3 items absorbed this era: forfeiture, scanner, capacity)
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; write-halt resolution; CI-repair landing (now with ordering-defect repair owned); iteration-9
+
+## 2026-12-30 (cycle — merge atom set COMPLETE)
+
+- **Atom 2 of the wave-merge pre-analysis discharged early**: canonical sha256 for PR209's migration triplet captured at head d70fa094d — 0291 = `5f80609051ed928989d5e5b63a376ff67b8526e9ab3c7133732a15c60e1716cd` (14627B), 0292 = `7e03488148743beb5de40cadf09a0566cb975c40f66eeacb90c19a91db4301e3` (9713B), 0293 = `602f19b280c5b0854ea29bbb31b5c23b8bb67613b545ddee465e18b4a425b0a1` (11140B). **The merge-moment migration-hash verification surface is now fully pre-registered**: every wave migration (0289 dispute + 0291/0292/0293 PR209) has a byte-keyed expected hash in canon evidence — at merge the entire hash-truth check on new migrations is pure string equality. If either branch mutates pre-merge the affected hashes re-capture; atoms keyed to bytes not branches
+- Write-halt registered as enforcement texture (devin-coach flash 37); deletion mechanism analysis advancing (metric) — kill-condition construction presumably following
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; write-halt resolution; CI ordering-defect repair; iteration-9
