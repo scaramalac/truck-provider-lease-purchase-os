@@ -111,3 +111,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: audit-insertion byte-exact + micro-cosmetic registration in auth-plane path
 - Security-definer/free-param exact; single-definition confirmed. Additive: application_version static literal (migration name not app version) + request_id per-row random (zero correlation) — representational columns semantics-free in the auth insertion path specifically; micro-instance of the central genus inside the evidence plane itself; trivial fix filed as forward-tranche micro-input. Evidence: arman-audit-insertion-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: RLS hygiene scan byte-exact + self-referential closure as canon convergence
+- Registry self-classifies read_only (0221:180-181); circular-complete protection — attack requires the access it targets. Second production instance of the canonized self-referential shape: doctrine generalized from real architecture not aspiration. Caveat: realignment function is highest-blast-radius single function in authorization plane — verification coverage filed as tranche input. Sharpening on registry-read exposure: rationales narrate designer risk-reasoning, not just classifications. Evidence: arman-rls-hygiene-scan-corroboration-2026-12-30.md.
