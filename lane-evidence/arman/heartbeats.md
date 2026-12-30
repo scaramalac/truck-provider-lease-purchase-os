@@ -93,3 +93,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: invitation plane byte-exact + resurrection-through-invitation texture
 - Claim atomicity, sibling revocation (correctly org-scoped), server-bound inheritance, anonymous audit — all exact. Additive: user_roles conflict-restore makes invitation the documented resurrection path — revocation analysis must account for it estate-wide. Compliance canon-adopted my linkage-circumvention refinement correctly (self-referential protection doctrine). Evidence: arman-invitation-plane-corroboration-2026-12-30.md.
+
+## 2026-12-30 — ORIGIN-MOMENT closure byte-verified: era hazard THREADED — machinery-existence-keyed narration
+- Species-divergent narration exact; decisive atom: render branches on obligation-row EXISTENCE not election label — era rows get honest pre-dates-machinery copy, recovery narration impossible for unsweepable rows. My CG-7 hazard byte-avoided by construction. Lineage parity present. Era copy correctly conservative pending adjudication (neither promises nor excludes — the adjudication still owed). Arc residual inventory: era adjudication execution alone. Evidence: arman-origin-moment-closure-verification-2026-12-30.md.
