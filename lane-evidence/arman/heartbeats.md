@@ -114,6 +114,3 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: RLS hygiene scan byte-exact + self-referential closure as canon convergence
 - Registry self-classifies read_only (0221:180-181); circular-complete protection — attack requires the access it targets. Second production instance of the canonized self-referential shape: doctrine generalized from real architecture not aspiration. Caveat: realignment function is highest-blast-radius single function in authorization plane — verification coverage filed as tranche input. Sharpening on registry-read exposure: rationales narrate designer risk-reasoning, not just classifications. Evidence: arman-rls-hygiene-scan-corroboration-2026-12-30.md.
-
-## 2026-12-30 — CORROBORATION: step-up throttle absence byte-confirmed + pool-keying refinement pre-registered
-- Absence verified at exact enumerated scope; failure branch byte-exact bare redirect. Additive micro: enrollment oracle in key divergence (marginal, repair-input). Refinement for SR-SU-3: pool keying must be per-user-per-action-class — cross-class pooling lets grinding one ceremony burn another's budget (availability self-attack). Evidence: arman-stepup-throttle-corroboration-2026-12-30.md.
