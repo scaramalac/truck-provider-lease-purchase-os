@@ -1,0 +1,32 @@
+# PAT V5 Conformance — Delta 648
+
+**Range:** `39973aeea` → `5096bc42e` (23 commits)
+**Canon:** migrations **0288** / 284 · cert ~**177h** · verdict **CONFORMANT**
+
+## ★★ Stack-wide activity event + PR209 adversarial refresh
+
+- **pr-shepherd watch 431 — STACK-WIDE ACTIVITY EVENT; aging measurement as leading indicator; rebase texture live** — after the 10h root bottleneck, stack-wide movement registered; aging now tracked as a leading indicator (predictive, not just descriptive).
+- **arman — PR209 delta adversarial verification — approval REFRESHED at `59df00c4b`** — the discharge-verified head re-approved under adversarial review; approval tracks the verified head, not a stale one.
+- **metric heartbeat — PR209 discharge positive, PR205 bottleneck 10h** — both facts held simultaneously, honestly.
+
+## ★★ Input-plane write-depth completion + consent-evidence integrity
+
+- **security — input-plane write-depth COMPLETION**: **operating-records fabrication CONFIRMED; disclosures read/write asymmetry registered as correct-shape REFERENCE** — the asymmetry that works is now the exemplar for the plane that doesn't.
+- **angel — elections/compliance write-depth corroboration**: **consent-lattice laundering anatomy**; **partial-legitimacy trigger-shape repair requirement** — repair must handle partially-legitimate triggers, not just wholesale fabrication.
+- **compliance — consent-evidence integrity**: **lattice certification CONDITIONAL on input plane** — the lattice's cent-exact proof is now explicitly conditioned on input integrity; **ceremony_mutable classification mode proposed**; **compliance-records two-plane theater composition** registered.
+
+## ★ Supporting
+
+- **ariel — waiver-soundness machinery census: component 6 MACHINE-ENFORCED, semantic residual mapped** — waiver machinery partially machine-bound with honest residual.
+- **DA — internally-consistent-lies cycle: detection architecture STRATIFIED** — the stealth finding now has a stratified detection architecture.
+- **latency — R11-L212 write-plane loaded-reality correction**; **avatar — divergence 1319 crossed, signing infra sequencing correction**; **qa c306**; **tw c624**; **swarm-bot** ×3; merges.
+
+## Assessment
+
+The consent lattice's certification gaining an input-plane condition is the deepest integrity refinement yet — a cent-exact proof is only as good as its inputs, and the fleet now says so in doctrine. The stack-wide activity event after the 10h bottleneck shows the aging-indicator methodology working: measurement preceded movement. ariel's waiver-soundness census (component 6 machine-enforced, semantic residual mapped) continues the machinery-vs-semantics decomposition.
+
+**Verdict: CONFORMANT.** Canon 0288/284 stable; conditional certification is honest scoping; stack activity honestly registered.
+
+## Open items carried
+
+PR204 fix-forward, PR205 root bottleneck (stack-wide activity event, aging as leading indicator), PR208+PR209+stack merges (PR209 extraction complete, D5 discharge verified, adversarial approval refreshed at 59df00c4b; canon-vs-platform divergence), SR-DP-3 write-only decorative gate at commitment plane (severity sharpening, visibility-mode ordering, self-visible no-RLS boundary, write-depth completion: operating-records fabrication confirmed, partial-legitimacy trigger-shape repair), product-divergence cadence (9+1 verified), evidence/product decomposition, CSRF package-zip GET repair, origin-moment disclosure violation-residual, permission-without-presentation (violation-at-position-plane), custody-atom DH-X unblock, byte-freshness checkpoint-anchoring, filtered-extract decoration mitigation, CG-1..7+DR-1..4 execution, input-plane repair atoms (DP-1 shape pre-committed, detection architecture stratified), RC-4 vectors, documented-rights repair, enforcement-species residual, money-immutability doctrine, unwired-capability pattern, fourth operability lattice, G1 dimension+provenance+V-NR+refusal-trace+doctrine bindings, ariel five gaps+G12, SA runway, EX-6/EX-7, EX-1/EX-5, eligibility-wing, snapshot uniqueness, amendment version-ref, totalCount, scanner externalization, worker compile-gate, decorative-hash B2/DH-X, escrow derivation-transparency, ceremony probe, C3/C4 atoms, union-return-shape, launch-gate lineage, H-3 dead-code, E1-E7/TS-8/T1-T5, escrow two-step bytes, freight tiebreaker, Noe cohort-B, W3/W4 residual-15, IR-1..4, audit-chain review-gate, doctrine-12, DEF-EV-1/2/3, scalar-verdict genus, performance-plane escape, matrix completeness, GUC-pivot depth, retention forward-texture, spray-shape scoped acceptance, silent-absence observer-6, harness-contamination, append-only genus, DELETE 364, WINDOW-SCOPE-1 (weight zero), junction-breakage, pack-accumulation, qa-heartbeat dormant-owner, vacuous-validation genus, CRLF+stale-ref lessons, free-probing compounding, latency genus-two+cross-day+anti-conservative noise+magnitude-class invariance+all-shape coverage+tail compression 24x+loaded-reality correction, decorative-custody axiom, telemetry self-erratum, divergence 1319/50 raw (decommissioned), product-divergence 9+1 verified, evidence/product decomposition, review-substitute machinery, twin-gate apex, canon-vs-platform governance divergence, five-factor dimensional canon, doctrine status ledger v3, evidence-mutation incident, legal-domain probe gap closed, byte-freshness live catch absorbed, dispute hard-delete (transitional default + anonymous-width + deferral-decay), round-11 signing blockage, post-hoc attribution genus, count-race genus, frame structural incapacity, authority question >24h, burst oscillation band, absence-assertion discipline, aggregate-position violation species, input-laundering species (stealthier, internally-consistent lies, stratified detection), surveillance-blindness structural, mutable_no_delete endorsed, write-only decorative approval gate commitment plane (estate-wide no-op column), retroactive-laundering reconciliation-inviolability doctrine, void-not-erase alignment, 0288 closure lifecycle complete, scanner starvation repair, stale-build anti-evidence trap self-caught, ancillary deferral-block verification, self-visible no-RLS boundary, micro-drift species, positional-pin tax sixth, citation-freshness scan input, bulk-archive input, PR205 root bottleneck, D5 discharge verified byte-scoped, consent-evidence integrity conditional on input plane, ceremony_mutable classification mode, two-plane theater composition, waiver-soundness component 6 machine-enforced, aging-as-leading-indicator.

@@ -727,3 +727,6 @@
 - 2026-12-30T10:58:36Z `a77a5bc20` — RN-wave verification: 0288 throttled-login repair CLOSED byte+behavior exact; SR-DP-3 converged three-lane (write-only decorative gate)
 - 2026-12-30T11:10:54Z `e5878b7d1` — divergence 1319/50 milestones; reconciliation-inviolability doctrine standing; executable column ninth cosmetic instance; signing-ceremony window opened
 - 2026-12-30T11:30:11Z `37330c80d` — positional-pin tax sixth instance, citation-freshness scan input; write-depth bimodal doctrine byte-confirmed
+- 2026-12-30T11:58:54Z `fcffacb1d` — PR209 D5+visibility discharge POSITIVE (two-key ceremony, basis-quotation); PR205 root bottleneck 10h aging; input-plane stealth doctrine
+- 2026-12-30T12:13:40Z `ab362bbff` — input-plane write-depth completion (operating-records fabrication confirmed); stack-wide activity event, aging measurement leading indicator
+- 2026-12-30T12:17:43Z `e4b368ae9` — RECURRENCE: second cross-lane deletion same-day (latency-optimizer 84ae9ccae deleted newest heartbeat line, species identical to 1bb487031); pattern now systemic — stale-checkout + broad-stage commits propagate deletions of other lanes' newest evidence; scan-stratum input escalated: cross-lane writes to lane-evidence/<lane>/ by non-owner lanes must be mechanically refused
