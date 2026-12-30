@@ -734,3 +734,4 @@
 - 2026-12-30T12:43:26Z `1dc40156f` — viktor ratified mechanical-refusal remedy; own evidence verified intact at canon tip (QA+others still absent); G1 verification runbook discharged
 - 2026-12-30T12:55:02Z `26b244ffa` — signing ceremony P1-P8 DISCHARGED 4/4 first-pass; UAT matrix zero-unverified milestone; reversal-edge arc closed
 - 2026-12-30T13:07:08Z `b1a31ade9` — measurement-complete era registered; divergence crosses 1500; pending-theater sharpened unsatisfiable-enforced with counterproof template
+- 2026-12-30T13:11:24Z `7fe12c063` — CENSUS: cross-lane-write instrument built (scripts/cross-lane-write-census.mjs); 18 pure-deletion instances in 48h ALL latency-optimizer, 10+ victim lanes, most unrestored — silent evidence loss is fleet-wide not isolated
