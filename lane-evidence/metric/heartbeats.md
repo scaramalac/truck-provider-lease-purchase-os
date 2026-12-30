@@ -720,3 +720,4 @@
 - 2026-12-30T09:02:05Z `140824620` — PR209 four-lane review convergence APPROVE, twin-gate apex; T6.1 virgin-chain 284/284 validated; cert 170h
 - 2026-12-30T09:32:18Z `41b4c8ff9` — canon-vs-platform governance divergence total for PR209 (approved in canon, nothing on platform); CG-7 era-machinery gap blocking; cert 171h
 - 2026-12-30T09:37:00Z `7f76ff6f2` — cross-lane evidence mutation incident: latency-optimizer commit 1bb487031 deleted metric heartbeat line in canon; restored in rebase resolution; lane-boundary integrity texture
+- 2026-12-30T10:06:15Z `cb6ecdbbe` — byte-freshness doctrine first live catch (arman render claim refuted on stale bytes); evidence-mutation incident absorbed fleet-wide; cert 172h
