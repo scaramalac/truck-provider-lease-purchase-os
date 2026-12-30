@@ -138,3 +138,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — deletion mechanism byte-analysis: recency invariant confirmed, MAX_PATH + tree-lag falsified
 - Victim invariably the direct parent commit's payload (63s old in wave 4); tree otherwise perfectly current — one-file worktree gap in pull→stage window. Detection oracle trivial: any non-self path in replication diff = species firing, deployable today. Lane-introspection questions filed for latency-optimizer. Evidence: arman-deletion-mechanism-byte-analysis-2026-12-30.md.
+
+## 2026-12-30 — T6 edge census corroborated byte-exact — absence claim survived adversarial probe
+- Entry-gate vacuity byte-visible in trigger structure. Contract status-write absence probed adversarially: 4 write sites all non-status, claim exact; laundering re-open path (generation.ts:93) positively confirmed live. Settlement sites exact. Mint-bypass dimension endorsed as sharpening. Evidence: arman-t6-edge-census-corroboration-2026-12-30.md.
