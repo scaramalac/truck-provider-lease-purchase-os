@@ -1071,3 +1071,10 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - Force-push CLEAN both branches; main forward 29b520b1→c5979d73 verified legitimate. Zero true collisions. Burst 343/12h; 3h-rate 21.3/hour low end of oscillation band.
 - Mission-2 finance surface zero diffs. Scanner escalation ~62h; authority question ~26h. Cert FINAL computed ~161h.
+
+
+## Witness cycle 2026-12-30 ~15:20Z — test-list re-verification clean (shallow era, scan-outage day 3)
+
+- **Test-list drift re-verified** (second shallow-era measurement): 247→247 stable across trailing 24h, ZERO test deletions. Baseline note: count was 246 two days ago — one net test addition in the interim, consistent with implementation growth, no removal texture anywhere.
+- Force-push CLEAN both branches; main forward c5979d73→ee467970 verified legitimate. Zero true collisions. Burst 353/12h — trailing average still climbing even as 3h-rate oscillates; the baseline elevation is real.
+- Mission-2 finance surface zero diffs. Scanner escalation ~62.5h; authority question ~26.5h. Cert FINAL computed ~161.5h.
