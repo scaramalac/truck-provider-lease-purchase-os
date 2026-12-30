@@ -1139,3 +1139,11 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Force-push CLEAN both branches; main forward 63fb015d→0abb643e verified legitimate. Zero true collisions. Burst 334/12h. Mission-2 finance surface zero diffs.
 - New CTO canon: forfeiture-deadlock adjudication (queued reading next cycle).
 - Scanner escalation ~67h; authority question ~31h. Cert FINAL computed ~166h.
+
+## 2026-12-30 ~12:45 PT — scanner lifecycle repair IMPLEMENTED + verification scan in flight
+
+**Repair canon at `659b05199`** (PUBLISHED-EXACT): register schema v3 per CTO adjudication `scanner-register-lifecycle-adjudication-2026-12-30.md` — current-state instrument + content-addressed forensic archive. Implementation disclosure: `scanner-lifecycle-repair-implementation-2026-12-30.md`. Key implementation measurement: pure-N archival non-convergent at burst volume (first attempt threw 866,035 bytes, findings:767,680 — ~770 correct-fires born per scan with count=1); execution-verified-at-detection immediate archival (arm b) implemented per ratification's resolution-confirmation branch. Scanner self-anchor hazard discovered and registered: scanner `git reset --hard`s itself at scan start — repairs must be canon before verification scans or the scanner erases its own repair.
+
+First verification scan was killed by host shell-reaping mid-binding-rc (~4h silent death, no error — infrastructure, not defect). Relaunched detached (nohup pid 201026) 12:36 PT; in flight.
+
+Shallow cycle: force-push CLEAN (descendant-ok), z-aware collisions ZERO (0158/0181/0204 all legitimate z-pairs), finance surface quiet, merges 190/12h (post-wave decline continues). Canon absorbed: write-halt-enforcement-theater adjudication (rendered-not-executable genus enters governance plane; enforcement-must-exist-before-it-narrates doctrine), push-layer pre-push hook deployed 26 clones, fleet-capacity-directive. This lane never uses broad-staging adds — file-deletion genus not applicable by construction (lane paths committed explicitly).
