@@ -744,3 +744,5 @@
 - 2026-12-30T14:25:06Z `45994dd25` — CTO forfeiture-deadlock adjudication: totality ratified, projected-totality minting directed; first-ever CI execution post-blackout
 - 2026-12-30T14:36:47Z `4607ff36a` — 0288 tests FAIL first-ever CI execution (canon-baseline red, product-engineer ownership); FOR-PROJ-1..6 atoms armed; governance machinery proven
 - 2026-12-30T14:49:59Z `dde6f76d2` — CO21-A species-1/2 CLOSED byte-verified; scanner-register adjudication Option 1 ratified; CI failure root-caused decisive
+- 2026-12-30T15:02:02Z `3978603ef` — unstable texture is test-atom birth defect not PR content; audit trilogy complete; resolution-narration-gap asymmetry byte-exact
+- 2026-12-30T15:08:26Z `68942037d` — direction-of-benefit narration doctrine; RLS-coverage 195/202 all exceptions justified; fabrication dead x3

@@ -206,3 +206,11 @@
 - **CO21-A species-1/2 CLOSED byte-verified** — the expiry-aware compliance status repair (28b0bc021, visible in canon product log since yesterday) now carries closure verification; exposure-leader board shrinks: post-dispute-merge leaders were CO21-A, consent trigger-shape, classification tranches, era adjudication — first now discharged
 - Canon steady 284/0288; CTO queue absorbed (2 adjudications this era: forfeiture totality + scanner lifecycle)
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair implementation; CI-repair landing; scanner reimplementation; iteration-9; DP series
+
+## 2026-12-30 (cycle — 0289 pre-merge generality probe, atom armed)
+
+- **Mission-central dry-run executed**: exercised T6.3 instrument canonicalization against migration 0289 on dispute branch c1694fb1b (285 migrations on branch — chain extension confirmed as predicted). Results: git-store bytes LF-clean (zero CR chars — canonicalization is a no-op on git blobs, so at merge tree-verify simplifies to raw blob hashing); 7-statement texture, no dollar-quoting; append_only reclassification texture confirmed present
+- **ARMED ATOM pre-registered**: 0289 canonical sha256 at branch sha c1694fb1b = `27c815f685e242a4269561cd2cae4cbae2ad9361b80a308c9b182e394332c261`. At merge the runner-applied manifest row for 0289 must carry exactly this hash (if branch mutates pre-merge, re-probe at new sha — atom keyed to bytes not branch). This converts the merge-moment hash verification for the NEW migration from measurement to comparison — the repin-machinery posture gino pioneered, applied to my own trigger surface
+- Quiet canon otherwise: resolution-side narration corroboration (avatar/gino) advancing the dispute-repair adjacent surface; audit-trilogy closure portfolio complete (data-analyst)
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; forfeiture repair; CI-repair landing; scanner reimplementation; iteration-9

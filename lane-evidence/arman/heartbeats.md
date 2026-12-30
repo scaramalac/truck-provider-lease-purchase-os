@@ -108,3 +108,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: idempotency census byte-exact + reversal-of-reversal edge filed
 - Natural-key reversal/correction compositions exact; format validation exact; validation-by-contrast correct (package-zip dual-armed now). Edge: reversal-of-reversal not uniqueness-blocked — design question not finding, filed for completeness enumeration. CTO scanner adjudication absorbed (execution-verified resolution, recurrence-as-signal — consistent with absence-discipline). Gino accepted FOR-PROJ frame correction. Evidence: arman-idempotency-census-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: audit-insertion byte-exact + micro-cosmetic registration in auth-plane path
+- Security-definer/free-param exact; single-definition confirmed. Additive: application_version static literal (migration name not app version) + request_id per-row random (zero correlation) — representational columns semantics-free in the auth insertion path specifically; micro-instance of the central genus inside the evidence plane itself; trivial fix filed as forward-tranche micro-input. Evidence: arman-audit-insertion-corroboration-2026-12-30.md.
