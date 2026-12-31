@@ -826,16 +826,20 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, settlementId]
     );
     if (Number(consumedOrigin.rows[0]?.consumed ?? 0) > 0) throw new Error('settlement reversal blocked: the negative-balance obligation originated by this settlement has recovery application on later posted settlements; reverse those settlements in dependency order first');
-    // Write-off terminality guard: a documented write-off credits the species account as
-    // the closure journal. Reversing the origin after write-off would reverse the origin
-    // species-account debit as well, stranding the account negative — ledger-incoherent
-    // by construction. The write-off is the terminal documented act; there is no lawful
-    // reversal ordering through it.
+    // Write-off terminality guard: a completed documented write-off credits the species
+    // account as the closure journal. Reversing the origin after write-off would reverse
+    // the origin species-account debit as well, stranding the account negative —
+    // ledger-incoherent by construction. The write-off is the terminal documented act;
+    // there is no lawful reversal ordering through it. Only completed write-offs are
+    // terminal: prepared write-offs carry no journal and cancelled write-offs are the
+    // operator's documented reversal of intent — neither may block correction of the
+    // underlying settlement, or a reversible operator act would become irreversible
+    // enforcement residue.
     const writtenOffOrigin = await db.query<{ id: string }>(
       `select w.id
          from settlement_negative_balance_write_offs w
          join settlement_negative_balances b on b.organization_id=w.organization_id and b.id=w.negative_balance_id
-        where w.organization_id=$1 and b.origin_settlement_statement_id=$2`,
+        where w.organization_id=$1 and b.origin_settlement_statement_id=$2 and w.status='completed'`,
       [context.organizationId, settlementId]
     );
     if (writtenOffOrigin.rows[0]) throw new Error('settlement reversal blocked: the negative-balance obligation originated by this settlement has been closed by documented write-off; the write-off is terminal and reversal through it is not coherent');
