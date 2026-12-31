@@ -48,6 +48,9 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
   }, { outstandingPrincipal: 0, principalPaid: 0, active: 0, completed: 0 });
   const refusalCopy: Record<string, string> = {
     'payment-allocation': 'Payment rejected: principal + financing/interest + fees must exactly equal the payment amount.',
+    'duplicate-purchase-schedule': 'Schedule rejected: a purchase schedule already exists for that contract.',
+    'invalid-schedule-reference': 'Schedule rejected: the schedule references a record that does not exist — refresh and retry.',
+    'nonzero-finance-charge-legacy-only': 'Schedule rejected: a nonzero financing charge is permitted only on legacy financing schedules.',
     'inconsistent-schedule': 'Schedule rejected: weekly payment × term must exactly equal financed principal plus financing charges.',
     'payment-idempotency-conflict': 'Payment rejected: this one-time request key was already used with different payment details.',
     'payment-conflict': 'Payment rejected: the payment conflicts with an existing source reference or one-time request. No duplicate accounting effect was created.',
