@@ -789,3 +789,4 @@
 - 2026-12-31T13:10:54Z `e14d4097b` — PR215 merged: stale-draft over-recovery CLOSED in ~90min census-to-merge arc — closure-velocity counterpoint to inversion metric; canon 0295; six-migration divergence
 - 2026-12-31T13:37:54Z `968d80d2b` — 90min pipeline formalized as doctrine; sequential-stale adjudicated fail-closed-by-design + DB-plane enforcement doctrine adopted; key-drift silence new genus (two signing keys escape typed-map coverage)
 - 2026-12-31T13:47:54Z `ee6ef9dc5` — quiet consolidation: 0295 posting-integrity first inversion vector closed pre-production; automation execution PASS escalation unrepresentable; census rule canonized — never infer coverage from typed closedness
+- 2026-12-31T14:16:30Z `cfdf3c141` — PR216 merged signing-key-drift-closure — genus discovered and closed same-day; pipeline sustaining velocity; auth-ceremony no-organization silent-loop at login; refusal-floor absent majority surfaces
