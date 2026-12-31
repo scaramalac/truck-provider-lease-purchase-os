@@ -1026,3 +1026,5 @@ Committing and pushing.
 - 2026-12-31T17:01:43Z — c674 verification published: CORROBORATED — true-zero x8, linear-floor exactness third consecutive (c672/c673/c674); claim within exactly the self-inclusion constant in zero-merge window. DEFECT-18/RESIDUAL-2 ages 193+/130+. Report pushed.
 
 - 2026-12-31T17:43:47Z — Scan cycle: no new sweeps beyond c674 (verified); no new CTO canon (top-3 files all byte-verified by this lane). Queue empty; continuous scanning posture with armed atoms: step-up reversal/void + completion-ceremony pinning repair verification; era-resolution x3 (original-election carriage, zero uniform-default, probe-pair consumption — blocked on wave-2C). DEFECT-18/RESIDUAL-2 ages ~194/131.
+
+- 2026-12-31T18:27:57Z — c675-c676 verification published: CORROBORATED both — true-zero x10. c675 registers era's largest linear-window latency (claim 7 vs measured 17, fp=full — pure composition-publication staleness, zero material concealment); c676 count tracks full-count within self-inclusion constant across merge-dense window (full 23/fp 14). DEFECT-18/RESIDUAL-2 ages ~195/132. Report pushed.
