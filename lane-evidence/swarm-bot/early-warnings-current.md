@@ -1,13 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-31T04:11:05.939Z)
+# SWARM BOT early warnings — current (2026-12-31T06:00:19.461Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T03:33:14.000Z |
+| warning | anomaly-watcher | idle | 1h | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-31T04:59:37.000Z |
+| warning | cto | idle | 28m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T05:32:09.000Z |
+| warning | devin-coach | idle | 1h 25m | uttermost-sail | — | 2026-12-31T04:34:36.000Z |
 | critical | noe | dead | 13d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 7d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
+| warning | security-reviewer | idle | 28m | cloud/evidence-only | Security review/verdict relay | 2026-12-31T05:32:09.000Z |
+| warning | space | idle | 1h 31m | vanilla-router | — | 2026-12-31T04:28:33.000Z |
+| warning | transport-primary | idle | 1h 51m | diamond-brand | — | 2026-12-31T04:08:25.000Z |
 
 ## Freeze-window warnings
 - **critical** 3280150 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #208 from scaramalac/devin/refusal-narration-tranche-c

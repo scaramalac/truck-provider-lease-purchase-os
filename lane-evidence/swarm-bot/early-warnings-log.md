@@ -604,3 +604,10 @@
 
 ## 2026-12-31T04:11:05.939Z
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+
+## 2026-12-31T06:00:19.461Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 1h, last activity 2026-12-31T04:59:37.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `devin-coach` entered idle (was active), age 1h 25m, last activity 2026-12-31T04:34:36.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 28m, last activity 2026-12-31T05:32:09.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 1h 31m, last activity 2026-12-31T04:28:33.000Z; assignment: unknown
+- WARNING: `transport-primary` entered idle (was active), age 1h 51m, last activity 2026-12-31T04:08:25.000Z; assignment: unknown
