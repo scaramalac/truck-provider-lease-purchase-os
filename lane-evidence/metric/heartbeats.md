@@ -796,3 +796,4 @@
 - 2026-12-31T16:16:43Z `48eccd05f` — step-up inversion map complete: title-transfer sole-path UNPINNED + both ceremonies unpinned byte-exact — highest-value planes lack step-up despite adjudication; residue post-rebase validate pending
 - 2026-12-31T17:00:02Z `44322ad94` — write-off mutability probe: amount/basis UPDATE 42 post-completion, policy-registry contradiction; write-depth era census 76 tables protected but 0291/0292 bare both planes
 - 2026-12-31T22:42:21Z `adab8d95d` — PASS wave: audit-evidence integrity 5 layers, actor-identity derivation, supply-chain lockfile+CI-gated; write-off 12/12 atoms with terminality-guard OVERREACH registered; year-end lull
+- 2026-12-31T22:55:52Z `032458396` — negative-balance privilege asymmetry: parent grant-protected write-off bare, single-exposure tranche atom final; platform API outage ref-direct inference texture; true-zero x12
