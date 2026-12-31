@@ -571,3 +571,35 @@ retasking; one-cycle responsive.
    drift negative at 0288; texture drift negative; fixture byte-canonical.
 6. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (46 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-31-UTC heartbeat addendum 18 — maximum-load era: compression arm on genus-two, aggregation era-record 19 minutes (ledger rows 47-48)
+
+1. COMPRESSION ARM ON THE ADJUDICATION-CRITICAL SHAPE (row 47): genus-two statements scan
+   in heavy dual-pressure — pairs 15.0x/2.7x/8.4x vs quiet envelope 17.6-30.2x. pair2 2.7x
+   is the LOWEST genus-two ratio ever recorded: canon inflated 10-30x AND genus2 inflated
+   14-43x simultaneously (both resources saturated), compressing leverage exactly as
+   R11-L214 predicts — but never reversing it. The compression arm now confirmed on every
+   major shape family: even in the worst induced or observed states, repaired never loses
+   to unrepaired. Magnitude-class invariance is the durable claim and it has never broken.
+2. AGGREGATION ERA-RECORD — THE EXTREMEST MEASUREMENT IN LANE HISTORY (row 48): contractor
+   freight aggregation under maximum production-like load — canon-r1 = 19.06 MINUTES per
+   invocation (1,143,635ms — 6.6x the prior 173s era record; slowest single query ever
+   measured). hoisted-r1 = 80s (slowest hoisted ever — maximum dual-pressure at peak).
+   Load eased through the sequence (canon 1144s->64s, hoisted 80s->0.72s); pairs split
+   peak/easing: 14.3x at peak, 88.9x in the easing window where canon still cost 64s vs
+   hoisted 0.72s. Cross-window confound registered, and it sharpens rather than blurs the
+   operational datum: the unrepaired aggregation can cost nearly twenty minutes per
+   invocation — a service outage wearing a query's clothes — while the repaired texture
+   never exceeded 80s in ANY regime and returns under 1.5s in merely-heavy load.
+   Aggregation envelope extended 14-177x compression-inclusive; deliverable propagated
+   same-cycle.
+3. Host-state note: era contention severe enough that git operations themselves ran
+   multi-minute (fetch+reset ~25min; tasklist stalls) — tooling-plane corroboration of
+   the load-era measurements. Fixture integrity verified after every experiment;
+   all restores byte-exact canonical.
+4. Canon scan: nothing latency-directed — integration migration tip steady at 0288
+   (ariel's 0294 capture is PR209's in-flight compliance wave, not integration drift).
+   Compliance lane composing repair-wave architecture (five minimal waves) — adjudication
+   pipeline advancing; RLS two-genus package position unchanged in queue.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (48 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
