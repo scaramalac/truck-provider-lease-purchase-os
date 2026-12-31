@@ -154,7 +154,13 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'overlapping-settlement-period': 'Settlement rejected: a statement already exists overlapping that period for the contractor.',
     'invalid-settlement-period': 'Settlement rejected: the period end precedes the period start.',
     'not-reversible': 'Only posted settlements with a ledger entry can be reversed.',
-    'not-voidable': 'Only unposted settlements in draft, pending review, or approved status can be voided.'
+    'not-voidable': 'Only unposted settlements in draft, pending review, or approved status can be voided.',
+    'invalid-settlement-input': 'Settlement input rejected: the contractor or contract reference was malformed.',
+    'invalid-freight-input': 'Freight input rejected: the contractor or contract reference was malformed.',
+    'invalid-correction-input': 'Correction input rejected: the charge event or settlement reference was malformed.',
+    'correction-cycle-invalid': 'Correction rejected: the cycle number must be a positive whole number.',
+    'reconciliation-not-triagable': 'The reconciliation item is not in a triagable state, or the reference was malformed.',
+    'purchase-payment-allocation-conflict': 'Payment allocation rejected: the purchase installment has already been consumed by another allocation — refresh and retry.',
   };
   const settlementTableRows = data.settlements.rows.map((row) => ({
     id: row.id,
