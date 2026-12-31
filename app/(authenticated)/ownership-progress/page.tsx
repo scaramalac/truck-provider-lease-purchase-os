@@ -5,6 +5,7 @@ import { createPurchaseScheduleAction, recordPurchasePaymentAction, recordTitleT
 import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
 import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill } from '@/components/ui/primitives';
 import { BadgeDollarSign, FileCheck2, ShieldCheck, Truck } from 'lucide-react';
+import { RefusalBanner } from '@/components/refusal-banner';
 
 export default async function OwnershipProgressPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
@@ -45,17 +46,24 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
     summary.completed += row.status === 'completed' ? 1 : 0;
     return summary;
   }, { outstandingPrincipal: 0, principalPaid: 0, active: 0, completed: 0 });
+  const refusalCopy: Record<string, string> = {
+    'payment-allocation': 'Payment rejected: principal + financing/interest + fees must exactly equal the payment amount.',
+    'inconsistent-schedule': 'Schedule rejected: weekly payment × term must exactly equal financed principal plus financing charges.',
+    'payment-idempotency-conflict': 'Payment rejected: this one-time request key was already used with different payment details.',
+    'payment-conflict': 'Payment rejected: the payment conflicts with an existing source reference or one-time request. No duplicate accounting effect was created.',
+    'payment-invalid': 'Payment rejected: use a valid ISO date, safe integer cent amounts, an allowed source reference, and a valid one-time request key.',
+    'title-event-idempotency-conflict': 'Title-transfer milestone rejected: this one-time request key was already used with different event details.',
+    'title-event-invalid': 'Title-transfer milestone rejected: check the schedule, event type, status, notes, and one-time request key.',
+    'purchase-schedule-not-found': 'Title-transfer milestone rejected because the purchase schedule was not found in this organization.',
+  };
   return <div className="space-y-6">
     <PageHeader eyebrow={<Pill tone="amber">Synthetic purchase-progress modeling only</Pill>} title="Ownership and purchase balance management" description="Tracks purchase price, schedule, deferrals, installments, actual payment allocation, remaining obligations, payoff, lien release and title-transfer status. Payment progress is not characterized as vested ownership equity unless the counsel-approved transaction structure supports it." />
-    {params.error === 'payment-allocation' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: principal + financing/interest + fees must exactly equal the payment amount.</p> : null}{params.error === 'inconsistent-schedule' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Schedule rejected: weekly payment × term must exactly equal financed principal plus financing charges.</p> : null}
+    <RefusalBanner errorKey={params.error} keyedCopy={refusalCopy} className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground" />
+    
     {params.duplicate === 'payment' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate payment retry recognized. The original append-only payment was preserved and no second accounting effect was created.</p> : null}
-    {params.error === 'payment-idempotency-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: this one-time request key was already used with different payment details.</p> : null}
-    {params.error === 'payment-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: the payment conflicts with an existing source reference or one-time request. No duplicate accounting effect was created.</p> : null}
-    {params.error === 'payment-invalid' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: use a valid ISO date, safe integer cent amounts, an allowed source reference, and a valid one-time request key.</p> : null}
+
     {params.duplicate === 'title-event' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate title-transfer milestone retry recognized. The original event and any credit resolution were preserved without a second effect.</p> : null}
-    {params.error === 'title-event-idempotency-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Title-transfer milestone rejected: this one-time request key was already used with different event details.</p> : null}
-    {params.error === 'title-event-invalid' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Title-transfer milestone rejected: check the schedule, event type, status, notes, and one-time request key.</p> : null}
-    {params.error === 'purchase-schedule-not-found' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Title-transfer milestone rejected because the purchase schedule was not found in this organization.</p> : null}
+
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <MetricCard label="Active schedules" value={ownershipMetrics.active} detail={`${data.schedules.length} total synthetic schedules`} tone="blue" icon={<Truck className="h-5 w-5" />} />
       <MetricCard label="Principal reduced" value={formatCents(ownershipMetrics.principalPaid)} detail="capital recovery allocation, not profit" tone="green" icon={<BadgeDollarSign className="h-5 w-5" />} />

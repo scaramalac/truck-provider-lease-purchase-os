@@ -5,6 +5,7 @@ import { withDbContext } from '@/lib/db';
 import { createDraftContractAction } from '@/lib/actions/contracts';
 import { Card, DataTable, Pill, inputClass, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
 import { FileArchive, FileSignature, ShieldAlert } from 'lucide-react';
+import { RefusalFallbackBanner } from '@/components/refusal-banner';
 
 export default async function LeaseAgreementsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
@@ -35,6 +36,7 @@ export default async function LeaseAgreementsPage({ searchParams }: { searchPara
   const canDraft = context.permissions.has('contracts.draft');
   const canGenerate = context.permissions.has('contracts.generate');
   return <div className="space-y-6">
+    <RefusalFallbackBanner errorKey={params.error} coveredKeys={[]} className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground" />
     <PageHeader
       eyebrow={<Pill tone="red">Execution disabled pending counsel and launch gates</Pill>}
       title="Contract generation workspace"

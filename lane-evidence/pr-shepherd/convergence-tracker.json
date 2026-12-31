@@ -789,10 +789,10 @@
     "note": "mergeability texture: #206 (quiet base) holds mergeable=True stable while all integration-based PRs flap null — base-velocity hypothesis confirmed by the registers own panel; no conflicts anywhere when computed"
   },
   "measurement": {
-    "measured_at": "2026-12-31T02:24:46Z",
-    "measured_by": "pr-shepherd watch cycle 462",
-    "git_ahead_count": 2276,
-    "git_behind_count": 72,
+    "measured_at": "2026-12-31T03:53:40Z",
+    "measured_by": "pr-shepherd watch cycle 464",
+    "git_ahead_count": 2330,
+    "git_behind_count": 73,
     "migration_sets_identical": false,
     "migration_divergence": {
       "shape": "additive-single-file",
@@ -804,7 +804,7 @@
       "modified_or_deleted_in_main": [],
       "shared_blobs_differing": 0,
       "shared_blobs_identical": 283,
-      "significance": "divergence 2233->2276; behind 71->72 — atlas wave resumed overnight; product divergence steady 0288"
+      "significance": "divergence 2307->2330; behind static 73; product divergence steady 0288"
     },
     "reconciliation_status": {
       "merges_observed": 3,
@@ -812,158 +812,155 @@
       "fourth_merge_significance": "critically overdue"
     },
     "open_pr_register": {
-      "count": 7,
+      "count": 6,
       "prs": {
         "204": {
           "title": "test(ancillary): dual-layer verification atoms for the 0284 not_applicable evidence gate",
           "created": "2026-12-30T00:45Z",
           "updated": "2026-12-30T13:52Z",
-          "age_minutes": 1539,
-          "quiet_minutes": 752,
+          "age_minutes": 1628,
+          "quiet_minutes": 841,
           "age_state": "active",
           "mergeable": null,
           "mergeable_state": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "quiet 12h32m"
-        },
-        "205": {
-          "title": "fix(refusal-narration): fallback floor + keyed copy — zero truly-silent validation refusals",
-          "created": "2026-12-30T01:02Z",
-          "updated": "2026-12-30T21:22Z",
-          "age_minutes": 1522,
-          "quiet_minutes": 302,
-          "age_state": "active",
-          "mergeable": null,
-          "mergeable_state": "unknown",
-          "base": "integration",
-          "reviews": 0,
-          "note": "quiet 5h02m"
+          "note": "quiet 14h01m — now longest-quiet never-merged entry besides statics"
         },
         "206": {
           "title": "fix(floor-deferral-disputes): wire protected-party initiation across three suppression layers",
           "created": "2026-12-30T03:02Z",
           "updated": "2026-12-30T03:02Z",
-          "age_minutes": 1402,
-          "quiet_minutes": 1402,
+          "age_minutes": 1491,
+          "quiet_minutes": 1491,
           "age_state": "in-normal-range",
           "mergeable": true,
           "mergeable_state": "unstable",
           "base": "devin/refusal-narration-legibility",
-          "stacked_on": "205",
+          "stacked_on": "205-MERGED",
           "reviews": 0,
-          "note": "quiet 23h22m — approaching 24h never-updated"
+          "note": "quiet 24h51m never-updated; CRITICAL: base branch 205 merged — 206 now stacked on a merged branch; retarget or merge decision pending platform-side"
         },
         "207": {
           "title": "fix(settlement-privileges): classify contractor read_only on settlement money plane — SR-DP-1 tranche",
           "created": "2026-12-30T04:05Z",
           "updated": "2026-12-30T04:05Z",
-          "age_minutes": 1339,
-          "quiet_minutes": 1339,
+          "age_minutes": 1428,
+          "quiet_minutes": 1428,
           "age_state": "in-normal-range",
           "mergeable": null,
           "mergeable_state": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "quiet 22h19m — 22h crossed"
+          "note": "quiet 23h48m — approaching 24h"
         },
         "208": {
           "title": "feat(refusal-narration): wave-2 tranche (c) keyed copy — validation-channel final tranche",
           "created": "2026-12-30T06:23Z",
-          "updated": "2026-12-30T13:20Z",
-          "age_minutes": 1201,
-          "quiet_minutes": 784,
+          "updated": "2026-12-31T03:32Z",
+          "age_minutes": 1290,
+          "quiet_minutes": 21,
           "age_state": "active",
-          "mergeable": true,
-          "mergeable_state": "unstable",
-          "base": "devin/refusal-narration-legibility",
-          "stacked_on": "205",
+          "mergeable": null,
+          "mergeable_state": "unknown",
+          "base": "integration",
+          "stacked_on": "205-MERGED",
           "reviews": 0,
-          "note": "quiet 13h04m"
+          "note": "RETARGETED to integration automatically at 03:32Z — the retarget-on-merge promise in its body executed; mergeable invalidated in retarget texture"
         },
         "209": {
           "title": "feat(settlements): negative-handling election effect chains — species-divergent",
           "created": "2026-12-30T08:15Z",
           "updated": "2026-12-30T16:02Z",
-          "age_minutes": 1089,
-          "quiet_minutes": 622,
+          "age_minutes": 1178,
+          "quiet_minutes": 711,
           "age_state": "active",
           "mergeable": true,
           "mergeable_state": "unstable",
           "base": "devin/refusal-narration-tranche-c",
           "stacked_on": "208",
           "reviews": 0,
-          "note": "quiet 10h22m"
+          "note": "quiet 11h51m"
         },
         "211": {
           "title": "feat(portal): level-payment remainder-direction disclosure line (adjudication 636b4b496)",
           "created": "2026-12-30T19:51Z",
           "updated": "2026-12-30T19:51Z",
-          "age_minutes": 393,
-          "quiet_minutes": 393,
+          "age_minutes": 482,
+          "quiet_minutes": 482,
           "age_state": "active",
           "mergeable": null,
           "mergeable_state": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "quiet 6h33m since creation"
+          "note": "quiet 8h02m since creation; compliance pre-positioning verification atoms for its landing in canon"
         }
       },
-      "notes": "base-velocity texture 49th consistent observation. overnight quiet unbroken — nothing anywhere since 21:22Z (now 5h+). #206 approaching 24h never-updated: first full-day-quiet milestone imminent. experiment still awaiting trigger push."
+      "notes": "base-velocity texture 51st consistent observation. ERA MILESTONE 2: PR205 MERGED 03:32Z — the stack root landed, second merge of the era and FIRST STACK MERGE. the repair wave is now landing into integration. #208 automatically retargeted to integration as its body promised. watching: does 208 merge next? does 206 get retargeted (its base no longer exists as an unmerged branch)? the stack-collapse sequence is now the dominant register dynamic."
+    },
+    "merged_pr_log": {
+      "210": {
+        "merged_at": "2026-12-30T21:22:02Z",
+        "merge_commit": "619f7ec8d9b8",
+        "significance": "first merge of the era; test-atom repair landed"
+      },
+      "205": {
+        "merged_at": "2026-12-31T03:32Z",
+        "significance": "stack root merged — repair wave landing; first stack merge; triggered automatic retarget cascade"
+      }
     },
     "orphan_verification": {
       "42": {
         "state": "CLOSED",
-        "verified_at": "2026-12-31T02:24:46Z",
+        "verified_at": "2026-12-31T03:53:40Z",
         "reopened": false
       },
       "44": {
         "state": "CLOSED",
-        "verified_at": "2026-12-31T02:24:46Z",
+        "verified_at": "2026-12-31T03:53:40Z",
         "reopened": false
       },
       "55": {
         "state": "CLOSED",
-        "verified_at": "2026-12-31T02:24:46Z",
+        "verified_at": "2026-12-31T03:53:40Z",
         "reopened": false
       },
       "72": {
         "state": "CLOSED",
-        "verified_at": "2026-12-31T02:24:46Z",
+        "verified_at": "2026-12-31T03:53:40Z",
         "reopened": false
       },
       "77": {
         "state": "CLOSED",
-        "verified_at": "2026-12-31T02:24:46Z",
+        "verified_at": "2026-12-31T03:53:40Z",
         "reopened": false
       },
       "105": {
         "state": "CLOSED",
-        "verified_at": "2026-12-31T02:24:46Z",
+        "verified_at": "2026-12-31T03:53:40Z",
         "reopened": false
       },
       "114": {
         "state": "CLOSED",
-        "verified_at": "2026-12-31T02:24:46Z",
+        "verified_at": "2026-12-31T03:53:40Z",
         "reopened": false
       },
       "132": {
         "state": "CLOSED",
-        "verified_at": "2026-12-31T02:24:46Z",
+        "verified_at": "2026-12-31T03:53:40Z",
         "reopened": false
       },
       "136": {
         "state": "CLOSED",
-        "verified_at": "2026-12-31T02:24:46Z",
+        "verified_at": "2026-12-31T03:53:40Z",
         "reopened": false
       }
     },
     "noe_adjudication_table": "not yet published — execution remains dormant/read-only",
     "canon_notes": [
-      "angel voluntariness execution corroboration — default fires live, 0/4 false ever, enrollment-lifecycle absence sharpening",
-      "avatar delta-681 absorption — species-8 theater, choice-meaningfulness dimension",
-      "data-analyst identical-options cycle — theater consent maximum depth"
+      "compliance level-payment disclosure verification pre-positioned — machine bytes pinned, four-part atom armed for PR211 landing — canon preparing verification before merge happens",
+      "latency round11 aggregation era-record — canon 19min per invocation under max load"
     ],
-    "instrumentation_notes": "authenticated verification stable; base-velocity texture 49th consistent observation"
+    "instrumentation_notes": "authenticated verification stable; base-velocity texture 51st consistent observation"
   }
 }
