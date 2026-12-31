@@ -635,3 +635,10 @@
 - WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-31T06:05:33.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
 - INFO: `arsen` entered idle (was active), age 24m, last activity 2026-12-31T06:01:26.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-31T06:01:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+
+## 2026-12-31T06:31:18.114Z
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-31T06:08:26.000Z; assignment: unknown
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-31T06:10:02.000Z; assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-31T06:07:27.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-31T06:08:13.000Z; assignment: Independent wave verification; note stale heavy-green caveat
