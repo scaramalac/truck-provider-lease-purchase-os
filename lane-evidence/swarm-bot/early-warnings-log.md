@@ -795,3 +795,8 @@
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-31T09:09:39.000Z; assignment: unknown
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-31T09:36:06.362Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-31T09:15:31.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-31T09:14:42.000Z; assignment: Merge-train regression watch
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-31T09:14:53.000Z; assignment: CO baseline/provisional report corrections
