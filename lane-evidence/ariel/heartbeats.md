@@ -432,3 +432,11 @@
 - Instrument lesson consolidated: arrangement-plane harness env-shape is part of the measurement instrument — incorrect env shape manufactures artifacts indistinguishable from canon defects until mechanism-level debugging. Registered in lane practice: env-shape census precedes any future provisioning verification claim
 - Canon steady 288/0294; dispute branch unchanged (0289 atom keyed valid); wave-2A executing
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — PR214 in canon, void-lattice census filed)
+
+- PR214 merged (stale-draft over-recovery repair) — 22min cradle-to-merge, merged-state already release-tester-verified PASS (divergent-discipline conjunct byte-correct, four-corner truth table pinned). The keyed staleness-refusal doctrine from the forfeiture adjudication era now has its over-recovery hole repaired in canon
+- Transport's negative-balance/void lattice census filed — ordered-reversal verification advancing on the lattice plane my ownership-credit probes touched in wave-0
+- Migration count steady 288/0294; dispute branch unchanged (0289 atom keyed valid); no new CTO items
+- Lane state: corrected-harness verification delivered and verified; atoms armed; both trigger planes execution-proven at current canon
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
