@@ -171,3 +171,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — hook-v2 absorption verified byte-locally: merge-base explicit both cases, modal-composition standard correct
 - V2 stronger than local patch. Defect-to-doctrine arc complete in one day: prevention+detection+restoration three independent verified layers. PR209 gate-c is ratchet-by-design, watching for merge = acceptance-oracle conversion. Evidence: arman-hook-v2-absorption-verification-2026-12-31.md.
+
+## 2026-12-31 — decision-reason corroborated byte-exact + sharpening: write-only estate-wide not inward-only
+- Management reads event_type stage enum only; decision_reason single occurrence = INSERT list. Capture complete, consumption void at ALL altitudes — purest cosmetic instance yet. Repair widened: standing-read doctrine both altitudes. Evidence: arman-decision-reason-corroboration-2026-12-31.md.
