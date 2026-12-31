@@ -541,3 +541,14 @@
 - WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-31T02:24:03.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 50m, last activity 2026-12-31T01:55:25.000Z; assignment: V5 conformance review
 - INFO: `qa-engineer` entered idle (was active), age 54m, last activity 2026-12-31T01:51:11.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-31T03:06:11.282Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-31T02:45:45.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-31T02:42:50.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 24m, last activity 2026-12-31T02:41:57.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-31T02:46:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `security-reviewer` entered idle (was active), age 37m, last activity 2026-12-31T02:28:14.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-31T02:42:23.000Z; assignment: unknown
