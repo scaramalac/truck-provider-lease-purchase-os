@@ -24,7 +24,7 @@ export async function GET(request: Request) {
   // record, no controlled-export evidence event, no disclosure, and no zip
   // bytes are ever generated. The assembly hash is exactly the sha256 content
   // fingerprint of the exported bytes.
-  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount: documents.rows.length });
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount: documents.rows.length, artifact: 'legal_package', format: 'zip'});
   if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const zip = new JSZip();
   const manifest = documents.rows.map((row) => ({

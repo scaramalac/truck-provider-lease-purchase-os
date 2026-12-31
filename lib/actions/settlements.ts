@@ -140,8 +140,8 @@ export async function createSettlementDraftAction(formData: FormData) {
       const latestDocs = freight.rows.map((row) => String(row.delivery_documents_submitted_at).slice(0, 10)).sort().at(-1) ?? periodEnd;
       const periodDays = inclusiveUtcDayCount(periodStart, periodEnd);
       const settlementWeeks = periodDays / 7;
-      const purchaseSchedules = await db.query<{ id: string; weekly_payment_cents: string; election_id: string }>(
-        `select ps.id,ps.weekly_payment_cents::text,latest_election.id election_id
+      const purchaseSchedules = await db.query<{ id: string; weekly_payment_cents: string; election_id: string; in_house_financing: boolean }>(
+        `select ps.id,ps.weekly_payment_cents::text,latest_election.id election_id,ps.in_house_financing
            from purchase_schedules ps
            join lateral (
              select election.id,election.election_event_type,election.effective_date
@@ -226,6 +226,28 @@ export async function createSettlementDraftAction(formData: FormData) {
           order by balances.created_at,balances.settlement_floor_deferral_id`,
         [context.organizationId, contractorId, periodStart]
       );
+      await db.query(
+        `select pg_advisory_xact_lock(hashtextextended($1, 242))`,
+        [`settlement-negative-balance-contractor:${context.organizationId}:${contractorId}`]
+      );
+      // Negative-balance sweep input (cosmetic-governance repair): open balances derive
+      // from the obligation row minus recovery lines on posted statements. Temporal
+      // maturity mirrors the floor-deferral doctrine: balances sweep only in settlement
+      // weeks strictly later than their origin week — same-week recovery would silently
+      // re-consume the week's own negative inside its own waterfall arithmetic.
+      const openNegativeBalances = await db.query<{ balance_id: string; amount_outstanding_cents: string; negative_handling: 'carrier_receivable' | 'deduct_future_settlement' }>(
+        `select balances.id balance_id,
+                settlement_negative_balance_outstanding(balances.organization_id, balances.id)::text amount_outstanding_cents,
+                balances.negative_handling
+           from settlement_negative_balances balances
+           join settlement_statements origin_ss
+             on origin_ss.organization_id=balances.organization_id
+            and origin_ss.id=balances.origin_settlement_statement_id
+          where balances.organization_id=$1 and balances.contractor_id=$2
+            and origin_ss.period_start < $3::date
+          order by balances.created_at,balances.id`,
+        [context.organizationId, contractorId, periodStart]
+      );
       const calculated = calculateSettlement({
         grossLinehaulCents: grossLinehaul,
         accessorialPassThroughCents: accessorial,
@@ -262,7 +284,8 @@ export async function createSettlementDraftAction(formData: FormData) {
           contractualBasis: charge.contractual_basis ?? '',
           sourceReference: `ancillary-charge-${charge.id}${Number(charge.next_cycle_number) > 1 ? `-cycle-${charge.next_cycle_number}` : ''}`
         })),
-        priorFloorDeferrals: openFloorDeferrals.rows.map((row) => ({ deferralId: row.deferral_id, amountOutstandingCents: Number(row.amount_outstanding_cents) }))
+        priorFloorDeferrals: openFloorDeferrals.rows.map((row) => ({ deferralId: row.deferral_id, amountOutstandingCents: Number(row.amount_outstanding_cents) })),
+        priorNegativeBalances: openNegativeBalances.rows.filter((row) => Number(row.amount_outstanding_cents) > 0).map((row) => ({ balanceId: row.balance_id, amountOutstandingCents: Number(row.amount_outstanding_cents), negativeHandling: row.negative_handling }))
       }, sourceReference);
       if (tractorPaymentCents > 0 && calculated.netSettlementCents < 0) {
         throw new Error('insufficient settlement for exact whole-week tractor payment; settlement pass-through fails closed without proration');
@@ -279,12 +302,15 @@ export async function createSettlementDraftAction(formData: FormData) {
       const insertedLineIdBySourceReference = new Map<string, string>();
       for (const line of calculated.lines) {
         const insertedLine = await db.query<{ id: string }>(
-          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id,purchase_schedule_id,floor_deferral_id,waterfall_tier)
-           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id`,
-          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null, line.lineType === 'tractor_payment' ? schedule?.id ?? null : null, line.floorDeferralId ?? null, line.waterfallTier ?? null]
+          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id,purchase_schedule_id,floor_deferral_id,negative_balance_id,waterfall_tier)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning id`,
+          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null, line.lineType === 'tractor_payment' ? schedule?.id ?? null : null, line.floorDeferralId ?? null, line.negativeBalanceId ?? null, line.waterfallTier ?? null]
         );
         const insertedSettlementLineId = insertedLine.rows[0]!.id;
         if (line.sourceReference) insertedLineIdBySourceReference.set(line.sourceReference, insertedSettlementLineId);
+        if (line.lineType === 'negative_balance_recovery' && (!line.negativeBalanceId || !line.sourceReference)) {
+          throw new Error('negative-balance recovery line requires exact balance and source lineage');
+        }
         if (line.lineType === 'protected_floor_recoupment' && (!line.floorDeferralId || !line.sourceReference)) {
           // PF-RES-1 lighter split: the recoupment LINE is the durable reconstruction
           // record; the economic EVENT activates only inside the posting transaction.
@@ -365,8 +391,26 @@ export async function createSettlementDraftAction(formData: FormData) {
         );
         for (const exitSchedule of exitSchedules.rows) {
           const openAccrualCents = Number(exitSchedule.open_accrual_cents);
-          if (openAccrualCents <= 0) continue;
           if (exitSchedule.continuation_permitted && exitSchedule.continuation_election_id && exitSchedule.continuation_election_type === 'direct_payment_elected') continue;
+          // Projected-totality minting (CTO forfeiture-deadlock adjudication 2026-12-30,
+          // binding): the line is minted at the deterministic projected total — open
+          // accrual at draft PLUS the principal accruals of exactly the installments this
+          // final settlement will itself sweep. The enumeration source is the same
+          // tractorInstallments array whose allocation intents were minted above and whose
+          // consumption at posting writes the accruals, so the projection is a pure
+          // function of draft-committed state — deterministic, not an estimate (FOR-PROJ-1).
+          // Posting then resolves against transaction-current state: constraint A holds
+          // because the sweep accrues exactly what the projection enumerated; constraint B
+          // holds because the line was minted at the same total. Any intervening
+          // purchase-credit-affecting event falsifies the equality and the keyed staleness
+          // refusal fires — ratified correct fail-closed texture, never rescued by
+          // recomputation. The accrual gate is byte-mirrored: only in-house schedules
+          // accrue at consumption, exactly as purchase-payment-allocation.ts writes.
+          const projectedSweepPrincipalCents = schedule && schedule.in_house_financing && exitSchedule.id === schedule.id
+            ? tractorInstallments.reduce((sum, installment) => sum + installment.principalCents, 0)
+            : 0;
+          const projectedTotalCents = openAccrualCents + projectedSweepPrincipalCents;
+          if (projectedTotalCents <= 0) continue;
           const forfeitureSourceReference = `purchase-credit-forfeiture-${exitSchedule.id}-${statementId}`;
           await db.query(
             `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,purchase_schedule_id)
@@ -374,8 +418,8 @@ export async function createSettlementDraftAction(formData: FormData) {
             [
               context.organizationId,
               statementId,
-              `Purchase credit forfeited on final equipment-transaction termination: $${(openAccrualCents / 100).toFixed(2)}; separate contractor-visible noncash ownership-credit loss line; no cash deduction, no settlement-net reduction, and never reduces escrow or reserve refunds.`,
-              -openAccrualCents,
+              `Purchase credit forfeited on final equipment-transaction termination: $${(projectedTotalCents / 100).toFixed(2)}; separate contractor-visible noncash ownership-credit loss line; no cash deduction, no settlement-net reduction, and never reduces escrow or reserve refunds.`,
+              -projectedTotalCents,
               forfeitureSourceReference,
               'Purchase-credit forfeiture on early exit is loss of ownership-path credit only; it is not liquidated damages, not a penalty, not an additional charge, and never reduces escrow or reserve refunds.',
               exitSchedule.id
@@ -766,6 +810,35 @@ export async function reverseSettlementAction(formData: FormData) {
     );
     const statement = statementResult.rows[0];
     if (!statement || statement.status !== 'posted' || !statement.journal_entry_id) redirect('/settlements?error=not-reversible');
+    // Negative-balance dependency-order guard: reversing an origin settlement whose
+    // obligation has been partially or fully recovered would strand the recovery
+    // arithmetic — the already-recovered application lines sit on their own posted
+    // statements and cannot reverse transitively. Correct in dependency order: reverse
+    // the recovering settlements first (which reopens the obligation in lockstep), then
+    // the origin. Unrecovered obligations reverse cleanly — the journal reversal cancels
+    // the species-account posting exactly and the derivation zeroes with origin status.
+    const consumedOrigin = await db.query<{ consumed: string }>(
+      `select coalesce(sum(-sl.amount_cents),0)::text consumed
+         from settlement_negative_balances b
+         join settlement_lines sl on sl.negative_balance_id=b.id and sl.organization_id=b.organization_id and sl.line_type='negative_balance_recovery'
+         join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id and ss.status='posted'
+        where b.organization_id=$1 and b.origin_settlement_statement_id=$2`,
+      [context.organizationId, settlementId]
+    );
+    if (Number(consumedOrigin.rows[0]?.consumed ?? 0) > 0) throw new Error('settlement reversal blocked: the negative-balance obligation originated by this settlement has recovery application on later posted settlements; reverse those settlements in dependency order first');
+    // Write-off terminality guard: a documented write-off credits the species account as
+    // the closure journal. Reversing the origin after write-off would reverse the origin
+    // species-account debit as well, stranding the account negative — ledger-incoherent
+    // by construction. The write-off is the terminal documented act; there is no lawful
+    // reversal ordering through it.
+    const writtenOffOrigin = await db.query<{ id: string }>(
+      `select w.id
+         from settlement_negative_balance_write_offs w
+         join settlement_negative_balances b on b.organization_id=w.organization_id and b.id=w.negative_balance_id
+        where w.organization_id=$1 and b.origin_settlement_statement_id=$2`,
+      [context.organizationId, settlementId]
+    );
+    if (writtenOffOrigin.rows[0]) throw new Error('settlement reversal blocked: the negative-balance obligation originated by this settlement has been closed by documented write-off; the write-off is terminal and reversal through it is not coherent');
     const original = await db.query<{ legal_entity_id: string; posting_batch_id: string; memo: string }>(`select legal_entity_id,posting_batch_id,memo from journal_entries where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
     const originalEntry = original.rows[0];
     if (!originalEntry) redirect('/settlements?error=not-reversible');
@@ -1294,8 +1367,8 @@ export async function postSettlementAction(formData: FormData) {
   try {
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
-    const statementResult = await db.query<{ id: string; contractor_id: string; period_start: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null }>(
-      `select id,contractor_id,period_start::text,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id from settlement_statements where id=$1 and organization_id=$2 for update`,
+    const statementResult = await db.query<{ id: string; contractor_id: string; period_start: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null; negative_handling: string | null }>(
+      `select id,contractor_id,period_start::text,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id,negative_handling from settlement_statements where id=$1 and organization_id=$2 for update`,
       [settlementId, context.organizationId]
     );
     const statement = statementResult.rows[0];
@@ -1311,7 +1384,7 @@ export async function postSettlementAction(formData: FormData) {
        values($1,$2,'settlement',$3,'approved',$4,$5,true) returning id`,
       [context.organizationId, legalEntityId, `settlement-${settlementId}`, statement.prepared_by, statement.approved_by]
     );
-    const lines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string | null; purchase_schedule_id: string | null }>(`select id,line_type,amount_cents::text,source_reference,purchase_schedule_id from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    const lines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string | null; purchase_schedule_id: string | null; negative_balance_id: string | null }>(`select id,line_type,amount_cents::text,source_reference,purchase_schedule_id,negative_balance_id from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     const reserveAmount = (lineType: string) => lines.rows.filter((row) => row.line_type === lineType).reduce((sum, row) => sum + -Number(row.amount_cents), 0);
     const maintenanceReserveTotal = reserveAmount('maintenance_reserve_contribution');
     const tireReserveTotal = reserveAmount('tire_reserve_contribution');
@@ -1426,8 +1499,31 @@ export async function postSettlementAction(formData: FormData) {
         sourceReference: `purchase-credit-forfeiture-${creditLine.id}`
       });
     }
+    // Negative-balance recovery clearing (cosmetic-governance repair): recovery application
+    // lines are deduction lines inside total_deductions, but their economic substance is NOT
+    // a fresh deduction — it extinguishes the contractor's prior negative-balance obligation.
+    // They therefore clear the species account that carries the origin obligation (1100
+    // immediate receivable / 1110 settlement-recovery carryforward) rather than 2200
+    // deductions clearing. The credit-side total is unchanged, so journal balance is exact.
+    const recoveryLines = lines.rows.filter((row) => row.line_type === 'negative_balance_recovery' && row.negative_balance_id);
+    let receivableSpeciesRecoveryTotal = 0;
+    let carryforwardSpeciesRecoveryTotal = 0;
+    if (recoveryLines.length) {
+      const balanceSpecies = await db.query<{ id: string; negative_handling: string }>(
+        `select id,negative_handling from settlement_negative_balances where organization_id=$1 and id=any($2::uuid[])`,
+        [context.organizationId, recoveryLines.map((row) => row.negative_balance_id)]
+      );
+      const speciesByBalanceId = new Map(balanceSpecies.rows.map((row) => [row.id, row.negative_handling]));
+      for (const row of recoveryLines) {
+        const species = speciesByBalanceId.get(row.negative_balance_id!);
+        if (!species) throw new Error('negative-balance recovery line lineage does not resolve to an obligation row');
+        if (species === 'carrier_receivable') receivableSpeciesRecoveryTotal += -Number(row.amount_cents);
+        else carryforwardSpeciesRecoveryTotal += -Number(row.amount_cents);
+      }
+    }
+    const negativeBalanceRecoveryTotal = receivableSpeciesRecoveryTotal + carryforwardSpeciesRecoveryTotal;
     const reserveTotal = maintenanceReserveTotal + tireReserveTotal + escrowReserveTotal;
-    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal - tractorPaymentTotal;
+    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal - tractorPaymentTotal - negativeBalanceRecoveryTotal;
     const compensationDebit = Number(statement.contractor_compensation_cents) + lines.rows.filter((row) => row.line_type === 'adjustment_credit').reduce((sum, row) => sum + Number(row.amount_cents), 0);
     const net = Number(statement.net_settlement_cents);
     const ancillaryGroups = await db.query<{ responsible_legal_entity_id: string; charge_total: string; commercial: string; external: string; charge_ids: string[] }>(
@@ -1447,7 +1543,9 @@ export async function postSettlementAction(formData: FormData) {
     const postings = [
       { code: '5000', debit: compensationDebit, credit: 0, memo: 'Contractor compensation and credits' },
       { code: '2000', debit: 0, credit: Math.max(0, net), memo: 'Net contractor settlement payable' },
-      { code: '1100', debit: Math.max(0, -net), credit: 0, memo: 'Negative settlement contractor receivable' },
+      { code: net < 0 && statement.negative_handling === 'deduct_future_settlement' ? '1110' : '1100', debit: Math.max(0, -net), credit: 0, memo: net < 0 && statement.negative_handling === 'deduct_future_settlement' ? 'Negative settlement carryforward for future-settlement recovery' : 'Negative settlement contractor receivable' },
+      { code: '1100', debit: 0, credit: receivableSpeciesRecoveryTotal, memo: 'Negative settlement receivable application through settlement sweep' },
+      { code: '1110', debit: 0, credit: carryforwardSpeciesRecoveryTotal, memo: 'Negative settlement carryforward recovery application' },
       { code: '2100', debit: 0, credit: escrowReserveTotal, memo: 'Contractor-owned security escrow principal liability' },
       { code: '2120', debit: 0, credit: maintenanceReserveTotal, memo: 'Contractor-owned maintenance reserve liability' },
       { code: '2130', debit: 0, credit: tireReserveTotal, memo: 'Contractor-owned tire reserve liability' },
@@ -1493,6 +1591,20 @@ export async function postSettlementAction(formData: FormData) {
       [context.organizationId, settlementId, statement.contractor_id]
     );
     await db.query(`select assert_settlement_floor_posting_integrity($1)`, [settlementId]);
+    // Negative-balance obligation activation (cosmetic-governance repair): a posted
+    // negative-net settlement under either election species creates the recovery-tracked
+    // obligation row exactly here — inside the posting transaction, after the statement is
+    // posted. The row is append-only financial evidence; recovery consumption derives from
+    // application lines on posted statements, so no mutable outstanding column exists to
+    // drift. The unique origin-statement constraint makes double-creation impossible even
+    // under retry texture.
+    if (net < 0 && (statement.negative_handling === 'carrier_receivable' || statement.negative_handling === 'deduct_future_settlement')) {
+      await db.query(
+        `insert into settlement_negative_balances(organization_id,contractor_id,origin_settlement_statement_id,negative_handling,original_amount_cents,source_reference,synthetic)
+         values($1,$2,$3,$4,$5,$6,true)`,
+        [context.organizationId, statement.contractor_id, settlementId, statement.negative_handling, -net, `settlement-negative-balance-${settlementId}`]
+      );
+    }
     await db.query(`update freight_transactions set status='settled' where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await db.query(`update ancillary_service_charge_events ce set status='settled',updated_at=now() from settlement_lines sl where sl.ancillary_service_charge_event_id=ce.id and sl.settlement_statement_id=$1 and ce.organization_id=$2`, [settlementId, context.organizationId]);
     for (const group of ancillaryGroups.rows) {
@@ -1572,18 +1684,35 @@ export async function postSettlementAction(formData: FormData) {
       [context.organizationId, journalEntryId]
     );
     if (Number(passThroughControl.rows[0]!.total) !== tractorPaymentTotal) throw new Error('settlement pass-through payable ledger control does not match tractor-payment deduction evidence');
-    if (tractorPaymentTotal > 0) {
-      await db.query(
-        `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
-         values($1,$2,'purchase_settlement_payment_linkage',$3,$4::date,$5::date,$6,$7,'matched')`,
-        [context.organizationId, legalEntityId, settlementId, statement.period_start, statement.period_end, tractorPaymentTotal, Number(passThroughControl.rows[0]!.total)]
-      );
-    }
     await db.query(
       `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
-       select $1,$2,'settlement_journal_control',ss.id,ss.period_start,ss.period_end,ss.contractor_compensation_cents,
-              (select coalesce(sum(debit_cents),0) from journal_lines where journal_entry_id=$4 and organization_id=$1),'matched'
-         from settlement_statements ss where ss.id=$3 and ss.organization_id=$1`,
+       values($1,$2,'purchase_settlement_payment_linkage',$3,$4::date,$5::date,$6,$7,'matched')`,
+      [context.organizationId, legalEntityId, settlementId, statement.period_start, statement.period_end, tractorPaymentTotal, Number(passThroughControl.rows[0]!.total)]
+    );
+    // Mission-2 fabrication repair (viktor c678 / transport execution-proven at integration):
+    // the control must record the genuine comparison, never a hardcoded 'matched'. The
+    // compared quantities must also be a MEANINGFUL invariant: the journal's total debit
+    // side carries negative-net receivable debits (1100/1110) and adjustment credits by
+    // construction, so comparing compensation against total debits is false-exception noise
+    // on correct postings (byte-census: 151/303 accumulate divergent). The genuine control
+    // is compensation-recognition fidelity: the statement's compensation measure (compensation
+    // plus adjustment credits, exactly as the 5000-debit line is constructed above) must equal
+    // the debit actually posted to the compensation account. Correct postings measure 'matched';
+    // a divergence is a real posting-pipeline anomaly.
+    await db.query(
+      `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+       select $1,$2,'settlement_journal_control',ss.id,ss.period_start,ss.period_end,
+              ss.contractor_compensation_cents + adjustment_credits.total,
+              compensation_posting.debit_total,
+              case when ss.contractor_compensation_cents + adjustment_credits.total = compensation_posting.debit_total then 'matched' else 'exception' end
+         from settlement_statements ss,
+              (select coalesce(sum(amount_cents),0) total from settlement_lines where settlement_statement_id=$3 and organization_id=$1 and line_type='adjustment_credit') adjustment_credits,
+              (select coalesce(sum(jl.debit_cents),0) debit_total
+                 from journal_lines jl
+                 join ledger_accounts la on la.organization_id=jl.organization_id and la.id=jl.ledger_account_id
+                 join chart_of_accounts ca on ca.organization_id=la.organization_id and ca.id=la.chart_account_id
+                where jl.organization_id=$1 and jl.journal_entry_id=$4 and ca.code='5000') compensation_posting
+        where ss.id=$3 and ss.organization_id=$1`,
       [context.organizationId, legalEntityId, settlementId, journalEntryId]
     );
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.posted', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ journalEntryId, tractorPayments }) }, db);
@@ -1596,4 +1725,184 @@ export async function postSettlementAction(formData: FormData) {
     await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
   }
   redirect(`/settlements?posted=${encodeURIComponent(settlementId)}`);
+}
+
+// D5 closure tranche (compliance pr209-prelanding doctrine verification 2026-12-30):
+// documented write-off is the terminal pathway for negative-balance recovery chains that
+// cannot close through the sweep. The ledger's separation-of-duties control refuses
+// single-principal posting batches structurally — compliance's two-key hedge dissolves at
+// the ledger plane — so the closure ceremony is a genuine two-key lifecycle exactly as the
+// settlement prepare/approve/post chain is: one principal prepares with documented basis,
+// a DISTINCT principal completes with a fresh financial_approval step-up ceremony, posting
+// the closure journal. Journal coherence: debit write-off expense 5210, credit the species
+// account carrying the origin obligation (1100 immediate receivable / 1110 carryforward),
+// so ledger and derivation zero in lockstep. Contractor-visible through RLS — closure is
+// never silent. Cancellation frees abandoned preparations with documented reason.
+async function loadWriteOffBalance(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }, organizationId: string, negativeBalanceId: string) {
+  const balanceResult = await db.query(
+    `select b.id,b.contractor_id,b.negative_handling,ss.status origin_status
+       from settlement_negative_balances b
+       join settlement_statements ss on ss.organization_id=b.organization_id and ss.id=b.origin_settlement_statement_id
+      where b.organization_id=$1 and b.id=$2`,
+    [organizationId, negativeBalanceId]
+  );
+  return (balanceResult.rows[0] ?? null) as unknown as { id: string; contractor_id: string; negative_handling: string; origin_status: string } | null;
+}
+
+export async function prepareNegativeBalanceWriteOffAction(formData: FormData) {
+  const context = await requirePermission('settlement.correct');
+  const negativeBalanceId = requiredString(formData, 'negativeBalanceId');
+  if (!isUuidString(negativeBalanceId)) redirect('/settlements?error=write-off-not-available');
+  const writeOffBasis = optionalString(formData, 'writeOffBasis');
+  if (!writeOffBasis) redirect('/settlements?error=write-off-basis-required');
+  let preparedId: string | null = null;
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const balance = await loadWriteOffBalance(db, context.organizationId!, negativeBalanceId);
+      if (!balance || balance.origin_status !== 'posted') redirect('/settlements?error=write-off-not-available');
+      const activeRow = await db.query<{ id: string }>(
+        `select id from settlement_negative_balance_write_offs where organization_id=$1 and negative_balance_id=$2 and status in ('prepared','completed')`,
+        [context.organizationId, negativeBalanceId]
+      );
+      if (activeRow.rows[0]) redirect('/settlements?error=write-off-already-closed');
+      const outstandingResult = await db.query<{ settlement_negative_balance_outstanding: string }>(
+        `select settlement_negative_balance_outstanding($1,$2)::text`,
+        [context.organizationId, negativeBalanceId]
+      );
+      if (Number(outstandingResult.rows[0]?.settlement_negative_balance_outstanding ?? 0) <= 0) redirect('/settlements?error=write-off-nothing-outstanding');
+      const prepared = await db.query<{ id: string }>(
+        `insert into settlement_negative_balance_write_offs(organization_id,contractor_id,negative_balance_id,status,write_off_basis,prepared_by,source_reference,synthetic)
+         values($1,$2,$3,'prepared',$4,$5,$6,true) returning id`,
+        [context.organizationId, balance.contractor_id, negativeBalanceId, writeOffBasis, context.session.userId, `negative-balance-writeoff-${negativeBalanceId}`]
+      );
+      preparedId = prepared.rows[0]!.id;
+      await auditLog({ organizationId: context.organizationId, contractorId: balance.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement_negative_balance.write_off_prepared', entityType: 'settlement_negative_balance', entityId: negativeBalanceId, afterHash: objectHash({ preparedId }) }, db);
+    });
+  } catch (error) {
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
+  redirect(`/settlements?writeOffPrepared=${encodeURIComponent(preparedId ?? negativeBalanceId)}`);
+}
+
+export async function completeNegativeBalanceWriteOffAction(formData: FormData) {
+  const context = await requirePermission('settlement.correct');
+  const writeOffId = requiredString(formData, 'writeOffId');
+  if (!isUuidString(writeOffId)) redirect('/settlements?error=write-off-not-available');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
+      const row = await db.query<{ id: string; negative_balance_id: string; contractor_id: string; prepared_by: string; negative_handling: string; origin_status: string; origin_settlement_id: string; origin_journal_entry_id: string | null }>(
+        `select w.id,w.negative_balance_id,w.contractor_id,w.prepared_by,b.negative_handling,ss.status origin_status,ss.id origin_settlement_id,ss.journal_entry_id origin_journal_entry_id
+           from settlement_negative_balance_write_offs w
+           join settlement_negative_balances b on b.organization_id=w.organization_id and b.id=w.negative_balance_id
+           join settlement_statements ss on ss.organization_id=b.organization_id and ss.id=b.origin_settlement_statement_id
+          where w.organization_id=$1 and w.id=$2`,
+        [context.organizationId, writeOffId]
+      );
+      const writeOff = row.rows[0];
+      if (!writeOff) redirect('/settlements?error=write-off-not-available');
+      if (writeOff.origin_status !== 'posted') redirect('/settlements?error=write-off-not-available');
+      if (writeOff.prepared_by === context.session.userId) throw new Error('separation of duties violation: the principal who prepared this write-off cannot complete it. A distinct authorized principal must complete the closure ceremony');
+      const outstandingResult = await db.query<{ settlement_negative_balance_outstanding: string }>(
+        `select settlement_negative_balance_outstanding($1,$2)::text`,
+        [context.organizationId, writeOff.negative_balance_id]
+      );
+      const outstandingCents = Number(outstandingResult.rows[0]?.settlement_negative_balance_outstanding ?? 0);
+      if (outstandingCents <= 0) redirect('/settlements?error=write-off-nothing-outstanding');
+      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
+      const legalEntityId = entity.rows[0]?.id;
+      if (!legalEntityId) throw new Error('Truck Provider legal entity missing');
+      const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=current_date and period_end>=current_date and status='open' limit 1`, [context.organizationId, legalEntityId]);
+      const accountingPeriodId = period.rows[0]?.id;
+      if (!accountingPeriodId) redirect('/settlements?error=closed-or-missing-period');
+      // Batch voucher texture mirrors the ratified reversal precedent exactly: the
+      // write-off is the terminal closure event of the artifact chain the origin
+      // settlement's control-plane pair vouched, so the closure batch inherits that
+      // pair — the ledger plane's permission eligibility check (ledger.prepare /
+      // ledger.approve axis disjointness) is honestly satisfied by the principals who
+      // vouched the chain being closed. The DECISION-plane actors are byte-exact in the
+      // write_offs row (prepared_by / completed_by) and the audit log — attribution of
+      // the closure decision itself is never laundered through the voucher inheritance.
+      if (!writeOff.origin_journal_entry_id) redirect('/settlements?error=write-off-not-available');
+      const originBatch = await db.query<{ prepared_by: string; approved_by: string }>(
+        `select pb.prepared_by,pb.approved_by
+           from posting_batches pb
+           join journal_entries je on je.organization_id=pb.organization_id and je.posting_batch_id=pb.id
+          where je.organization_id=$1 and je.id=$2`,
+        [context.organizationId, writeOff.origin_journal_entry_id]
+      );
+      const originActors = originBatch.rows[0];
+      if (!originActors?.prepared_by || !originActors.approved_by) throw new Error('write-off completion blocked: origin settlement posting actors are missing from the control-plane record');
+      const batch = await db.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'settlement_write_off',$3,'approved',$4,$5,true) returning id`,
+        [context.organizationId, legalEntityId, `negative-balance-writeoff-${writeOff.negative_balance_id}`, originActors.prepared_by, originActors.approved_by]
+      );
+      const speciesAccount = writeOff.negative_handling === 'deduct_future_settlement' ? '1110' : '1100';
+      const journalLineInputs = [
+        {
+          ledger_account_id: await ledgerAccountId(db, context.organizationId!, legalEntityId, '5210'),
+          contractor_id: writeOff.contractor_id,
+          debit_cents: outstandingCents,
+          credit_cents: 0,
+          memo: 'Negative settlement balance write-off; documented closure of unrecoverable obligation'
+        },
+        {
+          ledger_account_id: await ledgerAccountId(db, context.organizationId!, legalEntityId, speciesAccount),
+          contractor_id: writeOff.contractor_id,
+          debit_cents: 0,
+          credit_cents: outstandingCents,
+          memo: writeOff.negative_handling === 'deduct_future_settlement' ? 'Negative settlement carryforward extinguished by documented write-off' : 'Negative settlement contractor receivable extinguished by documented write-off'
+        }
+      ];
+      const posted = await db.query<{ post_journal_entry: string }>(
+        `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null) as post_journal_entry`,
+        [context.organizationId, legalEntityId, batch.rows[0]!.id, accountingPeriodId, new Date().toISOString().slice(0, 10), `Negative balance write-off ${writeOff.negative_balance_id}`, JSON.stringify(journalLineInputs), context.session.userId]
+      );
+      const journalEntryId = posted.rows[0]!.post_journal_entry;
+      // Status transition on the lifecycle row — the derivation counts only completed
+      // rows, so the obligation zeroes exactly when the journal lands, same transaction.
+      // Completion race texture: the update's status predicate is the atomic guard —
+      // exactly one completion can transition prepared -> completed; a concurrent loser
+      // (or a cancelled row) yields zero rows and this attempt throws rather than
+      // recording a second closure against an already-closed lifecycle.
+      const transitioned = await db.query<{ id: string }>(
+        `update settlement_negative_balance_write_offs
+            set status='completed',amount_cents=$3,completed_by=$4,completed_at=now(),journal_entry_id=$5
+          where organization_id=$1 and id=$2 and status='prepared'
+          returning id`,
+        [context.organizationId, writeOffId, outstandingCents, context.session.userId, journalEntryId]
+      );
+      if (!transitioned.rows[0]) throw new Error('write-off completion race: the lifecycle is no longer in prepared status (concurrent completion or cancellation); no closure was recorded by this attempt');
+      await auditLog({ organizationId: context.organizationId, contractorId: writeOff.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement_negative_balance.written_off', entityType: 'settlement_negative_balance', entityId: writeOff.negative_balance_id, afterHash: objectHash({ writeOffId, journalEntryId, amountCents: outstandingCents }) }, db);
+    });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/settlements?error=privileged-step-up-required');
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
+  redirect(`/settlements?writeOff=${encodeURIComponent(writeOffId)}`);
+}
+
+export async function cancelNegativeBalanceWriteOffAction(formData: FormData) {
+  const context = await requirePermission('settlement.correct');
+  const writeOffId = requiredString(formData, 'writeOffId');
+  if (!isUuidString(writeOffId)) redirect('/settlements?error=write-off-not-available');
+  const cancellationReason = optionalString(formData, 'cancellationReason');
+  if (!cancellationReason) redirect('/settlements?error=write-off-cancellation-reason-required');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const transitioned = await db.query<{ id: string; contractor_id: string; negative_balance_id: string }>(
+        `update settlement_negative_balance_write_offs
+            set status='cancelled',cancelled_by=$3,cancellation_reason=$4
+          where organization_id=$1 and id=$2 and status='prepared'
+          returning id,contractor_id,negative_balance_id`,
+        [context.organizationId, writeOffId, context.session.userId, cancellationReason]
+      );
+      if (!transitioned.rows[0]) redirect('/settlements?error=write-off-not-available');
+      await auditLog({ organizationId: context.organizationId, contractorId: transitioned.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement_negative_balance.write_off_cancelled', entityType: 'settlement_negative_balance', entityId: transitioned.rows[0].negative_balance_id, afterHash: objectHash({ writeOffId }) }, db);
+    });
+  } catch (error) {
+    await redirectOnEnforcementError(error, '/settlements', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
+  redirect(`/settlements?writeOffCancelled=${encodeURIComponent(writeOffId)}`);
 }

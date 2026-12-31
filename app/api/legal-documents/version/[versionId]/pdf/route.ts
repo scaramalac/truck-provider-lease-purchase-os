@@ -12,7 +12,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ vers
   // Controlled-export governance: single legal-version downloads are record-grain
   // exports of exactly the artifact bytes the governed package-zip carries in bulk —
   // leaving them ungoverned would bypass the boundary member-by-member.
-  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1 });
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1, artifact: 'legal_version', format: 'pdf'});
   if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     return recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'legal_version', format: 'pdf', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'record', rowCount: 1, byteLength: document.pdf_bytes!.length, artifactHash: fingerprintExportContent(document.pdf_bytes!) });

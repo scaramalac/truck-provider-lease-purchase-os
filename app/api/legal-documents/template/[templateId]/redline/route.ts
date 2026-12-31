@@ -23,7 +23,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ temp
     const content = await fs.readFile(filePath, 'utf8');
     // Controlled-export governance: redline diffs are record-grain exports of
     // legal-package content leaving organizational control.
-    const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1 });
+    const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1, artifact: 'legal_redline', format: 'diff'});
     if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       requestId = await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'legal_redline', format: 'diff', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'record', rowCount: 1, byteLength: Buffer.byteLength(content), artifactHash: fingerprintExportContent(content) });
