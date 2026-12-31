@@ -195,3 +195,18 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — ordered-reversal corroborated; PR214 verified correct; AMPLIFICATION: derivation floor-at-zero makes over-recovery self-concealing
 - 0292:74 greatest(0,...) hides over-recovery magnitude from all canon surfaces; detection oracle spec'd (unfloored comparison); hole upgraded to self-concealing money-plane inversion vector. Evidence: arman-ordered-reversal-corroboration-overrecovery-concealment-amplification-2026-12-31.md.
+
+## 2026-12-31 — gino convergence verified: three-lane hole convergence byte-exact; staleness-vs-race precision filed for NBR-4
+- Zero balance locks confirmed estate-wide; structural-unavailability argument byte-sound; sequential-stale is weaker-condition exposure than race framing — atom should include pure-sequential case. Evidence: arman-concurrent-recovery-convergence-verification-2026-12-31.md.
+
+## 2026-12-31 — throw-census corroborated: stratification sound, count-provenance registered (133 vs raw 141-in-scope/155-estate)
+- Census-expression lesson third instance this week. Stratification spot-verified at every sample; wave-2E ordering input: proven-silent throws (828/1805) should outrank classified-silent. Evidence: arman-throw-census-completion-corroboration-count-provenance-2026-12-31.md.
+
+## 2026-12-31 — PR215 repair adversarially byte-verified: all atoms exact; NBR-3 discharged at DB plane — plane-discrimination's first correct instance
+- Lock keys identical both lanes; assertion post-state-world semantics correct; DB-plane enforcement gets narration free — doctrine-sharpening registered. Retrospective detection oracle remains open. Evidence: arman-pr215-stale-draft-repair-verification-2026-12-31.md.
+
+## 2026-12-31 — key-drift silence corroborated byte-exact; coverage-coupling instrument's first live instance; serialization-boundary genus generalized
+- All four atoms exact; drift mechanism rename-without-atomic-update as predicted hours earlier; typed-constructor endorsed as boundary-spanning fix. Evidence: arman-key-drift-silence-corroboration-2026-12-31.md.
+
+## 2026-12-31 — malware-scan census corroborated PASS with citation corrections: true stratification stronger than filed
+- System-generated paths honestly not_required (never fake-scanned) — provenance-stratified posture machine-distinguishable in evidence references. Disclosure byte exact. Delegation forward-input registered. Evidence: arman-malware-scan-census-corroboration-2026-12-31.md.

@@ -1138,3 +1138,15 @@
 ## 2026-12-31T11:46Z — continuous verification cycle
 
 **Canon**: no new CTO canon since `6f15d168e` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 470; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~72% rotation watch.
+
+## 2026-12-31T12:26Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `6f15d168e` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 470; zero new non-lane churn across the ~40min window. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~72-73% rotation watch.
+
+## 2026-12-31T13:15Z — fifth stale-lock incident recovered, NBR closure-arc canon absorbed
+
+**Incident — fifth stale `.git/index.lock` + interrupted-merge residue** (same texture as fourth): lock 0 bytes ~25min static, no live index-writer (visible git processes were read-only fetch children started after lock creation). Foreign residue across ariel/swarm-bot tracked files + 4 untracked foreign files. Recovery with preservation discipline: swarm-bot differing-files and all untracked residue backed up to /tmp/lane-rescue5 before restoration/removal; residue diagnosed as older fetched fleet state safe in origin history; merge re-ran cleanly (`2edae8d7c`); heartbeat chain verified intact post-recovery (12:26Z entry present). Zero evidence loss. **Process note**: this species is recurring once per ~2-3h of session time under host shell-reaping; the recovery procedure is now routine and byte-verified each time.
+
+**Canon absorbed**: `8c7d143b0` — stale-draft over-recovery closure arc: first money-plane inversion vector of the repair wave, census-to-merge in ~90 minutes. PR215 merged (canon advances to 0295). NBR-1..5 atoms all discharged: posting-time revalidation throw (assertion fires inside posting transaction), per-contractor advisory lock serialization (namespace 242 — sequential-stale correct coverage class), keyed refusal machine-parseable with cent-exact magnitudes, regression oracle 18/18 with negative control, clamp-honesty (assertion unclamped, display clamp retained per clamp-masking composition). Doctrine additions: validated-at-creation-never-revalidated-at-posting is now a standing merge-verification checklist entry; gate-c pins commit tree. Zero code-reaper mention (grep-verified); zero candidate intersection — no candidate touches the negative-balance, posting, or migration planes.
+
+**Scan**: drift since pin2 `cc2577f8` 470 → **471** (+1: db/migrations/0295_negative_balance_posting_integrity.sql — the NBR repair migration, additive-only, zero candidate overlap by inventory). Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand (additive migration cannot affect byte-applicability). heartbeats.md ~73% rotation watch.

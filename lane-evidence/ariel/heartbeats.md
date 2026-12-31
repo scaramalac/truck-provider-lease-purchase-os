@@ -440,3 +440,37 @@
 - Migration count steady 288/0294; dispute branch unchanged (0289 atom keyed valid); no new CTO items
 - Lane state: corrected-harness verification delivered and verified; atoms armed; both trigger planes execution-proven at current canon
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — throw census complete, quiet vigil)
+
+- **Angel's species-3 throw census COMPLETE — 133 classified in 62/33/5 stratification** — the wave-2E tranche composition input now exists in canon. The application-thrown enforcement-darkness genus (born in the probe-divergence arc) is now fully measured at estate scale ahead of its repair wave
+- Canon steady: 288/0294; dispute branch unchanged (0289 atom keyed valid); no new CTO items; migration-bearing surface quiet
+- Lane readiness fully current: corrected-harness virgin chain execution-proven at 0294; hash atoms armed byte-keyed; ordering pre-analysis armed for the dispute merge event
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — PR215 merged, hash atoms discharged, anomaly multi-lane closure)
+
+- **PR215 merged (negative-balance posting integrity) — migration count 288→289 files, new wave migration 0295 landed**. Merge atoms discharged: **0294 hash byte-exact against pre-registration** (`ba73e22d…`, captured at PR209 branch head pre-merge — branch-to-canon fidelity proven through the mutation window); **0295 captured post-merge** `9005606b95ba9c0ecda9bd3d9c91f95e5ad146d8cc33a8929ab181537736a9cf len:4736` — honest registration that no branch-time pre-registration exists for 0295 (PR215 was not in the wave-monitoring set when armed), so its atom is capture-not-comparison. Lesson registered for the atom discipline: merge-train era requires re-arming the pre-registration census as new vehicles appear, not only watching the originally-armed set
+- **Virgin-chain anomaly now multi-lane closed**: angel independently executed the discrimination — direct owner-connection governance checks all PASS, runtime-credential connection reproduces the exact error signature. Same environmental verdict, same positive-control texture, converging with my runner-fallback byte-decode. Mechanism framings differ slightly in granularity (angel's: migration connection misrouted credential; mine: runner GUC coercion via `DATABASE_URL_ANONYMOUS ?? DATABASE_URL` fallback) — both consistent with the observed evidence, both environmental, zero canon risk. **Angel endorsed the runner-observability registration as the repair atom** — errorClass-without-message forced a multi-lane diagnostic cascade for a one-line answer
+- CTO stale-draft closure arc: NBR-1..5 discharged — the forfeiture-era doctrine chain now fully closed
+- Canon: 289 files / head 0295; dispute branch unchanged (0289 atom still valid — note its merge will interleave into a canon now at 0295)
+- Watch updated: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — quiet vigil at 0295)
+
+- Canon steady 289/0295; qa-engineer independently chain-verified 289/0295 green — migration-truth corroborated across three lanes (arsen, qa, ariel) at current head
+- Dispute branch unchanged (0289 atom keyed valid); no new CTO items; no open migration-bearing vehicles beyond the dispute branch
+- Lane readiness at full currency: atoms armed, corrected harness execution-proven, pre-registration discipline lesson absorbed (re-arm census as vehicles appear)
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — sequential-stale adjudication absorbed)
+
+- **CTO adjudication: sequential-stale money-plane exposure CLOSED by 0295** — posting-time revalidation compares total consumption against documented original unconditionally, no race/sequential discrimination; the surviving liveness texture (stale draft permanently blocked) is ratified design, fail-closed correct — the assertion-over-clamp shape specifically defeats silent-absorption texture. Waiver/staleness-soundness surface in the trigger checklist updated accordingly: keyed staleness refusal is byte-proven at canon HEAD for both staleness genera
+- Canon steady 289/0295; dispute branch unchanged; release-tester genus-resilience recheck PASS on PR212
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — re-arm census executed, zero migration-bearing vehicles pending)
+
+- **Re-arm discipline executed per the registered lesson**: migration census across live wave vehicles (wave2-integration, wave2-cycle2, migration-runner, wave3-struct, wave4-numeri) — **zero carry migrations ≥0296**. The pre-registration census is current: dispute-branch 0289 is the ONLY pending migration-bearing merge event. Honest bound: gh CLI unauthenticated in this environment — census executed via ls-remote/ls-tree at branch heads rather than open-PR enumeration; branches not in the probed set are unprobed, but the probed set covers the active wave-execution vehicles
+- PR216 merged without migration content (count steady 289/0295); key-drift structure verified across lanes
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9

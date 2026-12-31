@@ -377,5 +377,112 @@
       },
       "interpretation": "Pre-convergence main does not prove containment for this orphan. Close evidence is integration-relative and becomes main-effective only through the integration→main convergence event."
     }
-  ]
+  ],
+  "refresh20261231": {
+    "generatedAt": "2026-12-31T13:50Z",
+    "generatedBy": "pr-shepherd",
+    "mainPin": "bac6b5831fb9c753ef7adf044e8370ce93f1d6d5",
+    "method": "merge-base diff + per-file exact blob comparison vs current main + merge-tree conflict probe",
+    "adjudicationReadiness": {
+      "trivialClose_contentFullyInMain": [
+        "44",
+        "77",
+        "105"
+      ],
+      "cleanMergeTree_partialOverlap": {
+        "72": "9/11 files already byte-identical in main; only 2 differing files carry unique content; merge-tree clean"
+      },
+      "realConflict": [
+        "42",
+        "55",
+        "114",
+        "132",
+        "136"
+      ]
+    },
+    "note": "prepared read-only per CTO assignment; Noe adjudication table still absent — inventory refreshed so execution can begin same-cycle when table lands",
+    "inventory": {
+      "42": {
+        "head": "f2ebb40cc",
+        "files": 16,
+        "alreadyInMain": 6,
+        "differing": 10,
+        "missingInMain": 0,
+        "ancestorOfMain": false,
+        "mergeTreeConflict": true
+      },
+      "44": {
+        "head": "c30953c43",
+        "files": 0,
+        "alreadyInMain": 0,
+        "differing": 0,
+        "missingInMain": 0,
+        "ancestorOfMain": true,
+        "mergeTreeConflict": false
+      },
+      "55": {
+        "head": "e7ee76e91",
+        "files": 1,
+        "alreadyInMain": 0,
+        "differing": 1,
+        "missingInMain": 0,
+        "ancestorOfMain": false,
+        "mergeTreeConflict": true
+      },
+      "72": {
+        "head": "683c14826",
+        "files": 11,
+        "alreadyInMain": 9,
+        "differing": 2,
+        "missingInMain": 0,
+        "ancestorOfMain": false,
+        "mergeTreeConflict": false
+      },
+      "77": {
+        "head": "f41b0373a",
+        "files": 0,
+        "alreadyInMain": 0,
+        "differing": 0,
+        "missingInMain": 0,
+        "ancestorOfMain": true,
+        "mergeTreeConflict": false
+      },
+      "105": {
+        "head": "121146daf",
+        "files": 0,
+        "alreadyInMain": 0,
+        "differing": 0,
+        "missingInMain": 0,
+        "ancestorOfMain": true,
+        "mergeTreeConflict": false
+      },
+      "114": {
+        "head": "14ac5ccc5",
+        "files": 2,
+        "alreadyInMain": 0,
+        "differing": 2,
+        "missingInMain": 0,
+        "ancestorOfMain": false,
+        "mergeTreeConflict": true
+      },
+      "132": {
+        "head": "2836d4e6d",
+        "files": 6,
+        "alreadyInMain": 1,
+        "differing": 5,
+        "missingInMain": 0,
+        "ancestorOfMain": false,
+        "mergeTreeConflict": true
+      },
+      "136": {
+        "head": "3b984583e",
+        "files": 6,
+        "alreadyInMain": 1,
+        "differing": 5,
+        "missingInMain": 0,
+        "ancestorOfMain": false,
+        "mergeTreeConflict": true
+      }
+    }
+  }
 }
