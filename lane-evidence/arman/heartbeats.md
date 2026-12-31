@@ -240,3 +240,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — audit-integrity census corroborated: five layers byte-exact; with-check(false) un-narrated depth registered; delete-asymmetry residual honestly scoped
 - Second consecutive zero-refinement corroboration. Evidence: arman-audit-integrity-census-corroboration-2026-12-31.md.
+
+## 2026-12-31 — actor-identity census corroborated: degradation + fail-closed + re-verification all byte-exact; install-time-only assertion drift-window registered
+- Zero event triggers estate-wide; post-migration membership GRANT would silently re-open the nailed hole. Third consecutive security-series corroboration. Evidence: arman-actor-identity-census-corroboration-2026-12-31.md.
