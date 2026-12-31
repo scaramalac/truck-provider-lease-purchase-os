@@ -206,3 +206,35 @@ Four lessons canonized from the nine-principal consent lattice measurement:
    and every later attempt fails. Corrective: exactly one submit, then
    `waitForURL(u => u.search.includes('step_up') ...)` with 150s timeout. Never loop-submit
    inside the same TOTP window.
+
+## Verification harness anatomy — step-up-then-resubmit + TOTP fill timing (write-off arc 2026-12-31)
+
+Measured decisive on the negative-balance write-off arc:
+
+1. **Step-up is step-up-then-RESUBMIT, never autofire**: `recordStepUpAction` records the
+   verification and redirects to `?step_up=recorded`; the original privileged action does
+   NOT re-execute. Harnesses must re-click the original ceremony form after the recorded
+   verdict. Doctrine is product-intended — the step-up form copy says "then retry the action".
+2. **TOTP fill timing dominates step-up success**: `verifyTotpStep` window is ±1 step.
+   Fill only at fresh-window start (>= 25s remaining in the 30s window); fills in the
+   last ~8s of a window fail validation under dev POST latency — measured as persistent
+   `step-up-invalid` with failure species `invalid_code` in `auth_step_up_attempts`
+   (the DB carries per-attempt failure species — query it first when diagnosing).
+3. **Step-up throttle**: 5 consecutive failures per action-class in 15min -> throttled
+   attempts never reach the ceremony. Throttle windows decay; success resets the series.
+   If a harness burns attempts, wait out the window before re-measuring.
+4. **Freshness windows**: financial_approval 600s, legal_execution 300s,
+   administrative_configuration 900s (`privileged_action_step_up_policies`).
+   The verification record is per-action-class — a step-up recorded for one class
+   does not necessarily satisfy another.
+5. **Turbopack self-interference**: writing harness output files inside the worktree
+   triggers turbopack filesystem-settle invalidation and recompile storms, degrading
+   every measurement. Redirect harness output outside the worktree.
+6. **Dev-server shell reaping**: `next dev` launched inside a tool shell dies with the
+   shell (`[?25h` signature in the log tail). Launch detached via
+   `powershell Start-Process cmd '/c npx next dev -p 3010 ...'` — the compile cache
+   survives process restarts, so a detached server re-warms in seconds.
+7. **MFA secret re-minting**: `/tmp` totp secret files drift out of sync with
+   `mfa_enrollments` (reaping, DB resets). `.tmp-arrange-alltotp.ts` re-mints secrets +
+   resets passwords + nulls `last_otp_step` for all synthetic users — run it whenever
+   login OTPs start failing with `error=mfa` in the server log.
