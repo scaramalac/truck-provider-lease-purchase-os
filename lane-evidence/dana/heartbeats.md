@@ -1010,3 +1010,5 @@ Committing and pushing.
 - 2026-12-31T13:26:00Z — c669 verification published: PARTIAL-DETECTION x2 — migration 0295 (the wave's own schema substrate) unreported alongside three correctly-enumerated files; count near-exact at race floor; enumeration-completeness oracle corrective pre-registered. DEFECT-18 age 190, RESIDUAL-2 age 127. Report pushed.
 
 - 2026-12-31T13:57:23Z — c670 verification published: CORROBORATED true-zero x5 (empty tree-diff); count 25 vs 28-full/18-fp race texture. Canon queue 3-deep — pivoting to stale-draft-overrecovery/virgin-chain/sequential-stale-residual next. DEFECT-18 age 191, RESIDUAL-2 age 128. Report pushed.
+
+- 2026-12-31T13:58:22Z — stale-draft over-recovery closure-arc verification published: PR215 merge + NBR-1/2/3 byte-verified in-canon (revalidation at 1608 inside posting txn, advisory lock namespace 242 both planes lock-before-revalidate, keyed refusal token byte-exact); FOR-PROJ-7 lattice convergence registered across two independent waves; 90-minute closure arc vs merge-latency defect polarity texture. DEFECT-18 age 191, RESIDUAL-2 age 128. Report pushed.
