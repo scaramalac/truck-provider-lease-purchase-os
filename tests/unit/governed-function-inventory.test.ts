@@ -34,9 +34,9 @@ describe('governed function inventory comprehensiveness', () => {
       legal_record_synthetic_reconciliation_confirmation: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
       record_privileged_step_up_ceremony: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
       record_enforcement_flash: 'management-transaction-internal governed function invoked through a caller-supplied transaction client inside withDbContext from enforcement-error handling only, not an approved bare outer direct-access exemption',
-      step_up_record_attempt_scoped: 'management-transaction-internal governed ceremony-attempt recording function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
-      step_up_recent_failure_count_scoped: 'management-transaction-internal governed throttle-oracle function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
-      settlement_negative_balance_outstanding: 'management-transaction-internal governed derivation oracle invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption'
+      settlement_negative_balance_outstanding: 'transaction-internal derivation oracle invoked inside governed settlement posting, sweep-recovery and write-off closure chains through a caller-supplied transaction client, never called directly from request lanes',
+      step_up_record_attempt_scoped: 'management-transaction-internal governed ceremony-throttle function invoked through a caller-supplied transaction client inside withDbContext from the step-up verification lane only, not an approved bare outer direct-access exemption',
+      step_up_recent_failure_count_scoped: 'management-transaction-internal governed throttle-count oracle invoked through a caller-supplied transaction client inside withDbContext from the step-up verification lane only, not an approved bare outer direct-access exemption'
     });
   });
 
