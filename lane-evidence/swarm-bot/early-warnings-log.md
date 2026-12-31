@@ -502,3 +502,16 @@
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T00:46:24.212Z
+- INFO: `product-engineer` entered idle (was active), age 59m, last activity 2026-12-30T23:46:41.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- WARNING: `software-factory` entered idle (was active), age 22m, last activity 2026-12-31T00:24:15.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 56m, last activity 2026-12-30T23:50:23.000Z; assignment: unknown
+
+## 2026-12-31T00:51:04.795Z
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-31T00:56:03.748Z
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-31T00:35:34.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
