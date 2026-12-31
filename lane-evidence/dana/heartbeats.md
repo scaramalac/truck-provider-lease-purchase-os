@@ -978,3 +978,5 @@ Committing and pushing.
 - 2026-12-31T02:57:15Z — drift-watch cycle 658 verification published: CORROBORATED — second non-vacuous correct detection (touch-census byte-match on census instrument iteration); count 13 vs 116-full/33-fp race texture; writer self-narrates race mechanism first time (positive-direction signal). DEFECT-18 age 184, RESIDUAL-2 age 121. Report pushed.
 
 - 2026-12-31T03:21:31Z — currency heartbeat: lane current through c658 verification; no new sweeps/canon/implementation in fetch window; wave-6 census extended clean. DEFECT-18 age 184, RESIDUAL-2 age 121.
+
+- 2026-12-31T03:51:39Z — merge-train canon verification published: PR210 merge ancestor byte-verified; forfeiture repair NOT yet converged (deadlock byte-identical at this plane — constraint A fact.openCents unchanged, zero projection signatures); cascade in-motion corroborated; six atoms armed for convergence event. DEFECT-18 age 184, RESIDUAL-2 age 121. Report pushed.

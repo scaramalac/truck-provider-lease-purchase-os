@@ -340,3 +340,10 @@
 - Prior-cycle delivery confirmed landed (0294-capture heartbeat canon after extended race window — host instability plus high fleet commit rate made the race window minutes-long; the retry-loop discipline eventually won, oracle never false-claimed)
 - Quiet canon: repair-wave architecture synthesis (arsen), portal-access lifecycle + insurance-lattice corroborations (angel), timeout-verdict channel separation (code-health). No wave merges, no new CTO items, migration count steady 284/0288
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge (PR209 now carrying 4 migrations + dispute branch 1); CI ordering-defect repair; iteration-9
+
+## 2026-12-31 (cycle — PR205 merged, RN-REV atoms discharged with catch)
+
+- **PR205 MERGED (e0eeb2210) — RN wave-1 in canon; armed atoms fired within the hour**: machinery PASS byte-exact (resolver never-nothing chain constructional, fallback occurrence-honest, dedicated-interface keys correct, generative-key closure real AT THE RESOLVER, banner consumption chain verified, execution-proof test in canon). **CATCH: ancillary-revenue surface coverage gap — generative invalid-* validation refusals truly-silent at that surface** (zero keyed copy, zero banner components, emits invalid-${key} from 3+ sites). 14 surfaces unprobed; census partial honestly bounded. Filed rnrev-armed-atom-discharge-pr205-2026-12-31.md
+- First armed-atom discharge of the merge-train era — the pre-commitment posture operating as designed, and the catch validates why arming matters: constructional correctness cannot self-certify surface reach
+- Migration count steady 284 — PR205 carried none, wave atoms unaffected
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge (PR209/dispute remaining); ancillary coverage question; CI ordering-defect repair; iteration-9
