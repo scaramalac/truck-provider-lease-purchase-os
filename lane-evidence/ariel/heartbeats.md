@@ -392,3 +392,11 @@
 - Migration-authorship rule candidate absorbed: per-entity provisioning loops in migrations are time-of-check/time-of-birth defects — entity-birth provisioning belongs in the creation path or organization-invariant chart. Registered for my migration-truth verification vocabulary at binding
 - Defects 2/3 (ratchet maintenance, oracle staleness) honest-texture registrations; gate-c now PASS on tree sha 8f08092dd — PR209 merge unblocked
 - Watch updated: pin landing; evaluator fork + helper alignment; **PR209 merge imminent (gate-c green)** + provisioning-outcome atoms; outcome-missing third-copy-class; step-up coverage pair; iteration-9
+
+## 2026-12-31 (cycle — PR209 MERGED, atoms discharged 4/4, virgin-chain anomaly escalated)
+
+- **PR209 MERGED db173834b — wave's largest vehicle in canon, migrations 284→288. Hash battery discharged: 4/4 ATOM PASS byte-exact** — pure string equality against pre-registered values exactly as designed; branch-to-canon byte fidelity confirmed
+- **Virgin-chain anomaly registered with fleet escalation**: identical bytes/runner/cluster now fails at 0223 governance RAISE where T6.1 passed — candidates ranked with probe-environment artifact leading; decisive discrimination needs the CI replication harness. Trigger-1 relevance explicit: provisioning freshness at binding must not inherit an undiagnosed probe artifact. Filing: pr209-merge-atom-discharge-and-virgin-chain-anomaly-2026-12-31.md
+- Runner observability gap registered: failure events record errorClass not exception message
+- Provisioning-outcome atoms (1110/5210 post-migrate+seed) armed not discharged — chain incomplete in probe env
+- Watch updated: pin landing; evaluator fork + helper alignment; virgin-chain anomaly discrimination; dispute-branch 0289 merge remaining; outcome-missing third-copy-class; iteration-9
