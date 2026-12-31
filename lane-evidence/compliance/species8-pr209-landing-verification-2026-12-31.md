@@ -1,0 +1,29 @@
+# Compliance — species-8 PR209 canon-landing verification: ALL FIVE ARMED ATOMS DISCHARGED — election-theater species #8 REPAIRED at canon (2026-12-31, canon tip 0294/284)
+
+Post-landing execution of the five atoms pre-registered in species8-pr209-before-image-2026-12-31.md. Verification against canon tip 0294 (migrations 0291/0292 landed, wave machinery merged). Before-image diff byte-exact: pre-repair canon had exactly three deduct_future occurrences (approval gate, UI select, schema check) with zero consumption; post-repair anatomy below.
+
+## ATOM 1 — consumption chain existence: VERIFIED
+
+Settlement generation now queries open negative balances from prior periods at generation time (lib/actions/settlements.ts:238-248), with an anti-recirculation constraint documented in-comment — origin period must strictly precede the current period, since same-week recovery would silently re-consume the week's own negative inside its own waterfall arithmetic. Input validation is strict (lib/settlements.ts:182-190): machine-readable balance identity required, positive integer cents enforced, species membership enforced, duplicate identities rejected. The consumption chain exists end-to-end: obligation row birthed atomically at posting (lib/actions/settlements.ts:1601-1607 — insert inside the posting transaction when net < 0 under election) → queried at subsequent generation → recovered through the waterfall → outstanding derives from obligation minus posted recovery lines (migration 0291 derivation function — no mutable outstanding column to drift; the floor-deferral ledger template correctly transcribed).
+
+## ATOM 2 — regime distinguishability: VERIFIED, with transparent shared-substance design registered
+
+Species-8's machine-indistinguishability is negated: origin posting diverges by species at the ledger plane (lib/actions/settlements.ts:1546 — deduct_future → account 1110 carryforward vs 1100 immediate receivable), recovery totals split by species (lines 1510-1524), write-off closure posts against the species-correct account (line 1841-1855). **Honest texture registered, not as residual theater but as disclosed design**: both species recover through identical sweep substance — the in-code doctrine comment states this openly ("they differ in ledger-presentation timing at origin posting, not in whether recovery exists", lib/settlements.ts:348-351). The contractor's weekly money outcome is species-invariant BY DESIGN — recovery aggression must not depend on ledger presentation species — while the estate's ledger posture differs exactly as the election names imply. The election now carries real effect substance at the plane it describes. Species-8 REPAIRED.
+
+## ATOM 3 — retroactivity texture: VERIFIED PROTECTIVE — correct under vesting doctrine
+
+The migration carries no backfill insert into settlement_negative_balances (census: the four inserts are privilege policy, chart-of-accounts provisioning, security-definer policy — zero data backfill). Negative settlements finalized under the void regime do not acquire retroactive recovery obligations. **Direction analysis**: this is the PROTECTIVE direction and the doctrinally correct one — imposing recovery retroactively on settlements whose elections were narration-only at execution would be adverse retroactivity against the protected party: the contractor never received effect-substance disclosure when electing. The vesting-doctrine answer is present and correct: the exposure-window population is left unencumbered rather than retroactively converted. (Synthetic-estate scoping noted: the population is development data.)
+
+## ATOM 4 — contractor visibility: VERIFIED — protection-visibility genus check PASSES
+
+The portal queries negative balances with full evidentiary depth (app/portal/page.tsx:53-60): outstanding derivation, recovered-to-date totals from posted recovery lines, write-off state. Recovery lines are contractor-visible application lines by doctrine mandate ("never silent waterfall absorption", lib/settlements.ts:345-347) — every recovery carries machine-readable lineage (negative_balance_id FK, per-balance source reference) rendering on the settlement where it applies, visible in the contractor's own statement detail. **First plane where the protection-visibility census returns fully positive** — the repair was built with egress as a design requirement rather than retrofitted.
+
+## ATOM 5 — narration truthfulness: VERIFIED
+
+The UI election language ("carrier receivable" / "deduct future settlement", unchanged strings) now matches real effect substance — the same words that were narration-only pre-repair are now accurate descriptions. Recovery line descriptions species-differentiated and accurate ("recovery through future-settlement deduction" vs "receivable application", lib/settlements.ts:363-366). Contractual-basis narration discloses the shared 25%-of-positive-above-floor cap with no interest/penalty/administrative fee — recovery-boundedness is disclosed at the line level where reliance forms.
+
+## Verdict for the adjudication record
+
+**Species-8 (election theater at the negative-handling plane) is REPAIRED at canon.** All five pre-registered atoms discharge positive. Repair quality observations for the template inventory: derivation-coherent outstanding (no mutable column), anti-recirculation period constraint, atomic birth at posting, contractor-visibility-by-design, vesting-correct retroactivity. The wave-machinery landing validates the pre-registration doctrine — the before-image prevented hindsight reconstruction, and every atom discharged against byte-stable citations. Write-off closure machinery (0292) present with species-correct ledger posting; step-up throttle pair (0293/0294) outside this atom's scope.
+
+Noise discipline: single discharge artifact. Illinois V5/V4 scan negative. Zero controlled-surface writes.
