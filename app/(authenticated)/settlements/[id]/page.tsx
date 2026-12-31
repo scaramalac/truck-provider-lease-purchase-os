@@ -47,7 +47,7 @@ export default async function SettlementStatementPage({ params }: { params: Prom
       [context.organizationId, id]
     );
     const negativeBalanceRecoveries = await db.query(
-      `select sl.id,sl.negative_balance_id,-sl.amount_cents::text recovered_amount_cents,b.negative_handling,origin_ss.period_end::text origin_period_end
+      `select sl.id,sl.negative_balance_id,(-sl.amount_cents)::text recovered_amount_cents,b.negative_handling,origin_ss.period_end::text origin_period_end
          from settlement_lines sl
          join settlement_negative_balances b on b.organization_id=sl.organization_id and b.id=sl.negative_balance_id
          join settlement_statements origin_ss on origin_ss.organization_id=b.organization_id and origin_ss.id=b.origin_settlement_statement_id
