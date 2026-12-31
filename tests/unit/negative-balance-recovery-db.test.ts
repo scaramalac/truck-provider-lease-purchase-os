@@ -342,6 +342,82 @@ describe('negative-balance recovery — execution-proven effect chain', () => {
     expect(Number(finalOutstanding.rows[0]!.outstanding)).toBe(0);
   });
 
+  it('stale-draft over-recovery refused at posting — crystallized lines revalidated unclamped, keyed throw, nothing posts', async () => {
+    const { fixture, w, preparer, approver, poster } = await postNegativeOriginWeek('deduct_future_settlement');
+    const week3Start = addDays(w.week2Start, 7);
+    const week3End = addDays(w.week2End, 7);
+    // Large positive freight in both later weeks: the 25% recovery cap exceeds the
+    // obligation, so each draft's sweep crystallizes consumption of the FULL outstanding
+    // — two drafts together must over-consume. This is the exact stale-draft shape the
+    // three-lane census byte-verified: ordinary draft latency, no adversarial intent.
+    for (const [start, lane] of [[w.week2Start, 'STALE-A'], [week3Start, 'STALE-B']] as const) {
+      await migrationFixtureDb(async (db) => {
+        await db.query(
+          `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+           values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+          [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `NEGBAL-FREIGHT-${lane}-${suffix()}`, start, 2_000_000]
+        );
+      });
+    }
+    const obligation = await systemDb(async (db) => db.query<{ id: string; original: string }>(
+      `select id, original_amount_cents::text original from settlement_negative_balances where organization_id=$1 and contractor_id=$2`,
+      [fixture.organizationId, fixture.contractorId]
+    ));
+    expect(obligation.rows).toHaveLength(1);
+    const original = Number(obligation.rows[0]!.original);
+    // Both drafts crystallize BEFORE either posts — each sees the identical outstanding.
+    const draftA = await draftWeek(fixture, w.week2Start, w.week2End, preparer);
+    const draftB = await draftWeek(fixture, week3Start, week3End, preparer);
+    const consumed = async (statementId: string) => {
+      const rows = await systemDb(async (db) => db.query<{ amount: string }>(
+        `select amount_cents::text amount from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type='negative_balance_recovery'`,
+        [fixture.organizationId, statementId]
+      ));
+      return rows.rows.reduce((sum, row) => sum + -Number(row.amount), 0);
+    };
+    const consumedA = await consumed(draftA);
+    const consumedB = await consumed(draftB);
+    expect(consumedA).toBeGreaterThan(0);
+    expect(consumedB).toBeGreaterThan(0);
+    expect(consumedA + consumedB).toBeGreaterThan(original);
+    // First posting succeeds — its consumption is within the documented obligation.
+    await approvePost(draftA, approver, poster);
+    // Second posting must refuse keyed at the posting-time revalidation: its frozen
+    // lines would drive total consumption beyond the documented obligation.
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: draftB }), approver, '/settlements?approved=1');
+    actorUserId = poster;
+    // Estate governed-refusal shape: the assertion's keyed throw is caught by
+    // redirectOnEnforcementError, recorded verbatim in the server-verified flash store,
+    // and surfaced as a flash redirect. The flash BYTES bind the refusal to the
+    // over-consumption assertion — not to any incidental failure in the posting path.
+    let flashId = '';
+    try {
+      await postSettlementAction(settlementForm({ settlementId: draftB }));
+      throw new Error('posting must not succeed');
+    } catch (error) {
+      const match = /redirect:\/settlements\?flash=([0-9a-f-]+)/.exec((error as Error).message);
+      expect(match, `expected flash redirect, got: ${(error as Error).message}`).not.toBeNull();
+      flashId = match![1]!;
+    }
+    const flash = await systemDb(async (db) => db.query<{ control_message: string }>(
+      `select control_message from enforcement_flashes where organization_id=$1 and id=$2`,
+      [fixture.organizationId, flashId]
+    ));
+    expect(flash.rows).toHaveLength(1);
+    expect(flash.rows[0]!.control_message).toContain('negative-balance-over-consumption');
+    expect(flash.rows[0]!.control_message).toContain('exceed the documented obligation');
+    // Nothing posted: the statement remains approved-and-unposted, and the derived
+    // outstanding reflects exactly the first settlement's consumption — never negative.
+    const state = await systemDb(async (db) => db.query<{ status: string; journal: string | null; outstanding: string }>(
+      `select ss.status, ss.journal_entry_id::text journal,
+              settlement_negative_balance_outstanding(ss.organization_id, $2)::text outstanding
+         from settlement_statements ss where ss.organization_id=$1 and ss.id=$3`,
+      [fixture.organizationId, obligation.rows[0]!.id, draftB]
+    ));
+    expect(state.rows[0]!.status).toBe('approved');
+    expect(state.rows[0]!.journal).toBeNull();
+    expect(Number(state.rows[0]!.outstanding)).toBe(original - consumedA);
+  });
   it('same-week maturity — a balance never sweeps inside its own origin week arithmetic', async () => {
     const { fixture, w, preparer } = await postNegativeOriginWeek('deduct_future_settlement');
     // an immediately-following draft in the SAME week would be rejected by overlap exclusion,

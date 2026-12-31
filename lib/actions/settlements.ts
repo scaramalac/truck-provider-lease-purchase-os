@@ -1373,6 +1373,15 @@ export async function postSettlementAction(formData: FormData) {
     );
     const statement = statementResult.rows[0];
     if (!statement || statement.status !== 'approved' || statement.journal_entry_id) redirect('/settlements?error=not-postable');
+    // Negative-balance consumption serialization (stale-draft over-recovery closure):
+    // posting must mutually serialize with creation-time sweep scans AND with other
+    // postings for the same contractor — the same advisory key the creation lane takes.
+    // Without this, a concurrent creation scan reads outstanding mid-transaction and
+    // crystallizes lines against capacity this posting is in the act of consuming.
+    await db.query(
+      `select pg_advisory_xact_lock(hashtextextended($1, 242))`,
+      [`settlement-negative-balance-contractor:${context.organizationId}:${statement.contractor_id}`]
+    );
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
     const legalEntityId = entity.rows[0]?.id;
     if (!legalEntityId) throw new Error('Truck Provider legal entity missing');
@@ -1591,6 +1600,12 @@ export async function postSettlementAction(formData: FormData) {
       [context.organizationId, settlementId, statement.contractor_id]
     );
     await db.query(`select assert_settlement_floor_posting_integrity($1)`, [settlementId]);
+    // Posting-time revalidation (stale-draft over-recovery closure): recovery lines
+    // crystallized at draft-creation time against outstanding-as-of-creation. Consumption
+    // since then — by any other posted settlement — is invisible to those frozen lines.
+    // The assertion re-derives consumption across the posted record unclamped and throws
+    // keyed where this statement's lines would over-consume the documented obligation.
+    await db.query(`select assert_settlement_negative_balance_posting_integrity($1)`, [settlementId]);
     // Negative-balance obligation activation (cosmetic-governance repair): a posted
     // negative-net settlement under either election species creates the recovery-tracked
     // obligation row exactly here — inside the posting transaction, after the statement is
