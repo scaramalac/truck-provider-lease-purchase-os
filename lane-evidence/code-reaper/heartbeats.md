@@ -1130,3 +1130,7 @@
 - `e4d8e4685` — era-resolution retroactivity constraint ratified: operator-resolution flow is the ONLY retroactivity mechanism (no migration backfill ever); era resolution MUST write obligation rows carrying each settlement's ORIGINAL recorded election; uniform write-off default FORBIDDEN as second-generation election-theater; theater-probe pair pre-registered as the acceptance fixture. Binds wave-2C; does not block 2A/2B. Zero code-reaper mention in both (grep-verified).
 
 **Wave-intersect re-verification**: drift since pin2 `cc2577f8` stable at 469; nonlane-since-train 56 → 58 (+lib/observability.ts, +scripts/migrate.ts). Exact-match intersect: cr-dc-010 → scripts/migrate.ts hit (canonical). Apply-check: cr-dc-010 APPLY-PASS. Semantic verification: `planMigrationDirectory` count-in-current=1 (definition only), repo-refs=1 (migrate.ts itself only) — **zero external references post-wave, dead-still-dead CONFIRMED**. cr-dc-007r/013/014 re-verified APPLY-PASS. Candidates: 15 PASS + 3 repinned v2/v3s all stand. heartbeats.md 288,332+/400k (72%).
+
+## 2026-12-31T11:31Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `e4d8e4685`/`6f15d168e` (both absorbed). **Scan**: drift since pin2 `cc2577f8` 469 → **470** (+1: tests/unit/settlement-statement-narration.test.ts — wave-2A narration-plane test, additive-only, zero candidate overlap by construction). Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~72% rotation watch.
