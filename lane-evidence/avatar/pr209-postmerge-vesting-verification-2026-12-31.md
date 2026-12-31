@@ -27,3 +27,7 @@ Pre-merge, approval required the election since the cosmetic era and nothing blo
 **PMV-3 (regression at merged canon)**: the PR209 portal-touching surfaces (portal/page.tsx +23, portal/settlements/[id] +29, settlement-statement.tsx +11) — execution-grade regression at the new main. Executing this window.
 
 **Verdict**: vesting gap byte-verified shipped; materiality population-dependent with backfill-required posture registered on robustness grounds; gate-discharge governance observation filed; atoms armed for the repair tranche.
+
+## PMV-1 execution result (same-cycle): lane environment population-zero
+
+Avatar2 census executed: zero posted negative-net settlements, zero elected — the stranded population in the one environment lane controls is zero. Materiality calibration honest-registered: the gap is structural, non-materialized at lane's plane. The backfill requirement stands on vesting-by-construction grounds — the dam-era exposure window covered environments lane cannot census, and robustness posture for financial machinery does not depend on population luck.
