@@ -163,8 +163,13 @@ function git(args, options = {}) {
       // command still fails the retry and the fail-loud pin fires byte-identically. Evidence
       // doctrine is untouched: publication still requires the scan to actually complete.
       const timeoutKill = Boolean(error.killed) || /ETIMEDOUT|timed out/i.test(String(error.message || ''));
-      if ((spawnLevelFlake || timeoutKill) && attempt < maxAttempts) {
-        console.error(`[git:retry] ${spawnLevelFlake ? 'spawn-level ETIMEDOUT' : 'timeout-kill under host load'} on attempt ${attempt} for: ${args.slice(0, 3).join(' ')} — transient infra texture, retrying`);
+      // transient object-read ENOSYS (scan-9 void 2026-12-31): 'unable to open loose object ...
+      // Function not implemented' is a Windows-host filesystem-level flake (load/AV interference),
+      // byte-verified transient — the same object reads clean immediately after. Genuine corruption
+      // does NOT match this signature and still fails loud after retries.
+      const objectReadFlake = /unable to open loose object[\s\s]*Function not implemented/i.test(String(error.stderr || '') + String(error.message || ''));
+      if ((spawnLevelFlake || timeoutKill || objectReadFlake) && attempt < maxAttempts) {
+        console.error(`[git:retry] ${spawnLevelFlake ? 'spawn-level ETIMEDOUT' : objectReadFlake ? 'transient object-read ENOSYS' : 'timeout-kill under host load'} on attempt ${attempt} for: ${args.slice(0, 3).join(' ')} — transient infra texture, retrying`);
         sweepStaleGitLocks();
         continue;
       }
