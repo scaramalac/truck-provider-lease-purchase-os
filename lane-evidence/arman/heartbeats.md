@@ -195,3 +195,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — ordered-reversal corroborated; PR214 verified correct; AMPLIFICATION: derivation floor-at-zero makes over-recovery self-concealing
 - 0292:74 greatest(0,...) hides over-recovery magnitude from all canon surfaces; detection oracle spec'd (unfloored comparison); hole upgraded to self-concealing money-plane inversion vector. Evidence: arman-ordered-reversal-corroboration-overrecovery-concealment-amplification-2026-12-31.md.
+
+## 2026-12-31 — gino convergence verified: three-lane hole convergence byte-exact; staleness-vs-race precision filed for NBR-4
+- Zero balance locks confirmed estate-wide; structural-unavailability argument byte-sound; sequential-stale is weaker-condition exposure than race framing — atom should include pure-sequential case. Evidence: arman-concurrent-recovery-convergence-verification-2026-12-31.md.
