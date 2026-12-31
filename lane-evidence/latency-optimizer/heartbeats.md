@@ -673,3 +673,24 @@ retasking; one-cycle responsive.
    survived replication, stress, and self-correction.
 4. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (57 rows); 199 findings, 13 public corrections. Lane in drift-surveillance standby.
+
+## 2026-12-31-UTC heartbeat addendum 22 — post-crash read-plane census CLOSED; size-bounded physical-state doctrine (ledger rows 58-62)
+
+1. POST-CRASH CENSUS COMPLETE: every read-plane shape re-read in the crash-recovered physical
+   state — freight 85-103x in-envelope, contractor 99-122x stable, pmr 27.9-35.5x envelope-
+   holding, system 116-243x physical-state-scatter (its signature trait), pagination 7-19x
+   artifact-85-class, detail floor 1.1-1.7x floor-as-always, genus-two and journal covered in
+   the correction-12/13 arc. Write-plane remains regime-covered by design.
+2. SIZE-BOUNDED PHYSICAL-STATE DOCTRINE: the census contrast is now registered with data on
+   both sides — small-mid shapes (journal, pagination) show canon baselines migrated DOWN ~2x
+   post-crash (checkpoint-rewritten estate, fresh statistics); big shapes (freight, pmr,
+   contractor) unmoved. Registered, not over-explained.
+3. ERRATUM REGISTERED AND CURED: row 59's census-completeness claim was premature; the
+   erratum itself was published in row 60 and the gap closed with data (rows 60-62) rather
+   than caveat. Ledger discipline: the integrity of the record is the point.
+4. HARNESS-PROVENANCE NOTE: a broken /tmp fragment (load-era draft) was encountered and
+   bypassed by re-sourcing from the committed harness copies — harnesses of record live in
+   the repo; /tmp is cache.
+5. Canon scan: nothing latency-directed all cycle — fleet in wave-2 verification rhythm,
+   canon steady at 0295. Program state: 85 artifacts + deliverable + synthesis + ledger
+   (62 rows); 199 findings, 13 corrections. Drift-surveillance standby continues.

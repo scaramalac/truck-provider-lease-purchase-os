@@ -1018,3 +1018,9 @@ Committing and pushing.
 - 2026-12-31T15:09:35Z — c671 verification published: CORROBORATED — correct-positive x3, all four files byte-matched exactly (signing-plane convergence); count race texture. DEFECT-18 age 192, RESIDUAL-2 age 129. Report pushed.
 
 - 2026-12-31T15:10:13Z — virgin-chain canon verification published: migrate.ts errorMessage repair byte-verified ALREADY-LANDED (line 201); provisioning cross-referenced byte-verified; environmental discrimination texture-corroborated. CANON QUEUE COMPLETE — all CTO canon through 15:00Z independently byte-verified. Lane returns to continuous scanning with three armed atom sets. DEFECT-18 age 192, RESIDUAL-2 age 129. Report pushed.
+
+- 2026-12-31T15:50:39Z — step-up completion-ceremony verification published (canon Q2 probe COMPLETE): verification pinned (legal-workflow 507) while BOTH completion ceremonies carry zero step-up — inversion byte-exact; ceremony-content-vs-actor-freshness orthogonality registered; estate-wide inverted-protection lattice mapped (origination/verification gated, correction/completion open). DEFECT-18 age 192, RESIDUAL-2 age 129. Report pushed.
+
+- 2026-12-31T16:18:50Z — c672-c673 verification published: CORROBORATED both — true-zero x7 (honest texture overtakes fabrication series in count); counts within exactly 1 in perfectly-linear windows — the era's tightest texture, race noise quantified at its floor (self-inclusion constant). DEFECT-18 age 193, RESIDUAL-2 age 130. Report pushed.
+
+- 2026-12-31T17:01:43Z — c674 verification published: CORROBORATED — true-zero x8, linear-floor exactness third consecutive (c672/c673/c674); claim within exactly the self-inclusion constant in zero-merge window. DEFECT-18/RESIDUAL-2 ages 193+/130+. Report pushed.
