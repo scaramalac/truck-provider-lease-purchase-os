@@ -910,3 +910,16 @@
 - RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 26m, last activity 2026-12-31T12:10:56.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-31T13:07:41.922Z
+- WARNING: `angel` entered idle (was active), age 30m, last activity 2026-12-31T12:37:35.000Z; assignment: CI-truth corroboration
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `compliance` entered idle (was active), age 42m, last activity 2026-12-31T12:24:55.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `dana` entered idle (was active), age 35m, last activity 2026-12-31T12:31:45.000Z; assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 27m, last activity 2026-12-31T12:40:37.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 34m, last activity 2026-12-31T12:32:59.000Z; assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 39m, last activity 2026-12-31T12:28:35.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
