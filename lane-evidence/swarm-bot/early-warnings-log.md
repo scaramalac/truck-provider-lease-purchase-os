@@ -1075,3 +1075,17 @@
 - WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-31T15:43:02.000Z; assignment: unknown
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-31T15:44:33.000Z; assignment: V5 conformance review
 - WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-31T15:40:30.000Z; assignment: Security review/verdict relay
+
+## 2026-12-31T16:21:28.412Z
+- WARNING: `arman` entered idle (was active), age 31m, last activity 2026-12-31T15:49:32.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-31T15:58:19.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `gino` entered idle (was active), age 21m, last activity 2026-12-31T16:00:18.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 30m, last activity 2026-12-31T15:50:32.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 24m, last activity 2026-12-31T15:57:22.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `space` entered idle (was active), age 32m, last activity 2026-12-31T15:49:02.000Z; assignment: unknown
+- WARNING: `technical-writer` entered idle (was active), age 32m, last activity 2026-12-31T15:48:29.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- WARNING: `viktor` entered idle (was active), age 25m, last activity 2026-12-31T15:55:49.000Z; assignment: Independent wave verification; note stale heavy-green caveat
