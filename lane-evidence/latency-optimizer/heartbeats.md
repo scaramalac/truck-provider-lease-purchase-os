@@ -544,3 +544,30 @@ retasking; one-cycle responsive.
    negative; fixture byte-canonical.
 5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (42 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-31-UTC heartbeat addendum 17 — load-era capture series: floor stress-tested, era-record 173s, envelope 71-333x (ledger rows 43-46)
+
+1. DETAIL FLOOR STRESS-TESTED UNDER LOAD (row 43): first under-load floor test — ratios
+   noise-dominated 0.57-2.44x (both textures inflate 10-30x absolute under load, 117-311ms
+   vs quiet 9-12ms, but stay sub-incident). Floor classification survives in the sense that
+   matters: NO capturable leverage exists in this shape under any regime — hoisted parity
+   is structural (nothing to capture at 40 rows examined), not noise artifact. Every
+   classification in the program now stress-tested: leverage shapes hold or amplify in every
+   regime; the one floor shape stays floor in every regime.
+2. PAGINATION UNDER LOAD (row 44): corrected shape's first load test — compression to
+   3.5-16.7x per dual-pressure doctrine (scan-heavy load inflates hoisted proportionally
+   more at small estate scale); leverage never disappears. Artifact-85 correction reads
+   honestly across regimes: high-teens quiet, moderate under load, growing with cardinality.
+3. ERA-RECORD CAPTURE (row 46): freight day-3 drift in the heaviest contention window ever
+   recorded — canon-r1=173 SECONDS (slowest scan ever, 2.5x prior record), ratio 332.8x.
+   Envelope formally extended 71-333x and propagated to the deliverable same-cycle. THE
+   adjudication datum: unrepaired freight scan costs 2-3 MINUTES per invocation under heavy
+   production-like load; even maximally inflated, repaired texture stays under 1.5 seconds.
+   Two-order-of-magnitude worst-case gap on the flagship surface — measured, not projected.
+4. Widest host-state spread ever recorded: quiet-window hoisted 59ms to heavy-load canon
+   173s — magnitude class never broke across 46 rows. Zero broken classes.
+5. Canon scan: nothing latency-directed (fleet in enforcement/write-halt planes; gino
+   'two-genus' vocabulary is waterfall-plane, unrelated to the repair package). Migration
+   drift negative at 0288; texture drift negative; fixture byte-canonical.
+6. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (46 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
