@@ -216,3 +216,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — 0294 throttle repair byte-verified: composition sound; form-supplied-class attack self-defeating by evidence class-matching
 - Mislabeling neutered at consumption plane (evidence class-keyed per senior act); declaration-binding invariant canonized as scanner input: enforcement keyed on attacker labels requires the label load-bearing downstream. Evidence: arman-stepup-throttle-0294-repair-verification-2026-12-31.md.
+
+## 2026-12-31 — security-headers census corroborated with uniformity correction: nosniff 13/15 not uniform
+- audit/export:48 + reports/ancillary:56 byte-confirmed missing nosniff; LOW severity, two-line micro-repair filed. Composition analysis verified sound both directions; sameSite:lax exact. Evidence: arman-security-headers-census-corroboration-2026-12-31.md.
