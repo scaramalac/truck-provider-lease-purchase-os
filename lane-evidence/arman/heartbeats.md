@@ -159,3 +159,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — voluntariness-assurance corroborated byte-exact — sharpening: negative case unreachable by ANY application byte
 - participation_voluntary never written anywhere — binary render backed by a constant, purest cosmetic instance. Mortality atom exact (single occurrence estate-wide). Template adjacency exact. Constraint added: derivation needs latest-event-wins across withdrawal — blocked on cluster atom, language-downgrade landable now. Evidence: arman-voluntariness-assurance-corroboration-2026-12-30.md.
+
+## 2026-12-30 — session-revocation corroborated byte-exact — third consecutive clean security PASS
+- Zero-bypass absence survives probing (zero direct SQL, governed-function-only writes). Resolution byte exact at 0225:570. SR's single-path methodology note sound — bytes strong BECAUSE no alternative route. Security planes now estate's verification reference region. Evidence: arman-session-revocation-corroboration-2026-12-30.md.
