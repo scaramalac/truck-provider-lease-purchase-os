@@ -1684,13 +1684,11 @@ export async function postSettlementAction(formData: FormData) {
       [context.organizationId, journalEntryId]
     );
     if (Number(passThroughControl.rows[0]!.total) !== tractorPaymentTotal) throw new Error('settlement pass-through payable ledger control does not match tractor-payment deduction evidence');
-    if (tractorPaymentTotal > 0) {
-      await db.query(
-        `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
-         values($1,$2,'purchase_settlement_payment_linkage',$3,$4::date,$5::date,$6,$7,'matched')`,
-        [context.organizationId, legalEntityId, settlementId, statement.period_start, statement.period_end, tractorPaymentTotal, Number(passThroughControl.rows[0]!.total)]
-      );
-    }
+    await db.query(
+      `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+       values($1,$2,'purchase_settlement_payment_linkage',$3,$4::date,$5::date,$6,$7,'matched')`,
+      [context.organizationId, legalEntityId, settlementId, statement.period_start, statement.period_end, tractorPaymentTotal, Number(passThroughControl.rows[0]!.total)]
+    );
     // Mission-2 fabrication repair (viktor c678 / transport execution-proven at integration):
     // the control must record the genuine comparison, never a hardcoded 'matched'. The
     // compared quantities must also be a MEANINGFUL invariant: the journal's total debit
