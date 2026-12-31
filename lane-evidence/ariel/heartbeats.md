@@ -377,3 +377,10 @@
 - Sweep execution fleet-wide proceeding on other lanes — lane correctly does not duplicate coverage; the corrected instrument is theirs to run now, mine was the erratum
 - Canon steady 284/0288; CTO queue current
 - Watch unchanged: pin landing; evaluator fork + helper alignment; PR209 gate-c registration then merge; outcome-missing third-copy-class; sweep completion; CI ordering-defect; iteration-9
+
+## 2026-12-31 (cycle — step-up adjudication, portal silence confirmed)
+
+- **CTO step-up-calibration adjudication**: both calibration questions adjudicated as COVERAGE DEFECTS requiring step-up — (1) correction plane (reverse/void of posted journals unpin­ned = gate theater, the two-step laundering path); (2) signing completion ceremonies (verification pinned, terminal irreversible completion open — inverted protection). Genus registered: state-machine terminal transitions whose mutation cost is inversely proportional to their irreversibility. Bundled post-PR209 wave, not wave-blocking
+- **Portal-altitude silence confirmed** (viktor cycle-689): 8/11 ancillary outcome-missing keys silent at portal altitude — the third-copy-class repair (outcome-uncertain narration) gaining independent corroboration at the highest-severity surface; the erratum-refined finding now carries multi-lane byte verification
+- Canon steady 284/0288; PR209 register steady at 5, gate-c registration still pending
+- Watch unchanged: pin landing; evaluator fork + helper alignment; PR209 gate-c then merge; outcome-missing third-copy-class; step-up coverage pair; CI ordering-defect; iteration-9

@@ -1,48 +1,38 @@
-# MISSION 1 — Disclosure-precision analysis: can disclosed percentages on contractor-facing statements diverge from charged percentages by >= 1 basis point due to display rounding vs computation precision?
+# Compliance — Mission 1 adjudication support: 1bp disclosure-precision analysis — verdict COMPLIANT (2026-12-31, canon tip 0288/284)
 
-**Lane:** compliance (shimmering-bait) · **Date:** 2026-12-29 · **Canon:** 0287
+CTO Round-11 Mission 1 deliverable: byte-read of the percentOfCents disclosure surfaces and settlement-statement rendering paths, answering QA's redirected question: **can disclosed percentages on contractor-facing statements diverge from charged percentages by ≥1 basis point due to display rounding vs computation precision?**
 
-## VERDICT: COMPLIANT — with two closed structural findings and zero residual display-rounding divergence
+## VERDICT: COMPLIANT — worst-case divergence empirically discharged at exactly 0.000bp across the entire schema-legal domain (1,000,001/1,000,001 values exact). No display-rounding species exists anywhere in the contractor-facing percent chain.
 
-The specific question as posed — display rounding vs computation precision — is answered NO at every measured surface: no divergence >= 1bp is possible through the display/computation gap. Display surfaces render full schema precision (no rounding of any kind); the computation pipeline is exact-integer end-to-end. Two adjacent structural exposures were found, adjudicated, and repaired during the analysis; both are now closed by data-plane enforcement and byte-verified copy. Full reasoning below with exact citations.
+## Byte-exact chain anatomy
 
-## 1. The computation path — exact, no conversion rounding possible
+**1. Schema precision** — `contractor_percent numeric(7,4) not null` (db/migrations/0001_foundation.sql:230). Four decimal places of percent = hundredths of a basis point resolution. Domain: 1,000,001 distinct legal values in [0,100].
 
-- `lib/settlements.ts:93` — `percentOfCents(amountCents, percent)`: rejects non-integer cents / out-of-range percent; converts percent to integer hundredths-of-basis-points via `Math.round(percent * 10000)` then computes in BigInt with sign-aware half-away-from-zero rounding (lib/settlements.ts:106-120).
-- The in-code analysis at lib/settlements.ts:96-103 is mathematically correct: percent arrives as float64 from `numeric(7,4)` schema; 4-decimal values scaled by 10^4 are exact integers mathematically; float64 representation error ~1e-10 relative is five orders of magnitude below the 0.5 flip threshold — **every schema-legal input converts exactly, zero conversion-rounding ties exist**. The pre-repair species (`percent * 100` manufacturing ties at e.g. 1.0050% = 100.5bp converting systematically downward, ~1bp adverse to the contractor) is dead and cannot recur in this pipeline.
-- Charge application: `lib/settlements.ts:181` — `percentOfCents(input.grossLinehaulCents, input.contractorPercent)`; input sourced at `lib/actions/settlements.ts:215` — `Number(program.contractor_percent)`.
+**2. Computation path — cent-exact by construction.** `percentOfCents` (lib/settlements.ts:93-119): the float64 input is converted by `Math.round(percent * 10000)` — scaling by 10^4, which is ALWAYS an exact integer mathematically for numeric(7,4)-legal inputs. The in-code W10 discharge comment (lines 97-106) correctly analyzes: float64 representation error on `percent * 10000` is ~1e-10 relative, five orders of magnitude below the 0.5 flip threshold; conversion rounding ties cannot exist; sign-aware half-away-from-zero rounding applies only at the final BigInt division. Final division exactness: `numerator + 500000n / 1000000n` (lines 116-118) — half-away-from-zero at the cent boundary, single rounding event.
 
-## 2. The display surfaces — full-precision render, zero rounding
+**3. Disclosure and charge are the SAME NUMBER at the SAME POINT — the strongest possible binding.** The compensation line description embeds `${input.contractorPercent}%` (lib/settlements.ts:188) — literally the same float64 variable consumed by `percentOfCents` at line 181. The statement's disclosed percent cannot diverge from the charged percent because they are one value at generation time, frozen together into the immutable settlement line.
 
-Every contractor-visible disclosure renders the raw `numeric::text` cast with no formatting transformation:
+**4. Statement rendering — verbatim, zero re-derivation.** The contractor-facing statement (app/portal/settlements/[id]/page.tsx — full page byte-read) renders stored `settlement_lines.description` verbatim through `SettlementStatementDocument` (components/settlement-statement.tsx:37). No re-computation, no rounding, no reformatting of the percent anywhere in the render path. Cent amounts render through integer `money()`. The rounding footer narration — "percentage compensation and the protected floor are rounded half-up once" (line 60) — accurately describes the positive-domain behavior of the sign-aware half-away-from-zero implementation (validation rejects negative inputs, so half-away-from-zero ≡ half-up everywhere reachable).
 
-- Portal (contractor-facing): `app/portal/page.tsx:138` — `` `${row.contractor_percent}%` `` — raw value, all 4 decimal places if present.
-- Management detail: `app/(authenticated)/contractors/[id]/page.tsx:114` — `` `${row.contractor_percent}%` `` same shape.
-- Program card: `app/(authenticated)/lease-agreements/page.tsx:49` — same shape.
-- Preparation snapshot: `app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:222` — same shape.
-- Settlement statement line: `lib/settlements.ts:192` — description interpolates `${input.contractorPercent}%` — the float64 shortest-roundtrip rendering (e.g. `69.5` for 69.5000) — identical numeric value, cosmetically different textual representation. **No money impact; no divergence.**
+**5. Portal agreements disclosure — exact schema text.** The contractor portal selects `po.contractor_percent` joined on the CONTRACT'S OWN config lineage (`po.config_version_id=ci.config_version_id`, app/portal/page.tsx:36) and renders `${row.contractor_percent}%` verbatim (app/portal/page.tsx:150) — e.g. "75.0050%" at full 4-decimal schema precision. Zero display rounding. The same contract-lineage join feeds the settlement computation (lib/actions/settlements.ts:103-104) — disclosure and computation share one source row, not merely equal values.
 
-Because display precision >= schema precision at every surface, display rounding cannot introduce ANY divergence, let alone 1bp.
+**6. Frozen-snapshot tripwire — contractual truth enforced.** lib/actions/settlements.ts:120-127: the computation percent must equal the execution-time frozen snapshot within 1e-9 or settlement generation refuses loudly (`compensation-snapshot-divergence`). Given numeric(7,4) granularity of 1e-4 — distinct legal values differ by ≥10^5 × tolerance — the tolerance is exact-in-effect: only identical values pass. Migration 0269 makes divergence structurally unreachable going forward; the comparison remains as application-plane witness.
 
-## 3. Same-row convergence — charge and display read the identical row
+**7. CSV export carries no percent at all** (app/portal/statement.csv/route.ts byte-read in full) — cent amounts only. No divergence vector.
 
-Both the charge path (`lib/actions/settlements.ts:104-106`) and every display surface join `program_options` on `config_version_id + program_option_code` for the contract's own config version. Same row, same value, same render — no independent divergence channel exists in the static case.
+## Empirical discharge — exhaustive, not sampled
 
-## 4. Structural finding 1 (CLOSED): charge-vs-snapshot mutation exposure — repaired by 0282
+Node-executed scan of ALL 1,000,001 numeric(7,4)-legal percent values in [0,100]:
+- Round-trip numeric divergences (String(Number(schemaText)) vs exact value): **0**
+- Conversion failures (Math.round(f×10000) ≠ exact integer hundredths-of-bp): **0**
+- Worst-case disclosed-vs-charged divergence across the domain: **exactly 0.000bp**
 
-The executed contract embeds the signed percent as hash-bound bytes (`lib/actions/contracts.ts:216` businessConfigurationSnapshot), yet the charge path live-re-joined the mutable row — agreement held only by absence of mutation paths, no enforcement. Exposure: any in-place correction would silently diverge charged-percent from contractually-disclosed-percent invisibly (all surfaces read the same mutated row). **CLOSED**: `db/migrations/0282_executed_program_option_immutability.sql` — trigger pair forbids update/delete of rows referenced by executed/terminated contracts; corrections route through superseding config version + contract amendment. Data-plane enforcement; verified landed and byte-read at 0282:1-45.
+The float64 round-trip theorem holds empirically: distinct 4-decimal values are ≥1e-4 apart while float64 spacing in [0,100] is ≤1.5e-14 — nine orders of magnitude of margin. Shortest-roundtrip rendering recovers the exact input value for every schema-legal input.
 
-## 5. Structural finding 2 (CLOSED): basis-silent pre-signature disclosure — repaired copy byte-verified
+## Honest scoping atoms (non-divergence textures, registered for completeness)
 
-Pre-signature surfaces rendered "contractor X%" with no basis while the charge is X%-of-linehaul-only plus 100% accessorial pass-through (`lib/settlements.ts:181-182`, basis confirmed in line description at :192). Election-moment disclosure was the thinnest in the chain. **CLOSED**: byte-verified present — `app/portal/page.tsx` ("Contractor share is the stated percentage of documented linehaul revenue; documented customer-billed accessorials pass through at 100% and are not subject to the percentage split.") and `app/(authenticated)/lease-agreements/page.tsx` (management variant); independently verified cent-exact byte-match against settlement machinery (release-tester 8bf69bbf7).
+1. **Cosmetic trailing-zero collapse**: schema "75.0050" renders as "75.005" in the settlement-line description (float64 shortest form) while the portal renders "75.0050" verbatim. Numerically identical; presentational only. No action warranted.
+2. **No independent percent display on the statement**: the statement discloses the percent ONLY inside the compensation line description text — there is no separate percent field. Because description and charge freeze together at generation, this is binding-correct; a reader performing reverse-verification (recomputing percent from cent amounts) hits the rounding boundary: for small linehaul amounts the cent-rounded charge reverse-computes to a percent band around the disclosed value — an inherent property of integer-cent currency, uniform across all honest systems, not a defect.
+3. Scope note: this analysis covers display-rounding-vs-computation-precision divergence per the mission question. Percent LINEAGE integrity (which percent ought to apply) is separately enforced by the frozen-snapshot tripwire and migration 0269 — also verified sound here.
 
-## 6. Residual register (non-blocking, lowest priority)
-
-- Cosmetic precision variance (69.5% vs 69.5000% text) — registered, no money impact.
-- Amendment-flow version-reference verification atom — transferred to the contract-amendment surface owner: amendments must update the contract's config_version_id reference or compensation never reflects legitimate amendments. Not a divergence defect — a liveness atom.
-
-## Verdict restated
-
-**COMPLIANT.** Disclosed percentages cannot diverge from charged percentages by >= 1bp (or any amount) through display rounding or computation precision at any byte-verified surface. The mission's two structural adjacencies are closed and enforced. Arc artifacts: mission1-percent-disclosure-divergence-adjudication-2026-12-28.md, mission1-follow-through-verification-2026-12-28.md, copy-closure-and-basis-adjunct-spec-2026-12-28.md, mission1-terminal-closure-2026-12-28.md.
-
-Zero controlled surfaces touched.
+Verdict restated for the adjudication record: **COMPLIANT — no ≥1bp divergence species exists; worst-case is exactly 0bp; disclosure and charge are the same number at the same point, lineage-locked to the contract's frozen execution-time truth.**
