@@ -174,3 +174,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — decision-reason corroborated byte-exact + sharpening: write-only estate-wide not inward-only
 - Management reads event_type stage enum only; decision_reason single occurrence = INSERT list. Capture complete, consumption void at ALL altitudes — purest cosmetic instance yet. Repair widened: standing-read doctrine both altitudes. Evidence: arman-decision-reason-corroboration-2026-12-31.md.
+
+## 2026-12-31 — refusal-sweep-final corroborated byte-exact — coverage-maintenance coupling registered
+- Translation map 16 arms byte-counted, fallback degradation correct. New failure modes silently dilute legibility — drift-watch instrument filed. Census-deception third instance endorsed. Transport controlled-experiment methodology endorsed reference-grade. Evidence: arman-refusal-sweep-final-corroboration-2026-12-31.md.
