@@ -1684,18 +1684,35 @@ export async function postSettlementAction(formData: FormData) {
       [context.organizationId, journalEntryId]
     );
     if (Number(passThroughControl.rows[0]!.total) !== tractorPaymentTotal) throw new Error('settlement pass-through payable ledger control does not match tractor-payment deduction evidence');
-    if (tractorPaymentTotal > 0) {
-      await db.query(
-        `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
-         values($1,$2,'purchase_settlement_payment_linkage',$3,$4::date,$5::date,$6,$7,'matched')`,
-        [context.organizationId, legalEntityId, settlementId, statement.period_start, statement.period_end, tractorPaymentTotal, Number(passThroughControl.rows[0]!.total)]
-      );
-    }
     await db.query(
       `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
-       select $1,$2,'settlement_journal_control',ss.id,ss.period_start,ss.period_end,ss.contractor_compensation_cents,
-              (select coalesce(sum(debit_cents),0) from journal_lines where journal_entry_id=$4 and organization_id=$1),'matched'
-         from settlement_statements ss where ss.id=$3 and ss.organization_id=$1`,
+       values($1,$2,'purchase_settlement_payment_linkage',$3,$4::date,$5::date,$6,$7,'matched')`,
+      [context.organizationId, legalEntityId, settlementId, statement.period_start, statement.period_end, tractorPaymentTotal, Number(passThroughControl.rows[0]!.total)]
+    );
+    // Mission-2 fabrication repair (viktor c678 / transport execution-proven at integration):
+    // the control must record the genuine comparison, never a hardcoded 'matched'. The
+    // compared quantities must also be a MEANINGFUL invariant: the journal's total debit
+    // side carries negative-net receivable debits (1100/1110) and adjustment credits by
+    // construction, so comparing compensation against total debits is false-exception noise
+    // on correct postings (byte-census: 151/303 accumulate divergent). The genuine control
+    // is compensation-recognition fidelity: the statement's compensation measure (compensation
+    // plus adjustment credits, exactly as the 5000-debit line is constructed above) must equal
+    // the debit actually posted to the compensation account. Correct postings measure 'matched';
+    // a divergence is a real posting-pipeline anomaly.
+    await db.query(
+      `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+       select $1,$2,'settlement_journal_control',ss.id,ss.period_start,ss.period_end,
+              ss.contractor_compensation_cents + adjustment_credits.total,
+              compensation_posting.debit_total,
+              case when ss.contractor_compensation_cents + adjustment_credits.total = compensation_posting.debit_total then 'matched' else 'exception' end
+         from settlement_statements ss,
+              (select coalesce(sum(amount_cents),0) total from settlement_lines where settlement_statement_id=$3 and organization_id=$1 and line_type='adjustment_credit') adjustment_credits,
+              (select coalesce(sum(jl.debit_cents),0) debit_total
+                 from journal_lines jl
+                 join ledger_accounts la on la.organization_id=jl.organization_id and la.id=jl.ledger_account_id
+                 join chart_of_accounts ca on ca.organization_id=la.organization_id and ca.id=la.chart_account_id
+                where jl.organization_id=$1 and jl.journal_entry_id=$4 and ca.code='5000') compensation_posting
+        where ss.id=$3 and ss.organization_id=$1`,
       [context.organizationId, legalEntityId, settlementId, journalEntryId]
     );
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.posted', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ journalEntryId, tractorPayments }) }, db);
