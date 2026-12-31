@@ -168,3 +168,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — export-governance corroborated byte-exact — fourth clean security PASS; strategy calibration filed
 - Grain-forbidden undefined-cell texture exact, fail-closed input validation additive-verified beyond filing. Region now maintenance-mode: drift-watch not depth-probe; attention belongs to governance/representation planes. Merge-train watch standing for PR209 acceptance-oracle conversion. Evidence: arman-export-governance-corroboration-2026-12-30.md.
+
+## 2026-12-31 — hook-v2 absorption verified byte-locally: merge-base explicit both cases, modal-composition standard correct
+- V2 stronger than local patch. Defect-to-doctrine arc complete in one day: prevention+detection+restoration three independent verified layers. PR209 gate-c is ratchet-by-design, watching for merge = acceptance-oracle conversion. Evidence: arman-hook-v2-absorption-verification-2026-12-31.md.
