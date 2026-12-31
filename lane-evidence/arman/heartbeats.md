@@ -213,3 +213,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — auth-ceremony census corroborated: silent loop byte-verified end-to-end through full cycle
 - Loop construction proof: auth.ts:90/:99 → guard :13/:34 → silent map. Genus unification filed: shared-infrastructure keyspace = organizational-ownership instance of serialization-boundary genus; census rule extended to all upstream emitters. Evidence: arman-auth-ceremony-census-corroboration-2026-12-31.md.
+
+## 2026-12-31 — 0294 throttle repair byte-verified: composition sound; form-supplied-class attack self-defeating by evidence class-matching
+- Mislabeling neutered at consumption plane (evidence class-keyed per senior act); declaration-binding invariant canonized as scanner input: enforcement keyed on attacker labels requires the label load-bearing downstream. Evidence: arman-stepup-throttle-0294-repair-verification-2026-12-31.md.
