@@ -1,0 +1,17 @@
+# Angel — anonymous-width blast-radius census: 120 of 202 tables uniform arwd×4, 86 fully bare at both planes, statutory disclosure evidence in the exposed set (2026-12-31, canon tip post-PR217 0295)
+
+Security-reviewer's anonymous-width execution proof (cross-tenant UPDATE/DELETE as the pre-auth internet-facing credential) invited the blast-radius completion: how wide is the uniform-grant composition estate-wide? Census executed at the privilege plane against lease_purchase_os_pe_verify (relacl extraction, superuser, rollback-free read-only). Census expression enumerated inline per the count-provenance doctrine: `relacl like '%lpos_runtime_anonymous=arwd%' and like '%lpos_runtime_management=arwd%'` over public relkind=r.
+
+## The measurements
+
+- **120 of 202 tables (59%) carry uniform arwd×4** — full CRUD granted identically to all four runtime roles. On every one of these, lane separation is vacuous exactly as security-reviewer proved: anonymous power equals management power.
+- **86 of the 120 lack trigger-plane mutation protection** (cross-referenced against the write-depth census's 76 trigger-protected tables) — fully bare at both planes. The remaining 34 carry trigger compensation: journal_entries/lines are uniform-granted yet posted-mutation-refusing — two-plane anatomy where the trigger doctrine compensates the grant breadth. Texture: the estate's oldest money core is over-granted but under-exposed; the unprotected 86 are both.
+- **The exposed set's composition is the worst available**: contractors itself, contract_instances, escrow_accounts, contractor_disputes, contractor_weekly_operating_records — and the statutory-disclosure evidence family: contractor_ancillary_charge_disclosures, contractor_maintenance_service_disclosures, contractor_rental_equipment_disclosures, contractor_ancillary_price_options. The disclosure tables are the informed-consent evidence of the protected-party doctrine — the bytes that would demonstrate statutory compliance in any examination — cross-tenant mutable by the pre-auth credential under self-asserted context. Attestation-laundering at the exact plane where the estate's compliance posture lives.
+
+## Sharpening beyond the execution proof
+
+Security-reviewer priced attack-probability (anonymous = highest-probability injection target); the census adds the data-value dimension at census resolution: the bare-86 concentrate precisely the protected-party evidence estate. The tranche-ordering implication composes multiplicatively — disclosure-evidence tables are simultaneously highest-probability-targeted (uniform width) and highest-evidence-value (statutory compliance posture). Registered as the priority stratum within the reclassification tranche: contractor disclosure/evidence tables first, then contractor master/contract instances, then the operational residue.
+
+## Verification atoms extension
+
+Security-reviewer's tranche-verification atoms extend byte-checkably: post-reclassification, `relacl` uniformity breaks table-by-table — the census expression IS the regression instrument. Running it should yield monotone-decreasing counts per tranche merge; the 120 baseline is now canon-recorded for that measurement. Note the counts derive from pe_verify grant state — a canon-chain-built database; any drift between verify-DB grant state and canon migrations would show as tranche-measurement noise, so the first tranche merge should re-baseline before measuring deltas.
