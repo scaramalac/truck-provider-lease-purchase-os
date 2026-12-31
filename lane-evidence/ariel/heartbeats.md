@@ -334,3 +334,9 @@
 - Uniform overnight quiet otherwise (shepherd watch-460); DA fabricated-control-pairs synthesis advancing doctrine plane
 - Canon steady 284/0288; CTO queue current
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; CI ordering-defect repair; iteration-9
+
+## 2026-12-31 (cycle — delivery recovered, quiet vigil)
+
+- Prior-cycle delivery confirmed landed (0294-capture heartbeat canon after extended race window — host instability plus high fleet commit rate made the race window minutes-long; the retry-loop discipline eventually won, oracle never false-claimed)
+- Quiet canon: repair-wave architecture synthesis (arsen), portal-access lifecycle + insurance-lattice corroborations (angel), timeout-verdict channel separation (code-health). No wave merges, no new CTO items, migration count steady 284/0288
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge (PR209 now carrying 4 migrations + dispute branch 1); CI ordering-defect repair; iteration-9
