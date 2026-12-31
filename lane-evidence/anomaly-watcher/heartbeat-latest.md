@@ -1102,3 +1102,48 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 - Force-push CLEAN both branches; main forward 3f204ddd→7177bab9 verified legitimate. Zero true collisions. Burst 371/12h; 3h-rate 24/hour mid-band.
 - Mission-2 finance surface zero diffs. Scanner escalation ~64.5h; authority question ~28.5h. Cert FINAL computed ~163.5h.
+
+
+## Witness cycle 2026-12-30 ~18:15Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main forward 7177bab9→8f903604 verified legitimate. Zero true collisions. Burst 343/12h first trailing-average decline in a day; 3h-rate 17.3/hour — oscillation trough deepening, wave possibly ending.
+- Mission-2 finance surface zero diffs. Scanner escalation ~65h; authority question ~29h. Cert FINAL computed ~164h.
+
+
+## Witness cycle 2026-12-30 ~18:50Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main forward 8f903604→1775a0e7 verified legitimate. Zero true collisions. Burst 327/12h trailing average declining further; 3h-rate 16.7/hour — the wave is ending, bounded-wave verdict confirmed across the full arc (21-49/hour oscillation over ~10h, now decaying).
+- Mission-2 finance surface zero diffs. Scanner escalation ~65.5h; authority question ~29.5h. Cert FINAL computed ~164.5h.
+
+
+## Witness cycle 2026-12-30 ~19:25Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main static 1775a0e7. Zero true collisions. Burst 324/12h; 3h-rate 17.3/hour — post-wave steady state forming.
+- Mission-2 finance surface zero diffs. Scanner escalation ~66h; authority question ~30h. Cert FINAL computed ~165h.
+
+
+## Witness cycle 2026-12-30 ~20:00Z — zero delta (shallow era, scan-outage day 3)
+
+- Force-push CLEAN both branches; main forward 1775a0e7→63fb015d verified legitimate. Zero true collisions. Burst 328/12h; 3h-rate 19.3/hour post-wave steady.
+- Mission-2 finance surface zero diffs. Scanner escalation ~66.5h; authority question ~30.5h. Cert FINAL computed ~165.5h.
+
+
+## Witness cycle 2026-12-30 ~20:40Z — adjudication brief filed; decisive schema fact discovered (shallow era, scan-outage day 3)
+
+**Lane action: filed `scanner-repair-adjudication-brief-2026-12-30.md`** — inspection-ready decision input, nothing applied, authority untouched. Triggered by a decisive byte-verified discovery this cycle:
+
+- **The findings array is ALREADY v2-slimmed** (`run-scan.mjs:1178-1197`): evidence/recommendedAction externalized into content-addressed objects; each slim finding retains only identity/status/recurrence metadata at mean ~681 bytes. The freezeWindow-precedent repair is fully exploited — the 705KB array is pure count × residual-identity. No further per-finding slimming possible without deleting identity content.
+- This eliminates the original repair framing and leaves exactly four structural options, all presented inspection-ready: (1) lifecycle semantics — root cause, matches divergence-1000 dimensional verdict; (2) class-level aggregation; (3) findings-array externalization — simplest but hollows the register; (4) byte-limit re-adjudication — symptom treatment. All four verified coupling-safe per ci-doctor census.
+- Lane position registered non-binding: Option 1 root-cause; Option 2 fallback. Any of the four unblocks the lane.
+
+- Force-push CLEAN both branches; main forward 63fb015d→0abb643e verified legitimate. Zero true collisions. Burst 334/12h. Mission-2 finance surface zero diffs.
+- New CTO canon: forfeiture-deadlock adjudication (queued reading next cycle).
+- Scanner escalation ~67h; authority question ~31h. Cert FINAL computed ~166h.
+
+## 2026-12-30 ~12:45 PT — scanner lifecycle repair IMPLEMENTED + verification scan in flight
+
+**Repair canon at `659b05199`** (PUBLISHED-EXACT): register schema v3 per CTO adjudication `scanner-register-lifecycle-adjudication-2026-12-30.md` — current-state instrument + content-addressed forensic archive. Implementation disclosure: `scanner-lifecycle-repair-implementation-2026-12-30.md`. Key implementation measurement: pure-N archival non-convergent at burst volume (first attempt threw 866,035 bytes, findings:767,680 — ~770 correct-fires born per scan with count=1); execution-verified-at-detection immediate archival (arm b) implemented per ratification's resolution-confirmation branch. Scanner self-anchor hazard discovered and registered: scanner `git reset --hard`s itself at scan start — repairs must be canon before verification scans or the scanner erases its own repair.
+
+First verification scan was killed by host shell-reaping mid-binding-rc (~4h silent death, no error — infrastructure, not defect). Relaunched detached (nohup pid 201026) 12:36 PT; in flight.
+
+Shallow cycle: force-push CLEAN (descendant-ok), z-aware collisions ZERO (0158/0181/0204 all legitimate z-pairs), finance surface quiet, merges 190/12h (post-wave decline continues). Canon absorbed: write-halt-enforcement-theater adjudication (rendered-not-executable genus enters governance plane; enforcement-must-exist-before-it-narrates doctrine), push-layer pre-push hook deployed 26 clones, fleet-capacity-directive. This lane never uses broad-staging adds — file-deletion genus not applicable by construction (lane paths committed explicitly).

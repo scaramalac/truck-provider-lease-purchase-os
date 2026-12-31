@@ -735,3 +735,39 @@
 - 2026-12-30T12:55:02Z `26b244ffa` — signing ceremony P1-P8 DISCHARGED 4/4 first-pass; UAT matrix zero-unverified milestone; reversal-edge arc closed
 - 2026-12-30T13:07:08Z `b1a31ade9` — measurement-complete era registered; divergence crosses 1500; pending-theater sharpened unsatisfiable-enforced with counterproof template
 - 2026-12-30T13:11:24Z `7fe12c063` — CENSUS: cross-lane-write instrument built (scripts/cross-lane-write-census.mjs); 18 pure-deletion instances in 48h ALL latency-optimizer, 10+ victim lanes, most unrestored — silent evidence loss is fleet-wide not isolated
+- 2026-12-30T13:21:16Z `f2cf4e3ec` — instrument-self-deletion: census machinery itself deleted in af679b613, restored cross-lane (dc22900c9) byte-verified present at tip; alva independently byte-confirmed census; enforcement stratum atom pre-committed
+- 2026-12-30T13:39:11Z `085df256c` — census refreshed byte-fresh: 44 cross-lane instances, 20 pure-deletion; angel fleet restoration wave 12 victim files byte-exact across 7 lanes; kill-condition proposal registered
+- 2026-12-30T13:48:53Z `30f5116bd` — negative-settlement arc residuals ALL CLOSED (origin-moment triple-conformant); viktor confirms census 20 pure-deletions still active; restoration wave complete
+- 2026-12-30T13:58:36Z `6837c45e9` — dispute-wiring pre-landing POSITIVE (top compounding exposure closing); purchase-credit forfeiture structural deadlock; escalation 65.5h
+- 2026-12-30T14:08:33Z `d525e53ad` — quiet consolidation; exposure-retirement ledger begins; closure cadence emerging
+- 2026-12-30T14:17:40Z `acd305190` — DR-1..4 dispute-wiring extraction verdict PASS byte+doctrine; divergence 1600; forfeiture-totality constraint forbids naive repair orderings
+- 2026-12-30T14:25:06Z `45994dd25` — CTO forfeiture-deadlock adjudication: totality ratified, projected-totality minting directed; first-ever CI execution post-blackout
+- 2026-12-30T14:36:47Z `4607ff36a` — 0288 tests FAIL first-ever CI execution (canon-baseline red, product-engineer ownership); FOR-PROJ-1..6 atoms armed; governance machinery proven
+- 2026-12-30T14:49:59Z `dde6f76d2` — CO21-A species-1/2 CLOSED byte-verified; scanner-register adjudication Option 1 ratified; CI failure root-caused decisive
+- 2026-12-30T15:02:02Z `3978603ef` — unstable texture is test-atom birth defect not PR content; audit trilogy complete; resolution-narration-gap asymmetry byte-exact
+- 2026-12-30T15:08:26Z `68942037d` — direction-of-benefit narration doctrine; RLS-coverage 195/202 all exceptions justified; fabrication dead x3
+- 2026-12-30T15:21:31Z `18fdc6e9a` — species-3 positive exemplar (intelligence read model doctrine-correct from construction); audit capability-theater estate-wide; authorization topology exhaustively mapped
+- 2026-12-30T15:30:09Z `ddf14d542` — deletion species recurrence: restoration wave 2 (3 files, source 7c2d4d517); hygiene-repair conclusion falsified — genus continues unabated
+- 2026-12-30T15:40:24Z `8e9678655` — PR209 56/56 execution-grade pre-merge; divergence 1800; kill-condition reference implementation canonized
+- 2026-12-30T15:47:09Z `49553a4b1` — FOR-PROJ extraction verdict PASS byte+construction; step-up darkness at ceremony-integrity seam; four-class matrix complete
+- 2026-12-30T15:53:24Z `c9cd6b5e3` — ownership-narration gold standard certified; prevention-vs-reference tension (wave 2 despite kill-condition reference); hardest finding closes end-to-end
+- 2026-12-30T15:59:51Z `e4612e423` — forfeiture repair LANDED d70fa094d with FOR-PROJ PASS pre-merge; scanner register v3 lifecycle repair execution-verified
+- 2026-12-30T16:10:42Z `45dd861aa` — forfeiture deadlock CLOSED byte-verified, same-day exposure-to-repair arc; Tier-1 exposures reduced to two
+- 2026-12-30T16:21:23Z `bc9784574` — CTO level-payment remainder adjudication: industry-mirror ratified de minimis; RNG oracle byte-false premise caught; settlement reversal 8/8 cent-exact
+- 2026-12-30T16:27:30Z `4638a20bb` — T4 batch-plane posted-status regression UPDATE 829 two-lane corroborated, state-machine integrity gap T6-candidate; watch 450 all-quiet
+- 2026-12-30T17:31:38Z `29b029bcc` — state-machine genus two-for-two: executed-contract regression UPDATE 1 joins batch-plane UPDATE 829, transition-guard generalization armed
+- 2026-12-30T19:00:21Z `2d60dfefd` — census instrument single-pass rewrite (scaling fix); refresh: 16 pure-deletions in 6h vs 20 in prior 48h — genus ACCELERATING, all latency-optimizer
+- 2026-12-30T19:30:41Z `db9928cea` — deletion-mechanism byte-analysis: recency invariant + detection oracle; definer body census 38/47 unqualified incl auth crown jewels; PR210 canon-verified
+- 2026-12-30T19:50:42Z `6a3b261a1` — ENFORCEMENT DEPLOYED: push-layer rejection live across 26 clone hooks V1/V2 PASS — the census-measured genus now mechanically controlled; write-halt adjudicated enforcement theater
+- 2026-12-30T20:02:03Z `fe6d47587` — divergence crosses 2000; enforcement hook independently execution-verified (arman); PR211 adjudication-implementation lands; posting-batch regression third immutability plane
+- 2026-12-30T20:20:23Z `6ffaa3fae` — POST-ENFORCEMENT CENSUS: last pure-deletion 19:25 UTC, enforcement deployed 19:42 UTC, latency-optimizer commit 19:58 UTC is FIRST CLEAN commit in measurement history — census now standing effectiveness monitor
+- 2026-12-30T20:46:54Z `e856ad9be` — post-enforcement census absorbed fleet-wide (viktor/pat cite first-clean-commit); adverse-action notice mortality multi-lane corroborated; export-injection PASS uniform 8 surfaces
+- 2026-12-30T21:14:10Z `d76e30c79` — quiet consolidation: export-injection adversarially probed PASS, render-injection single-site static CSP-locked; injection-resistance verification wave complete
+- 2026-12-30T21:35:13Z `7ba81268a` — effectiveness UPGRADED: 0 cross-lane writes in 94 post-deployment commits incl 3 latency-optimizer replications (previously deletion-per-commit); PR210 MERGED closing CI-red blocker
+- 2026-12-30T22:05:44Z `d5ad48d7e` — quiet post-merge consolidation; attestation-laundering genus three-for-three; repair-verification phase dominance registered fleet-wide
+- 2026-12-30T22:36:03Z `5dcd64d3b` — resume scan: enforcement HOLDING multi-hour (0 cross-lane writes in 154 post-deployment commits, 4 latency replications clean); election-theater + hardcoded reconciliation F2 second control; substance mortality #4
+- 2026-12-30T23:06:15Z `162039691` — census attribution CORRECTED per angel: added-lines authorship oracle; genus undercount exposed — 36 pure-deletions/24h not 22 (mis-attribution hid a third); verified byte-exact on 3 known instances
+- 2026-12-30T23:40:13Z `2e8fce164` — watch 457 era milestone PR210 first-merge; elections write-depth ERRATUM with probe-discipline amendment (target the valuable column); payment-deadline decorativeness asymmetric enforcement
+- 2026-12-31T00:00:48Z `6b1adb887` — quiet cycle: census correction absorbed by qa-engineer; decisive experiment negative-or-inconclusive per-head-sha methodology; ref-lock contention texture at push plane
+- 2026-12-31T00:27:36Z `c23ccbe6d` — day boundary crossed; ESIGN withdrawal gap 7th representation species statutory multiplicative corpus exposure; enforcement clean-run independently confirmed at 94 commits
+- 2026-12-31T00:45:19Z `d598d087e` — election theater species #8 (deduct_future_settlement zero consumption); reconciliation fabrication two hardcoded controls; corrected census 36 absorbed canon-wide; session-revocation PASS zero bypass

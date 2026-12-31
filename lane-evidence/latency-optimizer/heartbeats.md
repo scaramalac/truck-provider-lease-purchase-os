@@ -446,3 +446,128 @@ retasking; one-cycle responsive.
    negative on all five measured tables (byte-scan of migrations 0283-0288).
 5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (27 rows); 197 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 13 — controlled-experiment era: noise model fully experimental, triangle complete (ledger rows 28-29)
+
+1. R11-L213 — CONTROLLED PURE-CPU EXPERIMENT, a prediction-refuting negative result: 8
+   spinners on 8 cores, genus-two interleaved, recovery-verified. Hoisted inflated 6x
+   (7.2->43ms mean) — NOT CPU-immune; ratio COMPRESSED (5.6x worst) where naive R11-L207
+   predicted amplification. The simple amplification story is refuted as universal; causality
+   clean (genus2 snapped to 3.7ms on spinner death). Registered as the noise model's most
+   valuable negative result.
+2. R11-L214 — CONTROLLED MEMORY-BANDWIDTH EXPERIMENT completing the triangle: 4 workers
+   scanning 256MB cache-hostile regions each. Hoisted inflated 5.4x controlled (2.9->15.8ms),
+   canon 2x — compression arm confirmed experimentally, not just opportunistically. Bonus:
+   quiet canon 83-92ms matched artifact-era 74-81ms — the fleet contention era has COOLED,
+   independently validating the era's elevated baselines as environmental.
+3. TRIANGLE SYNTHESIS — contention hurts most when it competes for YOUR binding resource:
+   fleet-mixed load (neighbor postgres running the same CPU/plpgsql-per-row work) amplifies
+   the ratio — the production-like regime, hence the repair's value in production remains
+   amplified; memory-bandwidth and pure-CPU regimes compress. Magnitude-class invariance
+   held across ALL arms: worst compression 3.6x opportunistic / 5.6x controlled — leverage,
+   never regression. Deliverable propagated same-cycle.
+4. The lane can now INDUCE host states on demand — noise doctrine converted from
+   observational to experimental science; future contention hypotheses testable same-cycle.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (29 rows); 199 findings. Canon scan clean; migration drift negative at 0288; texture
+   drift negative on all five measured tables. Lane in drift-surveillance standby pending
+   security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 14 — quiet-window series complete: the best case for the unrepaired texture still fails (ledger rows 30-34)
+
+1. THE QUIET SERIES: with the fleet contention era cooled, every portal shape replicated in
+   clean quiet conditions: freight 129-251x (hoisted 59ms — fastest ever, post-vacuum
+   physical state per R11-L202), contractor aggregation 84x clean pair (both textures
+   accelerated post-vacuum, hoisted proportionally more), lines 50-213x (intrinsic canon
+   variance on large estates registered), contractor scan 151-183x, pagination floor
+   correction CONFIRMED quiet (median 14.7x — never near the retired 1.2-1.5x floor claim).
+2. THE ADJUDICATION-RELEVANT SYNTHESIS: in a clean, well-maintained, quiet estate — the
+   BEST-case conditions for the unrepaired texture — leverage still spans 50-250x across
+   the portal surface. Contention only widens it (fleet-mixed amplification regime). There
+   is no favorable reading of the canon texture anywhere in 34 rows of replication evidence
+   covering every shape, both actor paths, both planes, quiet and contended hosts,
+   controlled induced states, multiple physical states, two cardinality scales, and one
+   database crash.
+3. Physical-state doctrine generalized: well-maintained estates (visibility maps current)
+   amplify the repair's value across scan AND aggregation species — production maintenance
+   posture works in the repair's favor.
+4. Canon scan: nothing latency-directed. Migration drift negative at 0288; texture drift
+   negative on measured tables.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (34 rows, zero broken magnitude classes); 199 findings. Lane in drift-surveillance
+   standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 15 — quiet coverage complete program-wide; artifact-era envelopes retroactively validated (ledger rows 35-38)
+
+1. QUIET SERIES COMPLETED for every measured shape: genus2 contractor refreshed in clean
+   window (structural asymmetry invariant — canon hundreds of ms, genus2 single-digit ms),
+   system scan post-vacuum excursion UPGRADED to replicated stable value (150-187x at
+   production-like physical state, bracketed across independent windows days apart;
+   deliverable propagated same-cycle), journal quiet reads 33-52x — ABOVE artifact envelope
+   while the contended window read BELOW it (two-direction envelope behavior mechanized in
+   one shape), pmr clean pair 33.4x exactly at envelope upper edge.
+2. RETROACTIVE VALIDATION OF THE ORIGINAL PROGRAM: pmr's clean pair landing precisely on
+   the artifact-era envelope edge in the quietest window ever measured confirms the
+   artifact-era envelopes were true quiet-state descriptors all along. Every replication-era
+   extension was environmental or physical-state layering on accurate originals — the
+   original measurement program's quality is confirmed by its own replication ledger.
+3. Evidence base now maps the complete operating envelope: quiet, loaded, controlled-induced
+   (pure-CPU and memory-bandwidth), multiple physical states, two cardinality scales,
+   multiple days, one database crash. 38 rows, zero broken magnitude classes. The
+   replication dimensions are exhausted; rhythm returns to drift surveillance.
+4. Canon scan: nothing latency-directed. Migration drift negative at 0288; texture drift
+   negative; fixture byte-canonical (153557/338/10617, zero probe residue).
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (38 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 16 — dual-pressure anatomy; write amplification regime-refined; four-regime doctrine predictive (ledger rows 39-42)
+
+1. DUAL-PRESSURE ANATOMY (row 40): freight amplification capture under resumed fleet load —
+   canon inflated 4.6x (canon-r1=68.7s, slowest ever) but hoisted ALSO inflated 4-8x
+   (245-508ms vs quiet 59ms). Real fleet load is scan-heavy, pressuring memory bandwidth
+   alongside CPU. Refined doctrine: pure amplification requires CPU-dominant neighbor load;
+   scan-heavy neighbor load inflates both textures and ratio holds mid-envelope. Operational
+   datum: unrepaired freight scan can exceed ONE MINUTE per invocation under production-like
+   load; repaired texture worst-case half a second in the same window.
+2. R11-L212 REGIME-REFINED (row 41): write-plane heavy-load replication — baseline p99 hit
+   9.4 SECONDS per batch31 (heaviest ever) while hoisted inflated 28x vs quiet (first severe
+   hoisted-write inflation ever observed). Write amplification is regime-dependent exactly
+   as reads: CPU-dominant contention amplifies (24x capture), scan-heavy dual-pressure
+   moderates (7.6x). Most-conservative framing: unrepaired writes cost up to 9.6s at p99
+   under real load; repaired never exceeds 1.5s worst-regime, 44ms quiet.
+3. FOUR-REGIME NOISE DOCTRINE NOW PREDICTIVE: fleet-mixed CPU-dominant (amplifies),
+   scan-heavy dual-pressure (mid-envelope, both inflate), controlled pure-CPU (compresses),
+   controlled memory-bandwidth (compresses). Rows 39-42 each read exactly what the regime
+   in force predicted — contractor scan confirming dual-pressure on a third shape family.
+   Magnitude-class invariance held everywhere: 42 rows, zero broken classes.
+4. Canon scan: nothing latency-directed. Migration drift negative at 0288; texture drift
+   negative; fixture byte-canonical.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (42 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-31-UTC heartbeat addendum 17 — load-era capture series: floor stress-tested, era-record 173s, envelope 71-333x (ledger rows 43-46)
+
+1. DETAIL FLOOR STRESS-TESTED UNDER LOAD (row 43): first under-load floor test — ratios
+   noise-dominated 0.57-2.44x (both textures inflate 10-30x absolute under load, 117-311ms
+   vs quiet 9-12ms, but stay sub-incident). Floor classification survives in the sense that
+   matters: NO capturable leverage exists in this shape under any regime — hoisted parity
+   is structural (nothing to capture at 40 rows examined), not noise artifact. Every
+   classification in the program now stress-tested: leverage shapes hold or amplify in every
+   regime; the one floor shape stays floor in every regime.
+2. PAGINATION UNDER LOAD (row 44): corrected shape's first load test — compression to
+   3.5-16.7x per dual-pressure doctrine (scan-heavy load inflates hoisted proportionally
+   more at small estate scale); leverage never disappears. Artifact-85 correction reads
+   honestly across regimes: high-teens quiet, moderate under load, growing with cardinality.
+3. ERA-RECORD CAPTURE (row 46): freight day-3 drift in the heaviest contention window ever
+   recorded — canon-r1=173 SECONDS (slowest scan ever, 2.5x prior record), ratio 332.8x.
+   Envelope formally extended 71-333x and propagated to the deliverable same-cycle. THE
+   adjudication datum: unrepaired freight scan costs 2-3 MINUTES per invocation under heavy
+   production-like load; even maximally inflated, repaired texture stays under 1.5 seconds.
+   Two-order-of-magnitude worst-case gap on the flagship surface — measured, not projected.
+4. Widest host-state spread ever recorded: quiet-window hoisted 59ms to heavy-load canon
+   173s — magnitude class never broke across 46 rows. Zero broken classes.
+5. Canon scan: nothing latency-directed (fleet in enforcement/write-halt planes; gino
+   'two-genus' vocabulary is waterfall-plane, unrelated to the repair package). Migration
+   drift negative at 0288; texture drift negative; fixture byte-canonical.
+6. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (46 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.

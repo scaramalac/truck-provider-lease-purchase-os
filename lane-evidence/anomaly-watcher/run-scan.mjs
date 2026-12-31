@@ -131,30 +131,47 @@ function git(args, options = {}) {
   const traceGit = process.env.AW_TRACE_GIT === '1';
   const started = Date.now();
   if (traceGit) console.error(`[git:start] ${args.join(' ')}`);
-  try {
-    const stdout = execFileSync('git', args, {
-      cwd: repo,
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-      timeout: options.timeout ?? 60000,
-      stdio: ['ignore', 'pipe', 'pipe']
-    });
-    if (traceGit) console.error(`[git:done:${Date.now() - started}ms] ${args.join(' ')}`);
-    gitCostStats.spawns++; gitCostStats.totalMs += Date.now() - started;
-    const cmdKey = args[0] || '?'; const cur = gitCostStats.byCmd.get(cmdKey) || { n: 0, ms: 0 }; cur.n++; cur.ms += Date.now() - started; gitCostStats.byCmd.set(cmdKey, cur);
-    return { ok: true, status: 0, stdout, stderr: '' };
-  } catch (error) {
-    if (traceGit) console.error(`[git:fail:${Date.now() - started}ms] ${args.join(' ')}`);
-    const result = {
-      ok: false,
-      status: typeof error.status === 'number' ? error.status : -1,
-      stdout: error.stdout ? String(error.stdout) : '',
-      stderr: error.stderr ? String(error.stderr) : String(error.message || error)
-    };
-    const timedOut = Boolean(error.killed) || /ETIMEDOUT|timed out/i.test(String(error.message || '')) || /ETIMEDOUT/i.test(result.stderr);
-    if (timedOut) sweepStaleGitLocks();
-    if (!options.allowFailure) throw new Error(`git ${args.join(' ')} failed: ${result.stderr || result.stdout}`);
-    return result;
+  // transient-infra retry (2026-12-30, scan-4 verification failure): Windows-host spawn-level
+  // ETIMEDOUT is an OS process-creation flake under fleet load, not a git result — a scan that
+  // is byte-perfect in every other respect must not be voided by one transient spawn failure.
+  // Retry bound: 2 extra attempts for spawn-level ETIMEDOUT only (never for nonzero exit or
+  // stderr content — those are real git results). Timeout-kills of genuinely slow commands are
+  // NOT retried: retrying those would mask real degenerate-cost signal and double worst-case cost.
+  // Doctrine preservation: a persistent failure still surfaces byte-identically after retries —
+  // the fail-loud scanErrors pin is untouched; only phantom failures are filtered.
+  const maxAttempts = 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const stdout = execFileSync('git', args, {
+        cwd: repo,
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+        timeout: options.timeout ?? 60000,
+        stdio: ['ignore', 'pipe', 'pipe']
+      });
+      if (traceGit) console.error(`[git:done:${Date.now() - started}ms] ${args.join(' ')}`);
+      gitCostStats.spawns++; gitCostStats.totalMs += Date.now() - started;
+      const cmdKey = args[0] || '?'; const cur = gitCostStats.byCmd.get(cmdKey) || { n: 0, ms: 0 }; cur.n++; cur.ms += Date.now() - started; gitCostStats.byCmd.set(cmdKey, cur);
+      return { ok: true, status: 0, stdout, stderr: '' };
+    } catch (error) {
+      if (traceGit) console.error(`[git:fail:${Date.now() - started}ms] ${args.join(' ')}`);
+      const spawnLevelFlake = !error.killed && error.status == null && /ETIMEDOUT/i.test(String(error.message || ''));
+      if (spawnLevelFlake && attempt < maxAttempts) {
+        console.error(`[git:retry] spawn-level ETIMEDOUT on attempt ${attempt} for: ${args.slice(0, 3).join(' ')} — transient infra flake, retrying`);
+        sweepStaleGitLocks();
+        continue;
+      }
+      const result = {
+        ok: false,
+        status: typeof error.status === 'number' ? error.status : -1,
+        stdout: error.stdout ? String(error.stdout) : '',
+        stderr: error.stderr ? String(error.stderr) : String(error.message || error)
+      };
+      const timedOut = Boolean(error.killed) || /ETIMEDOUT|timed out/i.test(String(error.message || '')) || /ETIMEDOUT/i.test(result.stderr);
+      if (timedOut) sweepStaleGitLocks();
+      if (!options.allowFailure) throw new Error(`git ${args.join(' ')} failed: ${result.stderr || result.stdout}`);
+      return result;
+    }
   }
 }
 const lines = (text) => text.split(/\r?\n/).map((line) => line.trimEnd()).filter(Boolean);
@@ -805,18 +822,35 @@ function reviewMentionTimeSeconds(ref, file, needle) {
 
 const previousRegister = readJsonIfExists(registerPath);
 const previousFindings = new Map((previousRegister?.findings || []).map((finding) => [finding.id, finding]));
+// v3 lifecycle (CTO scanner-register-lifecycle-adjudication-2026-12-30): the prior archive object is
+// loaded for two binding-constraint purposes - (a) recurrence reactivation lineage: a finding
+// re-entering active state after archival must carry a sha-pointer to its archived lineage;
+// (b) observationCount carry-forward: archived findings re-detected each scan must not reset their
+// scan-count or they would oscillate across the archive boundary and never settle.
+let priorArchiveMap = new Map();
+let priorArchiveRef = null;
+try {
+  const priorRefPath = previousRegister?.archivedFindings?.archiveRef?.ref;
+  if (priorRefPath) {
+    const priorArchiveObj = readJsonIfExists(path.join(repo, priorRefPath));
+    priorArchiveRef = previousRegister.archivedFindings.archiveRef;
+    for (const f of (priorArchiveObj?.findings || [])) priorArchiveMap.set(f.id, f);
+  }
+} catch { priorArchiveMap = new Map(); priorArchiveRef = null; }
 const findings = [];
 const positiveChecks = [];
 const scanErrors = [];
 function upsertFinding(input) {
-  const prior = previousFindings.get(input.id);
+  const prior = previousFindings.get(input.id) || priorArchiveMap.get(input.id);
   const existingIdx = findings.findIndex((f) => f.id === input.id);
   if (existingIdx >= 0) findings.splice(existingIdx, 1);
+  const reactivated = priorArchiveMap.has(input.id) && input.status && !input.status.startsWith('resolved') && input.status !== 'closed';
   findings.push({
     firstObserved: prior?.firstObserved || now,
     lastObserved: now,
     observationCount: (prior?.observationCount || 0) + 1,
-    recurrence: Boolean(prior && ['resolved', 'closed'].includes(prior.status)),
+    recurrence: Boolean(prior && ['resolved', 'closed'].includes(prior.status)) || reactivated,
+    ...(reactivated ? { lineageRef: priorArchiveRef, recurrenceNote: 'reactivated after archival - recurrence is itself the signal: a repair that does not hold is a finding class of its own (CTO lifecycle adjudication constraint 3)' } : {}),
     ...input
   });
 }
@@ -1184,6 +1218,50 @@ const slimPositives = positiveChecks.map((check) => {
   const detailRef = externalizeDetail({ id: check.id, summary: check.summary, evidence: check.evidence });
   return { id: check.id, observedAt: check.observedAt, detailRef };
 });
+// v3 lifecycle partition (CTO scanner-register-lifecycle-adjudication-2026-12-30, Option 1 ratified):
+// the register is a current-state instrument with a forensic archive, not a cumulative forensic record.
+// Resolution-confirmed findings roll into one content-addressed archive object. Two archival arms per
+// the ratification: (a) after N>=3 scans continuous presence for plain resolved/closed statuses;
+// (b) IMMEDIATELY on resolution confirmation for hyphenated resolved-* statuses, which in this scanner
+// are emitted ONLY when resolution is positively execution-verified at scan time with byte-cited
+// evidence - never absence-inferred (constraint 2, darkness doctrine):
+//   resolved-post-termination          - freeze termination byte-anchored in the owner-acceptance record; commit-time > termination-time is execution-measured
+//   resolved-authorized-governed-batch - machine-cited in CONFORMANT composition verification with execution authorization chain
+//   resolved-adjudicated-legitimate    - CTO adjudication canon byte-cited
+//   resolved-authorized (merge-shape)  - authorization canon byte-cited
+// The N>=3 arm's purpose - transient recurrence never crossing the boundary silently - is preserved
+// independently by recurrence-reactivation lineage machinery regardless of archival timing.
+// Empirical driver for arm (b): first repaired scan still threw at 866,035 bytes (findings:767,680)
+// because ~770 new correct-fires carried observationCount=1 - at implementation-era volume (3,871
+// commits/54h measured at repair time) per-commit correct-fires are born faster than any scan-count
+// threshold can mature; a pure-N implementation can never converge.
+// The archive is content-addressed and dedupes byte-identical across scans - sha-stable, immutable,
+// byte-citable under the byte-freshness fifth dimension, superior to inline accumulation whose
+// citations rot every scan (the adjudication's decisive reasoning).
+const ARCHIVE_SCAN_THRESHOLD = 3;
+const isResolvedStatus = (st) => typeof st === 'string' && (st.startsWith('resolved') || st === 'closed');
+const isResolutionVerifiedAtDetection = (st) => typeof st === 'string' && st.startsWith('resolved-');
+const activeSlimFindings = [];
+const archivalSlimFindings = [];
+for (const f of slimFindings) {
+  const eligible = isResolvedStatus(f.status) && ((f.observationCount || 1) >= ARCHIVE_SCAN_THRESHOLD || isResolutionVerifiedAtDetection(f.status));
+  if (eligible) archivalSlimFindings.push(f);
+  else activeSlimFindings.push(f);
+}
+const archiveByClass = {};
+for (const f of archivalSlimFindings) archiveByClass[f.class] = (archiveByClass[f.class] || 0) + 1;
+const archiveRef = archivalSlimFindings.length ? externalizeDetail({
+  window: 'archived-resolved-findings',
+  archivedAtScan: now,
+  policy: 'resolution-confirmed correct-fire findings rolled to forensic archive per CTO lifecycle adjudication 2026-12-30; recurrence reactivation with lineage is machine-tracked in the active register',
+  findings: archivalSlimFindings
+}) : null;
+const archivedFindingsSummary = {
+  count: archivalSlimFindings.length,
+  byClass: archiveByClass,
+  archiveRef,
+  policy: 'v3 lifecycle: register is a current-state instrument with forensic archive; archived entries are resolution-confirmed (execution-verified evidence in their detailRefs), rolled after >=3 scans continuous presence or immediately when resolution is execution-verified at detection; recurrence re-enters active with lineage sha-pointer'
+};
 // merge-blocker repair (CTO merge-blocker-directive-anomaly-register-oversize-2026-12-26):
 // freezeWindow.commits is pure evidence bulk (measured 216,862 bytes inline of 500,934 total)
 // with zero downstream consumers — swarm-bot computes its own freeze-window parse. Externalize
@@ -1194,7 +1272,7 @@ const slimFreezeWindow = freeze && Array.isArray(freeze.commits) ? {
   commitCount: freeze.commits.length,
   commitsRef: externalizeDetail({ window: 'freezeWindow.commits', commits: freeze.commits })
 } : freeze;
-const slimRegister = { ...register, freezeWindow: slimFreezeWindow, schema: 'anomaly-watcher-register/v2', schemaNote: 'v2 externalizes finding evidence/recommendedAction and positive-check detail into immutable content-addressed objects under evidence-objects/ (ci-doctor anomaly-register-oversize-growth-critical repair; the v1 cumulative shape was exception-ineligible by construction). Detail payloads exclude volatile recurrence fields so identical content dedupes to the same object across scans.', findings: slimFindings, positiveChecks: slimPositives };
+const slimRegister = { ...register, summary: { ...register.summary, activeRegisterFindingCount: activeSlimFindings.length, archivedFindingCount: archivalSlimFindings.length, summaryNote: 'v3: findings array carries active + recently-resolved only; resolution-confirmed findings live in the content-addressed forensic archive (archivedFindings.archiveRef)' }, freezeWindow: slimFreezeWindow, schema: 'anomaly-watcher-register/v3', schemaNote: 'v3 lifecycle semantics (CTO scanner-register-lifecycle-adjudication-2026-12-30, Option 1 ratified): resolution-confirmed findings roll to a content-addressed forensic archive after >=3 scans or immediately when execution-verified at detection; register carries active + recently-resolved only. v2 externalization retained. scanErrors remains top-level byte-preserved (ci-doctor coupling constraint). Recurrence reactivation carries lineage sha-pointer - a repair that does not hold is never invisible.', findings: activeSlimFindings, archivedFindings: archivedFindingsSummary, positiveChecks: slimPositives };
 console.error('[phase] pre-register-write', ((Date.now()-started)/1000).toFixed(1)+'s');
 console.error('[cost] git spawns: '+gitCostStats.spawns+' totalMs: '+gitCostStats.totalMs+' byCmd: '+JSON.stringify(Array.from(gitCostStats.byCmd.entries()).map(([k,v])=>k+':'+v.n+'/'+Math.round(v.ms/1000)+'s').join(' ')));
 console.error('[cost] readFileAt fastpath:'+rfStats.fastpath+' memHit:'+rfStats.memHit+' diskHit:'+rfStats.diskHit+' reuseHit:'+rfStats.reuseHit+' spawn:'+rfStats.spawn);
@@ -1219,7 +1297,10 @@ if (registerBytes > 500000) {
     .slice(0, 8)
     .map(([k, n]) => `${k}:${n}`)
     .join(' ');
-  throw new Error(`anomaly-register oversize at scan time: ${registerBytes} bytes exceeds the 500,000-byte evidence-artifact limit — refusing to write or commit (fail-loud pre-commit pin; regression of the merge-blocker genus caught BEFORE push). Externalize further before publishing. Anatomy: ${anatomy}`);
+  const decomp = {};
+  for (const f of activeSlimFindings) { const k = `${f.class}/${f.status}`; decomp[k] = (decomp[k] || 0) + 1; }
+  const decompStr = Object.entries(decomp).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, n]) => `${k}x${n}`).join(' ');
+  throw new Error(`anomaly-register oversize at scan time: ${registerBytes} bytes exceeds the 500,000-byte evidence-artifact limit — refusing to write or commit (fail-loud pre-commit pin; regression of the merge-blocker genus caught BEFORE push). Externalize further before publishing. Anatomy: ${anatomy} | activeFindings class-status decomposition: ${decompStr}`);
 }
 if (scanErrors.length > 0) {
   const detail = scanErrors.map((e) => `${e.scan}: ${String(e.error ?? '').slice(0, 120)}`).join(' | ').slice(0, 600);
