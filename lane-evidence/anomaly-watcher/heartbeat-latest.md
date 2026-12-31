@@ -1,8 +1,8 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-31T09:42:06.063Z
-Integration: `d82d086d3b53ce6c4b7e2cd25579fa61393b2729`
-Main: `cc1af555be00b462e12f0b4b67bdc62ce05d4125`
+Generated: 2026-12-31T10:04:20.280Z
+Integration: `b65fc1db340410096745f7c6202b99c5d40f874a`
+Main: `7b90aebc20cc243db97769569cb9c7cfbdd83865`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 ## Active / tracked findings
@@ -850,6 +850,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Financial scanning is a targeted ratchet for adjudicated escrow/PF shapes plus the known G2 sequence-allocation residual, not a complete MC-02 implementation.
 - Validation-evidence scanning is a tripwire for known forbidden/pass-vacuity shapes and currently open certification-boundary defects; it does not prove semantic correctness of scanner implementations.
 
-## 2026-12-31 ~01:45 PT — SCANNER REPAIR COMPLETE: all verification atoms PASS
+## 2026-12-31 ~02:15 PT — continuous cadence validated
 
-Scan-7 (09:42:06Z, integration d82d086, scanErrors 0, 14min) — second consecutive completed scan after 67h register silence. ATOM-1 PASS 196,930 bytes (<200KB at burst); ATOM-2 PASS 140+345=485 exactly (no silent carryover); ATOM-3 PASS archive sha-pin byte-verified, zero non-resolved archived; ATOM-4 machinery present event-driven. Timeout hardening verified live: spawn-flake genus that voided scans 4/6 absorbed by retry. Full measurement: scanner-lifecycle-repair-verification-atoms-2026-12-30.md. Scanner-era arc closed: oversize regression escalated 12-28, adjudicated 12-30, implemented+verified 12-31. Lane resumes continuous deep-scan monitoring — register is live again.
+Scan-8 completed 10:04:20Z in ~12min, scanErrors 0 — back-to-back with scan-7, deep-scan monitoring cadence restored after the 67h dark era. Register stable: 196,930 bytes, 140 active / 345 archived. Lane now operating continuous scan-publish-witness loop.
