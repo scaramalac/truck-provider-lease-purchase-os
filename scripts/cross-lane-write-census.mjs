@@ -33,22 +33,62 @@ const roster = git('ls-tree', '--name-only', `origin/${BRANCH}`, 'lane-evidence/
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const rosterRe = new RegExp(`\\b(${roster.map(esc).join('|')})\\b`, 'i');
 
-// Commits in window with subjects.
-const log = git('log', `origin/${BRANCH}`, `--since=${SINCE}`, '--format=%H%x09%ci%x09%s').trim().split('\n').filter(Boolean);
-
+// Single-pass commit+numstat scan. Per-commit `git show` subprocesses scale
+// linearly with window size and became the bottleneck (~2000 subprocesses at
+// fleet commit velocity, minutes-to-never on Windows). One `git log --numstat`
+// invocation carries the same information in a single pipe.
+const raw = git('log', `origin/${BRANCH}`, `--since=${SINCE}`, '--format=@C@%H%x09%ci%x09%s', '--numstat', '--', 'lane-evidence');
+const blocks = []; // [{hash, ci, subject, numstatLines[]}]
+for (const line of raw.split('\n')) {
+  if (line.startsWith('@C@')) {
+    const [hash, ci, ...rest] = line.slice(3).split('\t');
+    blocks.push({ hash, ci, subject: rest.join('\t'), numstatLines: [] });
+  } else if (blocks.length && /^(\d+|-)\t/.test(line)) {
+    blocks[blocks.length - 1].numstatLines.push(line);
+  }
+}
+const log = blocks; // examined-commit count parity with prior format
 const rows = [];
-for (const line of log) {
-  const [hash, ci, ...rest] = line.split('\t');
-  const subject = rest.join('\t');
+// Attribution methodology (angel correction 2026-12-30 absorbed): authorship is a
+// file-ownership property, not a message property. The bare roster-regex fallback
+// false-flagged commits whose messages merely MENTION another lane (metric's own
+// monitoring output discusses latency-optimizer by name). Order: (1) explicit
+// self-attribution `lane-evidence(X)` in subject; (2) plurality of lane-evidence
+// file-touches — the replication-ledger shape as authorship oracle; (3) unattributed.
+const attributionNotes = { explicit: 0, plurality: 0, unattributed: 0 };
+for (const b of blocks) {
+  const { hash, ci, subject } = b;
   if (/^Merge\b/i.test(subject) || /^m$/i.test(subject.trim())) continue;
-  const m = subject.match(/lane-evidence\(([^)]+)\)/) ?? subject.match(rosterRe);
-  if (!m) continue; // unattributed commits are out of scope for ownership verdicts
-  const owner = (m[1]).toLowerCase();
-  // numstat for lane-evidence paths
-  const numstat = tryGit('show', '--numstat', '--format=', hash, '--', 'lane-evidence').trim();
-  if (!numstat) continue;
+  // Authorship oracle: added-lines per lane. Byte-verified offender anatomy — the
+  // deletion commits carry a small own-ledger addition (+1 row) alongside pure
+  // victim deletions (+0). File-count plurality ties or inverts on exactly this
+  // shape (2534ed08b mis-attributed to victim arsen); added-lines never does,
+  // because victims of pure-deletion by definition add nothing.
+  const laneStats = new Map(); // lane -> {added, files}
+  for (const nl of b.numstatLines) {
+    const [a, , path] = nl.split('\t');
+    const fm = path?.match(/^lane-evidence\/([^/]+)\//);
+    if (!fm) continue;
+    const s = laneStats.get(fm[1]) ?? { added: 0, files: 0 };
+    s.added += parseInt(a, 10) || 0;
+    s.files++;
+    laneStats.set(fm[1], s);
+  }
+  let owner, attribution;
+  const explicit = subject.match(/lane-evidence\(([^)]+)\)/);
+  if (explicit) {
+    owner = explicit[1].toLowerCase();
+    attribution = 'explicit';
+  } else if (laneStats.size) {
+    owner = [...laneStats.entries()].sort((x, y) => (y[1].added - x[1].added) || (y[1].files - x[1].files))[0][0];
+    attribution = 'plurality';
+  } else {
+    attributionNotes.unattributed++;
+    continue;
+  }
+  attributionNotes[attribution]++;
   const foreign = new Map(); // lane -> {added, removed, files}
-  for (const nl of numstat.split('\n')) {
+  for (const nl of b.numstatLines) {
     const [a, r, path] = nl.split('\t');
     const fm = path?.match(/^lane-evidence\/([^/]+)\//);
     if (!fm) continue;
@@ -69,9 +109,10 @@ for (const line of log) {
 const md = [];
 md.push(`# Cross-lane-write census — lane-evidence ownership integrity`);
 md.push('');
-md.push(`Measured mechanically from \`origin/${BRANCH}\` since ${SINCE}. Attribution: commit subject lane mention; unattributed commits out of scope. A cross-lane write is a commit attributed to lane A touching lane-evidence/B/ (B != A). Species: pure-deletion (removed>0, added=0 — the stale-checkout broad-stage signature), modify-with-deletion, addition-only.`);
+md.push(`Measured mechanically from \`origin/${BRANCH}\` since ${SINCE}. Attribution (angel-corrected 2026-12-30): authorship is file-ownership, not message text — explicit \`lane-evidence(X)\` subject first, else plurality of lane-evidence file-touches; bare name-mention matching removed (it false-flagged lanes merely discussing another). A cross-lane write is a commit attributed to lane A touching lane-evidence/B/ (B != A). Species: pure-deletion (removed>0, added=0 — the stale-checkout broad-stage signature), modify-with-deletion, addition-only. Plurality caveat: a hypothetical commit touching ONLY foreign files would mis-attribute to the victim; no such instance observed in census history — deletions have always accompanied own-lane additions.`);
 md.push('');
-md.push(`- Commits examined: ${log.length}`);
+md.push(`- Commits examined (touching lane-evidence/): ${log.length}`);
+md.push(`- Attribution: explicit ${attributionNotes.explicit}, plurality ${attributionNotes.plurality}, unattributed ${attributionNotes.unattributed}`);
 md.push(`- Cross-lane write instances: **${rows.length}**`);
 md.push(`- pure-deletion instances: **${rows.filter((r) => r.species === 'pure-deletion').length}**`);
 md.push('');

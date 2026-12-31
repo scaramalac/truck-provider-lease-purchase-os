@@ -290,10 +290,15 @@ test('synthetic settlement posts through three-person separation and escrow work
     'Deduction and contractor-owned reserve lines',
     'Protected floor waterfall proof rows',
     'Originated protected floor deferrals',
+    'Originated negative balance obligations',
+    'Negative balance recovery applications',
     'Protected floor recoupments',
     'Freight control totals'
   ]);
-  await expect(contractorPortalPage.locator('thead th[scope="col"]')).toHaveCount(26);
+  // 35 column headers: pre-wave 26 + wave disclosure surfaces (originated
+    // negative-balance obligations 6 + recovery applications 3) — contractor-visible
+    // election-effect evidence deliberately additive at the protection surface.
+    await expect(contractorPortalPage.locator('thead th[scope="col"]')).toHaveCount(35);
   await expect(freightTable.locator('thead th').first()).toHaveAttribute('scope', 'col');
   await contractorPortalPage.setViewportSize({ width: 390, height: 844 });
   await contractorPortalPage.reload();

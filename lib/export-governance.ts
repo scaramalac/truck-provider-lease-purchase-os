@@ -3,8 +3,10 @@
 // Machine enforcement for controlled data exports: every governed export is
 // audited with actor, grain, and content fingerprint, and anti-exfiltration
 // guards constrain export rate and scope per actor role. Guards fail closed —
-// a rejected export is never generated, and rejection produces no controlled
-// export evidence event (only successful exports count against rate limits).
+// a rejected export is never generated. Rejection is recorded occurrence-exact
+// at the audit plane under the distinct controlled_export_refusal entity type
+// (legibility-of-refusal doctrine); only successful exports count against rate
+// limits, so refusal recording cannot inflate the rate cardinality.
 //
 // Rate counting executes through the governed SECURITY DEFINER function
 // controlled_export_rate_count_scoped (migration 0237) on the actor's own
@@ -19,7 +21,7 @@
 // bypass.
 
 import crypto from 'node:crypto';
-import { countActorControlledExportEvents } from '@/lib/audit';
+import { auditLog, countActorControlledExportEvents } from '@/lib/audit';
 
 export type ControlledExportGrain = 'organization' | 'contractor' | 'record';
 export type ControlledExportActorType = 'management' | 'contractor';
@@ -116,16 +118,47 @@ export async function enforceControlledExportGuard(input: {
   actorType: ControlledExportActorType;
   grain: ControlledExportGrain;
   rowCount: number;
+  artifact?: string;
+  format?: string;
+  contractorId?: string;
 }): Promise<ControlledExportGuardDecision> {
   const recentExportCount = await countRecentControlledExports({
     organizationId: input.organizationId,
     actorUserId: input.actorUserId,
     actorType: input.actorType
   });
-  return evaluateControlledExportGuard({
+  const decision = evaluateControlledExportGuard({
     actorType: input.actorType,
     grain: input.grain,
     rowCount: input.rowCount,
     recentExportCount
   });
+  // Legibility-of-refusal doctrine (CTO 2026-12-30, binding estate-wide): a control
+  // refusal that leaves no legible trace is defective at every plane — silent refusals
+  // make probing costless and miseducate the operator simultaneously. Rejected exports
+  // are recorded occurrence-exact (who/what/which-control) under a DISTINCT entity type
+  // so refusal recording can never inflate the success-only rate cardinality (which
+  // would invert the control into self-DoS). The audit write is awaited uncaught:
+  // enforcement already refuses the operation either way, and a silent audit failure
+  // would re-create the darkness this recording exists to eliminate.
+  if (!decision.allowed) {
+    await auditLog({
+      organizationId: input.organizationId,
+      contractorId: input.contractorId ?? null,
+      actorUserId: input.actorUserId,
+      actorType: input.actorType,
+      action: `${input.artifact ?? 'unknown_artifact'}.${input.format ?? 'unknown_format'}_export_refused`,
+      entityType: 'controlled_export_refusal',
+      afterReference: {
+        artifact: input.artifact ?? null,
+        format: input.format ?? null,
+        grain: input.grain,
+        rowCount: input.rowCount,
+        refusalCode: decision.code ?? null,
+        refusalStatus: decision.status ?? null,
+        detail: decision.detail ?? null
+      }
+    });
+  }
+  return decision;
 }

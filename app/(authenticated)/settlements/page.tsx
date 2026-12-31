@@ -2,10 +2,11 @@ import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { isUuidString } from '@/lib/validation-guards';
-import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveReconciliationExceptionAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
+import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveReconciliationExceptionAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, triageReconciliationOpenAction, voidSettlementAction, prepareNegativeBalanceWriteOffAction, completeNegativeBalanceWriteOffAction, cancelNegativeBalanceWriteOffAction } from '@/lib/actions/settlements';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { StepUpForm } from '@/components/step-up-form';
+import { RefusalBanner } from '@/components/refusal-banner';
 import { consumeEnforcementFlash } from '@/lib/actions/enforcement-errors';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
 
@@ -32,7 +33,11 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
         where f.organization_id=$1`, [context.organizationId]
     );
     const settlements = await db.query(
-      `select ss.id,c.legal_name,ss.period_start::text,ss.period_end::text,ss.status,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.payment_due_date::text,ss.negative_handling,ss.journal_entry_id,ss.synthetic,ss.protected_floor_applied,ss.protected_floor_cents::text,ss.cash_before_recoupment_cents::text,ss.protected_floor_recoupment_cap_cents::text
+      `select ss.id,c.legal_name,ss.period_start::text,ss.period_end::text,ss.status,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.payment_due_date::text,ss.negative_handling,ss.journal_entry_id,ss.synthetic,ss.protected_floor_applied,ss.protected_floor_cents::text,ss.cash_before_recoupment_cents::text,ss.protected_floor_recoupment_cap_cents::text,
+              (ss.negative_handling in ('carrier_receivable','deduct_future_settlement') and ss.status='posted' and not exists(
+                select 1 from settlement_negative_balances nb
+                 where nb.organization_id=ss.organization_id and nb.origin_settlement_statement_id=ss.id
+              )) cosmetic_era_election
          from settlement_statements ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
         where ss.organization_id=$1 order by ss.created_at desc limit 100`, [context.organizationId]
     );
@@ -88,6 +93,17 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
         where ce.organization_id=$1 and ce.classification_provenance='inferred_legacy' and ce.revenue_classification in ('external_pass_through','government_pass_through') and ce.status not in ('cancelled','reversed')
           and not exists(select 1 from ancillary_charge_correction_artifacts artifact where artifact.organization_id=ce.organization_id and artifact.charge_event_id=ce.id and artifact.artifact_type='classification_confirmation')`, [context.organizationId]
     );
+    const negativeBalances = await db.query(
+      `select b.id,c.legal_name,b.negative_handling,b.original_amount_cents::text,b.created_at::text,ss.period_end::text origin_period_end,ss.status origin_status,
+              settlement_negative_balance_outstanding(b.organization_id,b.id)::text outstanding_cents,
+              w.id write_off_id,w.status write_off_status,w.amount_cents::text write_off_amount_cents,w.write_off_basis,w.created_at::text write_off_at,w.cancellation_reason
+         from settlement_negative_balances b
+         join contractors c on c.organization_id=b.organization_id and c.id=b.contractor_id
+         join settlement_statements ss on ss.organization_id=b.organization_id and ss.id=b.origin_settlement_statement_id
+         left join settlement_negative_balance_write_offs w on w.organization_id=b.organization_id and w.negative_balance_id=b.id and w.status in ('prepared','completed')
+        where b.organization_id=$1
+        order by b.created_at desc limit 100`, [context.organizationId]
+    );
     const freightId = typeof params.freight === 'string' ? params.freight : '';
     const draftId = typeof params.draft === 'string' ? params.draft : '';
     const approvedId = typeof params.approved === 'string' ? params.approved : '';
@@ -98,6 +114,9 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     const reconciliationExceptionId = typeof params.reconciliationException === 'string' ? params.reconciliationException : '';
     const voidedId = typeof params.voided === 'string' ? params.voided : '';
     const reconciliationOpenId = typeof params.reconciliationOpen === 'string' ? params.reconciliationOpen : '';
+    const writeOffId = typeof params.writeOff === 'string' ? params.writeOff : '';
+    const writeOffPreparedId = typeof params.writeOffPrepared === 'string' ? params.writeOffPrepared : '';
+    const writeOffCancelledId = typeof params.writeOffCancelled === 'string' ? params.writeOffCancelled : '';
     const verified = {
       freight: isUuidString(freightId) ? (await db.query<{ id: string }>(`select id from freight_transactions where id=$1 and organization_id=$2 limit 1`, [freightId, context.organizationId])).rows.length > 0 : false,
       draft: isUuidString(draftId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status in ('draft','pending_review') limit 1`, [draftId, context.organizationId])).rows.length > 0 : false,
@@ -108,7 +127,10 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
       classificationConfirmation: isUuidString(classificationConfirmationId) ? (await db.query<{ id: string }>(`select id from approval_events where id=$1 and organization_id=$2 and source_reference like 'classification-confirmation:%' limit 1`, [classificationConfirmationId, context.organizationId])).rows.length > 0 : false,
       reconciliationException: isUuidString(reconciliationExceptionId) ? (await db.query<{ id: string }>(`select id from reconciliation_records where id=$1 and organization_id=$2 and status='approved_exception' limit 1`, [reconciliationExceptionId, context.organizationId])).rows.length > 0 : false,
       voided: isUuidString(voidedId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status='void' limit 1`, [voidedId, context.organizationId])).rows.length > 0 : false,
-      reconciliationOpen: isUuidString(reconciliationOpenId) ? (await db.query<{ id: string }>(`select id from reconciliation_records where id=$1 and organization_id=$2 and status='exception' limit 1`, [reconciliationOpenId, context.organizationId])).rows.length > 0 : false
+      reconciliationOpen: isUuidString(reconciliationOpenId) ? (await db.query<{ id: string }>(`select id from reconciliation_records where id=$1 and organization_id=$2 and status='exception' limit 1`, [reconciliationOpenId, context.organizationId])).rows.length > 0 : false,
+      writeOff: isUuidString(writeOffId) ? (await db.query<{ id: string }>(`select id from settlement_negative_balance_write_offs where id=$1 and organization_id=$2 limit 1`, [writeOffId, context.organizationId])).rows.length > 0 : false,
+      writeOffPrepared: isUuidString(writeOffPreparedId) ? (await db.query<{ id: string }>(`select id from settlement_negative_balance_write_offs where id=$1 and organization_id=$2 and status='prepared' limit 1`, [writeOffPreparedId, context.organizationId])).rows.length > 0 : false,
+      writeOffCancelled: isUuidString(writeOffCancelledId) ? (await db.query<{ id: string }>(`select id from settlement_negative_balance_write_offs where id=$1 and organization_id=$2 and status='cancelled' limit 1`, [writeOffCancelledId, context.organizationId])).rows.length > 0 : false
     };
     const parsedSettlementsTotal = Number(settlementsCount.rows[0]?.total ?? 0);
     const parsedFreightTotal = Number(freightCount.rows[0]?.total ?? 0);
@@ -116,7 +138,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     const parsedReconciliationsTotal = Number(reconciliationsCount.rows[0]?.total ?? 0);
     const parsedCorrectionCandidatesTotal = Number(correctionCandidatesCount.rows[0]?.total ?? 0);
     const parsedClassificationCandidatesTotal = Number(classificationCandidatesCount.rows[0]?.total ?? 0);
-    return { contractors, contracts, freight, settlements, lines, reconciliations, correctionCandidates, classificationCandidates, settlementsTotalCount: parsedSettlementsTotal > 0 || settlements.rows.length === 0 ? parsedSettlementsTotal : undefined, freightTotalCount: parsedFreightTotal > 0 || freight.rows.length === 0 ? parsedFreightTotal : undefined, linesTotalCount: parsedLinesTotal > 0 || lines.rows.length === 0 ? parsedLinesTotal : undefined, reconciliationsTotalCount: parsedReconciliationsTotal > 0 || reconciliations.rows.length === 0 ? parsedReconciliationsTotal : undefined, correctionCandidatesTotalCount: parsedCorrectionCandidatesTotal > 0 || correctionCandidates.rows.length === 0 ? parsedCorrectionCandidatesTotal : undefined, classificationCandidatesTotalCount: parsedClassificationCandidatesTotal > 0 || classificationCandidates.rows.length === 0 ? parsedClassificationCandidatesTotal : undefined, verified };
+    return { contractors, contracts, freight, settlements, lines, reconciliations, correctionCandidates, classificationCandidates, negativeBalances, settlementsTotalCount: parsedSettlementsTotal > 0 || settlements.rows.length === 0 ? parsedSettlementsTotal : undefined, freightTotalCount: parsedFreightTotal > 0 || freight.rows.length === 0 ? parsedFreightTotal : undefined, linesTotalCount: parsedLinesTotal > 0 || lines.rows.length === 0 ? parsedLinesTotal : undefined, reconciliationsTotalCount: parsedReconciliationsTotal > 0 || reconciliations.rows.length === 0 ? parsedReconciliationsTotal : undefined, correctionCandidatesTotalCount: parsedCorrectionCandidatesTotal > 0 || correctionCandidates.rows.length === 0 ? parsedCorrectionCandidatesTotal : undefined, classificationCandidatesTotalCount: parsedClassificationCandidatesTotal > 0 || classificationCandidates.rows.length === 0 ? parsedClassificationCandidatesTotal : undefined, verified };
   });
   const banners: Record<string, string> = {
     'privileged-step-up-required': 'Settlement approval requires fresh multifactor verification. Complete the verification below, then retry the approval.',
@@ -146,14 +168,32 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'recognition-actors-missing': 'Reversal blocked: ancillary recognition posting actors are missing from the original batch.',
     'reconciliation-unresolved': 'Settlement approval blocked: linked reconciliation records remain open or in exception. Resolve the reconciliation or record an attributed approved-exception disposition first.',
     'reconciliation-disposition-reason-required': 'Reconciliation exception disposition rejected: a documented human reason is required.',
-    'reconciliation-not-disposable': 'Reconciliation exception disposition rejected: only an unresolved exception row in this organization can be dispositioned.'
+    'reconciliation-not-disposable': 'Reconciliation exception disposition rejected: only an unresolved exception row in this organization can be dispositioned.',
+    'invalid-dispute-transition': 'Dispute update rejected: the deferral cannot move directly to the requested state from its current state.',
+    'dispute-outcome-required': 'Dispute resolution rejected: final determination requires the documented outcome — contractor-caused or not-contractor-caused.',
+    'deferral-not-found': 'Dispute update rejected: the referenced deferral record was not found.',
+    'overlapping-settlement-period': 'Settlement rejected: a statement already exists overlapping that period for the contractor.',
+    'invalid-settlement-period': 'Settlement rejected: the period end precedes the period start.',
+    'not-reversible': 'Only posted settlements with a ledger entry can be reversed.',
+    'not-voidable': 'Only unposted settlements in draft, pending review, or approved status can be voided.',
+    'invalid-settlement-input': 'Settlement input rejected: the contractor or contract reference was malformed.',
+    'invalid-freight-input': 'Freight input rejected: the contractor or contract reference was malformed.',
+    'invalid-correction-input': 'Correction input rejected: the charge event or settlement reference was malformed.',
+    'correction-cycle-invalid': 'Correction rejected: the cycle number must be a positive whole number.',
+    'reconciliation-not-triagable': 'The reconciliation item is not in a triagable state, or the reference was malformed.',
+    'write-off-basis-required': 'Write-off refused: documented basis for the closure decision is required. Nothing was written.',
+    'write-off-not-available': 'Write-off refused: the negative-balance obligation is not available for closure — it does not exist here or its origin settlement is no longer posted. Nothing was written.',
+    'write-off-cancellation-reason-required': 'Cancellation refused: a documented reason for abandoning the prepared write-off is required. Nothing was written.',
+    'write-off-already-closed': 'Write-off refused: this obligation has already been closed by a documented write-off. Closure is terminal and one-shot. Nothing was written.',
+    'write-off-nothing-outstanding': 'Write-off refused: no outstanding balance remains on this obligation — recovery has already extinguished it. Nothing was written.',
+    'purchase-payment-allocation-conflict': 'Payment allocation rejected: the purchase installment has already been consumed by another allocation — refresh and retry.',
   };
   const settlementTableRows = data.settlements.rows.map((row) => ({
     id: row.id,
     searchText: [row.legal_name, row.period_start, row.period_end, row.status, row.negative_handling, row.synthetic ? 'synthetic' : 'production'].filter(Boolean).join(' '),
     sortValues: [row.legal_name, row.period_start, row.status, Number(row.gross_linehaul_cents), Number(row.accessorial_pass_through_cents), Number(row.contractor_compensation_cents), row.protected_floor_applied ? Number(row.protected_floor_cents) : -1, Number(row.total_deductions_cents), Number(row.net_settlement_cents), row.payment_due_date ?? '', row.negative_handling ?? '', row.journal_entry_id ? 'posted balanced entry' : '', ''],
     cells: [
-      row.legal_name, `${row.period_start} – ${row.period_end}`, <span key={row.id}><Pill tone={row.status === 'posted' ? 'green' : row.status === 'approved' ? 'blue' : 'amber'}>{row.status}</Pill>{row.synthetic ? <><br /><Pill tone="amber">synthetic</Pill></> : null}</span>, money(row.gross_linehaul_cents), money(row.accessorial_pass_through_cents), money(row.contractor_compensation_cents), row.protected_floor_applied ? money(row.protected_floor_cents) : 'not applicable', money(row.total_deductions_cents), money(row.net_settlement_cents), row.payment_due_date ?? '—', row.negative_handling ?? '—', row.journal_entry_id ? 'posted balanced entry' : '—',
+      row.legal_name, `${row.period_start} – ${row.period_end}`, <span key={row.id}><Pill tone={row.status === 'posted' ? 'green' : row.status === 'approved' ? 'blue' : 'amber'}>{row.status}</Pill>{row.synthetic ? <><br /><Pill tone="amber">synthetic</Pill></> : null}</span>, money(row.gross_linehaul_cents), money(row.accessorial_pass_through_cents), money(row.contractor_compensation_cents), row.protected_floor_applied ? money(row.protected_floor_cents) : 'not applicable', money(row.total_deductions_cents), money(row.net_settlement_cents), row.payment_due_date ?? '—', row.cosmetic_era_election ? `${row.negative_handling} — election pre-dates recovery machinery; not operative` : row.negative_handling ?? '—', row.journal_entry_id ? 'posted balanced entry' : '—',
       <span key={`${row.id}-actions`} className="space-y-2"><a className="block font-semibold text-primary" href={`/settlements/${row.id}`}>View statement</a>
         {row.status === 'draft' && context.permissions.has('settlement.approve') ? <form action={approveSettlementAction} className="flex gap-2"><input type="hidden" name="settlementId" value={row.id} /><select aria-label="Negative settlement handling" className="input-compact" name="negativeHandling"><option value="">negative handling</option><option value="carrier_receivable">carrier receivable</option><option value="deduct_future_settlement">deduct future settlement</option></select><button className="text-primary" type="submit">Approve</button></form> : null}
         {row.status === 'approved' && context.permissions.has('settlement.post') ? <form action={postSettlementAction}><input type="hidden" name="settlementId" value={row.id} /><button className="text-primary" type="submit">Post ledger</button></form> : null}
@@ -163,7 +203,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p>{Object.entries(params).map(([key, value]) => key === 'error' && value && banners[value] ? <p key={key} className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{banners[value]}</p> : null)}{params.error === 'privileged-step-up-required' || params.error === 'step-up-invalid' ? <StepUpForm actionClass="financial_approval" returnPath="/settlements" /> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{flashMessage}</p> : null}{data.verified.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{data.verified.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{data.verified.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{data.verified.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{data.verified.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}{data.verified.correctionApproval ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Pass-through correction approval lifecycle event recorded.</p> : null}{data.verified.classificationConfirmation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Legacy classification confirmation lifecycle event recorded.</p> : null}{data.verified.reconciliationException ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Reconciliation exception disposition recorded with mandatory human attribution.</p> : null}{data.verified.voided ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement voided; ledger history preserved.</p> : null}{data.verified.reconciliationOpen ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Open reconciliation item triaged and recorded.</p> : null}</div>
+    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p><RefusalBanner errorKey={params.error} keyedCopy={banners} />{params.error === 'privileged-step-up-required' || params.error === 'step-up-invalid' ? <StepUpForm actionClass="financial_approval" returnPath="/settlements" /> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{flashMessage}</p> : null}{data.verified.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{data.verified.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{data.verified.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{data.verified.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{data.verified.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}{data.verified.correctionApproval ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Pass-through correction approval lifecycle event recorded.</p> : null}{data.verified.classificationConfirmation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Legacy classification confirmation lifecycle event recorded.</p> : null}{data.verified.reconciliationException ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Reconciliation exception disposition recorded with mandatory human attribution.</p> : null}{data.verified.voided ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement voided; ledger history preserved.</p> : null}{data.verified.reconciliationOpen ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Open reconciliation item triaged and recorded.</p> : null}{data.verified.writeOff ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Negative-balance write-off recorded and posted to the balanced ledger; the obligation is closed and visible to the contractor.</p> : null}{data.verified.writeOffPrepared ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Write-off prepared with documented basis; a distinct authorized principal must complete the closure ceremony.</p> : null}{data.verified.writeOffCancelled ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Prepared write-off cancelled with documented reason; the balance remains open.</p> : null}</div>
 
     <div className="grid gap-5 xl:grid-cols-2">
       {context.permissions.has('settlement.import') ? <Card title="Record synthetic freight transaction">
@@ -213,6 +253,52 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
         </form>
       </Card> : null}
     </div>
+
+    <Card title="Negative-balance recovery posture" subtitle="Open obligations recovering through the settlement sweep, with the documented write-off closure pathway for chains that cannot terminate through earnings">
+      <p className="mb-3 text-xs text-muted">Outstanding balances derive from the posted financial record — original obligation minus recovery applied on posted settlements minus documented write-offs. Write-off is the terminal closure pathway: full-outstanding, one-shot, documented-basis, and a genuine two-key lifecycle — one principal prepares, a distinct principal completes through fresh multifactor verification. Closure posts a balanced write-off journal and is visible to the contractor — never silent and never partial.</p>
+      <div className="min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Negative-balance recovery posture">
+        <table className="min-w-full text-sm">
+          <thead><tr className="text-left text-xs text-muted">
+            <th className="py-1 pr-4">Contractor</th><th className="py-1 pr-4">Species</th><th className="py-1 pr-4">Origin period end</th><th className="py-1 pr-4">Original</th><th className="py-1 pr-4">Outstanding</th><th className="py-1 pr-4">Chain state</th><th className="py-1 pr-4">Closure</th>
+          </tr></thead>
+          <tbody>
+            {data.negativeBalances.rows.map((row) => {
+              const outstanding = Number(row.outstanding_cents);
+              const completedWriteOff = row.write_off_status === 'completed';
+              const preparedWriteOff = row.write_off_status === 'prepared';
+              const chainState = completedWriteOff ? 'closed — documented write-off' : row.origin_status !== 'posted' ? 'cancelled — origin settlement reversed' : preparedWriteOff ? 'closure prepared — awaiting distinct-principal completion' : outstanding <= 0 ? 'closed — fully recovered' : 'open — recovering through sweep';
+              return <tr key={row.id} className="border-t border-border align-top">
+                <td className="py-2 pr-4">{row.legal_name}</td>
+                <td className="py-2 pr-4">{row.negative_handling === 'deduct_future_settlement' ? 'deduct future settlement' : 'carrier receivable'}</td>
+                <td className="py-2 pr-4">{row.origin_period_end}</td>
+                <td className="py-2 pr-4">{money(row.original_amount_cents)}</td>
+                <td className="py-2 pr-4">{money(outstanding)}</td>
+                <td className="py-2 pr-4"><Pill tone={completedWriteOff ? 'blue' : outstanding <= 0 && !preparedWriteOff ? 'green' : 'amber'}>{chainState}</Pill>{row.write_off_basis ? <p className="mt-1 max-w-xs text-xs text-muted">Write-off basis: {row.write_off_basis}</p> : null}</td>
+                <td className="py-2 pr-4">
+                  {!completedWriteOff && !preparedWriteOff && outstanding > 0 && context.permissions.has('settlement.correct') ? <form action={prepareNegativeBalanceWriteOffAction} className="flex max-w-xs gap-1">
+                    <input type="hidden" name="negativeBalanceId" value={row.id} />
+                    <input aria-label="Write-off documented basis" className="w-48 input-compact" name="writeOffBasis" placeholder="documented closure basis" required />
+                    <ConfirmSubmitButton className="text-primary" confirmLabel="Confirm preparation" message="Prepare a full write-off of this outstanding negative-balance obligation? A distinct authorized principal must then complete the closure ceremony with fresh multifactor verification.">Prepare write-off</ConfirmSubmitButton>
+                  </form> : null}
+                  {preparedWriteOff && context.permissions.has('settlement.correct') ? <span className="flex max-w-xs flex-col gap-1">
+                    <form action={completeNegativeBalanceWriteOffAction}>
+                      <input type="hidden" name="writeOffId" value={row.write_off_id} />
+                      <ConfirmSubmitButton className="text-primary" confirmLabel="Confirm completion" message="Complete this write-off closure? This posts a balanced write-off journal, closes the chain permanently, and is visible to the contractor. Fresh multifactor verification is required, and the completing principal must differ from the preparer.">Complete write-off</ConfirmSubmitButton>
+                    </form>
+                    <form action={cancelNegativeBalanceWriteOffAction} className="flex gap-1">
+                      <input type="hidden" name="writeOffId" value={row.write_off_id} />
+                      <input aria-label="Cancellation reason" className="w-36 input-compact" name="cancellationReason" placeholder="documented reason" required />
+                      <ConfirmSubmitButton className="text-primary" confirmLabel="Confirm cancellation" message="Cancel this prepared write-off? The balance remains open and a fresh documented lifecycle may be prepared later.">Cancel</ConfirmSubmitButton>
+                    </form>
+                  </span> : null}
+                </td>
+              </tr>;
+            })}
+            {data.negativeBalances.rows.length === 0 ? <tr><td className="py-3 text-sm text-muted" colSpan={7}>No negative-balance obligations exist in this organization.</td></tr> : null}
+          </tbody>
+        </table>
+      </div>
+    </Card>
 
     <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Protected floor', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} totalCount={data.settlementsTotalCount} emptyMessage="No settlement records match the current view" /></Card>
 

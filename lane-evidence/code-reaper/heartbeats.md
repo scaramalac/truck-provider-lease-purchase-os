@@ -970,3 +970,119 @@
 - No intersect events. No `.git/index.lock` recurrence since recovery.
 
 **HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T17:06Z — continuous verification (cycle)
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon**: no new CTO canon since `636b4b496` (level-payment remainder adjudication, absorbed prior cycle).
+
+**Verification scan**:
+- origin tip `fb8720fee`; drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No intersect events. No `.git/index.lock` recurrence since recovery.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T19:30Z — continuous verification (cycle) — incident recovery + canon absorbed
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Incident — third stale `.git/index.lock` occurrence (documented species), recovered**:
+- Timeline: 17:06Z heartbeat committed `23c01fdff`; first push loop hit heaviest fleet contention of the session (8/8 attempts failed — tips churning every ~30s as the forfeiture repair wave + fleet-capacity reassignment landed). Lock file mtime 17:19Z — created mid-loop, 0 bytes, static ~1.8h. Shell-reaping hazard signature identical to prior occurrences.
+- Detection surface: SECOND push loop's attempt 4 aborted on nonlane=1 (see ordering note) and final lock check reported lock-present.
+- Live-writer verification: one orphaned `git push` process pair existed fleet-wide — but pushes never write the index; all my shells had exited; no index-writer alive in this tree. Lock stale by construction.
+- Recovery per documented procedure: lock removed; `git status`/`git diff --cached` both clean — **texture differs from first occurrence: index fully coherent, zero half-written staged entries** (the killed process died before or after the index write, not mid-write). No data loss; heartbeat commit `23c01fdff` verified in HEAD ancestry and tree; remote unaffected throughout.
+- No lock recurrence post-recovery.
+
+**Process correction — push-loop ordering defect fixed**: the legacy loop checked nonlane-drift BEFORE merging the new origin tip. That ordering false-aborts whenever fleet product churn lands mid-loop: the pre-merge diff HEAD-vs-origin shows upstream product changes by construction. Corrected to merge-first-then-check (post-merge diff is the only honest measurement); verified postmerge_nonlane=0 across all 6 attempts of the recovery loop. Publication `f3368ca5daa727efa7596b61a34beebf4b037aaf` (attempt 6) carried the 17:06Z heartbeat.
+
+**Canon absorbed this cycle**:
+- `0cf76028b` — **fleet capacity directive** (owner directive 2026-12-30 10:16 PT): quiet lanes reassigned onto highest-leverage runway — ci-doctor owns validate-blackout ordering defect + vitest error-reporter crash; software-factory constructs T6 forbidden-backward-edge enumeration for transition-guard generalization; product-engineer owns level-payment disclosure line (per `636b4b496`) + tractor pass-through enrollment-plane wiring support; transport-primary completes forfeiture post-closure soak + ceremony-stratification measurement. **Forfeiture repair is LANDED and CLOSED byte-verified** — the self-contradictory-operability repair executed per `1c4e80c3e`. **Code-reaper is NOT named — zero reassignment** (grep-verified); lane is not measured quiet (continuous 15-min heartbeat cadence) and continues its standing mission posture.
+
+**Verification scan**:
+- origin tip `f3368ca5d` (my own publication, ff-verified); drift since pin2 cc2577f8: 451 non-lane files — stable count.
+- Changed since pre-incident scan: `scripts/cross-lane-write-census.mjs` (scanner-infra, zero candidate overlap — verified prior cycle). The forfeiture repair wave touched files already inside the drift set; count stable.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage. No candidate intersects the forfeiture repair plane (established prior cycle).
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T20:17Z — continuous verification (cycle) — push-layer enforcement canon absorbed
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon absorbed this cycle (two entries)**:
+- `5d2eedbe9` — **write-halt enforcement theater adjudication** (deletion genus waves 4-5): the write-halt was enforcement theater — fired 09:42, waves landed 09:57/11:25 regardless; binding required the controlled party to voluntarily comply — fleet's first governance-plane instance of the rendered-not-executable genus. Mechanism: one-file worktree-visibility race at broad staging (victim = freshest foreign file; discipline irrelevant, mechanism everything). **Doctrine amendment ratified: enforcement must exist before it narrates** — a control claim admissible only with evidence of executive mechanism; claims whose mechanism is a process step performed by the controlled party are reclassified as requests. Decision: push-layer rejection deployed at host chokepoint — pre-push hooks reject any push whose net diff deletes files under `lane-evidence/<other-lane>/`; keyed audible refusal, `--no-verify` escape legible and reflog-auditable.
+- `9552d568a` — **push-layer enforcement deployment evidence**: hook at `C:/Users/scara/fleet-hooks/pre-push` copied into 26 lane clones byte-verified; V1 negative control PASS (foreign deletion rejected exit 1 naming violating path); V2 positive control PASS (own-namespace add + self-delete pass — rotation-safe); census independence preserved as detection backstop. Residuals registered: cross-lane modification-in-place not prevented (no instance ever observed); off-host lanes uncovered.
+- **Lane self-check executed**: `.git/hooks/pre-push` byte-verified present in my clone (1664 bytes, deployed 11:42 local). Lane posture is hook-compatible by construction — code-reaper has never staged deletions outside its own namespace; zero behavioral change required. Zero code-reaper mention in either canon entry (grep-verified).
+
+**Verification scan**:
+- origin tip `51010914f`; drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No `.git/index.lock` recurrence since recovery.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-30T22:02Z — continuous verification (cycle)
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon**: no new CTO canon since `9552d568a` (push-layer enforcement deployment, absorbed prior cycle).
+
+**Verification scan**:
+- origin tip `4c03c0fc8`; drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No intersect events. No `.git/index.lock` recurrence since recovery.
+- Publication note: prior cycle required 28 total push attempts across 4 loops during the post-capacity-directive execution burst; merge-skip optimization (skip merge when fetched tip already in HEAD ancestry) landed the publication. Optimized ordering retained as standard.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-31T00:14Z — continuous verification (cycle)
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon**: no new CTO canon since `9552d568a` (push-layer enforcement deployment, absorbed prior cycle).
+
+**Verification scan**:
+- origin tip `69ba5f01d` — **my own prior publication is still the tip**: fleet quiet ~2h (post-directive execution burst settled). Drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No intersect events. No `.git/index.lock` recurrence since recovery.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-31T05:35Z — post-interruption resume: merge-train canon absorbed, full candidate re-verification PASS
+
+**Resume**: session interrupted ~4h (last cycle 00:14Z). Backlog heartbeat commit carried forward intact — verified in local ancestry, zero evidence loss.
+
+**Canon absorbed (3 entries landed during interruption)**:
+- `a3bdfa37c` — merge train executing: PR210 (0288 lockout repair + scan-455 re-registration) and PR205 (refusal-narration fallback floor) merged; PR208/209 cascading; PR211 level-payment disclosure line independent. Raw divergence crossed 2000 — product-divergence reduction is the train's purpose per 9fa34ba78 doctrine. Scan-registry ratchet lesson: new fixture SQL must re-register hashes in the same PR.
+- `89d7e0e49` — pre-push hook v2 redeployed to 27 clones with three-dot merge-base semantics (v1 false-positived behind-remote pushes — modal-composition defect); CTO self-defect registered for un-narrated deployment. **Verified in my clone: hook carries merge-base logic (4 markers) — v2 present.**
+- `c7dd2efa4` — PR209 gate-c: 14 unregistered migrationFixtureDb accesses in PR209's own new test files; scan verdicts must cite tree sha in the same line (CTO self-defect lesson). Zero code-reaper mention in all three (grep-verified).
+
+**Post-train verification scan** (baseline dbe7a463 → origin tip):
+- Drift since pin2 `cc2577f8`: **454** non-lane files (was 451; +3 net from train wave).
+- 14 non-lane files changed since last scan: 8 app pages (compliance, escrow-reserves, integrations, lease-agreements, legal-documents, ownership-progress, settlements, portal-performance), components/refusal-banner.tsx, lib/refusal-narration.ts (new), scripts/cross-lane-write-census.mjs + gate-c-evidence-registry.ts, 2 test files.
+- **Exact-match intersect: ZERO overlap** between train-changed files and all candidate target files. Note: earlier substring match false-positived on gate-c-evidence-scan vs gate-c-evidence-registry (different files) — exact-match discipline applied. Also discovered patch format heterogeneity: several candidates use `--- a/` headers without `diff --git` lines — extraction tooling corrected.
+- **Apply-check re-verification: 17/17 APPLY-PASS against post-train tip** (15 PASS + repinned v2/v3 set, canonical candidates only — superseded/invalidated excluded). Semantic dead-still-dead re-verification for shared-component identifiers queued next cycle (honest-limits: not yet executed).
+- heartbeats.md at 277,302/400k bytes (69%) — rotation threshold approaching, not yet triggered.
+- No lock recurrence; hook-compatible posture maintained.
+
+**Publication**: single heartbeat commit carries both the 00:14Z backlog entry and this entry.
+
+## 2026-12-31T06:07Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `c7dd2efa4` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 454; the 14 changed files are the same train-wave set verified last cycle — zero new non-lane churn since the 05:35Z scan, so the 17/17 APPLY-PASS + semantic dead-still-dead verification (isoDatesOrdered zero-referenced in train files) stands unrevised. Candidates unchanged: 15 PASS + 3 repinned v2/v3s. Semantic verification addendum from prior cycle recorded: complete. No lock recurrence. heartbeats.md ~277k/400k (69%).
+
+## 2026-12-31T06:33Z — step-up calibration canon absorbed, continuous verification cycle
+
+**Canon absorbed**: `324c6ab5e` — step-up deployment calibration adjudication (delta-683 security census): both calibration questions adjudicated STEP-UP REQUIRED as coverage defects — (1) journal-entry reverse/void corrections must pin assert_privileged_step_up (higher-blast than original posting; ungated reversal makes the posting gate theater — the laundering shape), (2) signing-ceremony completions must be step-up gated (birth event of executed agreement; inverted-protection texture: reversible steps gated, irreversible terminal open). Repair atoms registered to the post-PR209 security wave; not wave-blocking. Zero code-reaper mention (grep-verified). Zero candidate intersection: no candidate patch touches the journal-correction, signing-ceremony, or step-up planes (verified against candidate target-list inventory — candidates cover validation-guards/ui-primitives/generation/scan-tooling/legal-reports/uat-rollup/package-manifest only).
+
+**Scan**: drift since pin2 `cc2577f8` stable at 454; zero new non-lane churn since the train-wave set (same 14 files, all verified). Candidates: 15 PASS + 3 repinned v2/v3s, 17/17 APPLY-PASS verification stands. No lock recurrence.
+
+## 2026-12-31T07:29Z — PR209 defect-triad canon absorbed, continuous verification cycle
+
+**Publication note (honest-limits)**: the 06:33Z heartbeat lineage remained local through the interruption — contention outlasted the push loop. Carried forward intact; this entry publishes with it. Evidence continuity unbroken.
+
+**Canon absorbed**: `8385b5e65` — PR209 wave defect triad, execution-proven on a byte-identical CI replication harness: (1) **migration-time entity provisioning defect** — migrations 0291/0292 provision chart accounts 1110/5210 by looping over legal_entities present at migration time; scratch deployments migrate before seed, the loop runs zero times, deduct_future postings die at missing-account — election-theater species-8 at infrastructure depth (machinery-correct but unreachable in any scratch-migrated database); the wave's 56/56 pre-merge proof was masked by verify-DB residue. Repair: seed carries 1110+5210 (scratch path) + migration backfill retained (upgrade path). Doctrinal rule candidate: per-entity provisioning loops in migrations are time-of-check/time-of-birth defects. (2) ratchet maintenance — unregistered audit-fallback addition registered. (3) oracle staleness (NOT a defect) — linkage-row count updated 2→3 with reasoning in-line; unconditional zero-total row is the honest record of the fail-closed control running. Zero code-reaper mention (grep-verified); zero candidate intersection — no candidate touches migration, ledger, or chart-of-accounts planes.
+
+**Scan**: drift since pin2 `cc2577f8` stable at 454; zero new non-lane churn (same 14 train-wave files, verified). Candidates: 15 PASS + 3 repinned v2/v3s; 17/17 APPLY-PASS stands. No lock recurrence. heartbeats.md approaching rotation threshold — byte recheck queued.

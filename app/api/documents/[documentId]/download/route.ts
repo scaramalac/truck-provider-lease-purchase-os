@@ -21,7 +21,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ docu
   // inside the anti-exfiltration regime for whichever lane the authorized
   // access resolves to. The integrity-verified document sha256 is exactly the
   // content fingerprint of the streamed bytes.
-  const guard = await enforceControlledExportGuard({ organizationId: document.organization_id, actorUserId: session.userId, actorType: document.actor_type, grain: 'record', rowCount: 1 });
+  const guard = await enforceControlledExportGuard({ organizationId: document.organization_id, actorUserId: session.userId, actorType: document.actor_type, grain: 'record', rowCount: 1, artifact: 'document_download', format: document.content_type?.split('/')[1] ?? 'bin', ...(document.contractor_id ? { contractorId: document.contractor_id } : {})});
   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   let requestId = '';
   await withDbContext({ actorType: document.actor_type, organizationId: document.organization_id, ...(document.actor_type === 'contractor' && document.contractor_id ? { contractorId: document.contractor_id } : {}) }, async (db) => {

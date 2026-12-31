@@ -131,30 +131,47 @@ function git(args, options = {}) {
   const traceGit = process.env.AW_TRACE_GIT === '1';
   const started = Date.now();
   if (traceGit) console.error(`[git:start] ${args.join(' ')}`);
-  try {
-    const stdout = execFileSync('git', args, {
-      cwd: repo,
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-      timeout: options.timeout ?? 60000,
-      stdio: ['ignore', 'pipe', 'pipe']
-    });
-    if (traceGit) console.error(`[git:done:${Date.now() - started}ms] ${args.join(' ')}`);
-    gitCostStats.spawns++; gitCostStats.totalMs += Date.now() - started;
-    const cmdKey = args[0] || '?'; const cur = gitCostStats.byCmd.get(cmdKey) || { n: 0, ms: 0 }; cur.n++; cur.ms += Date.now() - started; gitCostStats.byCmd.set(cmdKey, cur);
-    return { ok: true, status: 0, stdout, stderr: '' };
-  } catch (error) {
-    if (traceGit) console.error(`[git:fail:${Date.now() - started}ms] ${args.join(' ')}`);
-    const result = {
-      ok: false,
-      status: typeof error.status === 'number' ? error.status : -1,
-      stdout: error.stdout ? String(error.stdout) : '',
-      stderr: error.stderr ? String(error.stderr) : String(error.message || error)
-    };
-    const timedOut = Boolean(error.killed) || /ETIMEDOUT|timed out/i.test(String(error.message || '')) || /ETIMEDOUT/i.test(result.stderr);
-    if (timedOut) sweepStaleGitLocks();
-    if (!options.allowFailure) throw new Error(`git ${args.join(' ')} failed: ${result.stderr || result.stdout}`);
-    return result;
+  // transient-infra retry (2026-12-30, scan-4 verification failure): Windows-host spawn-level
+  // ETIMEDOUT is an OS process-creation flake under fleet load, not a git result — a scan that
+  // is byte-perfect in every other respect must not be voided by one transient spawn failure.
+  // Retry bound: 2 extra attempts for spawn-level ETIMEDOUT only (never for nonzero exit or
+  // stderr content — those are real git results). Timeout-kills of genuinely slow commands are
+  // NOT retried: retrying those would mask real degenerate-cost signal and double worst-case cost.
+  // Doctrine preservation: a persistent failure still surfaces byte-identically after retries —
+  // the fail-loud scanErrors pin is untouched; only phantom failures are filtered.
+  const maxAttempts = 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const stdout = execFileSync('git', args, {
+        cwd: repo,
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+        timeout: options.timeout ?? 60000,
+        stdio: ['ignore', 'pipe', 'pipe']
+      });
+      if (traceGit) console.error(`[git:done:${Date.now() - started}ms] ${args.join(' ')}`);
+      gitCostStats.spawns++; gitCostStats.totalMs += Date.now() - started;
+      const cmdKey = args[0] || '?'; const cur = gitCostStats.byCmd.get(cmdKey) || { n: 0, ms: 0 }; cur.n++; cur.ms += Date.now() - started; gitCostStats.byCmd.set(cmdKey, cur);
+      return { ok: true, status: 0, stdout, stderr: '' };
+    } catch (error) {
+      if (traceGit) console.error(`[git:fail:${Date.now() - started}ms] ${args.join(' ')}`);
+      const spawnLevelFlake = !error.killed && error.status == null && /ETIMEDOUT/i.test(String(error.message || ''));
+      if (spawnLevelFlake && attempt < maxAttempts) {
+        console.error(`[git:retry] spawn-level ETIMEDOUT on attempt ${attempt} for: ${args.slice(0, 3).join(' ')} — transient infra flake, retrying`);
+        sweepStaleGitLocks();
+        continue;
+      }
+      const result = {
+        ok: false,
+        status: typeof error.status === 'number' ? error.status : -1,
+        stdout: error.stdout ? String(error.stdout) : '',
+        stderr: error.stderr ? String(error.stderr) : String(error.message || error)
+      };
+      const timedOut = Boolean(error.killed) || /ETIMEDOUT|timed out/i.test(String(error.message || '')) || /ETIMEDOUT/i.test(result.stderr);
+      if (timedOut) sweepStaleGitLocks();
+      if (!options.allowFailure) throw new Error(`git ${args.join(' ')} failed: ${result.stderr || result.stdout}`);
+      return result;
+    }
   }
 }
 const lines = (text) => text.split(/\r?\n/).map((line) => line.trimEnd()).filter(Boolean);
@@ -1255,7 +1272,7 @@ const slimFreezeWindow = freeze && Array.isArray(freeze.commits) ? {
   commitCount: freeze.commits.length,
   commitsRef: externalizeDetail({ window: 'freezeWindow.commits', commits: freeze.commits })
 } : freeze;
-const slimRegister = { ...register, summary: { ...register.summary, activeRegisterFindingCount: activeSlimFindings.length, archivedFindingCount: archivalSlimFindings.length, summaryNote: 'v3: findings array carries active + recently-resolved only; resolution-confirmed findings live in the content-addressed forensic archive (archivedFindings.archiveRef)' }, freezeWindow: slimFreezeWindow, schema: 'anomaly-watcher-register/v3', schemaNote: 'v3 lifecycle semantics (CTO scanner-register-lifecycle-adjudication-2026-12-30, Option 1 ratified): resolution-confirmed findings roll to a content-addressed forensic archive after >=3 scans or immediately when execution-verified at detection; register carries active + recently-resolved only. v2 externalization retained. scanErrors remains top-level byte-preserved (ci-doctor coupling constraint). Recurrence reactivation carries lineage sha-pointer - a repair that does not hold is never invisible.', findings: activeSlimFindings, archivedFindings: archivedFindingsSummary, positiveChecks: slimPositives };
+const slimRegister = { ...register, summary: { ...register.summary, findingCount: activeSlimFindings.length + archivalSlimFindings.length, activeRegisterFindingCount: activeSlimFindings.length, archivedFindingCount: archivalSlimFindings.length, summaryNote: 'v3: findings array carries active + recently-resolved only; resolution-confirmed findings live in the content-addressed forensic archive (archivedFindings.archiveRef). findingCount is recomputed at assembly as active+archived so the no-silent-carryover invariant active+archived==findingCount holds exactly (the scanner self-monolith finding is upserted after the base register object is constructed; counting at assembly is the root-cause-convergent fix)' }, freezeWindow: slimFreezeWindow, schema: 'anomaly-watcher-register/v3', schemaNote: 'v3 lifecycle semantics (CTO scanner-register-lifecycle-adjudication-2026-12-30, Option 1 ratified): resolution-confirmed findings roll to a content-addressed forensic archive after >=3 scans or immediately when execution-verified at detection; register carries active + recently-resolved only. v2 externalization retained. scanErrors remains top-level byte-preserved (ci-doctor coupling constraint). Recurrence reactivation carries lineage sha-pointer - a repair that does not hold is never invisible.', findings: activeSlimFindings, archivedFindings: archivedFindingsSummary, positiveChecks: slimPositives };
 console.error('[phase] pre-register-write', ((Date.now()-started)/1000).toFixed(1)+'s');
 console.error('[cost] git spawns: '+gitCostStats.spawns+' totalMs: '+gitCostStats.totalMs+' byCmd: '+JSON.stringify(Array.from(gitCostStats.byCmd.entries()).map(([k,v])=>k+':'+v.n+'/'+Math.round(v.ms/1000)+'s').join(' ')));
 console.error('[cost] readFileAt fastpath:'+rfStats.fastpath+' memHit:'+rfStats.memHit+' diskHit:'+rfStats.diskHit+' reuseHit:'+rfStats.reuseHit+' spawn:'+rfStats.spawn);

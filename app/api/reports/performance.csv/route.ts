@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   // Controlled-export governance: bulk performance exports are inside the
   // anti-exfiltration regime at organization grain for management actors. The
   // guard runs before byte generation so a rejected export is never generated.
-  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount });
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount, artifact: 'performance_profitability', format: 'csv'});
   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const csv = performanceRowsToCsv(rows);
   const requestId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {

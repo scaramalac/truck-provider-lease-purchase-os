@@ -6,6 +6,7 @@ import { legalRedlineSlugs } from '@/lib/legal-document-access';
 import { Card, DataTable, Pill, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
 import { LegalDocumentLibrary } from '@/components/legal/legal-document-library';
 import { FileCheck2, FolderGit2, LibraryBig, Scale } from 'lucide-react';
+import { RefusalFallbackBanner } from '@/components/refusal-banner';
 
 export default async function LegalDocumentsPage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string; classification?: string; sort?: string; uploaded?: string; duplicate?: string; error?: string }> }) {
   const context = await requireManagementContext('documents.read');
@@ -41,7 +42,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
     />
     {params.uploaded ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Document uploaded and preserved with scan evidence.</p> : null}
     {params.duplicate === 'upload' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate upload retry recognized. The original document record was preserved and no second scan or document record was created.</p> : null}
-    {params.error === 'upload-idempotency-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Upload rejected: this one-time request key was already used with different document input.</p> : null}
+    <RefusalFallbackBanner errorKey={params.error} coveredKeys={['upload-idempotency-conflict']} className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground" />{params.error === 'upload-idempotency-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Upload rejected: this one-time request key was already used with different document input.</p> : null}
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <MetricCard label="Templates" value={data.libraryStats.rows[0]?.templates ?? data.templates.rows.length} detail="authoritative controlled library" tone="blue" icon={<LibraryBig className="h-5 w-5" />} />
       <MetricCard label="Immutable versions" value={data.libraryStats.rows[0]?.versions ?? '—'} detail="hash-verified HTML/DOCX/PDF history" tone="violet" icon={<FolderGit2 className="h-5 w-5" />} />

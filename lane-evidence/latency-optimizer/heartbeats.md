@@ -519,3 +519,108 @@ retasking; one-cycle responsive.
    negative; fixture byte-canonical (153557/338/10617, zero probe residue).
 5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (38 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-30-UTC heartbeat addendum 16 — dual-pressure anatomy; write amplification regime-refined; four-regime doctrine predictive (ledger rows 39-42)
+
+1. DUAL-PRESSURE ANATOMY (row 40): freight amplification capture under resumed fleet load —
+   canon inflated 4.6x (canon-r1=68.7s, slowest ever) but hoisted ALSO inflated 4-8x
+   (245-508ms vs quiet 59ms). Real fleet load is scan-heavy, pressuring memory bandwidth
+   alongside CPU. Refined doctrine: pure amplification requires CPU-dominant neighbor load;
+   scan-heavy neighbor load inflates both textures and ratio holds mid-envelope. Operational
+   datum: unrepaired freight scan can exceed ONE MINUTE per invocation under production-like
+   load; repaired texture worst-case half a second in the same window.
+2. R11-L212 REGIME-REFINED (row 41): write-plane heavy-load replication — baseline p99 hit
+   9.4 SECONDS per batch31 (heaviest ever) while hoisted inflated 28x vs quiet (first severe
+   hoisted-write inflation ever observed). Write amplification is regime-dependent exactly
+   as reads: CPU-dominant contention amplifies (24x capture), scan-heavy dual-pressure
+   moderates (7.6x). Most-conservative framing: unrepaired writes cost up to 9.6s at p99
+   under real load; repaired never exceeds 1.5s worst-regime, 44ms quiet.
+3. FOUR-REGIME NOISE DOCTRINE NOW PREDICTIVE: fleet-mixed CPU-dominant (amplifies),
+   scan-heavy dual-pressure (mid-envelope, both inflate), controlled pure-CPU (compresses),
+   controlled memory-bandwidth (compresses). Rows 39-42 each read exactly what the regime
+   in force predicted — contractor scan confirming dual-pressure on a third shape family.
+   Magnitude-class invariance held everywhere: 42 rows, zero broken classes.
+4. Canon scan: nothing latency-directed. Migration drift negative at 0288; texture drift
+   negative; fixture byte-canonical.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (42 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-31-UTC heartbeat addendum 17 — load-era capture series: floor stress-tested, era-record 173s, envelope 71-333x (ledger rows 43-46)
+
+1. DETAIL FLOOR STRESS-TESTED UNDER LOAD (row 43): first under-load floor test — ratios
+   noise-dominated 0.57-2.44x (both textures inflate 10-30x absolute under load, 117-311ms
+   vs quiet 9-12ms, but stay sub-incident). Floor classification survives in the sense that
+   matters: NO capturable leverage exists in this shape under any regime — hoisted parity
+   is structural (nothing to capture at 40 rows examined), not noise artifact. Every
+   classification in the program now stress-tested: leverage shapes hold or amplify in every
+   regime; the one floor shape stays floor in every regime.
+2. PAGINATION UNDER LOAD (row 44): corrected shape's first load test — compression to
+   3.5-16.7x per dual-pressure doctrine (scan-heavy load inflates hoisted proportionally
+   more at small estate scale); leverage never disappears. Artifact-85 correction reads
+   honestly across regimes: high-teens quiet, moderate under load, growing with cardinality.
+3. ERA-RECORD CAPTURE (row 46): freight day-3 drift in the heaviest contention window ever
+   recorded — canon-r1=173 SECONDS (slowest scan ever, 2.5x prior record), ratio 332.8x.
+   Envelope formally extended 71-333x and propagated to the deliverable same-cycle. THE
+   adjudication datum: unrepaired freight scan costs 2-3 MINUTES per invocation under heavy
+   production-like load; even maximally inflated, repaired texture stays under 1.5 seconds.
+   Two-order-of-magnitude worst-case gap on the flagship surface — measured, not projected.
+4. Widest host-state spread ever recorded: quiet-window hoisted 59ms to heavy-load canon
+   173s — magnitude class never broke across 46 rows. Zero broken classes.
+5. Canon scan: nothing latency-directed (fleet in enforcement/write-halt planes; gino
+   'two-genus' vocabulary is waterfall-plane, unrelated to the repair package). Migration
+   drift negative at 0288; texture drift negative; fixture byte-canonical.
+6. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (46 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-31-UTC heartbeat addendum 18 — maximum-load era: compression arm on genus-two, aggregation era-record 19 minutes (ledger rows 47-48)
+
+1. COMPRESSION ARM ON THE ADJUDICATION-CRITICAL SHAPE (row 47): genus-two statements scan
+   in heavy dual-pressure — pairs 15.0x/2.7x/8.4x vs quiet envelope 17.6-30.2x. pair2 2.7x
+   is the LOWEST genus-two ratio ever recorded: canon inflated 10-30x AND genus2 inflated
+   14-43x simultaneously (both resources saturated), compressing leverage exactly as
+   R11-L214 predicts — but never reversing it. The compression arm now confirmed on every
+   major shape family: even in the worst induced or observed states, repaired never loses
+   to unrepaired. Magnitude-class invariance is the durable claim and it has never broken.
+2. AGGREGATION ERA-RECORD — THE EXTREMEST MEASUREMENT IN LANE HISTORY (row 48): contractor
+   freight aggregation under maximum production-like load — canon-r1 = 19.06 MINUTES per
+   invocation (1,143,635ms — 6.6x the prior 173s era record; slowest single query ever
+   measured). hoisted-r1 = 80s (slowest hoisted ever — maximum dual-pressure at peak).
+   Load eased through the sequence (canon 1144s->64s, hoisted 80s->0.72s); pairs split
+   peak/easing: 14.3x at peak, 88.9x in the easing window where canon still cost 64s vs
+   hoisted 0.72s. Cross-window confound registered, and it sharpens rather than blurs the
+   operational datum: the unrepaired aggregation can cost nearly twenty minutes per
+   invocation — a service outage wearing a query's clothes — while the repaired texture
+   never exceeded 80s in ANY regime and returns under 1.5s in merely-heavy load.
+   Aggregation envelope extended 14-177x compression-inclusive; deliverable propagated
+   same-cycle.
+3. Host-state note: era contention severe enough that git operations themselves ran
+   multi-minute (fetch+reset ~25min; tasklist stalls) — tooling-plane corroboration of
+   the load-era measurements. Fixture integrity verified after every experiment;
+   all restores byte-exact canonical.
+4. Canon scan: nothing latency-directed — integration migration tip steady at 0288
+   (ariel's 0294 capture is PR209's in-flight compliance wave, not integration drift).
+   Compliance lane composing repair-wave architecture (five minimal waves) — adjudication
+   pipeline advancing; RLS two-genus package position unchanged in queue.
+5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (48 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-31-UTC heartbeat addendum 19 — second database crash, zero-loss recovery, post-crash replication in-envelope (ledger rows 49-50)
+
+1. INFRASTRUCTURE EVENT (row 49): second database crash in lane history, mid-harness in the
+   extreme-load era. Canon statements probe hit 41,976ms — ~500x inflation vs quiet 74-92ms,
+   the heaviest single canon inflation ever recorded on any shape — minutes before postgres
+   died. Recovery: first recovery postmaster killed silently mid-fsync by host starvation;
+   second attempt completed after ~50 minutes of fsync grinding under fleet disk saturation.
+   INTEGRITY VERDICT: zero data loss — fixture byte-canonical 153557/338/10617 after WAL
+   recovery; policy never left canonical (crash preceded first state-changing ALTER);
+   zero hygiene debt. The crash is itself the strongest host-saturation evidence of the era:
+   whatever kills postgres also makes the unrepaired texture a multi-minute outage per query.
+2. POST-CRASH REPLICATION (row 50): genus-two drift sample immediately after recovery —
+   21.4x/16.1x/15.6x, in-envelope. The extreme era broke across the crash window (canon
+   138-184ms vs 42s an hour earlier). Post-crash physical state — WAL replay, fresh
+   statistics, checkpoint-rewritten estate — changes NOTHING; second post-crash
+   confirmation in the ledger. Magnitude-class invariance now replicated across: three days,
+   every host regime from quietest to postgres-killing, controlled induced states, physical
+   states incl. two crash recoveries, two cardinality scales. 50 rows, zero broken classes.
+3. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (50 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
