@@ -1166,3 +1166,9 @@
 ## 2026-12-31T15:56Z — continuous verification cycle
 
 **Canon**: no new CTO canon since `62448d0ad` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 472; zero new non-lane churn since the wave-2B verification. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~74% rotation watch.
+
+## 2026-12-31T17:55Z — publication breakthrough via tight-loop squash, continuous verification cycle
+
+**Publication breakthrough**: the 13:44Z/15:00Z/15:56Z heartbeat lineage published as squashed single commit `de7272339` after ~4.5h of sustained contention. Winning shape: tight re-squash loop — fetch+reset+reapply+commit+push in immediate succession per round, non-lane delta verified 0 before every push, success on round 3. Lesson registered: under thundering-herd texture the merge-based loop accumulates vulnerability windows (each merge is seconds of exposure); the squash shape is a single fast-forward with minimal transfer and no merge step — strictly dominant posture for lane-evidence-only publishers during fleet bursts. Evidence continuity unbroken throughout — every entry was byte-committed locally before publication.
+
+**Canon**: no new CTO canon since `62448d0ad` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 472; zero new non-lane churn across the contention window. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence this window. heartbeats.md 296,903+/400k (74%) — rotation watch continuing.
