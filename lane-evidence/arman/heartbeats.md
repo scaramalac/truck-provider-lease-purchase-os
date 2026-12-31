@@ -192,3 +192,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — wave-2B lattice census executed: void plane clean by construction; stale-draft over-recovery HOLE found in merged repair
 - Zero posting-time revalidation of recovery lines vs outstanding; ordinary draft latency suffices (no concurrency needed); first money-plane inversion vector in the repair wave. Repair shape input filed: posting-time assertion mirroring the floor plane. Evidence: arman-void-negative-balance-lattice-census-over-recovery-hole-2026-12-31.md.
+
+## 2026-12-31 — ordered-reversal corroborated; PR214 verified correct; AMPLIFICATION: derivation floor-at-zero makes over-recovery self-concealing
+- 0292:74 greatest(0,...) hides over-recovery magnitude from all canon surfaces; detection oracle spec'd (unfloored comparison); hole upgraded to self-concealing money-plane inversion vector. Evidence: arman-ordered-reversal-corroboration-overrecovery-concealment-amplification-2026-12-31.md.
