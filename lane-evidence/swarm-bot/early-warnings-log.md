@@ -630,3 +630,8 @@
 - INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-31T05:59:54.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-31T05:58:06.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-31T06:26:06.914Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-31T06:05:33.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- INFO: `arsen` entered idle (was active), age 24m, last activity 2026-12-31T06:01:26.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `compliance` entered idle (was active), age 24m, last activity 2026-12-31T06:01:26.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
