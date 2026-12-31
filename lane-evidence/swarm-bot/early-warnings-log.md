@@ -511,3 +511,7 @@
 ## 2026-12-31T00:51:04.795Z
 - RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-31T00:56:03.748Z
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-31T00:35:34.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
