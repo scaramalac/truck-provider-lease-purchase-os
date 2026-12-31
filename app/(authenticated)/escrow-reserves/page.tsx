@@ -8,6 +8,8 @@ import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/compone
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
 import { isUuidString } from '@/lib/validation-guards';
+import { RefusalBanner } from '@/components/refusal-banner';
+import { StepUpForm } from '@/components/step-up-form';
 
 function money(value: unknown) {
   return `$${(Number(value ?? 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -138,7 +140,7 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error && errorMessages[params.error] ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error]}</p> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{flashMessage}</p> : null}{successMessage ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
+    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p><RefusalBanner errorKey={params.error} keyedCopy={errorMessages} />{params.error === 'privileged-step-up-required' || params.error === 'step-up-invalid' ? <StepUpForm actionClass="financial_approval" returnPath="/escrow-reserves" /> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{flashMessage}</p> : null}{successMessage ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
 
     <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
       <Card title="Escrow principal"><div className="text-2xl font-bold">{money(totals.principal)}</div><p className="text-xs text-muted">synthetic contractor liability</p></Card>
