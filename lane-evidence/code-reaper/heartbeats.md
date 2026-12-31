@@ -1072,3 +1072,9 @@
 ## 2026-12-31T06:07Z — continuous verification cycle
 
 **Canon**: no new CTO canon since `c7dd2efa4` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 454; the 14 changed files are the same train-wave set verified last cycle — zero new non-lane churn since the 05:35Z scan, so the 17/17 APPLY-PASS + semantic dead-still-dead verification (isoDatesOrdered zero-referenced in train files) stands unrevised. Candidates unchanged: 15 PASS + 3 repinned v2/v3s. Semantic verification addendum from prior cycle recorded: complete. No lock recurrence. heartbeats.md ~277k/400k (69%).
+
+## 2026-12-31T06:33Z — step-up calibration canon absorbed, continuous verification cycle
+
+**Canon absorbed**: `324c6ab5e` — step-up deployment calibration adjudication (delta-683 security census): both calibration questions adjudicated STEP-UP REQUIRED as coverage defects — (1) journal-entry reverse/void corrections must pin assert_privileged_step_up (higher-blast than original posting; ungated reversal makes the posting gate theater — the laundering shape), (2) signing-ceremony completions must be step-up gated (birth event of executed agreement; inverted-protection texture: reversible steps gated, irreversible terminal open). Repair atoms registered to the post-PR209 security wave; not wave-blocking. Zero code-reaper mention (grep-verified). Zero candidate intersection: no candidate patch touches the journal-correction, signing-ceremony, or step-up planes (verified against candidate target-list inventory — candidates cover validation-guards/ui-primitives/generation/scan-tooling/legal-reports/uat-rollup/package-manifest only).
+
+**Scan**: drift since pin2 `cc2577f8` stable at 454; zero new non-lane churn since the train-wave set (same 14 files, all verified). Candidates: 15 PASS + 3 repinned v2/v3s, 17/17 APPLY-PASS verification stands. No lock recurrence.
