@@ -1,14 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-31T03:46:06.572Z)
+# SWARM BOT early warnings — current (2026-12-31T03:51:09.076Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-31T03:25:37.000Z |
 | critical | noe | dead | 13d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 7d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | software-factory | idle | 23m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-31T03:22:40.000Z |
 
 ## Freeze-window warnings
 - **critical** e0eeb22 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #205 from scaramalac/devin/refusal-narration-legibility
