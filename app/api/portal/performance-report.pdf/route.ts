@@ -18,7 +18,7 @@ export async function GET(request: Request) {
   // inside the anti-exfiltration regime at contractor grain. The guard runs
   // before byte generation so a rejected export is never generated.
   const rowCount = data.metrics.length + (data.current ? 1 : 0);
-  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'contractor', grain: 'contractor', rowCount });
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'contractor', grain: 'contractor', rowCount, artifact: 'contractor_performance_report', format: 'pdf', contractorId: context.contractorId});
   if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const pdf = await new Promise<Buffer>((resolve, reject) => {
     const doc = new PDFDocument({ size: 'letter', font: pdfRegularFont, margins: { top: 52, bottom: 52, left: 52, right: 52 } });

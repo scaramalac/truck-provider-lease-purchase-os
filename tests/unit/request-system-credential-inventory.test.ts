@@ -41,7 +41,8 @@ const approvedAuditFallbacks = [
   ['lib/actions/performance.ts', 125, 'contractor', 'performance.dispute_submitted'],
   ['lib/actions/performance.ts', 153, 'management', 'performance.dispute_reviewed'],
   ['lib/actions/performance.ts', 266, 'management', 'performance.policy_draft_created'],
-  ['lib/actions/performance.ts', 310, 'management', 'dynamic']
+  ['lib/actions/performance.ts', 310, 'management', 'dynamic'],
+  ['lib/export-governance.ts', 145, 'dynamic', 'dynamic']
 ] as const;
 
 function sourceFiles(directory: string): string[] {
