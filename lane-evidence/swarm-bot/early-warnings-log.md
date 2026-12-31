@@ -492,3 +492,13 @@
 
 ## 2026-12-30T22:06:05.497Z
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-30T23:56:11.757Z
+- WARNING: `pablo` entered idle (was active), age 1h 50m, last activity 2026-12-30T22:05:36.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-30T23:35:20.000Z; assignment: V5 conformance review
+- WARNING: `viktor` entered idle (was active), age 1h 20m, last activity 2026-12-30T22:35:14.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T00:01:03.577Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
