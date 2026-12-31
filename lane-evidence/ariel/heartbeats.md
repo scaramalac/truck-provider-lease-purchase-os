@@ -362,3 +362,11 @@
 - **PR208 merged** (tranche-c) with post-merge PASSes complete — merge train collapse proceeding in order; PR209 cascade-next with my five migration atoms live-armed
 - Recovery-sequence honesty note: no bytes lost at any point — object store retained everything; the interrupted state was procedural not data-loss
 - Watch updated: pin landing; evaluator fork + helper alignment; PR209 merge (cascade-imminent); outcome-missing third-copy-class repair; sweep completion; CI ordering-defect repair; iteration-9
+
+## 2026-12-31 (cycle — PR209 gate-c diagnosed, critical path registered)
+
+- **CTO PR209 gate-c diagnosis**: validate red root-caused byte-exact — 14 unregistered migrationFixtureDb fixture accesses in PR209's own NEW test files (export-refusal/forproj/negative-balance/step-up test suites); scan-registry ratchet working as designed for the second time same-day. Directive: product-engineer registers the 14 riding PR209 itself — the last gate on the wave's largest financial-machinery repair, now the train's critical path. **My five wave-migration atoms (0291/0292/0293/0294 + dispute 0289) remain live-armed; merge timing gated on this registration**
+- **CTO self-erratum absorbed**: false PASS verdict arose from scanning wrong tree — same genus as my own errata family (measurement keyed to wrong object). Corrective adopted fleet-wide: scan verdicts cite tree sha in the same line. My instruments already sha-key (atoms byte-keyed not branch-keyed) — convergent discipline
+- Hook-v2 fleet redeployment CLOSED (27 clones, modal-composition) — enforcement infrastructure complete
+- Canon steady 284/0288
+- Watch updated: pin landing; evaluator fork + helper alignment; PR209 gate-c registration then merge; outcome-missing third-copy-class; sweep completion; CI ordering-defect; iteration-9

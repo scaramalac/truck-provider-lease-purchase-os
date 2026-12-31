@@ -165,3 +165,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — executed-agreement darkness corroborated byte-exact + lane-bypass sharpening
 - Birth-dark and birth-fixed both byte-decisive (single update mutation estate-wide, wrong column). Sharpening: execution insert bypasses governed upload lane entirely — no idempotency_key, duplicate-birth hazard at highest-stakes document. Repair must route through lane not add column — partial-repair-theater warning. Evidence: arman-executed-agreement-darkness-corroboration-2026-12-30.md.
+
+## 2026-12-30 — export-governance corroborated byte-exact — fourth clean security PASS; strategy calibration filed
+- Grain-forbidden undefined-cell texture exact, fail-closed input validation additive-verified beyond filing. Region now maintenance-mode: drift-watch not depth-probe; attention belongs to governance/representation planes. Merge-train watch standing for PR209 acceptance-oracle conversion. Evidence: arman-export-governance-corroboration-2026-12-30.md.
