@@ -440,3 +440,10 @@
 - Migration count steady 288/0294; dispute branch unchanged (0289 atom keyed valid); no new CTO items
 - Lane state: corrected-harness verification delivered and verified; atoms armed; both trigger planes execution-proven at current canon
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — throw census complete, quiet vigil)
+
+- **Angel's species-3 throw census COMPLETE — 133 classified in 62/33/5 stratification** — the wave-2E tranche composition input now exists in canon. The application-thrown enforcement-darkness genus (born in the probe-divergence arc) is now fully measured at estate scale ahead of its repair wave
+- Canon steady: 288/0294; dispute branch unchanged (0289 atom keyed valid); no new CTO items; migration-bearing surface quiet
+- Lane readiness fully current: corrected-harness virgin chain execution-proven at 0294; hash atoms armed byte-keyed; ordering pre-analysis armed for the dispute merge event
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
