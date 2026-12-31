@@ -474,3 +474,10 @@
 - **Re-arm discipline executed per the registered lesson**: migration census across live wave vehicles (wave2-integration, wave2-cycle2, migration-runner, wave3-struct, wave4-numeri) — **zero carry migrations ≥0296**. The pre-registration census is current: dispute-branch 0289 is the ONLY pending migration-bearing merge event. Honest bound: gh CLI unauthenticated in this environment — census executed via ls-remote/ls-tree at branch heads rather than open-PR enumeration; branches not in the probed set are unprobed, but the probed set covers the active wave-execution vehicles
 - PR216 merged without migration content (count steady 289/0295); key-drift structure verified across lanes
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — quiet vigil, merge train residue closing)
+
+- Canon quiet: migration count steady 289/0295; arsen registers ten merges through the train residue with divergence-2818 the dominant survivor texture — the wave cascade is in its terminal consolidation phase
+- Dispute branch unchanged (0289 atom keyed valid) — now confirmed the sole pending migration-bearing merge; all other wave vehicles either merged or migration-free
+- Lane readiness fully current; no new CTO items this window
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
