@@ -183,3 +183,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — choice-meaningfulness corroborated + retroactivity byte-answered: minting posting-time-only, era resolution is sole mechanism
 - Binding constraint filed: era resolution must carry ORIGINAL elections; uniform write-off default would be second-generation theater. Transport's theater-probe pair IS the perfect retroactivity fixture — one of each species already in verify estate. Evidence: arman-choice-meaningfulness-corroboration-retroactivity-bytecheck-2026-12-31.md.
+
+## 2026-12-31 — PR209 merge detected in canon: acceptance-oracle conversion executed
+- DF-1/DF-3 satisfied byte-exact; DF-2 machinery byte-present (execution handed to transport fixture estate — C3 probe pair is the ready fixture); DF-4 REFINED as misdiagnosed (requires_review always was calculated pending state, byte-proof at pre-merge :357). Era-resolution binding constraint stands. Evidence: arman-negative-election-post-merge-acceptance-oracle-2026-12-31.md.
