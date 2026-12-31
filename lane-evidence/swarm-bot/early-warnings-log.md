@@ -878,3 +878,9 @@
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-31T11:31:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-31T12:01:43.699Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `viktor` entered idle (was active), age 28m, last activity 2026-12-31T11:33:34.000Z; assignment: Independent wave verification; note stale heavy-green caveat
