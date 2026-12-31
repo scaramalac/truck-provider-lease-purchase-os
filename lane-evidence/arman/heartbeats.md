@@ -180,3 +180,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — invariant sweep corroborated: crystallization bytes exact at :1431, oracle-discipline endorsed canon-worthy
 - Adjustment-credit-inside-compensation byte-exact; negative leg convergent. Oracle-discipline rule = execution-plane instance of week-long cross-altitude lesson: instruments fail before machinery. Assurance asymmetry certified: arithmetic truth holds, meaning is the defect genus. Evidence: arman-money-plane-invariant-sweep-corroboration-2026-12-31.md.
+
+## 2026-12-31 — choice-meaningfulness corroborated + retroactivity byte-answered: minting posting-time-only, era resolution is sole mechanism
+- Binding constraint filed: era resolution must carry ORIGINAL elections; uniform write-off default would be second-generation theater. Transport's theater-probe pair IS the perfect retroactivity fixture — one of each species already in verify estate. Evidence: arman-choice-meaningfulness-corroboration-retroactivity-bytecheck-2026-12-31.md.
