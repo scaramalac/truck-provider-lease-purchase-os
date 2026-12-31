@@ -118,3 +118,100 @@ if __name__ == '__main__':
     # recoupment: positiveAboveFloor = 0 -> cap 0 -> no recoupment despite prior deferral
     assert r2['recoupmentCapCents'] == 0 and r2['recoupments'] == []
     print('recoupment capacity correctly zero at floor boundary — floor unpiercable by construction')
+
+
+def simulate_canon_input(inp):
+    """Full-fidelity model of calculateSettlement for the canon input shape.
+    Mirrors the byte-read insertion order and disposition semantics exactly."""
+    linehaul_comp = percentOfCents(inp['grossLinehaulCents'], inp['contractorPercent'])
+    contractor_comp = linehaul_comp + inp['accessorialPassThroughCents']
+    floor_applies = inp['revenueProducingWorkAcceptedCompleted'] and inp['grossLinehaulCents'] > 0
+    floor_cents = percentOfCents(inp['grossLinehaulCents'], 10) if floor_applies else 0
+
+    # protection dispositions (throw semantics)
+    def disposition(label, amount, cls):
+        if amount == 0: return True
+        if not cls: raise ValueError(f'{label} requires protection classification')
+        if cls == 'disputed_chargeback': raise ValueError(f'{label} disputed frozen')
+        return cls == 'carrier_controlled_market_driven'
+
+    auth_deferrable = disposition('authorized', inp.get('authorizedDeductionCents', 0), inp.get('authorizedDeductionProtectionClass'))
+    adj_deferrable = disposition('adjustment debit', inp.get('adjustmentDebitCents', 0), inp.get('adjustmentDebitProtectionClass'))
+
+    # canonical insertion order byte-read at :200-226
+    candidates = [
+        ('fuel_administration_charge', inp.get('fuelAdministrationChargeCents', 0), True, False),
+        ('tractor_payment', inp.get('tractorPaymentCents', 0), False, False),
+        ('trailer_rental', inp.get('trailerRentalCents', 0), True, False),
+        ('eld_charge', inp.get('eldChargeCents', 0), True, False),
+        ('insurance_charge', inp.get('insuranceChargeCents', 0), True, False),
+        ('supplemental_insurance_charge', inp.get('supplementalInsuranceChargeCents', 0), True, False),
+    ]
+    # ancillary canonical sort: chargeEventId ?? sourceReference, then description, then amount
+    anc = sorted(inp.get('ancillaryServiceCharges', []),
+                 key=lambda c: (c.get('chargeEventId') or c['sourceReference'], c['description'], c['amountCents']))
+    for c in anc:
+        candidates.append(('ancillary_service_charge', c['amountCents'], True, False))
+    candidates += [
+        ('irp_charge', inp.get('irpChargeCents', 0), True, False),
+        ('ifta_administration_charge', inp.get('iftaAdministrationChargeCents', 0), True, False),
+        ('maintenance_reserve_contribution', inp.get('maintenanceReserveContributionCents', 0), False, True),
+        ('tire_reserve_contribution', inp.get('tireReserveContributionCents', 0), False, True),
+        ('authorized_deduction', inp.get('authorizedDeductionCents', 0), auth_deferrable, False),
+        ('adjustment_debit', inp.get('adjustmentDebitCents', 0), adj_deferrable, False),
+    ]
+
+    cash = contractor_comp
+    cash_after_tractor = None
+    proof = []
+    deferrals_created = []
+    for lt, amount, deferrable, reserve in candidates:
+        collected = deferred = skipped = 0
+        if amount == 0:
+            pass
+        elif reserve:
+            threshold = floor_cents if floor_applies else 0
+            if cash - amount < threshold: skipped = amount
+            else: collected = amount
+        elif floor_applies and deferrable and cash - amount < floor_cents:
+            collected = max(0, cash - floor_cents)
+            deferred = amount - collected
+        else:
+            collected = amount
+        cash -= collected
+        if lt == 'tractor_payment':
+            cash_after_tractor = cash
+        if deferred > 0:
+            deferrals_created.append({'lineType': lt, 'amountCents': deferred})
+        proof.append({'lineType': lt, 'original': amount, 'collected': collected,
+                      'deferred': deferred, 'skipped': skipped})
+        assert collected + deferred + skipped == amount, f'conservation break at {lt}'
+
+    # tractor fail-closed throw byte-read at :296-301
+    tractor = inp.get('tractorPaymentCents', 0)
+    if tractor > 0:
+        cash_check = cash_after_tractor if cash_after_tractor is not None else cash
+        if floor_applies and cash_check < floor_cents:
+            raise ValueError('tractor-payment-floor-throw')
+        if not floor_applies and cash_check < 0:
+            raise ValueError('tractor-payment-negative-throw')
+
+    positive_above = max(0, cash - floor_cents) if floor_applies else 0
+    cap = positive_above // 4
+    remaining = cap
+    recoupments = []
+    if floor_applies:
+        for d in sorted(inp.get('priorFloorDeferrals', []), key=lambda d: d['deferralId']):
+            amount = min(d['amountOutstandingCents'], remaining)
+            if amount > 0:
+                recoupments.append({'deferralId': d['deferralId'], 'amountCents': amount})
+                remaining -= amount
+    recoup_total = sum(r['amountCents'] for r in recoupments)
+    expected_net = cash - recoup_total + inp.get('adjustmentCreditCents', 0)
+    return {
+        'expectedNetCents': expected_net,
+        'recoupmentCapCents': cap,
+        'recoupmentTotalCents': recoup_total,
+        'deferralsCreatedCents': sum(d['amountCents'] for d in deferrals_created),
+        'proofDigest': [(p['lineType'], p['collected'], p['deferred'], p['skipped']) for p in proof if p['original'] > 0],
+    }
