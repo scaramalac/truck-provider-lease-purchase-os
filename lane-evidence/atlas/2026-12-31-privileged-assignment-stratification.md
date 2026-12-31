@@ -60,3 +60,17 @@ and privilege-use are separated.
 - No silent refusal evidenced: every negative outcome in this round was harness-artifact or
   render-depth-absence, not product silence. The conversion-transparency record on the
   administration plane remains clean.
+
+## 6. Addendum — arrangement execution attempt byte-evidence (same round)
+
+Executed the byte-mapped path: reconapprove (active executive_management grant in org
+c20d6035 byte-verified) logged in genuinely and navigated to /administration. Result:
+`/forbidden` — despite executive_management holding `users.manage` per migration 0270
+byte-read. The administration surface therefore imposes an additional gate beyond raw
+permission possession — candidates byte-narrowed for next round: step-up elevation required
+even for surface READ (not just mutation), session-class requirements, or membership-status
+interaction. This unexpected refusal is itself consistent with the estate's defense-in-depth
+texture but requires byte-resolution before the grant arrangement can proceed. The
+verified-stage terminal positive remains exactly one arrangement resolution away; all other
+machinery (reconciliation evidence 31c0eae4, chain-complete consent f9c52c32, chainreview
+independence) is byte-staged and waiting.
