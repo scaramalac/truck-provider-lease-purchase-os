@@ -1,17 +1,18 @@
-# SWARM BOT early warnings — current (2026-12-31T13:21:25.745Z)
+# SWARM BOT early warnings — current (2026-12-31T13:26:04.518Z)
 
-Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **9**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| critical | anomaly-watcher | dead | 2h 3m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-31T11:18:13.000Z |
-| warning | compliance | idle | 56m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-31T12:24:55.000Z |
-| warning | cto | idle | 40m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T12:40:53.000Z |
-| warning | gino | idle | 24m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-31T12:56:38.000Z |
+| critical | anomaly-watcher | dead | 2h 7m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-31T11:18:13.000Z |
+| warning | compliance | idle | 1h 1m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-31T12:24:55.000Z |
+| warning | cto | idle | 45m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T12:40:53.000Z |
+| warning | gino | idle | 29m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-31T12:56:38.000Z |
 | critical | noe | dead | 13d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 14d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 7d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 52m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-31T12:28:35.000Z |
+| info | product-engineer | idle | 57m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-31T12:28:35.000Z |
+| warning | space | idle | 22m | vanilla-router | — | 2026-12-31T13:03:34.000Z |
 
 ## Freeze-window warnings
 - **critical** e8c6f16 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
@@ -23,4 +24,3 @@ Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
 - **critical** 8a0e2be landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 82eeb27 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** fedbdba landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
-- **critical** e97be23 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
