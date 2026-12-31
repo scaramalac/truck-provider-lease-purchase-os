@@ -225,3 +225,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — step-up inversion map corroborated: absence probes exact; irreversibility total (zero correction machinery for title events)
 - Birth-ordering texture registered: write-off pins correctly because born after genus articulation — genus articulation date is the estate's true version boundary. Evidence: arman-stepup-inversion-map-corroboration-2026-12-31.md.
+
+## 2026-12-31 — credential-policy census corroborated PASS: two-layer privileged guard + undisclosed owner-guard found; transitional-grants registry residue registered
+- Invalidation atomic-inside-ceremony exact; owner-reset protection undocumented third control. Transitional grants never narrowed in ~70 migrations — inert by RLS but registry drift-watch scanner input filed. Evidence: arman-credential-policy-census-corroboration-2026-12-31.md.
