@@ -256,7 +256,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
 
     <Card title="Negative-balance recovery posture" subtitle="Open obligations recovering through the settlement sweep, with the documented write-off closure pathway for chains that cannot terminate through earnings">
       <p className="mb-3 text-xs text-muted">Outstanding balances derive from the posted financial record — original obligation minus recovery applied on posted settlements minus documented write-offs. Write-off is the terminal closure pathway: full-outstanding, one-shot, documented-basis, and a genuine two-key lifecycle — one principal prepares, a distinct principal completes through fresh multifactor verification. Closure posts a balanced write-off journal and is visible to the contractor — never silent and never partial.</p>
-      <div className="overflow-x-auto">
+      <div className="min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Negative-balance recovery posture">
         <table className="min-w-full text-sm">
           <thead><tr className="text-left text-xs text-muted">
             <th className="py-1 pr-4">Contractor</th><th className="py-1 pr-4">Species</th><th className="py-1 pr-4">Origin period end</th><th className="py-1 pr-4">Original</th><th className="py-1 pr-4">Outstanding</th><th className="py-1 pr-4">Chain state</th><th className="py-1 pr-4">Closure</th>
