@@ -1,23 +1,22 @@
-# SWARM BOT early warnings — current (2026-12-31T07:06:12.938Z)
+# SWARM BOT early warnings — current (2026-12-31T07:16:49.087Z)
 
-Fleet alerts: **0**; lane alerts: **14**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **13**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 33m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-31T06:32:19.000Z |
-| warning | anomaly-watcher | idle | 1h | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-31T06:05:33.000Z |
-| warning | arman | idle | 32m | lovely-fruitadens | — | 2026-12-31T06:33:22.000Z |
-| warning | ci-doctor | idle | 45m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-31T06:20:49.000Z |
-| warning | data-analyst | idle | 44m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-31T06:21:58.000Z |
+| warning | alva | idle | 44m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-31T06:32:19.000Z |
+| warning | anomaly-watcher | idle | 1h 11m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-31T06:05:33.000Z |
+| warning | ariel | idle | 23m | round-scabiosa | — | 2026-12-31T06:53:11.000Z |
+| warning | arman | idle | 43m | lovely-fruitadens | — | 2026-12-31T06:33:22.000Z |
+| info | arsen | idle | 28m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-31T06:48:10.000Z |
+| warning | cto | idle | 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T06:51:18.000Z |
 | critical | noe | dead | 13d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 14d | cloud/evidence-only | — | never observed |
-| warning | pablo | idle | 37m | repeated-petalite | — | 2026-12-31T06:28:18.000Z |
 | critical | pluto | dead | 7d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | qa-engineer | idle | 34m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-31T06:31:18.000Z |
-| warning | rob | idle | 27m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-31T06:38:46.000Z |
-| warning | security-reviewer | idle | 50m | cloud/evidence-only | Security review/verdict relay | 2026-12-31T06:16:07.000Z |
-| warning | space | idle | 45m | vanilla-router | — | 2026-12-31T06:20:48.000Z |
-| warning | technical-writer | idle | 34m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-31T06:32:12.000Z |
+| info | qa-engineer | idle | 45m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-31T06:31:18.000Z |
+| warning | release-tester | idle | 28m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-31T06:48:01.000Z |
+| warning | rob | idle | 38m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-31T06:38:46.000Z |
+| warning | viktor | idle | 28m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-31T06:48:34.000Z |
 
 ## Freeze-window warnings
 - **critical** 79327fb landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
