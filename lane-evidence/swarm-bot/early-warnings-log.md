@@ -569,3 +569,15 @@
 - WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-31T03:09:50.000Z; assignment: unknown
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-31T03:41:06.586Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+
+## 2026-12-31T03:46:06.572Z
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-31T03:25:37.000Z; assignment: Merge-train regression watch
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-31T03:22:40.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
