@@ -228,3 +228,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — credential-policy census corroborated PASS: two-layer privileged guard + undisclosed owner-guard found; transitional-grants registry residue registered
 - Invalidation atomic-inside-ceremony exact; owner-reset protection undocumented third control. Transitional grants never narrowed in ~70 migrations — inert by RLS but registry drift-watch scanner input filed. Evidence: arman-credential-policy-census-corroboration-2026-12-31.md.
+
+## 2026-12-31 — supply-chain census corroborated zero-refinement PASS; instrument false-empty lesson registered
+- 663 entries/zero-missing/zero-non-registry independently recomputed exact; npm ci:64/audit:80 verbatim. Near-miss: git-show false-empty almost produced false accusation — absence accusations now require second-instrument confirmation. Evidence: arman-supply-chain-census-corroboration-2026-12-31.md.
