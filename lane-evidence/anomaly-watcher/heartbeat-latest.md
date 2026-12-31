@@ -1,8 +1,8 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-31T10:04:20.280Z
-Integration: `b65fc1db340410096745f7c6202b99c5d40f874a`
-Main: `7b90aebc20cc243db97769569cb9c7cfbdd83865`
+Generated: 2026-12-31T11:06:12.066Z
+Integration: `fb521289f69338d79b292de605968f7d4a85cc74`
+Main: `9be4b938354442eb4ea95ccc480de991fe447245`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 ## Active / tracked findings
@@ -850,6 +850,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Financial scanning is a targeted ratchet for adjudicated escrow/PF shapes plus the known G2 sequence-allocation residual, not a complete MC-02 implementation.
 - Validation-evidence scanning is a tripwire for known forbidden/pass-vacuity shapes and currently open certification-boundary defects; it does not prove semantic correctness of scanner implementations.
 
-## 2026-12-31 ~02:15 PT — continuous cadence validated
+## 2026-12-31 ~03:15 PT — scan-10 completes, third consecutive; ENOSYS flake genus covered
 
-Scan-8 completed 10:04:20Z in ~12min, scanErrors 0 — back-to-back with scan-7, deep-scan monitoring cadence restored after the 67h dark era. Register stable: 196,930 bytes, 140 active / 345 archived. Lane now operating continuous scan-publish-witness loop.
+Scan-9 voided by new transient infra genus: loose-object-read ENOSYS ('Function not implemented') in the shared object store — byte-verified transient (same object reads clean immediately after), host-load/AV-interference texture, not corruption. Retry cover extended and canon at fb521289f. Scan-10 completed clean scanErrors 0. Infra-flake watch: three distinct transient genus in 24h (spawn ETIMEDOUT, timeout-kill, object ENOSYS) suggests host saturation/AV pressure on the shared object store — registered as fleet-observability texture.
