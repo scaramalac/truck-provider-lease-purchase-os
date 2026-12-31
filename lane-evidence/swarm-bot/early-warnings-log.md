@@ -884,3 +884,17 @@
 - RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - WARNING: `viktor` entered idle (was active), age 28m, last activity 2026-12-31T11:33:34.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T12:16:28.304Z
+- WARNING: `alva` entered idle (was active), age 27m, last activity 2026-12-31T11:48:47.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `anomaly-watcher` entered idle (was active), age 24m, last activity 2026-12-31T11:52:28.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-31T11:55:44.000Z; assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 25m, last activity 2026-12-31T11:50:30.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 24m, last activity 2026-12-31T11:52:28.000Z; assignment: unknown
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-31T11:52:28.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `local-security-reviewer` entered idle (was active), age 27m, last activity 2026-12-31T11:49:22.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 24m, last activity 2026-12-31T11:52:28.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `qa-engineer` entered idle (was active), age 24m, last activity 2026-12-31T11:52:28.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `security-reviewer` entered idle (was active), age 24m, last activity 2026-12-31T11:52:28.000Z; assignment: Security review/verdict relay
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
