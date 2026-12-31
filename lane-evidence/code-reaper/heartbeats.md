@@ -1107,3 +1107,16 @@
 ## 2026-12-31T09:07Z — continuous verification cycle
 
 **Canon**: no new CTO canon since `8385b5e65` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 468; zero new non-lane churn since the export-wave verification (same 55-file set, intersect-verified). Candidates: 15 PASS + 3 repinned v2/v3s; 17/17 APPLY-PASS + cr-dc-007r semantic verification stands. No lock recurrence. heartbeats.md ~71-72% rotation watch.
+
+## 2026-12-31T10:15Z — wave-2 composition canon absorbed, continuous verification cycle
+
+**Publication note**: the 09:07Z heartbeat lineage remained local through the gap; publishes with this entry. Evidence continuity unbroken.
+
+**Canon absorbed (3 entries)**:
+- `967dd6952` — wave-2 repair composition adjudication: five-wave sequencing; genus-bundling (shared verification harness travels together — PR209 proved cross-layer verification is the expensive part); protected-party-first sequencing (direction-of-benefit); independence preservation; **scratch-state verification standard now binding** — migration-plane atoms must execute against scratch-migrated databases with three-altitude citation (tree sha + scan sha + env provenance) in the same line as the verdict; verify-DB evidence inadmissible for migration-provisioning/ordering atoms.
+- `f10b317ce` — wave-2A capacity assignments: angel (RN-REV outcome-uncertain copy class, 11 keys + census completion), compliance (decision-reason egress design registration — security-definer function pattern, migration-bearing), security (wave-2B transition-guard composition prep), product-engineer (wave-2E throw-refusal classification tranche). PR212 is the copy-class reference implementation. **Code-reaper not named — zero reassignment** (grep-verified across all three entries); lane continues standing posture.
+- `81da30d40` — virgin-chain 0223 discrimination: environmental not canon; provisioning-outcome atoms discharged 288/288.
+
+**Lane-relevance note**: the scratch-state three-altitude citation standard reinforces mission item 3 (hash-only scanner migration hygiene) — verdict artifacts cite immutable provenance, never mutable position; consistent with content-addressed doctrine from `651c5c017`.
+
+**Scan**: drift since pin2 `cc2577f8` 468 → **469** (+1: tests/unit/portal-ancillary-refusal-copy.test.ts — PR212's reference implementation test, additive-only, zero candidate overlap by construction). Candidates: 15 PASS + 3 repinned v2/v3s; prior 17/17 APPLY-PASS stands (additive churn cannot break byte-applicability). No lock recurrence.
