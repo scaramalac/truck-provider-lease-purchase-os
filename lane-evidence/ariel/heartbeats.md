@@ -488,3 +488,10 @@
 - Canon steady 289/0295; dispute branch unchanged (0289 atom keyed valid); no new CTO items
 - Lane readiness fully current — atoms armed, harness execution-proven, re-arm census current
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — write-depth era census absorbed)
+
+- Angel's write-depth era census complete: 76 tables protected, 0291/0292-era census done — the wave migrations' write-depth protection surfaces now verified independent of the authoring lane, strengthening the migration-truth plane my hash atoms guard at byte level (bytes correct AND semantics verified across independent lanes)
+- Arman's write-off mutability corroboration: policy-registry texture confirmed
+- Canon steady 289/0295; dispute branch unchanged (0289 atom keyed valid); no new CTO items
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
