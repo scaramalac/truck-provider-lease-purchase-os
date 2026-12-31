@@ -23,7 +23,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ repo
   // The guard runs before byte generation: a rejected export must never be
   // generated, both because generation is the expensive resource the rate
   // limit protects and because governance requires rejection before existence.
-  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount: rows.length });
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount: rows.length, artifact: `legal_${report}`, format: format});
   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   // Content is generated before evidence recording so the artifact hash binds
   // the exact exported bytes rather than export metadata alone.

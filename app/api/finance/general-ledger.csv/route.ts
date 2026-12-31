@@ -24,7 +24,7 @@ export async function GET(request: Request) {
     `select count(*)::text total from journal_lines where organization_id=$1`, [context.organizationId]
   ));
   // The guard runs before byte generation so a rejected export is never generated.
-  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount: rows.rows.length });
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount: rows.rows.length, artifact: 'general_ledger', format: 'csv'});
   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const header = 'entry_date,entry_status,legal_entity,account_code,account_name,contractor,debit_cents,credit_cents,entry_memo,line_memo,source_type,source_reference\n';
   const body = rows.rows.map((row) => [row.entry_date,row.entry_status,row.legal_name,row.account_code,row.account_name,row.contractor_name,row.debit_cents,row.credit_cents,row.entry_memo,row.line_memo,row.source_type,row.source_reference].map(csvEscape).join(',')).join('\n');

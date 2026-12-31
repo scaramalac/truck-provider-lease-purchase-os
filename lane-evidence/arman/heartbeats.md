@@ -177,3 +177,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — refusal-sweep-final corroborated byte-exact — coverage-maintenance coupling registered
 - Translation map 16 arms byte-counted, fallback degradation correct. New failure modes silently dilute legibility — drift-watch instrument filed. Census-deception third instance endorsed. Transport controlled-experiment methodology endorsed reference-grade. Evidence: arman-refusal-sweep-final-corroboration-2026-12-31.md.
+
+## 2026-12-31 — invariant sweep corroborated: crystallization bytes exact at :1431, oracle-discipline endorsed canon-worthy
+- Adjustment-credit-inside-compensation byte-exact; negative leg convergent. Oracle-discipline rule = execution-plane instance of week-long cross-altitude lesson: instruments fail before machinery. Assurance asymmetry certified: arithmetic truth holds, meaning is the defect genus. Evidence: arman-money-plane-invariant-sweep-corroboration-2026-12-31.md.

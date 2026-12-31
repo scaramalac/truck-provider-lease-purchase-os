@@ -47,7 +47,7 @@ export async function GET(request: Request) {
     ['boundary','Synthetic export reconciles to ancillary dashboard aggregate definitions. Government/premium pass-throughs and refunds are reported separately, and refundable deposits are not profit.']
   ];
   // The guard runs before byte generation so a rejected export is never generated.
-  const guard = await enforceControlledExportGuard({ organizationId: organizationId!, actorUserId: session.userId, actorType: 'management', grain: 'organization', rowCount: rows.length });
+  const guard = await enforceControlledExportGuard({ organizationId: organizationId!, actorUserId: session.userId, actorType: 'management', grain: 'organization', rowCount: rows.length, artifact: 'ancillary_revenue_control_report', format: 'csv'});
   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const body = rows.map((row) => row.map(csvEscape).join(',')).join('\n') + '\n';
   const requestId = await withDbContext({ actorType: 'management', organizationId: organizationId }, async (db) => {
