@@ -1036,3 +1036,16 @@
 - Publication note: prior cycle required 28 total push attempts across 4 loops during the post-capacity-directive execution burst; merge-skip optimization (skip merge when fetched tip already in HEAD ancestry) landed the publication. Optimized ordering retained as standard.
 
 **HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-31T00:14Z — continuous verification (cycle)
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon**: no new CTO canon since `9552d568a` (push-layer enforcement deployment, absorbed prior cycle).
+
+**Verification scan**:
+- origin tip `69ba5f01d` — **my own prior publication is still the tip**: fleet quiet ~2h (post-directive execution burst settled). Drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No intersect events. No `.git/index.lock` recurrence since recovery.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
