@@ -416,3 +416,11 @@
 - Escalation chain completed ideal texture: ranked candidates → CTO discrimination → byte-exact mechanism with positive control
 - Canon steady 288/0294; PR212 merged-state verified PASS fleet-wide
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute-branch 0289 merge remaining; wave-2A execution; iteration-9
+
+## 2026-12-31 (cycle — era-resolution constraint ratified, cascade complete)
+
+- **Era-resolution retroactivity binding constraint ratified** — the CG arc's final adjudication residual now has binding shape: operator-resolution flow is the ONLY retroactivity mechanism (no migration backfill ever); obligations must carry each settlement's ORIGINAL recorded election (resolution makes choice operative, never revises it); uniform write-off default FORBIDDEN as second-generation election-theater; transport's theater-probe pair pre-registered as the acceptance fixture — the probe estate created to prove theater becomes the fixture proving repair. Wave-2C bound, doesn't block 2A/2B. **The arc that opened with my consumption census is now fully adjudicated end-to-end**
+- **Virgin-chain corroborated independently**: arsen 288/288 green at new canon — corrected runner shape replication across lanes; my mechanism filing consistent
+- Merge cascade completed PR211+212+213 — train substantially collapsed; dispute-branch 0289 the main migration-bearing remainder
+- Void-lattice repair directive withdrawn (dead duplication) — honest directive retraction texture
+- Watch updated: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2A/2C execution incl. era-resolution ceremony; iteration-9
