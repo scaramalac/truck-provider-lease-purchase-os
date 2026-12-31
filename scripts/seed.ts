@@ -914,6 +914,7 @@ async function main() {
       const accounts = [
         ['1000', 'Cash', 'asset', 'debit'],
         ['1100', 'Contractor receivable', 'asset', 'debit'],
+        ['1110', 'Negative settlement carryforward for settlement recovery', 'asset', 'debit'],
         ['1150', 'Ancillary compensation receivable', 'asset', 'debit'],
         ['1200', 'Intercompany service-provider receivable', 'asset', 'debit'],
         ['2000', 'Contractor settlement payable', 'liability', 'credit'],
@@ -935,6 +936,7 @@ async function main() {
         ['4300', 'Equipment sale revenue', 'revenue', 'credit'],
         ['4310', 'Equipment financing income', 'revenue', 'credit'], ['4320', 'Contractually retained purchase-credit income', 'revenue', 'credit'],
         ['5000', 'Contractor compensation expense', 'expense', 'debit'],
+        ['5210', 'Negative settlement balance write-off', 'expense', 'debit'],
         ['5200', 'Equipment cost of sales', 'expense', 'debit'],
         ['6300', 'Equipment expected credit loss expense', 'expense', 'debit'],
         ['6310', 'Equipment repossession and recovery expense', 'expense', 'debit'],
