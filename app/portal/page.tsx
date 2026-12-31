@@ -16,11 +16,29 @@ import { AutosavedTextarea } from '@/components/ui/autosaved-textarea';
 import { ValidatedInput } from '@/components/ui/validated-input';
 import { Banknote, CalendarClock, CircleDollarSign, FileText, GaugeCircle, LifeBuoy, ShieldCheck, Truck, WalletCards, Wrench } from 'lucide-react';
 
-const portalAncillaryRefusalKeys = new Set([
-  'duplicate-election-key-conflict',
-  'duplicate-service-or-included-service-election',
-  'election-retry-outcome-not-found'
-]);
+// Protected-party-altitude refusal narration: every emission key in
+// lib/actions/ancillary.ts maps to truthful contractor-facing copy. The consent
+// ceremony's protective refusals ARE the protection — a silent refusal is zero
+// information transfer and reduces the ceremony to zero effect (wave-2A doctrine).
+// Two copy classes: refusal-definite keys assert nothing was saved; outcome-uncertain
+// keys (retry/conflict paths where a record may already exist) never fabricate the
+// write state and direct the contractor to inspect their own election record first.
+// The fallback for unmapped future keys is the outcome-uncertain class — the only
+// universally truthful statement for an unknown refusal path.
+const portalAncillaryRefusalCopy: Record<string, string> = {
+  'terms-disclosure-invalid': 'The service terms disclosure could not be verified. Nothing was saved. Reload this page, review the current terms, and elect again.',
+  'affirmative-election-required': 'Your affirmative election confirmation is required before an optional service can be elected. Nothing was saved. Review the terms and check the election confirmation box to proceed.',
+  'contractor-context-required': 'Your contractor account context could not be determined. Nothing was saved. Contact support if this continues.',
+  'service-not-found': 'The selected service could not be found. Nothing was saved.',
+  'invalid-effective-start': 'The requested start date is not a valid date. Nothing was saved.',
+  'approved-service-price-version-not-found': 'No currently approved price version exists for this service, so it cannot be elected yet. Nothing was saved. Contact support before electing this service.',
+  'terms-changed-reconfirm': 'The terms for this service changed since you last reviewed them. Nothing was saved. Review the updated terms shown now and confirm your election again.',
+  'contractor-not-found': 'Your contractor record could not be found. Nothing was saved. Contact support if this continues.',
+  'duplicate-service-or-included-service-election': 'This service — or a service that already includes it — is already elected on your record. Nothing was saved.',
+  'duplicate-election-key-conflict': 'A previous election attempt may already be recorded with different details. Check your elections below before retrying — do not resubmit the same election.',
+  'election-retry-outcome-not-found': 'The outcome of a previous election attempt could not be determined. Check your elections below before retrying — a record may already exist.'
+};
+const portalAncillaryRefusalFallback = 'The election could not be completed as submitted. Check your elections below before retrying.';
 
 export default async function ContractorPortalPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
@@ -122,7 +140,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
 
   return <main className="min-h-screen p-4 md:p-8">
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0"><Pill tone="blue">Secure contractor portal</Pill><h1 className="mt-3 text-3xl font-bold">Contractor Portal</h1><p className="mt-2 max-w-3xl text-sm text-muted">Only records owned by the authenticated contractor are shown. Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.</p>{contractorData?.disputeVerified ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Dispute submitted for management review.</p> : null}{contractorData?.electionVerified ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Optional service election recorded as pending legal/activation review.</p> : null}{params.ancillary_error && portalAncillaryRefusalKeys.has(params.ancillary_error) ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Optional service election refused ({params.ancillary_error}). Nothing was saved.</p> : null}{params.error === 'contractor-not-active' ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Your contractor record is no longer active, so this portal is read-only: records remain visible but changes cannot be submitted.</p> : null}</div><div className="flex flex-wrap items-center gap-3"><Link className={secondaryButtonClass} href="/select-organization">Organization</Link><form action={logoutAction}><button className={secondaryButtonClass} type="submit">Sign out</button></form></div></div>
+      <div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0"><Pill tone="blue">Secure contractor portal</Pill><h1 className="mt-3 text-3xl font-bold">Contractor Portal</h1><p className="mt-2 max-w-3xl text-sm text-muted">Only records owned by the authenticated contractor are shown. Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.</p>{contractorData?.disputeVerified ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Dispute submitted for management review.</p> : null}{contractorData?.electionVerified ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Optional service election recorded as pending legal/activation review.</p> : null}{params.ancillary_error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">{portalAncillaryRefusalCopy[params.ancillary_error] ?? portalAncillaryRefusalFallback}</p> : null}{params.error === 'contractor-not-active' ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Your contractor record is no longer active, so this portal is read-only: records remain visible but changes cannot be submitted.</p> : null}</div><div className="flex flex-wrap items-center gap-3"><Link className={secondaryButtonClass} href="/select-organization">Organization</Link><form action={logoutAction}><button className={secondaryButtonClass} type="submit">Sign out</button></form></div></div>
       {!contractorId ? <Card title="Access boundary"><Pill tone="amber">{contractorIdentityCount > 1 ? 'Contractor selection required' : 'Management session'}</Pill><p className="mt-3 text-sm text-muted">{contractorIdentityCount > 1 ? 'This user is linked to multiple contractor identities. No contractor record is implicitly selected; contact management to separate portal access before contractor data is shown.' : 'You are signed in with a management account. Contractor-scoped data is not shown through this portal.'}</p></Card> : null}
       {contractorData?.contractor ? <>
         <section className="premium-panel overflow-hidden rounded-3xl p-5 sm:p-6">
@@ -228,6 +246,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
         <div id="ownership"><Card title="Truck payment history, remaining purchase obligations, and ownership progress">
           {purchaseRows.length ? <DataTable headers={['Equipment', 'Purchase price', 'Paid', 'Principal paid', 'Remaining principal', 'Remaining obligation', 'Projected payoff', 'Title transfer']} rows={purchaseRows.map(({ schedule, summary }) => [schedule.unit_number, formatCents(schedule.agreed_equipment_value_cents), formatCents(summary.paidAmount), formatCents(summary.principalPaid), formatCents(summary.remainingPrincipal), formatCents(summary.remainingContractualObligation), summary.projectedOwnershipDate?.slice(0, 10) ?? '—', schedule.title_transfer_status])} /> : <p className="text-sm text-muted">No purchase schedule is available yet. Ownership progress is not implied.</p>}
           <p className="mt-3 text-xs text-muted">Payment progress is contractual progress only and is not represented as vested ownership equity unless the approved transaction structure expressly provides it.</p>
+          <p className="mt-2 text-xs text-muted">Financing charges are distributed across the payment schedule with remainder cents applied to the earliest installments, consistent with conventional financing where earlier payments carry more financing cost.</p>
         </Card></div>
 
         <div className="grid gap-4 xl:grid-cols-2">

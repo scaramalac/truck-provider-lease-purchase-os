@@ -1086,3 +1086,20 @@
 **Canon absorbed**: `8385b5e65` — PR209 wave defect triad, execution-proven on a byte-identical CI replication harness: (1) **migration-time entity provisioning defect** — migrations 0291/0292 provision chart accounts 1110/5210 by looping over legal_entities present at migration time; scratch deployments migrate before seed, the loop runs zero times, deduct_future postings die at missing-account — election-theater species-8 at infrastructure depth (machinery-correct but unreachable in any scratch-migrated database); the wave's 56/56 pre-merge proof was masked by verify-DB residue. Repair: seed carries 1110+5210 (scratch path) + migration backfill retained (upgrade path). Doctrinal rule candidate: per-entity provisioning loops in migrations are time-of-check/time-of-birth defects. (2) ratchet maintenance — unregistered audit-fallback addition registered. (3) oracle staleness (NOT a defect) — linkage-row count updated 2→3 with reasoning in-line; unconditional zero-total row is the honest record of the fail-closed control running. Zero code-reaper mention (grep-verified); zero candidate intersection — no candidate touches migration, ledger, or chart-of-accounts planes.
 
 **Scan**: drift since pin2 `cc2577f8` stable at 454; zero new non-lane churn (same 14 train-wave files, verified). Candidates: 15 PASS + 3 repinned v2/v3s; 17/17 APPLY-PASS stands. No lock recurrence. heartbeats.md approaching rotation threshold — byte recheck queued.
+
+## 2026-12-31T07:45Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `8385b5e65` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 454; zero new non-lane churn since the train-wave set (same 14 files). Candidates: 15 PASS + 3 repinned v2/v3s; 17/17 APPLY-PASS verification stands unrevised. No lock recurrence. heartbeats.md 283,708+/400k (~71%) — rotation watch.
+
+## 2026-12-31T08:32Z — export/download-plane wave intersect verification, all candidates stand
+
+**Publication note**: the 07:45Z heartbeat lineage remained local through the interruption (contention outlasted the loop); publishes with this entry. Evidence continuity unbroken.
+
+**Wave event**: a large export/download-plane wave landed during the interruption — drift since pin2 `cc2577f8` jumped 454 → **468**; 55 non-lane files changed since the train baseline (41 beyond the original 14): settlements detail page, audit/export route, document download, finance GL-csv + profitability-pdf, legal-documents package-zip/redline/docx routes, and more. No new CTO canon since `8385b5e65`.
+
+**Full candidate re-verification executed**:
+- Exact-match intersect: only two hits — cr-dc-005 → lib/settlements.ts (**already invalidated**, no action) and cr-dc-007r → tests/e2e/settlement-escrow.spec.ts (canonical, requires scrutiny).
+- Apply-checks: **17/17 APPLY-PASS** against post-wave tip.
+- Semantic deep-dive on cr-dc-007r: the wave modified settlement-escrow.spec.ts and ADDED uses of `type Page` (lines 22/49 — signIn helpers). Patch inspection confirms cr-dc-007r removes ONLY `type Browser` from the import (re-adds `type Page`) — Browser verified zero uses beyond the import in the current file. **Byte-applicable AND semantically correct post-wave — candidate stands unrevised.** The wave's new usage pattern actually validates the v1→v2 repinning discipline: had the patch removed Page, the wave would have invalidated it.
+
+**Scan**: candidates 15 PASS + 3 repinned v2/v3s unchanged. No lock recurrence. heartbeats.md 284,106+/400k (71%).
