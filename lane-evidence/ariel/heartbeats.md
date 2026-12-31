@@ -462,3 +462,9 @@
 - Dispute branch unchanged (0289 atom keyed valid); no new CTO items; no open migration-bearing vehicles beyond the dispute branch
 - Lane readiness at full currency: atoms armed, corrected harness execution-proven, pre-registration discipline lesson absorbed (re-arm census as vehicles appear)
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — sequential-stale adjudication absorbed)
+
+- **CTO adjudication: sequential-stale money-plane exposure CLOSED by 0295** — posting-time revalidation compares total consumption against documented original unconditionally, no race/sequential discrimination; the surviving liveness texture (stale draft permanently blocked) is ratified design, fail-closed correct — the assertion-over-clamp shape specifically defeats silent-absorption texture. Waiver/staleness-soundness surface in the trigger checklist updated accordingly: keyed staleness refusal is byte-proven at canon HEAD for both staleness genera
+- Canon steady 289/0295; dispute branch unchanged; release-tester genus-resilience recheck PASS on PR212
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
