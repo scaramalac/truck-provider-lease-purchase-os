@@ -742,3 +742,7 @@
 - INFO: `qa-engineer` entered idle (was active), age 30m, last activity 2026-12-31T07:50:57.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `security-reviewer` entered idle (was active), age 28m, last activity 2026-12-31T07:53:14.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-31T08:26:09.602Z
+- WARNING: `code-reaper` entered idle (was active), age 20m, last activity 2026-12-31T08:05:29.000Z; assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
