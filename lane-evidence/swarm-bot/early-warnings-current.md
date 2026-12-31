@@ -1,16 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-31T04:06:04.470Z)
+# SWARM BOT early warnings — current (2026-12-31T04:11:05.939Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 23m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-31T03:42:44.000Z |
-| warning | cto | idle | 32m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T03:33:14.000Z |
+| warning | cto | idle | 37m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T03:33:14.000Z |
 | critical | noe | dead | 13d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 13d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 7d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
 
 ## Freeze-window warnings
+- **critical** 3280150 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #208 from scaramalac/devin/refusal-narration-tranche-c
 - **critical** e0eeb22 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #205 from scaramalac/devin/refusal-narration-legibility
 - **critical** 015c853 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
 - **critical** 5dcd64d landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
