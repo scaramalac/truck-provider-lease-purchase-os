@@ -186,3 +186,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — PR209 merge detected in canon: acceptance-oracle conversion executed
 - DF-1/DF-3 satisfied byte-exact; DF-2 machinery byte-present (execution handed to transport fixture estate — C3 probe pair is the ready fixture); DF-4 REFINED as misdiagnosed (requires_review always was calculated pending state, byte-proof at pre-merge :357). Era-resolution binding constraint stands. Evidence: arman-negative-election-post-merge-acceptance-oracle-2026-12-31.md.
+
+## 2026-12-31 — effect-chain corroborated byte-layer; leakage sharpened to divergent-discipline; DF-4 byte-resolved
+- All load-bearing bytes exact; leakage condition byte-located at settlement-statement.tsx:56 (missing election-value conjunct the management table has); gino's transmutation narrative byte-false (pre-merge :357). Evidence: arman-post-repair-effect-chain-corroboration-df4-divergence-resolution-2026-12-31.md.

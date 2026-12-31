@@ -624,3 +624,28 @@ retasking; one-cycle responsive.
    states incl. two crash recoveries, two cardinality scales. 50 rows, zero broken classes.
 3. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (50 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-31-UTC heartbeat addendum 20 — post-extreme era: compression replication, correction 12 (journal envelope), canon 0294 (ledger rows 51-54)
+
+1. POST-EXTREME COMPRESSION REPLICATIONS (rows 51-53): lines 53.1x/32.1x and journal
+   13.8x/9.0x in the cooling window — compression arm confirmed on two more families,
+   doctrine predicting fresh measurements throughout. Zero broken classes.
+2. CORRECTION 12 — JOURNAL ENVELOPE (row 54): the sub-envelope anomaly (rows 52-53)
+   resolved by defined experiment in a witnessed-quiet window (zero other active sessions
+   before/after): pairs 12.3x/11.7x — third independent reproduction. Verdict: artifact-era
+   22.5-30x journal envelope was INFLATED-CANONICAL — mild-load canon masqueraded as quiet
+   on this shared host. True-quiet journal leverage converges to 10-15x; deliverable
+   propagated same-cycle. The correction arc is the program working as designed: envelopes
+   are hypotheses, measurements are verdicts. Caveat registered: host-level quiet only
+   partially witnessed (probe bounced 97->214ms with zero DB sessions — fleet noise lives
+   beyond the instance), so even 10-15x may carry mild inflation. Journal remains the
+   smallest-leverage org-wide shape; magnitude class invariant.
+3. CANON ADVANCEMENT: integration migrations 0288->0294 (PR209+PR211+PR212 landed; wave-2A
+   merging). Byte-scan of all four new migrations texture-negative for measurement purposes:
+   new tables carry canon-shape policies, settlement_lines gains a column + check-constraint
+   refresh, ZERO policy/index changes on the five measured tables. CTO wave-2 adjudication
+   read end-to-end: entirely security/compliance-plane — the two-genus RLS repair package
+   is not in wave 2; remains in queue behind protected-party-first ordering. Lane posture
+   unchanged: evidence current, one-cycle responsive.
+4. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (54 rows); 199 findings, 12 public corrections. Lane in drift-surveillance standby.
