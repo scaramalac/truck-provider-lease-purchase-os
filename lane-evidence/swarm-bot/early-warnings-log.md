@@ -762,3 +762,23 @@
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 20m, last activity 2026-12-31T08:36:09.000Z; assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 26m, last activity 2026-12-31T08:30:34.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T09:16:43.307Z
+- WARNING: `alva` entered idle (was active), age 38m, last activity 2026-12-31T08:38:32.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `arman` returned to active (was idle); assignment: unknown
+- INFO: `arsen` entered idle (was active), age 46m, last activity 2026-12-31T08:30:34.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `ci-doctor` entered idle (was active), age 1h 6m, last activity 2026-12-31T08:10:37.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-31T08:55:29.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 26m, last activity 2026-12-31T08:50:30.000Z; assignment: unknown
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 27m, last activity 2026-12-31T08:49:34.000Z; assignment: unknown
+- WARNING: `pr-shepherd` entered idle (was active), age 42m, last activity 2026-12-31T08:33:49.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
