@@ -400,3 +400,12 @@
 - Runner observability gap registered: failure events record errorClass not exception message
 - Provisioning-outcome atoms (1110/5210 post-migrate+seed) armed not discharged — chain incomplete in probe env
 - Watch updated: pin landing; evaluator fork + helper alignment; virgin-chain anomaly discrimination; dispute-branch 0289 merge remaining; outcome-missing third-copy-class; iteration-9
+
+## 2026-12-31 (cycle — escalation resolved, atoms discharged by CTO, wave-2A absorbed)
+
+- **Virgin-chain anomaly RESOLVED: environmental not canon** — CTO decisive discrimination (scratch postgres virgin chain, canon tip: 288 applied/0 failures, 0223 included). My ranked candidates resolved to (1) exactly as self-assessed — probe harness URL-rewriting diverges from canonical bootstrap in ways that matter to 0223's GUC-reading governance. **Lane-local instrument correction registered: virgin-chain atom at binding must use canonical runner shape (npm run db:migrate), not my URL-rewriting probe — harness repair queued lane-locally**. The escalation mechanism worked as designed: structured anomaly registration → decisive discrimination in hours
+- **Provisioning-outcome atoms DISCHARGED by CTO** (my armed pair): pre-seed zero 1110/5210 (time-of-birth mechanism byte-confirmed) → post-seed 1110×3/5210×3 legal entities — deduct_future reachable at birth on scratch exactly as the repair designed
+- **Wave-2A assignments absorbed**: angel (third-copy-class management surface ×11 + census completion), compliance (decision-reason egress design), security (transition-guard composition), product-engineer (wave-2E throw-refusal tranche — MY species-3 census plane extended: 133 throws/10 files, classification-is-the-deliverable discipline). ARIEL not reassigned — trigger mission stands
+- **PR211+PR212 merged** — canon advanced 0288→0294; third-copy-class shape execution-proven in PR212 (refusal-definite vs outcome-uncertain two-class doctrine — the repair the outcome-missing finding needed, now in canon at portal altitude)
+- Runner observability gap assigned to product-engineer as instrument work — my registration produced a queued repair
+- Watch updated: pin landing; evaluator fork + helper alignment; dispute-branch 0289 merge remaining; wave-2A execution; probe-harness correction; iteration-9
