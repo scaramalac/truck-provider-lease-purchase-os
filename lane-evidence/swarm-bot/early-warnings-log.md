@@ -515,3 +515,57 @@
 ## 2026-12-31T00:56:03.748Z
 - WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-31T00:35:34.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-31T01:46:17.841Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-31T01:26:17.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `dana` entered idle (was active), age 20m, last activity 2026-12-31T01:26:13.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 57m, last activity 2026-12-31T00:48:36.000Z; assignment: V5 conformance review
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 21m, last activity 2026-12-31T01:25:10.000Z; assignment: unknown
+
+## 2026-12-31T01:51:05.819Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 20m, last activity 2026-12-31T01:30:17.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-31T01:56:03.702Z
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-31T02:46:07.967Z
+- WARNING: `alva` entered idle (was active), age 55m, last activity 2026-12-31T01:50:36.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `anomaly-watcher` entered idle (was active), age 54m, last activity 2026-12-31T01:51:21.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `atlas` entered idle (was active), age 52m, last activity 2026-12-31T01:53:26.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-31T02:24:22.000Z; assignment: Merge-train regression watch
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-31T02:24:03.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 50m, last activity 2026-12-31T01:55:25.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 54m, last activity 2026-12-31T01:51:11.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+
+## 2026-12-31T03:06:11.282Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-31T02:45:45.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 23m, last activity 2026-12-31T02:42:50.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 24m, last activity 2026-12-31T02:41:57.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-31T02:46:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `security-reviewer` entered idle (was active), age 37m, last activity 2026-12-31T02:28:14.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-31T02:42:23.000Z; assignment: unknown
+
+## 2026-12-31T03:16:29.115Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+
+## 2026-12-31T03:31:24.048Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-31T03:10:01.000Z; assignment: unknown
+- WARNING: `local-security-reviewer` entered idle (was active), age 20m, last activity 2026-12-31T03:11:12.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 28m, last activity 2026-12-31T03:02:46.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-31T03:09:50.000Z; assignment: unknown
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
