@@ -195,7 +195,11 @@ describe('settlement posting and reversal permission boundaries', () => {
     useSession(actors.poster.token);
     await expect(postSettlementAction(form({ settlementId }))).rejects.toThrow(/redirect:\/settlements\?posted=[0-9a-f-]{36}/);
     const posted = await settlementSnapshot(fixture.organizationId, settlementId);
-    expect(posted).toMatchObject({ status: 'posted', posting_batches: '1', journal_entries: '1', reconciliation_records: '2', linked_freight: '1', settled_freight: '1', financial_audit_events: '1' });
+    // reconciliation_records '3': settlement_journal_control + settlement_source_to_statement
+    // + purchase_settlement_payment_linkage — the linkage row is written unconditionally
+    // since the fabrication repair (evidence presence uniform across postings, zero-total
+    // linkage rows are the honest record that the fail-closed control ran).
+    expect(posted).toMatchObject({ status: 'posted', posting_batches: '1', journal_entries: '1', reconciliation_records: '3', linked_freight: '1', settled_freight: '1', financial_audit_events: '1' });
     expect(posted.journal_entry_id).toBeTruthy();
 
     useSession(actors.preparer.token);
