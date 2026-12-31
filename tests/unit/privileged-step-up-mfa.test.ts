@@ -156,7 +156,7 @@ describe('R-4: privileged-action step-up MFA enforcement', () => {
     expect(adminUsers).toContain("requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'administrative_configuration')");
     // refusal is operator-visible, not a crash
     expect(settlements).toContain('error=privileged-step-up-required');
-    expect(legalWorkflow).toContain('signing_error=privileged-step-up-required');
+    expect(legalWorkflow).toContain("signingErrorRedirect(workflowPath, 'privileged-step-up-required')");
   });
 
   it('R4-CEREMONY: the step-up ceremony action verifies and consumes fresh TOTP before recording, never records on invalid codes', () => {
