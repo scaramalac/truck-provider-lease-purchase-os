@@ -532,3 +532,12 @@
 
 ## 2026-12-31T01:56:03.702Z
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+
+## 2026-12-31T02:46:07.967Z
+- WARNING: `alva` entered idle (was active), age 55m, last activity 2026-12-31T01:50:36.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `anomaly-watcher` entered idle (was active), age 54m, last activity 2026-12-31T01:51:21.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `atlas` entered idle (was active), age 52m, last activity 2026-12-31T01:53:26.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-31T02:24:22.000Z; assignment: Merge-train regression watch
+- WARNING: `dana` entered idle (was active), age 22m, last activity 2026-12-31T02:24:03.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 50m, last activity 2026-12-31T01:55:25.000Z; assignment: V5 conformance review
+- INFO: `qa-engineer` entered idle (was active), age 54m, last activity 2026-12-31T01:51:11.000Z; assignment: Seed/V5 fixture validation complete; await next assignment

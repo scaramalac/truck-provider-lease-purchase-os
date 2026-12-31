@@ -327,3 +327,10 @@
 - Canon steady 284/0288; CTO queue current (no new items since capacity directive + enforcement pair)
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge (PR209/dispute); CI ordering-defect repair; iteration-9
 - Posture: measurements current, atom set complete, instruments execution-proven. Vigil correct
+
+## 2026-12-31 (cycle — atom drift check fired productively)
+
+- **Atom-key drift check executed on schedule discipline**: dispute branch unchanged (c1694fb1b — 0289 atom valid); **PR209 mutated d70fa094d → 2b56806fb — migration triplet bytes UNCHANGED (all three hashes re-verified exact) but count grew 287→288: new migration 0294_step_up_throttle_action_class_keying added to the wave**. Captured: 0294 canonical sha256 = `ba73e22df7a6daac8cb2059f2e9150e5369248623e84a013d6c71f927ca21abb len:6629` at PR209 head 2b56806fb — atom set complete again. This is exactly why atoms key on bytes not branches: the triplet atoms survived the mutation untouched while the census delta was caught in one cheap check
+- Uniform overnight quiet otherwise (shepherd watch-460); DA fabricated-control-pairs synthesis advancing doctrine plane
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge; CI ordering-defect repair; iteration-9
