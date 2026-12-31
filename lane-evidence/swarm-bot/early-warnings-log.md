@@ -589,3 +589,9 @@
 ## 2026-12-31T03:56:06.549Z
 - WARNING: `cto` entered idle (was active), age 22m, last activity 2026-12-31T03:33:14.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
 - WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-31T03:35:19.000Z; assignment: CO baseline/provisional report corrections
+
+## 2026-12-31T04:01:07.757Z
+- WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-31T03:37:12.000Z; assignment: CI-truth corroboration
+- WARNING: `ci-doctor` entered idle (was active), age 23m, last activity 2026-12-31T03:37:21.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
+- WARNING: `security-reviewer` entered idle (was active), age 23m, last activity 2026-12-31T03:37:13.000Z; assignment: Security review/verdict relay
