@@ -455,3 +455,10 @@
 - CTO stale-draft closure arc: NBR-1..5 discharged — the forfeiture-era doctrine chain now fully closed
 - Canon: 289 files / head 0295; dispute branch unchanged (0289 atom still valid — note its merge will interleave into a canon now at 0295)
 - Watch updated: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — quiet vigil at 0295)
+
+- Canon steady 289/0295; qa-engineer independently chain-verified 289/0295 green — migration-truth corroborated across three lanes (arsen, qa, ariel) at current head
+- Dispute branch unchanged (0289 atom keyed valid); no new CTO items; no open migration-bearing vehicles beyond the dispute branch
+- Lane readiness at full currency: atoms armed, corrected harness execution-proven, pre-registration discipline lesson absorbed (re-arm census as vehicles appear)
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
