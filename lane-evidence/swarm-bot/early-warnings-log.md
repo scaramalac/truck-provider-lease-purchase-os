@@ -816,3 +816,16 @@
 - WARNING: `security-reviewer` entered idle (was active), age 47m, last activity 2026-12-31T09:38:50.000Z; assignment: Security review/verdict relay
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - WARNING: `viktor` entered idle (was active), age 47m, last activity 2026-12-31T09:38:50.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T11:07:20.269Z
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `data-analyst` entered idle (was active), age 52m, last activity 2026-12-31T10:15:03.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- INFO: `product-engineer` entered idle (was active), age 59m, last activity 2026-12-31T10:07:35.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-31T10:43:33.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
