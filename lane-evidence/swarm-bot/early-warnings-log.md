@@ -989,3 +989,32 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 26m, last activity 2026-12-31T13:45:01.000Z; assignment: Security review/verdict relay
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-31T13:50:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T14:26:05.470Z
+- WARNING: `alva` entered idle (was active), age 24m, last activity 2026-12-31T14:01:22.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-31T14:04:59.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-31T14:05:22.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 24m, last activity 2026-12-31T14:01:32.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 24m, last activity 2026-12-31T14:01:51.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-31T14:06:04.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T14:51:39.611Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 34m, last activity 2026-12-31T14:17:24.000Z; assignment: CI-truth corroboration
+- WARNING: `ariel` entered idle (was active), age 27m, last activity 2026-12-31T14:24:31.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 43m, last activity 2026-12-31T14:08:19.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `data-analyst` entered idle (was active), age 45m, last activity 2026-12-31T14:06:23.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 28m, last activity 2026-12-31T14:22:47.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 36m, last activity 2026-12-31T14:14:54.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `pablo` entered idle (was active), age 32m, last activity 2026-12-31T14:19:27.000Z; assignment: unknown
+- WARNING: `software-factory` entered idle (was active), age 45m, last activity 2026-12-31T14:06:26.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 28m, last activity 2026-12-31T14:22:51.000Z; assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 35m, last activity 2026-12-31T14:16:02.000Z; assignment: Independent wave verification; note stale heavy-green caveat
