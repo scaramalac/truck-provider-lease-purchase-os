@@ -666,3 +666,21 @@
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `space` entered idle (was active), age 26m, last activity 2026-12-31T06:20:48.000Z; assignment: unknown
 - WARNING: `transport-primary` entered idle (was active), age 25m, last activity 2026-12-31T06:22:24.000Z; assignment: unknown
+
+## 2026-12-31T07:06:12.938Z
+- WARNING: `alva` entered idle (was active), age 33m, last activity 2026-12-31T06:32:19.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `arman` entered idle (was active), age 32m, last activity 2026-12-31T06:33:22.000Z; assignment: unknown
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `local-security-reviewer` returned to active (was idle); assignment: unknown
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 37m, last activity 2026-12-31T06:28:18.000Z; assignment: unknown
+- INFO: `qa-engineer` entered idle (was active), age 34m, last activity 2026-12-31T06:31:18.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `rob` entered idle (was active), age 27m, last activity 2026-12-31T06:38:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `technical-writer` entered idle (was active), age 34m, last activity 2026-12-31T06:32:12.000Z; assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
