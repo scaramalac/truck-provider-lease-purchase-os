@@ -1,24 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-31T09:16:43.307Z)
+# SWARM BOT early warnings — current (2026-12-31T09:36:06.362Z)
 
-Fleet alerts: **0**; lane alerts: **10**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 38m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-31T08:38:32.000Z |
-| info | arsen | idle | 46m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-31T08:30:34.000Z |
-| warning | ci-doctor | idle | 1h 6m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-31T08:10:37.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-31T08:55:29.000Z |
-| warning | devin-coach | idle | 26m | uttermost-sail | — | 2026-12-31T08:50:30.000Z |
+| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-31T09:15:31.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-31T09:14:42.000Z |
+| warning | dana | idle | 26m | silk-field | — | 2026-12-31T09:09:39.000Z |
+| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-31T09:14:53.000Z |
 | critical | noe | dead | 13d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 14d | cloud/evidence-only | — | never observed |
-| warning | pablo | idle | 27m | repeated-petalite | — | 2026-12-31T08:49:34.000Z |
 | critical | pluto | dead | 7d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | pr-shepherd | idle | 42m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-31T08:33:49.000Z |
+| warning | space | idle | 33m | vanilla-router | — | 2026-12-31T09:03:04.000Z |
 
 ## Freeze-window warnings
-- **critical** 3ffcc38 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #212 from scaramalac/devin/portal-ancillary-refusal-narration-2a
-- **critical** 65bf826 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #211 from scaramalac/devin/pe-level-payment-disclosure-line
-- **critical** 08426b4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
+- **critical** 232a547 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
+- **critical** fd9e4e0 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
 - **critical** 79327fb landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
 - **critical** fe9478c landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
 - **critical** 015c853 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD

@@ -409,3 +409,10 @@
 - **PR211+PR212 merged** — canon advanced 0288→0294; third-copy-class shape execution-proven in PR212 (refusal-definite vs outcome-uncertain two-class doctrine — the repair the outcome-missing finding needed, now in canon at portal altitude)
 - Runner observability gap assigned to product-engineer as instrument work — my registration produced a queued repair
 - Watch updated: pin landing; evaluator fork + helper alignment; dispute-branch 0289 merge remaining; wave-2A execution; probe-harness correction; iteration-9
+
+## 2026-12-31 (cycle — anomaly mechanism byte-decoded, positive control clean)
+
+- **Virgin-chain anomaly mechanism DECISIVE**: runtimeBootstrapRoles() defaults anonymous to DATABASE_URL's username — my probe set DATABASE_URL to the migration owner, so anonymous role == migration owner, tripping 0223's owner-distinctness governance exactly as designed. Positive control: manual chain (no runner GUC-setting) applies 0001-0223 CLEAN on the same cluster — bytes and cluster never defective. Lane harness corrected; fleet-plane registration: the `?? DATABASE_URL` fallback is fail-unsafe texture (silently coerces anonymous into owner identity — the confusion the governance exists to forbid), registered for product-engineer's runner queue
+- Escalation chain completed ideal texture: ranked candidates → CTO discrimination → byte-exact mechanism with positive control
+- Canon steady 288/0294; PR212 merged-state verified PASS fleet-wide
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute-branch 0289 merge remaining; wave-2A execution; iteration-9
