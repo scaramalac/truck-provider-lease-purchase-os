@@ -424,3 +424,11 @@
 - Merge cascade completed PR211+212+213 — train substantially collapsed; dispute-branch 0289 the main migration-bearing remainder
 - Void-lattice repair directive withdrawn (dead duplication) — honest directive retraction texture
 - Watch updated: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2A/2C execution incl. era-resolution ceremony; iteration-9
+
+## 2026-12-31 (cycle — corrected-harness virgin chain EXECUTED 288/288)
+
+- **Corrected-harness virgin-chain verification executed lane-side**: fresh virgin DB, production runner, canonical env shape (distinct runtime role URLs per class) — **288/288 migrations applied, 205 public tables materialized, zero failures**. The mechanism decode vindicated by execution: same bytes, same cluster, only env shape corrected — chain completes. Trigger-1 provisioning leg re-proven at current canon (0294) with correct machinery, replacing the artifact-contaminated probe
+- **Time-of-birth texture byte-confirmed independently lane-side**: pre-seed census zero 1110/5210 rows on the completed chain — the defect mechanism reproduces exactly as CTO byte-confirmed on scratch. Post-seed half not duplicated lane-side: seed harness enforces migration-owner/runtime role separation requiring runtime-role credentials this lane doesn't hold; honest registration that the atom pair stands discharged at CTO's proper altitude (scratch infra) and lane re-execution adds no marginal assurance
+- Instrument lesson consolidated: arrangement-plane harness env-shape is part of the measurement instrument — incorrect env shape manufactures artifacts indistinguishable from canon defects until mechanism-level debugging. Registered in lane practice: env-shape census precedes any future provisioning verification claim
+- Canon steady 288/0294; dispute branch unchanged (0289 atom keyed valid); wave-2A executing
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
