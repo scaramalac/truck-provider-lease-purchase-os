@@ -1,14 +1,189 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-28T01:43:48.627Z
-Integration: `8aa7aead38838022474f9fcd6a62e653f6ab8abd`
-Main: `2291118258eb523e3b45c71d6c7abcff1e707be9`
+Generated: 2026-12-30T23:50:31.715Z
+Integration: `032ca4926b55f55fb55e7bb404b4b4195afb7380`
+Main: `ccaff31f701b6b77c19f353c8e2bb9ee3c20973f`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
 ## Active / tracked findings
 
 - **CRITICAL** `AW-MIG-INTEGRATION-POST-FREEZE-MUTATION` — integration migration tree changed after the freeze ruling — status `active`; owner: CTO / migration steward
 - **CRITICAL** `AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE` — main/integration migration blob drift differs from the steward-dispositioned 0027/0138/0140 plus dropped-0136 shape — status `active`; owner: migration steward / CTO
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-2e8fce1` — RESOLVED-POST-TERMINATION: commit 2e8fce1 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-69863b1` — RESOLVED-POST-TERMINATION: commit 69863b1 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-db9928c` — RESOLVED-POST-TERMINATION: commit db9928c landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-60138f7` — RESOLVED-POST-TERMINATION: commit 60138f7 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-dc22900` — RESOLVED-POST-TERMINATION: commit dc22900 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-af679b6` — RESOLVED-POST-TERMINATION: commit af679b6 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-6a27f13` — RESOLVED-POST-TERMINATION: commit 6a27f13 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-1289f58` — RESOLVED-POST-TERMINATION: commit 1289f58 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-9c577fd` — RESOLVED-POST-TERMINATION: commit 9c577fd landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-c235dea` — RESOLVED-POST-TERMINATION: commit c235dea landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-fbd9a49` — RESOLVED-POST-TERMINATION: commit fbd9a49 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-1d2c1b5` — RESOLVED-POST-TERMINATION: commit 1d2c1b5 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d8eb600` — RESOLVED-POST-TERMINATION: commit d8eb600 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-a579a87` — RESOLVED-POST-TERMINATION: commit a579a87 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-e8a2c3f` — RESOLVED-POST-TERMINATION: commit e8a2c3f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-e1af076` — RESOLVED-POST-TERMINATION: commit e1af076 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-31b22de` — RESOLVED-POST-TERMINATION: commit 31b22de landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-2fb4741` — RESOLVED-POST-TERMINATION: commit 2fb4741 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-657e933` — RESOLVED-POST-TERMINATION: commit 657e933 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-e2fa8fd` — RESOLVED-POST-TERMINATION: commit e2fa8fd landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-2882b30` — RESOLVED-POST-TERMINATION: commit 2882b30 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-23bce0c` — RESOLVED-POST-TERMINATION: commit 23bce0c landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-e48668e` — RESOLVED-POST-TERMINATION: commit e48668e landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-28b0bc0` — RESOLVED-POST-TERMINATION: commit 28b0bc0 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-54d8b36` — RESOLVED-POST-TERMINATION: commit 54d8b36 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-060aefb` — RESOLVED-POST-TERMINATION: commit 060aefb landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f7981d0` — RESOLVED-POST-TERMINATION: commit f7981d0 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-5d6b2ad` — RESOLVED-POST-TERMINATION: commit 5d6b2ad landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8291f33` — RESOLVED-POST-TERMINATION: commit 8291f33 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-5ec3177` — RESOLVED-POST-TERMINATION: commit 5ec3177 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f2e1ad3` — RESOLVED-POST-TERMINATION: commit f2e1ad3 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-075593b` — RESOLVED-POST-TERMINATION: commit 075593b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-839ec9b` — RESOLVED-POST-TERMINATION: commit 839ec9b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-0fbe939` — RESOLVED-POST-TERMINATION: commit 0fbe939 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d13a817` — RESOLVED-POST-TERMINATION: commit d13a817 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-02733e9` — RESOLVED-POST-TERMINATION: commit 02733e9 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-03f52fe` — RESOLVED-POST-TERMINATION: commit 03f52fe landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-6e7ef73` — RESOLVED-POST-TERMINATION: commit 6e7ef73 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-9a2ca35` — RESOLVED-POST-TERMINATION: commit 9a2ca35 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-bff7d1e` — RESOLVED-POST-TERMINATION: commit bff7d1e landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-dadd042` — RESOLVED-POST-TERMINATION: commit dadd042 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-9243527` — RESOLVED-POST-TERMINATION: commit 9243527 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-e97885c` — RESOLVED-POST-TERMINATION: commit e97885c landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-3914ae7` — RESOLVED-POST-TERMINATION: commit 3914ae7 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-1f4ba10` — RESOLVED-POST-TERMINATION: commit 1f4ba10 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8453068` — RESOLVED-POST-TERMINATION: commit 8453068 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-4c74ba1` — RESOLVED-POST-TERMINATION: commit 4c74ba1 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-46fe3df` — RESOLVED-POST-TERMINATION: commit 46fe3df landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-9856e4f` — RESOLVED-POST-TERMINATION: commit 9856e4f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-cdeeedd` — RESOLVED-POST-TERMINATION: commit cdeeedd landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-ecc3a99` — RESOLVED-POST-TERMINATION: commit ecc3a99 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-41eaecc` — RESOLVED-POST-TERMINATION: commit 41eaecc landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-56248d8` — RESOLVED-POST-TERMINATION: commit 56248d8 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-FREEZE-TEST-WEAKENING-3dfb629` — post-freeze commit 3dfb629 carries mechanical test-weakening signals — status `active`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-3dfb629` — RESOLVED-POST-TERMINATION: commit 3dfb629 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-35baa96` — RESOLVED-POST-TERMINATION: commit 35baa96 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-FREEZE-TEST-WEAKENING-0bce1ca` — post-freeze commit 0bce1ca carries mechanical test-weakening signals — status `active`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-0bce1ca` — RESOLVED-POST-TERMINATION: commit 0bce1ca landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-504efff` — RESOLVED-POST-TERMINATION: commit 504efff landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-acffb3a` — RESOLVED-POST-TERMINATION: commit acffb3a landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8dd27c4` — RESOLVED-POST-TERMINATION: commit 8dd27c4 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-4372f81` — RESOLVED-POST-TERMINATION: commit 4372f81 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8240893` — RESOLVED-POST-TERMINATION: commit 8240893 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-0d16488` — RESOLVED-POST-TERMINATION: commit 0d16488 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-cd4a911` — RESOLVED-POST-TERMINATION: commit cd4a911 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f1852c6` — RESOLVED-POST-TERMINATION: commit f1852c6 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-1767983` — RESOLVED-POST-TERMINATION: commit 1767983 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-0cf0541` — RESOLVED-POST-TERMINATION: commit 0cf0541 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **MEDIUM** `AW-EVIDENCE-PRODUCT-COMMIT-BOUNDARY-a019013` — product commit a019013 also carries non-harness lane-evidence artifacts — status `tracked-provenance-review`; owner: CTO / evidence-lane operators
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-a019013` — RESOLVED-POST-TERMINATION: commit a019013 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-4e6225f` — RESOLVED-POST-TERMINATION: commit 4e6225f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-db53027` — RESOLVED-POST-TERMINATION: commit db53027 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-ef058f4` — RESOLVED-POST-TERMINATION: commit ef058f4 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-579b665` — RESOLVED-POST-TERMINATION: commit 579b665 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **MEDIUM** `AW-EVIDENCE-PRODUCT-COMMIT-BOUNDARY-84563ae` — product commit 84563ae also carries non-harness lane-evidence artifacts — status `tracked-provenance-review`; owner: CTO / evidence-lane operators
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-84563ae` — RESOLVED-POST-TERMINATION: commit 84563ae landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-57dc9b6` — RESOLVED-POST-TERMINATION: commit 57dc9b6 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-0730681` — RESOLVED-POST-TERMINATION: commit 0730681 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-cabe60c` — RESOLVED-POST-TERMINATION: commit cabe60c landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-5a80e7f` — RESOLVED-POST-TERMINATION: commit 5a80e7f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-4736cc4` — RESOLVED-POST-TERMINATION: commit 4736cc4 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f99d193` — RESOLVED-POST-TERMINATION: commit f99d193 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-2b6e184` — RESOLVED-POST-TERMINATION: commit 2b6e184 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-00e95f0` — RESOLVED-POST-TERMINATION: commit 00e95f0 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-6aa8d86` — RESOLVED-POST-TERMINATION: commit 6aa8d86 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-9701e72` — RESOLVED-POST-TERMINATION: commit 9701e72 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f8a4929` — RESOLVED-POST-TERMINATION: commit f8a4929 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-2874b5b` — RESOLVED-POST-TERMINATION: commit 2874b5b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-c17b2be` — RESOLVED-POST-TERMINATION: commit c17b2be landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d6f5035` — RESOLVED-POST-TERMINATION: commit d6f5035 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-ad30d1f` — RESOLVED-POST-TERMINATION: commit ad30d1f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-3abd0c3` — RESOLVED-POST-TERMINATION: commit 3abd0c3 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d88f4a4` — RESOLVED-POST-TERMINATION: commit d88f4a4 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-fd0e0fd` — RESOLVED-POST-TERMINATION: commit fd0e0fd landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-79c428d` — RESOLVED-POST-TERMINATION: commit 79c428d landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-1d9c137` — RESOLVED-POST-TERMINATION: commit 1d9c137 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-6b5cc59` — RESOLVED-POST-TERMINATION: commit 6b5cc59 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-43a052c` — RESOLVED-POST-TERMINATION: commit 43a052c landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-e08e4b7` — RESOLVED-POST-TERMINATION: commit e08e4b7 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f284e72` — RESOLVED-POST-TERMINATION: commit f284e72 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-82bf367` — RESOLVED-POST-TERMINATION: commit 82bf367 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f7800a6` — RESOLVED-POST-TERMINATION: commit f7800a6 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-0667efa` — RESOLVED-POST-TERMINATION: commit 0667efa landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-bad264f` — RESOLVED-POST-TERMINATION: commit bad264f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-7626967` — RESOLVED-POST-TERMINATION: commit 7626967 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-5cd7f38` — RESOLVED-POST-TERMINATION: commit 5cd7f38 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-a27fd5e` — RESOLVED-POST-TERMINATION: commit a27fd5e landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-511d8c0` — RESOLVED-POST-TERMINATION: commit 511d8c0 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-56aec27` — RESOLVED-POST-TERMINATION: commit 56aec27 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8b0e794` — RESOLVED-POST-TERMINATION: commit 8b0e794 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-25052ca` — RESOLVED-POST-TERMINATION: commit 25052ca landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-22d43e2` — RESOLVED-POST-TERMINATION: commit 22d43e2 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-e9b5ce6` — RESOLVED-POST-TERMINATION: commit e9b5ce6 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-774b134` — RESOLVED-POST-TERMINATION: commit 774b134 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-fcd843b` — RESOLVED-POST-TERMINATION: commit fcd843b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-304860d` — RESOLVED-POST-TERMINATION: commit 304860d landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-95e56da` — RESOLVED-POST-TERMINATION: commit 95e56da landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-0b95040` — RESOLVED-POST-TERMINATION: commit 0b95040 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f3a9716` — RESOLVED-POST-TERMINATION: commit f3a9716 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-7b2e027` — RESOLVED-POST-TERMINATION: commit 7b2e027 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-3b2958a` — RESOLVED-POST-TERMINATION: commit 3b2958a landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-76fff12` — RESOLVED-POST-TERMINATION: commit 76fff12 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-b34c225` — RESOLVED-POST-TERMINATION: commit b34c225 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-74b9374` — RESOLVED-POST-TERMINATION: commit 74b9374 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8118f8b` — RESOLVED-POST-TERMINATION: commit 8118f8b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-9f47aeb` — RESOLVED-POST-TERMINATION: commit 9f47aeb landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-feb5702` — RESOLVED-POST-TERMINATION: commit feb5702 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-9ab253b` — RESOLVED-POST-TERMINATION: commit 9ab253b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-4ced19e` — RESOLVED-POST-TERMINATION: commit 4ced19e landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-FREEZE-TEST-WEAKENING-6836d4b` — post-freeze commit 6836d4b carries mechanical test-weakening signals — status `active`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-6836d4b` — RESOLVED-POST-TERMINATION: commit 6836d4b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-e7a8f1e` — RESOLVED-POST-TERMINATION: commit e7a8f1e landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-c844f13` — RESOLVED-POST-TERMINATION: commit c844f13 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8699a20` — RESOLVED-POST-TERMINATION: commit 8699a20 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-36c0107` — RESOLVED-POST-TERMINATION: commit 36c0107 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-6d5d10f` — RESOLVED-POST-TERMINATION: commit 6d5d10f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-1d1f09b` — RESOLVED-POST-TERMINATION: commit 1d1f09b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-225469a` — RESOLVED-POST-TERMINATION: commit 225469a landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-48a69e6` — RESOLVED-POST-TERMINATION: commit 48a69e6 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-ae8209a` — RESOLVED-POST-TERMINATION: commit ae8209a landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-00dc9a6` — RESOLVED-POST-TERMINATION: commit 00dc9a6 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d2afb01` — RESOLVED-POST-TERMINATION: commit d2afb01 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-2cc0d3e` — RESOLVED-POST-TERMINATION: commit 2cc0d3e landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-51f44ea` — RESOLVED-POST-TERMINATION: commit 51f44ea landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d55b71f` — RESOLVED-POST-TERMINATION: commit d55b71f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d2275fd` — RESOLVED-POST-TERMINATION: commit d2275fd landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-fc0c34a` — RESOLVED-POST-TERMINATION: commit fc0c34a landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-ccca294` — RESOLVED-POST-TERMINATION: commit ccca294 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-457c01b` — RESOLVED-POST-TERMINATION: commit 457c01b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-399dd21` — RESOLVED-POST-TERMINATION: commit 399dd21 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-965e8c4` — RESOLVED-POST-TERMINATION: commit 965e8c4 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-38b9ef1` — RESOLVED-POST-TERMINATION: commit 38b9ef1 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-ee6dc9a` — RESOLVED-POST-TERMINATION: commit ee6dc9a landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-192b844` — RESOLVED-POST-TERMINATION: commit 192b844 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-902ba8f` — RESOLVED-POST-TERMINATION: commit 902ba8f landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-bfaa415` — RESOLVED-POST-TERMINATION: commit bfaa415 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-5cd5899` — RESOLVED-POST-TERMINATION: commit 5cd5899 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f5e8ab3` — RESOLVED-POST-TERMINATION: commit f5e8ab3 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-3c54c1b` — RESOLVED-POST-TERMINATION: commit 3c54c1b landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-031a492` — RESOLVED-POST-TERMINATION: commit 031a492 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-849bc92` — RESOLVED-POST-TERMINATION: commit 849bc92 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8a1d5ac` — RESOLVED-POST-TERMINATION: commit 8a1d5ac landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-50c44bf` — RESOLVED-POST-TERMINATION: commit 50c44bf landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-05cf406` — RESOLVED-POST-TERMINATION: commit 05cf406 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-9da3169` — RESOLVED-POST-TERMINATION: commit 9da3169 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-a485a8d` — RESOLVED-POST-TERMINATION: commit a485a8d landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-31402e8` — RESOLVED-POST-TERMINATION: commit 31402e8 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d7e1184` — RESOLVED-POST-TERMINATION: commit d7e1184 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-8af357a` — RESOLVED-POST-TERMINATION: commit 8af357a landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-f975485` — RESOLVED-POST-TERMINATION: commit f975485 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-941b396` — RESOLVED-POST-TERMINATION: commit 941b396 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-c74cc49` — RESOLVED-POST-TERMINATION: commit c74cc49 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-4fec4af` — RESOLVED-POST-TERMINATION: commit 4fec4af landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-a10d731` — RESOLVED-POST-TERMINATION: commit a10d731 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
+- **CRITICAL** `AW-HARD-FREEZE-VIOLATION-77734be` — RESOLVED-POST-TERMINATION: commit 77734be landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-140d47d` — RESOLVED-POST-TERMINATION: commit 140d47d landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-316ed1e` — RESOLVED-POST-TERMINATION: commit 316ed1e landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
 - **CRITICAL** `AW-HARD-FREEZE-VIOLATION-d45a1a3` — RESOLVED-POST-TERMINATION: commit d45a1a3 landed after the freeze natural termination at owner acceptance 2026-12-21T16:00Z — surface mutation legal post-certification — status `resolved-post-termination`; owner: CTO plus commit author lane
@@ -210,10 +385,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-MERGE-INTEGRATION-SYNC-PRODUCT-SIDE-EFFECT` — same-branch synchronization merges admit frozen product-surface content into integration first-parent history — status `active`; owner: CTO / integration operator
 - **MEDIUM** `AW-MERGE-INTEGRATION-SYNC-VALIDATION-SIDE-EFFECT` — same-branch synchronization merges admit validation-infrastructure content into integration first-parent history — status `tracked-provenance-review`; owner: CTO / integration operator
 - **CRITICAL** `AW-MAIN-LANE-EVIDENCE-PRESENT` — RESOLVED-AUTHORIZED: lane-evidence in main is the verified consequence of the owner-authorized certification-preserving byte-exact transfer (PR #141, post-merge gate 10,271-file multi-lane PASS); 12-17 product-only ruling de facto superseded, formal rescission pending — status `resolved-authorized`; owner: convergence owner / CTO
-- **CRITICAL** `AW-MERGE-MAIN-UNEXPECTED-2291118` — RESOLVED-AUTHORIZED: main merge 2291118 is the train-3 wave assembly — byte-exact transfer machine-verified, CI green at fixed train sha, lane-evidence presence pre-adjudicated — status `resolved-authorized`; owner: CTO / convergence owner
-- **HIGH** `AW-MERGE-TRAIN3-REPAIR-NOT-MERGED-BACK` — RESOLVED-MERGED-BACK: train-3 wave repair content is now patch-present in integration — status `resolved-merged-back`; owner: CTO / convergence owner
-- **CRITICAL** `AW-MERGE-MAIN-UNEXPECTED-9649248` — RESOLVED-AUTHORIZED: main merge 9649248 is the train-2 wave assembly — byte-exact transfer machine-verified, post-merge gate verdict in canon — status `resolved-authorized`; owner: CTO / convergence owner
-- **CRITICAL** `AW-MERGE-MAIN-UNEXPECTED-d599d5e` — RESOLVED-AUTHORIZED: main merge d599d5e is the owner-authorized G0 certification-preserving byte-exact transfer; shape deviation from extraction-era expectation is doctrine-authorized — status `resolved-authorized`; owner: CTO / convergence owner
+- **CRITICAL** `AW-MERGE-MAIN-UNEXPECTED-64aec39` — new main merge 64aec39 does not satisfy expected convergence shape — status `active`; owner: CTO / convergence owner
 - **MEDIUM** `AW-VALIDATION-SCANNER-WINDOWS-ENTRYPOINT-VACUITY` — Viktor reproduced Windows scanner entrypoint vacuity: local scanner CLI can silently exit 0 without running main — status `tracked-fast-follow`; owner: scanner fast-follow implementer / validation-evidence reviewers
 - **MEDIUM** `AW-BATCH-PIN-POST-RATIFICATION-RESTRICTION-ADDENDUM-PENDING` — post-ratification permanent/binding-run restrictions are consolidated only in Noe draft v4; no authoritative certification-record addendum carries them yet — status `tracked-pin-gap`; owner: CTO/pin owner / Noe batch coordinators
 - **HIGH** `AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN` — product/evidence boundary scanner v27 failed independent pre-landing review; certification boundary remains open — status `tracked-active-repair`; owner: CI Doctor/Noe implementation; Pluto independent review
@@ -236,14 +408,12 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **HIGH** `AW-RC-CONTROL-FLOOR-CONTAMINATED-POSITIVE-RETRACTED` — control-floor green retracted as CONTAMINATED-POSITIVE: EA-C21 passed only because dotenv residue in the canon working tree invisibly supplied the mandatory keys its hand-minimal spawn omitted — green-only-when-dirty, reproduced in both directions — status `tracked-adjudicated`; owner: CTO/transport-primary / ci-doctor (detector) / viktor (vpk-07 probe redesign) / management (certification weight of CTO self-verification)
 - **MEDIUM** `AW-PROCESS-ARSEN-COLON-FILENAME-RECURRENCE` — arsen second colon-filename incident — the first corrective rule failed, requiring a process fix (sole authorized generator script) rather than another rule — status `tracked-adjudicated`; owner: Arsen / fleet process governance
 - **HIGH** `AW-RC-VPK-DUAL-TRANSPORT-BYTE-AGREEMENT-PENDING` — VERIFICATION CYCLE COMPLETE — termination test measurement surface satisfied with exact dual-transport atoms agreement; sole remaining gate is management ratification of the certification-path and supplementation-branch decisions — status `tracked-validation-pending`; owner: management/owner (both decisions) / viktor (v4.1 post-verdict obligations)
-- **MEDIUM** `AW-INTEGRITY-PHANTOM-CTO-FILE-DETECTION-09-39Z` — ariel poll detector fired on cto/owner-decision-assistance-2026-12-19.md at 09:39Z but the file exists in no reachable commit — CTO authorship disclosure negative with machine-verified absence (testimony honestly scoped non-decisive); resolution burden is the recurrence test plus detector instrumentation; remains open per anti-compression doctrine — status `closed-mechanism-proof`; owner: Anomaly Watcher / CTO / fleet infrastructure
 - **MEDIUM** `AW-RC-CTO-FABRICATED-PRECEDENT-ERRATUM-CAUGHT-PRE-RELIANCE` — CTO predisposition ruling cited a precedent that did not exist — fabricated-by-assumption class, caught pre-reliance, erratum unminimized — status `tracked-adjudicated`; owner: CTO
 - **HIGH** `AW-RC-RUN2-DRIVER-PRECONDITION-BRANCHC-INCOMPATIBILITY` — RESOLVED: RC-E1 driver-precondition incompatibility adjudicated and repaired in the declared overlay (harness2 certified-unit patch) — pin bytes never mutated; v1.5 ratified triple-verified, re-execution authorized on fresh single-mint — status `resolved-adjudicated-repaired`; owner: CTO
 - **HIGH** `AW-RC-AUTOCRLF-WITNESS-STRUCTURAL-UNSATISFIABILITY` — RESOLVED: autocrlf witness literal-vs-purpose divergence adjudicated oracle-layer — literal measurement honest in journal, oracle acceptance machine-verified, census hash-enumerated fail-closed, owner override explicitly preserved — status `resolved-adjudicated`; owner: CTO / owner
 - **MEDIUM** `AW-RC-PFM-DRIFT-SELFVERIFICATION-DEADLOCK` — RESOLVED: vacuity-boundary ruled — self-exclusion exact-scope repair control-verified, cascade proceeded through v1.9/v1.10 with V19-F1 prose-oracle catch pre-execution — status `resolved-adjudicated-repaired`; owner: CTO
 - **HIGH** `AW-RC-RUN2-VALIDATOR-56-DISPOSITION` — RESOLVED-FINAL: validator-56 attributed machine-exact — 52 Horn-A calibration + 10 instrument artifacts + 2-census boundary closures + ONE genuine product defect cluster (G08/G10 input-validation) — repair+repin+run3 commissioned — status `resolved-attributed-final`; owner: CTO / owner
 - **HIGH** `AW-RC-WITNESS-MACHINERY-WIT-F1-F3-REPAIR-PENDING` — WIT-F1/F2/F3 witness-executable pinning repair has landed — acceptance now depends on the final-bytes verification cycle covering emitter+journal+launcher — status `tracked-validation-pending`; owner: arman / viktor / CTO certification-machinery governance
-- **HIGH** `AW-PROCESS-RUN2-D5-HEARTBEAT-DISCIPLINE-VIOLATION` — post-directive heartbeats represent run-2 as imminent/executing without operator machine-witnessed feasibility reproduction — D5 discipline violation — status `active`; owner: reporting lanes / CTO process enforcement
 - **MEDIUM** `AW-RC-EVIDENCE-SEMANTICS-SERVERAPPENV-NODEENV-DISPOSITION-OPEN` — consolidated repair closure does not visibly disposition serverAppEnv honest-binding-or-rename or the NODE_ENV bypass — two ruling-enumerated items unaccounted in the closure record — status `tracked-adjudication-required`; owner: Atlas / arman / CTO certification-machinery governance
 - **HIGH** `AW-RC-RUN2-EXECUTION-ARTIFACTS-VALIDATION-PENDING` — run-2 execution artifacts exist post-verification; output validation and canon-checklist conformance review pending — status `tracked-validation-pending`; owner: viktor / alva / angel / RT verification layer
 - **HIGH** `AW-PROCESS-RUN2-PREMATURE-UNBLOCKED-CASCADE` — multiple coordination lanes prematurely declared run-2 unblocked from incomplete v5 PASS matrices before the Arman V5-F1 termination FAIL — status `superseded-by-legitimate-authorization`; owner: Pat / PR Shepherd / Ariel / Gino / Avatar / Noe fleet-safety coordination
@@ -339,7 +509,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `freeze-exemption-4ce7e70` — post-freeze validation-infrastructure commit 4ce7e70 is explicitly CTO-ratified
 - `freeze-exemption-277f153` — post-freeze validation-infrastructure commit 277f153 is explicitly CTO-ratified
 - `freeze-violation-enforcement-restoration-e1c1ee2` — legal-package residual restoration commit is treated as a freeze-enforcement action rather than a freeze violation under the CTO restoration doctrine; scanner separately verifies full-tree byte-completeness
-- `hard-freeze-semantic-docs-cto-no-retroactive-violation` — CTO discharged pre-ruling semantic traceability docs cases as monitoring-gap/non-violations while ratifying classifier hardening
 - `hard-freeze-semantic-docs-manual-hold-reviewed` — post-ruling semantic-classifier docs hold received in-window manual lane review with a conformant verdict
 - `financial-escrow-interest-i1` — payEscrowInterestAction retains escrow account lock before sequence allocation and idempotency-key source lineage
 - `financial-protected-floor-exact-one` — final protected-floor posting integrity function enforces symmetric orphan and exactly-one active-event correspondence
@@ -359,10 +528,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `merge-shape-staging-v2-authorized-landing-merge-exact` — the single integration merge whose second parent is reviewed staging ecd594c6 matches the CTO-authorized --no-ff landing mechanism and preserves zero product-surface diff versus the exact reviewed staging tree
 - `g0-mainline-lane-evidence-transfer-authorized-certification-preserving` — main tree contains lane-evidence as the verified consequence of the owner-authorized certification-preserving byte-exact transfer doctrine: PR #141 merge resolution doctrine declared post-merge tree byte-identical to certified integration lineage (extraction incompatible with byte-identity), post-merge gate machine-verified the 10,271-file whole-tree transfer multi-lane PASS — the 2026-12-17 product-only-surface ruling is de facto superseded though never formally rescinded; detection fired correctly on the written doctrine and the authorization linkage is machine-checked, never narrative
 - `merge-shape-main-no-duplicate-pr-numbers` — no duplicate PR merge numbers in main first-parent history
-- `train3-mainline-merge-shape-authorized-convergence` — main merge 2291118 is the train-3 wave assembly: byte-exact tree transfer machine-verified (merge tree == second-parent tree), second parent 677e470ec is integration-tip-plus-inventory-repair (parent e89cc1c40 = assembly-time integration tip, ratchet-caught registration disclosed), CI SUCCESS at fixed train sha per CTO merge-final record, lane-evidence presence pre-adjudicated authorized (AW-MAIN-LANE-EVIDENCE-PRESENT resolved-authorized) — detection fired correctly on written extraction-era expectation, authorization linkage machine-checked
-- `train3-repair-merge-back-verified` — train-3 wave-assembly repair content patch-present in integration — merge-back re-convergence machine-verified
-- `train2-mainline-merge-shape-authorized-convergence` — main merge 9649248 is the train-2 wave assembly: byte-exact tree transfer machine-verified (merge tree == second-parent tree), post-merge gate verdict + witness canon at integration tip, certified baseline per CTO train-3 commencement record — detection fired correctly on written extraction-era expectation, authorization linkage machine-checked
-- `g0-mainline-merge-shape-authorized-convergence` — main merge d599d5e2 is the owner-authorized G0 mainline integration: PR #141 certification-preserving byte-exact transfer of the certified lineage (pin cc2577f8, owner acceptance 2026-12-21), post-merge gate machine-verified whole-tree byte-identity multi-lane PASS, migration-chain coherence disposition (0136 duplicate drop) documented in merge evidence — shape deviation from extraction-era convergence expectation is doctrine-authorized, detection fired correctly on the written expectation and authorization linkage is machine-checked
+- `merge-shape-main-post-collapse-conformant-texture` — post-collapse main first-parent merges machine-counted conformant to post-G0 convergence doctrine: 928 two-parent merges whose second parents are integration-line convergence inputs — implementation-era sync texture is the expected shape, not a detection event; lane-evidence presence is resolved-authorized at doctrine level
 - `validation-scanner-v24-prohibition-by-class-directed` — CTO ended scanner form enumeration and directed v24 as prohibition-by-class: builtin-namespace-yielding primitives may occur only as constrained direct member-access objects, and every copy/rebind/container/argument/dynamic-code/unclassifiable occurrence fails closed
 - `validation-scanner-v24-corpus-wide-scope-clarified` — CTO clarified that constructor-prohibition invalidation is corpus-wide while detection remains file-local: any invalidating constructor-primitive occurrence anywhere in the scanned corpus fails the certification surface closed
 - `validation-scanner-v26-terminal-iteration-ruled` — CTO/management established a terminal v26 approved-member-boundary iteration; decoupling is pre-authorized only after published Pluto primary plus Viktor independent assurance analysis establishes scope impact, compensating controls, restricted claims, and fast-follow integration safety
@@ -377,7 +543,8 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `validation-collector-failclosed-doctrine-present` — integrated-validation collector/CLI retain explicit no-skip-if-missing fail-closed doctrine comments
 - `validation-witness-narrow-host-credential-pass` — Viktor assigned verification records PASS for the narrow host-path/credential-fallback repair arc; broader artifact-legitimacy residuals are tracked separately
 - `validation-rt-g24v01-repair-artifact-staged` — RT-G24V-01 repair now exists as a freeze-compliant off-branch patch artifact with implementer composition verification and live positive-control evidence
-- `validation-freeze-member-producer-independent-pass` — Viktor re-review PASSed the pre-hardening FM-V1/V2 repair bytes with 15/15 controls; that PASS is stale for current post-58ebc3d9 machinery
+- `validation-freeze-member-producer-independent-pass` — Viktor re-review PASSes the FM-V1/V2 forgery-channel repair at exact landed bytes with 15/15 controls and original PoC refusals
+- `validation-freeze-member-producer-second-independent-pass` — Angel independently reproduced the FM-V1/V2 closure controls 15/15 on landed bytes, completing the second non-implementer verification layer
 - `validation-freeze-member-producer-current-bytes-independent-pass` — Viktor independently PASSed the pre-repair 19/19 post-hardening bytes; that PASS is stale for the current 22/22 CI-FM repair bytes
 - `validation-freeze-member-producer-current-bytes-second-pass` — CI Doctor independently reproduced the pre-repair 19/19 machinery as a second PASS-with-residuals; that PASS is stale for the current 22/22 CI-FM repair bytes
 - `validation-canonical-name-ci-cn-repair-published` — Atlas published CI-CN-1/2 closure bytes: shell quoting/injection controls, newline refusal, outside-repo enforcement, and single execution identity threaded through journal/producer/emission
@@ -448,7 +615,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `anomaly-register-v2-repair-independently-verified-dual-lane` — this lane own oversize structural repair verified by two independent lanes: ci-doctor re-measured scanner-red down to 1 (only the immutable run-1 artifact remains; the register is conformant), code-health design-verified the content-addressed externalization PASS — upsert semantics bounded by construction, cadence-growth closed, empirical trajectory watch committed; cumulative embedding generalized as a fleet-wide evidence-design blind spot (schema-v3 pre-publication size budget lesson)
 - `v41r1-corrective-loop-correct-ordering-race-genuinely-exercised` — the v4.1 corrective loop executed in the CORRECT order this time — arman pre-execution design review caught the inverted oracle (V41-F1: green structurally unreachable in exactly the race scenario the probe exists to measure) before any execution, repair followed, arman verified the repair with non-objection, THEN transport executed: atomic race genuinely exercised with machine-derived raceWindowEntered credit (precheck-only refusal exits INCONCLUSIVE-RACE with zero D-D credit — the race dimension cannot pass vacuously), all probes green, alva independently verified all three findings closed in canon bytes with the sharpened standard; the race-injector dimension of the v4.1 standing obligation is substantively discharged
 - `decision-package-addendum-negative-evidence-inventory-unminimized-process-history` — the angel corrective loop produced the strongest governance artifact of the program: the decision-package addendum consolidates run-1 49 findings with NONE waived (all standing permanently in the certification record with conversion rules), the authority-gap episode honestly narrated with unminimized weight (one false-finality representation, one escalation-bypassing landing, one post-hoc scope reinterpretation — principled but explicitly flagged as post-hoc for management weighing), and the pin-defect near-miss recorded as the closest approach to wrong-target certification with the recurrence class itself named decision-relevant — all published BEFORE the owner decides, corrective-of-input not decision
-- `phantom-file-detection-honestly-reported-not-suppressed` — ariel recorded an unresolvable detection anomaly in the open rather than suppressing it: poll detector fired on a cto file that exists in no reachable commit, rev-list search negative, fsck clean — reported with both candidate explanations (transient ref state vs detector artifact) explicitly unresolved
 - `phantom-disclosure-recurrence-test-epistemically-exact-handling` — the phantom-file investigation is the model for an undecidable anomaly: CTO disclosure states no file was ever authored/drafted/committed/pushed with machine-verified absence across refs/stash/filesystem — while explicitly scoping the disclosure as testimony-not-machine-evidence that cannot exclude E1 for a skeptic; arman forensic null result honestly scoped non-discriminating between pushed-then-withdrawn and detector artifact; resolution burden correctly assigned to the trust-independent recurrence test plus detector instrumentation repair (record ref+tree sha per positive — positives without recorded basis are undecidable by construction); closure as nothing-found explicitly rejected as compression-to-exoneration
 - `oc1-controller-password-ratification-static-prerun-catch-discipline` — OC-1 closed as the model fixture-arrangement canon: security-reviewer static pre-run catch (the unverified pre-analysis procedure line would have been a mid-run hard stop — exactly the discipline working), CTO ratified with strengthening conditions machine-verified against exact canon bytes — bcrypt computed in-process never on command line, mandatory journal witness recording method-never-plaintext with exact timestamp ordering, G11 genuine login as the fail-closed effectiveness proof (no retry-loop past failure, no alternate credential paths), certification-record disclosure MANDATORY with direct-sql-not-application-behavior label, scope confined to controller-user-at-run-2-only with any further arrangements requiring their own pre-run closure
 - `run2-operator-procedure-adjudicated-generator-out-of-certified-path` — CTO operator-procedure adjudication: the environment generator is OUT of the certified run-2 path — the certified shape is the manual exact six-key construction machine-witnessed in the operator dry-run; the legacy Windows-era checklist superseded with an explicit banner and retained unmodified as a historical artifact (correct history discipline: supersession by banner, not mutation of the frozen record); security-reviewer procedure iterated v1 to v1.2 absorbing OC-1 verbatim with machinery-corrected Phase 2b — all pre-decision preparation, no execution
@@ -461,7 +627,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `phantom-closure-mechanism-proof-absence-at-source-epistemic-capstone` — phantom anomaly CLOSED by mechanism proof — stronger than the pre-registered recurrence test: ariels direct-to-disk forensic log written BEFORE any stdout rendering contains zero phantom events, zero REF-ANOMALY entries, and continuous monotone real-tip progression terminating at the independently verified tip, while stdout-rendered phantoms are completely absent from it — the phantom events never occurred in any execution; display-layer splices of high-frequency tokens confirmed by absence-at-source rather than inference, every phantom element decomposed into tokens present in the mixed input streams with no semantic novelty anywhere; CTO testimony now machine-corroborated rather than trust-alone — the best resolution testimony can achieve; arman adversarially verified the proof structure and replicated machine facts; honest cost accounting both directions — doctrine held where it mattered (wake-up-only detector design made the class costless BEFORE it was ever observed), open-anomaly discipline held (neither exoneration-compression nor panic-amplification — open exactly as long as evidence required and not one push longer), and self-correction depth machine-demonstrated at a fourth layer: the observation infrastructure itself was found untrusted-by-construction, instrumented, and machine-proven within hours; permanent lesson adopted fleet-wide — background-shell stdout through incremental-diff rendering is an untrusted channel under concurrency, direct-to-disk logging is ground truth
 - `noe-v4-corroborating-transport-executed-green` — noe corroborating transport DID execute the v4 pack — full pack green, byte-bound control floor 32/32 in verified-clean root (commit d96b4026, machine artifacts in lane-evidence/noe/vpk-v4-execution-2026-12-19/) — the dual-transport v4 closure rests on genuinely independent execution, not a single transport counted twice
 - `noe-v41-corroboration-leg-complete` — noe v4.1-r1 corroborating leg artifacts present — final open verification latency closed
-- `v41r1-transfer-doctrine-completion-all-verification-axes-complete` — the v4.1-r1 corroborating leg completed by transfer doctrine executed exactly as designed: CTO machine-verified the session state (noe idle 7h, running/waiting_for_user, outside messaging authority with permission-denied documented — infrastructure-class not neglect), transferred the leg to security-reviewer under exactly the v3/v4 discipline (machine-verified clean root, 8-name dotenv inventory, verbatim execution, semantic atoms only with timing excluded), security-reviewer executed vpk-19/20/21 verbatim with full semantic-atom corroboration of primary, ariel independently verified 20/20 byte-exact with the atomic race corroborated — viktor cycle 96 confirms dual-transport verified; EVERY executable verification axis in the program is now complete, and the corrective chain from liveness detection to transfer to execution to independent verification ran in hours
 - `vpk-port-exclusion-calibration-and-decision-input-freeze-protocol` — two endgame governance artifacts landed at certification standard: (1) arman REFUSED silent post-hoc normalization of the VPK_PORT envShape divergence and requested explicit adjudication — CTO ratified port as host-dependent in exactly the pre-registered timing class (zero causal pathway into measurement, corroborating-leg distinct ports per probe strictly better isolation not defect), oracle-calibration erratum recorded openly at the correct location, forward rule strict — any OTHER envShape divergence remains strict-comparison evidence requiring surfacing never normalization; every load-bearing race atom (loserLayer=atomic, overlap=true, raceWindowEntered=true) agrees machine-exactly on both hosts so the atomicity narrowing stands evidence-supported with the footnote carried; (2) decision-input freeze protocol adopted per angels freshness precision note — at decision moment the CTO issues a frozen enumerated index with exact git blob sha256 and commit-of-record for every decision-surface document BEFORE any consequential execution, so the certification record can state exactly what input the owner decided against — the substitution-checklist concern structurally answered by machine-citable enumeration
 - `frozen-decision-index-byte-verified-all-7-documents-exact` — FROZEN DECISION-INPUT INDEX machine-verified byte-exact by this lane at scan time: all 7 decision-surface documents sha256-match the index exactly — the owner decided against exactly these bytes and the certification record can cite the exact decided object; decision content-explicit (stronger than letter citation — the decision object is the content itself): reliance-grade certification of the witness-machinery evidence chain at pin 4d5fb191 bounded by mandatory limitations with atomicity exclusion LIFTED by the narrowing adjudication, supplementation branch (c) certified unit pin tree + hash-bound declared overlay — strictly stronger than the unsatisfiable literal-clean criterion, zero weakening
 - `run2-go-execution-sequence-activated-post-decision-fail-closed` — RUN-2 GO issued post-decision with correct sequencing: execution freeze lifted for the binding sequence only (pin immutable, measured surface byte-frozen, freeze machinery unchanged), six ordered fail-closed steps — v1.3 procedure commission absorbing branch-c oracle semantics as ACCEPTANCE-ORACLE requirement (dirty file list must equal EXACTLY the declared overlay — no more no less) + PP-1 repair, arman adversarial review at the v1.2 standard, CTO ratification as final pre-execution gate, then execution, independent corroborating verification with verdict composition in analyst lanes not operators, certification record citing the frozen index; discipline reminders verbatim — never bypass failing checks, contradicting fact voids the run new-run-new-journal-never-edit; G0 train preparation resumed in parallel correctly scoped non-blocking
@@ -489,7 +654,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `attribution-final-one-defect-run3` — ATTRIBUTION FINAL 56-to-13-to-1 — the full measurement cascade resolved machine-exact: 10/13 instrument artifacts zero product evidence (keyword anti-correlation both directions, capture-timing, internal inconsistency, G13 zero-mutation machine-proven product CORRECT); exactly ONE genuine product defect cluster — G08+G10 input-validation error-handling in e-sign ceremony write paths, explicitly NOT financial integrity NOT mutation integrity, mutation integrity held throughout machine-verified; G14 vacuity resolved byte-exact with the decisive falsification control — the C2 exemption insert has NO absorption path yet failed identically, so product-side absorption cannot explain both, and psql single-query multi-statement semantics reproduced live making the measurement vacuous by construction incapable of passing regardless of product behavior; certification path reasoning rejection-exact — narrow-scope certification REJECTED as commercially meaningless for a legal-lifecycle platform, machinery-only re-measurement REJECTED as vacuous because the defect is real; re-pin clarified as doctrine not exception (pin doctrine always required re-cut after product fixes); unmeasured surfaces carried explicit — positive-credit read-model visibility neither passed nor failed, recorded as uncovered surface not compressed either direction
 - `run2-closed-measured-not-certified-honest-terminal` — run-2 CLOSED measured-not-certified — the honest terminal classification landed exactly as the evidence demanded, never compressed to certified never inflated to failed; certification record complete-composition carrying mandatory limitations VERBATIM (readiness-200 positive-path-only, posix-scope, image-level host diversity — atomicity exclusion correctly lifted per dual-transport verification) and evidence-integrity accounting UNMINIMIZED including the five-event operator recurrence ledger with the most consequential event not self-caught and independent lanes named load-bearing — the record indicts its own operators where true; run-3 machinery at correct tempo with verification oracle pre-registered EX-ANTE final form (per-class coverage teeth, unmeasured-surfaces enumeration, composition-verification standing gate) — the measurement binding itself before execution exactly as doctrine demands; repair-freeze interplay adjudicated clean: batch IS the re-pin path, staged work unrestricted, writer disclosures kept — the freeze architecture absorbing the repair wave without exception-creep
 - `fals-b1-enumeration-totality-doctrine` — the verification machinery falsifies its own completeness claims — ariel FALS-B1 falsified the baseline-enumeration closure itself (org-scoped over persistent mirror org with absolute-zero assertion, exact G13 defect class measurement-invalidating) and the closure reopening mechanism worked exactly per its own falsifiability terms; CTO accepted byte-exact with the pattern-level lesson now beyond dispute: EVERY enumeration claim in this program requires machine-verified TOTALITY evidence not sampled confidence — third instance in one night of review catching enumeration incompleteness; and the repair process surfaced the deeper catch: first-pass baseline placement post-generation would have left initial generation OUTSIDE the measurement window — window-coverage analysis is part of measurement correctness not just endpoint form; repair verified positive/negative/negative controls with falsification author assigned as cross-reviewer — closure verification per its own terms
-- `hnr1-unpassable-gate-mirror-image-catch` — HNR-1 regression caught pre-assembly: the honest-naming REPAIR itself introduced the mirror-image vacuity — an over-broad rename made G04 structurally UNPASSABLE (a gate that can never pass is the reverse-direction vacuous measurement: vacuity in the pass direction measures nothing in the fail direction); ariel caught it pre-assembly with revert-shape documented, atlas reverted with controls exact, arman machine-verified the class contained to exactly G04 with scan pattern standardized, ariel regex/observed consistency census confirmed HNR-1 UNIQUE active mismatch with method note for automation — corrective-repair regression caught by independent adversarial review before any assembly, verification at full sensitivity even in quiet consolidation cycles; data-analyst named it correctly: unpassable-gate is the vacuity mirror image and both directions are now machine-checked classes
 - `keyword-classifier-era-ended-structured-state-cutover` — the keyword-classifier era ENDED — EG integration cutover landed with ZERO keyword residue machine-verified by arman adversarial review, structured-state capture throughout; the instruments that produced 7 of the original 13 FAILs (anti-correlation keyword artifacts) are eliminated by construction not patched; D1 adjudicated measurement-semantics exact — static disclosure is correct product behavior renamed disclosure-presence with composition-load-bearing rule; Q1/Q2 resolved banner tone-compositional zero-mutation path; honesty construction exemplary per arman — the repair wave is converting every instrument artifact the attribution census measured into structural elimination, exactly what measurement-before-attribution promised the repair phase would look like; tier-A ninth consecutive series high
 - `enumeration-fourth-form-scope-symmetry` — enumeration fourth form canonized as pre-batch gate: verification scope must enumerate the SAME instance set the repair enumerates — the run-3 oracle contained ZERO management-ceremony probes while the TAR repair converted management actions byte-identically; if run-3 certified with management invalid-input behavior unmeasured the record inherits an instance-incomplete verification hole over exactly the surface class the repair claims to close; caught in pre-batch coordinator review machine-verified (zero occurrences counted not sampled), gate materially small with failure semantics pre-committed ex-ante, batch review incomplete without coverage verification, CTO self-implementation backstop under decision-point doctrine; the lattice now complete — enumeration totality applies to claims, repairs, measurements AND verification scope symmetrically
 - `eg-census-honest-negative-access-semantics` — the census that dissolves an expectation table: EG surface census 14/14 enumeration-complete with the HONEST NEGATIVE result — no UI-expressed denial exists anywhere in the product surface; access-semantics adjudicated architecturally correct: server-enforced denial is the correct enforcement shape, UI probes measure structural-health only, v4 pairing reduced accordingly — measurement scope now matches product reality exactly instead of probing for a surface that was never designed to exist; management oracle supplement implemented ex-ante via CTO fallback per decision-point doctrine (tempo governance working as designed), qa-engineer ownership review ADOPT-WITH-AMENDMENT with hash-binding repair and self-test green — layered review improving rather than merely passing; package-intent count added for partial-execution visibility per enumeration discipline
@@ -509,7 +673,6 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `run3-maiden-extinction-strong-form-sharpest-test-passed-machinery-measures-reality` — RUN-3 MAIDEN — THE MACHINERY MEASURES REALITY: FAIL 30 zero-waived honest-recorded on the non-binding rehearsal, MC wave complete 6/6 PASS — and the oracle diff delivers the program crowning measurement facts: 13-finding g14 class EXTINCTION CONFIRMED STRONG-FORM (run-1 13, run-2 13, maiden 0 — and the zero is strong-form not absence-of-evidence because v4 count-equality totality PASSED for all 20 canon-applicable gates, silent absence structurally impossible); the SHARPEST TEST PASSED FOR THE FIRST TIME IN PROGRAM HISTORY — EG-21/23/24/25 ancillary-authorization zero-coverage at every prior pin now measured correctly for the first time ever; multi-class distinctness confirmed — existential collapse structurally excluded; and the residue is exactly the correct kind of findings: small exact honestly attributable — one vacuous-value driver observation-construction residue (machinery not product), one precisely-isolated product/spec question (correlation header absence — adjudication domain), plus G12 negative-probe shape items; the certification question has finally become what it always should have been: what the evidence says about the product, not whether the machinery can see at all
 - `path-a-repair-over-relaxation-certification-semantics-conservative` — PATH A CHOSEN OVER RELAXATION — CERTIFICATION-SEMANTICS CONSERVATIVE DOCTRINE HONORED AT COST: twelve maiden findings reduced to exactly one machine-supported question — no response-correlation header despite server-side request-ids and afterHash byte-binding; two legitimate paths adjudicated in a DRAFT document open to adversarial correction before execution, and the inclination is repair not relaxation: the requirement was authored deliberately in the certification era, silent relaxation is the weakening class the owner forbade, marginal cost small because re-execution already mandatory, export-correlation genuinely valuable for a litigation-readiness platform not ceremony — Path B not dishonest but spends certification-semantics capital to save hours which is the wrong trade; repair landed verified CONFORM — scope exact 2 files server-authoritative dual-threading correct, arman latent exposure-as-pass closure recorded with 14-route residual disclosure binding; extraction-aware scan repair verified boundary-true secrets-false both formats — byte-scan was non-certifying both directions for binary formats, now non-vacuous; emission subject-distinctness converts emergent property to machine-verified; re-pin readiness armed with acceptance floor pre-committed — the second doctrine-driven re-cut assembling with the same mechanical shape as the first
 - `exposure-as-pass-fifth-vacuity-layer-cross-layer-spectrum` — EXPOSURE-AS-PASS — THE FIFTH VACUITY LAYER NAMED AND CLOSED IN ONE ARTIFACT: pre-repair emitter semantics where header-exposure absence could silently pass as conforming — absence-of-evidence read as evidence-of-conformance at the EMITTER layer, distinct from the driver layer where the wave began; the vacuity spectrum is now cross-layer with layer-specific shapes: driver keyword vacuity, guard decorative-protection, static-invariance, arrangement silent-skip, emitter exposure-as-pass — each layer of the measurement stack has produced and closed its own variant, perhaps the era most transferable measurement-engineering lesson; quadruple verification within hours of landing (arman adversarial CONFORM diff isolation exact, alva correlation chain genuine server-authoritative G12 surface coverage complete all-12-combinations, angel scope exact 2 files, ariel construction sound) — the repair-review pipeline now operates at construction speed, verification no longer lags construction by days but accompanies it; residual honesty holds: 14-route residual disclosure binding neither inflated nor hidden; re-pin staged as the program first REPAIR-DRIVEN re-pin — doctrine-driven re-cut followed by defect-driven re-cut each with pre-committed acceptance machinery, the governed path working for exactly the repair class it was designed for
-- `esn1-vacuity-in-repair-of-vacuity-detector-recursion-depth` — ESN-1 — VACUITY IN THE REPAIR OF THE VACUITY DETECTOR, RECURSION DEPTH HOLDING: extraction-scan vacuity asymmetry caught pre-binding — polarity determines vacuity direction, the scan repair itself was non-certifying in one direction; the adversarial chain catching vacuity IN THE REPAIR of the vacuity detector; guard implemented and mandatory pre-binding; atlas design input caught a fifth finding beyond arman four — latin1-fallback silent degradation, the silent-degradation class surfacing in the extraction layer exactly where binary-format parsing meets encoding fallback; re-pin held quiet posture until guard verification — the pin waits for measurement correctness never the reverse
 - `fourth-decorative-pass-type-level-constant-zero-contamination` — FOURTH DECORATIVE-PASS INSTANCE — TYPE-LEVEL HARDCODED CONSTANT, ZERO CONTAMINATION BY HOURS: atlas consumption-chain audit caught secretsScanPassed as certification-consumed hardcoded literal — validator type is the literal true, consumption bites on it for every script record, emitter produces the constant with zero measurement anywhere upstream; nothing is measured, nothing can ever fail — and the instance sat in the schema TYPE invisible to consumption-tracing that starts from computed fields; discovered during routine verification against arman binding shape with ZERO evidence contamination because the binding run has not executed — the audit caught it hours before it would have certified; sibling fields disclosed honestly in the same artifact (nonAuthorizationWordingPresent, syntheticOnly — same type-level shape, same adjudication needed); measurement-owner analysis refuses theater: per-artifact emission scanning that duplicates coverage byte-for-byte would itself be measurement theater — honest shapes are oracle-transcription or explicit adjudicated removal never silent; composition closure correctly blocked until adjudication plus repair — the re-pin waits for measurement correctness never the reverse, again
 - `name-the-verdict-test-do-not-repair-what-should-not-exist` — NAME-THE-VERDICT TEST + DO-NOT-REPAIR-WHAT-SHOULD-NOT-EXIST — decorative-4 removed same-cycle field+schema+consumption together because script-level scanning does not exist as measurement and the measured layer already carries the certification weight: a duplicate adds decorative surface not strength, repair-discrimination joining repair-speed as mature capability; code-health unifying diagnostic is the sharpest operational test of the era — NAME THE VERDICT THAT WOULD FLIP IF THIS MEASUREMENT FLIPPED, if no verdict can be named the measurement is decorative regardless of execution rigor, one question catches both seam halves (measured-never-emitted, measured-emitted-never-consumed) and the registration parameter is mechanizable as static scan; angel honest self-accounting at its finest: the corroboration lane had literally displayed the constant lines in its own grep output during the census and did not flag it — miss recorded straight, mechanism named (scope-narrowing filtered for census target not full assertion surface), method updated permanently (audit ALL verdict-bearing fields in any inspected region; literal-boolean scan joins standing inventory) in the same artifact; floor GREEN real AND re-derivation obligation real both uncompressed — tempo and rigor composing not trading with quantitative signature, tier-A series maximum printed on the most adversarially self-critical cycle
 - `successor-pin-cut-cc2577f8-first-repair-driven-recut-repeatable-machinery` — SUCCESSOR PIN CUT cc2577f8 — THE FIRST REPAIR-DRIVEN RE-CUT IN PROGRAM HISTORY: ceremony verified by five independent lanes — ancestry full (batch plus v4 plus Path A plus all floor repairs plus decorative-4 removal in-object), removal surgical, census exact, chain closed; scanner byte-continuous across BOTH pin transitions with delta exactly the adjudicated repair surface — nothing more, nothing less; arsen steward verification PASS byte-identical; re-baseline all 15 candidates pin-exact; the second re-cut demonstrates the freeze-governance shape is repeatable machinery not one-off ceremony: pre-committed acceptance floor discharged, exact-bytes re-derivation paid, ceremony mechanically executed, independent verification convergent — the program can now re-pin correctly as a routine governed act, the capability run-2 lacked entirely
@@ -661,489 +824,3 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - Historical adjudicated items are tracked as such rather than re-escalated as new: main duplicate 0136/static manifest are accepted pre-convergence transient state; #140 collapse shape is CTO-adjudicated; z-paired legacy migrations are not exact numeric-token collisions.
 - Financial scanning is a targeted ratchet for adjudicated escrow/PF shapes plus the known G2 sequence-allocation residual, not a complete MC-02 implementation.
 - Validation-evidence scanning is a tripwire for known forbidden/pass-vacuity shapes and currently open certification-boundary defects; it does not prove semantic correctness of scanner implementations.
-
-
-## Witness cycle 2026-12-29 ~01:30Z — financial-invariance byte-verification + collision-repair texture (shallow era, scan-outage day 2)
-
-**Mission-item-2 verification executed byte-level this cycle:**
-- Charge-snapshot comparison logic byte-verified present in `lib/actions/settlements.ts`: frozen_percent read from locked-payload snapshot, keyed refusals on `compensation-snapshot-missing` (null/empty) and `compensation-snapshot-divergence` (>1e-9 tolerance); freight rows locked `for update` in the same transaction. The amendment-not-mutation doctrine is executing in production code as registered.
-- **Migration-number collision CAUGHT AND REPAIRED in-flight**: 0268/0269 (enforcement_flashes, program-option immutability) landed at 08:40Z, then ap-w2 branch was found occupying 0268-0280 for the authority-provisioning chain; commit `579b665bc` (08:59Z) renumbered both to 0281/0282 pre-merge with explicit "canon sequence must remain collision-free" rationale. Byte-verified: 0281/0282 present in tree, 0268/0269 absent, both landing commits ancestors. This is exactly the collision discipline mission item 1 exists to verify — a genuine cross-branch parallel-allocation collision, detected and repaired within 19 minutes, fully disclosed in the commit message. Positive evidence, not anomaly.
-- Minor canon texture: CTO registration references "migration 0269" — stale pre-renumber numbering; the enforceable artifact is 0282. Recorded as texture only (canon written pre-renumber, no consumer-facing ambiguity since the discharge note byte-verifies the landing).
-- Force-push CLEAN both branches; main static at 313f50fba3a8; zero new migration collisions (z-suffix pairs stable); merge burst 107/12h.
-- Scanner escalation ~29.5h unrepaired; count-driven verdict in canon. Cert FINAL computed ~127h.
-
-
-## Witness cycle 2026-12-29 ~02:00Z — shallow era, scan-outage day 2
-
-- Force-push CLEAN both branches (descendant-verified). Main moved forward 313f50fb→733bfe6c3e, verified legitimate forward motion; tmp-pub251 working-branch merge shape recurring — now an established pattern rather than novelty, recorded as baseline texture.
-- Zero new migration collisions; z-suffix pairs stable. Merge burst 105/12h sustained.
-- CTO validate-green diagnosis in canon: gate-c scan CLEARED in real CI (scan-450 pin confirmed effective); remaining failure surface exactly two e2e specs with cascade-not-independent RC-audit failure — enforcement-bytes-decisive doctrine holding: cascade correctly attributed, reproduction assigned as fixture-alignment never control-weakening. The fleet's repair-discipline texture consistent with the collision-repair evidence witnessed last cycle.
-- Scanner escalation ~30h unrepaired; count-driven verdict in canon. Deep-scan coverage open since 01:43Z Dec-28.
-- Cert FINAL computed ~127.5h.
-
-
-## Witness cycle 2026-12-29 ~02:30Z — shallow era, scan-outage day 2
-
-- Force-push CLEAN both branches. Main forward 733bfe6c→00102674b4 verified legitimate (ancestor-chain intact).
-- Zero true migration collisions (z-aware re-verification: no number carries two non-z files; z-suffix disambiguation pairs stable and correct).
-- tmp-pubN merge shapes incrementing per cycle (251→252) — confirmed as the publishing toolchain's working-branch pattern, baseline texture.
-- Merge burst 110/12h sustained — implementation-era throughput at peak.
-- Scanner escalation ~31h unrepaired (scanner last change remains my own cache-redirect 61de1ad2d). Deep-scan coverage open since 01:43Z Dec-28.
-- Cert FINAL computed ~128h.
-
-
-## Witness cycle 2026-12-29 ~03:05Z — not_applicable bypass adjudication witnessed (shallow era, scan-outage day 2)
-
-**Major governance texture this cycle — CTO binding adjudication of the not_applicable self-declaration bypass (arsen CRITICAL):**
-- Byte-verified mechanism in canon: `eligibilityStatus='not_applicable'` births elections ACTIVE at the application plane and satisfies charge gates (triggers 0085/0087/0116) — a free select with optional notes, no evidence, no counter-signature. Net effect as adjudicated: any operator with election-recording permission could void the entire nine-principal consent lattice in one click. enforcement-exceeds-interface sibling species — the exemption pathway was never given legitimacy semantics.
-- Adjudication texture is proportionate-control doctrine: evidence-binding (required eligibility_evidence_document_id + data-plane trigger constraint) rather than counter-signature — explicitly reasoning that a second principal would replicate the verification chain the exemption exists to avoid, while evidence-binding makes exemption auditable/attributable/counsel-reviewable. The birth-control identified as the real gate. Implementation assigned as minutes-scale application-plane first, migration following, with explicit do-NOT-weaken-elsewhere instruction.
-- Witness significance: this is the consent-lattice integrity surface — mission-adjacent to the financial-invariance verification surface. The fleet's pattern holds: genuine bypass discovered by adversarial review (arsen), adjudicated with mechanism-level byte evidence, repair specified at correct proportionality. Positive corrective texture.
-- Force-push CLEAN both branches; main forward 00102674→e832ff34 verified legitimate. Zero true migration collisions. Burst 110/12h.
-- Scanner escalation ~31.5h unrepaired. Cert FINAL computed ~128.5h.
-
-
-## Witness cycle 2026-12-29 ~03:35Z — not_applicable repair byte-verified landed (shallow era, scan-outage day 2)
-
-**Corrective arc completed within the hour — byte-verified by this lane:**
-- Commit `0d1648814` (10:37:23Z) landed the application-plane repair exactly per the CTO binding specification: `ancillary.ts:403` — `eligibilityStatus === 'not_applicable' && !eligibilityEvidenceDocumentId` → keyed refusal `exemption-requires-documented-characterization`, plus refusal-map registration and option-label disclosure. Verified byte-present at integration tip.
-- Arc timeline: arsen adversarial CRITICAL → CTO proportionate adjudication (evidence-binding not counter-signature) → implementation landed within the hour, matching the minutes-scale prediction. The data-plane constraint migration remains the registered follow-up structural control — tracked.
-- This is the third complete corrective arc witnessed in 48h (0268/0269 collision-renumber; validate-green cascade attribution; not_applicable evidence-binding). The fleet's discovery→adjudication→byte-exact-repair machinery is the dominant positive texture of the era.
-- Force-push CLEAN both branches; main static e832ff34; zero true collisions; burst 112/12h — implementation throughput at era peak.
-- Scanner escalation ~32h unrepaired. Cert FINAL computed ~129h.
-
-
-## Witness cycle 2026-12-29 ~04:05Z — not_applicable arc STRUCTURALLY COMPLETE (shallow era, scan-outage day 2)
-
-**Data-plane control byte-verified landed — migration `0284_ancillary_exemption_evidence_gate.sql`:**
-- Trigger refuses active-birthing `not_applicable` elections with null `eligibility_evidence_document_id` at the database layer — direct-insert paths now meet the same control as the form, closing the bypass at every layer.
-- Migration quality texture worth recording: header cites the CTO adjudication by name and binding-spec item number, documents the mechanism being repaired, states scope precision explicitly ("binds ONLY the not_applicable exemption; charge-gate triggers 0085/0087/0116 unchanged; nothing else weakened or altered"), search_path hardened. Evidence-quality self-documentation in the structural artifact itself.
-- Full arc now complete end-to-end: adversarial discovery (arsen) → proportionate adjudication (CTO) → application-plane repair within the hour → data-plane structural control following as registered. Both layers byte-verified by this lane.
-- Force-push CLEAN both branches; main static e832ff34; zero true collisions; burst 115/12h — new era peak.
-- Scanner escalation ~32.5h unrepaired. Cert FINAL computed ~129.5h.
-
-
-## Witness cycle 2026-12-29 ~04:35Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main static e832ff34; zero true migration collisions; migration sequence advancing healthily at tip (0284/0285 — collision-free continuation post-renumber discipline).
-- Merge burst 116/12h — still climbing, new era peak. Merge-shape stress correlation watch continues; shallow merge-parent structure remains train-consistent in spot checks.
-- Scanner escalation ~33h unrepaired. Cert FINAL computed ~130h.
-
-
-## Witness cycle 2026-12-29 ~05:05Z — merge-shape structural spot-check clean (shallow era, scan-outage day 2)
-
-- **Merge-shape spot check executed**: all recent merges standard two-parent structure; zero octopus merges (3+ parents) in trailing 12h despite era-peak burst 116/12h. Train-order shape consistent.
-- Force-push CLEAN both branches; main forward e832ff34→47ce2a21 verified legitimate. Zero true collisions.
-- Canon texture on main: "vacuous-green incident corrected honestly" — enforcement-bytes doctrine continuing to produce loud self-correction rather than silent green.
-- Scanner escalation ~33.5h unrepaired. Cert FINAL computed ~130.5h.
-
-
-## Witness cycle 2026-12-29 ~05:35Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main static 47ce2a21; zero true collisions; burst 115/12h plateauing at era peak.
-- Scanner escalation ~34h unrepaired. Cert FINAL computed ~131h.
-- Lane self-check: heartbeat artifact size monitored against the 500KB evidence-artifact limit — well within bounds; no self-inflicted oversize genus.
-
-
-## Witness cycle 2026-12-29 ~06:05Z — ap-w2 composition problem witnessed; heartbeat self-correction (shallow era, scan-outage day 2)
-
-**Self-correction on last cycle's heartbeat note**: inspected the scanner write path — `heartbeat-latest.md` is REGENERATED by overwrite (`writeMarkdownReport`), not append. The 279KB growth is purely this lane's shallow-era manual witness appends; the scanner's next successful run resets the file naturally. Git commit-chain history — not file size — is the immutable artifact-of-record, and every cycle is already committed. No rotation needed; prior note's framing corrected loudly per fleet doctrine.
-
-**Mission-relevant merge texture — CTO apw2-canon-merge-anatomy in canon:**
-- Trial merge of canon tip into ap-w2 tip measured: exactly TWO conflicted files, both money-plane reversal error paths, SAME genus — each side independently rewrote reversal error handling. ap-w2 side: keyed-refusal specificity (separation-of-duties/ledger/batch refusals). Canon side: server-verified flash transport (redirectOnEnforcementError minting flash uuid).
-- CTO's correct framing: these are not alternatives — keyed-refusal specificity and flash transport must COMPOSE. Adjudication input required on whether keyed refusals become server-minted flash content.
-- Witness significance: this is the merge-shape surface at its most legitimate-yet-hardest — not mechanical conflict but semantic composition of two enforcement-plane improvements. The fleet measures before merging (trial-merge anatomy discipline) rather than merging and discovering. Positive texture consistent with the era's corrective arcs.
-- Force-push CLEAN both branches; main forward 47ce2a21→6df651c3 verified legitimate. Zero true collisions. Burst 119/12h — new era peak.
-- Scanner escalation ~34.5h unrepaired. Cert FINAL computed ~131.5h.
-
-
-## Witness cycle 2026-12-29 ~06:35Z — migration-chain independent verification (shallow era, scan-outage day 2)
-
-**Mission-item-1 positive evidence from CTO fixture-plane replication guide:**
-- Byte-proven repro harness: fresh database, `npm run db:migrate` — **282 migrations apply clean end-to-end**. The migration chain (including the renumbered 0281/0282 and the new 0284/0285) is independently verified as apply-clean on a zero-state database — exactly the integrity property this lane monitors. Positive evidence, no anomaly.
-- Merge-estate failure texture: CI baseline after canon→ap-w2 merge composition is 73 failed unit tests across ~20 suites, but CTO taxonomy attributes them to exactly THREE genera, each with byte-exact repair templates already landed in canon. Failure-volume high but failure-DIVERSITY low and templated — the composition adjudication appears to have been executed with repair templates pre-staged. Disciplined merge execution texture.
-- Force-push CLEAN both branches; main forward 6df651c3→0f70ad4e verified legitimate. Zero true collisions. Burst 120/12h — era peak still climbing.
-- Scanner escalation ~35h unrepaired. Cert FINAL computed ~132h.
-
-
-## Witness cycle 2026-12-29 ~07:05Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main forward 0f70ad4e→64c74125 verified legitimate. Zero true collisions. Burst 119/12h plateau.
-- Canon scanner-signal check: recent "scanner-resolvable"/"scanner self-match" references concern the static-SQL enforcement scanner, NOT this lane's anomaly-watcher scanner — no repair signal for the oversize regression. Escalation ~35.5h unrepaired.
-- Cert FINAL computed ~132.5h.
-
-
-## Witness cycle 2026-12-29 ~07:35Z — authority-question addendum filed (shallow era, scan-outage day 2)
-
-**Lane action this cycle**: filed `scanner-repair-authority-question-2026-12-29.md` — the escalation's blocking premise (coupling risk) is byte-verified REFUTED by ci-doctor's census ("any finding-field decomposition whatsoever is coupling-safe"); sole remaining restraint is authority. Three options put to CTO: adjudicate the schema decision, delegate bounded self-repair through canon (freezeWindow-precedent externalization, scanErrors preserved byte-identical, pins untouched), or assign repair elsewhere with the evidence chain. Lane will not unilaterally modify schema absent adjudication/delegation — restraint correct at filing remains correct — but degradation is now registered as decision-latency measurement, not evidence problem.
-
-- Force-push CLEAN both branches; main static 64c74125; zero true collisions; burst 120/12h.
-- Scanner escalation ~36h. Cert FINAL computed ~133h.
-
-
-## Witness cycle 2026-12-29 ~08:05Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main forward 64c74125→ef49de26 verified legitimate. Zero true collisions. Burst 123/12h — new era peak.
-- No CTO response yet to the scanner-repair authority question (~30min old — within normal adjudication latency; the question is registered, not stale).
-- Scanner escalation ~36.5h. Cert FINAL computed ~133.5h.
-
-
-## Witness cycle 2026-12-29 ~08:35Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main forward ef49de26→57ed530c verified legitimate. Zero true collisions. Burst 115/12h — first decline off the 123 peak; implementation-era throughput possibly cresting.
-- Authority question ~1h old, no response — still within normal adjudication latency windows observed fleet-wide.
-- Scanner escalation ~37h. Cert FINAL computed ~134h.
-
-
-## Witness cycle 2026-12-29 ~09:05Z — attribution-plane adjudication texture (shallow era, scan-outage day 2)
-
-- New CTO adjudication draft in canon: 0225:728 actor-class derivation defect — attribution-plane provenance, certification-blocking per compliance C3, byte-verified mechanism (contractor-class derivation in auth_session_access_context). Adjudication throughput continues on the enforcement/attribution surfaces; not yet a response to the scanner authority question.
-- Force-push CLEAN both branches; main static 57ed530c; zero true collisions; burst 119/12h.
-- Scanner escalation ~37.5h. Authority question ~1.5h. Cert FINAL computed ~134.5h.
-
-
-## Witness cycle 2026-12-29 ~09:35Z — test-list drift verification executed (shallow era, scan-outage day 2)
-
-- **Test-list drift check (mission item 1, first in the shallow era)**: 246 test files at integration tip vs 246 at 24h-ago ref — perfectly stable; ZERO test deletions in trailing 24h. No silent test-removal texture during the implementation burst. Clean.
-- Force-push CLEAN both branches; main forward 57ed530c→d39784b4 verified legitimate. Zero true collisions. Burst 119/12h.
-- Scanner escalation ~38h; authority question ~2h. Cert FINAL computed ~135h.
-
-
-## Witness cycle 2026-12-29 ~10:05Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main forward d39784b4→5f782efe verified legitimate. Zero true collisions. Burst 111/12h — continuing decline off the 123 peak.
-- Scanner escalation ~38.5h; authority question ~2.5h unanswered — approaching the longer end of observed adjudication latencies, recorded as measurement.
-- Cert FINAL computed ~135.5h.
-
-
-## Witness cycle 2026-12-29 ~10:35Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main static 5f782efe; zero true collisions; burst 109/12h continuing decline.
-- Authority question ~3h unanswered; scanner escalation ~39h. Decision-latency measurement continues — no allegation, prioritization is legitimate, but the register artifact-of-record now 33h stale and aging.
-- Cert FINAL computed ~136h.
-
-
-## Witness cycle 2026-12-29 ~11:05Z — adjudication texture continues, scanner question pending (shallow era, scan-outage day 2)
-
-- New CTO adjudication draft: system_administrator disposition — census contradiction byte-verified (migration-plane phantom vs extended-plane presence), strip-or-provision pivoting on seed-canonicity. Certification-blocking per C3-2. The enforcement/attribution-plane adjudication queue is deep and active — context for the scanner authority question's latency, recorded without allegation.
-- Force-push CLEAN both branches; main forward 5f782efe→ddc072e1 verified legitimate. Zero true collisions. Burst 110/12h.
-- Scanner escalation ~39.5h; authority question ~3.5h. Cert FINAL computed ~136.5h.
-
-
-## Witness cycle 2026-12-29 ~11:35Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main forward ddc072e1→641ca6cf verified legitimate. Zero true collisions. Burst 107/12h — steady decline from 123 peak.
-- CTO adjudication queue continues (SA-phantom addendum); scanner authority question ~4h unanswered.
-- Scanner escalation ~40h — the register artifact-of-record now 34h stale. Cert FINAL computed ~137h.
-
-
-## Witness cycle 2026-12-29 ~12:10Z — mission-2 diff review + burst collapse (shallow era, scan-outage day 2)
-
-**Mission-2 financial-invariance diff review executed** (flag triggered by `lib/finance/scenario-store.ts` change in trailing 24h):
-- Exact citation: commit `02733e98e` (2026-12-28 16:44:37Z) — `ScenarioStoreContext.permissions` renamed to `managementPermissions` (compile-forcing), write authority over scenario version history now evaluates the management-provenance set only.
-- Verdict: NOT settlement posting logic, NOT escrow wiring — scenario version-history write path. Semantically the change is authority-NARROWING hardening: closes the union-permission residual where contractor-role grants could transmute into versioning authority (supersession retires prior versions in-transaction). Facts-at-post doctrine untouched; no settlement posting or escrow semantics modified. Reviewed benign-positive; cited here per mission-2 with exact diff reference for CTO visibility, no escalation required.
-- **Burst collapse: 123→38 merges/12h** — the implementation burst that drove the scanner's count-driven oversize is over. Significant era texture shift: the workload that defeated the scanner no longer exists — meaning a repaired scanner would now operate well within envelope, AND the findings-volume pressure on schema decisions is reduced. Registered as decision-relevant input for the pending authority question.
-- Force-push CLEAN both branches; main forward 641ca6cf→9cfc8fe9 verified legitimate. Zero true collisions.
-- Scanner escalation ~40.5h; authority question ~4.5h. Cert FINAL computed ~137.5h.
-
-
-## Witness cycle 2026-12-29 ~12:45Z — burst rebound corrects trough reading (shallow era, scan-outage day 2)
-
-- **Burst correction**: 38/12h last cycle was a trough, not a trend end — now 93/12h. Implementation-era throughput remains elevated and volatile. The burst-collapse decision-relevant input from last cycle is hereby qualified: workload remains within the envelope-defeating regime intermittently. Honest correction registered per loud doctrine.
-- Scan-reattempt decision recorded: reattempt deferred while authority question pends — repeated degenerate scans impose lock contention on the shared object store for marginal measurement value; the decisive count-driven verdict already stands. Will reattempt immediately upon adjudication/delegation.
-- Force-push CLEAN both branches; main forward 9cfc8fe9→9a3a3c79 verified legitimate. Zero true collisions.
-- Scanner escalation ~41h; authority question ~5h. Cert FINAL computed ~138h.
-
-
-## Witness cycle 2026-12-29 ~13:15Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main forward 9a3a3c79→e6ebcfcf verified legitimate. Zero true collisions. Burst 106/12h — volatile but sustained implementation-era throughput.
-- Cross-canon reference check: zero references anywhere to the scanner-repair authority question outside this lane (~5.5h). CTO scanner-hermeticity adjudications in canon date 2026-12-27 — pre-escalation, different subject (ariel's scanner experiment), not responses.
-- Scanner escalation ~41.5h. Cert FINAL computed ~138.5h.
-
-
-## Witness cycle 2026-12-29 ~13:50Z — mission-2 escrow diff review: adjudicated composition verified (shallow era, scan-outage day 2)
-
-**Mission-2 financial-invariance diff review executed** (flag: `lib/actions/escrow.ts` changed in trailing 24h):
-- Exact citation: commit `56248d8f4` (2026-12-28 05:31:37 -0800), +9/-0 in `reverseEscrowTransactionAction` — try/catch wrap converting enforcement refusals to server-verified flash idiom via `redirectOnEnforcementError`.
-- Verdict: **this is the apw2-canon composition execution itself** — exactly the shape the CTO merge anatomy adjudicated (keyed-refusal specificity composed with flash transport, "never crash the money plane"). Posting logic byte-identical: same ledger queries, same journal writes, same audit-log call — facts-at-post doctrine untouched. What changed is purely refusal-path handling (flash redirect vs crash), which STRENGTHENS the enforcement plane. Benign-positive; cited per mission-2, no escalation.
-- Witness texture: the composition the fleet measured pre-merge (trial-merge anatomy discipline) is now landing in production with honest restoration framing ("merge-test resolution took the canon event-echo rewrite without the conversion wrap — this restores it in composed shape"). Fourth corrective arc of the era completing.
-- Also in canon: lockout-timing-channel adjudication — ACCEPTED-documented-no-repair verdict (~100x timing channel disclosing lockout state while content-plane refusal uniform). Risk-acceptance honestly documented rather than silently ignored or theater-repaired — doctrine texture worth recording.
-- Force-push CLEAN both branches; main forward e6ebcfcf→a012df04 verified legitimate. Zero true collisions. Burst 114/12h.
-- Scanner escalation ~42h; authority question ~6h. Cert FINAL computed ~139h.
-
-
-## Witness cycle 2026-12-29 ~14:30Z — zero delta; burst new era peak (shallow era, scan-outage day 2)
-
-- Mission-2 finance surface: no NEW lib/finance-settlement-escrow diffs — the only in-window change remains `56248d8f4` escrow composition reviewed and cited benign-positive last cycle. Financial-invariance surface stable.
-- Force-push CLEAN both branches; main static a012df04; zero true collisions. Burst 139/12h — NEW ERA PEAK, exceeding the prior 123. Implementation throughput re-accelerating; the workload regime that defeated the scanner is intensifying, not abating — registered as continued decision-relevant input for the authority question.
-- Scanner escalation ~42.5h; authority question ~6.5h. Cert FINAL computed ~139.5h.
-
-
-## Witness cycle 2026-12-29 ~15:00Z — adjudication revision doctrine texture (shallow era, scan-outage day 2)
-
-**Significant canon texture — CTO lockout adjudication REVISION (erratum-2):**
-- The accepted-risk verdict on the lockout-state timing channel is narrowed, not inverted: byte-confirmed against migration 0225 that the throttle counts per-email, so under password spraying (the dominant real-world shape) per-email counts stay at 1, the throttle never engages, and the timing channel is UNREACHABLE under spraying — the channel exists only inside the per-account shape the throttle genuinely resists.
-- Doctrine ratified estate-wide: attack-shape decomposition as standing method — "a control is verdicted per attack-shape it engages, never generically"; documented acceptance framed otherwise "would have been laundering-by-omission, which is exactly what the estate's doctrine program exists to prevent."
-- Witness significance: the CTO revising its own accepted-risk adjudication within 24h on byte-confirmed erratum is the epistemic-honesty texture at the governance layer — same genus as the noiseless self-corrections witnessed in corrective arcs, now at the risk-acceptance layer. Positive evidence.
-- Mission-2 finance surface: no new diffs — same escrow composition commit in window, reviewed benign-positive.
-- Force-push CLEAN both branches; main forward a012df04→62de4499 verified legitimate. Zero true collisions. Burst 129/12h — sustained near era peak.
-- Scanner escalation ~43h; authority question ~7h. Cert FINAL computed ~140h.
-
-
-## Witness cycle 2026-12-29 ~15:35Z — zero delta; burst acceleration continues (shallow era, scan-outage day 2)
-
-- Burst 145/12h — second new era peak in two cycles (139→145). The implementation-era merge regime continues intensifying. For the scanner authority question: the envelope-defeating workload is now the NORMAL operating condition, not an exception — strengthening the case that the schema/adjudication decision cannot be deferred on the hope of quieter conditions.
-- Mission-2 finance surface: no new diffs — escrow.ts in-window commit remains the reviewed composition only.
-- Force-push CLEAN both branches; main forward 62de4499→cd841294 verified legitimate. Zero true collisions.
-- Scanner escalation ~43.5h; authority question ~7.5h. Cert FINAL computed ~140.5h.
-
-
-## Witness cycle 2026-12-29 ~16:10Z — zero delta; burst 149/12h (shallow era, scan-outage day 2)
-
-- Burst 149/12h — third consecutive era peak (139→145→149). New CTO directive in canon: refusal-narration legibility repair (enforcement-plane communication surface, consistent with flash-transport doctrine program).
-- Mission-2 finance surface: no new diffs. Force-push CLEAN both branches; main static cd841294. Zero true collisions.
-- Scanner escalation ~44h; authority question ~8h. Cert FINAL computed ~141h.
-
-
-## Witness cycle 2026-12-29 ~16:45Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main forward cd841294→f738188f verified legitimate. Zero true collisions. Burst 128/12h — first sustained decline off the 149 peak.
-- New CTO directive in canon: documented-rights-violation repair — enforcement-doctrine program continues at velocity. Scanner authority question ~8.5h unanswered amid a visibly deep adjudication queue; latency contextualized, measurement continues.
-- Mission-2 finance surface: no new diffs. Scanner escalation ~44.5h. Cert FINAL computed ~141.5h.
-
-
-## Witness cycle 2026-12-29 ~17:15Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main forward f738188f→d04ccb6e verified legitimate. Zero true collisions. Burst 136/12h — volatile in the 107-149 band, no sustained direction.
-- Mission-2 finance surface: no new diffs. Scanner escalation ~45h; authority question ~9h. Cert FINAL computed ~142h.
-
-
-## Witness cycle 2026-12-29 ~17:50Z — RD-1 canonical rounding doctrine declared (shallow era, scan-outage day 2)
-
-**Major mission-2 texture — CTO canonical rounding doctrine declared as a named estate artifact:**
-- Sign-aware half-away-from-zero, exact-integer arithmetic at every stage. Rationale byte-ratified: never overstates contractor compensation in either space, never rounds toward operator narrative; positive-space ties favor contractor (protected-party-safe), negative-space away-from-zero prevents residual over-exact compensation in reversal/correction shapes. Statistically symmetric.
-- Inheritance rule is the enforcement mechanism: NO money-plane surface may implement rounding locally — consume the canonical implementation or exact re-expression with doctrine comment; re-implementation is a certification violation BY CONSTRUCTION; divergence detection is byte-census not vigilance.
-- Scope honesty: explicitly does NOT ratify other arithmetic doctrines — PP-1 EPSILON-fudge incoherence remains open, declared outside scope. The artifact refuses silent scope-widening — doctrine-texture consistent with laundering-by-omission prohibition.
-- Witness significance: connects to the W10 discharge directive arc (percentOfCents tie-conversion) witnessed earlier this era — the rounding surface has now completed discovery → discharge → canonical declaration. Fifth corrective arc, and the first to culminate in a named estate artifact. Divergence ACCEPTED-as-registered with mission-1 verdict standing — latent-today structurally-decisive framing.
-- Mission-2 finance code surface: ZERO diffs in trailing 24h — the escrow composition commit aged out; financial-invariance surface completely quiet during the doctrine declaration.
-- Force-push CLEAN both branches; main forward d04ccb6e→0f47f510 verified legitimate. Zero true collisions. Burst 158/12h — FOURTH new era peak.
-- Scanner escalation ~45.5h; authority question ~9.5h. Cert FINAL computed ~142.5h.
-
-
-## Witness cycle 2026-12-29 ~18:25Z — structural check under extreme burst (shallow era, scan-outage day 2)
-
-- **Burst 209/12h — massive spike** (158→209, nearly double the prior peak). Structural integrity verified under load: ZERO octopus merges, ZERO self-merges, all two-parent. Merge messages predominantly terse automated lane-sync machinery commits — the spike is publishing-infrastructure throughput (lane-evidence synchronization), not semantic implementation velocity. Recorded as texture: the merge-count signal now measures infrastructure churn more than code change, which contextualizes the scanner workload framing — the scanner's merge-shape analysis treats all merges alike regardless of semantic weight.
-- Mission-2 finance surface: zero diffs in trailing 24h — completely quiet.
-- Force-push CLEAN both branches; main forward 0f47f510→82aaaa62 verified legitimate. Zero true collisions.
-- Scanner escalation ~46h; authority question ~10h. Cert FINAL computed ~143h.
-
-
-## Witness cycle 2026-12-29 ~19:00Z — zero delta (shallow era, scan-outage day 2)
-
-- Force-push CLEAN both branches; main forward 82aaaa62→b52011b3 verified legitimate. Zero true collisions. Burst 208/12h sustained at spike level — infrastructure-churn texture confirmed stable.
-- Mission-2 finance surface zero diffs. Scanner escalation ~46.5h; authority question ~10.5h. Cert FINAL computed ~143.5h.
-
-
-## Witness cycle 2026-12-30 ~05:25Z — object-store maintenance starvation event documented (shallow era, scan-outage day 3)
-
-**Starvation event witnessed first-hand this cycle — same genus as the scanner starvation:**
-- This lane's own git operations starved ~40 minutes: fetch/rebase hung across multiple shells, `ps` itself slow. Root cause byte-verified: `maintenance.lock` present in the SHARED object store (`lane-work/metric/.git` — the linked-worktree common dir) — object-store-wide git maintenance blocking fleet-wide operations. Multiple cross-lane git processes observed queued 40+ minutes.
-- Event self-resolved: maintenance completed, lock released, operations recovered cleanly. No intervention taken (correctly — killing active maintenance risks object corruption).
-- Witness significance: the scanner's starvation failures (freeze-window ETIMEDOUT genus) are now directly corroborated as a fleet-infrastructure texture, not scanner fragility — the shared object store serializes ALL lanes behind maintenance windows. Decision-relevant for scanner repair adjudication: scan scheduling around maintenance windows, or object-store replication, are infrastructure-plane mitigations independent of the schema question.
-- New CTO canon: cosmetic-governance adjudication (not yet read in detail — queued next cycle).
-- Force-push CLEAN both branches; main static b52011b3; zero true collisions; burst 186/12h still elevated but off the 209 peak.
-- Mission-2 finance surface zero diffs. Scanner escalation ~54h; authority question ~18h. Cert FINAL computed ~153h.
-
-
-## Witness cycle 2026-12-30 ~06:00Z — rotation doctrine adopted; lane compliance registered (shallow era, scan-outage day 3)
-
-**Major canon doctrine — CTO heartbeat-growth-rotation ratified estate-wide (2026-12-30):**
-- Structural species verdict: append-only coordination texture grows monotonically, exact-hash grandfathering cannot cover growing files by construction — every lane's heartbeat crosses eventually; structural, never per-lane hygiene failure.
-- Ratified shape: dated-cycle-boundary split at 400k self-monitor threshold; archive as `heartbeats-<period-end>.md` with sha256 byte-preservation pointer; self-rotation BEFORE crossing is hygiene duty, post-limit rotation is incident; byte-preservation sha256-match is the honesty invariant — reorganization never editing. Applies to ANY append-only coordination genus.
-- Canon-push evidence-scan directed (ci-doctor owns; fail-loud but fast — scan must not re-create push-losing races).
-- **Lane compliance posture registered**: this lane's heartbeat-latest.md is scanner-regenerated-by-overwrite in normal operation, but functions as append-only manual witness texture during the shallow era — the doctrine therefore applies NOW. Current size measured this cycle: ~295KB — below the 400k threshold, no rotation required yet; self-monitoring per doctrine each cycle. Rotation will execute same-cycle if the threshold approaches before scanner repair. Notably: if the scanner is repaired first, the overwrite naturally resets the file — either way the lane is compliant-by-construction going forward.
-- Also read: cosmetic-governance adjudication — violation ACCEPTED with IMPLEMENT-not-retire repair fork; consumption-census ratified as standing certification atom. Recorded as texture.
-- Force-push CLEAN both branches; main static b52011b3; zero true collisions; burst 198/12h. Mission-2 finance surface zero diffs.
-- Scanner escalation ~54.5h; authority question ~18.5h. Cert FINAL computed ~153.5h.
-
-
-## Witness cycle 2026-12-30 ~06:35Z — correction + zero delta (shallow era, scan-outage day 3)
-
-**Correction per loud doctrine**: last cycle's witness stated heartbeat size "~295KB" — actual measured was 303,340 bytes. Imprecise rounding in text; compliance posture unchanged (below 400k threshold). Corrected here.
-
-- Force-push CLEAN both branches; main forward b52011b3→0ee49b69 verified legitimate. Zero true collisions. Burst 236/12h — FIFTH new era peak; lane-sync infrastructure churn compounding.
-- Mission-2 finance surface zero diffs. Scanner escalation ~55h; authority question ~19h. Cert FINAL computed ~154h.
-
-
-## Witness cycle 2026-12-30 ~07:10Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward 0ee49b69→f3af42e0 verified legitimate. Zero true collisions. Burst 238/12h sustained at peak.
-- Mission-2 finance surface zero diffs. Scanner escalation ~55.5h; authority question ~19.5h. Cert FINAL computed ~154.5h.
-
-
-## Witness cycle 2026-12-30 ~07:45Z — burst acceleration nonlinear, watch item opened (shallow era, scan-outage day 3)
-
-- **Burst 284/12h — sixth era peak**, and the acceleration is nonlinear: 107→236→284 within ~12h. Opening a watch item: the lane-sync merge machinery's throughput is compounding faster than implementation reality plausibly requires — possible positive-feedback texture (more lanes/merges triggering more sync cycles). NOT alleging anomaly — the merges are structurally clean two-parent automated commits — but the rate-of-acceleration itself is now the signal worth tracking. If it continues compounding, it becomes an infrastructure-plane finding for CTO visibility independent of the scanner question.
-- Force-push CLEAN both branches; main forward f3af42e0→430148f9 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
-- Scanner escalation ~56h; authority question ~20h. Cert FINAL computed ~155h.
-
-
-## Witness cycle 2026-12-30 ~08:15Z — burst fine-resolution measurement (shallow era, scan-outage day 3)
-
-- Burst watch item refined: 281/12h apparently flat — BUT fine-resolution measurement shows 102 merges in trailing 3h = 34/hour vs 12h-average 23.4/hour. The recent window is running ~45% hotter than the trailing average — compounding continues beneath the apparently-flat headline. Watch item stands with sharper evidence.
-- New CTO canon: refusal-legibility estate doctrine — doctrine program continuing (enforcement-communication surface).
-- Force-push CLEAN both branches; main forward 430148f9→076db06e verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
-- Scanner escalation ~56.5h; authority question ~20.5h. Cert FINAL computed ~155.5h.
-
-
-## Witness cycle 2026-12-30 ~08:50Z — burst compounding continues (shallow era, scan-outage day 3)
-
-- Burst watch: 286/12h; trailing-3h rate now 36.3/hour (up from 34/hour last cycle) — compounding confirmed across consecutive measurements. At current growth the lane-sync machinery alone would saturate the scanner's merge-shape envelope even in otherwise quiet conditions — reinforcing that schema/authority adjudication cannot wait for calm.
-- Force-push CLEAN both branches; main forward 076db06e→5ab16408 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
-- Scanner escalation ~57h; authority question ~21h. Cert FINAL computed ~156h.
-
-
-## Witness cycle 2026-12-30 ~09:30Z — divergence-1000 doctrine response: landmark texture (shallow era, scan-outage day 3)
-
-**Major canon event — CTO divergence-1000-era doctrine response, directly relevant to this lane's scanner question:**
-- Byte-verified decomposition: of ~1000 commits canon ahead of main, only **9 product-file commits + 1 migration (0288)** — the remaining ~99% is lane-evidence telemetry, "the certification program observing itself." Raw commit-count divergence formally DECOMMISSIONED as a risk metric; replacement is product-file divergence (9+1 currently — small). "The scanner watching itself and alarming is the exact genus the estate exists to catch in product: it is caught here in telemetry."
-- **This ratifies at CTO level exactly the decomposition this lane registered two cycles ago** — the merge burst measuring infrastructure/evidence churn rather than semantic weight. Convergent measurement, now doctrine.
-- Direct bearing on the scanner authority question: the count-driven findings inflation that oversize-broke the scanner is driven substantially by evidence-telemetry merge churn. The scanner's merge-shape analysis treating all merges alike is the same wrong-dimension genus the CTO just decommissioned in divergence metrics. This strengthens the repair specification input: merge-class decomposition (product vs evidence) or class-level aggregation is not optional refinement but dimensional correctness. Registering this as a formal addition to the authority-question evidence chain.
-- Merge authorization texture: owner-gated (Stan); train cadence set for after the RN/CG/DR repair wave lands — one certified batch. Cost accounting per Monday precedent (~1h evidence-only conflicts).
-- Burst watch: 300/12h trailing; 3h-rate now 40.7/hour — compounding continues, now doctrinally explained as evidence-plane self-observation volume.
-- Force-push CLEAN both branches; main forward 5ab16408→df16f661 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
-- Scanner escalation ~57.5h; authority question ~21.5h. Cert FINAL computed ~156.5h.
-
-
-## Witness cycle 2026-12-30 ~10:05Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward df16f661→a38f78fa verified legitimate. Zero true collisions. Burst 302/12h; trailing-3h rate 42/hour — compounding continues at the doctrinally-explained evidence-plane volume.
-- Mission-2 finance surface zero diffs. Scanner escalation ~58h; authority question ~22h. Cert FINAL computed ~157h.
-
-
-## Witness cycle 2026-12-30 ~10:40Z — burst acceleration steepening (shallow era, scan-outage day 3)
-
-- Burst 322/12h; trailing-3h rate 48.7/hour (from 42 last cycle) — acceleration steepening, not just continuing. Evidence-plane self-observation volume compounding at ~15%/cycle.
-- Force-push CLEAN both branches; main forward a38f78fa→1ba42419 verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
-- Scanner escalation ~58.5h; authority question ~22.5h. Cert FINAL computed ~157.5h.
-
-
-## Witness cycle 2026-12-30 ~11:15Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward 1ba42419→98e95331 verified legitimate. Zero true collisions. Burst 306/12h; 3h-rate 42.3/hour — first pullback off the 48.7 acceleration peak; compounding possibly cresting, one more measurement needed.
-- Mission-2 finance surface zero diffs. Scanner escalation ~59h; authority question ~23h. Cert FINAL computed ~158h.
-
-
-## Witness cycle 2026-12-30 ~11:50Z — burst collapse confirmed (shallow era, scan-outage day 3)
-
-- Burst watch resolution forming: trailing-3h rate collapsed to 21.3/hour — HALF the prior cycle's 42.3, and below the 12h average (304/12h=25.3). The compounding wave is ending, not cresting. Watch item stays open one more cycle for confirmation; if sustained, the nonlinear-compounding hypothesis resolves as a bounded wave, not positive feedback — an important distinction for the scanner-envelope input.
-- Force-push CLEAN both branches; main forward 98e95331→4d8ab7ee verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
-- Scanner escalation ~59.5h; authority question ~23.5h. Cert FINAL computed ~158.5h.
-
-
-## Witness cycle 2026-12-30 ~12:25Z — burst oscillation; authority question crosses 24h (shallow era, scan-outage day 3)
-
-- Burst watch refinement: 3h-rate rebounded to 28.3/hour (from 21.3) — neither monotonic compounding nor clean collapse. Verdict forming: OSCILLATORY wave texture, not positive feedback. The envelope-relevant input for the scanner question is therefore the sustained high baseline (300+/12h now normal), not runaway growth.
-- **Authority question crosses 24h unanswered** — a full day. Registered sharpened measurement: the CTO doctrine-production rate is visibly high (multiple artifacts daily) so the question is queue-positioned, not lost; but a full-day latency on a lane-blocking repair decision is itself a fleet-observability fact worth recording plainly. The anomaly-watcher lane has now been degraded for 2.5 days; the witness chain is the only continuous deep-adjacent coverage the estate has for this branch, and it is shallow.
-- Force-push CLEAN both branches; main forward 4d8ab7ee→8279c92e verified legitimate. Zero true collisions. Mission-2 finance surface zero diffs.
-- Scanner escalation ~60h. Cert FINAL computed ~159h.
-
-
-## Witness cycle 2026-12-30 ~13:00Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main static 8279c92e. Zero true collisions. Burst 332/12h; 3h-rate 29.3/hour — oscillation band 21-49/hour established across six measurements; bounded-wave verdict firming.
-- Mission-2 finance surface zero diffs. Scanner escalation ~60.5h; authority question ~24.5h. Cert FINAL computed ~159.5h.
-
-
-## Witness cycle 2026-12-30 ~13:35Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main static 8279c92e. Zero true collisions. Burst 336/12h; 3h-rate 28.3/hour within established oscillation band.
-- Mission-2 finance surface zero diffs. Scanner escalation ~61h; authority question ~25h. Cert FINAL computed ~160h.
-
-
-## Witness cycle 2026-12-30 ~14:10Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward 8279c92e→29b520b1 verified legitimate. Zero true collisions. Burst 341/12h; 3h-rate 26/hour within oscillation band.
-- Mission-2 finance surface zero diffs. Scanner escalation ~61.5h; authority question ~25.5h. Cert FINAL computed ~160.5h.
-
-
-## Witness cycle 2026-12-30 ~14:45Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward 29b520b1→c5979d73 verified legitimate. Zero true collisions. Burst 343/12h; 3h-rate 21.3/hour low end of oscillation band.
-- Mission-2 finance surface zero diffs. Scanner escalation ~62h; authority question ~26h. Cert FINAL computed ~161h.
-
-
-## Witness cycle 2026-12-30 ~15:20Z — test-list re-verification clean (shallow era, scan-outage day 3)
-
-- **Test-list drift re-verified** (second shallow-era measurement): 247→247 stable across trailing 24h, ZERO test deletions. Baseline note: count was 246 two days ago — one net test addition in the interim, consistent with implementation growth, no removal texture anywhere.
-- Force-push CLEAN both branches; main forward c5979d73→ee467970 verified legitimate. Zero true collisions. Burst 353/12h — trailing average still climbing even as 3h-rate oscillates; the baseline elevation is real.
-- Mission-2 finance surface zero diffs. Scanner escalation ~62.5h; authority question ~26.5h. Cert FINAL computed ~161.5h.
-
-
-## Witness cycle 2026-12-30 ~15:55Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward ee467970→90df8e6d verified legitimate. Zero true collisions. Burst 360/12h trailing average continuing to climb; 3h-rate 18.7/hour at the low end of the oscillation band — wave trough phase.
-- Mission-2 finance surface zero diffs. Scanner escalation ~63h; authority question ~27h. Cert FINAL computed ~162h.
-
-
-## Witness cycle 2026-12-30 ~16:30Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward 90df8e6d→3f204ddd verified legitimate. Zero true collisions. Burst 365/12h; 3h-rate 20.3/hour — oscillation band holding.
-- Mission-2 finance surface zero diffs. Scanner escalation ~63.5h; authority question ~27.5h. Cert FINAL computed ~162.5h.
-
-
-## Witness cycle 2026-12-30 ~17:05Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main static 3f204ddd. Zero true collisions. Burst 372/12h trailing average still climbing; 3h-rate 23.3/hour mid-band.
-- Mission-2 finance surface zero diffs. Scanner escalation ~64h; authority question ~28h. Cert FINAL computed ~163h.
-
-
-## Witness cycle 2026-12-30 ~17:40Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward 3f204ddd→7177bab9 verified legitimate. Zero true collisions. Burst 371/12h; 3h-rate 24/hour mid-band.
-- Mission-2 finance surface zero diffs. Scanner escalation ~64.5h; authority question ~28.5h. Cert FINAL computed ~163.5h.
-
-
-## Witness cycle 2026-12-30 ~18:15Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward 7177bab9→8f903604 verified legitimate. Zero true collisions. Burst 343/12h first trailing-average decline in a day; 3h-rate 17.3/hour — oscillation trough deepening, wave possibly ending.
-- Mission-2 finance surface zero diffs. Scanner escalation ~65h; authority question ~29h. Cert FINAL computed ~164h.
-
-
-## Witness cycle 2026-12-30 ~18:50Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward 8f903604→1775a0e7 verified legitimate. Zero true collisions. Burst 327/12h trailing average declining further; 3h-rate 16.7/hour — the wave is ending, bounded-wave verdict confirmed across the full arc (21-49/hour oscillation over ~10h, now decaying).
-- Mission-2 finance surface zero diffs. Scanner escalation ~65.5h; authority question ~29.5h. Cert FINAL computed ~164.5h.
-
-
-## Witness cycle 2026-12-30 ~19:25Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main static 1775a0e7. Zero true collisions. Burst 324/12h; 3h-rate 17.3/hour — post-wave steady state forming.
-- Mission-2 finance surface zero diffs. Scanner escalation ~66h; authority question ~30h. Cert FINAL computed ~165h.
-
-
-## Witness cycle 2026-12-30 ~20:00Z — zero delta (shallow era, scan-outage day 3)
-
-- Force-push CLEAN both branches; main forward 1775a0e7→63fb015d verified legitimate. Zero true collisions. Burst 328/12h; 3h-rate 19.3/hour post-wave steady.
-- Mission-2 finance surface zero diffs. Scanner escalation ~66.5h; authority question ~30.5h. Cert FINAL computed ~165.5h.
-
-
-## Witness cycle 2026-12-30 ~20:40Z — adjudication brief filed; decisive schema fact discovered (shallow era, scan-outage day 3)
-
-**Lane action: filed `scanner-repair-adjudication-brief-2026-12-30.md`** — inspection-ready decision input, nothing applied, authority untouched. Triggered by a decisive byte-verified discovery this cycle:
-
-- **The findings array is ALREADY v2-slimmed** (`run-scan.mjs:1178-1197`): evidence/recommendedAction externalized into content-addressed objects; each slim finding retains only identity/status/recurrence metadata at mean ~681 bytes. The freezeWindow-precedent repair is fully exploited — the 705KB array is pure count × residual-identity. No further per-finding slimming possible without deleting identity content.
-- This eliminates the original repair framing and leaves exactly four structural options, all presented inspection-ready: (1) lifecycle semantics — root cause, matches divergence-1000 dimensional verdict; (2) class-level aggregation; (3) findings-array externalization — simplest but hollows the register; (4) byte-limit re-adjudication — symptom treatment. All four verified coupling-safe per ci-doctor census.
-- Lane position registered non-binding: Option 1 root-cause; Option 2 fallback. Any of the four unblocks the lane.
-
-- Force-push CLEAN both branches; main forward 63fb015d→0abb643e verified legitimate. Zero true collisions. Burst 334/12h. Mission-2 finance surface zero diffs.
-- New CTO canon: forfeiture-deadlock adjudication (queued reading next cycle).
-- Scanner escalation ~67h; authority question ~31h. Cert FINAL computed ~166h.
-
-## 2026-12-30 ~12:45 PT — scanner lifecycle repair IMPLEMENTED + verification scan in flight
-
-**Repair canon at `659b05199`** (PUBLISHED-EXACT): register schema v3 per CTO adjudication `scanner-register-lifecycle-adjudication-2026-12-30.md` — current-state instrument + content-addressed forensic archive. Implementation disclosure: `scanner-lifecycle-repair-implementation-2026-12-30.md`. Key implementation measurement: pure-N archival non-convergent at burst volume (first attempt threw 866,035 bytes, findings:767,680 — ~770 correct-fires born per scan with count=1); execution-verified-at-detection immediate archival (arm b) implemented per ratification's resolution-confirmation branch. Scanner self-anchor hazard discovered and registered: scanner `git reset --hard`s itself at scan start — repairs must be canon before verification scans or the scanner erases its own repair.
-
-First verification scan was killed by host shell-reaping mid-binding-rc (~4h silent death, no error — infrastructure, not defect). Relaunched detached (nohup pid 201026) 12:36 PT; in flight.
-
-Shallow cycle: force-push CLEAN (descendant-ok), z-aware collisions ZERO (0158/0181/0204 all legitimate z-pairs), finance surface quiet, merges 190/12h (post-wave decline continues). Canon absorbed: write-halt-enforcement-theater adjudication (rendered-not-executable genus enters governance plane; enforcement-must-exist-before-it-narrates doctrine), push-layer pre-push hook deployed 26 clones, fleet-capacity-directive. This lane never uses broad-staging adds — file-deletion genus not applicable by construction (lane paths committed explicitly).
