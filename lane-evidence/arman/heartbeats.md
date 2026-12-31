@@ -222,3 +222,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — write-off mutability corroborated: application guards correct; policy registry narrates absent protection — highest-altitude cosmetic instance
 - 0292:124 rationale claims "immutable once completed" with zero enforcement — governance documentation plane itself. Application-plane relief byte-verified (both updates prepared-predicated atomic). Evidence: arman-writeoff-mutability-probe-corroboration-2026-12-31.md.
+
+## 2026-12-31 — step-up inversion map corroborated: absence probes exact; irreversibility total (zero correction machinery for title events)
+- Birth-ordering texture registered: write-off pins correctly because born after genus articulation — genus articulation date is the estate's true version boundary. Evidence: arman-stepup-inversion-map-corroboration-2026-12-31.md.
