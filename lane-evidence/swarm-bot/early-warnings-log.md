@@ -650,3 +650,19 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-31T06:16:07.000Z; assignment: Security review/verdict relay
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T06:47:25.529Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-31T06:26:07.000Z; assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 24m, last activity 2026-12-31T06:22:30.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 26m, last activity 2026-12-31T06:20:49.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 27m, last activity 2026-12-31T06:20:09.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 21m, last activity 2026-12-31T06:25:49.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 25m, last activity 2026-12-31T06:21:58.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 28m, last activity 2026-12-31T06:19:17.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 26m, last activity 2026-12-31T06:21:13.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `local-security-reviewer` entered idle (was active), age 29m, last activity 2026-12-31T06:18:05.000Z; assignment: unknown
+- WARNING: `metric` entered idle (was active), age 28m, last activity 2026-12-31T06:18:42.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `space` entered idle (was active), age 26m, last activity 2026-12-31T06:20:48.000Z; assignment: unknown
+- WARNING: `transport-primary` entered idle (was active), age 25m, last activity 2026-12-31T06:22:24.000Z; assignment: unknown
