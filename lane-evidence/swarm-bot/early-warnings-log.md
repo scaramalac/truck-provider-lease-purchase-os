@@ -951,3 +951,16 @@
 - WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-31T13:17:56.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-31T13:19:36.000Z; assignment: Security review/verdict relay
+
+## 2026-12-31T13:56:27.625Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-31T13:36:07.000Z; assignment: CI-truth matrix/pin procedure verification
+- INFO: `arsen` entered idle (was active), age 23m, last activity 2026-12-31T13:33:03.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `code-reaper` returned to active (was idle); assignment: unknown
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-31T13:35:30.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-31T13:34:49.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-31T13:35:49.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-31T13:33:23.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
