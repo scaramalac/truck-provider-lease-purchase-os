@@ -189,3 +189,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — effect-chain corroborated byte-layer; leakage sharpened to divergent-discipline; DF-4 byte-resolved
 - All load-bearing bytes exact; leakage condition byte-located at settlement-statement.tsx:56 (missing election-value conjunct the management table has); gino's transmutation narrative byte-false (pre-merge :357). Evidence: arman-post-repair-effect-chain-corroboration-df4-divergence-resolution-2026-12-31.md.
+
+## 2026-12-31 — wave-2B lattice census executed: void plane clean by construction; stale-draft over-recovery HOLE found in merged repair
+- Zero posting-time revalidation of recovery lines vs outstanding; ordinary draft latency suffices (no concurrency needed); first money-plane inversion vector in the repair wave. Repair shape input filed: posting-time assertion mirroring the floor plane. Evidence: arman-void-negative-balance-lattice-census-over-recovery-hole-2026-12-31.md.
