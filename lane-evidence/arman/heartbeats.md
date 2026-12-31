@@ -234,3 +234,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — era-resolution atom-mapping precision filed: ratified ceremony UNBORN in canon (single insert site :1618)
 - Dana's closure-plane byte-work correct but atoms as ratified untestable — machinery they bind doesn't exist. Fourth costume of the instrument-correctness lesson: atom-mapping scope. Evidence: arman-era-resolution-atom-mapping-precision-2026-12-31.md.
+
+## 2026-12-31 — terminality overreach corroborated: zero status predicate byte-exact; permanence + false-narration deepened; enforcement-exactness two-directional genus registered
+- Cancelled rows block reversal FOREVER (no delete path); narration byte-false for non-completed rows; correct predicate is completed-only (one-token repair). First second-direction enforcement failure execution-proven in estate. Evidence: arman-writeoff-terminality-overreach-corroboration-2026-12-31.md.
