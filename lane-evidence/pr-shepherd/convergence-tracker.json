@@ -789,9 +789,9 @@
     "note": "mergeability texture: #206 (quiet base) holds mergeable=True stable while all integration-based PRs flap null — base-velocity hypothesis confirmed by the registers own panel; no conflicts anywhere when computed"
   },
   "measurement": {
-    "measured_at": "2026-12-31T15:58:17Z",
-    "measured_by": "pr-shepherd watch cycle 481",
-    "git_ahead_count": 2851,
+    "measured_at": "2026-12-31T17:26:16Z",
+    "measured_by": "pr-shepherd watch cycle 482",
+    "git_ahead_count": 2863,
     "git_behind_count": 99,
     "migration_sets_identical": false,
     "migration_divergence": {
@@ -804,7 +804,7 @@
       "modified_or_deleted_in_main": [],
       "shared_blobs_differing": 0,
       "shared_blobs_identical": 283,
-      "significance": "divergence 2851/99 at cycle 481; product divergence steady 0288"
+      "significance": "divergence 2863/99 at cycle 482; product divergence steady 0288"
     },
     "reconciliation_status": {
       "merges_observed": 3,
@@ -813,40 +813,42 @@
     },
     "open_pr_register": {
       "count": 3,
-      "measuredAt": "2026-12-31T16:00Z",
+      "measuredAt": "2026-12-31T16:42Z",
       "prs": {
         "204": {
           "title": "test(ancillary): dual-layer verification atoms for the 0284 not_applicable evidence gate",
           "created": "2026-12-30T00:45Z",
           "updated": "2026-12-31T15:12Z",
-          "quiet": "46min",
+          "quiet": "90min",
           "mergeable": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "RESIDUE ACTIVATED — force-pushed/rebased 15:12:27Z after 25h untouched, head 5e6489f39"
+          "checks": "changes+docker+scan SUCCESS, validate FAILURE",
+          "note": "REBASED HEAD RED — validate FAILURE: residue content incompatible with evolved suite"
         },
         "206": {
           "title": "fix(floor-deferral-disputes): wire protected-party initiation across three suppression layers",
           "created": "2026-12-30T03:02Z",
           "updated": "2026-12-31T15:12Z",
-          "quiet": "46min",
-          "mergeable": "MERGEABLE",
-          "base": "devin/refusal-narration-legibility (MERGED — still not retargeted)",
+          "quiet": "90min",
+          "mergeable": "MERGEABLE/UNSTABLE",
+          "base": "devin/refusal-narration-legibility (MERGED)",
           "reviews": 0,
-          "note": "RESIDUE ACTIVATED — rebased 15:12:28Z after 36h untouched, head c1694fb1b; base STILL the merged branch — rebase yes, retarget no"
+          "checks": "validate FAILURE",
+          "note": "REBASED HEAD RED — validate FAILURE on merged base"
         },
         "207": {
           "title": "fix(settlement-privileges): contractor read_only classification",
           "created": "2026-12-30T04:05Z",
           "updated": "2026-12-31T15:12Z",
-          "quiet": "46min",
+          "quiet": "90min",
           "mergeable": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "RESIDUE ACTIVATED — rebased 15:12:28Z after 34h untouched, head 946e2c1ab"
+          "note": "check state pending reading"
         }
       },
-      "note": "ERA TEXTURE BREAK: all three residue entries force-pushed simultaneously 15:12:27-28Z after 25-36h frozen — batch rebase operation, canon called it train residue closing before it happened; bypass era over, residue now in flight toward merge"
+      "note": "RESIDUE-IN-FLIGHT FIRST READING: validate RED on rebased heads — the residue is not just old but incompatible with the evolved validate suite; the cascade that bypassed them also changed the acceptance floor beneath them; repair iterations required, rebase alone insufficient"
     },
     "merged_pr_log": {
       "210": {
