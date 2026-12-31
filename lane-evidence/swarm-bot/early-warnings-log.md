@@ -800,3 +800,19 @@
 - WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-31T09:15:31.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
 - WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-31T09:14:42.000Z; assignment: Merge-train regression watch
 - WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-31T09:14:53.000Z; assignment: CO baseline/provisional report corrections
+
+## 2026-12-31T10:26:44.408Z
+- WARNING: `alva` entered idle (was active), age 47m, last activity 2026-12-31T09:38:50.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ariel` entered idle (was active), age 21m, last activity 2026-12-31T10:05:28.000Z; assignment: unknown
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-31T10:03:13.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 58m, last activity 2026-12-31T09:28:38.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 22m, last activity 2026-12-31T10:03:56.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `cto` entered idle (was active), age 47m, last activity 2026-12-31T09:38:50.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 28m, last activity 2026-12-31T09:58:38.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 28m, last activity 2026-12-31T09:58:22.000Z; assignment: unknown
+- WARNING: `release-tester` entered idle (was active), age 23m, last activity 2026-12-31T10:03:13.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `rob` entered idle (was active), age 1h 3m, last activity 2026-12-31T09:22:46.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 47m, last activity 2026-12-31T09:38:50.000Z; assignment: Security review/verdict relay
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- WARNING: `viktor` entered idle (was active), age 47m, last activity 2026-12-31T09:38:50.000Z; assignment: Independent wave verification; note stale heavy-green caveat
