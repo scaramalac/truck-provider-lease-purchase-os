@@ -745,6 +745,40 @@ describe('negative-balance write-off closure — D5 terminal pathway', () => {
     await expect(reverseSettlementAction(settlementForm({ settlementId: statementId, reversalReason: 'probe reversal through write-off' }))).rejects.toThrow(/write-off is terminal/);
   });
 
+  // Terminality-overreach regression atoms (arman delta-726): only completed write-offs
+  // are terminal. Prepared write-offs carry no journal and cancelled write-offs are the
+  // operator's documented reversal of intent — neither may convert a reversible operator
+  // act into irreversible enforcement residue.
+  it('prepared write-off does not block origin reversal — non-terminal states carry no terminality', async () => {
+    const { fixture, statementId, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    await expectActionRedirect(prepareNegativeBalanceWriteOffAction, settlementForm({
+      negativeBalanceId: balance.id,
+      writeOffBasis: 'synthetic documented closure: prepared-only terminality probe'
+    }), approver, '/settlements?writeOffPrepared=');
+    actorUserId = poster;
+    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: statementId, reversalReason: 'synthetic correction through prepared write-off' }), poster, '/settlements?reversed=1');
+  });
+
+  it('cancelled write-off does not block origin reversal — documented reversal of intent is not enforcement residue', async () => {
+    const { fixture, statementId, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    await expectActionRedirect(prepareNegativeBalanceWriteOffAction, settlementForm({
+      negativeBalanceId: balance.id,
+      writeOffBasis: 'synthetic documented closure: to be cancelled for terminality probe'
+    }), approver, '/settlements?writeOffPrepared=');
+    const prepared = await systemDb(async (db) => db.query<{ id: string }>(
+      `select id from settlement_negative_balance_write_offs where negative_balance_id=$1 and status='prepared' limit 1`,
+      [balance.id]
+    ));
+    await expectActionRedirect(cancelNegativeBalanceWriteOffAction, settlementForm({
+      writeOffId: prepared.rows[0]!.id,
+      cancellationReason: 'synthetic cancellation: terminality-overreach probe'
+    }), poster, '/settlements?writeOffCancelled=');
+    actorUserId = poster;
+    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: statementId, reversalReason: 'synthetic correction through cancelled write-off' }), poster, '/settlements?reversed=1');
+  });
+
   it('contractor-visible through RLS — the protected party reads their own closure evidence, cross-contractor isolation holds', async () => {
     const { fixture, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
     const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
