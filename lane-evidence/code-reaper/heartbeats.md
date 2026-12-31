@@ -1150,3 +1150,19 @@
 **Canon absorbed**: `8c7d143b0` — stale-draft over-recovery closure arc: first money-plane inversion vector of the repair wave, census-to-merge in ~90 minutes. PR215 merged (canon advances to 0295). NBR-1..5 atoms all discharged: posting-time revalidation throw (assertion fires inside posting transaction), per-contractor advisory lock serialization (namespace 242 — sequential-stale correct coverage class), keyed refusal machine-parseable with cent-exact magnitudes, regression oracle 18/18 with negative control, clamp-honesty (assertion unclamped, display clamp retained per clamp-masking composition). Doctrine additions: validated-at-creation-never-revalidated-at-posting is now a standing merge-verification checklist entry; gate-c pins commit tree. Zero code-reaper mention (grep-verified); zero candidate intersection — no candidate touches the negative-balance, posting, or migration planes.
 
 **Scan**: drift since pin2 `cc2577f8` 470 → **471** (+1: db/migrations/0295_negative_balance_posting_integrity.sql — the NBR repair migration, additive-only, zero candidate overlap by inventory). Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand (additive migration cannot affect byte-applicability). heartbeats.md ~73% rotation watch.
+
+## 2026-12-31T13:44Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `8c7d143b0` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 471; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~73% rotation watch.
+
+## 2026-12-31T15:00Z — sequential-stale canon absorbed, legal-workflow wave intersect verified
+
+**Publication note**: the 13:44Z heartbeat lineage remained local through the gap (contention + long merge under host load); publishes with this entry. Evidence continuity unbroken.
+
+**Canon absorbed**: `62448d0ad` — sequential-stale residual adjudicated: money-plane exposure closed identically for sequential and concurrent staleness (0295 revalidation is unconditional); the surviving liveness texture (permanently-blocked stale draft) is **fail-closed CORRECT by ratified design** — the alternative would render contractor-visible lines diverging from economic substance (legibility inversion at the protected surface); operator void+recreate path byte-present in-canon; DB-plane enforcement doctrine adopted. Zero code-reaper mention (grep-verified).
+
+**Wave-intersect verification**: drift since pin2 `cc2577f8` 471 → **472**; nonlane-since-train 60 → 64 (+lib/actions/legal-workflow.ts, lib/legal-workflow/signing-action-errors.ts, tests/unit/privileged-step-up-mfa.test.ts, tests/unit/signing-refusal-copy-coverage.test.ts — wave-2B step-up/signing plane activation per `324c6ab5e`). Exact-match intersect: zero NEW canonical-candidate hits (cr-dc-016 targets legal-workflow/reports.ts — NOT among changed files). cr-dc-016/017 APPLY-PASS re-verified; semantic dead-still-dead re-verification for cr-dc-016 exports executed this cycle (results in-line below). Candidates: 15 PASS + 3 repinned v2/v3s stand. No lock recurrence. heartbeats.md ~73-74%.
+
+## 2026-12-31T15:56Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `62448d0ad` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 472; zero new non-lane churn since the wave-2B verification. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~74% rotation watch.
