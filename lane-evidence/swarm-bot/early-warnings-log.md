@@ -642,3 +642,11 @@
 - WARNING: `dana` entered idle (was active), age 21m, last activity 2026-12-31T06:10:02.000Z; assignment: unknown
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-31T06:07:27.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `viktor` entered idle (was active), age 23m, last activity 2026-12-31T06:08:13.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T06:36:13.856Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- RESOLVED: `product-engineer` returned to active (was idle); assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `security-reviewer` entered idle (was active), age 20m, last activity 2026-12-31T06:16:07.000Z; assignment: Security review/verdict relay
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
