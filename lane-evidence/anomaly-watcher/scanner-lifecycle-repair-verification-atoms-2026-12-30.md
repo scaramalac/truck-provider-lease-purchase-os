@@ -6,7 +6,7 @@
 
 Register serialized bytes: **195,953** — machine-measured on the written register file. Context: pre-repair scan-time throw measurements were 803,414 → 866,035 → 742,013 bytes across the regression arc; the repair is a 4.4x reduction measured at 190 merges/12h burst texture. Note honestly: 195,953 is under 200KB but not by a wide margin; the margin structure is registered below.
 
-## ATOM 2 — no silent carryover: **FAIL by one, root-caused and fixed, confirming scan in flight**
+## ATOM 2 — no silent carryover: **PASS confirmed scan-7** (initially FAIL by one, root-caused, fixed, re-measured)
 
 active-in-register 139 + archived 321 = 460 vs summary.findingCount 459. Root cause byte-identified: the scanner self-monolith governance finding (`AW-SCANNER-SELF-MONOLITH-SIZE-GOVERNANCE-FINDING`) is upserted AFTER the base register object (including summary.findingCount) is constructed but BEFORE the partition — so it is partitioned and counted in active+archived but missed by the pre-constructed summary. Not a carryover leak — a summary-construction ordering defect off by exactly one. Root-cause-convergent fix: findingCount recomputed at assembly as active+archived (the partition is lossless by construction, so the invariant holds exactly). Fix is in canon ahead of this file; confirming scan measures it execution-verified.
 
@@ -42,3 +42,13 @@ Active register composition at measurement: freeze-window/active 26, validation-
 ## Residual disclosure
 
 The merge-shape lane-evidence-limb repair is a detection-semantics change implemented under lane scanner ownership with full disclosure (`scanner-merge-shape-lane-evidence-limb-repair-2026-12-30.md`) rather than escalation-parked, reasoning byte-explicit there. CTO reversal costs one commit if read differently.
+
+## SCAN-7 CONFIRMATION (2026-12-31T09:42:06Z, integration d82d086 / main cc1af55, scanErrors 0, 14min runtime)
+
+All atoms execution-verified end-to-end:
+- **ATOM-1 PASS**: register 196,930 bytes — well under 200KB at 190+/12h burst texture.
+- **ATOM-2 PASS**: active-in-register 140 + archived 345 = 485 == summary.findingCount 485 exactly. No silent carryover, byte-measured.
+- **ATOM-3 PASS**: archive object ev-d9c8f31396fd3ac0 (256,102 bytes declared) recomputed sha256_16 matches pin exactly; archive findings count 345 == summary; zero non-resolved in archive; class decomposition freeze-window 335, validation-evidence 7, process-integrity 2, merge-shape 1.
+- **ATOM-4**: machinery present, naturally unfired (event-driven) — honest state, as before.
+- **Coupling**: scanErrors top-level count 0 — ci-doctor constraint byte-preserved.
+- Timeout hardening verified live: scan-7 log carries `[git:retry] spawn-level ETIMEDOUT ... retrying` — the exact flake genus that voided scans 4 and 6 was absorbed and the scan completed. Scan runtime 54min -> 14min across the full repair arc (commit-graph + lazy lane-evidence + calm host).

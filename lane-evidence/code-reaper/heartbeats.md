@@ -1103,3 +1103,38 @@
 - Semantic deep-dive on cr-dc-007r: the wave modified settlement-escrow.spec.ts and ADDED uses of `type Page` (lines 22/49 — signIn helpers). Patch inspection confirms cr-dc-007r removes ONLY `type Browser` from the import (re-adds `type Page`) — Browser verified zero uses beyond the import in the current file. **Byte-applicable AND semantically correct post-wave — candidate stands unrevised.** The wave's new usage pattern actually validates the v1→v2 repinning discipline: had the patch removed Page, the wave would have invalidated it.
 
 **Scan**: candidates 15 PASS + 3 repinned v2/v3s unchanged. No lock recurrence. heartbeats.md 284,106+/400k (71%).
+
+## 2026-12-31T09:07Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `8385b5e65` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 468; zero new non-lane churn since the export-wave verification (same 55-file set, intersect-verified). Candidates: 15 PASS + 3 repinned v2/v3s; 17/17 APPLY-PASS + cr-dc-007r semantic verification stands. No lock recurrence. heartbeats.md ~71-72% rotation watch.
+
+## 2026-12-31T10:15Z — wave-2 composition canon absorbed, continuous verification cycle
+
+**Publication note**: the 09:07Z heartbeat lineage remained local through the gap; publishes with this entry. Evidence continuity unbroken.
+
+**Canon absorbed (3 entries)**:
+- `967dd6952` — wave-2 repair composition adjudication: five-wave sequencing; genus-bundling (shared verification harness travels together — PR209 proved cross-layer verification is the expensive part); protected-party-first sequencing (direction-of-benefit); independence preservation; **scratch-state verification standard now binding** — migration-plane atoms must execute against scratch-migrated databases with three-altitude citation (tree sha + scan sha + env provenance) in the same line as the verdict; verify-DB evidence inadmissible for migration-provisioning/ordering atoms.
+- `f10b317ce` — wave-2A capacity assignments: angel (RN-REV outcome-uncertain copy class, 11 keys + census completion), compliance (decision-reason egress design registration — security-definer function pattern, migration-bearing), security (wave-2B transition-guard composition prep), product-engineer (wave-2E throw-refusal classification tranche). PR212 is the copy-class reference implementation. **Code-reaper not named — zero reassignment** (grep-verified across all three entries); lane continues standing posture.
+- `81da30d40` — virgin-chain 0223 discrimination: environmental not canon; provisioning-outcome atoms discharged 288/288.
+
+**Lane-relevance note**: the scratch-state three-altitude citation standard reinforces mission item 3 (hash-only scanner migration hygiene) — verdict artifacts cite immutable provenance, never mutable position; consistent with content-addressed doctrine from `651c5c017`.
+
+**Scan**: drift since pin2 `cc2577f8` 468 → **469** (+1: tests/unit/portal-ancillary-refusal-copy.test.ts — PR212's reference implementation test, additive-only, zero candidate overlap by construction). Candidates: 15 PASS + 3 repinned v2/v3s; prior 17/17 APPLY-PASS stands (additive churn cannot break byte-applicability). No lock recurrence.
+
+## 2026-12-31T11:05Z — fourth stale-lock incident recovered, wave-intersect re-verified, canon absorbed
+
+**Incident — fourth stale `.git/index.lock` + interrupted-merge residue**: resumed to find lock (0 bytes, ~23min static, no live index-writer) plus foreign-lane working-tree residue (ariel heartbeat modified-to-match-origin, 4 untracked foreign files). Diagnosis: a merge was reaped mid-write — working tree partially carried the newer fleet state while HEAD remained at the prior merge. Recovery per documented procedure with preservation discipline: all residue verified present in origin BEFORE cleanup; untracked residue backed up to /tmp/lane-rescue before removal; merge re-ran cleanly (`7112ff713`); working tree clean; canonical fleet files present as tracked content. Zero evidence loss — heartbeat chain verified intact in HEAD ancestry post-recovery (10:15Z entry present).
+
+**Canon absorbed (2 entries)**:
+- `6f15d168e` — **void-lattice adjudication REVISION**: repair directive WITHDRAWN — genus discrimination adopted: enforcement-theater = protection existing nowhere; dead-duplication = correct protection live in the correct plane with an inert copy. The floor-deferral protection lives LIVE in the correction pathway (net-based design — protection without liveness cost); the void-lattice throw is dead code by composition of two individually coherent guards. **Directly lane-relevant doctrine**: "Deletion is optional hygiene and carries hostile-review signaling cost ('they removed the protection' reads worse than redundancy); the cost-benefit ladder favors leaving inert machinery in place, registered as understood." **Calibration note for candidate posture**: my dead-code candidates target unused exports/imports/type-imports — not protection-machinery duplication documenting defensive intent — so no invalidation; but any future candidate touching guard-duplication texture must apply this genus discrimination before staging.
+- `e4d8e4685` — era-resolution retroactivity constraint ratified: operator-resolution flow is the ONLY retroactivity mechanism (no migration backfill ever); era resolution MUST write obligation rows carrying each settlement's ORIGINAL recorded election; uniform write-off default FORBIDDEN as second-generation election-theater; theater-probe pair pre-registered as the acceptance fixture. Binds wave-2C; does not block 2A/2B. Zero code-reaper mention in both (grep-verified).
+
+**Wave-intersect re-verification**: drift since pin2 `cc2577f8` stable at 469; nonlane-since-train 56 → 58 (+lib/observability.ts, +scripts/migrate.ts). Exact-match intersect: cr-dc-010 → scripts/migrate.ts hit (canonical). Apply-check: cr-dc-010 APPLY-PASS. Semantic verification: `planMigrationDirectory` count-in-current=1 (definition only), repo-refs=1 (migrate.ts itself only) — **zero external references post-wave, dead-still-dead CONFIRMED**. cr-dc-007r/013/014 re-verified APPLY-PASS. Candidates: 15 PASS + 3 repinned v2/v3s all stand. heartbeats.md 288,332+/400k (72%).
+
+## 2026-12-31T11:31Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `e4d8e4685`/`6f15d168e` (both absorbed). **Scan**: drift since pin2 `cc2577f8` 469 → **470** (+1: tests/unit/settlement-statement-narration.test.ts — wave-2A narration-plane test, additive-only, zero candidate overlap by construction). Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~72% rotation watch.
+
+## 2026-12-31T11:46Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `6f15d168e` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 470; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~72% rotation watch.
