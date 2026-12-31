@@ -989,3 +989,16 @@
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `security-reviewer` entered idle (was active), age 26m, last activity 2026-12-31T13:45:01.000Z; assignment: Security review/verdict relay
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-31T13:50:40.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T14:26:05.470Z
+- WARNING: `alva` entered idle (was active), age 24m, last activity 2026-12-31T14:01:22.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ci-doctor` entered idle (was active), age 21m, last activity 2026-12-31T14:04:59.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-31T14:05:22.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `code-reaper` entered idle (was active), age 24m, last activity 2026-12-31T14:01:32.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 24m, last activity 2026-12-31T14:01:51.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-31T14:06:04.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
