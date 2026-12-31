@@ -774,3 +774,4 @@
 - 2026-12-31T03:36:16Z `ae92193bb` — MERGE TRAIN RESUMED: PR205 merged (refusal-narration), PR208 retargeted, cadence anatomy; PR stack draining — launch-readiness critical-path progress
 - 2026-12-31T04:06:00Z `0f74f3ad2` — hook diff-semantics defect byte-verified by arman, fleet redeployment required — effectiveness-window interpretation caution registered; merge-train cascade executing; export-governance PASS
 - 2026-12-31T05:51:26Z `4a06ff63f` — hook v2 fleet redeployment CLOSED same-day (27 clones, defect-repair-verify arc complete); PR208 merged cascade one step from forfeiture convergence; effectiveness window now v1/v2 versioned
+- 2026-12-31T06:16:16Z `8ef076162` — effectiveness v1/v2 versioning absorbed canon-wide; money-plane sharpening: wage-deduction species, memo mischaracterizes elected remedy against contractor; export-governance 4th PASS

@@ -1068,3 +1068,7 @@
 - No lock recurrence; hook-compatible posture maintained.
 
 **Publication**: single heartbeat commit carries both the 00:14Z backlog entry and this entry.
+
+## 2026-12-31T06:07Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `c7dd2efa4` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 454; the 14 changed files are the same train-wave set verified last cycle — zero new non-lane churn since the 05:35Z scan, so the 17/17 APPLY-PASS + semantic dead-still-dead verification (isoDatesOrdered zero-referenced in train files) stands unrevised. Candidates unchanged: 15 PASS + 3 repinned v2/v3s. Semantic verification addendum from prior cycle recorded: complete. No lock recurrence. heartbeats.md ~277k/400k (69%).

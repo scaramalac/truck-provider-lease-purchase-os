@@ -604,3 +604,21 @@
 
 ## 2026-12-31T04:11:05.939Z
 - RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+
+## 2026-12-31T06:00:19.461Z
+- WARNING: `anomaly-watcher` entered idle (was active), age 1h, last activity 2026-12-31T04:59:37.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `devin-coach` entered idle (was active), age 1h 25m, last activity 2026-12-31T04:34:36.000Z; assignment: unknown
+- WARNING: `security-reviewer` entered idle (was active), age 28m, last activity 2026-12-31T05:32:09.000Z; assignment: Security review/verdict relay
+- WARNING: `space` entered idle (was active), age 1h 31m, last activity 2026-12-31T04:28:33.000Z; assignment: unknown
+- WARNING: `transport-primary` entered idle (was active), age 1h 51m, last activity 2026-12-31T04:08:25.000Z; assignment: unknown
+
+## 2026-12-31T06:06:05.936Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-31T06:16:05.823Z
+- WARNING: `alva` entered idle (was active), age 29m, last activity 2026-12-31T05:46:34.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ci-doctor` entered idle (was active), age 25m, last activity 2026-12-31T05:50:07.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
