@@ -1103,3 +1103,7 @@
 - Semantic deep-dive on cr-dc-007r: the wave modified settlement-escrow.spec.ts and ADDED uses of `type Page` (lines 22/49 — signIn helpers). Patch inspection confirms cr-dc-007r removes ONLY `type Browser` from the import (re-adds `type Page`) — Browser verified zero uses beyond the import in the current file. **Byte-applicable AND semantically correct post-wave — candidate stands unrevised.** The wave's new usage pattern actually validates the v1→v2 repinning discipline: had the patch removed Page, the wave would have invalidated it.
 
 **Scan**: candidates 15 PASS + 3 repinned v2/v3s unchanged. No lock recurrence. heartbeats.md 284,106+/400k (71%).
+
+## 2026-12-31T09:07Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `8385b5e65` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 468; zero new non-lane churn since the export-wave verification (same 55-file set, intersect-verified). Candidates: 15 PASS + 3 repinned v2/v3s; 17/17 APPLY-PASS + cr-dc-007r semantic verification stands. No lock recurrence. heartbeats.md ~71-72% rotation watch.
