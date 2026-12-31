@@ -198,7 +198,7 @@ async function executeMigrationPlan(client: PoolClient, migrationDir: string, pl
       await client.query('insert into schema_migrations(filename,sha256) values($1,$2)', [migration.filename, sha256(sql)]);
       emitMigrationExecution({ migrationFilename: migration.filename, outcome: 'success' });
     } catch (error) {
-      emitMigrationExecution({ migrationFilename: migration.filename, outcome: 'failure', errorClass: (error as Error)?.constructor?.name ?? 'unknown' });
+      emitMigrationExecution({ migrationFilename: migration.filename, outcome: 'failure', errorClass: (error as Error)?.constructor?.name ?? 'unknown', errorMessage: error instanceof Error ? error.message : String(error) });
       throw error;
     }
     applied.push(migration.filename);

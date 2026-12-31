@@ -253,6 +253,7 @@ export function emitMigrationExecution(input: {
   appliedCount?: number;
   alreadyAppliedCount?: number;
   errorClass?: string;
+  errorMessage?: string;
 }, sink?: ObservabilitySink): void {
   emitObservabilityEvent({
     eventType: 'migration-execution',
@@ -263,7 +264,8 @@ export function emitMigrationExecution(input: {
     detail: {
       ...(input.appliedCount !== undefined ? { appliedCount: input.appliedCount } : {}),
       ...(input.alreadyAppliedCount !== undefined ? { alreadyAppliedCount: input.alreadyAppliedCount } : {}),
-      ...(input.errorClass ? { errorClass: input.errorClass } : {})
+      ...(input.errorClass ? { errorClass: input.errorClass } : {}),
+      ...(input.errorMessage ? { errorMessage: input.errorMessage.replace(/\s+/g, ' ').slice(0, 500) } : {})
     }
   }, sink);
 }
