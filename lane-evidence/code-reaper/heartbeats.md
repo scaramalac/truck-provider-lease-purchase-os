@@ -1134,3 +1134,7 @@
 ## 2026-12-31T11:31Z — continuous verification cycle
 
 **Canon**: no new CTO canon since `e4d8e4685`/`6f15d168e` (both absorbed). **Scan**: drift since pin2 `cc2577f8` 469 → **470** (+1: tests/unit/settlement-statement-narration.test.ts — wave-2A narration-plane test, additive-only, zero candidate overlap by construction). Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~72% rotation watch.
+
+## 2026-12-31T11:46Z — continuous verification cycle
+
+**Canon**: no new CTO canon since `6f15d168e` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 470; zero new non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~72% rotation watch.
