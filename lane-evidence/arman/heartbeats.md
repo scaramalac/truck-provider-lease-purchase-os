@@ -204,3 +204,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — PR215 repair adversarially byte-verified: all atoms exact; NBR-3 discharged at DB plane — plane-discrimination's first correct instance
 - Lock keys identical both lanes; assertion post-state-world semantics correct; DB-plane enforcement gets narration free — doctrine-sharpening registered. Retrospective detection oracle remains open. Evidence: arman-pr215-stale-draft-repair-verification-2026-12-31.md.
+
+## 2026-12-31 — key-drift silence corroborated byte-exact; coverage-coupling instrument's first live instance; serialization-boundary genus generalized
+- All four atoms exact; drift mechanism rename-without-atomic-update as predicted hours earlier; typed-constructor endorsed as boundary-spanning fix. Evidence: arman-key-drift-silence-corroboration-2026-12-31.md.
