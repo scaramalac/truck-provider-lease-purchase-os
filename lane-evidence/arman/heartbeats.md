@@ -162,3 +162,6 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — session-revocation corroborated byte-exact — third consecutive clean security PASS
 - Zero-bypass absence survives probing (zero direct SQL, governed-function-only writes). Resolution byte exact at 0225:570. SR's single-path methodology note sound — bytes strong BECAUSE no alternative route. Security planes now estate's verification reference region. Evidence: arman-session-revocation-corroboration-2026-12-30.md.
+
+## 2026-12-30 — executed-agreement darkness corroborated byte-exact + lane-bypass sharpening
+- Birth-dark and birth-fixed both byte-decisive (single update mutation estate-wide, wrong column). Sharpening: execution insert bypasses governed upload lane entirely — no idempotency_key, duplicate-birth hazard at highest-stakes document. Repair must route through lane not add column — partial-repair-theater warning. Evidence: arman-executed-agreement-darkness-corroboration-2026-12-30.md.

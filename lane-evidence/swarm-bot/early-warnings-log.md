@@ -581,3 +581,7 @@
 ## 2026-12-31T03:46:06.572Z
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-31T03:25:37.000Z; assignment: Merge-train regression watch
 - WARNING: `software-factory` entered idle (was active), age 23m, last activity 2026-12-31T03:22:40.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-31T03:51:09.076Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
