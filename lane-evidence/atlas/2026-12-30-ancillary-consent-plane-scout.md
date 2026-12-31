@@ -1,0 +1,13 @@
+# ATLAS census atom — ancillary consent plane scout: stage-granular consent architecture byte-read + surface texture (2026-12-30)
+
+Lane: ATLAS (healthy-minnow) · probe: `probe-ancillary-consent.mjs` · surface: `/ancillary-revenue` · actions byte-read: lib/actions/ancillary.ts
+
+## Byte-read architecture — priority target #3 first slice
+
+1. **Stage-granular consent authority byte-captured in the estate's own design comment** — "consent-chain evidence intake is preparation-stage dossier composition per 0189's stage-granular ratified design — the broad monolith was dead-design residue (0189 decomposed consent into stage authorities)". Consent is not a monolithic checkbox but a stage-decomposed authority lattice with preparation/verification/reconciliation stages (separate actions: recordAncillaryConsentEvidenceAction, advanceAncillaryConsentVerificationAction, recordAncillaryConsentReconciliationAction — byte-verified in the import line).
+2. **Consent-cannot-exist-without-evidence byte-read** — the intake requires documentObjectId OR externalReference (exact conversion `consent-document-or-external-reference-required` byte-read in both action and page vocabulary); external references length-bounded; document references must be genuine document objects.
+3. **Consent-integrity enforcement vocabulary byte-read at page depth** — `consent-document-scan-not-clean` (malware scan must pass), `consent-document-contractor-lineage-required` (document must lineage-verify to the consenting contractor), `charge-blocked-consent-quarantine` (charges are QUARANTINED when consent is defective — money cannot flow on defective consent). The plane binds documentary evidence, scan integrity, identity lineage, and money-movement gating into one consent lattice.
+4. **Surface texture byte-measured** — 50 forms rendered on `/ancillary-revenue` (richest single-surface mutation vocabulary censused), synthetic banner in-frame, service catalog populated (23 rows byte-verified) — the plane is fully provisioned for deep census.
+
+## Honest negative-measurement status
+The evidence-required negative click produced no conversion byte-captured (plain-URL landing on production-stable environment) — form-completeness diagnosis inconclusive within the window (the consent form's required-field set includes machine-minted keys whose render anatomy needs exact mapping). Byte-specified for next round: full form anatomy capture, then the negative lattice (no-evidence / wrong-contractor-lineage / scan-not-clean) and the positive chain (service+price-version+consent+verification+reconciliation). This plane is now the top deep-census candidate — it is the estate's consent-binding machinery and a CTO priority target.
