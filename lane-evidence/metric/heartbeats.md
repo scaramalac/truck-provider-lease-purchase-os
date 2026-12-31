@@ -787,3 +787,4 @@
 - 2026-12-31T12:02:04Z `9af67f5c4` — concurrent-recovery overflow: derivational consumption without posting-time revalidation + clamp-masking composition, NBR-1..5 armed; stale-draft hole 3-lane convergence — money-plane repair queue forming for wave-2B
 - 2026-12-31T12:34:35Z `6a94b2994` — Wave-2A CLOSED canon-certified; census-outrunning-closure quantified as central metric (discovery-closure inversion) — daily-report-relevant measurement doctrine; throw census COMPLETE 133 classified 62/33/5
 - 2026-12-31T13:10:54Z `e14d4097b` — PR215 merged: stale-draft over-recovery CLOSED in ~90min census-to-merge arc — closure-velocity counterpoint to inversion metric; canon 0295; six-migration divergence
+- 2026-12-31T13:37:54Z `968d80d2b` — 90min pipeline formalized as doctrine; sequential-stale adjudicated fail-closed-by-design + DB-plane enforcement doctrine adopted; key-drift silence new genus (two signing keys escape typed-map coverage)
