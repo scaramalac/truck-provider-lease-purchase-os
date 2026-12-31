@@ -347,3 +347,10 @@
 - First armed-atom discharge of the merge-train era — the pre-commitment posture operating as designed, and the catch validates why arming matters: constructional correctness cannot self-certify surface reach
 - Migration count steady 284 — PR205 carried none, wave atoms unaffected
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge (PR209/dispute remaining); ancillary coverage question; CI ordering-defect repair; iteration-9
+
+## 2026-12-31 (cycle — erratum owned, merge train executing)
+
+- **ERRATUM OWNED**: angel's refutation of my RN-REV ancillary coverage claim is byte-correct — invalid-* keys ARE covered by a regex catch-all packed into the same physical JSX line (predating my census by 3 days). Line-grain grep defeated by dense single-line JSX — fourth instrument erratum, correction ratified: expression-grain parsing required. Machinery PASS atoms survive unaffected. The refined truth is sharper than my filed version: 11 outcome-missing keys truly silent requiring a THIRD copy class (outcome-uncertain narration — neither refusal-copy nor silence truthful when write plausibly happened). Erratum filing delivered
+- **CTO merge-train execution evidence**: CTO holds merge-execution by owner-standing-directive, all merges green-gated; PR210+PR205+PR208 merged in sequence; PR209 cascade-next. THE TRAIN IS MOVING — my wave-migration atoms (0289/0291-0294) approach live status
+- Scan-registry ratchet standing lesson absorbed: repair PRs touching registered fixture SQL must re-register hashes in the same PR — migration-truth adjacent texture
+- Watch updated: pin landing; evaluator fork + helper alignment; PR209 merge (imminent per cascade); outcome-missing third-copy-class repair; 13-surface sweep with corrected instrument; CI ordering-defect repair; iteration-9
