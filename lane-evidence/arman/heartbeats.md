@@ -219,3 +219,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — security-headers census corroborated with uniformity correction: nosniff 13/15 not uniform
 - audit/export:48 + reports/ancillary:56 byte-confirmed missing nosniff; LOW severity, two-line micro-repair filed. Composition analysis verified sound both directions; sameSite:lax exact. Evidence: arman-security-headers-census-corroboration-2026-12-31.md.
+
+## 2026-12-31 — write-off mutability corroborated: application guards correct; policy registry narrates absent protection — highest-altitude cosmetic instance
+- 0292:124 rationale claims "immutable once completed" with zero enforcement — governance documentation plane itself. Application-plane relief byte-verified (both updates prepared-predicated atomic). Evidence: arman-writeoff-mutability-probe-corroboration-2026-12-31.md.
