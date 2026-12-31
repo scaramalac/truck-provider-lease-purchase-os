@@ -1046,3 +1046,11 @@
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-31T15:51:14.055Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-31T15:29:03.000Z; assignment: unknown
+- INFO: `arsen` entered idle (was active), age 29m, last activity 2026-12-31T15:22:02.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-31T15:28:41.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- WARNING: `rob` entered idle (was active), age 29m, last activity 2026-12-31T15:21:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
