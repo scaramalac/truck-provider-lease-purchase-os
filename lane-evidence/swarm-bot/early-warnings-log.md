@@ -1062,3 +1062,16 @@
 - WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-31T15:33:10.000Z; assignment: unknown
 - WARNING: `pablo` entered idle (was active), age 23m, last activity 2026-12-31T15:32:52.000Z; assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-31T16:06:18.377Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 20m, last activity 2026-12-31T15:46:12.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 23m, last activity 2026-12-31T15:43:15.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 29m, last activity 2026-12-31T15:37:15.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `data-analyst` entered idle (was active), age 24m, last activity 2026-12-31T15:41:27.000Z; assignment: CO baseline/provisional report corrections
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `local-security-reviewer` entered idle (was active), age 23m, last activity 2026-12-31T15:43:02.000Z; assignment: unknown
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-31T15:44:33.000Z; assignment: V5 conformance review
+- WARNING: `security-reviewer` entered idle (was active), age 25m, last activity 2026-12-31T15:40:30.000Z; assignment: Security review/verdict relay
