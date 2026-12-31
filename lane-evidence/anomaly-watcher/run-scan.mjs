@@ -146,7 +146,7 @@ function git(args, options = {}) {
         cwd: repo,
         encoding: 'utf8',
         maxBuffer: 64 * 1024 * 1024,
-        timeout: options.timeout ?? 60000,
+        timeout: options.timeout ?? 180000,
         stdio: ['ignore', 'pipe', 'pipe']
       });
       if (traceGit) console.error(`[git:done:${Date.now() - started}ms] ${args.join(' ')}`);
@@ -156,8 +156,15 @@ function git(args, options = {}) {
     } catch (error) {
       if (traceGit) console.error(`[git:fail:${Date.now() - started}ms] ${args.join(' ')}`);
       const spawnLevelFlake = !error.killed && error.status == null && /ETIMEDOUT/i.test(String(error.message || ''));
-      if (spawnLevelFlake && attempt < maxAttempts) {
-        console.error(`[git:retry] spawn-level ETIMEDOUT on attempt ${attempt} for: ${args.slice(0, 3).join(' ')} — transient infra flake, retrying`);
+      // timeout-kill of a genuinely running command: on this host, fleet-load saturation pushes
+      // legitimate scan commands (grep over canon, merge-base walks) over the timeout boundary —
+      // scan-6 voided a byte-complete 2h scan on 5 such kills. Retry once at the same timeout:
+      // infra-load texture is transient, degenerate cost is persistent — a genuinely degenerate
+      // command still fails the retry and the fail-loud pin fires byte-identically. Evidence
+      // doctrine is untouched: publication still requires the scan to actually complete.
+      const timeoutKill = Boolean(error.killed) || /ETIMEDOUT|timed out/i.test(String(error.message || ''));
+      if ((spawnLevelFlake || timeoutKill) && attempt < maxAttempts) {
+        console.error(`[git:retry] ${spawnLevelFlake ? 'spawn-level ETIMEDOUT' : 'timeout-kill under host load'} on attempt ${attempt} for: ${args.slice(0, 3).join(' ')} — transient infra texture, retrying`);
         sweepStaleGitLocks();
         continue;
       }
