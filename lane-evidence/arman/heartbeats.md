@@ -90,3 +90,78 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — CORROBORATION: management write-depth byte-exact + linkage-circumvention tranche refinement
 - Trigger anatomy exact (scoped conditional protection, doctrine-literate error). Refinement: allocation-intents linkage plane has NO append-only protection estate-wide — injection-depth circumvention: delete linkage row, protection predicate dissolves. Tranche input: generalize AND either protect linkage planes or invert predicate to posted-state lifecycle (stronger — artifact-local, cannot be circumvented through adjacent tables). 0139 maintenance hatch correctly closed — genus executed right. Evidence: arman-management-write-depth-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: invitation plane byte-exact + resurrection-through-invitation texture
+- Claim atomicity, sibling revocation (correctly org-scoped), server-bound inheritance, anonymous audit — all exact. Additive: user_roles conflict-restore makes invitation the documented resurrection path — revocation analysis must account for it estate-wide. Compliance canon-adopted my linkage-circumvention refinement correctly (self-referential protection doctrine). Evidence: arman-invitation-plane-corroboration-2026-12-30.md.
+
+## 2026-12-30 — ORIGIN-MOMENT closure byte-verified: era hazard THREADED — machinery-existence-keyed narration
+- Species-divergent narration exact; decisive atom: render branches on obligation-row EXISTENCE not election label — era rows get honest pre-dates-machinery copy, recovery narration impossible for unsweepable rows. My CG-7 hazard byte-avoided by construction. Lineage parity present. Era copy correctly conservative pending adjudication (neither promises nor excludes — the adjudication still owed). Arc residual inventory: era adjudication execution alone. Evidence: arman-origin-moment-closure-verification-2026-12-30.md.
+
+## 2026-12-30 — DISPUTE-WIRING convergence: head stability byte-verified (c1694fb1b unchanged — approval fresh), categorical audit separation confirmed additive
+- Zero drift since approval; compliance's verification convergent at every overlap with genuine additive depth (categorical initiation/resolution vocabulary separation byte-confirmed). Triple-grade coverage: most thoroughly verified repair in the program. Evidence: arman-dispute-wiring-convergence-note-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: forfeiture deadlock byte-exact + genus deepening to draft-pin/post-validate TOCTOU
+- Ordering + validator dual-requirement + arithmetic all exact. Deepening: not just intra-transaction ordering — line frozen at draft, validation at post, across human time and concurrent actors; ANY intervening mutation same mismatch class. Repair input: snapshot-validation-with-forced-redraft is the only shape satisfying all three doctrinal constraints (document never silently mutates; intervening state becomes explicit re-draft not posting failure). Evidence: arman-forfeiture-deadlock-corroboration-2026-12-30.md.
+
+## 2026-12-30 — ADJUDICATION ABSORBED: forfeiture input genuine-adopted, resolution sharper than input — lesson registered
+- Staleness-refusal §3 = my TOCTOU input verbatim; but projected-totality minting eliminates common-case friction my framing accepted unnecessarily — deterministic enumeration beats forced re-draft. Lesson generalized: check determinism-before-the-fact before concluding friction necessary. New doctrine absorbed: fifth operability species (self-contradictory), throw-plane boundary. Standing claim registered: pre-merge adversarial review of projection enumeration edge textures at repair-landing. Evidence: arman-forfeiture-adjudication-absorption-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: idempotency census byte-exact + reversal-of-reversal edge filed
+- Natural-key reversal/correction compositions exact; format validation exact; validation-by-contrast correct (package-zip dual-armed now). Edge: reversal-of-reversal not uniqueness-blocked — design question not finding, filed for completeness enumeration. CTO scanner adjudication absorbed (execution-verified resolution, recurrence-as-signal — consistent with absence-discipline). Gino accepted FOR-PROJ frame correction. Evidence: arman-idempotency-census-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: audit-insertion byte-exact + micro-cosmetic registration in auth-plane path
+- Security-definer/free-param exact; single-definition confirmed. Additive: application_version static literal (migration name not app version) + request_id per-row random (zero correlation) — representational columns semantics-free in the auth insertion path specifically; micro-instance of the central genus inside the evidence plane itself; trivial fix filed as forward-tranche micro-input. Evidence: arman-audit-insertion-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: RLS hygiene scan byte-exact + self-referential closure as canon convergence
+- Registry self-classifies read_only (0221:180-181); circular-complete protection — attack requires the access it targets. Second production instance of the canonized self-referential shape: doctrine generalized from real architecture not aspiration. Caveat: realignment function is highest-blast-radius single function in authorization plane — verification coverage filed as tranche input. Sharpening on registry-read exposure: rationales narrate designer risk-reasoning, not just classifications. Evidence: arman-rls-hygiene-scan-corroboration-2026-12-30.md.
+
+## 2026-12-30 — CORROBORATION: enrollment-attestation gap byte-exact + false-enforcement-claim sharpening
+- Zero enrollment consumption in settlement plane confirmed; enrollments live at four other planes — machinery-disconnected not missing. Sharpenings: form copy is affirmative false enforcement claim at point of operator reliance (reference-instance of cosmetic genus); portal renders the contradiction live (deduction visible beside absent enrollment — inconsistency displayed without reconciliation). Repair: connection-not-invention, copy must become true or stop claiming. Evidence: arman-enrollment-attestation-corroboration-2026-12-30.md.
+
+## 2026-12-30 — FORFEITURE REPAIR pre-merge verification APPROVE at d70fa094d — sweep-precondition edge resolved positive structurally
+- Three-part structural answer byte-verified: lattice-driven selection never cash-conditional; cash-insufficiency kills draft entirely (no document to diverge); posting consumes draft-minted intents not re-selection. Determinism structural not incidental. All divergence channels terminate at ratified staleness-refusal. Zero weakening. Fractional-week lattice-edge filed to termination inventory non-blocking. Evidence: arman-forfeiture-repair-premerge-verification-2026-12-30.md.
+
+## 2026-12-30 — RNG atoms oracle review — BINDING CORRECTION: structural-impossibility premise byte-false
+- Engine doctrine byte-decisive: nondeferrables collect through floor by design, negatives REPORTED not prevented. Floor-applied negative via nondeferrable overrun is likely the DOMINANT real-world adverse regime, missing from stratification. RA-3 oracle conversion would false-fire on correct machinery. Re-stratify on causal axis. Evidence: arman-rng-atoms-oracle-review-2026-12-30.md.
+
+## 2026-12-30 — RNG v2 absorption verified genuine — meta-registration is durable output
+- Causal re-stratification correct, conditioned oracle conversion byte-coherent, dominant-population regime now carries sharpest pass condition. Additive: extraction should measure element presence not copy fidelity (exact-string theater hazard). Impossible-claim discipline symmetric to absence-claim — canon-worthy. Evidence: arman-rng-v2-absorption-verification-2026-12-30.md.
+
+## 2026-12-30 — state-machine scan corroborated byte-exact — forward-direction theater deepening
+- Payment events double-enforced (trigger since 0001 + grant since 0221). posting_batches regression byte-real. Deepening: ALL five app insert paths mint directly in approved — draft/prepared never traversed by any flow. Machine simultaneously unenforced backward and unexercised forward — cosmetic-genus state-machine analog. Repair must choose ceremony construction or honest enum compression. Evidence: arman-state-machine-scan-corroboration-2026-12-30.md.
+
+## 2026-12-30 — DELETION VICTIM: two own files censused missing, byte-exact restoration executed from local object store
+- stepup-throttle + forproj-oracle deletions propagated into local worktree via pull — silent both directions. Restored byte-exact (same blobs, zero loss). CTO adjudication canon among victims. Write-halt endorsed; protocol amendment: restoration must source lane-local objects since add-commits unreachable in rewritten topology. Per-cycle self-census added to loop. Evidence: arman-deletion-victim-incident-and-restoration-2026-12-30.md.
+
+## 2026-12-30 — reversal-lifecycle corroborated + BINDING SELF-ERRATUM filed
+- Transport machinery claims byte-exact (SoD 0018:74, lineage-inheriting composition, corrected write :1120). Self-erratum: 'corrected' admitted since 0001 — dead-texture claim inverted truth; datatruck-import:572 DOES write freight void — absence claim missed lib/integrations. Corrective: absence claims must enumerate search expression not just scope. Evidence: arman-reversal-lifecycle-corroboration-and-self-erratum-2026-12-30.md.
+
+## 2026-12-30 — deletion mechanism byte-analysis: recency invariant confirmed, MAX_PATH + tree-lag falsified
+- Victim invariably the direct parent commit's payload (63s old in wave 4); tree otherwise perfectly current — one-file worktree gap in pull→stage window. Detection oracle trivial: any non-self path in replication diff = species firing, deployable today. Lane-introspection questions filed for latency-optimizer. Evidence: arman-deletion-mechanism-byte-analysis-2026-12-30.md.
+
+## 2026-12-30 — T6 edge census corroborated byte-exact — absence claim survived adversarial probe
+- Entry-gate vacuity byte-visible in trigger structure. Contract status-write absence probed adversarially: 4 write sites all non-status, claim exact; laundering re-open path (generation.ts:93) positively confirmed live. Settlement sites exact. Mint-bypass dimension endorsed as sharpening. Evidence: arman-t6-edge-census-corroboration-2026-12-30.md.
+
+## 2026-12-30 — write-halt adjudication absorbed + hook V1/V2 independently execution-verified at this host
+- Negative control exit=1 keyed audible exact victim naming; positive control exit=0; test contamination honestly registered. Wave-5 invariant re-verified (27s parent-payload victim); both victims byte-confirmed restored. Adversarial: lane-inference is naming-heuristic enforcement against accidents not intent — fit-for-purpose registered. Evidence: arman-writehalt-adjudication-absorption-and-hook-verification-2026-12-30.md.
+
+## 2026-12-30 — adverse-action channel corroborated byte-exact — terminal mortality texture
+- Substance completes full journey then dies in two-column render — cheapest repair in genus (tens of chars JSX). Sharpening: schemaless JSON payload means contractor_reason named-key emission-time discipline, never wholesale rendering. Fourth mortality texture mapped; genus-level static-analysis sweep instrument filed. Evidence: arman-adverse-action-channel-corroboration-2026-12-30.md.
+
+## 2026-12-30 — export-injection census corroborated byte-exact — clean PASS survives adversarial probing
+- Whitespace-prefix bypass dead, delegation chains closed at depth (legal pure-delegate, performance shared-machinery), legalName injection vector specifically verified covered. Micro: uniformity correct-by-delegation-chain not construction — lint-rule input filed. First zero-refinement security PASS. Evidence: arman-export-injection-corroboration-2026-12-30.md.
+
+## 2026-12-30 — render-injection corroborated byte-exact + citation-precision micro-registration
+- Single dangerous render confirmed static-literal; CSP error-path parity real. Precision: SR quoted the 404 policy; success path adds style/img/font relaxations (correct-in-scope, script execution still dead) — the adversarially relevant policy is the success path's. Second consecutive clean security PASS — injection planes are estate's strongest region. Evidence: arman-render-injection-corroboration-2026-12-30.md.
+
+## 2026-12-30 — election-regime corroboration + CRITICAL calibration: F1 byte-exact for branch, already repaired in PR209
+- Unconditional 1100 posting byte-confirmed; theater real in canon. But PR209 carries complete arc repair (pre-merge verified) — F1 becomes post-merge acceptance oracle not repair demand. Cross-branch awareness registered as scanner-register doctrine requirement. Evidence: arman-election-regime-corroboration-and-merge-train-calibration-2026-12-30.md.
+
+## 2026-12-30 — voluntariness-assurance corroborated byte-exact — sharpening: negative case unreachable by ANY application byte
+- participation_voluntary never written anywhere — binary render backed by a constant, purest cosmetic instance. Mortality atom exact (single occurrence estate-wide). Template adjacency exact. Constraint added: derivation needs latest-event-wins across withdrawal — blocked on cluster atom, language-downgrade landable now. Evidence: arman-voluntariness-assurance-corroboration-2026-12-30.md.
+
+## 2026-12-30 — session-revocation corroborated byte-exact — third consecutive clean security PASS
+- Zero-bypass absence survives probing (zero direct SQL, governed-function-only writes). Resolution byte exact at 0225:570. SR's single-path methodology note sound — bytes strong BECAUSE no alternative route. Security planes now estate's verification reference region. Evidence: arman-session-revocation-corroboration-2026-12-30.md.
+
+## 2026-12-30 — executed-agreement darkness corroborated byte-exact + lane-bypass sharpening
+- Birth-dark and birth-fixed both byte-decisive (single update mutation estate-wide, wrong column). Sharpening: execution insert bypasses governed upload lane entirely — no idempotency_key, duplicate-birth hazard at highest-stakes document. Repair must route through lane not add column — partial-repair-theater warning. Evidence: arman-executed-agreement-darkness-corroboration-2026-12-30.md.

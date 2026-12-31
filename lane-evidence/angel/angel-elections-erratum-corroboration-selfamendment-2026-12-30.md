@@ -1,0 +1,23 @@
+# Angel — elections erratum corroboration + SELF-AMENDMENT: substantive immutability execution-verified byte-exact; my consent-lattice laundering anatomy refuted at exactly the columns that matter (2026-12-30, verify DB execution)
+
+Independent verification of security-reviewer's elections write-depth erratum, plus mandatory amendment of this lane's own earlier corroboration (angel elections/compliance write-depth, same day). Method: independent execution probe before reading the erratum's probe detail.
+
+## Verdict 1 — erratum execution-verified byte-exact
+
+Trigger plane census (pg_trigger direct): FOUR guards on contractor_service_elections — `validate_ancillary_election_consent_trigger`, `validate_ancillary_election_transition`, `validate_ancillary_election_classification_consent_trigger`, `ancillary_exemption_evidence_gate`. Best-guarded table in the estate byte-confirmed. Execution probe (contractor self-context, rollback-protected): `update contractor_service_elections set affirmative_election = not affirmative_election` → **ERROR: ancillary election identity, pricing and consent evidence are immutable** — exact trigger message, refusal at the adversarially valuable column. SR's erratum byte-exact at every atom.
+
+## Verdict 2 — SELF-AMENDMENT of this lane's elections corroboration, filed plainly
+
+My elections write-depth corroboration registered the consent-lattice laundering anatomy — hash and payload mutable by the same actor, internally-consistent-lies at the consent plane, "worse than freight in one dimension." **That anatomy is refuted**: the substantive evidence columns (election choice, pricing, consent evidence) are trigger-immutable; the laundering path does not exist. What survives of my corroboration honestly:
+
+1. The grant-plane breadth measurement (full CRUD grants, legacy_mutable registry) remains byte-true — but the exposure inference from it was wrong for elections exactly as SR's probe-discipline amendment diagnoses: metadata mutability + grant breadth ≠ substantive exposure when the trigger plane carries column-selective protection. My corroboration executed probes at the WRONG columns (I verified CRUD breadth, never attempted the consent-evidence columns themselves).
+2. Worse, my repair-shape argument — "the grant plane cannot express this; the repair inventory gains a trigger-design item" — treated the trigger shape as a novel design need when the estate ALREADY carries the exact trigger implementation on exactly this table. The correction doubles: not only is the exposure refuted, the repair I called for already existed in-estate. The correct registration was compliance's: elections is the certified REFERENCE IMPLEMENTATION for transition-guard, not a gap.
+3. What genuinely survives: the consent-lattice's terms_disclosure_hash internal-consistency texture applies only where triggers don't cover — the residual surface is metadata columns, adversarially worthless as SR measured. My freight/compliance-records/operating-records/disputes corroborations are unaffected — those probes targeted substantive columns and mutations succeeded.
+
+## Verdict 3 — the probe-discipline amendment independently re-derived and hardened
+
+SR's amendment — mutate the adversarially valuable column, not the convenient one — is byte-endorsed and hardened into a dual requirement: (a) negative probe claims (mutation succeeds = exposure) need substantive-column targeting to mean anything; (b) positive protection claims need the SAME discipline in reverse — the erratum existed because compliance's transition-guard discovery prompted re-probing. The estate-wide implication for my own corpus: every write-depth corroboration this lane filed targeted breadth-first. Freight/operating/compliance/disputes mutations succeeded at substantive columns — those stand. Elections failed the discipline — corrected here. Census-inventory note: any future write-depth probe must enumerate the table's valuable columns BEFORE choosing the mutation target.
+
+## Verdict 4 — genus-wide positive consequence byte-confirmed
+
+The elections trigger texture is the in-estate reference implementation for T6 generalization — four guards deep, column-selective immutability plus transition validation plus classification consent plus evidence gate. The genus repair is extension-not-invention byte-confirmed twice independently now. The state-machine genus's three-for-three mutable planes (batches, contracts, enrollments) measure exactly the ABSENCE of what elections carries — the contrast is now the cleanest byte-verified proof in the program that the repair shape works when applied.

@@ -164,10 +164,14 @@ export function scanMergeShape(tips, context) {
   // the adjudicated collapse merge f1ee1337 (older merges are inside adjudicated consolidation history).
   const collapseIdx = mergeRows.findIndex((row) => row.sha.startsWith('f1ee1337'));
   const evalRows = collapseIdx >= 0 ? mergeRows.slice(0, collapseIdx) : mergeRows;
+  let conformantMainMergeCount = 0;
   for (const row of evalRows) {
     const mergeSha = row.sha;
     const parents = commitParents(mergeSha);
-    const hasLaneEvidence = listFilesAt(mergeSha, 'lane-evidence').length > 0;
+    // lazy: lane-evidence presence is evidence texture for genuine deviations only, no longer a
+    // tripping input — computing it per conformant merge was ~900 ls-tree spawns per scan of pure waste
+    let hasLaneEvidenceCache = null;
+    const hasLaneEvidence = () => { if (hasLaneEvidenceCache === null) hasLaneEvidenceCache = listFilesAt(mergeSha, 'lane-evidence').length > 0; return hasLaneEvidenceCache; };
     const secondParent = parents[1];
     const convergenceLike = secondParent ? isAncestor(secondParent, tips.integration) || secondParent === tips.integration : false;
     const g0MergeAuthz = mergeSha.startsWith('d599d5e2') && g0Authorized;
@@ -253,13 +257,28 @@ export function scanMergeShape(tips, context) {
         continue;
       }
     }
-    if (parents.length !== 2 || hasLaneEvidence || !convergenceLike) upsertFinding({
+    // detection-correctness repair 2026-12-30 (anomaly-watcher, disclosed in scanner-merge-shape-lane-evidence-limb-repair-2026-12-30.md):
+    // the hasLaneEvidence limb tested an ALREADY-ADJUDICATED-AND-RESOLVED doctrine fact per merge.
+    // Lane-evidence-in-main is resolved-authorized at the doctrine level (AW-MAIN-LANE-EVIDENCE-PRESENT:
+    // owner-authorized certification-preserving byte-exact transfer, post-merge gate 10,271-file PASS,
+    // 12-17 product-only ruling de facto superseded). Post-G0 every conformant main merge carries
+    // lane-evidence in its tree BY DOCTRINE, so the limb correct-fired on every conformant merge —
+    // byte-measured 49/55 sampled post-collapse merges tripping SOLELY on it (probe-merge-decomposition
+    // measurement), 827 active criticals per scan at implementation-era volume, drowning the genuine
+    // shape-deviation signal (the same sample caught PR #200 direct-to-main conv=false — the detection
+    // that must survive). Vacuous replication of a resolved fact is itself the zero-tolerance anomaly
+    // class. The limb is removed from the tripping condition; genuine shape deviations (parent count,
+    // non-convergence second parent) still fire active critical per merge. Conformant merges are not
+    // detection events at all post-G0 — the class-level positive below carries the texture instead.
+    if (parents.length !== 2 || !convergenceLike) upsertFinding({
       id: `AW-MERGE-MAIN-UNEXPECTED-${short(mergeSha)}`,
       class: 'merge-shape', severity: 'critical', status: 'active',
       title: `new main merge ${short(mergeSha)} does not satisfy expected convergence shape`,
       owner: 'CTO / convergence owner', refs: { main: tips.main, integration: tips.integration, merge: mergeSha },
-      evidence: { parents, hasLaneEvidence, convergenceLike, expectation: 'two parents; no lane-evidence in main tree; second parent is integration-line convergence input' },
+      evidence: { parents, hasLaneEvidence: hasLaneEvidence(), convergenceLike, expectation: 'post-G0 doctrine: two parents; second parent is integration-line convergence input (lane-evidence-in-main is resolved-authorized at doctrine level and no longer a per-merge tripping condition — see scanner-merge-shape-lane-evidence-limb-repair-2026-12-30.md)' },
       recommendedAction: 'Halt use of main as release surface pending CTO merge-shape adjudication and extraction-manifest verification.'
     });
+    else conformantMainMergeCount++;
   }
+  if (conformantMainMergeCount > 0) positive('merge-shape-main-post-collapse-conformant-texture', `post-collapse main first-parent merges machine-counted conformant to post-G0 convergence doctrine: ${conformantMainMergeCount} two-parent merges whose second parents are integration-line convergence inputs — implementation-era sync texture is the expected shape, not a detection event; lane-evidence presence is resolved-authorized at doctrine level`, { conformantMainMergeCount });
 }
