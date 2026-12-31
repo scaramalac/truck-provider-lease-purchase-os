@@ -868,3 +868,13 @@
 - WARNING: `security-reviewer` entered idle (was active), age 21m, last activity 2026-12-31T11:25:18.000Z; assignment: Security review/verdict relay
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-31T11:24:20.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-31T11:52:42.782Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `dana` returned to active (was idle); assignment: unknown
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-31T11:30:50.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-31T11:31:17.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-31T11:31:27.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `security-reviewer` returned to active (was idle); assignment: Security review/verdict relay
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
