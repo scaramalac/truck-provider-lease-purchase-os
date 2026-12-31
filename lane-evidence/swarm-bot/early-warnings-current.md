@@ -1,26 +1,25 @@
-# SWARM BOT early warnings — current (2026-12-31T08:26:09.602Z)
+# SWARM BOT early warnings — current (2026-12-31T08:56:37.646Z)
 
-Fleet alerts: **0**; lane alerts: **14**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **12**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 33m | mildly-darkness | CI-truth corroboration | 2026-12-31T07:52:20.000Z |
-| warning | arman | idle | 36m | lovely-fruitadens | — | 2026-12-31T07:49:18.000Z |
-| warning | code-reaper | idle | 20m | adjoining-fanatic | — | 2026-12-31T08:05:29.000Z |
-| warning | cto | idle | 1h 30m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T06:55:38.000Z |
-| warning | data-analyst | idle | 1h 15m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-31T07:10:33.000Z |
-| warning | local-security-reviewer | idle | 30m | necessary-chord | — | 2026-12-31T07:55:43.000Z |
+| info | arsen | idle | 26m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-31T08:30:34.000Z |
+| warning | ci-doctor | idle | 46m | tough-cloche | Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine | 2026-12-31T08:10:37.000Z |
+| warning | code-reaper | idle | 21m | adjoining-fanatic | — | 2026-12-31T08:35:15.000Z |
+| warning | metric | idle | 26m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-31T08:30:34.000Z |
 | critical | noe | dead | 13d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 14d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 7d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 1h 16m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-31T07:09:48.000Z |
-| info | qa-engineer | idle | 35m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-31T07:50:57.000Z |
-| warning | rob | idle | 54m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-31T07:31:57.000Z |
-| warning | security-reviewer | idle | 32m | cloud/evidence-only | Security review/verdict relay | 2026-12-31T07:53:14.000Z |
-| warning | software-factory | idle | 51m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-31T07:34:35.000Z |
+| warning | pr-shepherd | idle | 22m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-31T08:33:49.000Z |
+| info | product-engineer | idle | 1h 46m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-31T07:09:48.000Z |
+| warning | security-reviewer | idle | 1h 1m | cloud/evidence-only | Security review/verdict relay | 2026-12-31T07:55:28.000Z |
+| warning | space | idle | 20m | vanilla-router | — | 2026-12-31T08:36:09.000Z |
+| warning | viktor | idle | 26m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-31T08:30:34.000Z |
 
 ## Freeze-window warnings
-- **critical** db17383 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #209 from scaramalac/devin/negative-election-effect-chain
+- **critical** 65bf826 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #211 from scaramalac/devin/pe-level-payment-disclosure-line
+- **critical** 08426b4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
 - **critical** 79327fb landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
 - **critical** fe9478c landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
 - **critical** 015c853 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
@@ -29,4 +28,3 @@ Fleet alerts: **0**; lane alerts: **14**; freeze alerts: **10**.
 - **critical** e97be23 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **warning** e980b77 touched validation-surface-touch during active freeze without detected ratification: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 0b08235 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
-- **critical** d03c206 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
