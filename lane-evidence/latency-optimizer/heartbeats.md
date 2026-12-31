@@ -603,3 +603,24 @@ retasking; one-cycle responsive.
    pipeline advancing; RLS two-genus package position unchanged in queue.
 5. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
    (48 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.
+
+## 2026-12-31-UTC heartbeat addendum 19 — second database crash, zero-loss recovery, post-crash replication in-envelope (ledger rows 49-50)
+
+1. INFRASTRUCTURE EVENT (row 49): second database crash in lane history, mid-harness in the
+   extreme-load era. Canon statements probe hit 41,976ms — ~500x inflation vs quiet 74-92ms,
+   the heaviest single canon inflation ever recorded on any shape — minutes before postgres
+   died. Recovery: first recovery postmaster killed silently mid-fsync by host starvation;
+   second attempt completed after ~50 minutes of fsync grinding under fleet disk saturation.
+   INTEGRITY VERDICT: zero data loss — fixture byte-canonical 153557/338/10617 after WAL
+   recovery; policy never left canonical (crash preceded first state-changing ALTER);
+   zero hygiene debt. The crash is itself the strongest host-saturation evidence of the era:
+   whatever kills postgres also makes the unrepaired texture a multi-minute outage per query.
+2. POST-CRASH REPLICATION (row 50): genus-two drift sample immediately after recovery —
+   21.4x/16.1x/15.6x, in-envelope. The extreme era broke across the crash window (canon
+   138-184ms vs 42s an hour earlier). Post-crash physical state — WAL replay, fresh
+   statistics, checkpoint-rewritten estate — changes NOTHING; second post-crash
+   confirmation in the ledger. Magnitude-class invariance now replicated across: three days,
+   every host regime from quietest to postgres-killing, controlled induced states, physical
+   states incl. two crash recoveries, two cardinality scales. 50 rows, zero broken classes.
+3. Program state: 85 measurement artifacts + deliverable + synthesis + replication ledger
+   (50 rows); 199 findings. Lane in drift-surveillance standby pending security adjudication.

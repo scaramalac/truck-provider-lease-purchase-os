@@ -50,11 +50,23 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
     const iftaEvents = await db.query(`select event_type,event_subtype,period_year,period_quarter,due_date::text,status,government_pass_through_cents,administration_revenue_cents,refund_cents from ifta_compliance_events where contractor_id=$1 and organization_id=$2 order by due_date nulls last,created_at desc limit 50`, [contractorId, context.organizationId]);
     const serviceCatalog = await db.query(`select s.id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,s.active,s.required_legal_approval,s.legal_approval_status,p.price_version_id,p.version,p.contractor_price_cents,p.billing_frequency,p.cancellation_proration_method,p.terms_summary,p.effective_from::text,p.effective_to::text,p.version_hash from ancillary_service_catalog s left join contractor_ancillary_price_options p on p.organization_id=s.organization_id and p.service_catalog_id=s.id and p.effective_from<=current_date and (p.effective_to is null or p.effective_to>current_date) where s.organization_id=$1 and s.active=true and (s.required_legal_approval=false or s.legal_approval_status='approved') order by s.category,s.name`, [context.organizationId]);
     const serviceElections = await db.query(`select e.id,e.service_catalog_id,e.status,e.elected_at::text,e.effective_start::text,e.cancellation_refund_cents,c.name service_name,c.category,c.contractor_display_price_cents,c.contractor_display_billing_frequency,c.contractor_cancellation_summary from contractor_service_elections e join ancillary_service_catalog c on c.id=e.service_catalog_id and c.organization_id=e.organization_id where e.contractor_id=$1 and e.organization_id=$2 order by e.created_at desc limit 100`, [contractorId, context.organizationId]);
+    const negativeBalances = await db.query(
+      `select b.id,b.negative_handling,b.original_amount_cents::text,b.created_at::text,ss.period_end::text origin_period_end,ss.status origin_status,
+              settlement_negative_balance_outstanding(b.organization_id,b.id)::text outstanding_cents,
+              w.id write_off_id,w.status write_off_status,w.write_off_basis,w.amount_cents::text write_off_amount_cents,w.created_at::text write_off_at,
+              coalesce((select sum(-sl.amount_cents) from settlement_lines sl join settlement_statements rs on rs.id=sl.settlement_statement_id and rs.organization_id=sl.organization_id where sl.organization_id=b.organization_id and sl.negative_balance_id=b.id and sl.line_type='negative_balance_recovery' and rs.status='posted'),0)::text recovered_cents
+         from settlement_negative_balances b
+         join settlement_statements ss on ss.organization_id=b.organization_id and ss.id=b.origin_settlement_statement_id
+         left join settlement_negative_balance_write_offs w on w.organization_id=b.organization_id and w.negative_balance_id=b.id and w.status in ('prepared','completed')
+        where b.organization_id=$1 and b.contractor_id=$2
+        order by b.created_at desc limit 50`,
+      [context.organizationId, contractorId]
+    );
     const disputeRef = typeof params.dispute === 'string' && isUuidString(params.dispute) ? params.dispute : null;
     const electionRef = typeof params.ancillary === 'string' && isUuidString(params.ancillary) ? params.ancillary : null;
     const disputeVerified = disputeRef ? (await db.query(`select id from contractor_disputes where id=$1 and organization_id=$2 and contractor_id=$3 limit 1`, [disputeRef, context.organizationId, contractorId])).rows.length > 0 : false;
     const electionVerified = electionRef ? (await db.query(`select id from contractor_service_elections where id=$1 and organization_id=$2 and contractor_id=$3 limit 1`, [electionRef, context.organizationId, contractorId])).rows.length > 0 : false;
-    return { contractor: contractor.rows[0], assignments: assignments.rows, contracts: contracts.rows, settlements: settlements.rows, weeklyFinancials: weeklyFinancials.rows, escrowAccounts: escrowAccounts.rows, escrowBalances: escrowBalances.rows, purchaseSchedules: purchaseSchedules.rows, purchasePaymentTotals: purchasePaymentTotals.rows, purchaseInstallmentAdjustments: purchaseInstallmentAdjustments.rows, compliance: compliance.rows, documents: documents.rows, disputes: disputes.rows, notices: notices.rows, ifta: ifta.rows, insurance: insurance.rows, iftaEvents: iftaEvents.rows, serviceCatalog: serviceCatalog.rows, serviceElections: serviceElections.rows, disputeVerified, electionVerified };
+    return { contractor: contractor.rows[0], negativeBalances: negativeBalances.rows, assignments: assignments.rows, contracts: contracts.rows, settlements: settlements.rows, weeklyFinancials: weeklyFinancials.rows, escrowAccounts: escrowAccounts.rows, escrowBalances: escrowBalances.rows, purchaseSchedules: purchaseSchedules.rows, purchasePaymentTotals: purchasePaymentTotals.rows, purchaseInstallmentAdjustments: purchaseInstallmentAdjustments.rows, compliance: compliance.rows, documents: documents.rows, disputes: disputes.rows, notices: notices.rows, ifta: ifta.rows, insurance: insurance.rows, iftaEvents: iftaEvents.rows, serviceCatalog: serviceCatalog.rows, serviceElections: serviceElections.rows, disputeVerified, electionVerified };
   }) : null;
 
   const ancillaryPortalData = contractorId && context.organizationId ? await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId }, async (db) => {
@@ -203,9 +215,20 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
           </Card></div>
         </div>
 
+        <Card title="Negative settlement balance posture">
+          <p className="mb-3 text-xs text-muted">When a weekly settlement nets negative, the balance is handled by the method recorded on that settlement — carrier receivable or recovery through future settlements. Balances below derive from the posted financial record exactly. Recovery applies only through future positive settlements above your protected floor, is always shown as its own line on the settlement where it applies, and carries no interest, penalty, or administrative fee. If management closes a balance through documented write-off, that decision and its basis are visible here — closure is never silent.</p>
+          {contractorData.negativeBalances.length ? <DataTable headers={['Origin week ending', 'Handling method', 'Original balance', 'Recovered to date', 'Outstanding', 'Chain state']} rows={contractorData.negativeBalances.map((row) => {
+            const outstanding = Number(row.outstanding_cents);
+
+            const chainState = row.write_off_status === 'completed' ? `closed by documented write-off — basis: ${row.write_off_basis}` : row.origin_status !== 'posted' ? 'cancelled — the originating settlement was reversed; no recovery occurred and no balance is owed' : row.write_off_status === 'prepared' ? 'write-off closure prepared by management — awaiting completion by a second authorized principal; the balance remains outstanding until completion' : outstanding <= 0 ? 'fully recovered — closed' : 'open — recovering through future settlements above the protected floor';
+            return [row.origin_period_end, row.negative_handling === 'deduct_future_settlement' ? 'recovery through future settlements' : 'carrier receivable', formatCents(row.original_amount_cents), formatCents(row.recovered_cents), formatCents(outstanding), chainState];
+          })} /> : <p className="text-sm text-muted">No negative settlement balance exists. No obligation is fabricated.</p>}
+        </Card>
+
         <div id="ownership"><Card title="Truck payment history, remaining purchase obligations, and ownership progress">
           {purchaseRows.length ? <DataTable headers={['Equipment', 'Purchase price', 'Paid', 'Principal paid', 'Remaining principal', 'Remaining obligation', 'Projected payoff', 'Title transfer']} rows={purchaseRows.map(({ schedule, summary }) => [schedule.unit_number, formatCents(schedule.agreed_equipment_value_cents), formatCents(summary.paidAmount), formatCents(summary.principalPaid), formatCents(summary.remainingPrincipal), formatCents(summary.remainingContractualObligation), summary.projectedOwnershipDate?.slice(0, 10) ?? '—', schedule.title_transfer_status])} /> : <p className="text-sm text-muted">No purchase schedule is available yet. Ownership progress is not implied.</p>}
           <p className="mt-3 text-xs text-muted">Payment progress is contractual progress only and is not represented as vested ownership equity unless the approved transaction structure expressly provides it.</p>
+          <p className="mt-2 text-xs text-muted">Financing charges are distributed across the payment schedule with remainder cents applied to the earliest installments, consistent with conventional financing where earlier payments carry more financing cost.</p>
         </Card></div>
 
         <div className="grid gap-4 xl:grid-cols-2">

@@ -789,10 +789,10 @@
     "note": "mergeability texture: #206 (quiet base) holds mergeable=True stable while all integration-based PRs flap null — base-velocity hypothesis confirmed by the registers own panel; no conflicts anywhere when computed"
   },
   "measurement": {
-    "measured_at": "2026-12-31T04:34:31Z",
-    "measured_by": "pr-shepherd watch cycle 465",
-    "git_ahead_count": 2361,
-    "git_behind_count": 73,
+    "measured_at": "2026-12-31T08:27:05Z",
+    "measured_by": "pr-shepherd watch cycle 470",
+    "git_ahead_count": 2538,
+    "git_behind_count": 77,
     "migration_sets_identical": false,
     "migration_divergence": {
       "shape": "additive-single-file",
@@ -804,7 +804,7 @@
       "modified_or_deleted_in_main": [],
       "shared_blobs_differing": 0,
       "shared_blobs_identical": 283,
-      "significance": "divergence 2330->2361; behind static 73; product divergence steady 0288"
+      "significance": "divergence 2538/77 at cycle 470; product divergence steady 0288"
     },
     "reconciliation_status": {
       "merges_observed": 3,
@@ -812,77 +812,51 @@
       "fourth_merge_significance": "critically overdue"
     },
     "open_pr_register": {
-      "count": 5,
+      "count": 4,
+      "measuredAt": "2026-12-31T08:30Z",
       "prs": {
         "204": {
           "title": "test(ancillary): dual-layer verification atoms for the 0284 not_applicable evidence gate",
           "created": "2026-12-30T00:45Z",
           "updated": "2026-12-30T13:52Z",
-          "age_minutes": 1669,
-          "quiet_minutes": 882,
-          "age_state": "active",
-          "mergeable": null,
-          "mergeable_state": "unknown",
+          "quiet": "18h38m",
+          "mergeable": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "quiet 14h42m — longest-untouched survivor; the merger wave passing it by"
+          "note": "quiet 18h38m — now longest-quiet integration-based entry; its subject matter (0284 evidence gate) partially overtaken by events?"
         },
         "206": {
           "title": "fix(floor-deferral-disputes): wire protected-party initiation across three suppression layers",
           "created": "2026-12-30T03:02Z",
           "updated": "2026-12-30T03:02Z",
-          "age_minutes": 1532,
-          "quiet_minutes": 1532,
-          "age_state": "in-normal-range",
-          "mergeable": true,
-          "mergeable_state": "unstable",
-          "base": "devin/refusal-narration-legibility",
-          "stacked_on": "205-MERGED",
+          "quiet": "29h28m",
+          "mergeable": "MERGEABLE",
+          "base": "devin/refusal-narration-legibility (MERGED)",
           "reviews": 0,
-          "note": "quiet 25h32m never-updated; STILL on merged base — the only stack member not collapsing; mergeable=True/unstable means battery ran green-ish on old base; platform decision pending"
+          "note": "29h28m never-updated on merged base — approaching 30h; highest-priority aging entry, retarget decision overdue"
         },
         "207": {
-          "title": "fix(settlement-privileges): classify contractor read_only on settlement money plane — SR-DP-1 tranche",
+          "title": "fix(settlement-privileges): contractor read_only classification",
           "created": "2026-12-30T04:05Z",
           "updated": "2026-12-30T04:05Z",
-          "age_minutes": 1469,
-          "quiet_minutes": 1469,
-          "age_state": "in-normal-range",
-          "mergeable": null,
-          "mergeable_state": "unknown",
+          "quiet": "28h24m",
+          "mergeable": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "quiet 24h29m — 24h CROSSED never-updated, second full-day-quiet entry"
-        },
-        "209": {
-          "title": "feat(settlements): negative-handling election effect chains — species-divergent",
-          "created": "2026-12-30T08:15Z",
-          "updated": "2026-12-31T04:06Z",
-          "age_minutes": 1219,
-          "quiet_minutes": 28,
-          "age_state": "active",
-          "mergeable": null,
-          "mergeable_state": "unknown",
-          "base": "integration",
-          "stacked_on": "208-MERGED",
-          "reviews": 0,
-          "note": "RETARGETED to integration automatically at 04:06Z when 208 merged — retarget cascade executing second time; now the sole surviving stacked-chain member, integration-based"
+          "note": "28h24m never-updated"
         },
         "211": {
-          "title": "feat(portal): level-payment remainder-direction disclosure line (adjudication 636b4b496)",
-          "created": "2026-12-30T19:51Z",
-          "updated": "2026-12-30T19:51Z",
-          "age_minutes": 523,
-          "quiet_minutes": 523,
-          "age_state": "active",
-          "mergeable": null,
-          "mergeable_state": "unknown",
+          "title": "feat(portal): level-payment remainder-direction disclosure line",
+          "created": "2026-12-30T19:15Z",
+          "updated": "2026-12-31T08:18Z",
+          "quiet": "12min",
+          "mergeable": "unknown",
           "base": "integration",
           "reviews": 0,
-          "note": "quiet 8h43m since creation"
+          "note": "ITERATED 08:18Z immediately post-#209-merge — wave activity propagating down the register; compliance atoms pre-positioned for exactly this"
         }
       },
-      "notes": "base-velocity texture 52nd consistent observation. STACK COLLAPSE PROCEEDING: PR208 merged 04:06Z (third merge of era) exactly as predicted; #209 auto-retargeted second time. remaining: 204/207 independent integration-based quiet entries + 206 orphaned-on-merged-base + 209 next in collapse sequence + 211 youngest. the merge wave is selective: iteration-active entries merging, quiet-never-updated entries not. honest registration: quiet entries are NOT being merged — the wave discriminates."
+      "note": "★ PR209 MERGED 08:17:06Z validate=SUCCESS — DECISIVE EXPERIMENT DISCHARGED: viktor c661 root-cause CONFIRMED BY CONSTRUCTION, 0288 arc fully closed; canon migration plane moved 0288->0294; register down to 4; wave now selecting #211"
     },
     "merged_pr_log": {
       "210": {
@@ -954,5 +928,6 @@
       "transport-primary election-theater execution corroboration — deduct_future posts byte-identical journal"
     ],
     "instrumentation_notes": "authenticated verification stable; base-velocity texture 52nd consistent observation"
-  }
+  },
+  "legacyFieldNote": "top-level generatedAt/lastCycle/cycles/convergence frozen at cycle 410 since the measurement-schema migration; live data in measurement section + heartbeats — schema drift registered cycle 466, repair queued not blocking"
 }

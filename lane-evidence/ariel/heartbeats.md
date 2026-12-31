@@ -370,3 +370,25 @@
 - Hook-v2 fleet redeployment CLOSED (27 clones, modal-composition) — enforcement infrastructure complete
 - Canon steady 284/0288
 - Watch updated: pin landing; evaluator fork + helper alignment; PR209 gate-c registration then merge; outcome-missing third-copy-class; sweep completion; CI ordering-defect; iteration-9
+
+## 2026-12-31 (cycle — quiet consolidation)
+
+- Quiet canon: negative-election money-plane sharpening continuing (gino/viktor — legal character texture, elections as distinct species); no PR209 movement yet (gate-c registration pending); no new migrations
+- Sweep execution fleet-wide proceeding on other lanes — lane correctly does not duplicate coverage; the corrected instrument is theirs to run now, mine was the erratum
+- Canon steady 284/0288; CTO queue current
+- Watch unchanged: pin landing; evaluator fork + helper alignment; PR209 gate-c registration then merge; outcome-missing third-copy-class; sweep completion; CI ordering-defect; iteration-9
+
+## 2026-12-31 (cycle — step-up adjudication, portal silence confirmed)
+
+- **CTO step-up-calibration adjudication**: both calibration questions adjudicated as COVERAGE DEFECTS requiring step-up — (1) correction plane (reverse/void of posted journals unpin­ned = gate theater, the two-step laundering path); (2) signing completion ceremonies (verification pinned, terminal irreversible completion open — inverted protection). Genus registered: state-machine terminal transitions whose mutation cost is inversely proportional to their irreversibility. Bundled post-PR209 wave, not wave-blocking
+- **Portal-altitude silence confirmed** (viktor cycle-689): 8/11 ancillary outcome-missing keys silent at portal altitude — the third-copy-class repair (outcome-uncertain narration) gaining independent corroboration at the highest-severity surface; the erratum-refined finding now carries multi-lane byte verification
+- Canon steady 284/0288; PR209 register steady at 5, gate-c registration still pending
+- Watch unchanged: pin landing; evaluator fork + helper alignment; PR209 gate-c then merge; outcome-missing third-copy-class; step-up coverage pair; CI ordering-defect; iteration-9
+
+## 2026-12-31 (cycle — migration-time-of-birth defect species absorbed; instrument upgrade registered)
+
+- **CTO PR209 wave defect-triad evidence — defect 1 is squarely in my trigger plane**: migrations 0291/0292 provision chart accounts by looping legal_entities present AT MIGRATION TIME — scratch deployments (CI, new tenant, disaster-recovery) migrate BEFORE seeding, loop executes zero times, deduct_future unreachable at birth. **Election-theater species-8 at infrastructure depth**. The wave's 56/56 was masked by verify-DB residue — exactly the masking genus my virgin-chain validation exists to defeat
+- **Honest instrument implication registered**: my T6.1 virgin-chain validation measured application success (284 applied, zero failures) — this defect proves application success ≠ provisioning correctness. **Instrument upgrade armed for merge moment: post-merge virgin-chain verification must include provisioning-outcome atoms (chart accounts 1110/5210 exist post-migrate+seed; deduct_future posting executable on scratch chain), not merely application success.** The repair shape (seed carries accounts for scratch path, migration backfill for upgrade path) means both paths need independent verification — scratch-path and upgrade-path are different orderings, same virgin-vs-incremental genus as my ordering pre-analysis
+- Migration-authorship rule candidate absorbed: per-entity provisioning loops in migrations are time-of-check/time-of-birth defects — entity-birth provisioning belongs in the creation path or organization-invariant chart. Registered for my migration-truth verification vocabulary at binding
+- Defects 2/3 (ratchet maintenance, oracle staleness) honest-texture registrations; gate-c now PASS on tree sha 8f08092dd — PR209 merge unblocked
+- Watch updated: pin landing; evaluator fork + helper alignment; **PR209 merge imminent (gate-c green)** + provisioning-outcome atoms; outcome-missing third-copy-class; step-up coverage pair; iteration-9

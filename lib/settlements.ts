@@ -1,6 +1,6 @@
 export const SETTLEMENT_DEDUCTION_TYPES = [
   'tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge',
-  'ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','protected_floor_recoupment'
+  'ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','protected_floor_recoupment','negative_balance_recovery'
 ] as const;
 
 export type SettlementDeductionType = typeof SETTLEMENT_DEDUCTION_TYPES[number];
@@ -43,6 +43,7 @@ export type SettlementComponentInput = {
   adjustmentDebitCents: number;
   ancillaryServiceCharges?: Array<{ chargeEventId: string; description: string; amountCents: number; contractualBasis: string; sourceReference: string }>;
   priorFloorDeferrals?: Array<{ deferralId: string; amountOutstandingCents: number }>;
+  priorNegativeBalances?: Array<{ balanceId: string; amountOutstandingCents: number; negativeHandling: 'carrier_receivable' | 'deduct_future_settlement' }>;
 };
 
 export type SettlementLineInput = {
@@ -54,6 +55,7 @@ export type SettlementLineInput = {
   sourceReference?: string | undefined;
   chargeEventId?: string | undefined;
   floorDeferralId?: string | undefined;
+  negativeBalanceId?: string | undefined;
   waterfallTier?: string | undefined;
 };
 
@@ -176,6 +178,15 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
   }
   if (new Set(priorDeferrals.map((deferral) => deferral.deferralId)).size !== priorDeferrals.length) {
     throw new Error('prior protected-floor deferrals must not contain duplicate identities');
+  }
+  const priorNegativeBalances = input.priorNegativeBalances ?? [];
+  for (const balance of priorNegativeBalances) {
+    if (!balance.balanceId.trim()) throw new Error('prior negative balances require machine-readable balance identity');
+    if (!Number.isSafeInteger(balance.amountOutstandingCents) || balance.amountOutstandingCents <= 0) throw new Error('prior negative balance outstanding amounts must be positive integer cents');
+    if (!['carrier_receivable', 'deduct_future_settlement'].includes(balance.negativeHandling)) throw new Error('prior negative balances require the origin negative-handling species');
+  }
+  if (new Set(priorNegativeBalances.map((balance) => balance.balanceId)).size !== priorNegativeBalances.length) {
+    throw new Error('prior negative balances must not contain duplicate identities');
   }
 
   const linehaulCompensation = percentOfCents(input.grossLinehaulCents, input.contractorPercent);
@@ -325,7 +336,52 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
       remainingRecoupmentCapacity -= amount;
     }
   }
-  const recoupmentTotalCents = recoupments.reduce((sum, recoupment) => sum + recoupment.amountCents, 0);
+  // Negative-balance sweep (cosmetic-governance repair, CTO adjudications 2026-12-29/30):
+  // the negative-handling election acquires effect substance here. Open negative balances
+  // from prior posted settlements recover through the SAME capacity-capped channel as
+  // protected-floor recoupment — the 25%-of-positive-above-floor cap is shared because both
+  // genera are recovery money-movement against the protected party, and the cap exists to
+  // bound exactly that exposure per week. Canonical ordering: floor deferrals first
+  // (pre-existing senior texture), then negative balances ascending by stable balance
+  // identity so allocation is permutation-invariant. Recovery lines are contractor-visible
+  // application lines with machine-readable lineage — never silent waterfall absorption.
+  // Both species recover through this identical sweep substance; they differ in
+  // ledger-presentation timing at origin posting (immediate receivable vs settlement
+  // carryforward), not in whether recovery exists.
+  const negativeBalanceRecoveries: Array<{ balanceId: string; negativeHandling: 'carrier_receivable' | 'deduct_future_settlement'; amountCents: number; description: string; contractualBasis: string; sourceReference: string }> = [];
+  const balancesCanonicalOrder = [...priorNegativeBalances].sort((a, b) => a.balanceId < b.balanceId ? -1 : a.balanceId > b.balanceId ? 1 : 0);
+  if (protectedFloorApplies) {
+    for (const balance of balancesCanonicalOrder) {
+      if (remainingRecoupmentCapacity <= 0) break;
+      const amount = Math.min(balance.amountOutstandingCents, remainingRecoupmentCapacity);
+      if (amount <= 0) continue;
+      negativeBalanceRecoveries.push({
+        balanceId: balance.balanceId,
+        negativeHandling: balance.negativeHandling,
+        amountCents: amount,
+        description: balance.negativeHandling === 'deduct_future_settlement'
+          ? `Prior negative settlement recovery through future-settlement deduction ${balance.balanceId}`
+          : `Prior negative settlement receivable application ${balance.balanceId}`,
+        contractualBasis: 'Negative-balance recovery ledger; recovery limited to 25% of the positive amount above the weekly protected floor with no interest, penalty, or administrative fee, shared with protected-floor recoupment capacity',
+        sourceReference: `${sourceReference}:negative-balance-recovery:${balance.balanceId}`
+      });
+      remainingRecoupmentCapacity -= amount;
+    }
+  }
+  for (const recovery of negativeBalanceRecoveries) {
+    lines.push({
+      lineType: 'negative_balance_recovery',
+      description: recovery.description,
+      amountCents: -recovery.amountCents,
+      contractualBasis: recovery.contractualBasis,
+      deductionCategory: 'negative_balance_recovery',
+      sourceReference: recovery.sourceReference,
+      negativeBalanceId: recovery.balanceId,
+      waterfallTier: 'negative_balance_recovery'
+    });
+  }
+  const negativeBalanceRecoveryTotalCents = negativeBalanceRecoveries.reduce((sum, recovery) => sum + recovery.amountCents, 0);
+  const recoupmentTotalCents = recoupments.reduce((sum, recoupment) => sum + recoupment.amountCents, 0) + negativeBalanceRecoveryTotalCents;
   for (const recoupment of recoupments) {
     lines.push({
       lineType: 'protected_floor_recoupment',
@@ -362,6 +418,7 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     recoupmentTotalCents,
     deferralsCreated,
     recoupments,
+    negativeBalanceRecoveries,
     waterfallProof,
     roundingRule: 'Percentage compensation and protected-floor percentages use exact integer-cent arithmetic, rounding half up to the nearest cent; percent input conversion is exact-by-scale for numeric(7,4) percent inputs (hundredths of basis points) — no conversion rounding species exists, ties exist only in the final sign-aware division. Recoupment capacity is rounded down so the 25% cap is never exceeded. Temporal proration of contractor charges (weekly/monthly rate-to-period conversion) uses exact integer arithmetic rounding down toward zero in the contractor\'s favor — proration outputs are deduction inputs, and the protected party is the contractor; no float regime exists in proration. Accessorial pass-through is not percentage-reduced.'
   };

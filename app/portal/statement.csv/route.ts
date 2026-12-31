@@ -32,8 +32,7 @@ export async function GET(request: Request) {
     actorUserId: context.session.userId,
     actorType: 'contractor',
     grain: 'contractor',
-    rowCount: dataRowCount
-  });
+    rowCount: dataRowCount, artifact: 'contractor_account_statement', format: 'csv', contractorId: context.contractorId});
   if (!guard.allowed) {
     return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   }

@@ -168,3 +168,18 @@ New heartbeats append below this header.
 
 ## 2026-12-30 — export-governance corroborated byte-exact — fourth clean security PASS; strategy calibration filed
 - Grain-forbidden undefined-cell texture exact, fail-closed input validation additive-verified beyond filing. Region now maintenance-mode: drift-watch not depth-probe; attention belongs to governance/representation planes. Merge-train watch standing for PR209 acceptance-oracle conversion. Evidence: arman-export-governance-corroboration-2026-12-30.md.
+
+## 2026-12-31 — hook-v2 absorption verified byte-locally: merge-base explicit both cases, modal-composition standard correct
+- V2 stronger than local patch. Defect-to-doctrine arc complete in one day: prevention+detection+restoration three independent verified layers. PR209 gate-c is ratchet-by-design, watching for merge = acceptance-oracle conversion. Evidence: arman-hook-v2-absorption-verification-2026-12-31.md.
+
+## 2026-12-31 — decision-reason corroborated byte-exact + sharpening: write-only estate-wide not inward-only
+- Management reads event_type stage enum only; decision_reason single occurrence = INSERT list. Capture complete, consumption void at ALL altitudes — purest cosmetic instance yet. Repair widened: standing-read doctrine both altitudes. Evidence: arman-decision-reason-corroboration-2026-12-31.md.
+
+## 2026-12-31 — refusal-sweep-final corroborated byte-exact — coverage-maintenance coupling registered
+- Translation map 16 arms byte-counted, fallback degradation correct. New failure modes silently dilute legibility — drift-watch instrument filed. Census-deception third instance endorsed. Transport controlled-experiment methodology endorsed reference-grade. Evidence: arman-refusal-sweep-final-corroboration-2026-12-31.md.
+
+## 2026-12-31 — invariant sweep corroborated: crystallization bytes exact at :1431, oracle-discipline endorsed canon-worthy
+- Adjustment-credit-inside-compensation byte-exact; negative leg convergent. Oracle-discipline rule = execution-plane instance of week-long cross-altitude lesson: instruments fail before machinery. Assurance asymmetry certified: arithmetic truth holds, meaning is the defect genus. Evidence: arman-money-plane-invariant-sweep-corroboration-2026-12-31.md.
+
+## 2026-12-31 — choice-meaningfulness corroborated + retroactivity byte-answered: minting posting-time-only, era resolution is sole mechanism
+- Binding constraint filed: era resolution must carry ORIGINAL elections; uniform write-off default would be second-generation theater. Transport's theater-probe pair IS the perfect retroactivity fixture — one of each species already in verify estate. Evidence: arman-choice-meaningfulness-corroboration-retroactivity-bytecheck-2026-12-31.md.
