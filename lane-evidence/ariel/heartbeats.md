@@ -468,3 +468,9 @@
 - **CTO adjudication: sequential-stale money-plane exposure CLOSED by 0295** — posting-time revalidation compares total consumption against documented original unconditionally, no race/sequential discrimination; the surviving liveness texture (stale draft permanently blocked) is ratified design, fail-closed correct — the assertion-over-clamp shape specifically defeats silent-absorption texture. Waiver/staleness-soundness surface in the trigger checklist updated accordingly: keyed staleness refusal is byte-proven at canon HEAD for both staleness genera
 - Canon steady 289/0295; dispute branch unchanged; release-tester genus-resilience recheck PASS on PR212
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — re-arm census executed, zero migration-bearing vehicles pending)
+
+- **Re-arm discipline executed per the registered lesson**: migration census across live wave vehicles (wave2-integration, wave2-cycle2, migration-runner, wave3-struct, wave4-numeri) — **zero carry migrations ≥0296**. The pre-registration census is current: dispute-branch 0289 is the ONLY pending migration-bearing merge event. Honest bound: gh CLI unauthenticated in this environment — census executed via ls-remote/ls-tree at branch heads rather than open-PR enumeration; branches not in the probed set are unprobed, but the probed set covers the active wave-execution vehicles
+- PR216 merged without migration content (count steady 289/0295); key-drift structure verified across lanes
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
