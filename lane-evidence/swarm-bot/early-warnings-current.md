@@ -1,14 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-31T09:31:24.431Z)
+# SWARM BOT early warnings — current (2026-12-31T09:36:06.362Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | dana | idle | 21m | silk-field | — | 2026-12-31T09:09:39.000Z |
+| warning | anomaly-watcher | idle | 20m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-31T09:15:31.000Z |
+| warning | avatar | idle | 21m | young-peace | Merge-train regression watch | 2026-12-31T09:14:42.000Z |
+| warning | dana | idle | 26m | silk-field | — | 2026-12-31T09:09:39.000Z |
+| warning | data-analyst | idle | 21m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-31T09:14:53.000Z |
 | critical | noe | dead | 13d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 14d | cloud/evidence-only | — | never observed |
 | critical | pluto | dead | 7d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| warning | space | idle | 28m | vanilla-router | — | 2026-12-31T09:03:04.000Z |
+| warning | space | idle | 33m | vanilla-router | — | 2026-12-31T09:03:04.000Z |
 
 ## Freeze-window warnings
 - **critical** 232a547 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into HEAD
