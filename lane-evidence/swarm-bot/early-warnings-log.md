@@ -611,3 +611,10 @@
 - WARNING: `security-reviewer` entered idle (was active), age 28m, last activity 2026-12-31T05:32:09.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 1h 31m, last activity 2026-12-31T04:28:33.000Z; assignment: unknown
 - WARNING: `transport-primary` entered idle (was active), age 1h 51m, last activity 2026-12-31T04:08:25.000Z; assignment: unknown
+
+## 2026-12-31T06:06:05.936Z
+- RESOLVED: `anomaly-watcher` returned to active (was idle); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
+- RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
