@@ -207,3 +207,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — key-drift silence corroborated byte-exact; coverage-coupling instrument's first live instance; serialization-boundary genus generalized
 - All four atoms exact; drift mechanism rename-without-atomic-update as predicted hours earlier; typed-constructor endorsed as boundary-spanning fix. Evidence: arman-key-drift-silence-corroboration-2026-12-31.md.
+
+## 2026-12-31 — malware-scan census corroborated PASS with citation corrections: true stratification stronger than filed
+- System-generated paths honestly not_required (never fake-scanned) — provenance-stratified posture machine-distinguishable in evidence references. Disclosure byte exact. Delegation forward-input registered. Evidence: arman-malware-scan-census-corroboration-2026-12-31.md.
