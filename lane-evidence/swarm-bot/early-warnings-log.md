@@ -618,3 +618,7 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `transport-primary` returned to active (was idle); assignment: unknown
+
+## 2026-12-31T06:16:05.823Z
+- WARNING: `alva` entered idle (was active), age 29m, last activity 2026-12-31T05:46:34.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `ci-doctor` entered idle (was active), age 25m, last activity 2026-12-31T05:50:07.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
