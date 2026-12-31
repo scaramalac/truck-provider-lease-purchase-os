@@ -772,3 +772,4 @@
 - 2026-12-31T00:27:36Z `c23ccbe6d` — day boundary crossed; ESIGN withdrawal gap 7th representation species statutory multiplicative corpus exposure; enforcement clean-run independently confirmed at 94 commits
 - 2026-12-31T00:45:19Z `d598d087e` — election theater species #8 (deduct_future_settlement zero consumption); reconciliation fabrication two hardcoded controls; corrected census 36 absorbed canon-wide; session-revocation PASS zero bypass
 - 2026-12-31T03:36:16Z `ae92193bb` — MERGE TRAIN RESUMED: PR205 merged (refusal-narration), PR208 retargeted, cadence anatomy; PR stack draining — launch-readiness critical-path progress
+- 2026-12-31T04:06:00Z `0f74f3ad2` — hook diff-semantics defect byte-verified by arman, fleet redeployment required — effectiveness-window interpretation caution registered; merge-train cascade executing; export-governance PASS
