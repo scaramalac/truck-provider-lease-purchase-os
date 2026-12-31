@@ -552,3 +552,11 @@
 - WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-31T02:46:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `security-reviewer` entered idle (was active), age 37m, last activity 2026-12-31T02:28:14.000Z; assignment: Security review/verdict relay
 - WARNING: `space` entered idle (was active), age 23m, last activity 2026-12-31T02:42:23.000Z; assignment: unknown
+
+## 2026-12-31T03:16:29.115Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `ariel` returned to active (was idle); assignment: unknown
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `space` returned to active (was idle); assignment: unknown
