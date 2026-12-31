@@ -873,7 +873,10 @@ export const explainedNonExemptExecutableGovernedFunctions = {
   evidence_submission_org_permission: 'enforcement-chain-internal boolean permission oracle invoked inside evidence-reference validating triggers, never called directly from request lanes',
   record_privileged_step_up_ceremony: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
   legal_record_synthetic_reconciliation_confirmation: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
-  record_enforcement_flash: 'management-transaction-internal governed function invoked through a caller-supplied transaction client inside withDbContext from enforcement-error handling only, not an approved bare outer direct-access exemption'
+  record_enforcement_flash: 'management-transaction-internal governed function invoked through a caller-supplied transaction client inside withDbContext from enforcement-error handling only, not an approved bare outer direct-access exemption',
+  step_up_record_attempt_scoped: 'management-transaction-internal governed ceremony-attempt recording function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
+  step_up_recent_failure_count_scoped: 'management-transaction-internal governed throttle-oracle function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
+  settlement_negative_balance_outstanding: 'management-transaction-internal governed derivation oracle invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption'
 } as const;
 
 const approvedGovernedFunctions = new Set<string>(approvedGovernedFunctionNames);
