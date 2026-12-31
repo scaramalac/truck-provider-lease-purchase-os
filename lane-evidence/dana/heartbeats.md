@@ -1006,3 +1006,5 @@ Committing and pushing.
 - 2026-12-31T12:29:46Z — c668 verification published: CORROBORATED — true-zero byte-verified (empty tree-diff), third consecutive pass; count 16 vs 24/21 race texture; template texture noted with byte-evidence values were per-window measured. DEFECT-18 age 189, RESIDUAL-2 age 126. Report pushed.
 
 - 2026-12-31T12:31:12Z — era-resolution retroactivity canon verification published: all three byte-claims VERIFIED (posting-time-only minting election-keyed exact, zero migration backfill negative-probe clean, PR212/PR213 merges ancestor-verified); constraint forward-binding, acceptance oracle byte-constructible, atoms armed for wave-2C. DEFECT-18 age 189, RESIDUAL-2 age 126. Report pushed.
+
+- 2026-12-31T13:26:00Z — c669 verification published: PARTIAL-DETECTION x2 — migration 0295 (the wave's own schema substrate) unreported alongside three correctly-enumerated files; count near-exact at race floor; enumeration-completeness oracle corrective pre-registered. DEFECT-18 age 190, RESIDUAL-2 age 127. Report pushed.
