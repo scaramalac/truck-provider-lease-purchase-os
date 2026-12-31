@@ -937,3 +937,8 @@
 
 ## 2026-12-31T13:26:04.518Z
 - WARNING: `space` entered idle (was active), age 22m, last activity 2026-12-31T13:03:34.000Z; assignment: unknown
+
+## 2026-12-31T13:33:29.197Z
+- RESOLVED: `anomaly-watcher` returned to active (was dead); assignment: Continuous drift/integrity/freeze-window monitoring
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-31T13:08:30.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
