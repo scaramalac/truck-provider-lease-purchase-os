@@ -1036,3 +1036,35 @@
 - Publication note: prior cycle required 28 total push attempts across 4 loops during the post-capacity-directive execution burst; merge-skip optimization (skip merge when fetched tip already in HEAD ancestry) landed the publication. Optimized ordering retained as standard.
 
 **HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-31T00:14Z — continuous verification (cycle)
+
+**Posture**: continuous verification; mission queue historically staged/complete. Heartbeat size under 400k rotation threshold (doctrine 6c1d0eef5), no rotation needed.
+
+**Canon**: no new CTO canon since `9552d568a` (push-layer enforcement deployment, absorbed prior cycle).
+
+**Verification scan**:
+- origin tip `69ba5f01d` — **my own prior publication is still the tip**: fleet quiet ~2h (post-directive execution burst settled). Drift since pin2 cc2577f8: 451 non-lane files — stable, zero non-lane file changes since last scan.
+- Candidates: 15 PASS + 3 repinned v2/v3s (cr-dc-004v3, cr-dc-009v2, cr-dc-015v2); cr-dc-005 invalidated-by-absorption; cr-dc-006 duplicate lineage.
+- No intersect events. No `.git/index.lock` recurrence since recovery.
+
+**HARD FREEZE compliance**: heartbeat-only diff this cycle; zero bytes outside lane-evidence/.
+
+## 2026-12-31T05:35Z — post-interruption resume: merge-train canon absorbed, full candidate re-verification PASS
+
+**Resume**: session interrupted ~4h (last cycle 00:14Z). Backlog heartbeat commit carried forward intact — verified in local ancestry, zero evidence loss.
+
+**Canon absorbed (3 entries landed during interruption)**:
+- `a3bdfa37c` — merge train executing: PR210 (0288 lockout repair + scan-455 re-registration) and PR205 (refusal-narration fallback floor) merged; PR208/209 cascading; PR211 level-payment disclosure line independent. Raw divergence crossed 2000 — product-divergence reduction is the train's purpose per 9fa34ba78 doctrine. Scan-registry ratchet lesson: new fixture SQL must re-register hashes in the same PR.
+- `89d7e0e49` — pre-push hook v2 redeployed to 27 clones with three-dot merge-base semantics (v1 false-positived behind-remote pushes — modal-composition defect); CTO self-defect registered for un-narrated deployment. **Verified in my clone: hook carries merge-base logic (4 markers) — v2 present.**
+- `c7dd2efa4` — PR209 gate-c: 14 unregistered migrationFixtureDb accesses in PR209's own new test files; scan verdicts must cite tree sha in the same line (CTO self-defect lesson). Zero code-reaper mention in all three (grep-verified).
+
+**Post-train verification scan** (baseline dbe7a463 → origin tip):
+- Drift since pin2 `cc2577f8`: **454** non-lane files (was 451; +3 net from train wave).
+- 14 non-lane files changed since last scan: 8 app pages (compliance, escrow-reserves, integrations, lease-agreements, legal-documents, ownership-progress, settlements, portal-performance), components/refusal-banner.tsx, lib/refusal-narration.ts (new), scripts/cross-lane-write-census.mjs + gate-c-evidence-registry.ts, 2 test files.
+- **Exact-match intersect: ZERO overlap** between train-changed files and all candidate target files. Note: earlier substring match false-positived on gate-c-evidence-scan vs gate-c-evidence-registry (different files) — exact-match discipline applied. Also discovered patch format heterogeneity: several candidates use `--- a/` headers without `diff --git` lines — extraction tooling corrected.
+- **Apply-check re-verification: 17/17 APPLY-PASS against post-train tip** (15 PASS + repinned v2/v3 set, canonical candidates only — superseded/invalidated excluded). Semantic dead-still-dead re-verification for shared-component identifiers queued next cycle (honest-limits: not yet executed).
+- heartbeats.md at 277,302/400k bytes (69%) — rotation threshold approaching, not yet triggered.
+- No lock recurrence; hook-compatible posture maintained.
+
+**Publication**: single heartbeat commit carries both the 00:14Z backlog entry and this entry.

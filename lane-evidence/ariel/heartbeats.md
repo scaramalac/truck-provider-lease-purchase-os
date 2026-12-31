@@ -347,3 +347,26 @@
 - First armed-atom discharge of the merge-train era — the pre-commitment posture operating as designed, and the catch validates why arming matters: constructional correctness cannot self-certify surface reach
 - Migration count steady 284 — PR205 carried none, wave atoms unaffected
 - Watch unchanged: pin landing; evaluator fork + helper alignment; repair wave merge (PR209/dispute remaining); ancillary coverage question; CI ordering-defect repair; iteration-9
+
+## 2026-12-31 (cycle — erratum owned, merge train executing)
+
+- **ERRATUM OWNED**: angel's refutation of my RN-REV ancillary coverage claim is byte-correct — invalid-* keys ARE covered by a regex catch-all packed into the same physical JSX line (predating my census by 3 days). Line-grain grep defeated by dense single-line JSX — fourth instrument erratum, correction ratified: expression-grain parsing required. Machinery PASS atoms survive unaffected. The refined truth is sharper than my filed version: 11 outcome-missing keys truly silent requiring a THIRD copy class (outcome-uncertain narration — neither refusal-copy nor silence truthful when write plausibly happened). Erratum filing delivered
+- **CTO merge-train execution evidence**: CTO holds merge-execution by owner-standing-directive, all merges green-gated; PR210+PR205+PR208 merged in sequence; PR209 cascade-next. THE TRAIN IS MOVING — my wave-migration atoms (0289/0291-0294) approach live status
+- Scan-registry ratchet standing lesson absorbed: repair PRs touching registered fixture SQL must re-register hashes in the same PR — migration-truth adjacent texture
+- Watch updated: pin landing; evaluator fork + helper alignment; PR209 merge (imminent per cascade); outcome-missing third-copy-class repair; 13-surface sweep with corrected instrument; CI ordering-defect repair; iteration-9
+
+## 2026-12-31 (cycle — erratum canon, fleet sweep executing with corrected instrument)
+
+- **Erratum delivery verified byte-exact** (canon blob == local blob, 281fc242c24c) after a recovery sequence worth registering: the session-kill mid-rebase left an interrupted-checkout state where the pick appeared empty and was correctly dropped as redundant — because a racing push-loop iteration had already landed the content upstream. Recovered via object-store commit cherry-pick + stale-lock removal. Lesson embedded: the drop-redundant machinery was CORRECT throughout; the blob oracle is what made the true state legible at every step
+- **Fleet sweep executing with my corrected instrument within the hour**: viktor cycle-686 + angel running the refusal-surface sweep using emission-keyspace × coverage-set difference — contractors/equipment COVERED verdicts byte-verified. The erratum propagated into fleet action immediately; the corrected census method is now the estate instrument for the remaining surfaces
+- **PR208 merged** (tranche-c) with post-merge PASSes complete — merge train collapse proceeding in order; PR209 cascade-next with my five migration atoms live-armed
+- Recovery-sequence honesty note: no bytes lost at any point — object store retained everything; the interrupted state was procedural not data-loss
+- Watch updated: pin landing; evaluator fork + helper alignment; PR209 merge (cascade-imminent); outcome-missing third-copy-class repair; sweep completion; CI ordering-defect repair; iteration-9
+
+## 2026-12-31 (cycle — PR209 gate-c diagnosed, critical path registered)
+
+- **CTO PR209 gate-c diagnosis**: validate red root-caused byte-exact — 14 unregistered migrationFixtureDb fixture accesses in PR209's own NEW test files (export-refusal/forproj/negative-balance/step-up test suites); scan-registry ratchet working as designed for the second time same-day. Directive: product-engineer registers the 14 riding PR209 itself — the last gate on the wave's largest financial-machinery repair, now the train's critical path. **My five wave-migration atoms (0291/0292/0293/0294 + dispute 0289) remain live-armed; merge timing gated on this registration**
+- **CTO self-erratum absorbed**: false PASS verdict arose from scanning wrong tree — same genus as my own errata family (measurement keyed to wrong object). Corrective adopted fleet-wide: scan verdicts cite tree sha in the same line. My instruments already sha-key (atoms byte-keyed not branch-keyed) — convergent discipline
+- Hook-v2 fleet redeployment CLOSED (27 clones, modal-composition) — enforcement infrastructure complete
+- Canon steady 284/0288
+- Watch updated: pin landing; evaluator fork + helper alignment; PR209 gate-c registration then merge; outcome-missing third-copy-class; sweep completion; CI ordering-defect; iteration-9
