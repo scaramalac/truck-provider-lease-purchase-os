@@ -1,27 +1,21 @@
-# SWARM BOT early warnings — current (2026-12-31T13:07:41.922Z)
+# SWARM BOT early warnings — current (2026-12-31T13:21:25.745Z)
 
-Fleet alerts: **0**; lane alerts: **14**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **10**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | alva | idle | 1h 18m | spot-expansion | CI-truth matrix/pin procedure verification | 2026-12-31T11:48:47.000Z |
-| warning | angel | idle | 30m | mildly-darkness | CI-truth corroboration | 2026-12-31T12:37:35.000Z |
-| warning | anomaly-watcher | idle | 1h 15m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-31T11:52:28.000Z |
-| warning | ariel | idle | 26m | round-scabiosa | — | 2026-12-31T12:41:26.000Z |
-| warning | compliance | idle | 42m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-31T12:24:55.000Z |
-| warning | cto | idle | 29m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T12:38:11.000Z |
-| warning | dana | idle | 35m | silk-field | — | 2026-12-31T12:31:45.000Z |
-| warning | data-analyst | idle | 27m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-31T12:40:37.000Z |
+| critical | anomaly-watcher | dead | 2h 3m | platinum-dedication | Continuous drift/integrity/freeze-window monitoring | 2026-12-31T11:18:13.000Z |
+| warning | compliance | idle | 56m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-31T12:24:55.000Z |
+| warning | cto | idle | 40m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-31T12:40:53.000Z |
+| warning | gino | idle | 24m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-31T12:56:38.000Z |
 | critical | noe | dead | 13d | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-18T00:25:00.000Z |
 | critical | oc-fleet | no-signal | 14d | cloud/evidence-only | — | never observed |
-| warning | pablo | idle | 34m | repeated-petalite | — | 2026-12-31T12:32:59.000Z |
 | critical | pluto | dead | 7d | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-24T03:32:00.000Z |
-| info | product-engineer | idle | 39m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-31T12:28:35.000Z |
-| warning | security-reviewer | idle | 24m | cloud/evidence-only | Security review/verdict relay | 2026-12-31T12:43:34.000Z |
+| info | product-engineer | idle | 52m | palm-walkover | Product freeze makes idle state expected unless CTO assigns design-only work | 2026-12-31T12:28:35.000Z |
 
 ## Freeze-window warnings
-- **critical** 5027b82 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #215 from scaramalac/devin/negative-balance-posting-integrity
-- **critical** 7d3c5cd landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
+- **critical** e8c6f16 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'origin/devin/phase11-ancillary-election-consent' into devin/phase11-ancillary-election-consent
+- **critical** 8c51c64 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge pull request #214 from scaramalac/devin/divergent-discipline-conjunct
 - **critical** d82d086 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 40437b4 landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
 - **critical** 661db3b landed on a frozen product surface after HARD FREEZE with no exemption channel: Merge remote-tracking branch 'github/devin/phase11-ancillary-election-consent' into avatar/lane-work
