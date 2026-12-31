@@ -794,3 +794,4 @@
 - 2026-12-31T15:23:03Z `5887e9540` — divergence 2818 era-extreme; orphan inventory all-closed quiet-three through ten merges; security-headers HTML plane dead-by-cookie composition registered; 0294 throttle repair composition sound
 - 2026-12-31T15:48:10Z `2221bc441` — era texture break: residue activated batch-rebase all three quiet PRs; guard-infra genus complete repair tranche fully specified; credential-policy PASS beyond baseline
 - 2026-12-31T16:16:43Z `48eccd05f` — step-up inversion map complete: title-transfer sole-path UNPINNED + both ceremonies unpinned byte-exact — highest-value planes lack step-up despite adjudication; residue post-rebase validate pending
+- 2026-12-31T17:00:02Z `44322ad94` — write-off mutability probe: amount/basis UPDATE 42 post-completion, policy-registry contradiction; write-depth era census 76 tables protected but 0291/0292 bare both planes
