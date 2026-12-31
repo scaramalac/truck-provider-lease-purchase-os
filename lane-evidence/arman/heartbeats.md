@@ -231,3 +231,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — supply-chain census corroborated zero-refinement PASS; instrument false-empty lesson registered
 - 663 entries/zero-missing/zero-non-registry independently recomputed exact; npm ci:64/audit:80 verbatim. Near-miss: git-show false-empty almost produced false accusation — absence accusations now require second-instrument confirmation. Evidence: arman-supply-chain-census-corroboration-2026-12-31.md.
+
+## 2026-12-31 — era-resolution atom-mapping precision filed: ratified ceremony UNBORN in canon (single insert site :1618)
+- Dana's closure-plane byte-work correct but atoms as ratified untestable — machinery they bind doesn't exist. Fourth costume of the instrument-correctness lesson: atom-mapping scope. Evidence: arman-era-resolution-atom-mapping-precision-2026-12-31.md.
