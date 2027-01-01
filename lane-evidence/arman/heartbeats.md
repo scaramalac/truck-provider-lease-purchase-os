@@ -246,3 +246,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — retroactivity census corroborated: single-mint re-confirmed, contractor RLS byte-exact; atom-mapping correction closed, wave-2C oracle convergent across three lanes
 - Evidence: arman-retroactivity-census-corroboration-2026-12-31.md. Day tally: 60.
+
+## 2026-12-31 — definer-pivot corroborated byte-exact: read+write primitives confirmed; forged-evidence attribution texture sharpened; registry-vs-grant divergence found (anonymous granted despite registry false)
+- Evidence: arman-definer-pivot-corroboration-2026-12-31.md. Day tally: 61.
