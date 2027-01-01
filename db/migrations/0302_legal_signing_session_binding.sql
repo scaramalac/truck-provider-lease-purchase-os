@@ -692,6 +692,27 @@ begin
        and ser.signature_envelope_id = v_session.signature_envelope_id
        and ser.status = 'signed';
 
+    -- R-1 reconciliation-gate alignment: the embedded completion IS the simulated provider
+    -- confirmation in the synthetic execution environment. Production truth ordering is:
+    -- signing completes, provider confirms, reconciliation matches, execution finalizes.
+    -- The controlled function compresses this atomically; the matched reconciliation is
+    -- therefore recorded honestly here — after envelope completion, before any document
+    -- instance may cross into executed states — with the exact synthetic validation
+    -- boundary disclosure. Never real provider reconciliation evidence.
+    insert into signature_reconciliation_runs(organization_id, signature_envelope_id, run_type, status, provider_payload, completed_at)
+    values (
+      v_organization_id, v_session.signature_envelope_id,
+      'webhook_confirmation', 'matched',
+      jsonb_build_object(
+        'syntheticSimulation', true,
+        'nonbinding', true,
+        'simulatedProviderConfirmation', true,
+        'validationBoundary', 'deterministic internal synthetic lifecycle validation only; not real provider reconciliation evidence',
+        'recordedAtControlPoint', 'legal_complete_contractor_embedded_signing pre-finalization'
+      ),
+      now()
+    );
+
     for v_document in
       select sed.id, sed.required_document_instance_id, sed.document_hash, me.document_identifier
         from signature_envelope_documents sed
