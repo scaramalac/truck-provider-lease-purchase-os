@@ -841,6 +841,43 @@ describe('negative-balance write-off closure — D5 terminal pathway', () => {
     ))).rejects.toThrow(/immutable/);
   });
 
+  it('completion-vs-reversal serialization — concurrent ceremonies never both succeed; the stranded-species-account interleaving is unrepresentable', async () => {
+    const { fixture, statementId, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    await expectActionRedirect(prepareNegativeBalanceWriteOffAction, settlementForm({
+      negativeBalanceId: balance.id,
+      writeOffBasis: 'synthetic documented closure: serialization race probe'
+    }), approver, '/settlements?writeOffPrepared=');
+    const prepared = await systemDb(async (db) => db.query<{ id: string }>(
+      `select id from settlement_negative_balance_write_offs where negative_balance_id=$1 and status='prepared' limit 1`,
+      [balance.id]
+    ));
+    // fire both ceremonies concurrently as the same correction-privileged actor. The
+    // namespace-242 advisory serialization makes the orderings total: whichever commits
+    // first determines the other's coherent refusal. The incoherent outcome — BOTH
+    // succeeding — is the stranded-species-account interleaving the repair exists to
+    // make unrepresentable.
+    actorUserId = poster;
+    const classify = async (p: Promise<void>) => {
+      try {
+        await p;
+        return 'resolved-unexpectedly';
+      } catch (error) {
+        return String(error);
+      }
+    };
+    const [completionOutcome, reversalOutcome] = await Promise.all([
+      classify(completeNegativeBalanceWriteOffAction(settlementForm({ writeOffId: prepared.rows[0]!.id }))),
+      classify(reverseSettlementAction(settlementForm({ settlementId: statementId, reversalReason: 'synthetic concurrent correction probe' })))
+    ]);
+    const completionSucceeded = completionOutcome.includes('writeOff=');
+    const reversalSucceeded = reversalOutcome.includes('reversed=1');
+    if (completionSucceeded && reversalSucceeded) throw new Error(`incoherent interleaving — both ceremonies succeeded: completion=[${completionOutcome.slice(0, 120)}] reversal=[${reversalOutcome.slice(0, 120)}]`);
+    // exactly one coherent outcome must occur — neither ceremony silently vanishing
+    // would itself be a liveness defect signal.
+    if (!completionSucceeded && !reversalSucceeded) throw new Error(`neither ceremony completed: completion=[${completionOutcome.slice(0, 120)}] reversal=[${reversalOutcome.slice(0, 120)}]`);
+  });
+
   it('contractor-visible through RLS — the protected party reads their own closure evidence, cross-contractor isolation holds', async () => {
     const { fixture, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
     const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
