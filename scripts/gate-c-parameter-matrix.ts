@@ -136,11 +136,11 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createBaseFixture',
     bodySha256: '02c38edf18bca109ce7e18547464a115a3d4688d620a76c716cfb90cb547e766',
     approvedCallSites: [
-      { line: 130, enclosingFunction: 'createStandardLedgerFixture' },
-      { line: 216, enclosingFunction: 'createCapFixture' },
-      { line: 362, enclosingFunction: null },
-      { line: 385, enclosingFunction: null },
-      { line: 428, enclosingFunction: null }
+      { line: 154, enclosingFunction: 'createStandardLedgerFixture' },
+      { line: 240, enclosingFunction: 'createCapFixture' },
+      { line: 387, enclosingFunction: null },
+      { line: 410, enclosingFunction: null },
+      { line: 454, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
