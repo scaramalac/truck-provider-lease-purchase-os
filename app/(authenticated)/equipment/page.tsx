@@ -9,6 +9,22 @@ import { EquipmentDirectory } from '@/components/equipment/equipment-directory';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
 import { ClipboardCheck, ShieldCheck, Truck, Wrench } from 'lucide-react';
 
+// wave-2A equipment surface copy repair (refusal-coverage census completion 2027-01-01):
+// the prior catch-all asserted a fabricated concurrency cause ("likely because the equipment
+// already has a conflicting active assignment") for half the emission keyspace — including
+// input-validation and existence failures where that cause is false. Every emitted key now
+// carries truthful per-key copy; the fallback is the outcome-uncertain class, universally
+// truthful for unmapped paths and asserting no write state in either direction.
+const equipmentRefusalCopy: Record<string, string> = {
+  'invalid-equipment-event': 'Equipment event rejected. Check the equipment, event type, and numeric fields.',
+  'invalid-equipment-dates': 'Equipment record rejected. Check the acquisition and warranty date fields.',
+  'contractor-not-active': 'Assignment rejected. The contractor is terminated, suspended, or past relationship end.',
+  'equipment-not-available': 'Assignment rejected. The equipment unit is not available for assignment — it may already be assigned, in maintenance, inactive, or disposed.',
+  'assignment-conflict': 'Assignment rejected. The equipment already has a conflicting active assignment.',
+  'missing-assignment': 'Assignment rejected. Equipment and contractor must both be selected.'
+};
+const equipmentRefusalFallback = 'The action could not be completed. Verify the equipment and assignment records on this page before retrying.';
+
 export default async function EquipmentPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('equipment.read');
@@ -39,7 +55,7 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
   };
   return <div className="space-y-6">
     <PageHeader eyebrow={<Pill tone="amber">Synthetic records only</Pill>} title="Equipment management" description="Tractor/trailer identity, ownership, financing, condition, inspections, maintenance, tires, utilization, assignment history, title status, returns, reconditioning, remarketing and disposition are tracked without overwriting history." />
-    {data.eventVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Equipment history event recorded.</p> : null}{params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{params.error === 'invalid-equipment-event' ? 'Equipment event rejected. Check the equipment, event type, and numeric fields.' : params.error === 'contractor-not-active' ? 'Assignment rejected. The contractor is terminated, suspended, or past relationship end.' : params.error === 'equipment-not-available' ? 'Assignment rejected. The equipment unit is not available for assignment — it may already be assigned, in maintenance, inactive, or disposed.' : 'Assignment failed, likely because the equipment already has a conflicting active assignment.'}</p> : null}
+    {data.eventVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Equipment history event recorded.</p> : null}{params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{equipmentRefusalCopy[params.error] ?? equipmentRefusalFallback}</p> : null}
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <MetricCard label="Fleet units" value={metrics.units} detail={`${metrics.tractors} tractors / ${metrics.trailers} trailers`} tone="blue" icon={<Truck className="h-5 w-5" />} />
       <MetricCard label="Active assignments" value={metrics.activeAssignments} detail="overlap-prevented database assignments" tone="green" icon={<ClipboardCheck className="h-5 w-5" />} />
