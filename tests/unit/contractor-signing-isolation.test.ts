@@ -44,6 +44,7 @@ const triggerProtectedRegistryTables = [
   'purchase_payment_method_elections',
   'settlement_floor_deferral_events', 'settlement_floor_deferral_dispute_events',
   'settlement_floor_deferrals',
+  'settlement_negative_balances',
   'signature_events',
   'signature_package_intent_records',
   'transaction_related_party_matrix_artifacts',
