@@ -779,6 +779,68 @@ describe('negative-balance write-off closure — D5 terminal pathway', () => {
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: statementId, reversalReason: 'synthetic correction through cancelled write-off' }), poster, '/settlements?reversed=1');
   });
 
+  // Evidence-immutability atoms (0296 — PAT delta-715 attestation-laundering closure):
+  // completed write-offs are the terminal documented act; their amount and basis are the
+  // attestation of record. Post-hoc content mutation is the laundering vector and is
+  // refused at the DB plane. negative_balances rows are birth-record facts with no
+  // legitimate update path anywhere in the estate.
+  it('completed write-off content immutable — amount, basis, and status regression all refused at the DB plane', async () => {
+    const { fixture, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    const writeOffId = await prepareAndCompleteWriteOff(balance.id, 'synthetic documented closure: immutability probe', approver, poster);
+    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
+      `update settlement_negative_balance_write_offs set amount_cents=1 where id=$1`, [writeOffId]
+    ))).rejects.toThrow(/immutable/);
+    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
+      `update settlement_negative_balance_write_offs set write_off_basis='rewritten post-hoc' where id=$1`, [writeOffId]
+    ))).rejects.toThrow(/immutable/);
+    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
+      `update settlement_negative_balance_write_offs set status='prepared' where id=$1`, [writeOffId]
+    ))).rejects.toThrow(/immutable/);
+    await expect(migrationFixtureDb(async (db) => db.query(
+      `delete from settlement_negative_balance_write_offs where id=$1`, [writeOffId]
+    ))).rejects.toThrow(/immutable/);
+    const unchanged = await systemDb(async (db) => db.query<{ status: string; basis: string }>(
+      `select status, write_off_basis basis from settlement_negative_balance_write_offs where id=$1`, [writeOffId]
+    ));
+    expect(unchanged.rows[0]!.status).toBe('completed');
+    expect(unchanged.rows[0]!.basis).toContain('immutability probe');
+  });
+
+  it('cancelled write-off immutable — documented reversal of intent is itself evidence', async () => {
+    const { fixture, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    await expectActionRedirect(prepareNegativeBalanceWriteOffAction, settlementForm({
+      negativeBalanceId: balance.id,
+      writeOffBasis: 'synthetic documented closure: cancelled-immutability probe'
+    }), approver, '/settlements?writeOffPrepared=');
+    const prepared = await systemDb(async (db) => db.query<{ id: string }>(
+      `select id from settlement_negative_balance_write_offs where negative_balance_id=$1 and status='prepared' limit 1`,
+      [balance.id]
+    ));
+    await expectActionRedirect(cancelNegativeBalanceWriteOffAction, settlementForm({
+      writeOffId: prepared.rows[0]!.id,
+      cancellationReason: 'synthetic cancellation: immutability probe'
+    }), poster, '/settlements?writeOffCancelled=');
+    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
+      `update settlement_negative_balance_write_offs set cancellation_reason='rewritten' where id=$1`, [prepared.rows[0]!.id]
+    ))).rejects.toThrow(/immutable/);
+    await expect(migrationFixtureDb(async (db) => db.query(
+      `delete from settlement_negative_balance_write_offs where id=$1`, [prepared.rows[0]!.id]
+    ))).rejects.toThrow(/immutable/);
+  });
+
+  it('negative-balance birth record immutable — original amount and row deletion refused at the DB plane', async () => {
+    const { fixture } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    await expect(migrationFixtureDb(async (db) => db.query(
+      `update settlement_negative_balances set original_amount_cents=1 where id=$1`, [balance.id]
+    ))).rejects.toThrow(/immutable/);
+    await expect(migrationFixtureDb(async (db) => db.query(
+      `delete from settlement_negative_balances where id=$1`, [balance.id]
+    ))).rejects.toThrow(/immutable/);
+  });
+
   it('contractor-visible through RLS — the protected party reads their own closure evidence, cross-contractor isolation holds', async () => {
     const { fixture, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
     const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
