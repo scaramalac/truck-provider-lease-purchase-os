@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { consumeEnforcementFlash } from '@/lib/actions/enforcement-errors';
 import { ArrowLeft, FileText, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
-import { beginSyntheticSigningAction, grantElectronicConsentAction } from '@/lib/actions/legal-workflow';
+import { beginSyntheticSigningAction, grantElectronicConsentAction, withdrawElectronicConsentAction } from '@/lib/actions/legal-workflow';
 import { recordFinancingElectionAction } from '@/lib/actions/financing-elections';
 import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
 import { withDbContext } from '@/lib/db';
@@ -167,6 +167,27 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
             <div><button type="submit" className={buttonClass}>Record consent</button></div>
           </form>
         </Card> : null}
+
+        {data.consent?.action === 'granted' ? <Card title="Withdraw electronic signature consent" subtitle="You may withdraw consent at any time — withdrawal is as easy as granting, carries no fee or condition, and never affects documents you have already signed.">
+          <div className="mb-4 rounded-xl border border-border bg-panel/60 p-4 text-sm leading-6 text-muted">
+            <p className="font-semibold text-foreground">Consequences of withdrawal, disclosed before you decide:</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              <li>No new electronic signing: you cannot begin or complete new electronic signing packages while consent is withdrawn. Pending packages pause rather than vanish.</li>
+              <li>Everything already signed stays exactly as it was: documents executed before withdrawal remain executed, effective and fully accessible to you here — withdrawal never alters records of acts already performed.</li>
+              <li>You may re-consent at any time through this same portal with the same ceremony.</li>
+              <li>No fee, penalty or condition is imposed on withdrawal.</li>
+            </ul>
+          </div>
+          {params.consent_error === 'no-current-consent-grant' ? <p role="alert" className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Withdrawal not recorded: there is no current consent grant to withdraw. Nothing was written.</p> : null}
+          <form action={withdrawElectronicConsentAction} className="grid gap-4">
+            <label className="grid gap-2 text-sm font-semibold">Type your legal name<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" /></label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="withdrawalAffirmation" type="checkbox" required className="mt-1 h-4 w-4" />I affirmatively withdraw my consent to receive and sign documents electronically, having read the consequences disclosed above.</label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" />I affirm that I am the authorized signer named above for this synthetic contractor profile.</label>
+            <div><button type="submit" className={buttonClass}>Withdraw consent</button></div>
+          </form>
+        </Card> : null}
+
+        {params.consent_withdrawn === '1' ? <p className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-foreground">Consent withdrawal recorded. Documents already signed remain executed and fully accessible below; new electronic signing is paused until you choose to re-consent.</p> : null}
 
         {data.packages.length > 0 ? <Card title="Synthetic signing packages" subtitle="Nonbinding lifecycle validation only. Real provider execution, legal approval and production signatures remain blocked.">
           <div className="grid gap-4">
