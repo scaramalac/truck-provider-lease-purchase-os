@@ -195,7 +195,8 @@ describe('dedicated-interface key×surface cells — step-up emissions never sil
     ['app/(authenticated)/settlements/page.tsx', '/settlements'],
     ['app/(authenticated)/escrow-reserves/page.tsx', '/escrow-reserves'],
     ['app/(authenticated)/integrations/page.tsx', '/integrations'],
-    ['app/(authenticated)/administration/page.tsx', '/administration']
+    ['app/(authenticated)/administration/page.tsx', '/administration'],
+    ['app/(authenticated)/ownership-progress/page.tsx', '/ownership-progress']
   ];
 
   for (const [file, surface] of stepUpSurfaces) {

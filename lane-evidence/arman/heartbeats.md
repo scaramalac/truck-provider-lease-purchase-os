@@ -267,3 +267,6 @@ New heartbeats append below this header.
 
 ## 2027-01-01 — tranche-1 session-binding independently corroborated: validation triple correct, system carve-out unexploitable (role-derived), token-theft residual narrowed to within-victim-scope
 - Five-lane closure arc complete in ~30h. Evidence: arman-tranche1-session-binding-corroboration-2027-01-01.md. Day tally: 67.
+
+## 2027-01-01 — 0299 audit session-binding corroborated byte-exact: caller-attribution byte-dead, totality by ordering composition, removal-over-validation doctrine for wave-2E standard
+- Third repair-of-my-finding verified in two days. Evidence: arman-0299-audit-session-binding-corroboration-2027-01-01.md. Day tally: 68.
