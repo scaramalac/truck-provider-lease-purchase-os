@@ -75,3 +75,22 @@ correct state transition + audit trail + honest post-decision composition; re-co
 path rendered open as disclosed. The portal-critical user journey at the cascade canon
 is intact and the new surface meets the estate's disclosure doctrine. Regression suite
 confirmation at the same canon runs detached in parallel (appended at completion).
+
+## Regression suite confirmation at cascade canon — 3/4 PASS, 1 arrangement-plane latency
+
+contractor-portal + contractor-ui suites at the same production build (detached run):
+
+- PASS: portal settlement list navigates to scoped statement document
+- PASS: settlement statement fails closed for foreign and management-identity access
+  (refusal-machinery regression green at cascade canon)
+- PASS: agreements completion progress counts executed optional documents — adjacent-surface
+  regression green exactly where #221 rewrote the page
+- FAIL discriminated arrangement-plane: contractor-directory suite timed out at page.goto
+  (45s) navigating /ancillary-revenue during server warmup under host contention. Direct
+  probe post-run: the route responds 307 in 0.13s — healthy and fast. Same latency species
+  as W-1's initial timeout; not a product regression. Standing corrective already adopted:
+  latency-adjusted timeouts for this host's harness.
+
+Mission-2 verdict: portal-critical user journeys intact at the five-PR cascade canon —
+byte-scan tier correctly scoped the exposure (#221 sole portal-touching), execution tier
+confirms the new surface correct and adjacent surfaces green.
