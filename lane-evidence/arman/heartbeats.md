@@ -264,3 +264,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — PR220 wiring corroborated byte-exact + latent inversion activated: terminal determination unpinned while same-altitude write-off is pinned; freeze correctly unpinned, deficit specific to determination branch
 - Evidence: arman-pr220-dispute-wiring-corroboration-2026-12-31.md. Day tally: 66.
+
+## 2027-01-01 — tranche-1 session-binding independently corroborated: validation triple correct, system carve-out unexploitable (role-derived), token-theft residual narrowed to within-victim-scope
+- Five-lane closure arc complete in ~30h. Evidence: arman-tranche1-session-binding-corroboration-2027-01-01.md. Day tally: 67.
