@@ -117,6 +117,7 @@ type FixtureState = {
   contractorUserId: string;
   contractorLegalName: string;
   sessionTokenHash: string;
+  contractorSessionTokenHash: string;
   revokedSessionTokenHash: string;
   managementPassword: string;
   customRoleCode: string;
@@ -167,6 +168,14 @@ async function arrangeFixtures(db: ClientBase, proof: string): Promise<FixtureSt
      values($1,$2,true,'127.0.0.1'::inet,'runtime-conformance',now()+interval '30 minutes',now(),$3)`,
     [managementUserId, revokedSessionTokenHash, organizationId]
   );
+  // wave-2B tranche conversions bind governed ceremonies to the server-side session;
+  // positive probes must arrange exactly what production always provides.
+  const contractorSessionTokenHash = crypto.randomBytes(32).toString('hex');
+  await db.query(
+    `insert into public.auth_sessions(user_id,session_token_hash,mfa_verified,ip_address,user_agent,expires_at,selected_organization_id)
+     values($1,$2,true,'127.0.0.1'::inet,'runtime-conformance',now()+interval '30 minutes',$3)`,
+    [contractorUserId, contractorSessionTokenHash, organizationId]
+  );
   await db.query('insert into public.auth_login_attempts(email,ip_address,success) values($1,$2,false)', [managementEmail, '127.0.0.1']);
   await db.query(`insert into public.mfa_enrollments(user_id,secret_ciphertext,confirmed_at) values($1,$2,now())`, [managementUserId, `conformance-${proof}-not-a-real-secret`]);
   await db.query(
@@ -185,6 +194,7 @@ async function arrangeFixtures(db: ClientBase, proof: string): Promise<FixtureSt
     contractorLegalName,
     sessionTokenHash,
     revokedSessionTokenHash,
+    contractorSessionTokenHash,
     managementPassword,
     customRoleCode,
     customPermissionCode
@@ -251,7 +261,7 @@ async function governedProbe(
   lane: RuntimeConformanceLane,
   functionIdentity: string,
   expectedColumns: string[],
-  context: { organizationId?: string | null; contractorId?: string | null; userId?: string | null },
+  context: { organizationId?: string | null; contractorId?: string | null; userId?: string | null; sessionTokenHash?: string | null },
   execute: (db: ClientBase) => Promise<{ rows: Record<string, unknown>[] }>,
   subjectEvidence: (rows: Record<string, unknown>[]) => boolean,
   connectionString: string,
@@ -259,7 +269,7 @@ async function governedProbe(
 ): Promise<GovernedProbeResult> {
   try {
     const rows = await withDbContext(
-      { actorType: lane, organizationId: context.organizationId ?? null, contractorId: context.contractorId ?? null, userId: context.userId ?? null },
+      { actorType: lane, organizationId: context.organizationId ?? null, contractorId: context.contractorId ?? null, userId: context.userId ?? null, sessionTokenHash: context.sessionTokenHash ?? null },
       async (db) => (await execute(db)).rows,
       connectionString
     );
@@ -557,7 +567,7 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
       'contractor',
       'public.legal_record_contractor_consent(text, text, boolean, boolean, boolean, boolean, text)',
       ['legal_record_contractor_consent'],
-      { organizationId: fixture.organizationId, contractorId: fixture.contractorId, userId: fixture.contractorUserId },
+      { organizationId: fixture.organizationId, contractorId: fixture.contractorId, userId: fixture.contractorUserId, sessionTokenHash: fixture.contractorSessionTokenHash },
       async (db) => db.query('select public.legal_record_contractor_consent($1,$2,true,true,true,true,null) as legal_record_contractor_consent', [fixture.contractorLegalName, `conformance-${proof}`]),
       (rows) => rows.length === 1 && isUuid(rows[0]?.legal_record_contractor_consent),
       contractorUrl,
