@@ -809,3 +809,4 @@
 - 2027-01-01T03:53:51Z `f3abc7da4` — PR218 MERGED canon 0296: write-off evidence immutability DB plane, attestation-laundering vector closed; PR219 in flight — escrow closure lifecycle + step-up PINNED (inversion repair); settlement render-truth exact-cent both altitudes
 - 2027-01-01T04:41:25Z `48d3059b3` — repair-wave inventory: 7 closures byte-verified 8 open ranked; PR219 merged inversion closed; PR220 wires dispute-freeze invocation path; canon 0296 — closure velocity matching discovery at deepest planes
 - 2027-01-01T05:33:26Z `8ef511a13` — wave-2B tranche-1 EXECUTION-VERIFIED: pivot+forge closed at injection depth — era's worst severity repaired; PR221 ESIGN withdrawal ceremony (the one missing mutation); virgin-chain 290/290 GREEN
+- 2027-01-01T05:46:36Z `3d1bc2da5` — ESIGN withdrawal closure verified all 7 spec atoms byte-exact — specification-to-repair inside one day; PR221/222 merged-state PASS; verification wave confirming closures multi-lane
