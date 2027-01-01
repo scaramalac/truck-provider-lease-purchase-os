@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { countActorControlledExportEvents } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { recordExportEvidence } from '@/lib/export-evidence';
 import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
 
@@ -30,7 +31,6 @@ async function arrangeProbeSession(organizationId: string, userId: string): Prom
   const rawToken = `secdef-count-raw-${suffix()}`;
   const { hashToken } = await import('@/lib/crypto');
   const tokenHash = hashToken(rawToken);
-  const { migrationFixtureDb } = await import('@/scripts/fixture-db');
   await migrationFixtureDb(async (db) => {
     await db.query(
       `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
