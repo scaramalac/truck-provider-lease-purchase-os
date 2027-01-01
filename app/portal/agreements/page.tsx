@@ -37,11 +37,18 @@ function stageSort(stageCode: string) {
 
 export default async function ContractorAgreementsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
-  const signingErrorMessage = signingOperatorMessage(params.signing_error);
+  const signingErrorMessage = signingOperatorMessage(params.signing_error); const signingErrorUnknown = typeof params.signing_error === 'string' && params.signing_error.length > 0 && !signingErrorMessage;
   const intentInvalid = params.signing_error === 'signature-intent-required';
   const inputInvalid = params.signing_error === 'signing-input-invalid';
   const errorAssociation = signingErrorMessage ? 'signing-error-feedback' : undefined;
   const electionErrorMessage = params.election_error && Object.prototype.hasOwnProperty.call(electionErrorMessages, params.election_error) ? electionErrorMessages[params.election_error] : null;
+  // wave-2A whitelist-gated silence construction hardened (refusal-coverage census completion
+  // 2027-01-01): unmapped election/signing/consent keys previously rendered NOTHING on this
+  // contractor-facing surface. The fallback is the outcome-uncertain class — universally
+  // truthful for unmapped paths, asserting no write state in either direction.
+  const electionErrorFallback = !electionErrorMessage && typeof params.election_error === 'string' && params.election_error.length > 0
+    ? 'This election action’s outcome could not be confirmed. Check your election status below before retrying.'
+    : null;
   const context = await requireContractorContext('legal.workflow.read_self');
   const flashMessage = await consumeEnforcementFlash(typeof params.flash === 'string' ? params.flash : null, '/portal/agreements', { actorType: 'contractor', organizationId: context.organizationId, userId: context.session.userId, contractorId: context.contractorId ?? null });
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
@@ -128,7 +135,7 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
       {params.error === 'contractor-not-active' ? <div className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">Your contractor record is no longer active, so agreements and signing are read-only: document status remains visible but consent and signature actions cannot be submitted.</div> : null}
 
       {!data.workflow ? <Card title="No legal workflow"><Pill tone="amber">insufficient data</Pill><p className="mt-3 text-sm text-muted">No deterministic legal workflow exists for this contractor yet. Missing workflow data is not treated as approval or completion.</p></Card> : <>
-        {signingErrorMessage ? <p id="signing-error-feedback" role="alert" aria-live="assertive" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p role="alert" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{flashMessage}</p> : null}
+        {signingErrorMessage ? <p id="signing-error-feedback" role="alert" aria-live="assertive" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}{signingErrorUnknown ? <p role="alert" className="rounded-2xl border border-warning/30 bg-warning/10 p-3 text-sm text-foreground">This signing action’s outcome could not be confirmed. Check the document status on this page before retrying.</p> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p role="alert" className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{flashMessage}</p> : null}
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <MetricCard label="Completion progress" value={`${completionPercent}%`} detail={`${completed} of ${required} required documents completed`} tone="blue" icon={<ShieldCheck className="h-5 w-5" />} />
@@ -140,7 +147,7 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
 
         {data.contractInstanceId ? <Card title="Financing election" subtitle="TP-LP-040 requires your affirmative election of exactly one financing structure. Nothing is pre-selected; corrections before signing supersede the prior election and keep the full lineage.">
           {data.election ? <p className="mb-3 text-sm">Current election: <strong>{data.election.structure.replaceAll('_', ' ')}</strong>{data.election.provider_legal_name ? ` - ${data.election.provider_legal_name}` : ''} affirmed {data.election.affirmed_at.slice(0, 10)}. Submitting again supersedes this election with a correction.</p> : <p className="mb-3 text-sm text-muted">No financing election recorded yet. Generation of your contract package is blocked until exactly one affirmative election exists.</p>}
-          {electionErrorMessage ? <p className="mb-3 rounded-xl border border-danger/30 bg-danger/10 p-2 text-sm" role="alert">{electionErrorMessage}</p> : null}
+          {electionErrorMessage ? <p className="mb-3 rounded-xl border border-danger/30 bg-danger/10 p-2 text-sm" role="alert">{electionErrorMessage}</p> : null}{electionErrorFallback ? <p className="mb-3 rounded-xl border border-warning/30 bg-warning/10 p-2 text-sm" role="alert">{electionErrorFallback}</p> : null}
           {data.recordedElection ? <p className="mb-3 rounded-xl border border-green-500/30 bg-green-500/10 p-2 text-sm">Your financing election ({data.recordedElection.structure.replaceAll('_', ' ')}, affirmed {data.recordedElection.affirmed_at.slice(0, 10)}, record {data.recordedElection.id.slice(0, 8)}) was recorded with actor, session, timestamp and canonical hash evidence.</p> : null}
           <form action={recordFinancingElectionAction} className="grid gap-3">
             <input type="hidden" name="contractInstanceId" value={data.contractInstanceId} />
@@ -178,7 +185,7 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
               <li>No fee, penalty or condition is imposed on withdrawal.</li>
             </ul>
           </div>
-          {params.consent_error === 'no-current-consent-grant' ? <p role="alert" className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Withdrawal not recorded: there is no current consent grant to withdraw. Nothing was written.</p> : null}
+          {params.consent_error === 'no-current-consent-grant' ? <p role="alert" className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Withdrawal not recorded: there is no current consent grant to withdraw. Nothing was written.</p> : null}{params.consent_error && params.consent_error !== 'no-current-consent-grant' ? <p role="alert" className="mb-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">This consent action’s outcome could not be confirmed. Check your consent status on this page before retrying.</p> : null}
           <form action={withdrawElectronicConsentAction} className="grid gap-4">
             <label className="grid gap-2 text-sm font-semibold">Type your legal name<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" /></label>
             <label className="flex items-start gap-3 text-sm leading-6"><input name="withdrawalAffirmation" type="checkbox" required className="mt-1 h-4 w-4" />I affirmatively withdraw my consent to receive and sign documents electronically, having read the consequences disclosed above.</label>

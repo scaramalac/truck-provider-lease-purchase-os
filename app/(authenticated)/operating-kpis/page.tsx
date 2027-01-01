@@ -59,13 +59,18 @@ export default async function OperatingKpisPage({ searchParams }: { searchParams
     return { definition, live, snapshot };
   });
   const trendPoints = data.trend.rows.map((row) => ({ period: row.period_end, metric: row.name, value: row.value_numeric === null ? null : Number(row.value_numeric) }));
-  const errorMessages: Record<string, string> = {
+  // wave-2A whitelist-gated silence construction hardened (refusal-coverage census completion
+// 2027-01-01): the errorMessages map is manually synchronized with the emission keyspace — any
+// future or drifted key previously rendered NOTHING (texture-4 silence). The fallback is the
+// outcome-uncertain class, universally truthful for unmapped paths and asserting no write state.
+const kpiRefusalFallback = 'KPI action outcome could not be confirmed. Verify the alert and snapshot records on this page before retrying.';
+const errorMessages: Record<string, string> = {
     'invalid-period': 'KPI validation failed: Invalid reporting period.',
     'invalid-reporting-period': 'KPI validation failed: Reporting period does not match the selected mode.',
     'alert-not-found': 'KPI alert could not be found.',
     'stale-or-missing-alert': 'KPI alert is stale or no longer open. Refresh and try again.'
   };
-  const errorMessage = periodModeError ? `KPI validation failed: ${periodModeError}` : (typeof params.error === 'string' ? (errorMessages[params.error] ?? null) : null);
+  const errorMessage = periodModeError ? `KPI validation failed: ${periodModeError}` : (typeof params.error === 'string' ? (errorMessages[params.error] ?? kpiRefusalFallback) : null);
   return <div className="space-y-6">
     <div><Pill tone="amber">Synthetic data quality separated from actual results</Pill><h1 className="mt-3 text-3xl font-bold">Operating KPIs</h1><p className="mt-2 max-w-4xl text-sm text-muted">Metrics use source records in the development database. Missing data is shown as insufficient rather than zero. Alerts are management investigation signals only and must never trigger automatic punishment for freight rejection, complaints, or contractual rights.</p></div>
     {errorMessage ? <p className="rounded-lg bg-red-50 p-3 text-sm text-red-900">{errorMessage}</p> : null}
