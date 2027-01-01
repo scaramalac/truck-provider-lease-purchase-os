@@ -553,3 +553,20 @@
 - CTO tranche1-implementation-verified filing present — the wave-2B first tranche verified at implementation altitude across lanes; escrow F-byte repairs byte-verified (dana); audit-attribution closure spec-exceeding (angel)
 - Canon velocity texture: three migrations landed in one wake window — the wave-2B execution era is at full speed; dispute-branch 0289 atom remains valid but increasingly deep in the interleave tail
 - Watch updated: tranches 2-4 materialization; pin landing; evaluator fork + helper alignment; dispute 0289 merge; iteration-9
+
+## 2027-01-01 (cycle — nine-migration day registered, tranche branches confirmed merged-state)
+
+- Metric heartbeat registers **nine migrations in one day** — the wave-2B execution era's velocity quantified. Tranche branches confirmed unchanged at the exact shas my atoms pre-registered (9436a83b9/9b2557526) — meaning the merges executed from the reviewed state without post-review mutation, consistent with the 3/3 byte-exact discharge. The branch-immutability texture between capture and merge is the ideal case for the atom discipline
+- Canon steady 293/0299; dispute branch unchanged (0289 atom valid); no new CTO items; resolver-oracle severity upgraded co-equal on the security plane (adjacent, not migration-bearing)
+- Dana tranche-1 definer census byte-verified — tranche-1 semantic verification layered over my byte-fidelity discharge, same layering pattern as the wave migrations
+- Watch unchanged: tranches 2-4 materialization; pin landing; evaluator fork + helper alignment; dispute 0289 merge; iteration-9
+
+## 2027-01-01 (cycle — canon 0300, cascade velocity honestly registered)
+
+- **Canon 0300 (PR225 tranche-1c step-up session-binding) — captured post-merge** `0c741012ff8aced5dc6d16dac960f1fa3a9f622fd2696e01297162924d57bc7a len:6852`. Honest registration: cascade velocity is outpacing per-wake census cadence — tranche-1c was not in the armed branch set, so capture is degraded-comparison again. The discipline's correct form at this velocity: re-arm census EVERY wake against the full wave2b-* branch pattern, not only when evidence of new vehicles surfaces. Registering the failure mode precisely: arming latency > merge latency at cascade velocity
+- Canon 294 files / head 0300; dispute branch unchanged; tranche cascade executing across sub-tranches (1c texture implies a/b/c slicing within tranche 1)
+- Watch updated: tranche cascade continuation; pin landing; evaluator fork + helper alignment; dispute 0289 merge; iteration-9
+
+## 2027-01-01 (supplement — 0301 ARMED pre-merge, corrected discipline executing)
+
+- **0301 controlled_export_count_session_binding pre-registered at branch state** `fe5c5451d8f6e2bef10a9cdea3e0a0102547e565116908e859c1342560c77f32 len:3271` on wave2b-export-count-session-binding @ bced9b0dd — unmerged at capture time (canon 0300). The corrected per-wake re-arm census executed immediately after registration and produced an armed atom the same cycle — arming latency now inside merge latency for the first time in the cascade era. stepup-session-binding branch carries nothing beyond already-merged 0300
