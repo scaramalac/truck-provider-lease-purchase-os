@@ -11,19 +11,29 @@ import { firstOrganization, suffix } from './helpers';
 // credential lanes; the app-tier ordering is byte-pinned (security's honest
 // registration: this plane is app-tier, probe execution may be byte-only).
 
-type Fixture = { organizationId: string; managementUserId: string };
+type Fixture = { organizationId: string; managementUserId: string; tokenHash: string };
 
+// Wave-2B tranche-1c (0300) conversion texture: the scoped ceremony functions now bind
+// organization and actor to the server-side session, so genuine-path atoms arrange exactly
+// what production always provides — a real session row for the acting user — and carry the
+// hash through the transaction context. Arrangement composition, not behavior change.
 async function fixture(): Promise<Fixture> {
   const organizationId = await firstOrganization();
   const tag = suffix();
   return migrationFixtureDb(async (db) => {
     const mgmt = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`stepup-mgmt-${tag}@example.invalid`, `StepUp Probe Manager ${tag}`]);
-    return { organizationId, managementUserId: mgmt.rows[0]!.id };
+    const tokenHash = `srsu-session-${tag}`;
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [mgmt.rows[0]!.id, tokenHash, organizationId]
+    );
+    return { organizationId, managementUserId: mgmt.rows[0]!.id, tokenHash };
   });
 }
 
 async function recordAttempt(fx: Fixture, input: { success: boolean; throttled: boolean; species: string | null; userId?: string; actionClass?: string }) {
-  return withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: input.userId ?? fx.managementUserId }, async (db) => {
+  return withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: input.userId ?? fx.managementUserId, sessionTokenHash: fx.tokenHash }, async (db) => {
     await db.query(`select public.step_up_record_attempt_scoped($1,$2,$3,$4,$5,$6)`, [
       fx.organizationId, input.userId ?? fx.managementUserId, input.actionClass ?? 'financial_approval', input.success, input.throttled, input.species
     ]);
@@ -31,7 +41,7 @@ async function recordAttempt(fx: Fixture, input: { success: boolean; throttled: 
 }
 
 async function failureCount(fx: Fixture, actionClass: string = 'financial_approval'): Promise<number> {
-  return withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.managementUserId }, async (db) => {
+  return withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.managementUserId, sessionTokenHash: fx.tokenHash }, async (db) => {
     const counted = await db.query<{ c: number }>(`select public.step_up_recent_failure_count_scoped($1,$2,$3,$4) as c`, [fx.organizationId, fx.managementUserId, actionClass, 15]);
     return Number(counted.rows[0]!.c);
   });
@@ -58,7 +68,7 @@ describe('step-up attempt visibility — SR-SU atoms (0293)', () => {
     // readback through the management lane — the intended defender consumer
     // (system holds append_only by design: evidence is never mutated, and the
     // organization-scoped RLS read is the legitimate inspection path).
-    const rows = await withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.managementUserId }, async (db) => db.query(
+    const rows = await withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.managementUserId, sessionTokenHash: fx.tokenHash }, async (db) => db.query(
       `select success,throttled,failure_species,action_class from auth_step_up_attempts where organization_id=$1 and user_id=$2`,
       [fx.organizationId, fx.managementUserId]
     ));
@@ -99,7 +109,7 @@ describe('step-up attempt visibility — SR-SU atoms (0293)', () => {
     const fx = await fixture();
     await recordAttempt(fx, { success: false, throttled: false, species: 'replayed_or_consumed' });
     await recordAttempt(fx, { success: false, throttled: false, species: 'ceremony_refused' });
-    const rows = await withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.managementUserId }, async (db) => db.query(
+    const rows = await withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.managementUserId, sessionTokenHash: fx.tokenHash }, async (db) => db.query(
       `select failure_species from auth_step_up_attempts where organization_id=$1 and user_id=$2 order by created_at`,
       [fx.organizationId, fx.managementUserId]
     ));
@@ -148,7 +158,7 @@ describe('step-up attempt visibility — SR-SU atoms (0293)', () => {
     // impersonation: the transaction user context is the fixture manager, but the
     // recorded actor is pinned to it — passing a different user must fail closed
     await expect(
-      withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.managementUserId }, async (db) => {
+      withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.managementUserId, sessionTokenHash: fx.tokenHash }, async (db) => {
         await db.query(`select public.step_up_record_attempt_scoped($1,$2,$3,$4,$5,$6)`, [fx.organizationId, otherId, 'financial_approval', false, false, 'invalid_code']);
       })
     ).rejects.toThrow(/actor scope/);
