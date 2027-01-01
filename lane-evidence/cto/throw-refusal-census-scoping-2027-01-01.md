@@ -56,3 +56,26 @@ machinery violations that must never be keyed. Repair shape registered for the t
 refusal-definite validation/authority throws convert to keyed redirects (feeding the
 refusal-copy census keyspace); invariant crashes remain throws by design. Two classes,
 same doctrine as PR212 — crash-texture is not exempt from truthfulness discipline.
+
+
+## CRITICAL REFINEMENT — the catch-all passthrough genus (byte-verified in admin-users.ts)
+
+The useActionState-shaped actions do not crash to redacted digests: their terminal catch
+returns `error instanceof Error ? error.message : '<fallback>'` — **raw internal error
+text is returned to the operator verbatim**. Two defects in one texture:
+
+1. machinery internals leak into operator-visible copy: governed-RPC failure messages,
+   constraint text, and invariant-violation detail ('Governed invitation issuance omitted
+   token material') narrate the enforcement shape to anyone who can reach the form —
+   information exposure at the exact plane the enforcement lives on;
+2. no distinction between refusal-definite operator-correctable messages (appropriately
+   visible — 'Invitation is invalid or expired') and machinery violations (must never be
+   visible), because the passthrough is uniform.
+
+Meanwhile the redirect-shaped actions in the same file re-throw after the step-up carve-out
+(revokeUserSessionsAction) — redacted digest texture, zero operator feedback. The estate
+thus carries BOTH failure textures inconsistently within one file. Tranche repair shape,
+registered: keyed user-safe messages for the refusal-definite classes; generic
+non-revealing operator copy + server-side detail retention for machinery violations;
+invariant crashes remain loud internally but never narrate internals outward. The
+classification schema gains axis 5: **passthrough exposure** (verbatim / redacted / keyed).
