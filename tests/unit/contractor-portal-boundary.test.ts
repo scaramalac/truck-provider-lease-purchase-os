@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 
 describe('contractor portal mutation and exposure boundary', () => {
@@ -198,7 +199,7 @@ describe('contractor portal mutation and exposure boundary', () => {
       [organizationId, fixture.versionId]
     )));
 
-    await systemDb(async (db) => db.query(`delete from contractor_ancillary_charge_disclosures where organization_id=$1 and charge_event_id=$2`, [organizationId, writeCharge.rows[0]!.id]));
+    await migrationFixtureDb(async (db) => db.query(`delete from contractor_ancillary_charge_disclosures where organization_id=$1 and charge_event_id=$2`, [organizationId, writeCharge.rows[0]!.id]));
     await expectRlsDenied(contractorWrite(async (db) => db.query(
       `insert into contractor_ancillary_charge_disclosures(organization_id,charge_event_id,contractor_id,service_catalog_id,invoice_number,service_date,status,contractor_charge_cents,contractor_publication_state)
        values($1,$2,$3,$4,$5,current_date,'reversed',10000,'published')`,
@@ -214,7 +215,7 @@ describe('contractor portal mutation and exposure boundary', () => {
     )));
     await systemDb(async (db) => db.query(`update ancillary_service_charge_events set updated_at=now() where organization_id=$1 and id=$2`, [organizationId, writeCharge.rows[0]!.id]));
 
-    await systemDb(async (db) => db.query(`delete from contractor_rental_equipment_disclosures where organization_id=$1 and rental_assignment_id=$2`, [organizationId, fixture.rentalAssignmentId]));
+    await migrationFixtureDb(async (db) => db.query(`delete from contractor_rental_equipment_disclosures where organization_id=$1 and rental_assignment_id=$2`, [organizationId, fixture.rentalAssignmentId]));
     await expectRlsDenied(contractorWrite(async (db) => db.query(
       `insert into contractor_rental_equipment_disclosures(organization_id,rental_assignment_id,contractor_id,inventory_tag,description,status,rental_start)
        values($1,$2,$3,'x','x','active',current_date)`,
@@ -230,7 +231,7 @@ describe('contractor portal mutation and exposure boundary', () => {
     )));
     await systemDb(async (db) => db.query(`update rental_equipment_assignments set updated_at=now() where organization_id=$1 and id=$2`, [organizationId, fixture.rentalAssignmentId]));
 
-    await systemDb(async (db) => db.query(`delete from contractor_maintenance_service_disclosures where organization_id=$1 and maintenance_order_id=$2`, [organizationId, fixture.maintenanceOrderId]));
+    await migrationFixtureDb(async (db) => db.query(`delete from contractor_maintenance_service_disclosures where organization_id=$1 and maintenance_order_id=$2`, [organizationId, fixture.maintenanceOrderId]));
     await expectRlsDenied(contractorWrite(async (db) => db.query(
       `insert into contractor_maintenance_service_disclosures(organization_id,maintenance_order_id,contractor_id,invoice_number,service_category,description,status,created_at)
        values($1,$2,$3,'x','other','x','completed',now())`,
