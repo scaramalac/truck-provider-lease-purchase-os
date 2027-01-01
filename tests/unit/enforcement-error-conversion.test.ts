@@ -60,7 +60,11 @@ describe('genuine mutation probe — exact observed repro at the error-interface
       await c.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [org.id, probeUser.id]);
       await c.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'financial_controller') on conflict do nothing`, [org.id, approverUser.id]);
       const le = (await c.query(`select id from legal_entities where organization_id=$1 limit 1`, [org.id])).rows[0];
-      const period = (await c.query(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status) values($1,$2,'2027-02-01','2027-02-28','open') returning id`, [org.id, le.id])).rows[0];
+      // Coexist-tolerant arrangement: the dynamic seed provisions this window for every entity,
+      // so the probe reuses the pre-existing period when present and only then owns no cleanup for it.
+      const insertedPeriod = (await c.query(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status) values($1,$2,'2027-02-01','2027-02-28','open') on conflict (organization_id,legal_entity_id,period_start,period_end) do nothing returning id`, [org.id, le.id])).rows[0];
+      const period = insertedPeriod ?? (await c.query(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start='2027-02-01' and period_end='2027-02-28' and status='open' limit 1`, [org.id, le.id])).rows[0];
+      if (!period) throw new Error('probe accounting period arrangement failed');
       const accounts = (await c.query(`select id from ledger_accounts where organization_id=$1 limit 2`, [org.id])).rows;
       if (accounts.length < 2) throw new Error('seeded ledger accounts required');
       const lines = JSON.stringify([
@@ -72,7 +76,7 @@ describe('genuine mutation probe — exact observed repro at the error-interface
          values($1,$2,'probe',concat('pe4-repro-',gen_random_uuid()::text),'approved',$3,$4,true) returning id`,
         [org.id, le.id, probeUser.id, approverUser.id]
       )).rows[0];
-      return { orgId: org.id, leId: le.id, batchId: batch.id, periodId: period.id, lines, posterId: probeUser.id };
+      return { orgId: org.id, leId: le.id, batchId: batch.id, periodId: period.id, ownsPeriod: Boolean(insertedPeriod), lines, posterId: probeUser.id };
     });
     let caught: unknown = null;
     await migrationFixtureDb(async (c) => {
@@ -96,7 +100,7 @@ describe('genuine mutation probe — exact observed repro at the error-interface
     // cleanup probe fixture (best-effort; fixtures are collision-free by construction)
     await migrationFixtureDb(async (c) => {
       await c.query(`delete from posting_batches where id=$1`, [fixture.batchId]);
-      await c.query(`delete from accounting_periods where id=$1`, [fixture.periodId]);
+      if (fixture.ownsPeriod) await c.query(`delete from accounting_periods where id=$1`, [fixture.periodId]);
     });
   }, 30000);
 });
