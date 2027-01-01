@@ -243,3 +243,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — actor-identity census corroborated: degradation + fail-closed + re-verification all byte-exact; install-time-only assertion drift-window registered
 - Zero event triggers estate-wide; post-migration membership GRANT would silently re-open the nailed hole. Third consecutive security-series corroboration. Evidence: arman-actor-identity-census-corroboration-2026-12-31.md.
+
+## 2026-12-31 — retroactivity census corroborated: single-mint re-confirmed, contractor RLS byte-exact; atom-mapping correction closed, wave-2C oracle convergent across three lanes
+- Evidence: arman-retroactivity-census-corroboration-2026-12-31.md. Day tally: 60.
