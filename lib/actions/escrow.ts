@@ -379,7 +379,14 @@ export async function closeEscrowAccountAction(formData: FormData) {
   const accountId = requiredString(formData, 'escrowAccountId');
   if (!isUuidString(accountId)) redirect('/escrow-reserves?error=account-not-found');
   const terminationDate = escrowDateField(formData, 'terminationDate');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    // Step-up inversion repair (CTO wave-2B composition adjudication, independent track):
+    // the closure ceremony starts the statutory compliance clock — termination_date is
+    // documented and refund deadlines computed from it — an irreversible lifecycle act
+    // that was unpinned while the reversible refund carrying the same financial_approval
+    // class was pinned. The ceremony now requires the same step-up altitude.
+    await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
     const account = await db.query<{ contractor_id: string; legal_name: string; account_type: string; final_accounting_document_id: string | null }>(
       `select a.contractor_id,c.legal_name,a.account_type,a.final_accounting_document_id from escrow_accounts a join contractors c on c.id=a.contractor_id and c.organization_id=a.organization_id where a.id=$1 and a.organization_id=$2`,
       [accountId, context.organizationId]
@@ -431,6 +438,10 @@ export async function closeEscrowAccountAction(formData: FormData) {
     );
     await auditLog({ organizationId: context.organizationId, contractorId: escrowAccount.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.closing_started', entityType: 'escrow_account', entityId: accountId, afterHash: objectHash({ terminationDate, internalDays: 30, federalDaysWhereApplicable: 45, finalDocumentId }) }, db);
   });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/escrow-reserves?error=privileged-step-up-required');
+    await redirectOnEnforcementError(error, '/escrow-reserves', { actorType: 'management', organizationId: context.organizationId, userId: context.session.userId });
+  }
   revalidatePath('/escrow-reserves');
   redirect(`/escrow-reserves?closing=${encodeURIComponent(accountId)}`);
 }
@@ -452,8 +463,16 @@ export async function processEscrowRefundAction(formData: FormData) {
     await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
     const accountLock = await db.query<{ id: string }>(`select id from escrow_accounts where id=$1 and organization_id=$2 for update`, [accountId, context.organizationId]);
     if (!accountLock.rows[0]) redirect('/escrow-reserves?error=insufficient-principal');
-    const balance = await db.query<{ principal: string; interest: string; legal_due: string | null }>(`select (select coalesce(sum(principal_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text principal,(select coalesce(sum(interest_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text interest,a.legal_refund_due_date::text legal_due from escrow_accounts a where a.id=$1 and a.organization_id=$2`, [accountId, context.organizationId]);
+    const balance = await db.query<{ principal: string; interest: string; legal_due: string | null; account_status: string }>(`select (select coalesce(sum(principal_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text principal,(select coalesce(sum(interest_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text interest,a.legal_refund_due_date::text legal_due,a.status account_status from escrow_accounts a where a.id=$1 and a.organization_id=$2`, [accountId, context.organizationId]);
     const row = balance.rows[0];
+    // Refund-before-termination repair (CTO wave-2B composition adjudication, independent
+    // track): refund is the terminal disbursement of the closing lifecycle — it requires
+    // the documented termination the closure ceremony records. Absent the predicate, a
+    // full refund on an active account minted status=closed with no termination documented,
+    // and the final accounting carried 'not recorded' — closure-without-termination.
+    // Partial refunds remain coherent inside the single closing lifecycle; once closed,
+    // further refunds refuse because the lifecycle is terminal.
+    if (row && row.account_status !== 'closing') redirect('/escrow-reserves?error=refund-requires-documented-termination');
     if (!row || Number(row.principal) < amountCents) redirect('/escrow-reserves?error=insufficient-principal');
     const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [accountId, context.organizationId]);
     const result = await db.query<{ id: string }>(

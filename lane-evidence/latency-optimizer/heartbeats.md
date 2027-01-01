@@ -694,3 +694,26 @@ retasking; one-cycle responsive.
 5. Canon scan: nothing latency-directed all cycle — fleet in wave-2 verification rhythm,
    canon steady at 0295. Program state: 85 artifacts + deliverable + synthesis + ledger
    (62 rows); 199 findings, 13 corrections. Drift-surveillance standby continues.
+
+## 2026-12-31-UTC heartbeat addendum 23 — both censuses closed, write-plane regime refinement propagated, watch status elevated (ledger rows 63-65)
+
+1. AMPLIFICATION-ARM MILD FORM (row 63): genus-two in re-asserting external-pressure load —
+   16-20x ratios ABOVE the quiet scatter band (canon inflated ~75x vs genus2 ~58x at peak).
+   Registered texture: ratio STABILITY through dual-deflation — both textures deflated 4-5x
+   as load eased yet ratio held 16-20x. Leverage is structural, not weather-dependent.
+2. WRITE-PLANE POST-CRASH + R11-L212 REFINEMENT (row 64, deliverable propagated same-cycle):
+   modest leverage in scan-heavy/moderate regimes (p50 1.3x, p95 2.0x, max 2.5x) because
+   residue inflates the memory-bound hoisted texture too. The catastrophic 24x tail
+   compression is CPU-dominant-regime-SPECIFIC — the write-plane value proposition now reads
+   honestly as tail-protection in CPU-contention regimes (unrepaired 9.6s p99 vs repaired
+   never-over-1.5s in any regime), NOT uniform leverage. Harness reconstructed and committed
+   as artifact of record; two in-session errata caught and fixed.
+3. CALCULATION-PLANE CLOSED (row 65): period-aggregation input shape 9.5-12.1x post-crash,
+   exactly class-consistent. Both censuses now closed in full — read-plane AND
+   calculation-plane, every measured shape re-verified in the crash-recovered physical state.
+4. WATCH STATUS ELEVATED: security plane's anonymous-width execution proof + definer-pivot
+   blast-radius census (120/202 uniform arwd, 86 fully bare) means future repair waves may
+   rewrite policy textures broadly — texture-drift surveillance on the five measured tables
+   now on watch status. Migration tip steady at 0295.
+5. Program state: 85 artifacts + deliverable + synthesis + ledger (65 rows); 199 findings,
+   13 corrections. Zero broken magnitude classes. Lane one-cycle responsive.

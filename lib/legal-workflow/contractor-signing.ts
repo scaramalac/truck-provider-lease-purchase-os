@@ -31,6 +31,28 @@ export async function recordContractorElectronicConsent(db: Db, input: {
   return result.rows[0]!.id;
 }
 
+export async function withdrawContractorElectronicConsent(db: Db, input: {
+  consentDocumentVersion: string;
+  typedLegalName: string;
+  affirmativeWithdrawal: boolean;
+  identityAssertion: boolean;
+  ipAddress?: string | null;
+  userAgent?: string | null;
+}) {
+  const result = await db.query<{ id: string }>(
+    `select public.legal_withdraw_contractor_consent($1,$2,$3,$4,$5,$6) as id`,
+    [
+      input.typedLegalName,
+      input.consentDocumentVersion,
+      input.affirmativeWithdrawal,
+      input.identityAssertion,
+      Boolean(input.ipAddress),
+      userAgentHash(input.userAgent)
+    ]
+  );
+  return result.rows[0]!.id;
+}
+
 export async function beginContractorEmbeddedSigning(db: Db, input: {
   signatureEnvelopeRecipientId: string;
   typedLegalName: string;

@@ -27,6 +27,16 @@ vi.mock('next/navigation', () => ({
   }
 }));
 
+// Wave-2B session-binding harness: production request lanes always carry a server-side
+// session binding, so the next/headers cookie jar is mocked to serve the raw token whose
+// hash the arranged auth_sessions row carries — exactly what production provides.
+const sessionCookieState = vi.hoisted(() => ({ rawToken: '' }));
+vi.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (name: string) => (name === 'lpos_session' && sessionCookieState.rawToken ? { value: sessionCookieState.rawToken } : undefined)
+  })
+}));
+
 let actorUserId = '';
 let currentOrganizationId = '';
 
@@ -97,6 +107,14 @@ async function createFixture(tag: string, periodStart: string, freightAmountCent
     }
     await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, actorIds[2]!]);
     void ownerId;
+    const rawToken = `test-session-${tag}`;
+    const { hashToken } = await import('@/lib/crypto');
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [actorIds[0]!, hashToken(rawToken), organizationId]
+    );
+    sessionCookieState.rawToken = rawToken;
     return { organizationId, contractInstanceId, contractorId, actorIds };
   });
 }

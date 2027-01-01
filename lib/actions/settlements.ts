@@ -1374,7 +1374,7 @@ export async function transitionFloorDeferralDisputeAction(formData: FormData) {
     }
     await auditLog({ organizationId: context.organizationId, contractorId: deferral.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.floor_deferral_dispute_transition', entityType: 'settlement_floor_deferral', entityId: deferralId, afterHash: objectHash({ targetStatus, reason }) }, db);
   });
-  redirect('/settlements?dispute-transition=recorded');
+  redirect(`/settlements?disputeTransition=${encodeURIComponent(deferralId)}`);
 }
 
 export async function postSettlementAction(formData: FormData) {

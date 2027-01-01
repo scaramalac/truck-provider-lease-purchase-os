@@ -19,6 +19,16 @@ vi.mock('next/navigation', () => ({
   }
 }));
 
+// Wave-2B session-binding harness: production request lanes always carry a server-side
+// session binding, so the next/headers cookie jar is mocked to serve the raw token whose
+// hash the arranged auth_sessions row carries — exactly what production provides.
+const sessionCookieState = vi.hoisted(() => ({ rawToken: '' }));
+vi.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (name: string) => (name === 'lpos_session' && sessionCookieState.rawToken ? { value: sessionCookieState.rawToken } : undefined)
+  })
+}));
+
 let actorUserId = '';
 
 // Event-identity echo conversion (fixture-plane repair 2026-12-28): success echoes carry the
@@ -95,6 +105,14 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
     // poster must hold ledger.post. Dual-role (grantable production texture) arranged; the batch
     // preparer remains the distinct prepare actor, satisfying SoD. Registered for redesign absorption.
     await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, actorIds[2]!]);
+    const rawToken = `test-session-${tag}`;
+    const { hashToken } = await import('@/lib/crypto');
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [actorIds[0]!, hashToken(rawToken), organizationId]
+    );
+    sessionCookieState.rawToken = rawToken;
     void ownerId;
     return { organizationId, contractInstanceId, contractorId, actorIds };
   });
@@ -580,7 +598,7 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
       deferralId: deferral.rows[0]!.id,
       disputeStatus: 'disputed_frozen',
       disputeReason: 'synthetic dispute freeze between draft and posting'
-    }), corrector!, '/settlements?dispute-transition=recorded');
+    }), corrector!, `/settlements?disputeTransition=${deferral.rows[0]!.id}`);
 
     // posting must fail closed: a frozen amount must never be collected, and the
     // activation-time trigger is the enforcement boundary. Nothing activates.
@@ -651,7 +669,7 @@ describe('PF-RES-3 dispute transition action', () => {
       deferralId: fixture.deferralId,
       disputeStatus: 'disputed_frozen',
       disputeReason: 'contractor good-faith dispute evidence received'
-    }), fixture.correctorId, '/settlements?dispute-transition=recorded');
+    }), fixture.correctorId, `/settlements?disputeTransition=${fixture.deferralId}`);
   }
 
   it('records freeze transitions idempotently through the governed action', async () => {
@@ -707,7 +725,7 @@ describe('PF-RES-3 dispute transition action', () => {
       disputeStatus: 'finally_determined',
       disputeReason: 'dispute finally determined contractor-caused under the contractual dispute process',
       disputeOutcome: 'contractor_caused'
-    }), fixture.correctorId, '/settlements?dispute-transition=recorded');
+    }), fixture.correctorId, `/settlements?disputeTransition=${fixture.deferralId}`);
     const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
       `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
       [fixture.organizationId, fixture.deferralId]
@@ -736,7 +754,7 @@ describe('PF-RES-3 dispute transition action', () => {
       disputeStatus: 'finally_determined',
       disputeReason: 'dispute finally determined not contractor-caused under the contractual dispute process',
       disputeOutcome: 'not_contractor_caused'
-    }), fixture.correctorId, '/settlements?dispute-transition=recorded');
+    }), fixture.correctorId, `/settlements?disputeTransition=${fixture.deferralId}`);
     const determined = await systemDb(async (db) => db.query<{ dispute_status: string; amount_outstanding_cents: string }>(
       `select dispute_status,amount_outstanding_cents::text from settlement_floor_deferral_open_balances where organization_id=$1 and settlement_floor_deferral_id=$2`,
       [fixture.organizationId, fixture.deferralId]
@@ -845,5 +863,25 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
        select $1,id,'settlement_source_to_statement',date '2026-06-01',date '2026-06-07',1000,1000,'matched',$2 from legal_entities where organization_id=$1 limit 1`,
       [organizationId, actor.rows[0]!.id]
     ))).rejects.toThrow(/reconciliation_records_approved_exception_disposition_ck/);
+  });
+});
+
+describe('dispute-freeze invocation-path wiring (enforcement-quarantine repair pin)', () => {
+  // Delta-734/738 census genus: correct machinery hermetically sealed — lattice-tested action
+  // with zero invocation path is decorative sequencing. This atom pins the wiring itself:
+  // the settlements page must reference the governed action in a live form so the ceremony
+  // is reachable by operators. If the form is removed, this atom fails and the quarantine
+  // regression is caught rather than silently re-sealed.
+  it('settlements page wires the dispute-transition ceremony into a reachable form', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const pageSource = readFileSync(join(process.cwd(), 'app/(authenticated)/settlements/page.tsx'), 'utf8');
+    expect(pageSource).toContain('transitionFloorDeferralDisputeAction');
+    expect(pageSource).toContain("from '@/lib/actions/settlements'");
+    expect(pageSource).toMatch(/action=\{transitionFloorDeferralDisputeAction\}/);
+    expect(pageSource).toContain('name="disputeStatus"');
+    expect(pageSource).toContain('name="disputeReason"');
+    expect(pageSource).toContain('name="disputeOutcome"');
+    expect(pageSource).toContain('name="deferralId"');
   });
 });
