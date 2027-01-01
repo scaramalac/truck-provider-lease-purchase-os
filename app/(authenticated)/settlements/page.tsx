@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { isUuidString } from '@/lib/validation-guards';
-import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveReconciliationExceptionAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, triageReconciliationOpenAction, voidSettlementAction, prepareNegativeBalanceWriteOffAction, completeNegativeBalanceWriteOffAction, cancelNegativeBalanceWriteOffAction } from '@/lib/actions/settlements';
+import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveReconciliationExceptionAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, triageReconciliationOpenAction, voidSettlementAction, prepareNegativeBalanceWriteOffAction, completeNegativeBalanceWriteOffAction, cancelNegativeBalanceWriteOffAction, transitionFloorDeferralDisputeAction } from '@/lib/actions/settlements';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { StepUpForm } from '@/components/step-up-form';
@@ -104,6 +104,15 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
         where b.organization_id=$1
         order by b.created_at desc limit 100`, [context.organizationId]
     );
+    const openDeferrals = await db.query(
+      `select d.id,c.legal_name,d.source_line_type,d.description,b.amount_outstanding_cents::text,b.original_deferral_cents::text,
+              settlement_floor_deferral_current_dispute_status(d.organization_id,d.id) derived_dispute_status
+         from settlement_floor_deferral_open_balances b
+         join settlement_floor_deferrals d on d.organization_id=b.organization_id and d.id=b.settlement_floor_deferral_id
+         join contractors c on c.organization_id=d.organization_id and c.id=d.contractor_id
+        where b.organization_id=$1 and b.amount_outstanding_cents>0
+        order by b.created_at desc limit 100`, [context.organizationId]
+    );
     const freightId = typeof params.freight === 'string' ? params.freight : '';
     const draftId = typeof params.draft === 'string' ? params.draft : '';
     const approvedId = typeof params.approved === 'string' ? params.approved : '';
@@ -117,6 +126,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     const writeOffId = typeof params.writeOff === 'string' ? params.writeOff : '';
     const writeOffPreparedId = typeof params.writeOffPrepared === 'string' ? params.writeOffPrepared : '';
     const writeOffCancelledId = typeof params.writeOffCancelled === 'string' ? params.writeOffCancelled : '';
+    const disputeTransitionId = typeof params.disputeTransition === 'string' ? params.disputeTransition : '';
     const verified = {
       freight: isUuidString(freightId) ? (await db.query<{ id: string }>(`select id from freight_transactions where id=$1 and organization_id=$2 limit 1`, [freightId, context.organizationId])).rows.length > 0 : false,
       draft: isUuidString(draftId) ? (await db.query<{ id: string }>(`select id from settlement_statements where id=$1 and organization_id=$2 and status in ('draft','pending_review') limit 1`, [draftId, context.organizationId])).rows.length > 0 : false,
@@ -130,7 +140,8 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
       reconciliationOpen: isUuidString(reconciliationOpenId) ? (await db.query<{ id: string }>(`select id from reconciliation_records where id=$1 and organization_id=$2 and status='exception' limit 1`, [reconciliationOpenId, context.organizationId])).rows.length > 0 : false,
       writeOff: isUuidString(writeOffId) ? (await db.query<{ id: string }>(`select id from settlement_negative_balance_write_offs where id=$1 and organization_id=$2 limit 1`, [writeOffId, context.organizationId])).rows.length > 0 : false,
       writeOffPrepared: isUuidString(writeOffPreparedId) ? (await db.query<{ id: string }>(`select id from settlement_negative_balance_write_offs where id=$1 and organization_id=$2 and status='prepared' limit 1`, [writeOffPreparedId, context.organizationId])).rows.length > 0 : false,
-      writeOffCancelled: isUuidString(writeOffCancelledId) ? (await db.query<{ id: string }>(`select id from settlement_negative_balance_write_offs where id=$1 and organization_id=$2 and status='cancelled' limit 1`, [writeOffCancelledId, context.organizationId])).rows.length > 0 : false
+      writeOffCancelled: isUuidString(writeOffCancelledId) ? (await db.query<{ id: string }>(`select id from settlement_negative_balance_write_offs where id=$1 and organization_id=$2 and status='cancelled' limit 1`, [writeOffCancelledId, context.organizationId])).rows.length > 0 : false,
+      disputeTransition: isUuidString(disputeTransitionId) ? (await db.query<{ id: string }>(`select id from settlement_floor_deferral_dispute_events where settlement_floor_deferral_id=$1 and organization_id=$2 limit 1`, [disputeTransitionId, context.organizationId])).rows.length > 0 : false
     };
     const parsedSettlementsTotal = Number(settlementsCount.rows[0]?.total ?? 0);
     const parsedFreightTotal = Number(freightCount.rows[0]?.total ?? 0);
@@ -138,7 +149,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     const parsedReconciliationsTotal = Number(reconciliationsCount.rows[0]?.total ?? 0);
     const parsedCorrectionCandidatesTotal = Number(correctionCandidatesCount.rows[0]?.total ?? 0);
     const parsedClassificationCandidatesTotal = Number(classificationCandidatesCount.rows[0]?.total ?? 0);
-    return { contractors, contracts, freight, settlements, lines, reconciliations, correctionCandidates, classificationCandidates, negativeBalances, settlementsTotalCount: parsedSettlementsTotal > 0 || settlements.rows.length === 0 ? parsedSettlementsTotal : undefined, freightTotalCount: parsedFreightTotal > 0 || freight.rows.length === 0 ? parsedFreightTotal : undefined, linesTotalCount: parsedLinesTotal > 0 || lines.rows.length === 0 ? parsedLinesTotal : undefined, reconciliationsTotalCount: parsedReconciliationsTotal > 0 || reconciliations.rows.length === 0 ? parsedReconciliationsTotal : undefined, correctionCandidatesTotalCount: parsedCorrectionCandidatesTotal > 0 || correctionCandidates.rows.length === 0 ? parsedCorrectionCandidatesTotal : undefined, classificationCandidatesTotalCount: parsedClassificationCandidatesTotal > 0 || classificationCandidates.rows.length === 0 ? parsedClassificationCandidatesTotal : undefined, verified };
+    return { contractors, contracts, freight, settlements, lines, reconciliations, correctionCandidates, classificationCandidates, negativeBalances, openDeferrals, settlementsTotalCount: parsedSettlementsTotal > 0 || settlements.rows.length === 0 ? parsedSettlementsTotal : undefined, freightTotalCount: parsedFreightTotal > 0 || freight.rows.length === 0 ? parsedFreightTotal : undefined, linesTotalCount: parsedLinesTotal > 0 || lines.rows.length === 0 ? parsedLinesTotal : undefined, reconciliationsTotalCount: parsedReconciliationsTotal > 0 || reconciliations.rows.length === 0 ? parsedReconciliationsTotal : undefined, correctionCandidatesTotalCount: parsedCorrectionCandidatesTotal > 0 || correctionCandidates.rows.length === 0 ? parsedCorrectionCandidatesTotal : undefined, classificationCandidatesTotalCount: parsedClassificationCandidatesTotal > 0 || classificationCandidates.rows.length === 0 ? parsedClassificationCandidatesTotal : undefined, verified };
   });
   const banners: Record<string, string> = {
     'privileged-step-up-required': 'Settlement approval requires fresh multifactor verification. Complete the verification below, then retry the approval.',
@@ -203,7 +214,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p><RefusalBanner errorKey={params.error} keyedCopy={banners} />{params.error === 'privileged-step-up-required' || params.error === 'step-up-invalid' ? <StepUpForm actionClass="financial_approval" returnPath="/settlements" /> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{flashMessage}</p> : null}{data.verified.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{data.verified.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{data.verified.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{data.verified.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{data.verified.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}{data.verified.correctionApproval ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Pass-through correction approval lifecycle event recorded.</p> : null}{data.verified.classificationConfirmation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Legacy classification confirmation lifecycle event recorded.</p> : null}{data.verified.reconciliationException ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Reconciliation exception disposition recorded with mandatory human attribution.</p> : null}{data.verified.voided ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement voided; ledger history preserved.</p> : null}{data.verified.reconciliationOpen ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Open reconciliation item triaged and recorded.</p> : null}{data.verified.writeOff ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Negative-balance write-off recorded and posted to the balanced ledger; the obligation is closed and visible to the contractor.</p> : null}{data.verified.writeOffPrepared ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Write-off prepared with documented basis; a distinct authorized principal must complete the closure ceremony.</p> : null}{data.verified.writeOffCancelled ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Prepared write-off cancelled with documented reason; the balance remains open.</p> : null}</div>
+    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p><RefusalBanner errorKey={params.error} keyedCopy={banners} />{params.error === 'privileged-step-up-required' || params.error === 'step-up-invalid' ? <StepUpForm actionClass="financial_approval" returnPath="/settlements" /> : null}{params.error === 'enforcement-notice-unavailable' ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{flashMessage}</p> : null}{data.verified.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{data.verified.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{data.verified.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{data.verified.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{data.verified.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}{data.verified.correctionApproval ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Pass-through correction approval lifecycle event recorded.</p> : null}{data.verified.classificationConfirmation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Legacy classification confirmation lifecycle event recorded.</p> : null}{data.verified.reconciliationException ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Reconciliation exception disposition recorded with mandatory human attribution.</p> : null}{data.verified.voided ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement voided; ledger history preserved.</p> : null}{data.verified.reconciliationOpen ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Open reconciliation item triaged and recorded.</p> : null}{data.verified.writeOff ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Negative-balance write-off recorded and posted to the balanced ledger; the obligation is closed and visible to the contractor.</p> : null}{data.verified.writeOffPrepared ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Write-off prepared with documented basis; a distinct authorized principal must complete the closure ceremony.</p> : null}{data.verified.writeOffCancelled ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Prepared write-off cancelled with documented reason; the balance remains open.</p> : null}{data.verified.disputeTransition ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Dispute lifecycle transition recorded — the freeze or final determination now governs recoupment eligibility for the deferral.</p> : null}</div>
 
     <div className="grid gap-5 xl:grid-cols-2">
       {context.permissions.has('settlement.import') ? <Card title="Record synthetic freight transaction">
@@ -295,6 +306,50 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
               </tr>;
             })}
             {data.negativeBalances.rows.length === 0 ? <tr><td className="py-3 text-sm text-muted" colSpan={7}>No negative-balance obligations exist in this organization.</td></tr> : null}
+          </tbody>
+        </table>
+      </div>
+    </Card>
+
+    <Card title="Protected-floor deferral dispute posture" subtitle="Open deferrals recovering through the weekly sweep. A documented contractor dispute freezes recoupment exactly; final determination either restores eligibility (contractor-caused) or cancels the remaining balance permanently (not-contractor-caused — never recouped).">
+      <p className="mb-3 text-xs text-muted">Recoupment eligibility derives from the dispute state at posting time — a freeze recorded before the sweep halts collection for that week and every week until determination. The transition lifecycle is enforced at the database plane: disputes must be frozen before they can be finally determined, a freeze never carries an outcome, and a final determination always carries exactly one.</p>
+      <div className="min-w-0 overflow-x-auto" tabIndex={0} role="region" aria-label="Protected-floor deferral dispute posture">
+        <table className="min-w-full text-sm">
+          <thead><tr className="text-left text-xs text-muted">
+            <th className="py-1 pr-4">Contractor</th><th className="py-1 pr-4">Source</th><th className="py-1 pr-4">Original</th><th className="py-1 pr-4">Outstanding</th><th className="py-1 pr-4">Dispute state</th><th className="py-1 pr-4">Dispute ceremony</th>
+          </tr></thead>
+          <tbody>
+            {data.openDeferrals.rows.map((row) => {
+              const frozen = row.derived_dispute_status === 'disputed_frozen';
+              const determined = row.derived_dispute_status === 'finally_determined';
+              return <tr key={row.id} className="border-t border-border align-top">
+                <td className="py-2 pr-4">{row.legal_name}</td>
+                <td className="py-2 pr-4">{row.source_line_type}<br /><span className="max-w-xs block text-xs text-muted">{row.description}</span></td>
+                <td className="py-2 pr-4">{money(row.original_deferral_cents)}</td>
+                <td className="py-2 pr-4">{money(row.amount_outstanding_cents)}</td>
+                <td className="py-2 pr-4"><Pill tone={determined ? 'blue' : frozen ? 'amber' : 'green'}>{determined ? 'finally determined' : frozen ? 'disputed — collection frozen' : 'not disputed — recouping'}</Pill></td>
+                <td className="py-2 pr-4">
+                  {!frozen && !determined && context.permissions.has('settlement.correct') ? <form action={transitionFloorDeferralDisputeAction} className="flex max-w-xs gap-1">
+                    <input type="hidden" name="deferralId" value={row.id} />
+                    <input type="hidden" name="disputeStatus" value="disputed_frozen" />
+                    <input aria-label="Dispute reason" className="w-48 input-compact" name="disputeReason" placeholder="documented dispute basis" required />
+                    <ConfirmSubmitButton className="text-primary" confirmLabel="Confirm freeze" message="Freeze recoupment of this deferral? Collection halts exactly from this point until final determination — the contractor's documented dispute is preserved in the immutable event record.">Freeze</ConfirmSubmitButton>
+                  </form> : null}
+                  {frozen && context.permissions.has('settlement.correct') ? <form action={transitionFloorDeferralDisputeAction} className="flex max-w-xs flex-wrap gap-1">
+                    <input type="hidden" name="deferralId" value={row.id} />
+                    <input type="hidden" name="disputeStatus" value="finally_determined" />
+                    <select aria-label="Determination outcome" className="input-compact" name="disputeOutcome" required>
+                      <option value="">outcome</option>
+                      <option value="contractor_caused">contractor-caused</option>
+                      <option value="not_contractor_caused">not-contractor-caused</option>
+                    </select>
+                    <input aria-label="Determination reason" className="w-40 input-compact" name="disputeReason" placeholder="documented determination basis" required />
+                    <ConfirmSubmitButton className="text-primary" confirmLabel="Confirm determination" message="Finally determine this dispute? Contractor-caused restores recoupment eligibility; not-contractor-caused cancels the remaining balance permanently — it is never recouped. This determination is terminal.">Determine</ConfirmSubmitButton>
+                  </form> : null}
+                </td>
+              </tr>;
+            })}
+            {data.openDeferrals.rows.length === 0 ? <tr><td className="py-3 text-sm text-muted" colSpan={6}>No open protected-floor deferrals exist in this organization.</td></tr> : null}
           </tbody>
         </table>
       </div>
