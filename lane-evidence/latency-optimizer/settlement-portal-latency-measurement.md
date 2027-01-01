@@ -89,7 +89,11 @@ p99=1069.8ms vs interleaved hoisted p99=44.3ms (**24x tail compression under CPU
 **Regime refinement (ledger row 64)**: the 24x is CPU-dominant-regime-specific, not uniform — in
 scan-heavy/moderate dual-pressure regimes write leverage compresses to 1.3-2.5x (post-crash capture:
 baseline p50/p95/max 199.7/716.0/1278.2ms vs hoisted 151.9/349.5/517.8ms) because residue inflates
-the memory-bound hoisted texture too. The write-plane value proposition is **tail-protection in
+the memory-bound hoisted texture too. **Contention-activation sharpening (ledger row 69)**: in a
+sustained pressure floor WITHOUT CPU contention, warm rounds approach parity at p50 (23.8 vs 24.0ms)
+with modest tail leverage (p95/max 1.26-1.27x) — write leverage is contention-ACTIVATED, not merely
+contention-correlated: absent CPU competition, per-row RLS evaluation on write shapes is small in
+absolute terms and hoisting saves little. The write-plane value proposition is **tail-protection in
 CPU-contention regimes** — where unrepaired writes hit 9.6s p99 while repaired never exceeded 1.5s
 in any regime — not uniform leverage. Quiet-window
 artifact-era numbers replicate exactly cross-day (baseline-r2 p50/p95/p99 = 7.7/16.9/32.2 vs 8.9/19.8/62.5).
