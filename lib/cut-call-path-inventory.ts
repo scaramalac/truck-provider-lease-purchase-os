@@ -834,6 +834,9 @@ function staticSqlText(node: ts.Node | undefined) {
 }
 
 export const approvedGovernedFunctionNames = [
+  // wave-2A: the contractor-visible decision record — lane-invoked governed read mediation
+  // (approved outer governed function, same genus as auth_identity_user_projection)
+  'contractor_visible_approval_decisions',
   'auth_assert_production_isolation',
   'auth_begin_password_login',
   'auth_complete_password_login',

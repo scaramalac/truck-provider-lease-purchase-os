@@ -9825,6 +9825,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..534 same-genus ratified",
     presence: "required",
+  },
+  {
+    id: "scan-537",
+    file: "tests/unit/decision-reason-egress.test.ts",
+    line: 27,
+    sqlSha256: "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["users"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-arrangement-access",
+    owner: "CTO wave-2A decision-reason egress 2027-01-01",
+    justification: "Exact migration-owner fixture arrangement for the decision-reason egress atoms — arrangement inserts mint synthetic chain-machinery actor identities (preparer/reviewer/approver/submitter) with ratified role composition so approval-chain arrangement passes lifecycle validation, never genuine data access; the lane-context probe statements measure the egress visibility matrix itself. Arrangement composition and adversarial scan-control, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-482..536.",
+    dataClassification: "infrastructure actor metadata only",
+    removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..536 same-genus ratified",
+    presence: "required",
   }
 
 ];
