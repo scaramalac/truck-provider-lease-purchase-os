@@ -288,3 +288,6 @@ New heartbeats append below this header.
 
 ## 2027-01-01 — inverse-altitude corroborated at all five citations; crystallization-of-target vs terminality-of-own-effect discrimination registered as matrix second dimension
 - Evidence: arman-inverse-altitude-corroboration-2027-01-01.md. Day tally: 74.
+
+## 2027-01-01 — pricing decoupling corroborated: linkage absence sharpened to un-auditable-by-structure (temporal supersede ambiguity); guard asymmetry named costume five; both-directions analysis filed
+- Evidence: arman-pricing-decoupling-corroboration-2027-01-01.md. Day tally: 75.
