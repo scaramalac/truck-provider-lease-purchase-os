@@ -16,7 +16,10 @@ describe('FEEDBACK-SEAM-PERFORMANCE: every error code redirected to /performance
   const pageSrc = read('app/(authenticated)/performance/page.tsx');
 
   it('FEEDBACK-SEAM-PERF-P1-CODE-COVERAGE', () => {
-    const codes = [...actionSrc.matchAll(/\/performance\?error=([a-z0-9-]+)/g)].map((m) => m[1]);
+    // surface-precise extraction: /portal/performance emissions belong to the contractor
+    // portal surface (covered there by keyed copy + the structural RefusalFallbackBanner)
+    // and must not be dragged into the management surface's keyspace by substring matching
+    const codes = [...actionSrc.matchAll(/(?<!\/portal)\/performance\?error=([a-z0-9-]+)/g)].map((m) => m[1]);
     const unique = [...new Set(codes)];
     expect(unique.length).toBeGreaterThan(0);
     for (const code of unique) {

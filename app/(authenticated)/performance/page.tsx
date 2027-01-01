@@ -77,10 +77,8 @@ type SnapshotRow = {
 const performanceErrorBanners: Record<string, string> = {
   'coaching-snapshot-mismatch': 'The coaching plan no longer matches the current performance snapshot. Review the refreshed snapshot before continuing.',
   'completion-evidence-required': 'Completion evidence is required before a coaching plan can be marked complete.',
-    'contractor-not-active': 'The contractor is not in an active status for this action.',
-  'contractor-not-found': 'The selected contractor record was not found.',
+    'contractor-not-found': 'The selected contractor record was not found.',
   'dispute-decision-required': 'A dispute decision is required before continuing.',
-  'dispute-reference-not-found': 'The referenced dispute or evidence record was not found.',
   'dispute-not-found': 'The referenced dispute record was not found.',
     'driver-not-found': 'The selected driver record was not found.',
   'independent-dispute-review-required': 'Dispute review requires independence from the original decision.',
