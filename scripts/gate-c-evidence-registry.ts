@@ -9502,6 +9502,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..509 same-genus ratified",
     presence: "required",
+  },
+  {
+    id: "scan-525",
+    file: "scripts/runtime-conformance-harness.ts",
+    line: 174,
+    sqlSha256: "2d271a70b4e935816389ef981cad4d8c7bb4205638dbd5e1514da8b7289e2d40",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["auth_sessions"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "integrated-coordinator-arrangement-lane",
+    owner: "AUTH-B fixture-lane remediation",
+    justification: "Exact arrangement DML is physically inside the AUTH-B fixture-lane migrationFixtureDb owner callback; registration prevents blanket arrangement drift.",
+    dataClassification: "fixture/bootstrap arrangement",
+    removalCondition: "Remove when AUTH-B governed interfaces replace fixture/probe access or security revokes the registration.",
+    approvalSource: "coordinator AUTH-B adjudication; LANE-10 spec accepted event-01a27496cae67b449fbb2b52abc48e42, LANE-11 implement directive",
+    presence: "required",
   }
 ];
 
