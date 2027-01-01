@@ -246,3 +246,21 @@ Measured decisive on the negative-balance write-off arc:
    redirected to /portal after contractor1 logged in, and every subsequent form measurement
    was invalid. Corrective: one `browser.newContext()` per principal, kept alive for that
    principal's whole arc; never reuse a page across a login boundary.
+
+## Verification infrastructure species: cross-lane probe contamination of the verify DB
+
+Observed 2026-12-31 (write-off serialization cycle): `npm run db:migrate` governance
+refuses with "recorded as applied with a different SHA-256 hash" for a migration the
+lane never applied — inspection shows `sha256='manual-probe-application'` in
+schema_migrations. Cause: other lanes' execution probes on this shared host apply
+migrations manually to whichever local database their harness reaches (the lane
+verify DB is network-visible at 127.0.0.1:5432 like every local postgres). The
+manual application may be partial, pre-merge bytes, or probe-mutated — the chain is
+no longer the tree's truth even where object names match.
+
+Signature: governance hash-mismatch on a migration absent from the lane's own apply
+history, or placeholder hashes in schema_migrations.
+Corrective: do NOT surgically reconcile (unknowable byte provenance) — rebuild:
+`ALLOW_DESTRUCTIVE_RESET=1 npm run db:reset && npm run db:migrate && npm run db:seed`
+with MIGRATION_DATABASE_URL overridden. The DB is disposable infrastructure; rebuild
+is the only honest oracle. Never treat probe-contaminated state as verification evidence.
