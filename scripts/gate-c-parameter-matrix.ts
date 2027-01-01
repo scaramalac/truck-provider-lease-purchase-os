@@ -138,9 +138,9 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     approvedCallSites: [
       { line: 154, enclosingFunction: 'createStandardLedgerFixture' },
       { line: 240, enclosingFunction: 'createCapFixture' },
-      { line: 387, enclosingFunction: null },
-      { line: 410, enclosingFunction: null },
-      { line: 454, enclosingFunction: null }
+      { line: 388, enclosingFunction: null },
+      { line: 412, enclosingFunction: null },
+      { line: 457, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']

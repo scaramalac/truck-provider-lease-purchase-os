@@ -1,10 +1,20 @@
 import '../load-env-helper';
 import { randomUUID } from 'node:crypto';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { countActorControlledExportEvents } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { recordExportEvidence } from '@/lib/export-evidence';
 import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
+
+// wave-2B tranche-1d: the production count path auto-resolves the session token hash from the
+// request cookie jar (lib/auth/token-hash.ts), so the class-4 positive control arranges the
+// cookie exactly as a real request carries it.
+const sessionCookieState = vi.hoisted(() => ({ rawToken: '' }));
+vi.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (name: string) => (name === 'lpos_session' && sessionCookieState.rawToken ? { value: sessionCookieState.rawToken } : undefined)
+  })
+}));
 
 // Formal SECURITY DEFINER probe suite for controlled_export_rate_count_scoped
 // (migration 0237) — CTO directive lane-evidence/cto/arsen-probe-directive-2026-12-16.md.
@@ -14,9 +24,27 @@ import { firstContractor, firstOrganization, firstUser, suffix } from './helpers
 // (4) management function-call positive control. Every negative probe carries
 // a non-vacuous positive control inside the same arrangement.
 
-async function arrangeControlledExportEvent(organizationId: string, actorUserId: string) {
+// wave-2B tranche-1d (0301): genuine-path probes arrange exactly what production always
+// provides — a real session row for the acting user — and thread the hash explicitly.
+async function arrangeProbeSession(organizationId: string, userId: string): Promise<string> {
+  const rawToken = `secdef-count-raw-${suffix()}`;
+  const { hashToken } = await import('@/lib/crypto');
+  const tokenHash = hashToken(rawToken);
+  const { migrationFixtureDb } = await import('@/scripts/fixture-db');
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [userId, tokenHash, organizationId]
+    );
+  });
+  sessionCookieState.rawToken = rawToken;
+  return tokenHash;
+}
+
+async function arrangeControlledExportEvent(organizationId: string, actorUserId: string, probeTokenHash: string) {
   const marker = `secdef-probe-${suffix()}`;
-  await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+  await withDbContext({ actorType: 'management', organizationId, userId: actorUserId, sessionTokenHash: probeTokenHash }, async (db) => {
     await recordExportEvidence(db, {
       organizationId,
       actorUserId,
@@ -34,8 +62,9 @@ describe('controlled_export_rate_count_scoped SECDEF probes', () => {
   it('class-4 positive control: management request-lane invocation returns a non-negative integer', async () => {
     const organizationId = await firstOrganization();
     const actorUserId = await firstUser();
-    await arrangeControlledExportEvent(organizationId, actorUserId);
-    const direct = await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+    const probeTokenHash = await arrangeProbeSession(organizationId, actorUserId);
+    await arrangeControlledExportEvent(organizationId, actorUserId, probeTokenHash);
+    const direct = await withDbContext({ actorType: 'management', organizationId, userId: actorUserId, sessionTokenHash: probeTokenHash }, async (db) => {
       const result = await db.query<{ n: number }>(
         `select public.controlled_export_rate_count_scoped($1::uuid,$2::uuid,$3::integer) n`,
         [organizationId, actorUserId, 60]
@@ -56,12 +85,13 @@ describe('controlled_export_rate_count_scoped SECDEF probes', () => {
   it('class-1: contractor runtime role direct audit_events read is denied or RLS-invisible while rows exist', async () => {
     const organizationId = await firstOrganization();
     const actorUserId = await firstUser();
+    const probeTokenHash = await arrangeProbeSession(organizationId, actorUserId);
     const contractor = await firstContractor(organizationId);
-    await arrangeControlledExportEvent(organizationId, actorUserId);
+    await arrangeControlledExportEvent(organizationId, actorUserId, probeTokenHash);
     // Non-vacuity arrangement proof: org-scoped rows genuinely exist for the
     // management lane (accepted-as-designed capability per narrowed ruling —
     // this control proves the contractor probe is not vacuously empty).
-    const managementVisible = await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+    const managementVisible = await withDbContext({ actorType: 'management', organizationId, userId: actorUserId, sessionTokenHash: probeTokenHash }, async (db) => {
       const result = await db.query<{ c: number }>(
         `select count(*)::integer c from audit_events where organization_id=$1`,
         [organizationId]
@@ -91,21 +121,22 @@ describe('controlled_export_rate_count_scoped SECDEF probes', () => {
   it('class-2: parameter tampering on actor and organization scope axes raises fail-closed', async () => {
     const organizationId = await firstOrganization();
     const actorUserId = await firstUser();
+    const probeTokenHash = await arrangeProbeSession(organizationId, actorUserId);
     // Each tamper probe isolates in its own transaction — a rejection inside
     // the definer aborts the surrounding transaction by design.
-    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId, sessionTokenHash: probeTokenHash }, async (db) => {
       await expect(
         db.query(`select public.controlled_export_rate_count_scoped($1::uuid,$2::uuid,60)`, [organizationId, randomUUID()])
       ).rejects.toThrow(/actor scope does not match/);
     });
-    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId, sessionTokenHash: probeTokenHash }, async (db) => {
       await expect(
         db.query(`select public.controlled_export_rate_count_scoped($1::uuid,$2::uuid,60)`, [randomUUID(), actorUserId])
-      ).rejects.toThrow(/organization scope does not match/);
+      ).rejects.toThrow(/does not match the session-bound organization|organization scope does not match/);
     });
     // Positive control: correct parameters succeed, proving the rejections
     // are scope validation and not a universally broken invocation.
-    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId, sessionTokenHash: probeTokenHash }, async (db) => {
       const control = await db.query<{ n: number }>(
         `select public.controlled_export_rate_count_scoped($1::uuid,$2::uuid,60) n`,
         [organizationId, actorUserId]
@@ -117,14 +148,15 @@ describe('controlled_export_rate_count_scoped SECDEF probes', () => {
   it('class-2b: window bounds are enforced fail-closed inside the definer', async () => {
     const organizationId = await firstOrganization();
     const actorUserId = await firstUser();
+    const probeTokenHash = await arrangeProbeSession(organizationId, actorUserId);
     for (const hostile of [0, -5, 1441]) {
-      await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+      await withDbContext({ actorType: 'management', organizationId, userId: actorUserId, sessionTokenHash: probeTokenHash }, async (db) => {
         await expect(
           db.query(`select public.controlled_export_rate_count_scoped($1::uuid,$2::uuid,$3::integer)`, [organizationId, actorUserId, hostile])
         ).rejects.toThrow(/window must be a positive integer/);
       });
     }
-    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId, sessionTokenHash: probeTokenHash }, async (db) => {
       const control = await db.query<{ n: number }>(
         `select public.controlled_export_rate_count_scoped($1::uuid,$2::uuid,1440) n`,
         [organizationId, actorUserId]
@@ -136,8 +168,9 @@ describe('controlled_export_rate_count_scoped SECDEF probes', () => {
   it('class-3: pg_temp shadow with hostile search_path cannot redirect the public-qualified production invocation', async () => {
     const organizationId = await firstOrganization();
     const actorUserId = await firstUser();
-    await arrangeControlledExportEvent(organizationId, actorUserId);
-    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+    const probeTokenHash = await arrangeProbeSession(organizationId, actorUserId);
+    await arrangeControlledExportEvent(organizationId, actorUserId, probeTokenHash);
+    await withDbContext({ actorType: 'management', organizationId, userId: actorUserId, sessionTokenHash: probeTokenHash }, async (db) => {
       const baseline = await db.query<{ n: number }>(
         `select public.controlled_export_rate_count_scoped($1::uuid,$2::uuid,60) n`,
         [organizationId, actorUserId]

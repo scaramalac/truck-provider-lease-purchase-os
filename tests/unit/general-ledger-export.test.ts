@@ -342,6 +342,7 @@ describe('general ledger CSV export route and evidence', () => {
   it('exports exact organization-scoped CSV bytes and records content-bound export evidence', async () => {
     const fixture = await createStandardLedgerFixture(suffix());
     mockManagementContext(fixture);
+    await arrangeExportSession(fixture.organizationId, fixture.userId);
 
     const response = await invokeGeneralLedgerExport('  quarterly\u0001   review\n');
     const content = await response.text();
@@ -386,6 +387,7 @@ describe('general ledger CSV export route and evidence', () => {
   it('returns only the exact header for an empty ledger and records zero-row evidence', async () => {
     const fixture = await createBaseFixture(suffix());
     mockManagementContext(fixture);
+    await arrangeExportSession(fixture.organizationId, fixture.userId);
 
     const response = await invokeGeneralLedgerExport();
     const content = await response.text();
@@ -431,6 +433,7 @@ describe('general ledger CSV export route and evidence', () => {
   it('caps journal export rows at 5000 and records the exact capped row count', async () => {
     const fixture = await createCapFixture(suffix());
     mockManagementContext(fixture);
+    await arrangeExportSession(fixture.organizationId, fixture.userId);
 
     const response = await invokeGeneralLedgerExport('cap boundary');
     const content = await response.text();
