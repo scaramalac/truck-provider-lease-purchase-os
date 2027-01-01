@@ -546,3 +546,10 @@
 - Angel registers tranche-1 closure verified byte-exact at branch altitude; security-reviewer post-merge execution verification on 0296 green
 - Canon 290/0296; dispute branch unchanged (0289 atom still valid — now deep in the interleave tail)
 - Watch updated: tranche merges (atoms armed); pin landing; evaluator fork + helper alignment; dispute 0289 merge; iteration-9
+
+## 2027-01-01 (cycle — TRANCHE ATOMS DISCHARGED 3/3 byte-exact)
+
+- **Tranche merge atoms DISCHARGED at full pre-registration quality**: 0297 esign_withdrawal_ceremony, 0298 definer_session_binding, 0299 audit_scoped_session_binding — all three canon hashes byte-identical to values pre-registered at branch state before merge. What was reviewed at branch is what landed. Canon now 293 files / head 0299. The complete discipline arc executed: 0295 gap → lesson registered → instrument gap closed (ls-remote enumeration) → tranche atoms armed pre-merge → discharge as pure comparison. **The byte-keyed verification doctrine is now execution-proven across two full wave generations**
+- CTO tranche1-implementation-verified filing present — the wave-2B first tranche verified at implementation altitude across lanes; escrow F-byte repairs byte-verified (dana); audit-attribution closure spec-exceeding (angel)
+- Canon velocity texture: three migrations landed in one wake window — the wave-2B execution era is at full speed; dispute-branch 0289 atom remains valid but increasingly deep in the interleave tail
+- Watch updated: tranches 2-4 materialization; pin landing; evaluator fork + helper alignment; dispute 0289 merge; iteration-9
