@@ -40,7 +40,7 @@ describe('management ancillary refusal narration coverage (wave-2A RN-REV)', () 
     const uncertain = setKeys('ancillaryOutcomeUncertainKeys');
     const emitted = emissionKeys();
     const outcomeMissing = emitted.filter((key) => key.endsWith('-outcome-missing'));
-    expect(emitted.length, 'angel census: 91 emitted literals').toBe(91);
+    expect(emitted.length, 'angel census: 92 emitted literals').toBe(92);
     const retryCollision = emitted.filter((key) => key.includes('key-conflict') || key.includes('retry-outcome'));
     expect(uncertain).toEqual([...outcomeMissing, ...retryCollision].sort());
     expect(outcomeMissing.length, 'angel census: exactly 11 outcome-missing keys').toBe(11);
