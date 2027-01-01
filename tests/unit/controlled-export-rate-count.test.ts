@@ -13,7 +13,7 @@ import { firstOrganization, suffix } from './helpers';
 // window bounds, lane privileges, cardinality-only output, and the pg_temp
 // shadow-hijack class.
 
-type Fixture = { organizationId: string; managementUserId: string; otherUserId: string; contractorId: string; contractorUserId: string };
+type Fixture = { organizationId: string; managementUserId: string; otherUserId: string; contractorId: string; contractorUserId: string; mgmtTokenHash: string; contractorTokenHash: string };
 
 async function probeFixture(): Promise<Fixture> {
   const organizationId = await firstOrganization();
@@ -60,7 +60,16 @@ async function probeFixture(): Promise<Fixture> {
         [organizationId, contractor.rows[0]!.id, contractorUserId]
       );
     }
-    return { organizationId, managementUserId, otherUserId, contractorId: contractor.rows[0]!.id, contractorUserId };
+    // wave-2B tranche-1d (0301): genuine-path probes arrange exactly what production always
+    // provides — real session rows for the acting users — and thread the hashes explicitly.
+    const mgmtTokenHash = `secdef-mgmt-session-${tag}`;
+    const contractorTokenHash = `secdef-contractor-session-${tag}`;
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3), ($4, $5, true, now() + interval '1 hour', $3)`,
+      [managementUserId, mgmtTokenHash, organizationId, contractorUserId, contractorTokenHash]
+    );
+    return { organizationId, managementUserId, otherUserId, contractorId: contractor.rows[0]!.id, contractorUserId, mgmtTokenHash, contractorTokenHash };
   });
 }
 
@@ -89,7 +98,7 @@ describe('controlled_export_rate_count_scoped static wiring pins', () => {
 describe('controlled_export_rate_count_scoped live probes (request-runtime lanes only)', () => {
   it('management lane counts exactly own in-window controlled_export cardinality', async () => {
     const fixture = await probeFixture();
-    const count = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId }, async (db) => {
+    const count = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId, sessionTokenHash: fixture.mgmtTokenHash }, async (db) => {
       const result = await db.query<{ count: number }>(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [fixture.organizationId, fixture.managementUserId, 60]);
       return result.rows[0]!.count;
     });
@@ -99,7 +108,7 @@ describe('controlled_export_rate_count_scoped live probes (request-runtime lanes
   it('actor forging is rejected fail-closed', async () => {
     const fixture = await probeFixture();
     await expect(
-      withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId }, async (db) => {
+      withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId, sessionTokenHash: fixture.mgmtTokenHash }, async (db) => {
         await db.query(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [fixture.organizationId, fixture.otherUserId, 60]);
       })
     ).rejects.toThrow(/actor scope does not match/);
@@ -112,10 +121,10 @@ describe('controlled_export_rate_count_scoped live probes (request-runtime lanes
       return result.rows[0]!.id;
     });
     await expect(
-      withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId }, async (db) => {
+      withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId, sessionTokenHash: fixture.mgmtTokenHash }, async (db) => {
         await db.query(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [otherOrg, fixture.managementUserId, 60]);
       })
-    ).rejects.toThrow(/organization scope does not match/);
+    ).rejects.toThrow(/does not match the session-bound organization|organization scope does not match/);
   });
 
   it.each([
@@ -125,7 +134,7 @@ describe('controlled_export_rate_count_scoped live probes (request-runtime lanes
   ])('window %i minutes (%s) is rejected', async (minutes) => {
     const fixture = await probeFixture();
     await expect(
-      withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId }, async (db) => {
+      withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId, sessionTokenHash: fixture.mgmtTokenHash }, async (db) => {
         await db.query(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [fixture.organizationId, fixture.managementUserId, minutes]);
       })
     ).rejects.toThrow(/window must be a positive integer/);
@@ -133,7 +142,7 @@ describe('controlled_export_rate_count_scoped live probes (request-runtime lanes
 
   it('narrowing the window strictly reduces cardinality — no out-of-window leakage', async () => {
     const fixture = await probeFixture();
-    const count = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId }, async (db) => {
+    const count = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId, sessionTokenHash: fixture.mgmtTokenHash }, async (db) => {
       const result = await db.query<{ count: number }>(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [fixture.organizationId, fixture.managementUserId, 2]);
       return result.rows[0]!.count;
     });
@@ -163,7 +172,7 @@ describe('controlled_export_rate_count_scoped live probes (request-runtime lanes
 
   it('contractor lane counts exactly own controlled_export cardinality — class-1 enforcement parity', async () => {
     const fixture = await probeFixture();
-    const count = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
+    const count = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId, sessionTokenHash: fixture.contractorTokenHash }, async (db) => {
       const result = await db.query<{ count: number }>(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [fixture.organizationId, fixture.contractorUserId, 60]);
       return result.rows[0]!.count;
     });
@@ -172,7 +181,7 @@ describe('controlled_export_rate_count_scoped live probes (request-runtime lanes
 
   it('contractor lane is denied direct audit_events visibility — count oracle is the only cardinality channel', async () => {
     const fixture = await probeFixture();
-    const visible = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
+    const visible = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId, sessionTokenHash: fixture.contractorTokenHash }, async (db) => {
       const result = await db.query<{ count: string }>(`select count(*)::text count from audit_events where organization_id=$1`, [fixture.organizationId]);
       return result.rows[0]!.count;
     });
@@ -184,7 +193,7 @@ describe('controlled_export_rate_count_scoped live probes (request-runtime lanes
   it('contractor lane cannot count foreign-user cardinality — actor pinning binds the contractor lane identically', async () => {
     const fixture = await probeFixture();
     await expect(
-      withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
+      withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId, sessionTokenHash: fixture.contractorTokenHash }, async (db) => {
         await db.query(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [fixture.organizationId, fixture.managementUserId, 60]);
       })
     ).rejects.toThrow(/actor scope does not match/);
@@ -192,7 +201,7 @@ describe('controlled_export_rate_count_scoped live probes (request-runtime lanes
 
   it('pg_temp shadow with identical signature cannot affect the public-qualified production call', async () => {
     const fixture = await probeFixture();
-    const count = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId }, async (db) => {
+    const count = await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: fixture.managementUserId, sessionTokenHash: fixture.mgmtTokenHash }, async (db) => {
       await db.query(
         `create or replace function pg_temp.controlled_export_rate_count_scoped(uuid, uuid, integer) returns integer language sql as $$ select 999 $$`
       );
