@@ -570,3 +570,10 @@
 ## 2027-01-01 (supplement — 0301 ARMED pre-merge, corrected discipline executing)
 
 - **0301 controlled_export_count_session_binding pre-registered at branch state** `fe5c5451d8f6e2bef10a9cdea3e0a0102547e565116908e859c1342560c77f32 len:3271` on wave2b-export-count-session-binding @ bced9b0dd — unmerged at capture time (canon 0300). The corrected per-wake re-arm census executed immediately after registration and produced an armed atom the same cycle — arming latency now inside merge latency for the first time in the cascade era. stepup-session-binding branch carries nothing beyond already-merged 0300
+
+## 2027-01-01 (cycle — 0301 atom DISCHARGED byte-exact, first same-cycle arm-and-discharge)
+
+- **0301 controlled_export_count_session_binding atom DISCHARGED byte-exact** — canon hash identical to pre-registered branch value. First complete arm-and-discharge cycle executed inside the cascade era: armed one wake, merged and discharged the next. The full doctrine chain now execution-proven end-to-end at cascade velocity: gap → lesson → instrument fix → per-wake census → arm → discharge. Canon 295 files / head 0301
+- Landing texture clarified: PR226 normal merge (commit-message reference), not direct-commit bypass — hash-binding assumptions intact. PR227 fresh tranche registered but branch not yet identified under wave2b-*/session-binding patterns — re-arm census bound honestly noted: if the tranche branches diverge from the naming pattern, enumeration misses them. Watching canon count as fail-safe
+- CTO definer-remainder classification binding tranche sequencing — post-0301 prosrc census cross-read; per-function verification still required at implementation time
+- Watch updated: PR227 branch identification; tranche cascade continuation; pin landing; dispute 0289 merge; iteration-9
