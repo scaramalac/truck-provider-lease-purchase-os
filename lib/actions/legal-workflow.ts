@@ -16,7 +16,7 @@ import { syncLegalWorkflowChecklistFromAuthoritativeFacts } from '@/lib/legal-wo
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { commitDocumentObjectRetention, deleteUncommittedDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
 import { cancelSyntheticSignatureEnvelope, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
-import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
+import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent, withdrawContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
 import { controlledContractorCompletionErrorCode, controlledPrepareSigningErrorCode, signingErrorRedirect } from '@/lib/legal-workflow/signing-action-errors';
 import { redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
 
@@ -88,6 +88,38 @@ export async function grantElectronicConsentAction(formData: FormData) {
   await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'legal.electronic_consent_granted', entityType: 'electronic_consent_record', entityId: consentId });
   revalidatePath('/portal/agreements');
   redirect('/portal/agreements');
+}
+
+// ESIGN withdrawal ceremony (independent-track repair): withdrawal must be as easy as grant —
+// same portal, same affirmative-act structure, no fee or condition. The governed definer is the
+// sole birth mutation; documents already signed remain executed and accessible (read-plane
+// continuity — no visibility query in the estate gates on current consent state).
+export async function withdrawElectronicConsentAction(formData: FormData) {
+  const context = await requireContractorContext('legal.workflow.read_self');
+  const parsedResult = z.object({ typedLegalName: z.string().trim().min(2).max(180) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) signingErrorRedirect('/portal/agreements', 'signing-input-invalid');
+  const parsed = parsedResult.data;
+  const capture = await requestCaptureEvidence();
+  try {
+    const withdrawalId = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
+      await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/agreements?error=contractor-not-active');
+      return withdrawContractorElectronicConsent(db, {
+        consentDocumentVersion: 'synthetic-electronic-consent-v1',
+        typedLegalName: parsed.typedLegalName,
+        affirmativeWithdrawal: affirmative(formData.get('withdrawalAffirmation')),
+        identityAssertion: affirmative(formData.get('identityAssertion')),
+        ipAddress: capture.ipAddress,
+        userAgent: capture.userAgent
+      });
+    });
+    await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'legal.electronic_consent_withdrawn', entityType: 'electronic_consent_record', entityId: withdrawalId });
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('no current affirmative consent grant')) redirect('/portal/agreements?consent_error=no-current-consent-grant');
+    if (error instanceof Error && (error.message.includes('separate affirmative acts') || error.message.includes('typed legal name'))) signingErrorRedirect('/portal/agreements', 'signing-input-invalid');
+    throw error;
+  }
+  revalidatePath('/portal/agreements');
+  redirect('/portal/agreements?consent_withdrawn=1');
 }
 
 // C2A-R5 — explicit presentation approval. Only documents transitioned to

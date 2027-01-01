@@ -1,5 +1,6 @@
 import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
 import { getEnv } from '@/lib/env';
+import { getSessionTokenHash } from '@/lib/auth/token-hash';
 
 declare global {
   var __lposPgPools: Map<string, Pool> | undefined;
@@ -19,6 +20,7 @@ export function getPool(connectionString = getEnv().DATABASE_URL): Pool {
 }
 
 export type ActorContext = {
+  sessionTokenHash?: string | null;
   organizationId?: string | null;
   contractorId?: string | null;
   actorType: 'system' | 'management' | 'contractor' | 'anonymous';
@@ -51,6 +53,15 @@ export async function withDbContext<T>(context: ActorContext, fn: (client: PoolC
     await client.query('select set_config($1,$2,true)', ['app.organization_id', context.organizationId ?? '']);
     await client.query('select set_config($1,$2,true)', ['app.contractor_id', context.contractorId ?? '']);
     await client.query('select set_config($1,$2,true)', ['app.user_id', context.userId ?? '']);
+    let sessionTokenHash = context.sessionTokenHash ?? '';
+    if (!sessionTokenHash && (context.actorType === 'management' || context.actorType === 'contractor')) {
+      try {
+        sessionTokenHash = (await getSessionTokenHash()) ?? '';
+      } catch {
+        sessionTokenHash = '';
+      }
+    }
+    await client.query('select set_config($1,$2,true)', ['app.session_token_hash', sessionTokenHash]);
     const authenticatedActor = await client.query<{ actor_type: string }>('select public.app_actor_type() actor_type');
     if (authenticatedActor.rows[0]?.actor_type !== context.actorType) {
       throw new Error(`database actor class ${authenticatedActor.rows[0]?.actor_type ?? 'unknown'} does not match requested ${context.actorType} lane`);

@@ -27,6 +27,16 @@ vi.mock('next/navigation', () => ({
   }
 }));
 
+// Wave-2B session-binding harness: production request lanes always carry a server-side
+// session binding, so the next/headers cookie jar is mocked to serve the raw token whose
+// hash the arranged auth_sessions row carries — exactly what production provides.
+const sessionCookieState = vi.hoisted(() => ({ rawToken: '' }));
+vi.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (name: string) => (name === 'lpos_session' && sessionCookieState.rawToken ? { value: sessionCookieState.rawToken } : undefined)
+  })
+}));
+
 let actorUserId = '';
 let currentOrganizationId = '';
 
@@ -97,6 +107,14 @@ async function createFixture(tag: string, periodStart: string, freightAmountCent
     }
     await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, actorIds[2]!]);
     void ownerId;
+    const rawToken = `test-session-${tag}`;
+    const { hashToken } = await import('@/lib/crypto');
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [actorIds[0]!, hashToken(rawToken), organizationId]
+    );
+    sessionCookieState.rawToken = rawToken;
     return { organizationId, contractInstanceId, contractorId, actorIds };
   });
 }
@@ -777,6 +795,68 @@ describe('negative-balance write-off closure — D5 terminal pathway', () => {
     }), poster, '/settlements?writeOffCancelled=');
     actorUserId = poster;
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: statementId, reversalReason: 'synthetic correction through cancelled write-off' }), poster, '/settlements?reversed=1');
+  });
+
+  // Evidence-immutability atoms (0296 — PAT delta-715 attestation-laundering closure):
+  // completed write-offs are the terminal documented act; their amount and basis are the
+  // attestation of record. Post-hoc content mutation is the laundering vector and is
+  // refused at the DB plane. negative_balances rows are birth-record facts with no
+  // legitimate update path anywhere in the estate.
+  it('completed write-off content immutable — amount, basis, and status regression all refused at the DB plane', async () => {
+    const { fixture, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    const writeOffId = await prepareAndCompleteWriteOff(balance.id, 'synthetic documented closure: immutability probe', approver, poster);
+    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
+      `update settlement_negative_balance_write_offs set amount_cents=1 where id=$1`, [writeOffId]
+    ))).rejects.toThrow(/immutable/);
+    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
+      `update settlement_negative_balance_write_offs set write_off_basis='rewritten post-hoc' where id=$1`, [writeOffId]
+    ))).rejects.toThrow(/immutable/);
+    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
+      `update settlement_negative_balance_write_offs set status='prepared' where id=$1`, [writeOffId]
+    ))).rejects.toThrow(/immutable/);
+    await expect(migrationFixtureDb(async (db) => db.query(
+      `delete from settlement_negative_balance_write_offs where id=$1`, [writeOffId]
+    ))).rejects.toThrow(/immutable/);
+    const unchanged = await systemDb(async (db) => db.query<{ status: string; basis: string }>(
+      `select status, write_off_basis basis from settlement_negative_balance_write_offs where id=$1`, [writeOffId]
+    ));
+    expect(unchanged.rows[0]!.status).toBe('completed');
+    expect(unchanged.rows[0]!.basis).toContain('immutability probe');
+  });
+
+  it('cancelled write-off immutable — documented reversal of intent is itself evidence', async () => {
+    const { fixture, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    await expectActionRedirect(prepareNegativeBalanceWriteOffAction, settlementForm({
+      negativeBalanceId: balance.id,
+      writeOffBasis: 'synthetic documented closure: cancelled-immutability probe'
+    }), approver, '/settlements?writeOffPrepared=');
+    const prepared = await systemDb(async (db) => db.query<{ id: string }>(
+      `select id from settlement_negative_balance_write_offs where negative_balance_id=$1 and status='prepared' limit 1`,
+      [balance.id]
+    ));
+    await expectActionRedirect(cancelNegativeBalanceWriteOffAction, settlementForm({
+      writeOffId: prepared.rows[0]!.id,
+      cancellationReason: 'synthetic cancellation: immutability probe'
+    }), poster, '/settlements?writeOffCancelled=');
+    await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
+      `update settlement_negative_balance_write_offs set cancellation_reason='rewritten' where id=$1`, [prepared.rows[0]!.id]
+    ))).rejects.toThrow(/immutable/);
+    await expect(migrationFixtureDb(async (db) => db.query(
+      `delete from settlement_negative_balance_write_offs where id=$1`, [prepared.rows[0]!.id]
+    ))).rejects.toThrow(/immutable/);
+  });
+
+  it('negative-balance birth record immutable — original amount and row deletion refused at the DB plane', async () => {
+    const { fixture } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    await expect(migrationFixtureDb(async (db) => db.query(
+      `update settlement_negative_balances set original_amount_cents=1 where id=$1`, [balance.id]
+    ))).rejects.toThrow(/immutable/);
+    await expect(migrationFixtureDb(async (db) => db.query(
+      `delete from settlement_negative_balances where id=$1`, [balance.id]
+    ))).rejects.toThrow(/immutable/);
   });
 
   it('contractor-visible through RLS — the protected party reads their own closure evidence, cross-contractor isolation holds', async () => {

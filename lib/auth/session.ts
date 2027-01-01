@@ -3,8 +3,13 @@ import { cache } from 'react';
 import { query } from '@/lib/db';
 import { hashToken } from '@/lib/crypto';
 import { assertProductionAuthenticationIsolation } from '@/lib/auth/production-isolation';
+import { SESSION_COOKIE } from '@/lib/auth/session-cookie';
 
-export const SESSION_COOKIE = 'lpos_session';
+export { SESSION_COOKIE };
+import { getSessionTokenHash } from '@/lib/auth/token-hash';
+export { getSessionTokenHash };
+
+
 
 export type SessionUser = {
   userId: string;
@@ -32,11 +37,7 @@ type GovernedSessionRow = {
   last_seen_at: Date | null;
 };
 
-export async function getSessionTokenHash() {
-  const store = await cookies();
-  const token = store.get(SESSION_COOKIE)?.value;
-  return token ? hashToken(token) : null;
-}
+
 
 export async function setSessionCookie(token: string, expiresAt: Date | string) {
   const store = await cookies();

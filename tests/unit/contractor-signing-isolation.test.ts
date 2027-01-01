@@ -44,6 +44,7 @@ const triggerProtectedRegistryTables = [
   'purchase_payment_method_elections',
   'settlement_floor_deferral_events', 'settlement_floor_deferral_dispute_events',
   'settlement_floor_deferrals',
+  'settlement_negative_balances',
   'signature_events',
   'signature_package_intent_records',
   'transaction_related_party_matrix_artifacts',
@@ -74,6 +75,7 @@ const signingProjectionTables = [
 ];
 const controlledSigningFunctions = [
   'public.legal_record_contractor_consent(text, text, boolean, boolean, boolean, boolean, text)',
+  'public.legal_withdraw_contractor_consent(text, text, boolean, boolean, boolean, text)',
   'public.legal_begin_contractor_embedded_signing(uuid, text, boolean, boolean, boolean, text, integer)',
   'public.legal_complete_contractor_embedded_signing(uuid, text, boolean, boolean, boolean, text)',
   'public.legal_decline_contractor_embedded_signing(uuid, text)'

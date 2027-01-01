@@ -25,6 +25,7 @@ describe('governed function inventory comprehensiveness', () => {
   it('pins the exact explained non-exempt executable function inventory', () => {
     expect(explainedNonExemptExecutableGovernedFunctions).toEqual({
       legal_record_contractor_consent: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+      legal_withdraw_contractor_consent: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
       legal_begin_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
       legal_complete_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
       legal_decline_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
@@ -33,6 +34,9 @@ describe('governed function inventory comprehensiveness', () => {
       evidence_submission_org_permission: 'enforcement-chain-internal boolean permission oracle invoked inside evidence-reference validating triggers, never called directly from request lanes',
       legal_record_synthetic_reconciliation_confirmation: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
       record_privileged_step_up_ceremony: 'management-transaction-internal governed ceremony function invoked through a caller-supplied transaction client inside withDbContext, not an approved bare outer direct-access exemption',
+      app_session_bound_organization_id: 'enforcement-chain-internal session-binding resolution oracle invoked inside governed definer validation chains, never called directly from request lanes',
+      app_session_bound_user_id: 'enforcement-chain-internal session-binding identity resolution oracle invoked inside governed definer validation chains, never called directly from request lanes',
+      app_validate_org_session_binding: 'enforcement-chain-internal session-binding validation oracle invoked inside governed definer write and derivation chains, never called directly from request lanes',
       record_enforcement_flash: 'management-transaction-internal governed function invoked through a caller-supplied transaction client inside withDbContext from enforcement-error handling only, not an approved bare outer direct-access exemption',
       settlement_negative_balance_outstanding: 'transaction-internal derivation oracle invoked inside governed settlement posting, sweep-recovery and write-off closure chains through a caller-supplied transaction client, never called directly from request lanes',
       step_up_record_attempt_scoped: 'management-transaction-internal governed ceremony-throttle function invoked through a caller-supplied transaction client inside withDbContext from the step-up verification lane only, not an approved bare outer direct-access exemption',

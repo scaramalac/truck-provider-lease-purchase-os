@@ -77,8 +77,10 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         await client.query('select set_config($1,$2,true)', ['app.user_id', ownerId]);
         await reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [{
           contractorId,
-          periodStart: '2027-01-01',
-          periodEnd: '2027-01-31',
+          // 2040 window: outside the dynamic seed horizon (seeding date + 12 months), so the
+          // fixture machinery remains the sole creator of the covering period — non-vacuous.
+          periodStart: '2040-01-01',
+          periodEnd: '2040-01-31',
           grossLinehaulCents: 100000,
           accessorialPassThroughCents: 0,
           contractorCompensationCents: 80000,
@@ -92,7 +94,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
           sourceReference: 'SYN-P10-SETTLEMENT-SCALE-PERIOD-VALIDATION'
         }]);
         const period = await client.query<{ count: string }>(
-          `select count(*)::text count from accounting_periods where organization_id=$1 and period_start=date '2027-01-01' and period_end=date '2027-01-31' and status='open'`,
+          `select count(*)::text count from accounting_periods where organization_id=$1 and period_start=date '2040-01-01' and period_end=date '2040-01-31' and status='open'`,
           [organizationId]
         );
         expect(period.rows[0]?.count).toBe('1');
