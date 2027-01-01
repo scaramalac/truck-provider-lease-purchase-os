@@ -823,3 +823,5 @@
 - 2027-01-01T08:52:36Z — quiet vigil; drift-watch c690 zero repairs, contradiction-at-namesake anatomy registered; ancillary plane severe pair open awaiting repair tranches
 - 2027-01-01T08:59:27Z — CANON 0301: tranche-1d anti-exfil oracle session-binding merged (#226), oracle self-subversion closed; fail-silent upgraded to SUBSTRATE GENUS estate-wide (repair target is plane not instances); lifecycle-trap genus named; divergence 3223
 - 2027-01-01T09:08:55Z — PR226 merged-state verified PASS 17th of era, conversion lattice uniform; REQ-014 repeat-drift surface re-repaired; control-inversion dominant genus per census; tranche cascade continuing
+- 2027-01-01T09:16:57Z — tranche-1 series complete; true-zero streak breaks at x18 into correct-positive x5 (drift machinery catching real drift — positive-control texture); oracle genus consumed systematically; divergence 3249
+- 2027-01-01T09:26:40Z — tranche remainder censused: 44 registry functions classified, conversion program near-complete (remainder = one resolver stratum + one verification item); wave-2B completion mechanically measurable
