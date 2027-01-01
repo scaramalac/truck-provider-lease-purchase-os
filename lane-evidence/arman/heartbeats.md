@@ -279,3 +279,6 @@ New heartbeats append below this header.
 
 ## 2027-01-01 — ancillary restoration static pass: construction-reachable at every byte checkpoint; premature-execution-claim registered on in-flight artifact; atom armed for completed measurement either polarity
 - Evidence: arman-ancillary-restoration-byte-analysis-2027-01-01.md. Day tally: 71.
+
+## 2027-01-01 — 0301 export-rate conversion corroborated byte-exact; control-telemetry doctrine registered (telemetry must bind as strongly as operations metered); tranche-1 mechanical remainder fully corroborated
+- Evidence: arman-0301-export-rate-corroboration-2027-01-01.md. Day tally: 72.
