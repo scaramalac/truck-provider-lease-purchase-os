@@ -1106,3 +1106,7 @@
 - RESOLVED: `space` returned to active (was idle); assignment: unknown
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2027-01-01T11:14:14.924Z
+- CRITICAL: `cto` entered dead (was idle), age 2h 7m, last activity 2027-01-01T09:06:25.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `security-reviewer` entered idle (was active), age 27m, last activity 2027-01-01T10:47:14.000Z; assignment: Security review/verdict relay
