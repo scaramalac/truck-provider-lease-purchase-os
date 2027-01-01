@@ -112,3 +112,21 @@ export async function recordStepUpFixture(db: { query: (sql: string, params?: un
     await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, userId, actionClass, 'totp']);
   }
 }
+
+// Wave-2B session-binding harness support: production request lanes always carry a
+// server-side session binding, so tests driving governed actions must arrange exactly
+// what production provides — a real auth_sessions row plus the raw cookie token the
+// next/headers mock serves. The hash stored in the row is hashToken(rawToken), the
+// same derivation the production login flow uses.
+export async function arrangeRequestSessionToken(organizationId: string, userId: string): Promise<string> {
+  const rawToken = `test-session-${Math.random().toString(36).slice(2)}-${Date.now()}`;
+  const { hashToken } = await import('@/lib/crypto');
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [userId, hashToken(rawToken), organizationId]
+    );
+  });
+  return rawToken;
+}
