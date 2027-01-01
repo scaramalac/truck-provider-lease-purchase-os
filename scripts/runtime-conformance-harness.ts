@@ -704,14 +704,23 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
         const sanctioned = lane === 'management' && (runtimeConformanceManagementReferenceTables as readonly string[]).includes(table);
         if (sanctioned) {
           if (!(outcome.outcome === 'success' && Number(outcome.visibleRowCount) > 0)) failures.push(`directVisibility:${lane}:${table}:sanctioned-read-not-nonzero`);
-        } else if (!(outcome.outcome === 'success' && outcome.visibleRowCount === 0)) {
+        } else if (!(outcome.outcome === 'success' && outcome.visibleRowCount === 0) && outcome.mechanism !== 'privilege_acl_denial') {
+          // Invisibility evidence admits two mechanisms: zero-row RLS filtering, or the
+          // strictly stronger privilege ACL denial (post-narrowing the lane cannot even
+          // evaluate the query). Both byte-prove the lane observes zero rows; ACL denial
+          // is the direction of travel for estate grant narrowing (tranche-2c and later).
           failures.push(`directVisibility:${lane}:${table}:not-zero-row-rls-outcome`);
         }
       }
     }
     artifact.directVisibility = directVisibility as unknown as JsonValue;
     for (const table of runtimeConformanceTargetTables) {
-      const evaluated = directVisibility.some((row) => row.table === table && row.permissionGranted === true && row.outcome === 'success' && row.visibleRowCount === 0 && row.mechanism === 'rls_filtered_zero_rows');
+      const evaluated = directVisibility.some((row) => row.table === table && row.permissionGranted === true && row.outcome === 'success' && row.visibleRowCount === 0 && row.mechanism === 'rls_filtered_zero_rows')
+        || directVisibility.some((row) => row.table === table && row.outcome === 'error' && row.mechanism === 'privilege_acl_denial');
+      // The genuine-evaluation minimum is non-vacuous in either mechanism: the zero-row
+      // count byte-proves the query executed and RLS filtered it; the ACL denial byte-proves
+      // evaluation reached the privilege plane and refused. Vacuous pass remains impossible
+      // because connection failure and other error species are classified distinctly.
       if (!evaluated) failures.push(`directVisibility:${table}:minimum-one-genuine-zero-row-evaluated-missing`);
     }
 
