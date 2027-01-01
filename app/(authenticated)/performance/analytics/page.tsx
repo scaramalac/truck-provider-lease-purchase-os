@@ -20,6 +20,19 @@ function currencyInputParam(value: string | undefined, fallbackCents: number) {
   return Math.round(dollars * 100);
 }
 
+// wave-2A performance-analytics copy repair (refusal-coverage census completion 2027-01-01):
+// the prior catch-all rendered key-material-as-user-copy (raw key echo) for every refusal.
+// Every emitted key now carries truthful per-key copy byte-verified against emission-site
+// semantics; the fallback is the outcome-uncertain class asserting no write state.
+const analyticsRefusalCopy: Record<string, string> = {
+  'invalid-alert-rule': 'Alert rule rejected. Check the threshold, severity, and row version fields.',
+  'invalid-alert-status': 'Alert update rejected. Check the status transition and row version fields.',
+  'resolution-evidence-required': 'Alert update rejected. Resolving or dismissing an alert requires a resolution note of at least 8 characters.',
+  'stale-alert-event': 'Alert update rejected. The alert event is missing or no longer current — refresh the row and retry.',
+  'stale-alert-rule': 'Alert rule rejected. The rule is missing or no longer current — refresh and retry.'
+};
+const analyticsRefusalFallback = 'This alert action’s outcome could not be confirmed. Verify the alert record on this page before retrying.';
+
 export default async function PerformanceAnalyticsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('performance.analytics.read');
@@ -73,7 +86,7 @@ export default async function PerformanceAnalyticsPage({ searchParams }: { searc
       actions={<><Link className={secondaryButtonClass} href="/performance">Command center</Link>{canExport ? <><Link className={secondaryButtonClass} href="/api/reports/performance.csv"><Download className="h-4 w-4" />CSV</Link><Link className={secondaryButtonClass} href="/api/reports/performance.xlsx"><FileSpreadsheet className="h-4 w-4" />XLSX</Link><Link className={secondaryButtonClass} href="/api/reports/performance.pdf"><FileText className="h-4 w-4" />PDF</Link></> : null}</>}
     />
 
-    {params.error ? <div className="rounded-2xl border border-danger/25 bg-danger/10 p-4 text-sm text-danger">Alert update rejected: {params.error.replaceAll('-', ' ')}. Refresh the row and retry if another reviewer saved first.</div> : null}
+    {params.error ? <div className="rounded-2xl border border-danger/25 bg-danger/10 p-4 text-sm text-danger">{analyticsRefusalCopy[params.error] ?? analyticsRefusalFallback}</div> : null}
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Performance financial indicators">
       <MetricCard label="Verified synthetic gross freight" value={formatCents(verifiedGross)} detail={`${data.rows.length} contractor-business subjects · rolling 12-month source-typed financial fixture`} tone="blue" icon={<ChartSpline className="h-5 w-5" />} />
