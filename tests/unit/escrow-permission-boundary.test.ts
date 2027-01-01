@@ -61,7 +61,10 @@ async function createEscrowFixture(tag: string) {
       [organizationId, `Synthetic Escrow Boundary Contractor ${tag}`]
     );
     const account = await db.query<{ id: string }>(
-      `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',true) returning id`,
+      // Documented-termination closing lifecycle: refunds are the terminal disbursement of
+      // the closing lifecycle (refund-requires-documented-termination predicate), so the
+      // boundary fixture arranges the state the closure ceremony would produce.
+      `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic,status,termination_date,internal_refund_due_date,legal_refund_due_date,refund_status) values($1,$2,'maintenance_reserve',true,'closing',date '2026-01-08',date '2026-02-07',date '2026-02-22','pending') returning id`,
       [organizationId, contractor.rows[0]!.id]
     );
     const contribution = await db.query<{ id: string }>(
@@ -151,7 +154,7 @@ describe('escrow disbursement and reversal permission boundaries', () => {
     const beforeRefundDenied = await escrowSnapshot(fixture.organizationId, fixture.accountId);
     await expect(processEscrowRefundAction(form(refundInput))).rejects.toThrow('redirect:/forbidden');
     expect(await escrowSnapshot(fixture.organizationId, fixture.accountId)).toEqual(beforeRefundDenied);
-    expect(beforeRefundDenied).toMatchObject({ account_status: 'open', refund_status: 'not_applicable', transaction_count: '1', reversal_count: '0', principal_balance: '100000', posting_batches: '0', journal_entries: '0', escrow_audit_events: '0' });
+    expect(beforeRefundDenied).toMatchObject({ account_status: 'closing', refund_status: 'pending', transaction_count: '1', reversal_count: '0', principal_balance: '100000', posting_batches: '0', journal_entries: '0', escrow_audit_events: '0' });
 
     useSession(actors.disbursementApprover.token);
     const beforeInvalidPreparer = await escrowSnapshot(fixture.organizationId, fixture.accountId);
@@ -164,7 +167,7 @@ describe('escrow disbursement and reversal permission boundaries', () => {
 
     await expect(processEscrowRefundAction(form(refundInput))).rejects.toThrow(/redirect:\/escrow-reserves\?refund=[0-9a-f-]{36}/);
     const refunded = await escrowSnapshot(fixture.organizationId, fixture.accountId);
-    expect(refunded).toMatchObject({ account_status: 'open', refund_status: 'pending', transaction_count: '2', principal_balance: '90000', posting_batches: '1', journal_entries: '1', escrow_audit_events: '1' });
+    expect(refunded).toMatchObject({ account_status: 'closing', refund_status: 'pending', transaction_count: '2', principal_balance: '90000', posting_batches: '1', journal_entries: '1', escrow_audit_events: '1' });
 
     const refundTransaction = await systemDb(async (db) => db.query<{ id: string }>(
       `select id from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_type='refund' order by sequence_number desc limit 1`,

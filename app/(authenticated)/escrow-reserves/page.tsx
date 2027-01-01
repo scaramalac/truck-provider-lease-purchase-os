@@ -84,6 +84,7 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     'exceeds-period-interest': 'Interest payment exceeds the unpaid amount for the selected accrual period.',
     'interest-payment-required': 'Final principal refund blocked until accrued interest payable is fully paid or corrected.',
     'insufficient-principal': 'Refund exceeds available contractor escrow principal.',
+    'refund-requires-documented-termination': 'Refund refused: the closure ceremony documenting the termination must complete first. Escrow refunds are the terminal disbursement of the closing lifecycle — use Close Account to document the termination and compute the refund deadlines before recording any refund.',
     'insufficient-maintenance-principal': 'Maintenance disbursement exceeds available contractor maintenance reserve principal.',
     'not-maintenance-reserve': 'Maintenance disbursements are limited to maintenance reserve accounts.',
     'escrow-account-not-found': 'Escrow account not found in this organization.',
