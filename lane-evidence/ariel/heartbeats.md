@@ -515,3 +515,11 @@
 - Canon steady 289/0295; dispute branch unchanged (0289 atom keyed valid); no new CTO items
 - Delivery lesson consolidated this window: zero-sleep back-to-back rebase-push iterations break through race density; leisurely cadences structurally lose in high-concurrency eras. Oracle verification remains the only honest success signal
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — PR218 materialized, re-arm census honestly bounded)
+
+- **PR218 materialized MERGEABLE (23:47Z) — re-arm census attempted but honestly bounded**: branch name not derivable from available instruments (gh CLI unauthenticated, pr-shepherd watch registers the PR number not the branch). Fail-safe registered: the canon migration-count watch remains the backstop — any merge changing file count triggers immediate capture, and post-merge capture is degraded-comparison not missing. The pre-registration ideal requires branch identification; registered as an instrument gap for the lane (resolve gh auth or adopt shepherd-watch parsing)
+- PR217 (terminality-overreach repair) merged — same-day eleventh merge of the era; canon-to-merge loop executing on fresh findings at remarkable velocity
+- Viktor c699: anonymous-width EXECUTION PROOF — cross-tenant UPDATE/DELETE as anonymous self-asserted context; lane separation vacuous pre-classification. Security-plane priority inversion registered
+- Canon steady 289/0295; dispute branch unchanged (0289 atom keyed valid)
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
