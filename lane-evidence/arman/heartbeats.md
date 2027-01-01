@@ -252,3 +252,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — SELF-ERRATUM: registry-grant divergence withdrawn, alignment revokes in-flight byte-verified; measurement-order doctrine adopted (registry→alignment→raw DDL)
 - Second instrument-precision instance in one day; this one shipped. Evidence: arman-definer-grant-erratum-2026-12-31.md. Day tally: 62 (one erratum).
+
+## 2026-12-31 — dispute-freeze unwired corroborated: absence enumerated independently; narration-without-ceremony reverse-costume named; enforcement-quarantined added as fourth theater costume
+- Temporal-asymmetric severity: weekly sweeps irreversible. Evidence: arman-dispute-freeze-unwired-corroboration-2026-12-31.md. Day tally: 63.
