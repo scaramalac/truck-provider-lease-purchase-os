@@ -3,13 +3,31 @@ import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import type { QueryResultRow } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
 
 const identity = 'public.audit_insert_scoped(uuid, uuid, uuid, text, text, uuid, jsonb, jsonb, text, text, text, text, text, uuid, uuid)';
 const scopedCall = `public.audit_insert_scoped($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10,$11,$12,$13,$14,$15)`;
 
-async function managementCall<T extends QueryResultRow>(organizationId: string, sql: string, params: unknown[]) {
-  return withDbContext({ actorType: 'management', organizationId }, async (db) => db.query<T>(sql, params));
+// Wave-2B tranche-1b (0299): audit_insert_scoped validates the asserted organization against the
+// server-side session binding and derives attribution from the session. Management/contractor
+// invocation textures therefore arrange a real auth_sessions row and present its token hash —
+// the production-shaped arrangement, mirroring how withDbContext auto-populates the binding
+// from request cookies at runtime.
+async function arrangeAuditSession(organizationId: string, userId: string) {
+  const tokenHash = `audit-0226-${Math.random().toString(36).slice(2)}`;
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [userId, tokenHash, organizationId]
+    );
+  });
+  return tokenHash;
+}
+
+async function managementCall<T extends QueryResultRow>(organizationId: string, sql: string, params: unknown[], sessionTokenHash?: string) {
+  return withDbContext({ actorType: 'management', organizationId, sessionTokenHash: sessionTokenHash ?? null }, async (db) => db.query<T>(sql, params));
 }
 
 describe('migration 0226 scoped audit native fields', () => {
@@ -65,6 +83,7 @@ describe('migration 0226 scoped audit native fields', () => {
     const action = `test.scoped_audit_native_${tag}`;
     const beforeHash = 'a'.repeat(64);
     const afterHash = 'b'.repeat(64);
+    const sessionTokenHash = await arrangeAuditSession(organizationId, actorUserId);
     const inserted = await managementCall<{ audit_insert_scoped: string }>(organizationId, `select ${scopedCall}`, [
       organizationId,
       null,
@@ -81,7 +100,7 @@ describe('migration 0226 scoped audit native fields', () => {
       `application-${tag}`,
       businessConfigVersionId,
       contractInstanceId
-    ]);
+    ], sessionTokenHash);
     expect(inserted.rows[0]!.audit_insert_scoped).toMatch(/^[0-9a-f-]{36}$/);
     const row = await systemDb(async (db) => db.query<{
       actor_type: string;
@@ -119,6 +138,7 @@ describe('migration 0226 scoped audit native fields', () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
     const action = `test.scoped_audit_fallback_${tag}`;
+    const sessionTokenHash = await arrangeAuditSession(organizationId, await firstUser());
     await managementCall(organizationId, `select public.audit_insert_scoped($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb)`, [
       organizationId,
       null,
@@ -128,7 +148,7 @@ describe('migration 0226 scoped audit native fields', () => {
       null,
       null,
       null
-    ]);
+    ], sessionTokenHash);
     const row = await systemDb(async (db) => db.query<{ request_id: string; application_version: string; before_hash: string | null; after_hash: string | null }>(
       `select request_id,application_version,before_hash,after_hash from audit_events where organization_id=$1 and action=$2`,
       [organizationId, action]
@@ -157,7 +177,7 @@ describe('migration 0226 scoped audit native fields', () => {
       '',
       null,
       null
-    ]);
+    ], sessionTokenHash);
     const emptyFallback = await systemDb(async (db) => db.query<{ request_id: string; application_version: string }>(
       `select request_id,application_version from audit_events where organization_id=$1 and action=$2`,
       [organizationId, emptyFallbackAction]
@@ -169,6 +189,7 @@ describe('migration 0226 scoped audit native fields', () => {
   it('rejects malformed native hash values before writing audit rows', async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
+    const sessionTokenHash = await arrangeAuditSession(organizationId, await firstUser());
     for (const [index, hash] of [['before', 'not-a-hash'], ['after', 'A'.repeat(64)]] as const) {
       const action = `test.scoped_audit_bad_${index}_hash_${tag}`;
       const params = [
@@ -188,7 +209,7 @@ describe('migration 0226 scoped audit native fields', () => {
         null,
         null
       ];
-      await expect(managementCall(organizationId, `select ${scopedCall}`, params)).rejects.toThrow(/audit (before|after)_hash must be a lowercase SHA-256 hex digest/);
+      await expect(managementCall(organizationId, `select ${scopedCall}`, params, sessionTokenHash)).rejects.toThrow(/audit (before|after)_hash must be a lowercase SHA-256 hex digest/);
       const count = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from audit_events where organization_id=$1 and action=$2`, [organizationId, action]));
       expect(count.rows[0]!.count).toBe('0');
     }
@@ -201,20 +222,22 @@ describe('migration 0226 scoped audit native fields', () => {
       `insert into organizations(legal_name) values($1) returning id`,
       [`Synthetic Scoped Audit Scope Org ${tag}`]
     ).then((result) => result.rows[0]!.id));
-    await expect(managementCall(organizationId, `select public.audit_insert_scoped($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb)`, [
-      otherOrganizationId,
-      null,
-      null,
-      `test.scoped_audit_wrong_org_${tag}`,
-      'test_scoped_audit',
-      null,
-      null,
-      null
-    ])).rejects.toThrow('audit organization scope does not match transaction organization context');
+    // Post-0299 texture: a foreign asserted organization refuses one plane earlier at the
+    // session binding. The GUC-consistency check retains independent value for the app-layer
+    // bug texture it was built for — session org and asserted org agree, but the transaction
+    // organization context is stale/wrong. Arrange that exact shape: session bound to
+    // organizationId, transaction context carrying otherOrganizationId, asserted org correct.
+    const userId = await firstUser();
+    const sessionTokenHash = await arrangeAuditSession(organizationId, userId);
+    await expect(withDbContext({ actorType: 'management', organizationId: otherOrganizationId, sessionTokenHash }, async (db) => db.query(
+      `select public.audit_insert_scoped($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb)`,
+      [organizationId, null, null, `test.scoped_audit_wrong_org_${tag}`, 'test_scoped_audit', null, null, null]
+    ))).rejects.toThrow('audit organization scope does not match transaction organization context');
 
     const contractorId = await firstContractor(organizationId);
     const wrongContractorId = randomUUID();
-    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(
+    const contractorSession = await arrangeAuditSession(organizationId, userId);
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId, sessionTokenHash: contractorSession }, async (db) => db.query(
       `select public.audit_insert_scoped($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb)`,
       [organizationId, wrongContractorId, null, `test.scoped_audit_wrong_contractor_${tag}`, 'test_scoped_audit', null, null, null]
     ))).rejects.toThrow('audit contractor scope does not match transaction contractor context');

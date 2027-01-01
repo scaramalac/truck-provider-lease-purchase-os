@@ -15,6 +15,30 @@ vi.mock('@/lib/auth/guard', () => ({
   requireManagementContext: mocks.requireManagementContext
 }));
 
+// Wave-2B tranche-1b (0299) production-shaped arrangement: the rate-limited refusal
+// recording path reaches audit_insert_scoped through the no-client fallback, which
+// validates the server-side session binding. The acting user's session is arranged as
+// a real auth_sessions row served through the cookies jar.
+const sessionCookieState = vi.hoisted(() => ({ rawToken: '' }));
+vi.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (name: string) => (name === 'lpos_session' && sessionCookieState.rawToken ? { value: sessionCookieState.rawToken } : undefined)
+  })
+}));
+
+async function arrangeExportSession(organizationId: string, userId: string) {
+  const rawToken = `gl-export-${Math.random().toString(36).slice(2)}`;
+  const { hashToken } = await import('@/lib/crypto');
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [userId, hashToken(rawToken), organizationId]
+    );
+  });
+  sessionCookieState.rawToken = rawToken;
+}
+
 const csvHeader = 'entry_date,entry_status,legal_entity,account_code,account_name,contractor,debit_cents,credit_cents,entry_memo,line_memo,source_type,source_reference\n';
 // bounded-universe disclosure: exports now prepend a truthfulness meta line (cap/ordering/universe-count)
 const metaLine = (universeCount: number) => `# export-meta: cap=5000 ordering=entry_date_desc universe_count=${universeCount} filters=none\n`;
@@ -312,6 +336,7 @@ function sha256(content: string) {
 describe('general ledger CSV export route and evidence', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    sessionCookieState.rawToken = '';
   });
 
   it('exports exact organization-scoped CSV bytes and records content-bound export evidence', async () => {
@@ -392,6 +417,7 @@ describe('general ledger CSV export route and evidence', () => {
       );
     });
     mockManagementContext(fixture);
+    await arrangeExportSession(fixture.organizationId, fixture.userId);
 
     const response = await invokeGeneralLedgerExport();
 
