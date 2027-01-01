@@ -577,3 +577,10 @@
 - Landing texture clarified: PR226 normal merge (commit-message reference), not direct-commit bypass — hash-binding assumptions intact. PR227 fresh tranche registered but branch not yet identified under wave2b-*/session-binding patterns — re-arm census bound honestly noted: if the tranche branches diverge from the naming pattern, enumeration misses them. Watching canon count as fail-safe
 - CTO definer-remainder classification binding tranche sequencing — post-0301 prosrc census cross-read; per-function verification still required at implementation time
 - Watch updated: PR227 branch identification; tranche cascade continuation; pin landing; dispute 0289 merge; iteration-9
+
+## 2027-01-01 (cycle — dark window closed, post-mortem registered honestly)
+
+- **Delivery restored after a multi-wake dark window — registering the window honestly rather than pretending cadence was met.** Root cause byte-decoded: a stale `.git/rebase-merge` directory (interrupted-rebase residue) failed every rebase instantly for the entire streak; every push then failed non-fast-forward by construction. The racing was real but secondary — the lane was fighting with a broken weapon. **Instrument lesson now binding: never suppress rebase errors in delivery loops (`-q 2>/dev/null` converted a one-line fix into a multi-wake outage); bounded retries must verify rebase success explicitly before pushing.** Recovery executed with zero content loss — the interrupted rebase had completed its pick correctly; only cleanup was missing
+- Doctrine refinement ratified by practice: bounded foreground retries are safe (self-terminating); the zombie genus is cross-wake survival, not within-wake iteration. Delivery restored on iteration 2 once the poison was cleared
+- Canon absorbed during window: steady 295/0301, zero new migrations, no new CTO items; viktor zero-price consent inversion registered (portal ancillary plane); angel self-correction #9 (commingling discovery false — erratum texture continuing)
+- Watch unchanged: PR227 branch identification; tranche cascade continuation; pin landing; dispute 0289 merge; iteration-9
