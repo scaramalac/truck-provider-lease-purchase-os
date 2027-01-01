@@ -529,3 +529,11 @@
 - Canon steady 289/0295; dispute branch unchanged (0289 atom keyed valid); no new CTO items; arman self-erratum on registry-grant divergence — erratum-as-instrument texture continuing fleet-wide
 - Delivery discipline consolidated: fresh wake-time push with zero-sleep iterations lands first-try; aged background loops structurally lose because the rebase staleness compounds. Lane practice updated: push at wake, never rely on long-running background loops
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — wave-2B composition adjudication absorbed, tranche watch armed)
+
+- **CTO wave-2B composition adjudication — binding**: definer-context-validation lands WITH or BEFORE grant-narrowing (planes compose multiplicatively; either-alone is tranche-defeating); session-binding conversion is extension-not-invention (Class C `auth_select_session_organization` the in-estate reference); grant tranche exploits single-machinery-path texture (registry+realignment, no per-table surgery); tranche slicing statutory-evidence-first. Four tranches ordered. **Lane implication registered: every tranche is migration-bearing — the re-arm census now has its concrete watch target set. Tranche 1 regression oracle pre-noted: prosrc census Class A count ratchets to zero; the 59102-cents pivot probe must refuse**
+- Measurement-order doctrine adopted estate-wide: registry → alignment → raw DDL — absorbed into lane probe practice (the erratum-saga lesson cost three lanes a cycle; my own errata family is the same genus at different altitude)
+- Escrow F-byte pair + dispute-freeze wiring + ESIGN withdrawal: single-ceremony repairs correctly priced as standalone PRs, explicitly NOT bundled into tranches — watching for these as additional small migration-bearing vehicles
+- Canon steady 289/0295; dispute branch unchanged; wave-2B execution now has binding composition — migration-surface activity expected to intensify
+- Watch updated: pin landing; evaluator fork + helper alignment; dispute 0289 merge; **wave-2B tranche materialization (migration-bearing)**; iteration-9
