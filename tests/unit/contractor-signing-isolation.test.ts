@@ -10,7 +10,7 @@ import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
 import { firstOrganization } from './helpers';
 import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
-type ContractorContext = { organizationId: string; contractorId: string; userId: string };
+type ContractorContext = { organizationId: string; contractorId: string; userId: string; sessionTokenHash?: string };
 type Db = Pick<PoolClient, 'query'>;
 
 const triggerProtectedRegistryTables = [
@@ -82,7 +82,7 @@ const controlledSigningFunctions = [
 ];
 
 function contractorDb<T>(context: ContractorContext, fn: (db: Db) => Promise<T>) {
-  return withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.userId }, fn);
+  return withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.userId, sessionTokenHash: context.sessionTokenHash }, fn);
 }
 
 async function createContractorPortalUser(organizationId: string, contractorId: string) {
@@ -95,6 +95,13 @@ async function createContractorPortalUser(organizationId: string, contractorId: 
     await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, id]);
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'contractor','organization',$1)`, [organizationId, id]);
     await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, contractorId, id]);
+    // wave-2B tranche-1e (0302): ceremonies bind organization and actor to the server-side
+    // session, so genuine-path arrangement mints exactly what production always provides.
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [id, `signing-session-${id}`, organizationId]
+    );
     return id;
   });
 }
@@ -102,7 +109,7 @@ async function createContractorPortalUser(organizationId: string, contractorId: 
 async function createContractorEnvelopeFixture(organizationId: string, email = 'isolation-signer@example.invalid') {
   const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
   const userId = await createContractorPortalUser(organizationId, fixture.contractor_id);
-  const context = { organizationId, contractorId: fixture.contractor_id, userId };
+  const context = { organizationId, contractorId: fixture.contractor_id, userId, sessionTokenHash: `signing-session-${userId}` };
   await contractorDb(context, async (db) => recordContractorElectronicConsent(db, {
     consentDocumentVersion: 'synthetic-electronic-consent-v1',
     typedLegalName: 'Synthetic Contractor Signer',
@@ -413,7 +420,7 @@ describe('contractor signing database write isolation', () => {
     expect(otherContractor.rows[0]).toBeTruthy();
 
     const otherUserId = await createContractorPortalUser(organizationId, otherContractor.rows[0]!.id);
-    await expect(contractorDb({ ...fixture.context, contractorId: otherContractor.rows[0]!.id, userId: otherUserId }, async (db) => beginContractorEmbeddedSigning(db, {
+    await expect(contractorDb({ ...fixture.context, contractorId: otherContractor.rows[0]!.id, userId: otherUserId, sessionTokenHash: `signing-session-${otherUserId}` }, async (db) => beginContractorEmbeddedSigning(db, {
       signatureEnvelopeRecipientId: fixture.recipientId,
       typedLegalName: fixture.typedLegalName,
       affirmativePackageIntent: true,
@@ -425,11 +432,11 @@ describe('contractor signing database write isolation', () => {
       typedLegalName: fixture.typedLegalName,
       affirmativePackageIntent: true,
       identityAssertion: true
-    }))).rejects.toThrow(/signature recipient not found|not active for this contractor/i);
+    }))).rejects.toThrow(/signature recipient not found|not active for this contractor|does not match the session-bound organization|organization scope does not match/i);
 
     const begun = await beginFixtureSession(fixture);
     const otherSameContractorUserId = await createContractorPortalUser(organizationId, fixture.context.contractorId);
-    await expect(contractorDb({ ...fixture.context, userId: otherSameContractorUserId }, async (db) => completeContractorEmbeddedSigning(db, {
+    await expect(contractorDb({ ...fixture.context, userId: otherSameContractorUserId, sessionTokenHash: `signing-session-${otherSameContractorUserId}` }, async (db) => completeContractorEmbeddedSigning(db, {
       embeddedSigningSessionId: begun.session.embeddedSigningSessionId,
       typedLegalName: fixture.typedLegalName,
       affirmativeSignatureIntent: true,

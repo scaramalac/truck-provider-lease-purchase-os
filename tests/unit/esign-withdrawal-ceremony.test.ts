@@ -9,11 +9,11 @@ import { recordContractorElectronicConsent, withdrawContractorElectronicConsent 
 import { firstOrganization } from './helpers';
 import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
-type ContractorContext = { organizationId: string; contractorId: string; userId: string };
+type ContractorContext = { organizationId: string; contractorId: string; userId: string; sessionTokenHash?: string };
 type Db = Pick<PoolClient, 'query'>;
 
 function contractorDb<T>(context: ContractorContext, fn: (db: Db) => Promise<T>) {
-  return withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.userId }, fn);
+  return withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.userId, sessionTokenHash: context.sessionTokenHash }, fn);
 }
 
 async function createContractorPortalUser(organizationId: string, contractorId: string) {
@@ -26,6 +26,13 @@ async function createContractorPortalUser(organizationId: string, contractorId: 
     await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, id]);
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'contractor','organization',$1)`, [organizationId, id]);
     await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, contractorId, id]);
+    // wave-2B tranche-1e (0302): ceremonies bind organization and actor to the server-side
+    // session, so genuine-path arrangement mints exactly what production always provides.
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [id, `signing-session-${id}`, organizationId]
+    );
     return id;
   });
 }
@@ -43,7 +50,7 @@ async function arrangeConsentingContractor(organizationId: string, contractorEma
   await createDedicatedContractor(organizationId, contractorEmail);
   const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId, { contractorEmail });
   const userId = await createContractorPortalUser(organizationId, fixture.contractor_id);
-  const context = { organizationId, contractorId: fixture.contractor_id, userId };
+  const context = { organizationId, contractorId: fixture.contractor_id, userId, sessionTokenHash: `signing-session-${userId}` };
   await contractorDb(context, async (db) => recordContractorElectronicConsent(db, {
     consentDocumentVersion: 'synthetic-electronic-consent-v1',
     typedLegalName: 'Synthetic Contractor Signer',
@@ -140,7 +147,7 @@ describe('ESIGN consent withdrawal ceremony (independent-track repair)', () => {
     await createDedicatedContractor(organizationId, contractorEmail);
     const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId, { contractorEmail });
     const userId = await createContractorPortalUser(organizationId, fixture.contractor_id);
-    const context = { organizationId, contractorId: fixture.contractor_id, userId };
+    const context = { organizationId, contractorId: fixture.contractor_id, userId, sessionTokenHash: `signing-session-${userId}` };
 
     // Never granted: keyed refusal, zero rows minted.
     await expect(contractorDb(context, async (db) => withdrawContractorElectronicConsent(db, withdrawInput()))).rejects.toThrow(/no current affirmative consent grant/);
