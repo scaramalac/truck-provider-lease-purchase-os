@@ -13,7 +13,13 @@ type ContractorContext = { organizationId: string; contractorId: string; userId:
 type Db = Pick<PoolClient, 'query'>;
 
 function contractorDb<T>(context: ContractorContext, fn: (db: Db) => Promise<T>) {
-  return withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.userId, sessionTokenHash: context.sessionTokenHash }, fn);
+  return withDbContext({
+    actorType: 'contractor',
+    organizationId: context.organizationId,
+    contractorId: context.contractorId,
+    userId: context.userId,
+    ...(context.sessionTokenHash !== undefined ? { sessionTokenHash: context.sessionTokenHash } : {})
+  }, fn);
 }
 
 async function createContractorPortalUser(organizationId: string, contractorId: string) {

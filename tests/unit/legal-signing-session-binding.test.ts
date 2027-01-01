@@ -18,8 +18,14 @@ import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signatur
 type ContractorContext = { organizationId: string; contractorId: string; userId: string; tokenHash?: string };
 type Db = Pick<PoolClient, 'query'>;
 
-function contractorDb(context: ContractorContext, fn: (db: Db) => Promise<T>) {
-  return withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.userId, sessionTokenHash: context.tokenHash }, fn);
+function contractorDb<T>(context: ContractorContext, fn: (db: Db) => Promise<T>) {
+  return withDbContext({
+    actorType: 'contractor',
+    organizationId: context.organizationId,
+    contractorId: context.contractorId,
+    userId: context.userId,
+    ...(context.tokenHash !== undefined ? { sessionTokenHash: context.tokenHash } : {})
+  }, fn);
 }
 
 async function arrangeSession(organizationId: string, userId: string, tokenHash: string) {
