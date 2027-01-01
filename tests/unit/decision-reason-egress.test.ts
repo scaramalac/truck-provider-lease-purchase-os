@@ -39,13 +39,6 @@ async function arrange() {
     const reviewerId = await mintUser('reviewer', ['compliance', 'financial_controller']);
     const approverId = await mintUser('approver', ['executive_management']);
     const submitterId = await mintUser('submitter', ['compliance']);
-    // evidence arrangement executes in authenticated-contractor context per estate texture —
-    // documentless affirmative-act evidence is a contractor-ceremony artifact by design
-    const contractorUserA = await db.query<{ user_id: string }>(
-      `select user_id from contractor_users where organization_id=$1 and contractor_id=$2 and portal_status='active' order by created_at limit 1`,
-      [organizationId, contractorA]
-    );
-    const submitterA = contractorUserA.rows[0]?.user_id ?? actorId;
     async function insertEvidence(contractorId: string, hashSeed: string) {
       // custodial management-intake shape — the exact texture proven green in
       // ancillary-consent-test-helper: external_reference non-null carries the custodial lineage
