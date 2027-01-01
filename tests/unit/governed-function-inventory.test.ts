@@ -25,6 +25,7 @@ describe('governed function inventory comprehensiveness', () => {
   it('pins the exact explained non-exempt executable function inventory', () => {
     expect(explainedNonExemptExecutableGovernedFunctions).toEqual({
       legal_record_contractor_consent: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+      legal_withdraw_contractor_consent: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
       legal_begin_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
       legal_complete_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
       legal_decline_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',

@@ -261,3 +261,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — 0296 immutability repair independently corroborated: status-laundering escape byte-proven closed, guard-key and protected asset same tuple; census-provenance narration endorsed as repair-authorship standard
 - Evidence: arman-0296-immutability-repair-corroboration-2026-12-31.md. Day tally: 65.
+
+## 2026-12-31 — PR220 wiring corroborated byte-exact + latent inversion activated: terminal determination unpinned while same-altitude write-off is pinned; freeze correctly unpinned, deficit specific to determination branch
+- Evidence: arman-pr220-dispute-wiring-corroboration-2026-12-31.md. Day tally: 66.

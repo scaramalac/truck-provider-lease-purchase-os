@@ -171,7 +171,7 @@ test('synthetic signing wizard completes contractor signature and carrier counte
   const contractorPage = await contractorContext.newPage();
   await signIn(contractorPage, contractorEmail, /portal/);
   await contractorPage.goto('/portal/agreements');
-  if (await contractorPage.getByRole('heading', { name: 'Electronic signature consent' }).isVisible().catch(() => false)) {
+  if (await contractorPage.getByRole('heading', { name: 'Electronic signature consent', exact: true }).isVisible().catch(() => false)) {
     // Scope to the consent form explicitly: the page intentionally co-renders per-package
     // signing forms (each with its own typedLegalName/signatureIntent inputs) alongside the
     // consent gate — unscoped page-level selectors are ambiguous by design.
@@ -280,7 +280,7 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
   const contractorPage = await contractorContext.newPage();
   await signIn(contractorPage, contractorEmail, /portal/);
   await contractorPage.goto('/portal/agreements');
-  if (await contractorPage.getByRole('heading', { name: 'Electronic signature consent' }).isVisible().catch(() => false)) {
+  if (await contractorPage.getByRole('heading', { name: 'Electronic signature consent', exact: true }).isVisible().catch(() => false)) {
     // Scope to the consent form explicitly: the page intentionally co-renders per-package
     // signing forms (each with its own typedLegalName/signatureIntent inputs) alongside the
     // consent gate — unscoped page-level selectors are ambiguous by design.
