@@ -6,6 +6,7 @@ import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
 import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill } from '@/components/ui/primitives';
 import { BadgeDollarSign, FileCheck2, ShieldCheck, Truck } from 'lucide-react';
 import { RefusalBanner } from '@/components/refusal-banner';
+import { StepUpForm } from '@/components/step-up-form';
 
 export default async function OwnershipProgressPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
@@ -62,6 +63,7 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
   return <div className="space-y-6">
     <PageHeader eyebrow={<Pill tone="amber">Synthetic purchase-progress modeling only</Pill>} title="Ownership and purchase balance management" description="Tracks purchase price, schedule, deferrals, installments, actual payment allocation, remaining obligations, payoff, lien release and title-transfer status. Payment progress is not characterized as vested ownership equity unless the counsel-approved transaction structure supports it." />
     <RefusalBanner errorKey={params.error} keyedCopy={refusalCopy} className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground" />
+    {params.error === 'privileged-step-up-required' || params.error === 'step-up-invalid' ? <StepUpForm actionClass="financial_approval" returnPath="/ownership-progress" /> : null}
     
     {params.duplicate === 'payment' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate payment retry recognized. The original append-only payment was preserved and no second accounting effect was created.</p> : null}
 
