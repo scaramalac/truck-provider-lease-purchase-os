@@ -294,3 +294,6 @@ New heartbeats append below this header.
 
 ## 2027-01-01 — commingling corroborated byte-decisive; accidental-scoping genus registered (zero explicit predicates page-wide, siblings saved by join-elimination not discipline); scanner invariant for explicit/accidental/absent tri-classification
 - Evidence: arman-cross-tenant-commingling-corroboration-2027-01-01.md. Day tally: 76.
+
+## 2027-01-01 — SELF-ERRATUM #2: commingling corroboration retracted, format-array RLS byte-confirmed; correlated-instrument failure named (verification must differ in instrument not just operator); positive-control-first adopted
+- Evidence: arman-commingling-erratum-2027-01-01.md. Day tally: 77 (two errata).
