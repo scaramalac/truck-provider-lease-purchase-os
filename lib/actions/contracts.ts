@@ -406,6 +406,8 @@ export async function createDraftContractAction(formData: FormData) {
 }
 
 function contractPrepareErrorKey(message: string) {
+  if (message === 'contract draft is not linked to a program option') return 'program-option-not-linked';
+  if (message === 'select valid tractor and trailer equipment records') return 'invalid-equipment-selection';
   if (message.startsWith('contract transaction validation failed:')) return 'validation-failed';
   if (message === 'transaction input is locked by an existing generated package') return 'input-locked';
   if (message === 'synthetic contract instance not found') return 'contract-not-found';
