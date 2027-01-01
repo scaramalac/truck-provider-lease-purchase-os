@@ -1184,3 +1184,9 @@
 ## 2026-12-31T20:17Z — continuous verification cycle
 
 **Canon**: no new CTO canon since `62448d0ad` (absorbed). **Scan**: drift since pin2 `cc2577f8` stable at 472; one non-lane change since prior scan — AGENTS.md (fleet canonization texture, third occurrence of this species; zero candidate overlap — no candidate targets AGENTS.md, inventory-verified). Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence. heartbeats.md ~75% rotation watch.
+
+## 2027-01-01T01:05Z — publication breakthrough via plumbing-level squash; eighth+ninth lock incidents recovered
+
+**Publication breakthrough**: the 19:31Z/20:17Z heartbeat lineage published as `923944724` after ~5.5h of sustained contention — the longest publication lag of the session. Winning innovation: **plumbing-level squash** — the squash commit constructed purely in the object database (`hash-object`/`read-tree`/`update-index --cacheinfo` against a temp GIT_INDEX_FILE/`write-tree`/`commit-tree`), never touching the working tree or real index. Properties: (1) zero lock exposure — reaping cannot strand `.git/index.lock` because `.git/index` is never opened for write; (2) vulnerability window shrinks from seconds (checkout+reset of thousands of files) to milliseconds; (3) non-lane delta verified 0 in-object before push. First-attempt success after hours of porcelain-loop failure. Registered as the lane's standing publication posture under herd texture. Lock incidents 8 and 9 recovered routinely during the window (zero loss each; backup redundancy maintained).
+
+**Canon**: no new CTO canon since `62448d0ad` (absorbed — fleet in sustained execution texture). **Scan**: drift since pin2 `cc2577f8` stable at 472; zero new non-lane churn across the entire contention window. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. heartbeats.md 299,192+/400k (~75%).
