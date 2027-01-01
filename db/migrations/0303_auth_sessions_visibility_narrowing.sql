@@ -53,6 +53,24 @@ begin
 end;
 $function$;
 
+-- The migration runner's governance invariant requires every SECURITY DEFINER function
+-- to carry a runtime execution policy row. The conversion above is trigger-invoked
+-- enforcement machinery — no lane may execute it directly, so all lanes are denied.
+insert into public.runtime_security_definer_function_policy(
+  function_identity, allow_runtime_execute,
+  allow_management_execute, allow_contractor_execute, allow_system_execute, allow_anonymous_execute,
+  rationale, migration_version
+) values
+  ('public.enforce_noncontractor_role_mfa()', false, false, false, false, false, 'trigger-invoked MFA enforcement machinery; executes only through user_roles trigger mediation, never direct lane invocation', '0303')
+on conflict(function_identity) do update set
+  allow_runtime_execute=excluded.allow_runtime_execute,
+  allow_management_execute=excluded.allow_management_execute,
+  allow_contractor_execute=excluded.allow_contractor_execute,
+  allow_system_execute=excluded.allow_system_execute,
+  allow_anonymous_execute=excluded.allow_anonymous_execute,
+  rationale=excluded.rationale,
+  migration_version=excluded.migration_version;
+
 update public.runtime_table_privilege_policy
    set privilege_mode='no_access',
        rationale='wave-2B tranche-2c: session lifecycle is fully definer-mediated through the 0225 control-plane family; direct lane access is unexercised legacy residue and exposes live session token hashes to stolen-hash assertion at injection depth',
