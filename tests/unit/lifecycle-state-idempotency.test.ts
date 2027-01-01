@@ -8,7 +8,7 @@ import { recordDocumentUpload } from '@/lib/documents/upload';
 import { submitLaunchGateApprovalAction } from '@/lib/actions/launch-gates';
 import { recordTitleTransferEventAction, reviewContractorApplicationAction, submitContractorApplicationAction } from '@/lib/actions/lifecycle';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { firstOrganization, firstUser, hash64, recordStepUpFixture, suffix } from './helpers';
 
 const sessionState = vi.hoisted(() => ({ token: null as string | null }));
 
@@ -252,6 +252,8 @@ describe('lifecycle state idempotency — launch-gate approvals', () => {
     const organizationId = await firstOrganization();
     const fixture = await migrationFixtureDb(async (db) => {
       const actor = await createSessionUser(db, { organizationId, tag, label: 'title', permissions: ['title.manage'] });
+      // Post-pinning texture: terminal completion requires a fresh financial_approval verdict.
+      await recordStepUpFixture(db, organizationId, actor.userId, ['financial_approval']);
       const sourceContract = await db.query<{ id: string }>(`select id from contract_instances where organization_id=$1 order by created_at limit 1`, [organizationId]);
       if (!sourceContract.rows[0]) throw new Error('seed contract fixture required');
       const contract = await db.query<{ id: string }>(

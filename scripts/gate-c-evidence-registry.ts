@@ -9162,8 +9162,43 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..490 same-genus ratified",
     presence: "required",
+  },
+{
+    id: "scan-498",
+    file: "tests/unit/title-transfer-stepup.test.ts",
+    line: 44,
+    sqlSha256: "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["users"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-arrangement-access",
+    owner: "CTO title-transfer step-up pinning repair 2027-01-01",
+    justification: "Exact migration-owner fixture arrangement for the title-transfer step-up pinning atoms — production request lanes always carry a server-side session binding and the acting user, so atoms driving governed actions arrange exactly what production provides. Arrangement composition, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-482..496.",
+    dataClassification: "infrastructure actor metadata only",
+    removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..497 same-genus ratified",
+    presence: "required",
+  },
+{
+    id: "scan-499",
+    file: "tests/unit/title-transfer-stepup.test.ts",
+    line: 52,
+    sqlSha256: "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["auth_sessions"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-arrangement-access",
+    owner: "CTO title-transfer step-up pinning repair 2027-01-01",
+    justification: "Exact migration-owner fixture arrangement for the title-transfer step-up pinning atoms — production request lanes always carry a server-side session binding and the acting user, so atoms driving governed actions arrange exactly what production provides. Arrangement composition, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-482..496.",
+    dataClassification: "infrastructure actor metadata only",
+    removalCondition: "Remove when fixture arrangement no longer requires the exact target-table access or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473/482..497 same-genus ratified",
+    presence: "required",
   }
 ];
+
 
 export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScanRegistry): void {
   const ineligible = registry.filter((entry) => entry.wrapper === 'migrationDb' && entry.operation !== 'select');
