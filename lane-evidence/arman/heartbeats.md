@@ -255,3 +255,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — dispute-freeze unwired corroborated: absence enumerated independently; narration-without-ceremony reverse-costume named; enforcement-quarantined added as fourth theater costume
 - Temporal-asymmetric severity: weekly sweeps irreversible. Evidence: arman-dispute-freeze-unwired-corroboration-2026-12-31.md. Day tally: 63.
+
+## 2026-12-31 — audit-attribution corroborated: discriminating omission byte-visible (4 dimensions validated, actor zero); tranche-1 census-scope extension filed (actor-validation in Class-A census)
+- Evidence: arman-audit-attribution-corroboration-2026-12-31.md. Day tally: 64.
