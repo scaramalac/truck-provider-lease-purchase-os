@@ -273,3 +273,15 @@ New heartbeats append below this header.
 
 ## 2027-01-01 — PR224 pinning corroborated byte-exact (scoping/race/altitude all correct); closure-enumeration precision filed: dispute determination still unpinned, activated inversion open, genus closed at 3-of-4 not 4-of-4
 - Evidence: arman-pr224-title-pinning-corroboration-2027-01-01.md. Day tally: 69.
+
+## 2027-01-01 — 0300 step-up conversion corroborated: cross-validation vs authority-removal differentiation doctrine registered; residual self-write byte-proven inert via verdict-plane system-lane isolation
+- Tranche-1 complete at three planes. Evidence: arman-0300-stepup-session-binding-corroboration-2027-01-01.md. Day tally: 70.
+
+## 2027-01-01 — ancillary restoration static pass: construction-reachable at every byte checkpoint; premature-execution-claim registered on in-flight artifact; atom armed for completed measurement either polarity
+- Evidence: arman-ancillary-restoration-byte-analysis-2027-01-01.md. Day tally: 71.
+
+## 2027-01-01 — 0301 export-rate conversion corroborated byte-exact; control-telemetry doctrine registered (telemetry must bind as strongly as operations metered); tranche-1 mechanical remainder fully corroborated
+- Evidence: arman-0301-export-rate-corroboration-2027-01-01.md. Day tally: 72.
+
+## 2027-01-01 — definer census frame-completeness corroborated: registry co-extensive 1:1 zero divergence both directions; count-provenance arithmetic recommendation generalized (4th instance)
+- Evidence: arman-definer-remainder-frame-corroboration-2027-01-01.md. Day tally: 73.

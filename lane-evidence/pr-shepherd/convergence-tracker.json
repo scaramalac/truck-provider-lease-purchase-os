@@ -789,10 +789,10 @@
     "note": "mergeability texture: #206 (quiet base) holds mergeable=True stable while all integration-based PRs flap null — base-velocity hypothesis confirmed by the registers own panel; no conflicts anywhere when computed"
   },
   "measurement": {
-    "measured_at": "2027-01-01T07:46:52Z",
-    "measured_by": "pr-shepherd watch cycle 497",
-    "git_ahead_count": 3147,
-    "git_behind_count": 107,
+    "measured_at": "2027-01-01T09:25:27Z",
+    "measured_by": "pr-shepherd watch cycle 502",
+    "git_ahead_count": 3261,
+    "git_behind_count": 112,
     "migration_sets_identical": false,
     "migration_divergence": {
       "shape": "additive-single-file",
@@ -804,47 +804,38 @@
       "modified_or_deleted_in_main": [],
       "shared_blobs_differing": 0,
       "shared_blobs_identical": 283,
-      "significance": "divergence 3147/107 at cycle 497; product divergence steady 0288"
+      "significance": "divergence 3261/112 at cycle 502; product divergence steady 0288"
     },
     "reconciliation_status": {
       "merges_observed": 3,
       "last_merge": "b4dc8fe at 2026-12-22 (third)",
       "fourth_merge_significance": "critically overdue"
     },
-    "open_pr_register": {
-      "count": 3,
-      "measuredAt": "2027-01-01T07:43Z",
-      "prs": {
-        "204": {
-          "title": "test(ancillary): dual-layer verification atoms",
-          "updated": "2026-12-31T15:12Z",
-          "quiet": "16h29m",
-          "mergeable": "unknown",
-          "base": "integration",
-          "reviews": 0,
-          "note": "ref-direct verified: head 5e6489f39 unchanged, not in integration"
-        },
-        "206": {
-          "title": "fix(floor-deferral-disputes): wire protected-party initiation",
-          "updated": "2026-12-31T15:12Z",
-          "quiet": "16h29m",
-          "mergeable": "MERGEABLE",
-          "base": "devin/refusal-narration-legibility (MERGED)",
-          "reviews": 0,
-          "note": "ref-direct verified: head c1694fb1b unchanged, not in integration — dormant-critical per unwired-ceremony reframe"
-        },
-        "207": {
-          "title": "fix(settlement-privileges): contractor read_only classification",
-          "updated": "2026-12-31T15:12Z",
-          "quiet": "16h29m",
-          "mergeable": "unknown",
-          "base": "integration",
-          "reviews": 0,
-          "note": "ref-direct verified: head 946e2c1ab unchanged, not in integration"
-        }
+    "open_pr_register": [
+      {
+        "number": 204,
+        "state": "open",
+        "head": "5e6489f39",
+        "note": "residue static ~18h"
       },
-      "note": "PR218 merged twelfth of era — attestation-laundering vector closed, angel closure verification all atoms byte-exact spec-exceeding both exposures closed same-hour; register back to exactly the residue; measurement note: gh api returning empty/erratic responses post-outage, ref-direct inference primary again"
-    },
+      {
+        "number": 206,
+        "state": "open",
+        "head": "c1694fb1b",
+        "note": "residue static; dormant-critical"
+      },
+      {
+        "number": 207,
+        "state": "open",
+        "head": "946e2c1ab",
+        "note": "residue static"
+      },
+      {
+        "number": 227,
+        "state": "open",
+        "note": "write-off completion x reversal race serialization, pending ~50min — slower than cascade median"
+      }
+    ],
     "merged_pr_log": {
       "210": {
         "merged_at": "2026-12-30T21:22:02Z",

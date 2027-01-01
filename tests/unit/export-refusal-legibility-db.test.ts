@@ -129,6 +129,7 @@ describe('export-guard refusal legibility (CTO darkness doctrine)', () => {
 
   it('positive path records no refusal row and admits the export', async () => {
     const fx = await fixture();
+    await arrangeRefusalSession(fx.organizationId, fx.managementUserId);
     const decision = await enforceControlledExportGuard({
       organizationId: fx.organizationId, actorUserId: fx.managementUserId, actorType: 'management',
       grain: 'record', rowCount: 10, artifact: 'probe_artifact', format: 'csv'
