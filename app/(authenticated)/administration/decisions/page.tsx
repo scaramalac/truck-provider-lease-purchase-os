@@ -6,6 +6,12 @@ import { Card, Pill, inputClass, buttonClass } from '@/components/ui/primitives'
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { isUuidString } from '@/lib/validation-guards';
 
+// wave-2A: every key in this set is refusal-definite — input validation, authority,
+// existence, or zero-row single-statement outcomes where no write occurred (byte-analyzed
+// against lib/actions/decisions.ts). Unknown or future-drifted keys are outcome-uncertain
+// by construction and must never assert write state in either direction — they render the
+// uncertainty fallback below. Co-extensivity is machine-verified by
+// tests/unit/decisions-refusal-copy.test.ts.
 const decisionRefusalKeys = new Set([
   'invalid-decision-version',
   'missing',
@@ -68,6 +74,7 @@ export default async function ManagementDecisionsPage({ searchParams }: { search
     <div className="flex flex-wrap items-start justify-between gap-4"><div><Pill tone="blue">management decision register</Pill><h1 className="mt-3 text-3xl font-bold">Management Decisions</h1><p className="mt-2 max-w-3xl text-sm text-muted">Tracks unresolved business, legal, financial, and technical decisions. Management selection does not substitute for required legal or accounting approval, and execution-blocking status is preserved.</p></div><Link className="rounded-lg border border-border px-4 py-2 text-sm" href="/legal-documents">Legal document library</Link></div>
     {data.updatedVerified ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Decision updated and audit event recorded.</div> : null}
     {params.error && decisionRefusalKeys.has(params.error) ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Decision update rejected ({params.error}). No record was written.</div> : null}
+    {params.error && !decisionRefusalKeys.has(params.error) ? <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">This action&apos;s outcome could not be confirmed ({params.error}). The write may or may not have completed — verify the decision record on this page before retrying.</div> : null}
     <div className="grid gap-4 md:grid-cols-4"><Card title="Total decisions"><div className="text-3xl font-bold">{total}</div></Card>{data.stats.rows.slice(0, 3).map((row) => <Card key={row.status} title={row.status}><div className="text-3xl font-bold">{row.count}</div></Card>)}</div>
     <Card title="Filter decisions"><form method="get" className="grid gap-3 md:grid-cols-[1fr_240px_auto]"><input aria-label="Search decision register" className={inputClass} name="q" defaultValue={q} placeholder="Search ID, document, or description" /><select aria-label="Filter decision status" className={inputClass} name="status" defaultValue={status}><option value="">All statuses</option>{['open','management_selected','pending_counsel','pending_accounting','resolved','deferred','not_applicable'].map((value) => <option key={value} value={value}>{value}</option>)}</select><button className={buttonClass} type="submit">Filter</button></form></Card>
     <Card title={`Decision rows (${data.decisions.rows.length}${data.decisions.rows.length === 200 ? ' maximum shown' : ''})`} subtitle="Interactive register with local saved views; execution-blocking meaning remains visible and server-enforced">
