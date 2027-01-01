@@ -789,10 +789,10 @@
     "note": "mergeability texture: #206 (quiet base) holds mergeable=True stable while all integration-based PRs flap null — base-velocity hypothesis confirmed by the registers own panel; no conflicts anywhere when computed"
   },
   "measurement": {
-    "measured_at": "2027-01-01T10:11:55Z",
-    "measured_by": "pr-shepherd watch cycle 504",
-    "git_ahead_count": 3291,
-    "git_behind_count": 114,
+    "measured_at": "2027-01-01T10:21:48Z",
+    "measured_by": "pr-shepherd watch cycle 505",
+    "git_ahead_count": 3338,
+    "git_behind_count": 115,
     "migration_sets_identical": false,
     "migration_divergence": {
       "shape": "additive-single-file",
@@ -804,7 +804,7 @@
       "modified_or_deleted_in_main": [],
       "shared_blobs_differing": 0,
       "shared_blobs_identical": 283,
-      "significance": "divergence 3291/114 at cycle 504; product divergence steady 0288"
+      "significance": "divergence 3338/115 at cycle 505; product divergence steady 0288"
     },
     "reconciliation_status": {
       "merges_observed": 3,
@@ -816,7 +816,18 @@
         "number": 206,
         "state": "open",
         "head": "c1694fb1b",
-        "note": "sole survivor of operator sweep; dormant-critical dispute-freeze wiring; still byte-unchanged"
+        "mergeable": true,
+        "note": "sole survivor; mergeable=true though validate-red"
+      },
+      {
+        "number": 229,
+        "state": "open",
+        "note": "wave-2B tranche-1e legal signing family session-binding — RE-MATERIALIZED successor of swept #228, updated 10:19Z"
+      },
+      {
+        "number": 230,
+        "state": "open",
+        "note": "wave-2B tranche-2c auth_sessions visibility, updated 10:17Z"
       }
     ],
     "merged_pr_log": {
