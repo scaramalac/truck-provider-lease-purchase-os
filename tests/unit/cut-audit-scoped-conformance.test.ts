@@ -3,10 +3,36 @@ import { randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { auditLog } from '@/lib/audit';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
+
+// Wave-2B tranche-1b (0299) production-shaped arrangement: the management/contractor fallback
+// branch reaches audit_insert_scoped through withDbContext, which auto-populates the session
+// token hash from the request cookie. Bare fallback audit tests therefore arrange a real
+// auth_sessions row and serve its raw token through the cookies jar — exactly how request-time
+// code paths run in production.
+const sessionCookieState = vi.hoisted(() => ({ rawToken: '' }));
+vi.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (name: string) => (name === 'lpos_session' && sessionCookieState.rawToken ? { value: sessionCookieState.rawToken } : undefined)
+  })
+}));
+
+async function arrangeFallbackSession(organizationId: string, userId: string) {
+  const rawToken = `cut-audit-${Math.random().toString(36).slice(2)}`;
+  const { hashToken } = await import('@/lib/crypto');
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [userId, hashToken(rawToken), organizationId]
+    );
+  });
+  sessionCookieState.rawToken = rawToken;
+}
 
 type AuditRow = {
   actor_type: string;
@@ -153,6 +179,7 @@ describe('CUT audit_insert_scoped native pass-through', () => {
     const businessConfigVersionId = randomUUID();
     const contractInstanceId = randomUUID();
     const action = `test.cut_audit_management_fallback_${tag}`;
+    await arrangeFallbackSession(organizationId, actorUserId);
     await auditLog({
       organizationId,
       actorUserId,
@@ -189,6 +216,7 @@ describe('CUT audit_insert_scoped native pass-through', () => {
     const organizationId = await firstOrganization();
     const contractorId = await firstContractor(organizationId);
     const action = `test.cut_audit_contractor_fallback_${tag}`;
+    await arrangeFallbackSession(organizationId, await firstUser());
     await auditLog({
       organizationId,
       contractorId,
