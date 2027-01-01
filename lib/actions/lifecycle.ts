@@ -12,6 +12,7 @@ import { allocateLevelPayment } from '@/lib/lifecycle';
 import { financingRateEquivalentPercent } from '@/lib/finance/equipment-group';
 import { postEquipmentFinancingOriginationJournal } from '@/lib/finance/equipment-group-accounting';
 import { isIsoDateString, MAX_PURCHASE_PAYMENT_CENTS, recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
+import { PrivilegedStepUpRequiredError, requirePrivilegedStepUp } from '@/lib/step-up';
 
 const uuid = z.string().uuid();
 const optionalUuid = z.preprocess((value) => value === '' || value === null ? undefined : value, z.string().uuid().optional());
@@ -430,7 +431,17 @@ export async function recordTitleTransferEventAction(formData: FormData) {
   if (!parsedResult.success) redirect('/ownership-progress?error=title-event-invalid');
   const parsed = parsedResult.data;
   const payloadHash = objectHash({ purchaseScheduleId: parsed.purchaseScheduleId, eventType: parsed.eventType, status: parsed.status, notes: parsed.notes ?? null });
-  const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  // Title-transfer completion is the terminal economic act of the lease-purchase arc —
+  // ownership passes to the contractor with third-party registry effects, and the
+  // transition function is terminal-absorbing ('transferred' never reverses in-plane).
+  // The completion therefore requires a fresh financial_approval step-up verdict,
+  // matching the escrow closure/write-off pinning precedent; non-terminal events
+  // (documentation, lien, submission texture) remain deliberately unpinned because
+  // they are reversible-in-plane or rejected-absorbing.
+  const terminalCompletion = parsed.eventType === 'title_transfer_completed' && parsed.status === 'completed';
+  let outcome;
+  try {
+    outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await db.query(`select pg_advisory_xact_lock(hashtextextended($1,0))`, [`title-transfer-event:${context.organizationId}:${parsed.titleEventKey}`]);
     const existing = await db.query<{ id: string; payload_hash: string | null }>(
       `select id,payload_hash from title_transfer_events where organization_id=$1 and request_key=$2`,
@@ -446,6 +457,9 @@ export async function recordTitleTransferEventAction(formData: FormData) {
       [context.organizationId, parsed.purchaseScheduleId]
     );
     if (!schedule.rows[0]) redirect('/ownership-progress?error=purchase-schedule-not-found');
+    if (terminalCompletion) {
+      await requirePrivilegedStepUp(db, context.organizationId, context.session.userId, 'financial_approval');
+    }
     const titleEvent = await db.query<{ id: string }>(
       `insert into title_transfer_events(organization_id,purchase_schedule_id,event_type,status,actor_user_id,notes,request_key,payload_hash) values($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
       [context.organizationId, parsed.purchaseScheduleId, parsed.eventType, parsed.status, context.session.userId, parsed.notes || null, parsed.titleEventKey, payloadHash]
@@ -477,6 +491,10 @@ export async function recordTitleTransferEventAction(formData: FormData) {
     );
     return { kind: 'created' as const, titleEventId: titleEvent.rows[0]!.id };
   });
+  } catch (error) {
+    if (error instanceof PrivilegedStepUpRequiredError) redirect('/ownership-progress?error=privileged-step-up-required');
+    throw error;
+  }
   if (outcome.kind === 'conflict') redirect('/ownership-progress?error=title-event-idempotency-conflict');
   redirect(outcome.kind === 'duplicate' ? '/ownership-progress?duplicate=title-event' : '/ownership-progress');
 }
