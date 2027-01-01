@@ -593,7 +593,7 @@ describe('settlement tractor payment linkage', () => {
       contractInstanceId: insufficientFixture.contractInstanceId,
       periodStart: insufficientFixture.periodStart,
       periodEnd: insufficientFixture.periodEnd
-    }))).rejects.toThrow('redirect:/settlements?error=insufficient-settlement-for-pass-through');
+    }))).rejects.toThrow(/insufficient settlement.*fails closed/);
     setSession(null);
     const insufficientStatements = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from settlement_statements where organization_id=$1 and contract_instance_id=$2`,
