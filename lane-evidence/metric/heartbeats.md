@@ -816,3 +816,4 @@
 - 2027-01-01T07:14:00Z `1940c7645` — KEY METRIC REVERSAL: closures now outpacing openings (arsen register) — discovery-closure inversion inverting; PR224 verified two-directionally correct; year-end board filed
 - 2027-01-01T07:24:55Z `f8e48edca` — canon velocity nine migrations one day; resolver-oracle attenuation severity upgraded co-equal with auth_sessions narrowing (user-axis self-amplifying multi-probe); tranche atoms discharged 3/3
 - 2027-01-01T07:42:14Z `9cb654888` — metric reversal canon-certified as first sustained reversal of vigil; all recent-arc findings closed+verified; enforcement-exactness standard now applied to step-up machinery itself
+- 2027-01-01T07:52:34Z — chargeback dispute-freeze decoupling execution-proven (narration-without-mechanism species, deferrable pathway never admits disputed class); determination inversion open; regime change fleet-formal
