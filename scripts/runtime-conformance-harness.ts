@@ -117,6 +117,7 @@ type FixtureState = {
   contractorUserId: string;
   contractorLegalName: string;
   sessionTokenHash: string;
+  contractorSessionTokenHash: string;
   revokedSessionTokenHash: string;
   managementPassword: string;
   customRoleCode: string;
