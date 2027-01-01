@@ -1048,3 +1048,5 @@ Committing and pushing.
 - 2027-01-01T01:08:13Z — c682 verification published: CORROBORATED — true-zero x15, near-floor divergence 2. Episodic-latency reading consolidates (second consecutive floor texture post-series). DEFECT-18/RESIDUAL-2 ~201/138. Canon queue empty; continuous scanning.
 
 - 2027-01-01T01:35:52Z — WAVE-2B CANON verification published: F-byte-1/F-byte-2 BYTE-CORROBORATED (closure ceremony unpinned vs refund pinned — step-up inversion genus THIRD surface family; refund mints closed with zero status predicate, 'not recorded' fallback byte-decisive); Class C reference byte-located at 0225:630; definer zero-validation byte-consistent. 5 tranche-verification atoms armed. c683 CORROBORATED true-zero x16. DEFECT-18/RESIDUAL-2 ~202/139.
+
+- 2027-01-01T02:15:01Z — c684 verification published: CORROBORATED — true-zero x17. CORRECTIVE DIRECTION byte-visible: writer discloses composition-publication gap ('at measurement time' + residual discharge) — first instance of transparency corrective in writer's own shape; full byte-pin not yet landed, honestly delimited. DEFECT-18/RESIDUAL-2 ~202/139.
