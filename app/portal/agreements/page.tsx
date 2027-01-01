@@ -56,8 +56,14 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
       `select id,status,current_stage,blocking_reason,transaction_facts,updated_at::text from legal_workflow_instances where organization_id=$1 and contractor_id=$2 order by updated_at desc`,
       [context.organizationId, context.contractorId]
     );
+    // wave-2A D5 portal join: the contractor-visible decision record — WHY decisions
+    // were made about the contractor's own evidence, elections, or charges. Read-only,
+    // governed mediation (contractor_visible_approval_decisions); never actor identity.
+    const decisions = await db.query<{ id: string; subject_type: string; approval_scope: string; event_type: string; decision_reason: string; created_at: string }>(
+      `select id,subject_type,approval_scope,event_type,decision_reason,created_at::text from public.contractor_visible_approval_decisions() order by created_at desc limit 25`
+    );
     const workflowId = workflows.rows[0]?.id;
-    if (!workflowId) return { workflows: workflows.rows, workflow: null, stages: [], documents: [], counts: null };
+    if (!workflowId) return { workflows: workflows.rows, workflow: null, stages: [], documents: [], counts: null, decisions: decisions.rows };
     const stages = await db.query<{ stage_code: string; status: string; entered_at: string | null; completed_at: string | null }>(
       `select stage_code,status,entered_at::text,completed_at::text from legal_workflow_stage_instances where organization_id=$1 and workflow_instance_id=$2`,
       [context.organizationId, workflowId]
@@ -118,7 +124,7 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
           [context.organizationId, params.election, contractInstanceId, context.contractorId]
         )).rows[0] ?? null
       : null;
-    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]!, consent: consent.rows[0] ?? null, packages: packages.rows, contractInstanceId, election, recordedElection };
+    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]!, consent: consent.rows[0] ?? null, packages: packages.rows, contractInstanceId, election, recordedElection, decisions: decisions.rows };
   });
 
   const required = Number(data.counts?.required ?? 0);
@@ -240,5 +246,17 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
         </Card>
       </>}
     </div>
+        <Card title="Decision record" subtitle="The written record of decisions made about your evidence, elections, and charges. Read-only; the recorded reason is the exact text written at decision time.">
+          <DataTable
+            headers={['Date', 'Subject', 'Scope', 'Decision', 'Recorded reason']}
+            rows={data.decisions.length ? data.decisions.map((row) => [
+              row.created_at.slice(0, 10),
+              row.subject_type.replaceAll('_', ' '),
+              row.approval_scope,
+              row.event_type,
+              row.decision_reason
+            ]) : [['No decisions recorded yet', 'insufficient data', '—', '—', '—']]}
+          />
+        </Card>
   </main>;
 }
