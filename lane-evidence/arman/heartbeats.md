@@ -291,3 +291,6 @@ New heartbeats append below this header.
 
 ## 2027-01-01 — pricing decoupling corroborated: linkage absence sharpened to un-auditable-by-structure (temporal supersede ambiguity); guard asymmetry named costume five; both-directions analysis filed
 - Evidence: arman-pricing-decoupling-corroboration-2027-01-01.md. Day tally: 75.
+
+## 2027-01-01 — commingling corroborated byte-decisive; accidental-scoping genus registered (zero explicit predicates page-wide, siblings saved by join-elimination not discipline); scanner invariant for explicit/accidental/absent tri-classification
+- Evidence: arman-cross-tenant-commingling-corroboration-2027-01-01.md. Day tally: 76.
