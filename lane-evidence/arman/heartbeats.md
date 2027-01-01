@@ -258,3 +258,6 @@ New heartbeats append below this header.
 
 ## 2026-12-31 — audit-attribution corroborated: discriminating omission byte-visible (4 dimensions validated, actor zero); tranche-1 census-scope extension filed (actor-validation in Class-A census)
 - Evidence: arman-audit-attribution-corroboration-2026-12-31.md. Day tally: 64.
+
+## 2026-12-31 — 0296 immutability repair independently corroborated: status-laundering escape byte-proven closed, guard-key and protected asset same tuple; census-provenance narration endorsed as repair-authorship standard
+- Evidence: arman-0296-immutability-repair-corroboration-2026-12-31.md. Day tally: 65.
