@@ -282,3 +282,6 @@ New heartbeats append below this header.
 
 ## 2027-01-01 — 0301 export-rate conversion corroborated byte-exact; control-telemetry doctrine registered (telemetry must bind as strongly as operations metered); tranche-1 mechanical remainder fully corroborated
 - Evidence: arman-0301-export-rate-corroboration-2027-01-01.md. Day tally: 72.
+
+## 2027-01-01 — definer census frame-completeness corroborated: registry co-extensive 1:1 zero divergence both directions; count-provenance arithmetic recommendation generalized (4th instance)
+- Evidence: arman-definer-remainder-frame-corroboration-2027-01-01.md. Day tally: 73.
