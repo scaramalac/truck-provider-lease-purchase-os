@@ -717,3 +717,40 @@ retasking; one-cycle responsive.
    now on watch status. Migration tip steady at 0295.
 5. Program state: 85 artifacts + deliverable + synthesis + ledger (65 rows); 199 findings,
    13 corrections. Zero broken magnitude classes. Lane one-cycle responsive.
+
+## 2027-01-01-UTC heartbeat addendum 24 — compression-arm extreme, instance-quiet!=host-quiet doctrine, saturation era (ledger rows 66-67)
+
+1. COMPRESSION-ARM EXTREME (row 66): genus-two in memory-bandwidth-saturated window —
+   pair1 3.4x is the NEW worst-compression record (prior 3.6x opportunistic). Honest
+   register: the magnitude-class-invariance worst-compression parameter formally updated
+   3.6x -> 3.4x. The invariant itself (never regression, always leverage) held across the
+   widest intra-capture spread ever recorded (3.4x to 13.0x within three minutes). Genus2
+   denominators 171-237ms were the highest since the extreme era — the hoisted texture
+   inflated 25-40x while canon inflated 8-35x, compression expressed exactly per the
+   triangle doctrine.
+2. DOCTRINE EXTENSION — instance-census quiet != host quiet (row 67): the witnessed-quiet
+   write capture ran with ZERO instance-local competing sessions yet a post-capture probe
+   read 55,154ms — crash-era external host saturation invisible to pg_stat_activity.
+   Anatomy proof: nominally identical baseline rounds landed 17x apart (480.0 vs 27.8ms
+   p50) as pressure eased mid-capture. Registrations: (a) witnessed-quiet claims henceforth
+   require BOTH census AND probe-confirmation; (b) cross-round ratio comparisons in
+   shifting regimes are methodologically VOID — the apparent baseline2-vs-hoisted p50
+   inversion refused as evidence rather than panicked over or hidden; (c) tail-protection
+   survived even extreme pressure — hoisted max 550.4ms vs canon maxima 3782.6/1120.5ms.
+3. SATURATION ERA: host entered worst-ever external saturation — freight probe 281,574ms
+   (4.7 minutes, 5x past the crash-era peak that preceded the server death). Lane frozen to
+   zero-DB-footprint posture per host-citizenship doctrine through the new year; recovery
+   uneven (small-scan path clearing ~375ms, big-scan memory-bandwidth path still 10x+
+   inflated at 27.7s). Clean witnessed-quiet write capture remains the one open measurement
+   opportunity, keyed to full host recovery.
+4. TEXTURE-DRIFT WATCH — pivot tranches landing, measured tables untouched: canon advanced
+   0296 -> 0300 across the era (write-off evidence immutability, ESIGN withdrawal ceremony,
+   definer session-binding mechanism staging, audit-scoped conversion, step-up-scoped
+   conversion). Every migration byte-scanned texture-negative on the five measured tables —
+   zero policy operations, zero touches of app_actor_type / app_current_organization_id /
+   contractor_visible. The pivot pattern is methodical: mechanism staged (0298), then
+   security-plane conversions tranche by tranche. When a tranche reaches measured-table
+   policy call sites, that is the drift event; surveillance continues per cycle.
+5. Program state: 85 artifacts + deliverable + synthesis + ledger (67 rows); 199 findings,
+   13 corrections. Zero broken magnitude classes across 67 rows — invariant now bounded at
+   its honest extreme. Lane one-cycle responsive.
