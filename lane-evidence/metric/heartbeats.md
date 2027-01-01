@@ -813,3 +813,4 @@
 - 2027-01-01T06:24:34Z `cdf5e9d4a` — canon 0298: tranche-1b audit_insert_scoped session-binding merged, audit-plane forge genus closed; worst-severity trilogy now closed at injection depth across all planes; positive control verified four-dimension closure standard
 - 2027-01-01T06:50:07Z `b1efb68a4` — canon 0299: fourth-plane trilogy closure EXECUTION-VERIFIED — all three original probe shapes refuse on canon chain; assertion channel excised not validated (spec-exceeding); forge genus discovery-to-closure <24h
 - 2027-01-01T07:02:38Z `53f157c89` — PR224 title-transfer step-up pinned: inverted-protection genus closed at highest-value plane; complete discovery-repair-adversarial-closure loop discharged; new residual permission-resolver oracle stratum
+- 2027-01-01T07:14:00Z `1940c7645` — KEY METRIC REVERSAL: closures now outpacing openings (arsen register) — discovery-closure inversion inverting; PR224 verified two-directionally correct; year-end board filed
