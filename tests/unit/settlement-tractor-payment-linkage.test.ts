@@ -575,7 +575,7 @@ describe('settlement tractor payment linkage', () => {
       contractInstanceId: partialFixture.contractInstanceId,
       periodStart: partialFixture.periodStart,
       periodEnd: addDays(partialFixture.periodStart, 2)
-    }))).rejects.toThrow(/whole 7-day settlement periods|partial-week/);
+    }))).rejects.toThrow('redirect:/settlements?error=partial-week-settlement-pass-through');
     setSession(null);
     const partialStatements = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from settlement_statements where organization_id=$1 and contract_instance_id=$2`,
@@ -593,7 +593,7 @@ describe('settlement tractor payment linkage', () => {
       contractInstanceId: insufficientFixture.contractInstanceId,
       periodStart: insufficientFixture.periodStart,
       periodEnd: insufficientFixture.periodEnd
-    }))).rejects.toThrow(/insufficient settlement.*fails closed/);
+    }))).rejects.toThrow('redirect:/settlements?error=insufficient-settlement-for-pass-through');
     setSession(null);
     const insufficientStatements = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from settlement_statements where organization_id=$1 and contract_instance_id=$2`,
@@ -698,8 +698,13 @@ describe('settlement tractor payment linkage', () => {
       contractInstanceId: directBeforeDraft.contractInstanceId,
       periodStart: directBeforeDraft.periodStart,
       periodEnd: directBeforeDraft.periodEnd
-    }))).rejects.toThrow(/funding channel conflict|direct-payment activity/);
+    }))).rejects.toThrow('redirect:/settlements?error=purchase-payment-reconciliation-required');
     setSession(null);
+    const directBeforeDraftStatements = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_statements where organization_id=$1 and contract_instance_id=$2`,
+      [directBeforeDraft.organizationId, directBeforeDraft.contractInstanceId]
+    ));
+    expect(directBeforeDraftStatements.rows[0]!.count).toBe('0');
   });
 
   it('accepts overlapping unposted draft intents and fails the later posting with a domain allocation conflict', async () => {
