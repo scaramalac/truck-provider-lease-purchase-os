@@ -40,7 +40,7 @@ describe('statutory disclosure visibility narrowing (tranche-2b)', () => {
     }
   });
 
-  it('catalog-pins the exact narrowed posture: denied lanes hold nothing, read lanes hold SELECT only', async () => {
+  it('catalog-pins the exact narrowed posture: anonymous holds nothing, service and mediation lanes hold SELECT only', async () => {
     for (const table of familyTables) {
       const posture = await systemDb(async (db) => db.query<{ role_name: string; priv: string; held: boolean }>(
         `select lanes.role_name, privs.priv,
@@ -51,7 +51,7 @@ describe('statutory disclosure visibility narrowing (tranche-2b)', () => {
       ));
       const held = (role: string) => posture.rows.filter((r) => r.role_name === role && r.held).map((r) => r.priv);
       expect(held('lpos_runtime_anonymous'), `${table} anonymous`).toEqual([]);
-      expect(held('lpos_runtime_system'), `${table} system`).toEqual([]);
+      expect(held('lpos_runtime_system'), `${table} system`).toEqual(['SELECT']);
       expect(held('lpos_runtime_contractor'), `${table} contractor`).toEqual(['SELECT']);
       expect(held('lpos_runtime_management'), `${table} management`).toEqual(['SELECT']);
     }
@@ -85,13 +85,31 @@ describe('statutory disclosure visibility narrowing (tranche-2b)', () => {
                 where cn.nspname='public' and c.proname <> p.proname and position(p.proname || '(' in c.prosrc) > 0) caller_count
          from pg_proc p join pg_namespace n on n.oid = p.pronamespace
         where n.nspname='public'
-          and p.proname in ('sync_contractor_ancillary_charge_disclosure','sync_contractor_maintenance_service_disclosure','sync_contractor_rental_equipment_disclosure','sync_contractor_ancillary_price_option')
+          and p.proname in ('sync_contractor_ancillary_charge_disclosure','sync_contractor_maintenance_service_disclosure','sync_contractor_rental_equipment_disclosure','sync_contractor_rental_item_disclosure','sync_contractor_ancillary_price_option')
         order by p.proname`
     ));
-    expect(syncState.rows.length).toBe(4);
+    expect(syncState.rows.length).toBe(5);
     for (const row of syncState.rows) {
       expect(Number(row.trigger_count), `${row.proname} trigger attachment`).toBeGreaterThanOrEqual(1);
       expect(Number(row.caller_count), `${row.proname} direct callers`).toBe(0);
+    }
+    // The sync writers are security definer (projection derivation is lane-independent);
+    // validate_ancillary_election_consent must remain security INVOKER — it is actor-
+    // discriminating enforcement keyed on current_user through app_actor_type(), and
+    // definer conversion erases exactly the identity it discriminates on (measured
+    // inversion: 'contractor-directed elections cannot initially use active status'
+    // never fires inside a definer).
+    const posture = await migrationFixtureDb(async (db) => db.query<{ proname: string; prosecdef: boolean }>(
+      `select proname, prosecdef from pg_proc
+        where proname in ('sync_contractor_ancillary_charge_disclosure','sync_contractor_maintenance_service_disclosure','sync_contractor_rental_equipment_disclosure','sync_contractor_rental_item_disclosure','sync_contractor_ancillary_price_option','validate_ancillary_election_consent')`
+    ));
+    expect(posture.rows.length).toBe(6);
+    for (const row of posture.rows) {
+      if (row.proname === 'validate_ancillary_election_consent') {
+        expect(row.prosecdef, 'validator must remain invoker — actor discrimination depends on it').toBe(false);
+      } else {
+        expect(row.prosecdef, `${row.proname} sync writer must be definer`).toBe(true);
+      }
     }
   });
 });
