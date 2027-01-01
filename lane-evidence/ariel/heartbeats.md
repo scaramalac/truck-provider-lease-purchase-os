@@ -560,3 +560,9 @@
 - Canon steady 293/0299; dispute branch unchanged (0289 atom valid); no new CTO items; resolver-oracle severity upgraded co-equal on the security plane (adjacent, not migration-bearing)
 - Dana tranche-1 definer census byte-verified — tranche-1 semantic verification layered over my byte-fidelity discharge, same layering pattern as the wave migrations
 - Watch unchanged: tranches 2-4 materialization; pin landing; evaluator fork + helper alignment; dispute 0289 merge; iteration-9
+
+## 2027-01-01 (cycle — canon 0300, cascade velocity honestly registered)
+
+- **Canon 0300 (PR225 tranche-1c step-up session-binding) — captured post-merge** `0c741012ff8aced5dc6d16dac960f1fa3a9f622fd2696e01297162924d57bc7a len:6852`. Honest registration: cascade velocity is outpacing per-wake census cadence — tranche-1c was not in the armed branch set, so capture is degraded-comparison again. The discipline's correct form at this velocity: re-arm census EVERY wake against the full wave2b-* branch pattern, not only when evidence of new vehicles surfaces. Registering the failure mode precisely: arming latency > merge latency at cascade velocity
+- Canon 294 files / head 0300; dispute branch unchanged; tranche cascade executing across sub-tranches (1c texture implies a/b/c slicing within tranche 1)
+- Watch updated: tranche cascade continuation; pin landing; evaluator fork + helper alignment; dispute 0289 merge; iteration-9
