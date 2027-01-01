@@ -9010,7 +9010,6 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-468/469/473 same-genus ratified",
     presence: "required",
   },
-||||||| 8723dcd8e
 {
     id: "scan-480",
     file: "tests/unit/esign-withdrawal-ceremony.test.ts",
