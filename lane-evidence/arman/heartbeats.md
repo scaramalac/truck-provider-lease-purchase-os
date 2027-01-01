@@ -276,3 +276,6 @@ New heartbeats append below this header.
 
 ## 2027-01-01 — 0300 step-up conversion corroborated: cross-validation vs authority-removal differentiation doctrine registered; residual self-write byte-proven inert via verdict-plane system-lane isolation
 - Tranche-1 complete at three planes. Evidence: arman-0300-stepup-session-binding-corroboration-2027-01-01.md. Day tally: 70.
+
+## 2027-01-01 — ancillary restoration static pass: construction-reachable at every byte checkpoint; premature-execution-claim registered on in-flight artifact; atom armed for completed measurement either polarity
+- Evidence: arman-ancillary-restoration-byte-analysis-2027-01-01.md. Day tally: 71.
