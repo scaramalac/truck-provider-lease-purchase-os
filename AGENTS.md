@@ -238,3 +238,11 @@ Measured decisive on the negative-balance write-off arc:
    `mfa_enrollments` (reaping, DB resets). `.tmp-arrange-alltotp.ts` re-mints secrets +
    resets passwords + nulls `last_otp_step` for all synthetic users — run it whenever
    login OTPs start failing with `error=mfa` in the server log.
+8. **Multi-principal browser sessions collide in ONE shared context**: pages in a single
+   playwright context share the cookie jar — a second principal's login overwrites the
+   session cookie for every page in the context, and operations on an earlier principal's
+   page silently act as the newer principal (management pages redirect to /portal
+   mid-ceremony). Measured 2026-12-31 on the escrow arc: owner page at /escrow-reserves
+   redirected to /portal after contractor1 logged in, and every subsequent form measurement
+   was invalid. Corrective: one `browser.newContext()` per principal, kept alive for that
+   principal's whole arc; never reuse a page across a login boundary.
