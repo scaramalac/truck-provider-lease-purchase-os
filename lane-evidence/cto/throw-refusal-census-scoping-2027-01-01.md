@@ -41,3 +41,18 @@ values and re-throws inside catches are excluded — the census must note this b
 Site-by-site classification is estimated multi-hour; the tranche proceeds surface-by-surface
 in severity order after the current wave-2A batch lands. admin-users.ts (16 throws) is the
 densest file and carries launch-gate-critical role machinery — first census target.
+
+
+## admin-users.ts byte-classification (first target, 16/155 sites)
+
+All 16 throws are pre-write guards or invariant checks around governed-RPC mutation
+boundaries — zero lane-direct write sequences exist in the file, so intra-write partial
+stranding is structurally absent here. The uniform defect is legibility only: every
+validation/authority/existence refusal crashes to a redacted digest instead of a keyed
+refusal redirect, so the operator receives no actionable feedback for correctable input
+problems (invalid invitation, malformed password, wrong scope). Invariant crashes
+('Governed invitation issuance omitted token material') are correctly loud — those are
+machinery violations that must never be keyed. Repair shape registered for the tranche:
+refusal-definite validation/authority throws convert to keyed redirects (feeding the
+refusal-copy census keyspace); invariant crashes remain throws by design. Two classes,
+same doctrine as PR212 — crash-texture is not exempt from truthfulness discipline.
