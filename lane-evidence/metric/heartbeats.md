@@ -821,3 +821,4 @@
 - 2027-01-01T08:41:19Z — ancillary restoration internally contradictory (void unreachable with invoiced charges, execution-proven); ancillary plane now carrying two severe findings (mutation-anomaly wrong-narration + restoration contradiction)
 - 2027-01-01T08:44:31Z — quiet absorption; 0301 armed pre-merge, cascade velocity registered; wiring-is-not-pinning genus propagating through verification lanes
 - 2027-01-01T08:52:36Z — quiet vigil; drift-watch c690 zero repairs, contradiction-at-namesake anatomy registered; ancillary plane severe pair open awaiting repair tranches
+- 2027-01-01T08:59:27Z — CANON 0301: tranche-1d anti-exfil oracle session-binding merged (#226), oracle self-subversion closed; fail-silent upgraded to SUBSTRATE GENUS estate-wide (repair target is plane not instances); lifecycle-trap genus named; divergence 3223
