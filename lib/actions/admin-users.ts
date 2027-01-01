@@ -16,6 +16,15 @@ import { issuePasswordResetToken } from '@/lib/auth/token-issuance';
 
 export type InviteState = { status: 'idle' | 'error' | 'success'; message: string; inviteUrl?: string };
 
+// wave-2A throw-tranche: the exhaustive set of invite-path refusal classes whose text is
+// operator-correctable and safe to surface — input-scope validation and authority refusal.
+// Invariant violations and machinery detail are deliberately absent: they must never egress.
+const operatorVisibleInviteRefusals = new Set([
+  'Assigning this privileged or launch-gate-critical role requires users.assign_privileged',
+  'Contractor invitations require a contractor scope',
+  'Only contractor invitations may include contractor scope'
+]);
+
 const privilegedRoles = new Set(['company_owner', 'executive_management', 'financial_controller', 'accounting', 'compliance', 'legal_counsel', 'independent_auditor', 'system_administrator']);
 
 function assertCanAssignRole(context: { managementPermissions: Set<string> }, roleCode: string) {
@@ -85,7 +94,14 @@ export async function inviteUserAction(_previous: InviteState, formData: FormDat
       return { status: 'error', message: 'Invitation conflicts with an existing active or duplicate request. Use the original invitation link or revoke the existing invitation before reissuing.' };
     }
     if (error instanceof PrivilegedStepUpRequiredError) return { status: 'error', message: 'Privileged step-up verification required before user administration. Complete fresh MFA verification and retry.' };
-    return { status: 'error', message: error instanceof Error ? error.message : 'Invitation failed' };
+    if (error instanceof z.ZodError) return { status: 'error', message: 'Check the invitation fields: a valid email, full name, role selection, and one-time request key are required.' };
+    // wave-2A: refusal-definite operator-correctable refusal text may surface verbatim
+    // (authority and input-scope classes only); everything else — invariant violations,
+    // governed-RPC machinery detail, constraint text — is internal texture that must never
+    // narrate the enforcement shape to the operator. Co-extensivity machine-verified by
+    // tests/unit/admin-users-passthrough.test.ts.
+    if (error instanceof Error && operatorVisibleInviteRefusals.has(error.message)) return { status: 'error', message: error.message };
+    return { status: 'error', message: 'Invitation could not be completed. Verify the invitation details and retry; persistent failures are recorded for administrator review.' };
   }
 }
 
