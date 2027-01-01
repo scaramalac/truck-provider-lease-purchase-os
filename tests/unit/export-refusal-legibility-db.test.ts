@@ -1,8 +1,32 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enforceControlledExportGuard } from '@/lib/export-governance';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstOrganization, suffix } from './helpers';
+
+// Wave-2B tranche-1b (0299) production-shaped arrangement: refusal recording reaches
+// audit_insert_scoped through the no-client fallback, which validates the session binding.
+// The acting user's session is arranged as a real auth_sessions row served through the
+// cookies jar — exactly the request-time shape.
+const sessionCookieState = vi.hoisted(() => ({ rawToken: '' }));
+vi.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (name: string) => (name === 'lpos_session' && sessionCookieState.rawToken ? { value: sessionCookieState.rawToken } : undefined)
+  })
+}));
+
+async function arrangeRefusalSession(organizationId: string, userId: string) {
+  const rawToken = `refusal-${Math.random().toString(36).slice(2)}`;
+  const { hashToken } = await import('@/lib/crypto');
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [userId, hashToken(rawToken), organizationId]
+    );
+  });
+  sessionCookieState.rawToken = rawToken;
+}
 
 // Legibility-of-refusal verification atoms (CTO doctrine 2026-12-30, binding):
 // the export-guard rejection-darkness instance repaired in the RN wave — every
@@ -48,6 +72,7 @@ describe('export-guard refusal legibility (CTO darkness doctrine)', () => {
     const fx = await fixture();
     // contractor actors hold no organization-grain capability — but here we drive
     // a scope_exceeded refusal through the management lane: row count beyond cap.
+    await arrangeRefusalSession(fx.organizationId, fx.managementUserId);
     const decision = await enforceControlledExportGuard({
       organizationId: fx.organizationId, actorUserId: fx.managementUserId, actorType: 'management',
       grain: 'record', rowCount: 99999, artifact: 'probe_artifact', format: 'csv'
@@ -69,6 +94,7 @@ describe('export-guard refusal legibility (CTO darkness doctrine)', () => {
 
   it('contractor grain-forbidden refusal records with contractor scope bound', async () => {
     const fx = await fixture();
+    await arrangeRefusalSession(fx.organizationId, fx.contractorUserId);
     const decision = await enforceControlledExportGuard({
       organizationId: fx.organizationId, actorUserId: fx.contractorUserId, actorType: 'contractor',
       grain: 'organization', rowCount: 5, artifact: 'contractor_account_statement', format: 'csv',
@@ -86,6 +112,7 @@ describe('export-guard refusal legibility (CTO darkness doctrine)', () => {
 
   it('refusal events never inflate the success-only rate cardinality', async () => {
     const fx = await fixture();
+    await arrangeRefusalSession(fx.organizationId, fx.managementUserId);
     const before = await rateCount(fx, 'management', fx.managementUserId);
     // three refusals in-window — if any counted, the rate cardinality would rise
     for (let index = 0; index < 3; index += 1) {
