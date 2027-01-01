@@ -896,6 +896,52 @@ describe('negative-balance write-off closure — D5 terminal pathway', () => {
     if (!completionSucceeded && !reversalSucceeded) throw new Error(`neither ceremony completed: completion=[${completionOutcome.slice(0, 120)}] reversal=[${reversalOutcome.slice(0, 120)}]`);
   });
 
+  it('completion queues on the held namespace-242 contractor lock — deterministic serialization oracle (the mechanism, not the race outcome)', async () => {
+    // The concurrency probe's exactly-one-success invariant is timing-dependent as a
+    // defect oracle: pre-repair bytes often serialize incidentally. This probe measures
+    // the MECHANISM deterministically: an external session holds the namespace-242 key,
+    // completion must observably queue in pg_locks as an ungranted advisory waiter, and
+    // only after release may it proceed. Pre-repair bytes never touch the lock, so the
+    // waiter never appears — discrimination is exact, not probabilistic.
+    const { fixture, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
+    const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
+    await expectActionRedirect(prepareNegativeBalanceWriteOffAction, settlementForm({
+      negativeBalanceId: balance.id,
+      writeOffBasis: 'synthetic documented closure: deterministic lock-queue probe'
+    }), approver, '/settlements?writeOffPrepared=');
+    const prepared = await systemDb(async (db) => db.query<{ id: string }>(
+      `select id from settlement_negative_balance_write_offs where negative_balance_id=$1 and status='prepared' limit 1`,
+      [balance.id]
+    ));
+    const lockKey = `settlement-negative-balance-contractor:${fixture.organizationId}:${fixture.contractorId}`;
+    await migrationFixtureDb(async (db) => {
+      await db.query('select pg_advisory_lock(hashtextextended($1, 242))', [lockKey]);
+      try {
+        actorUserId = poster;
+        const completionPromise = completeNegativeBalanceWriteOffAction(settlementForm({ writeOffId: prepared.rows[0]!.id }))
+          .then(() => 'resolved-unexpectedly')
+          .catch((error) => String(error));
+        let queued = false;
+        for (let attempt = 0; attempt < 90; attempt += 1) {
+          const waiters = await db.query<{ count: string }>(
+            `select count(*)::text count from pg_locks where locktype='advisory' and not granted`
+          );
+          if (waiters.rows[0]!.count !== '0') { queued = true; break; }
+          await new Promise((resolve) => setTimeout(resolve, 500));
+        }
+        if (!queued) {
+          const early = await Promise.race([completionPromise, new Promise((resolve) => setTimeout(() => resolve('pending'), 100))]);
+          throw new Error(`completion never queued on the namespace-242 lock — serialization mechanism absent (completion state: ${String(early).slice(0, 120)})`);
+        }
+        await db.query('select pg_advisory_unlock(hashtextextended($1, 242))', [lockKey]);
+        const outcome = await completionPromise;
+        if (!outcome.includes('writeOff=')) throw new Error(`completion did not succeed after lock release: ${outcome.slice(0, 160)}`);
+      } finally {
+        try { await db.query('select pg_advisory_unlock(hashtextextended($1, 242))', [lockKey]); } catch { /* session close releases regardless */ }
+      }
+    });
+  });
+
   it('contractor-visible through RLS — the protected party reads their own closure evidence, cross-contractor isolation holds', async () => {
     const { fixture, approver, poster } = await closurePostNegativeOriginWeek('deduct_future_settlement');
     const balance = await closureBalanceRow(fixture.organizationId, fixture.contractorId);
