@@ -954,7 +954,13 @@ async function main() {
           if (!chartId) chartId = (await db.query<{ id: string }>('select id from chart_of_accounts where organization_id=$1 and legal_entity_id=$2 and code=$3', [organizationId, ledgerEntity.id, code])).rows[0]?.id;
           await db.query('insert into ledger_accounts(organization_id,chart_account_id,legal_entity_id,name) values($1,$2,$3,$4) on conflict do nothing', [organizationId, chartId, ledgerEntity.id, name]);
         }
-        for (let month = 0; month < 12; month += 1) {
+        // Synthetic accounting periods span 2026-01 (fixtures carry fixed 2026 dates) through
+        // 12 months ahead of the seeding date — a fixed 12-month window drifts stale as real time
+        // crosses the seeded horizon and posting starts failing closed on a missing open period.
+        const monthsAheadOfHorizon = 12;
+        const seedNow = new Date();
+        const monthSpan = (seedNow.getUTCFullYear() - 2026) * 12 + seedNow.getUTCMonth() + 1 + monthsAheadOfHorizon;
+        for (let month = 0; month < monthSpan; month += 1) {
           await db.query(
             `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status)
              values($1,$2,(date '2026-01-01' + ($3::int * interval '1 month'))::date,(date '2026-01-01' + (($3::int + 1) * interval '1 month') - interval '1 day')::date,'open') on conflict do nothing`,
