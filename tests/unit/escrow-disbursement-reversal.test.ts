@@ -375,6 +375,12 @@ describe('maintenance reserve disbursement action', () => {
 describe('escrow reversal general-ledger correction', () => {
   async function createRefundForReversal(tag: string) {
     const fixture = await createEscrowFixture(tag, 'tire_reserve');
+    // Documented-termination closing lifecycle arrangement: refunds require the state the
+    // closure ceremony produces (refund-requires-documented-termination predicate).
+    await systemDb(async (db) => db.query(
+      `update escrow_accounts set status='closing',termination_date=date '2026-01-08',internal_refund_due_date=date '2026-02-07',legal_refund_due_date=date '2026-02-22',refund_status='pending' where organization_id=$1 and id=$2`,
+      [fixture.organizationId, fixture.accountId]
+    ));
     const actors = await createActors(fixture.organizationId, tag);
     setSession(actors.approver.token);
     await expect(processEscrowRefundAction(form({
