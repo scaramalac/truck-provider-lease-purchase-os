@@ -523,3 +523,9 @@
 - Viktor c699: anonymous-width EXECUTION PROOF — cross-tenant UPDATE/DELETE as anonymous self-asserted context; lane separation vacuous pre-classification. Security-plane priority inversion registered
 - Canon steady 289/0295; dispute branch unchanged (0289 atom keyed valid)
 - Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
+
+## 2026-12-31 (cycle — quiet vigil, delivery texture consolidated)
+
+- Canon steady 289/0295; dispute branch unchanged (0289 atom keyed valid); no new CTO items; arman self-erratum on registry-grant divergence — erratum-as-instrument texture continuing fleet-wide
+- Delivery discipline consolidated: fresh wake-time push with zero-sleep iterations lands first-try; aged background loops structurally lose because the rebase staleness compounds. Lane practice updated: push at wake, never rely on long-running background loops
+- Watch unchanged: pin landing; evaluator fork + helper alignment; dispute 0289 merge; wave-2 execution; iteration-9
