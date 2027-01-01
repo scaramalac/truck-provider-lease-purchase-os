@@ -209,19 +209,23 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
   // forgeable record_privileged_step_up arrangement path (dropped in the P1-SEC-1 repair) plus the
   // SEC-3 fixture modernization restoring evidence arrangement through the owner-lane
   // recordStepUpFixture helper — arrangement strengthened, never weakened; enforcement unchanged.
+  // Repinned 2027-01-01 under the escrow closure-lifecycle repair batch: drift is the fixture-semantics
+  // correction arranging the documented-termination closing state the ceremony produces — helper body,
+  // role literals and arrangement shape unchanged; only call-site line positions shifted by the
+  // multi-line closing-state insert.
   {
     helperId: 'escrow-permission-boundary.createSessionUser',
     file: 'tests/unit/escrow-permission-boundary.test.ts',
     functionName: 'createSessionUser',
     bodySha256: 'b806f35dddd24491d0005f77a13dfe8b677aa4e557d1316f907bacb11dff1d00',
     approvedCallSites: [
-      { line: 128, enclosingFunction: null },
-      { line: 129, enclosingFunction: null },
-      { line: 130, enclosingFunction: null },
       { line: 131, enclosingFunction: null },
       { line: 132, enclosingFunction: null },
       { line: 133, enclosingFunction: null },
-      { line: 191, enclosingFunction: null }
+      { line: 134, enclosingFunction: null },
+      { line: 135, enclosingFunction: null },
+      { line: 136, enclosingFunction: null },
+      { line: 194, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'executive_management', 'financial_controller'],
