@@ -45,18 +45,13 @@ const ancillaryRefusalKeys = new Set([
   'custodial-consent-evidence-not-found',
   'duplicate-charge-or-invoice',
   'duplicate-consent-evidence',
-  'duplicate-consent-key-conflict',
-  'duplicate-election-key-conflict',
   'duplicate-overlapping-insurance-coverage',
   'duplicate-overlapping-rental-assignment',
-  'duplicate-reconciliation-key-conflict',
   'duplicate-service-key',
   'duplicate-service-or-included-service-election',
   'duplicate-tax-compliance-filing',
-  'duplicate-verification-key-conflict',
   'election-not-found',
   'election-not-found-or-already-cancelled',
-  'election-retry-outcome-not-found',
   'equipment-unit-not-found',
   'filing-evidence-required',
   'included-equipment-cannot-be-separately-charged',
@@ -98,6 +93,31 @@ const ancillaryRefusalKeys = new Set([
   'verification-reconciliation-evidence-invalid',
   'verification-requires-independent-actors',
   'verified-eligibility-requires-evidence'
+]);
+
+// wave-2A RN-REV two-class doctrine (execution-proven in PR212 on the portal surface):
+// outcome-missing keys fire when the mutation plane completes without returning its row —
+// infrastructure-level write anomaly or duplicate-absorption texture — and idempotency
+// key-conflict/retry keys fire when an in-flight retry collides with a write whose landing
+// is not observable from this attempt. For every key in this set, neither success nor
+// refusal copy is truthful: the copy must never assert write state in either direction.
+const ancillaryOutcomeUncertainKeys = new Set([
+  'charge-outcome-missing',
+  'consent-evidence-outcome-missing',
+  'duplicate-consent-key-conflict',
+  'duplicate-election-key-conflict',
+  'duplicate-reconciliation-key-conflict',
+  'duplicate-verification-key-conflict',
+  'election-retry-outcome-not-found',
+  'financial-event-outcome-missing',
+  'insurance-outcome-missing',
+  'maintenance-outcome-missing',
+  'price-version-outcome-missing',
+  'rental-assignment-outcome-missing',
+  'rental-item-outcome-missing',
+  'service-outcome-missing',
+  'tax-filing-outcome-missing',
+  'verification-outcome-missing'
 ]);
 
 export default async function AncillaryRevenuePage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -203,7 +223,7 @@ export default async function AncillaryRevenuePage({ searchParams }: { searchPar
       description="Database-backed service catalog, pricing versions, contractor elections, invoices, settlement linkage, tax/permit compliance, insurance compensation controls, rental equipment and maintenance profitability. Government taxes, refundable deposits and premium pass-throughs are excluded from profit."
       actions={<a className={secondaryButtonClass} href="/api/reports/ancillary">Export ancillary CSV</a>}
     />
-    {params.error === 'enforcement-notice-unavailable' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{flashMessage}</p> : null}{data.chargeVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary charge event recorded in pending-authorization state.</p> : null}{data.chargeAuthorizedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary charge authorized.</p> : null}{data.electionVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Contractor service election recorded.</p> : null}{data.electionCancelledVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Contractor service election cancelled.</p> : null}{data.consentEvidenceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Contractor consent evidence recorded.</p> : null}{data.reconciliationVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">External consent reconciliation evidence recorded.</p> : null}{data.verificationVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Consent verification lifecycle event recorded.</p> : null}{data.serviceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary service catalog record saved.</p> : null}{data.priceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary price version recorded.</p> : null}{data.financialVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary financial event recorded.</p> : null}{data.rentalItemVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Rental equipment item saved.</p> : null}{data.rentalAssignedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Rental equipment assigned.</p> : null}{data.rentalReturnedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Rental equipment return recorded.</p> : null}{data.taxVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Tax compliance filing recorded.</p> : null}{data.taxUpdatedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Tax compliance filing updated.</p> : null}{data.maintenanceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Maintenance service order saved.</p> : null}{data.insuranceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Insurance coverage detail saved.</p> : null}{params.error && ancillaryRefusalKeys.has(params.error) ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Ancillary workflow action refused ({params.error}). No record was written.</p> : null}{params.error && !ancillaryRefusalKeys.has(params.error) && /^invalid-[a-z0-9-]+$/.test(params.error) ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Ancillary workflow action refused: invalid input. No record was written.</p> : null}
+    {params.error === 'enforcement-notice-unavailable' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">The action was refused by a control, but the detailed refusal notice could not be recorded. Nothing was written.</p> : null}{flashMessage ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{flashMessage}</p> : null}{data.chargeVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary charge event recorded in pending-authorization state.</p> : null}{data.chargeAuthorizedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary charge authorized.</p> : null}{data.electionVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Contractor service election recorded.</p> : null}{data.electionCancelledVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Contractor service election cancelled.</p> : null}{data.consentEvidenceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Contractor consent evidence recorded.</p> : null}{data.reconciliationVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">External consent reconciliation evidence recorded.</p> : null}{data.verificationVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Consent verification lifecycle event recorded.</p> : null}{data.serviceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary service catalog record saved.</p> : null}{data.priceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary price version recorded.</p> : null}{data.financialVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Ancillary financial event recorded.</p> : null}{data.rentalItemVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Rental equipment item saved.</p> : null}{data.rentalAssignedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Rental equipment assigned.</p> : null}{data.rentalReturnedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Rental equipment return recorded.</p> : null}{data.taxVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Tax compliance filing recorded.</p> : null}{data.taxUpdatedVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Tax compliance filing updated.</p> : null}{data.maintenanceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Maintenance service order saved.</p> : null}{data.insuranceVerified ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Insurance coverage detail saved.</p> : null}{params.error && ancillaryRefusalKeys.has(params.error) ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Ancillary workflow action refused ({params.error}). No record was written.</p> : null}{params.error && !ancillaryRefusalKeys.has(params.error) && /^invalid-[a-z0-9-]+$/.test(params.error) ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Ancillary workflow action refused: invalid input. No record was written.</p> : null}{params.error && ancillaryOutcomeUncertainKeys.has(params.error) ? <p className="rounded-2xl border border-warning/30 bg-warning/10 p-3 text-sm text-foreground">This action&apos;s outcome could not be confirmed ({params.error}). The write may or may not have completed — verify the record on this page before retrying.</p> : null}{params.error && !ancillaryRefusalKeys.has(params.error) && !ancillaryOutcomeUncertainKeys.has(params.error) && params.error !== 'enforcement-notice-unavailable' && !/^invalid-[a-z0-9-]+$/.test(params.error) ? <p className="rounded-2xl border border-warning/30 bg-warning/10 p-3 text-sm text-foreground">This action&apos;s outcome could not be confirmed ({params.error}). Verify the record on this page before retrying.</p> : null}
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-7">
       <MetricCard label="Billable revenue" value={money(total.billable)} detail="contractor-facing charge events" tone="blue" icon={<ReceiptText className="h-5 w-5" />} />
       <MetricCard label="Pass-throughs" value={money(total.pass_through)} detail="never carrier profit" tone="amber" icon={<ShieldCheck className="h-5 w-5" />} />
