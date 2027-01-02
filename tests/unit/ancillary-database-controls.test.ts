@@ -555,13 +555,9 @@ describe('ancillary database controls', () => {
     // Each probe needs its own runtime transaction: PostgreSQL correctly aborts the
     // transaction after the first privilege refusal, so coalescing the probes would
     // measure transaction state rather than the remaining tables' grants.
-    for (const probe of [
-      ['ancillary_service_price_versions', `select count(*)::text count from ancillary_service_price_versions`],
-      ['ancillary_service_charge_events', `select count(*)::text count from ancillary_service_charge_events`],
-      ['ancillary_insurance_coverage_details', `select count(*)::text count from ancillary_insurance_coverage_details`],
-      ['maintenance_service_orders', `select count(*)::text count from maintenance_service_orders`]
-    ] as const) {
-      await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(probe[1]))).rejects.toThrow(`permission denied for table ${probe[0]}`);
-    }
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(`select count(*)::text count from ancillary_service_price_versions`))).rejects.toThrow('permission denied for table ancillary_service_price_versions');
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(`select count(*)::text count from ancillary_service_charge_events`))).rejects.toThrow('permission denied for table ancillary_service_charge_events');
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(`select count(*)::text count from ancillary_insurance_coverage_details`))).rejects.toThrow('permission denied for table ancillary_insurance_coverage_details');
+    await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query(`select count(*)::text count from maintenance_service_orders`))).rejects.toThrow('permission denied for table maintenance_service_orders');
   });
 });
