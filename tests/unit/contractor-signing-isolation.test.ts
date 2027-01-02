@@ -16,7 +16,6 @@ type Db = Pick<PoolClient, 'query'>;
 const triggerProtectedRegistryTables = [
   'ancillary_charge_correction_artifacts',
   'ancillary_charge_ledger_links',
-  'ancillary_service_financial_events',
   'approval_events',
   'audit_events',
   'contract_template_version_snapshots',
@@ -52,8 +51,8 @@ const triggerProtectedRegistryTables = [
 ];
 
 const legitimateContractorInsertTables = new Set(['audit_events', 'contractor_financing_election_artifacts', 'evidence_references', 'performance_access_logs', 'purchase_payment_method_elections']);
-const transitionalLegacyTriggerProtectedTables = new Set(['ancillary_service_catalog', 'ancillary_service_charge_events']);
-const noAccessTriggerProtectedTables = new Set(['purchase_payment_applications', 'settlement_tractor_payment_allocation_intents', 'signature_webhook_intake', 'signature_webhook_processing_events']);
+const transitionalLegacyTriggerProtectedTables = new Set(['ancillary_service_catalog']);
+const noAccessTriggerProtectedTables = new Set(['ancillary_service_charge_events', 'ancillary_service_financial_events', 'purchase_payment_applications', 'settlement_tractor_payment_allocation_intents', 'signature_webhook_intake', 'signature_webhook_processing_events']);
 const expectedTriggerProtectedTables = [
   ...triggerProtectedRegistryTables,
   ...transitionalLegacyTriggerProtectedTables,
@@ -181,7 +180,7 @@ describe('contractor signing database write isolation', () => {
            has_table_privilege('public.'||t.table_name,'UPDATE') can_update,
            has_table_privilege('public.'||t.table_name,'DELETE') can_delete
           from unnest($1::text[]) t(table_name)`,
-        [triggerProtectedRegistryTables]
+        [expectedTriggerProtectedTables]
       );
       const projectionPrivileges = await db.query<{
         table_name: string;
@@ -212,7 +211,7 @@ describe('contractor signing database write isolation', () => {
     const contractorRole = await systemDb(async (db) => db.query<{ role_name: string }>(
       `select role_name from runtime_actor_role_policy where actor_class='contractor' and lane='request_runtime' and enabled limit 1`
     ));
-    expect(result.tablePrivileges).toHaveLength(triggerProtectedRegistryTables.length);
+    expect(result.tablePrivileges).toHaveLength(expectedTriggerProtectedTables.length);
     expect(result.tablePrivileges.every((row) => row.role_name === contractorRole.rows[0]!.role_name)).toBe(true);
     for (const row of result.tablePrivileges) {
       if (noAccessTriggerProtectedTables.has(row.table_name)) {

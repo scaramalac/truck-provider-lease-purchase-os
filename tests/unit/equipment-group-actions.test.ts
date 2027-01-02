@@ -2,7 +2,6 @@ import '../load-env-helper';
 import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { hashToken, randomToken } from '@/lib/crypto';
 import { withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import {
@@ -11,7 +10,7 @@ import {
   recordEquipmentFinancingDelinquencyAction,
   recordEquipmentRecoveryAction
 } from '@/lib/actions/equipment-group';
-import { suffix } from './helpers';
+import { activateSessionHarnessToken, arrangeRequestSessionToken, suffix } from './helpers';
 
 const mocks = vi.hoisted(() => ({
   requirePermission: vi.fn(),
@@ -22,9 +21,18 @@ vi.mock('@/lib/auth/guard', () => ({
   requirePermission: mocks.requirePermission
 }));
 
-vi.mock('@/lib/auth/session', () => ({
-  getSessionTokenHash: mocks.getSessionTokenHash
-}));
+vi.mock('@/lib/auth/session', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/auth/session')>();
+  return {
+    ...actual,
+    getSessionTokenHash: mocks.getSessionTokenHash
+  };
+});
+
+// 0307 session-binding harness: serve the raw production cookie so both the
+// action-plane session lookup and withDbContext's real token-hash derivation
+// resolve the same server-side auth_sessions binding.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 vi.mock('next/navigation', () => ({
   redirect: (path: string) => {
@@ -38,7 +46,7 @@ type ActorFixture = {
   preparerId: string;
   approverId: string;
   posterId: string;
-  sessionTokenHash: string;
+  sessionToken: string;
 };
 
 type AcquisitionFixture = ActorFixture & {
@@ -64,7 +72,7 @@ function jsonHash(value: unknown) {
 }
 
 async function createActorFixture(tag: string): Promise<ActorFixture> {
-  return migrationFixtureDb(async (db) => {
+  const actors = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type,status) values($1,'operating_company','active') returning id`,
       [`Synthetic Equipment Actions QA ${tag}`]
@@ -121,14 +129,10 @@ async function createActorFixture(tag: string): Promise<ActorFixture> {
        ($1,$5,'company_owner','organization',$1)`,
       [organizationId, callerId, preparerId, approverId, posterId]
     );
-    const sessionTokenHash = hashToken(randomToken(32));
-    await db.query(
-      `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id)
-       values($1,$2,true,now()+interval '2 hours',$3)`,
-      [callerId, sessionTokenHash, organizationId]
-    );
-    return { organizationId, callerId, preparerId, approverId, posterId, sessionTokenHash };
+    return { organizationId, callerId, preparerId, approverId, posterId };
   });
+  const sessionToken = await arrangeRequestSessionToken(actors.organizationId, actors.callerId);
+  return { ...actors, sessionToken };
 }
 
 async function createAcquisitionFixture(tag: string, input: { includeEquipmentGroupSubstrate?: boolean } = {}): Promise<AcquisitionFixture> {
@@ -221,7 +225,8 @@ function useManagementContext(fixture: ActorFixture) {
     permissions: new Set<string>(),
     contractorIds: []
   }));
-  mocks.getSessionTokenHash.mockResolvedValue(fixture.sessionTokenHash);
+  mocks.getSessionTokenHash.mockImplementation(async () => (await import('@/lib/auth/token-hash')).getSessionTokenHash());
+  activateSessionHarnessToken(fixture.sessionToken);
 }
 
 function managementRead<T>(fixture: ActorFixture, read: (db: PoolClient) => Promise<T>) {
@@ -621,7 +626,7 @@ describe('equipment group action orchestration boundaries', () => {
     const tag = suffix();
     const fixture = await createAcquisitionFixture(tag);
     useManagementContext(fixture);
-    mocks.getSessionTokenHash.mockResolvedValue(null);
+    activateSessionHarnessToken(null);
 
     await expect(recordEquipmentAcquisitionAction(form(fullAcquisitionInput(fixture.equipmentUnitId)))).rejects.toThrow('redirect:/equipment-financing?error=authenticated-session-required');
     expect(mocks.requirePermission).toHaveBeenCalledWith('equipment.write');

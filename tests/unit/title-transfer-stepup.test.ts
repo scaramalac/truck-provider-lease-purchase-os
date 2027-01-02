@@ -129,7 +129,7 @@ describe('title-transfer terminal completion step-up pinning (delta-743 repair)'
       eventType: 'title_transfer_completed',
       status: 'completed',
       titleEventKey: `tt-stepup-${tag}`
-    }))).rejects.toThrow('redirect:/ownership-progress');
+    }))).rejects.toThrow(/^redirect:\/ownership-progress\?titleEvent=[0-9a-f-]{36}$/);
     const after = await scheduleStatus(organizationId, purchaseScheduleId);
     expect(after).toMatchObject({ title_transfer_status: 'transferred', event_count: '1' });
     sessionState.token = null;
@@ -150,7 +150,7 @@ describe('title-transfer terminal completion step-up pinning (delta-743 repair)'
       eventType: 'documentation_started',
       status: 'open',
       titleEventKey: `tt-docstart-${tag}`
-    }))).rejects.toThrow('redirect:/ownership-progress');
+    }))).rejects.toThrow(/^redirect:\/ownership-progress\?titleEvent=[0-9a-f-]{36}$/);
     const after = await scheduleStatus(organizationId, purchaseScheduleId);
     expect(after).toMatchObject({ event_count: '1' });
     expect(after!.title_transfer_status).not.toBe('transferred');
