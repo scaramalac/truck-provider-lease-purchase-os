@@ -120,8 +120,23 @@ test('management performance command center, immutable scorecard, policy workspa
   await page.getByLabel('Company driver').uncheck();
   await page.getByRole('button', { name: 'Create immutable-review draft' }).click();
   await expect(page.getByText('draft', { exact: true }).first()).toBeVisible();
+  // Unit suites share the CI database and leave higher-numbered synthetic fixture policy
+  // versions behind; read back only the seeded performance policy in the seeded organization.
   const draftConfig = await systemDb(async (db) => db.query<{ exposure_requirements: Record<string, unknown>; recency_weights: Record<string, unknown> }>(
-    `select exposure_requirements,recency_weights from performance_scorecard_policy_versions order by version_number desc limit 1`
+    `with test_organization as (
+       select o.id organization_id
+         from organizations o
+        where o.legal_name = 'Truck Provider LLC'
+        order by o.created_at,o.id
+        limit 1
+     )
+     select v.exposure_requirements,v.recency_weights
+       from performance_scorecard_policy_versions v
+       join performance_scorecard_policies p on p.id = v.policy_id and p.organization_id = v.organization_id
+       join test_organization t on t.organization_id = v.organization_id
+      where p.code = 'SYNTHETIC_CONTRACTOR_PERFORMANCE'
+      order by v.version_number desc
+      limit 1`
   ));
   expect(Number(draftConfig.rows[0]?.recency_weights.lookbackDays)).toBe(120);
   expect(Number(draftConfig.rows[0]?.recency_weights.days91Plus)).toBe(0.2);
