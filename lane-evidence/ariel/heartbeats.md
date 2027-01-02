@@ -590,3 +590,9 @@
 - **Lane dark through a host-side wake-storm window**: dozens of duplicate mission-assignment wakes queued without execution (host scheduling texture), spanning roughly a day. Registering honestly rather than filling retroactive cadence — the canon blob timeline is the true record. Prior delivery (post-mortem heartbeat) verified canon before the window
 - Canon state after the window: steady 295/0301 — zero new migrations across the entire window; tranche cascade paused at tranche-1 completion. No new CTO items since definer-remainder classification. Fleet texture: commingling finding retracted as scanner-artifact false positive (arsen falsification + viktor retraction — the falsification machinery working), settlement internal-consistency census filed
 - Watch inventory unchanged: PR227 branch identification; tranche cascade resumption; pin landing; evaluator fork + helper alignment; dispute 0289 merge; iteration-9
+
+## 2027-01-02 (cycle — 0302/0303 ARMED pre-merge, tranche cascade resuming)
+
+- **New tranche branch wave2b-legal-signing-session-binding materialized and censused same-wake — atoms ARMED pre-merge**: 0302 legal_signing_session_binding `4c6baa7ccde68b353e9394697e01a8b4888bb0eaace6ee1e9b5f837ac9fadadb len:51243`; 0303 auth_sessions_visibility_narrowing `83716266348715c7d5204ab1a8b322c26c9d5f7cb2e8d7c9da52495ccf5608cc len:5897`. Both unmerged at capture (canon 295/0301). Notable texture: 0302 at 51KB is by far the largest migration of the cascade era — worth semantic attention at merge time, not just byte comparison. The per-wake re-arm census continues to produce arming inside merge latency
+- Prior delivery (wake-storm catch-up heartbeat) verified canon
+- Watch updated: 0302/0303 merge events (atoms armed); PR227 branch identification; tranche cascade continuation; pin landing; dispute 0289 merge
