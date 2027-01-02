@@ -44,6 +44,11 @@ export function classifyRuntimeConformanceWriteError(error: QueryErrorLike | nul
   if (succeeded) return 'unexpected_success';
   const message = error?.message ?? '';
   if (error?.code === '42501' && /row-level security policy/i.test(message)) return 'rls_write_denial';
+  // 0313+: invoker transition guards are a structurally stronger write denial than RLS —
+  // the write is impossible for every birth/transition texture unregistered for the lane,
+  // not merely the rows the policy carves. Classify distinctly so conformance acceptance
+  // can require the denial without hard-coding one enforcement layer.
+  if (/status transition guard refusal/i.test(message)) return 'transition_guard_denial';
   if (/permission denied for table/i.test(message)) return 'privilege_acl_denial';
   if (error?.code === '42501') return 'other_42501_denial';
   return 'other_error';
@@ -778,7 +783,13 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
         failures.push(`directWrites:${lane}:users:connection-failed`);
       }
       directWrites.push(row);
-      if (row.mechanism !== 'connection_failed' && !(row.mechanism === 'rls_write_denial' && row.sqlstate === '42501' && row.permissionGranted === true)) {
+      // Acceptance requires the direct write to be refused by a recognized enforcement
+      // layer: the pre-0313 RLS carve (42501 after granted insert) or the stronger
+      // transition-guard refusal (users births are unregistered for every runtime lane,
+      // so direct user creation is structurally impossible lane-direct regardless of status).
+      const recognizedDenial = (row.mechanism === 'rls_write_denial' && row.sqlstate === '42501' && row.permissionGranted === true)
+        || row.mechanism === 'transition_guard_denial';
+      if (row.mechanism !== 'connection_failed' && !recognizedDenial) {
         failures.push(`directWrites:${lane}:users:not-rls-42501-after-granted-insert`);
       }
     }
