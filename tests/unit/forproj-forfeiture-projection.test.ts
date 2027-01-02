@@ -5,20 +5,17 @@ import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { recordStepUpFixture, firstOrganization, suffix, mirrorContractTransactionInputs  } from './helpers';
+import { activateSessionHarnessToken, arrangeRequestSessionToken, recordStepUpFixture, firstOrganization, suffix, mirrorContractTransactionInputs } from './helpers';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 import { allocateLevelPayment } from '@/lib/lifecycle';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 import { canonicalJson, sha256Canonical } from '@/lib/canonical-json';
 import { recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 
-const sessionState = vi.hoisted(() => ({ token: null as string | null }));
-
-vi.mock('next/headers', () => ({
-  cookies: async () => ({
-    get: (name: string) => name === 'lpos_session' && sessionState.token ? { name, value: sessionState.token } : undefined
-  })
-}));
+// 0307 session-binding harness: server actions and scoped lanes write audit_events
+// through real session derivation. Serve the raw production cookie token; the real
+// getSessionTokenHash derives the auth_sessions binding arranged below.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 vi.mock('next/navigation', () => ({
   redirect: (path: string) => {
@@ -85,7 +82,16 @@ async function createActors(organizationId: string, tag: string) {
 }
 
 function setSession(token: string | null) {
-  sessionState.token = token;
+  activateSessionHarnessToken(token);
+}
+
+async function withSessionToken<T>(token: string, operation: () => Promise<T>): Promise<T> {
+  activateSessionHarnessToken(token);
+  try {
+    return await operation();
+  } finally {
+    activateSessionHarnessToken(null);
+  }
 }
 
 type TractorFixture = Awaited<ReturnType<typeof createTractorFixture>>;
@@ -95,13 +101,17 @@ async function createTractorFixture(tag: string, options: { inHouseFinancing?: b
   const dayOffset = parseInt(tag, 16) % 330;
   const periodStart = addDays('2026-01-01', dayOffset);
   const periodEnd = addDays(periodStart, (options.periodDays ?? 7) - 1);
-  return migrationFixtureDb(async (db) => {
+  const fixture = await migrationFixtureDb(async (db) => {
     const source = await db.query<{ id: string; schedule_id: string }>(
       `select ci.id,ps.id schedule_id
          from contract_instances ci
          join purchase_schedules ps on ps.organization_id=ci.organization_id and ps.contract_instance_id=ci.id
         where ci.organization_id=$1 and ps.deferred_payment_weeks=0
-        order by ci.created_at limit 1`,
+          and exists(
+            select 1 from purchase_schedule_installments psi
+             where psi.organization_id=ps.organization_id and psi.purchase_schedule_id=ps.id
+          )
+        order by ci.created_at,ps.created_at limit 1`,
       [organizationId]
     );
     if (!source.rows[0]) throw new Error('seed purchase schedule contract required');
@@ -177,6 +187,8 @@ async function createTractorFixture(tag: string, options: { inHouseFinancing?: b
       periodEnd
     };
   });
+  const contractorToken = await arrangeRequestSessionToken(fixture.organizationId, fixture.contractorUserId);
+  return { ...fixture, contractorToken };
 }
 
 type ScheduleTermsRow = {
@@ -239,7 +251,7 @@ async function createPassThroughElection(fixture: TractorFixture, input: { event
   const eventType = input.eventType ?? 'settlement_pass_through_elected';
   const effectiveDate = input.effectiveDate ?? fixture.periodStart;
   const keySuffix = input.keySuffix ?? eventType;
-  return withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
+  return withSessionToken(fixture.contractorToken, () => withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
     const scheduleResult = await db.query<ScheduleTermsRow>(
       `select ps.id::text,ps.contract_instance_id::text,ci.contractor_id::text,ps.agreed_equipment_value_cents::text,ps.initial_payment_cents::text,ps.weekly_payment_cents::text,ps.term_weeks::text,ps.deferred_payment_weeks::text,ps.financing_charge_cents::text,ps.purchase_option_cents::text,ps.residual_obligation_cents::text,ps.prepayment_penalty_cents::text,ps.effective_annual_rate_equivalent_bps::text,ps.financing_provider_entity_id::text,ps.in_house_financing
          from purchase_schedules ps
@@ -274,7 +286,7 @@ async function createPassThroughElection(fixture: TractorFixture, input: { event
       [fixture.organizationId, fixture.purchaseScheduleId, fixture.contractorId, eventType, effectiveDate, evidence.id, termsHash, JSON.stringify(payload), canonical, electionRequestKey, fixture.contractorUserId]
     );
     return { electionId: inserted.rows[0]!.id, termsHash, canonical };
-  });
+  }));
 }
 
 async function createDraft(fixture: TractorFixture, preparerToken: string, overrides: { periodStart?: string; periodEnd?: string } = {}) {
@@ -532,7 +544,7 @@ describe('FOR-PROJ forfeiture projected-totality (CTO adjudication 2026-12-30)',
     // equals the minted projection. Whichever enforcement plane fires first, the
     // adjudicated outcome is the same: keyed refusal, never recomputation-rescue.
     const [, second] = await installmentComponents(fixture, [1, 2]);
-    await withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.paymentRecorder.userId }, async (db) => {
+    await withSessionToken(actors.paymentRecorder.token, () => withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.paymentRecorder.userId }, async (db) => {
       await recordPurchasePayment(db, {
         organizationId: fixture.organizationId,
         actorUserId: actors.paymentRecorder.userId,
@@ -546,7 +558,7 @@ describe('FOR-PROJ forfeiture projected-totality (CTO adjudication 2026-12-30)',
         sourceReference: `forproj-staleness-${tag}`,
         idempotencyKey: `forproj-staleness-${tag}`
       });
-    });
+    }));
 
     // posting must refuse with the keyed enforcement texture and roll back totally
     setSession(actors.approver.token);

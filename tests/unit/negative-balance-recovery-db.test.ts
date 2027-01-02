@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, firstUser, suffix, mirrorSeedContractTransactionInputs } from './helpers';
+import { activateSessionHarnessToken, arrangeRequestSessionToken, firstOrganization, firstUser, suffix, mirrorSeedContractTransactionInputs } from './helpers';
 import { approveSettlementAction, cancelNegativeBalanceWriteOffAction, completeNegativeBalanceWriteOffAction, createSettlementDraftAction, postSettlementAction, prepareNegativeBalanceWriteOffAction, reverseSettlementAction } from '@/lib/actions/settlements';
 
 // Cosmetic-governance repair — execution-proven species discrimination atoms. The
@@ -27,21 +27,32 @@ vi.mock('next/navigation', () => ({
   }
 }));
 
-// Wave-2B session-binding harness: production request lanes always carry a server-side
-// session binding, so the next/headers cookie jar is mocked to serve the raw token whose
-// hash the arranged auth_sessions row carries — exactly what production provides.
-const sessionCookieState = vi.hoisted(() => ({ rawToken: '' }));
-vi.mock('next/headers', () => ({
-  cookies: async () => ({
-    get: (name: string) => (name === 'lpos_session' && sessionCookieState.rawToken ? { value: sessionCookieState.rawToken } : undefined)
-  })
-}));
+// 0307-genus harness completion: the actions under test write audit_events through
+// production-correct paths whose post-0307 insert policy derives actor identity from the
+// server-side session binding. The guard mock fabricates the in-process session object,
+// but the DB derivation infrastructure is real — so the suite arranges exactly what
+// production login provides: a real auth_sessions row plus the served cookie token.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 let actorUserId = '';
 let currentOrganizationId = '';
+const actorSessionTokens = new Map<string, string>();
+const actorSessionOrganizations = new Map<string, string>();
+
+async function activateActorSession(userId: string) {
+  let token = actorSessionTokens.get(userId);
+  if (!token) {
+    const organizationId = actorSessionOrganizations.get(userId);
+    if (!organizationId) throw new Error(`session-binding arrangement missing organization for actor ${userId}`);
+    token = await arrangeRequestSessionToken(organizationId, userId);
+    actorSessionTokens.set(userId, token);
+  }
+  activateSessionHarnessToken(token);
+}
 
 async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, pathPattern: RegExp | string) {
   actorUserId = userId;
+  await activateActorSession(userId);
   if (pathPattern instanceof RegExp) {
     await expect(action(formData)).rejects.toThrow(pathPattern);
     return;
@@ -104,17 +115,10 @@ async function createFixture(tag: string, periodStart: string, freightAmountCent
         await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
       }
       actorIds.push(user.rows[0]!.id);
+      actorSessionOrganizations.set(user.rows[0]!.id, organizationId);
     }
     await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, actorIds[2]!]);
     void ownerId;
-    const rawToken = `test-session-${tag}`;
-    const { hashToken } = await import('@/lib/crypto');
-    await db.query(
-      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
-       values ($1, $2, true, now() + interval '1 hour', $3)`,
-      [actorIds[0]!, hashToken(rawToken), organizationId]
-    );
-    sessionCookieState.rawToken = rawToken;
     return { organizationId, contractInstanceId, contractorId, actorIds };
   });
 }
@@ -404,6 +408,7 @@ describe('negative-balance recovery — execution-proven effect chain', () => {
     // lines would drive total consumption beyond the documented obligation.
     await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: draftB }), approver, '/settlements?approved=1');
     actorUserId = poster;
+    await activateActorSession(poster);
     // Estate governed-refusal shape: the assertion's keyed throw is caught by
     // redirectOnEnforcementError, recorded verbatim in the server-verified flash store,
     // and surfaced as a flash redirect. The flash BYTES bind the refusal to the
@@ -666,6 +671,7 @@ describe('negative-balance write-off closure — D5 terminal pathway', () => {
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [fixture.organizationId, noStepUpUser.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'financial_controller','organization',$1)`, [fixture.organizationId, noStepUpUser.rows[0]!.id]);
     });
+    actorSessionOrganizations.set(noStepUpUser.rows[0]!.id, fixture.organizationId);
     await expectActionRedirect(completeNegativeBalanceWriteOffAction, settlementForm({ writeOffId: prepared.rows[0]!.id }), noStepUpUser.rows[0]!.id, '/settlements?error=privileged-step-up-required');
     const status = await systemDb(async (db) => db.query<{ status: string; journal: string | null }>(
       `select status, journal_entry_id::text journal from settlement_negative_balance_write_offs where id=$1`,

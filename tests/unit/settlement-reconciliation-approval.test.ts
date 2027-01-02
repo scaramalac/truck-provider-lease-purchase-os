@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb, migrationOwnerDbClient } from '@/scripts/fixture-db';
 import { approveReconciliationExceptionAction, approveSettlementAction } from '@/lib/actions/settlements';
-import { firstOrganization, firstUser, suffix } from './helpers';
+import { arrangeAndActivateActorSession, firstOrganization, firstUser, suffix } from './helpers';
 
 const mocks = vi.hoisted(() => ({
   requirePermission: vi.fn()
@@ -19,6 +19,13 @@ vi.mock('next/navigation', () => ({
     throw new Error(`redirect:${path}`);
   }
 }));
+
+// 0307-genus harness completion: the actions under test write audit_events through
+// production-correct paths whose post-0307 insert policy derives actor identity from the
+// server-side session binding. The guard mock fabricates the in-process session object,
+// but the DB derivation infrastructure is real — so the suite arranges exactly what
+// production login provides: a real auth_sessions row plus the served cookie token.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 function form(input: Record<string, string>) {
   const data = new FormData();
@@ -47,6 +54,9 @@ async function createFixture(tag: string, reconciliationStatus: 'open' | 'except
     }
   });
   await seedStepUp;
+  // 0307-genus harness completion: real server-side session binding for the actor,
+  // exactly as production login provides, activated in the harness cookie jar.
+  await arrangeAndActivateActorSession(organizationId, actorUserId);
   return systemDb(async (db) => {
     const contractor = await db.query<{ id: string }>(
       `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,

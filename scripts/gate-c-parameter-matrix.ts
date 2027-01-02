@@ -105,26 +105,28 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
     functionName: 'createContractFreightFixture',
-    bodySha256: 'c2b0975ea17a5554e93cf017e1000666e6debc3660c694eed3ba07816d814769',
+    bodySha256: '5e38764044ed4360d102304eea46a802f073ed3d2a8ca102e4e052c6f51ab056',
     approvedCallSites: [
-      { line: 244, enclosingFunction: null },
-      { line: 271, enclosingFunction: null },
-      { line: 313, enclosingFunction: null },
-      { line: 364, enclosingFunction: null },
-      { line: 425, enclosingFunction: null },
+      { line: 256, enclosingFunction: null },
+      { line: 283, enclosingFunction: null },
+      { line: 325, enclosingFunction: null },
+      { line: 376, enclosingFunction: null },
       { line: 437, enclosingFunction: null },
-      { line: 459, enclosingFunction: null },
-      { line: 523, enclosingFunction: null },
-      { line: 616, enclosingFunction: null },
-      { line: 639, enclosingFunction: null },
-      { line: 1046, enclosingFunction: null },
-      { line: 1095, enclosingFunction: null }
+      { line: 449, enclosingFunction: null },
+      { line: 471, enclosingFunction: null },
+      { line: 535, enclosingFunction: null },
+      { line: 629, enclosingFunction: null },
+      { line: 652, enclosingFunction: null },
+      { line: 1068, enclosingFunction: null },
+      { line: 1118, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
     },
     rationale:
-      'Repinned 2027-01-02 post-merge recomputation (live-silence-settlements x canon-preservation-0301 union): the helper body hash is byte-identical and the security-parameter surface is unchanged; the merged call surface carries both the live-silence legacy missing-control-artifact refusal atom and the PR206 protected-floor contractor dispute initiation atoms (portalDispute-optional arrangement strengthening, never weakened) — all twelve call-site lines scanner-recomputed against the merged test file, pure line drift otherwise. ' +
+      'Repinned 2027-01-02 post-merge recomputation (0307-genus session-harness adaptation x canon-preservation-0301 union): the helper body hash was scanner-recomputed against the current merged helper bytes and carries the harness adaptation — the bespoke per-actor auth_sessions arrangement is replaced by lazy session activation through the shared session-harness helpers (registerActorSessionOrganization in-arrangement + arrangeRequestSessionToken/activateSessionHarnessToken at activation), the same server-side session binding production login provides, arranged through the hardened shared harness rather than hand-rolled inserts. Arrangement texture equivalent-or-strengthened, never weakened; no permission, role, or identity-domain surface change. ' +
+      'The merged call surface carries both the canon live-silence legacy missing-control-artifact refusal atom and the PR206 protected-floor contractor dispute initiation atoms (portalDispute-optional arrangement strengthening, never weakened). Every createContractFreightFixture caller passes only positional tag/periodStart/freightAmountCents plus the adjudicated { portalDispute: true } option at the two dispute atoms; all twelve call-site lines were scanner-observed against the merged test file rather than blindly unioned. ' +
+      'Repinned 2027-01-02 for the PR206 protected-floor contractor dispute initiation reconstruction: the helper optionally arranges the exact protected-population portal dispute facts (active contractor-user mapping, posted protected-floor statement/deferral, and foreign-contractor negative-control facts) needed by the positive and negative mediation atoms — arrangement strengthened for a new enforcement boundary, never weakened. ' +
       'Repinned 2027-01-01 for the wave-2B session-binding arrangement strengthening: the fixture now additionally arranges the server-side session binding production always carries (auth_sessions row + raw token served through the next/headers mock) — arrangement strengthened, never weakened; enforcement unchanged; call-site lines shifted +18 uniformly, verified against the scanner-observed surface. ' +
       'Shared settlement-lifecycle fixture arranging prepare/approve/correct actors (scan-350..354). ' +
       'Repinned 2026-12-27 for the fixture-coherence sweep: the masked-era hardcoded company_owner grant ' +
@@ -288,17 +290,17 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createSessionUser',
     bodySha256: '5ddf2277b3f8f6d3f7ff5d340de412ac3d8d5e82a5128e499431196f86091f3d',
     approvedCallSites: [
+      { line: 59, enclosingFunction: null },
+      { line: 60, enclosingFunction: null },
+      { line: 61, enclosingFunction: null },
       { line: 62, enclosingFunction: null },
-      { line: 63, enclosingFunction: null },
-      { line: 64, enclosingFunction: null },
-      { line: 65, enclosingFunction: null },
-      { line: 66, enclosingFunction: null }
+      { line: 63, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'financial_controller'],
       emailDomains: ['example.invalid']
     },
-    rationale: 'Purchase-credit RR061 probes. Pre-existing role assignments including company_owner.'
+    rationale: 'Purchase-credit RR061 probes. Pre-existing role assignments including company_owner. Repinned 2027-01-02 for the 0307-genus session-harness adaptation wave: pure call-site line drift (-3 uniformly) from the harness modernization comment/arrangement reshaping; byte-verified that all five call sites pass only roleCode literals accounting/financial_controller — no broadening, helper body hash unchanged.'
   },
   {
     helperId: 'rob-escrow-interest-reversal-netting.createSessionUser',
@@ -419,17 +421,17 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     functionName: 'createSessionUser',
     bodySha256: 'bcd70be8eb72a16bad489952dfea397081a8725f378cb47eb8a73738deae7ae7',
     approvedCallSites: [
+      { line: 61, enclosingFunction: null },
       { line: 62, enclosingFunction: null },
       { line: 63, enclosingFunction: null },
       { line: 64, enclosingFunction: null },
-      { line: 65, enclosingFunction: null },
-      { line: 66, enclosingFunction: null }
+      { line: 65, enclosingFunction: null }
     ],
     securityParameters: {
       roleLiterals: ['accounting', 'financial_controller'],
       emailDomains: ['example.invalid']
     },
-    rationale: 'Settlement tractor-payment linkage probes. Pre-existing role assignments including company_owner.'
+    rationale: 'Settlement tractor-payment linkage probes. Pre-existing role assignments including company_owner. Repinned 2027-01-02 for the 0307-genus session-harness adaptation wave: pure call-site line drift (-1 uniformly) from the harness modernization comment/arrangement reshaping; byte-verified that all five call sites pass only roleCode literals accounting/financial_controller — no broadening, helper body hash unchanged.'
   },
   {
     helperId: 'correction-action-permission-boundary.createStageRole',
