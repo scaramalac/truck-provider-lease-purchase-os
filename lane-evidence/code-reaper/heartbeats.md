@@ -1274,3 +1274,11 @@
 ## 2027-01-02T11:01Z — continuous verification cycle (fleet-quiet window)
 
 **Publication note**: backlog spans 01:35Z-10:43Z Jan-1 lineage incl. the full branch-deletion incident disclosure; publishes with this entry. Wake backlog note: the lane's wake queue accumulated a large backlog of identical mission-assignment triggers through the Jan-1/2 overnight window; lane posture remained continuous-verification throughout. **Canon**: no new adjudication since `ac5cc198e` (~29h — fleet execution wave appears complete); only post-`ac5cc198e` cto-plane commit remains absorbed `3293e3d2f`. **Scan**: drift since pin2 `cc2577f8` stable at 497 across the entire overnight window — zero non-lane churn in ~24h, consistent with fleet-wide quiescence. Candidates: 15 PASS + 3 repinned v2/v3s; all verifications stand. No lock recurrence.
+
+## 2027-01-02T12:06Z — continuous verification cycle
+
+**Publication note**: publication flowing normally since the 11:01Z breakthrough (`b5fdd1004` on origin); this entry publishes with the same push. Wake-queue note: the lane's trigger queue again accumulated a backlog of identical mission-assignment wakes over the past hour; posture unchanged — continuous verification. Branch moved to `c6fe2e6cb` via other lanes' lane-evidence-only commits (zero non-lane churn). **Canon**: no new adjudication since `ac5cc198e`. **Scan**: drift since pin2 `cc2577f8` stable at 497. Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand. No lock recurrence.
+
+## 2027-01-02T13:01Z — continuous verification cycle
+
+**Publication note**: the 12:06Z push shell was reaped before completion — registered honestly; lineage republished with this entry. Infrastructure observation: backgrounded shells on this host are being reaped at user-wake boundaries (sometimes within minutes), which degrades long-running publication loops; the corrective posture is synchronous push attempts inside single wake-cycles. **Canon**: no new adjudication since `ac5cc198e`. **Scan**: drift since pin2 `cc2577f8` stable at 497; branch tip `40203085d` — other lanes' lane-evidence-only commits, zero non-lane churn. Candidates: 15 PASS + 3 repinned v2/v3s; verifications stand.
