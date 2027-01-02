@@ -105,22 +105,25 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
     helperId: 'settlement-floor-lifecycle-actions.createContractFreightFixture',
     file: 'tests/unit/settlement-floor-lifecycle-actions.test.ts',
     functionName: 'createContractFreightFixture',
-    bodySha256: 'f023e3182fb1290f1b831a918fbb94ededf03a6dfbae30300575531fb7140a97',
+    bodySha256: 'c2b0975ea17a5554e93cf017e1000666e6debc3660c694eed3ba07816d814769',
     approvedCallSites: [
-      { line: 180, enclosingFunction: null },
-      { line: 222, enclosingFunction: null },
-      { line: 273, enclosingFunction: null },
-      { line: 334, enclosingFunction: null },
-      { line: 346, enclosingFunction: null },
-      { line: 368, enclosingFunction: null },
-      { line: 432, enclosingFunction: null },
-      { line: 525, enclosingFunction: null },
-      { line: 548, enclosingFunction: null }
+      { line: 235, enclosingFunction: null },
+      { line: 277, enclosingFunction: null },
+      { line: 328, enclosingFunction: null },
+      { line: 389, enclosingFunction: null },
+      { line: 401, enclosingFunction: null },
+      { line: 423, enclosingFunction: null },
+      { line: 487, enclosingFunction: null },
+      { line: 580, enclosingFunction: null },
+      { line: 603, enclosingFunction: null },
+      { line: 958, enclosingFunction: null },
+      { line: 1007, enclosingFunction: null }
     ],
     securityParameters: {
       emailDomains: ['example.invalid']
     },
     rationale:
+      'Repinned 2027-01-02 for the PR206 protected-floor contractor dispute initiation reconstruction: the helper now optionally arranges the exact protected-population portal dispute facts (active contractor-user mapping, posted protected-floor statement/deferral, and foreign-contractor negative-control facts) needed by the new positive and negative mediation atoms — arrangement strengthened for a new enforcement boundary, never weakened; the two new call sites are scanner-observed at lines 958 and 1007 and the pre-existing call surface shifted by line drift only. ' +
       'Repinned 2027-01-01 for the wave-2B session-binding arrangement strengthening: the fixture now additionally arranges the server-side session binding production always carries (auth_sessions row + raw token served through the next/headers mock) — arrangement strengthened, never weakened; enforcement unchanged; call-site lines shifted +18 uniformly, verified against the scanner-observed surface. ' +
       'Shared settlement-lifecycle fixture arranging prepare/approve/correct actors (scan-350..354). ' +
       'Repinned 2026-12-27 for the fixture-coherence sweep: the masked-era hardcoded company_owner grant ' +

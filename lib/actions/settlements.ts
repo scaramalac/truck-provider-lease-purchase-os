@@ -2,7 +2,7 @@
 
 import { PrivilegedStepUpRequiredError, requirePrivilegedStepUp } from '@/lib/step-up';
 import { redirect } from 'next/navigation';
-import { requirePermission } from '@/lib/auth/guard';
+import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
 import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
@@ -15,6 +15,7 @@ import { assertNoUnreconciledPurchasePaymentEvents, consumeExactScheduledInstall
 import { postEquipmentFinancingPaymentJournal, postEquipmentFinancingPaymentReversalJournal } from '@/lib/finance/equipment-group-accounting';
 import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
 import { redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
+import { requireWritableContractorStatus } from '@/lib/contractor-write-gate';
 
 function numericField(formData: FormData, key: 'loadedMiles' | 'emptyMiles') {
   const raw = String(formData.get(key) ?? '').trim();
@@ -1362,6 +1363,52 @@ export async function transitionFloorDeferralDisputeAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, contractorId: deferral.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.floor_deferral_dispute_transition', entityType: 'settlement_floor_deferral', entityId: deferralId, afterHash: objectHash({ targetStatus, reason }) }, db);
   });
   redirect(`/settlements?disputeTransition=${encodeURIComponent(deferralId)}`);
+}
+
+// Documented-rights reconstruction (closed PR206, wave-2B shape): contractor-plane
+// initiation of protected-floor deferral disputes — the protected population's own
+// invocation path. The write itself is mediated by the 0312 governed definer: the
+// direct contractor table lane remains read-only, and organization/user/contractor
+// identity is derived inside the database from the server-side session binding. This
+// action supplies only surface validation, keyed refusal branching, and the exact
+// initiation input; lifecycle transition validity, terminality, lineage, append-only
+// enforcement, and freeze walls remain in the pre-existing machinery.
+export async function initiateFloorDeferralDisputeAction(formData: FormData) {
+  const context = await requireContractorContext('settlement.read');
+  const deferralId = requiredString(formData, 'deferralId');
+  const statementId = optionalString(formData, 'statementId');
+  const reason = optionalString(formData, 'disputeReason');
+  const returnPath = statementId && isUuidString(statementId) ? `/portal/settlements/${statementId}` : '/portal';
+  if (!isUuidString(deferralId)) redirect(`${returnPath}?error=invalid-dispute-transition`);
+  if (!reason) redirect(`${returnPath}?error=dispute-reason-required`);
+  try {
+    await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
+      await requireWritableContractorStatus(db, context.organizationId, context.contractorId, `${returnPath}?error=contractor-not-active`);
+      // Own-deferral validation — uniform not-found for missing or cross-identity
+      // references (no existence oracle: the same keyed refusal renders either way).
+      const deferral = await db.query<{ id: string; contractor_id: string }>(
+        `select id,contractor_id from settlement_floor_deferrals where id=$1 and organization_id=$2 and contractor_id=$3`,
+        [deferralId, context.organizationId, context.contractorId]
+      );
+      if (!deferral.rows[0]) redirect(`${returnPath}?error=deferral-not-found`);
+      // Honest state read: the derived lifecycle status drives the narration branch
+      // rather than laundering terminal or already-frozen states into fresh success.
+      const statusRow = await db.query<{ status: string | null }>(
+        `select public.settlement_floor_deferral_current_dispute_status($1,$2) as status`,
+        [context.organizationId, deferralId]
+      );
+      const status = statusRow.rows[0]?.status;
+      if (status === 'disputed_frozen') redirect(`${returnPath}?dispute=${encodeURIComponent(deferralId)}`);
+      if (status === 'finally_determined') redirect(`${returnPath}?error=dispute-already-determined`);
+      await db.query<{ id: string }>(
+        `select public.settlement_floor_deferral_dispute_initiate_scoped($1,$2) as id`,
+        [deferralId, reason]
+      );
+    });
+  } catch (error) {
+    await redirectOnEnforcementError(error, returnPath, { actorType: 'contractor', organizationId: context.organizationId, userId: context.session.userId, contractorId: context.contractorId });
+  }
+  redirect(`${returnPath}?dispute=${encodeURIComponent(deferralId)}`);
 }
 
 export async function postSettlementAction(formData: FormData) {
