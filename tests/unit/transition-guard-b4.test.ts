@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext, type ActorContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, suffix } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstOrganization, firstUser, suffix } from './helpers';
 
 // Transition-guard rollout batch B4 atoms (migration 0317). Runtime-lane writes are
 // direct SQL at injection depth with production actor context; fixture state is arranged
@@ -22,11 +22,13 @@ type BatchFixture = {
   purchaseScheduleId: string;
   scheduleContractorId: string;
   completedTitleEventId: string;
+  managementUserId: string;
+  managementSessionTokenHash: string;
 };
 
 async function arrangeBatchFixture(tag: string): Promise<BatchFixture> {
   const organizationId = await firstOrganization();
-  return migrationFixtureDb(async (db) => {
+  const fixture = await migrationFixtureDb(async (db) => {
     const activeContractor = await db.query<{ id: string }>(
       `insert into contractors(organization_id,legal_name,status,synthetic)
        values($1,$2,'active',true) returning id`,
@@ -87,13 +89,23 @@ async function arrangeBatchFixture(tag: string): Promise<BatchFixture> {
       completedTitleEventId: titleEvent.rows[0]!.id
     };
   });
+  // 0324 arrangement completion: direct-SQL management lanes carry the same
+  // committed server-side session binding production login provides. The guard
+  // measurement insert occurs inside the SECURITY INVOKER trigger in the invoking
+  // lane, so the session is required even though the measured write is internal.
+  const managementUserId = await firstUser();
+  const managementSessionTokenHash = `tg-b4-management-session-${tag}`;
+  await arrangeSessionBindingForLiteralHash(organizationId, managementUserId, managementSessionTokenHash);
+  return { ...fixture, managementUserId, managementSessionTokenHash };
 }
 
-function laneContext(actorType: ActorContext['actorType'], fixture: Pick<BatchFixture, 'organizationId' | 'activeContractorId'>): ActorContext {
+function laneContext(actorType: ActorContext['actorType'], fixture: Pick<BatchFixture, 'organizationId' | 'activeContractorId' | 'managementUserId' | 'managementSessionTokenHash'>): ActorContext {
   return {
     actorType,
     organizationId: fixture.organizationId,
-    contractorId: actorType === 'contractor' ? fixture.activeContractorId : null
+    contractorId: actorType === 'contractor' ? fixture.activeContractorId : null,
+    userId: actorType === 'management' ? fixture.managementUserId : null,
+    sessionTokenHash: actorType === 'management' ? fixture.managementSessionTokenHash : null
   };
 }
 

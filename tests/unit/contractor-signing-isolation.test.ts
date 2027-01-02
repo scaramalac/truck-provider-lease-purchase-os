@@ -21,7 +21,6 @@ const triggerProtectedRegistryTables = [
   'contract_template_version_snapshots',
   'contractor_financing_election_artifacts',
   'contractor_lifecycle_events',
-  'document_scan_events',
   'electronic_consent_records',
   'equipment_history_events',
   'escrow_daily_balances',
@@ -31,11 +30,9 @@ const triggerProtectedRegistryTables = [
   'executed_legal_documents',
   'financial_migration_evidence',
   'financial_scenario_events',
-  'governance_control_events',
   'integration_ingestion_receipts',
   'legal_document_approvals',
   'legal_workflow_events',
-  'management_decision_events',
   'performance_access_logs',
   'performance_metric_results',
   'performance_score_snapshots',
@@ -52,7 +49,12 @@ const triggerProtectedRegistryTables = [
 
 const legitimateContractorInsertTables = new Set(['audit_events', 'contractor_financing_election_artifacts', 'evidence_references', 'performance_access_logs', 'purchase_payment_method_elections']);
 const transitionalLegacyTriggerProtectedTables = new Set(['ancillary_service_catalog']);
-const noAccessTriggerProtectedTables = new Set(['ancillary_service_charge_events', 'ancillary_service_financial_events', 'purchase_payment_applications', 'settlement_tractor_payment_allocation_intents', 'signature_webhook_intake', 'signature_webhook_processing_events']);
+// 0324 byte census narrowed document_scan_events and the internal decision/
+// governance evidence planes to management/system-only: no contractor production
+// read or write path exists, so the grant inventory must assert contractor
+// no_access rather than the superseded 0224 read-only ceiling. The tables remain
+// in the trigger-protected catalog union.
+const noAccessTriggerProtectedTables = new Set(['ancillary_service_charge_events', 'ancillary_service_financial_events', 'document_scan_events', 'governance_control_events', 'management_decision_events', 'purchase_payment_applications', 'settlement_tractor_payment_allocation_intents', 'signature_webhook_intake', 'signature_webhook_processing_events']);
 const expectedTriggerProtectedTables = [
   ...triggerProtectedRegistryTables,
   ...transitionalLegacyTriggerProtectedTables,

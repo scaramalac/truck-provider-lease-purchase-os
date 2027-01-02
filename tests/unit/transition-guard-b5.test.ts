@@ -1,9 +1,9 @@
 import '../load-env-helper';
 import { createHash } from 'node:crypto';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { systemDb, withDbContext, type ActorContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, suffix } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstOrganization, firstUser, suffix } from './helpers';
 
 // Transition-guard rollout batch B5 atoms (migration 0318). Arrangement rows are made
 // through the verified migration-owner fixture lane. Runtime evidence attempts are direct
@@ -16,8 +16,27 @@ type ActorType = (typeof actorTypes)[number];
 
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 
+let managementUserId: string | null = null;
+let managementSessionTokenHash: string | null = null;
+
+beforeAll(async () => {
+  // 0324 arrangement completion: the management lane in production always carries
+  // a server-side auth_sessions binding. B5 direct-SQL probes pass that real hash
+  // explicitly because they exercise injection-depth database texture rather than
+  // the cookie/header application path.
+  const organizationId = await firstOrganization();
+  managementUserId = await firstUser();
+  managementSessionTokenHash = `tg-b5-management-session-${suffix()}`;
+  await arrangeSessionBindingForLiteralHash(organizationId, managementUserId, managementSessionTokenHash);
+});
+
 function laneContext(actorType: ActorContext['actorType'], organizationId: string): ActorContext {
-  return { actorType, organizationId };
+  return {
+    actorType,
+    organizationId,
+    userId: actorType === 'management' ? managementUserId : null,
+    sessionTokenHash: actorType === 'management' ? managementSessionTokenHash : null
+  };
 }
 
 async function arrangeScenario(organizationId: string, tag: string, status: 'active' | 'approved' | 'archived' | 'deleted' | 'superseded') {

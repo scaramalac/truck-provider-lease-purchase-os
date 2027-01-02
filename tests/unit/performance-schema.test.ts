@@ -2,14 +2,14 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { arrangeSessionBindingForLiteralHash, firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 
 async function performanceFixture() {
   const organizationId = await firstOrganization();
   const contractorId = await firstContractor(organizationId);
   const userId = await firstUser();
   const tag = suffix();
-  return systemDb(async (db) => {
+  const fixture = await systemDb(async (db) => {
     const driver = await db.query<{ id: string }>(
       `insert into performance_drivers(organization_id,contractor_id,driver_type,display_name,synthetic)
        values($1,$2,'lease_purchase_contractor',$3,true) returning id`,
@@ -33,8 +33,20 @@ async function performanceFixture() {
          $3,true) returning id`,
       [organizationId, policy.rows[0]!.id, hash64(`policy-${tag}`)]
     );
-    return { organizationId, contractorId, userId, driverId: driver.rows[0]!.id, policyId: policy.rows[0]!.id, versionId: version.rows[0]!.id };
+    const contractorMapping = await db.query<{ user_id: string }>(
+      `select user_id from contractor_users where organization_id=$1 and contractor_id=$2 and portal_status='active' order by created_at limit 1`,
+      [organizationId, contractorId]
+    );
+    if (!contractorMapping.rows[0]) throw new Error('seed contractor portal mapping missing');
+    return { organizationId, contractorId, userId, contractorUserId: contractorMapping.rows[0].user_id, driverId: driver.rows[0]!.id, policyId: policy.rows[0]!.id, versionId: version.rows[0]!.id };
   });
+  // 0324 arrangement completion: protected contractor dispute submission is a
+  // genuine portal-lane write and production always carries a server-side session.
+  // The guard's diagnostic insert executes inside the invoker trigger, so arrange
+  // that exact committed binding for the direct-SQL measurement lane.
+  const contractorSessionTokenHash = `performance-contractor-session-${tag}`;
+  await arrangeSessionBindingForLiteralHash(organizationId, fixture.contractorUserId, contractorSessionTokenHash);
+  return { ...fixture, contractorSessionTokenHash };
 }
 
 describe('performance intelligence schema controls', () => {
@@ -157,10 +169,10 @@ describe('performance intelligence schema controls', () => {
        values($1,$2,$3,'driver','speeding_events_weighted','calendar_month',date '2026-02-01',date '2026-02-28',0,100,'complete','[]'::jsonb,'contractor_manipulation_attempt',$4,true)`,
       [fixture.organizationId, fixture.contractorId, fixture.driverId, hash64(`blocked-observation-${suffix()}`)]
     ))).rejects.toThrow(/row-level security|permission denied/i);
-    const dispute = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId }, async (db) => db.query(
+    const dispute = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId, userId: fixture.contractorUserId, sessionTokenHash: fixture.contractorSessionTokenHash }, async (db) => db.query(
       `insert into performance_score_disputes(organization_id,contractor_id,driver_id,submitted_by_user_id,disagreement_text,supporting_evidence)
        values($1,$2,$3,$4,'protected dispute submission','synthetic evidence') returning id`,
-      [fixture.organizationId, fixture.contractorId, fixture.driverId, fixture.userId]
+      [fixture.organizationId, fixture.contractorId, fixture.driverId, fixture.contractorUserId]
     ));
     expect(dispute.rows).toHaveLength(1);
   });

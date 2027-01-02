@@ -11546,6 +11546,23 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-532..534/scan-623/scan-761 same-genus ratified",
     presence: "required",
   },
+  {
+    id: "scan-769",
+    file: "tests/unit/transition-guard-b6.test.ts",
+    line: 25,
+    sqlSha256: "4ce45a22b0606e89e5a086a3ce0e2f1d0f87de2870e0d3bf95a4fea304a27cfe",
+    wrapper: "migrationFixtureDb",
+    targetTables: [],
+    operation: "fixture-callback",
+    classification: "scan-control",
+    disposition: "registered-arrangement-access",
+    owner: "CTO direct-write session-binding tranche F01 arrangement adaptation",
+    justification: "Exact target-free migration-owner fixture callback selecting the seeded active contractor-user mapping used to arrange the genuine contractor session before transition-guard shadow measurement. contractor_users is outside the gate-C target-table universe; the mapping is fixture-control input only and the positive measurement occurs through the contractor runtime lane with a real server-side auth_sessions binding. Arrangement composition, not behavior evidence; statically pinned inside the non-production migrationFixtureDb evidence lane. Same genus as ratified scan-623/scan-643/scan-761/scan-766.",
+    dataClassification: "infrastructure actor metadata only",
+    removalCondition: "Remove when fixture arrangement no longer requires the exact target-free lookup or security revokes the arrangement registration.",
+    approvalSource: "SECURITY-REVIEWER mass-registration binding rule (i)-(iv) precedent scan-124/scan-142 genus; scan-623/scan-643/scan-761/scan-766 same-genus ratified",
+    presence: "required",
+  },
 ];
 
 
