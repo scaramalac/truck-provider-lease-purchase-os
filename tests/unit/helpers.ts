@@ -130,3 +130,60 @@ export async function arrangeRequestSessionToken(organizationId: string, userId:
   });
   return rawToken;
 }
+
+// 0307-genus harness primitive (audit_events session-binding fan-out, 2027-03): post-0307
+// the direct audit_events insert policy derives organization/user/contractor identity
+// exclusively from the server-side session binding — auth_sessions rows resolved through
+// the app.session_token_hash GUC. Production always carries such a row because login
+// mints it; suites that mock the guard (requirePermission) but never arrange the session
+// plane are incomplete arrangements, not wrong behavior. Two halves, both required:
+//   1. next/headers cookies() must serve the raw session token so the REAL
+//      getSessionTokenHash derivation (lib/auth/token-hash) yields the row's hash —
+//      install vi.mock('next/headers', sessionHarnessNextHeadersMock) at the top of the
+//      suite. The factory reads ONLY globalThis, so it is hoist-safe in every texture.
+//   2. activateSessionHarnessToken(rawToken) switches the served token as the suite
+//      moves between actors — exactly what a browser cookie jar does across logins.
+// Negative polarity is preserved: a null token serves no cookie, which is the
+// unauthenticated request shape production itself enforces against.
+export function sessionHarnessNextHeadersMock() {
+  return {
+    cookies: async () => ({
+      get: (name: string) => {
+        const token = (globalThis as { __lposSessionHarnessToken?: string | null }).__lposSessionHarnessToken;
+        return name === 'lpos_session' && token ? { name, value: token } : undefined;
+      },
+      getAll: () => [],
+      has: (name: string) => name === 'lpos_session' && Boolean((globalThis as { __lposSessionHarnessToken?: string | null }).__lposSessionHarnessToken),
+      set: () => undefined,
+      delete: () => undefined
+    }),
+    headers: async () => new Headers()
+  };
+}
+
+export function activateSessionHarnessToken(rawToken: string | null) {
+  (globalThis as { __lposSessionHarnessToken?: string | null }).__lposSessionHarnessToken = rawToken;
+}
+
+// Arrange-and-activate convenience for the dominant single-actor texture: mints the raw
+// token, inserts the real auth_sessions binding row (migration-owner fixture lane holds
+// the insert authority), and activates it in the harness cookie jar. Returns the raw
+// token so multi-actor suites can re-activate per actor switch.
+export async function arrangeAndActivateActorSession(organizationId: string, userId: string): Promise<string> {
+  const rawToken = await arrangeRequestSessionToken(organizationId, userId);
+  activateSessionHarnessToken(rawToken);
+  return rawToken;
+}
+
+// Variant for suites that mock the token-hash module with a FIXED literal hash (the mock
+// installs the hash directly into the GUC — no cookie derivation involved): the binding
+// row must carry that exact literal. Correct because derivation looks up BY hash.
+export async function arrangeSessionBindingForLiteralHash(organizationId: string, userId: string, tokenHash: string): Promise<void> {
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+       values ($1, $2, true, now() + interval '1 hour', $3)`,
+      [userId, tokenHash, organizationId]
+    );
+  });
+}
