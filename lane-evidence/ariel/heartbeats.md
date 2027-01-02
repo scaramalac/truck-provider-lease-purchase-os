@@ -596,3 +596,10 @@
 - **New tranche branch wave2b-legal-signing-session-binding materialized and censused same-wake — atoms ARMED pre-merge**: 0302 legal_signing_session_binding `4c6baa7ccde68b353e9394697e01a8b4888bb0eaace6ee1e9b5f837ac9fadadb len:51243`; 0303 auth_sessions_visibility_narrowing `83716266348715c7d5204ab1a8b322c26c9d5f7cb2e8d7c9da52495ccf5608cc len:5897`. Both unmerged at capture (canon 295/0301). Notable texture: 0302 at 51KB is by far the largest migration of the cascade era — worth semantic attention at merge time, not just byte comparison. The per-wake re-arm census continues to produce arming inside merge latency
 - Prior delivery (wake-storm catch-up heartbeat) verified canon
 - Watch updated: 0302/0303 merge events (atoms armed); PR227 branch identification; tranche cascade continuation; pin landing; dispute 0289 merge
+
+## 2027-01-02 (cycle — canon branch-deletion incident absorbed, atoms keyed valid)
+
+- **Canon branch-deletion incident registered fleet-wide as session-reap proof-case** — the canon branch itself was deleted and restored (infrastructure species now canon-documented per metric synthesis). Lane implication for my discipline: blob-identity verification survives branch-deletion events because object identity is branch-independent — the oracle design is incident-robust by construction. Also relevant to the deletion-species arc this lane verified across three waves plus mechanical enforcement: infrastructure-level deletion is a distinct genus now documented
+- 0302/0303 branch unchanged at 51f88e5a1 — atoms keyed valid, unmerged; cascade operator-pause continues
+- Canon steady 295/0301; no new CTO items; angel self-correction #10 texture absorbed
+- Watch unchanged: 0302/0303 merge events; PR227 branch identification; pin landing; dispute 0289 merge
