@@ -12,8 +12,8 @@ const approvedSystemDbFiles = [
 const approvedAuditFallbacks = [
   ['app/api/documents/[documentId]/download/route.ts', 30, 'dynamic', 'document.downloaded'],
   ['app/api/legal-documents/package-zip/route.ts', 58, 'management', 'legal.package_zip_generated'],
-  ['lib/actions/admin-users.ts', 90, 'management', 'user.invite_conflict_rejected'],
-  ['lib/actions/admin-users.ts', 218, 'management', 'auth.password_reset_conflict_rejected'],
+  ['lib/actions/admin-users.ts', 92, 'management', 'user.invite_conflict_rejected'],
+  ['lib/actions/admin-users.ts', 220, 'management', 'auth.password_reset_conflict_rejected'],
   ['lib/actions/auth.ts', 121, 'management', 'auth.mfa_enabled'],
   ['lib/actions/decisions.ts', 47, 'management', 'management_decision.updated'],
   ['lib/actions/financial-scenarios.ts', 18, 'management', 'finance.scenario_saved'],
