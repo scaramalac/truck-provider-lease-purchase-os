@@ -56,10 +56,12 @@ type GovernedInvitationRow = {
 };
 
 export async function inviteUserAction(_previous: InviteState, formData: FormData): Promise<InviteState> {
-  let auditContext: { organizationId: string; actorUserId: string } | null = null;
+  // Authorization control-flow must propagate: catching redirect machinery here
+  // would silently convert a permission denial into an outcome-uncertain generic
+  // error. The gate therefore remains outside the validation/mutation try block.
+  const context = await requirePermission('users.manage');
+  let auditContext: { organizationId: string; actorUserId: string } | null = { organizationId: context.organizationId, actorUserId: context.session.userId };
   try {
-    const context = await requirePermission('users.manage');
-    auditContext = { organizationId: context.organizationId, actorUserId: context.session.userId };
     const parsed = inviteSchema.parse({ email: formData.get('email'), fullName: formData.get('fullName'), roleCode: formData.get('roleCode'), contractorId: formData.get('contractorId'), idempotencyKey: formData.get('idempotencyKey') });
     assertCanAssignRole(context, parsed.roleCode);
     if (parsed.roleCode === 'contractor' && !parsed.contractorId) throw new Error('Contractor invitations require a contractor scope');

@@ -50,7 +50,7 @@ function permissionMutationSurfaceInventory() {
     const actions = new Set<string>();
     for (const [moduleName, protectedNames] of modules) {
       if (!protectedNames.size) continue;
-      const importPattern = new RegExp(`import\\s*\\{([^;]*?)\\}\\s*from ['"]@/lib/actions/${moduleName.replaceAll('-', '-')}['"]`, 'g');
+      const importPattern = new RegExp(`import\\s*\\{([^;]*?)\\}\\s*from ['"]@/lib/actions/${moduleName}['"]`, 'g');
       for (const match of source.matchAll(importPattern)) {
         for (const part of match[1]!.split(',')) {
           const imported = part.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0];
@@ -143,7 +143,22 @@ describe('PERMISSION-REFUSAL-COPY: mutation-plane occurrence honesty', () => {
     expect(page).not.toContain('permission code');
   });
 
-  it('PERMISSION-RC-P7-NO-VALIDATION-CHANNEL-COLLISION: the dedicated channel is permission_error, never the surface validation error channel', () => {
+  it('PERMISSION-RC-P7-NO-SWALLOWED-DENIAL: permission gates cannot be swallowed by action-local error translation', () => {
+    const offenders: string[] = [];
+    for (const file of readdirSync('lib/actions').filter((name) => name.endsWith('.ts'))) {
+      const source = readFileSync(path.join('lib/actions', file), 'utf8');
+      for (const { name, body } of actionBodies(source)) {
+        for (const gate of ['requirePermission(', 'requireManagementContext(', 'requireContractorContext(']) {
+          const gateAt = body.indexOf(gate);
+          if (gateAt === -1) continue;
+          if (/\btry\s*\{/.test(body.slice(0, gateAt)) && /\bcatch\b/.test(body.slice(gateAt))) offenders.push(`${file}:${name}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('PERMISSION-RC-P8-NO-VALIDATION-CHANNEL-COLLISION: the dedicated channel is permission_error, never the surface validation error channel', () => {
     const source = readFileSync('lib/permission-refusal.ts', 'utf8');
     expect(source).toContain('?permission_error=${PERMISSION_REFUSAL_KEY}');
     expect(source).not.toContain('?error=${PERMISSION_REFUSAL_KEY}');
