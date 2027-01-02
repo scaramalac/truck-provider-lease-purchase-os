@@ -302,12 +302,27 @@ async function main() {
       const billingMode = billing as string;
       const pricingMode = targetMargin > 0 ? 'target_gross_margin' : commissionPercent > 0 ? 'authorized_percentage_commission' : billingMode === 'weekly' ? (category === 'equipment_rental' ? 'weekly_rental' : 'fixed_selling_price') : billingMode === 'per_transaction' ? 'per_transaction' : billingMode === 'per_mile' ? 'per_mile' : billingMode === 'usage' ? 'usage_based' : ['monthly','quarterly','annual'].includes(billingMode) ? 'subscription' : 'fixed_selling_price';
       const versionPayload = { key, price, cost, government, billing, targetMargin, commissionPercent, pricingMode, modelingOnly: true };
-      await db.query(
-        `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,target_gross_margin_percent,authorized_compensation_percent,pricing_mode,billing_frequency,participation_rate_percent,terms_summary,version_hash,approved_by,approved_at)
-         values($1,$2,1,date '2026-01-01','approved_for_modeling',$3,$4,0,$5,$6,$7,$8,$9,0,$10,$11,$12,now())
-         on conflict(organization_id,service_catalog_id,version) do update set actual_cost_cents=excluded.actual_cost_cents,government_fee_cents=excluded.government_fee_cents,premium_reimbursement_cents=excluded.premium_reimbursement_cents,contractor_price_cents=excluded.contractor_price_cents,target_gross_margin_percent=excluded.target_gross_margin_percent,authorized_compensation_percent=excluded.authorized_compensation_percent,pricing_mode=excluded.pricing_mode,billing_frequency=excluded.billing_frequency,terms_summary=excluded.terms_summary,version_hash=excluded.version_hash`,
-        [organizationId,catalog.rows[0]!.id,cost,government,price,targetMargin,commissionPercent,pricingMode,billing,'Synthetic editable modeling assumption only; no legal approval or contractor charge activation is represented.',sha256(versionPayload),ownerId]
+      // The overlap guard runs in BEFORE INSERT before ON CONFLICT can reconcile an existing
+      // version-1 row. Seed is deliberately rerun-safe, so update the existing synthetic row
+      // first and insert only when it is genuinely absent; this preserves the production
+      // approved-for-modeling birth texture instead of bypassing or weakening the guard.
+      const existingPriceVersion = await db.query<{ id: string }>(
+        `select id from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 and version=1`,
+        [organizationId, catalog.rows[0]!.id]
       );
+      if (existingPriceVersion.rows[0]) {
+        await db.query(
+          `update ancillary_service_price_versions set actual_cost_cents=$3,government_fee_cents=$4,premium_reimbursement_cents=0,contractor_price_cents=$5,target_gross_margin_percent=$6,authorized_compensation_percent=$7,pricing_mode=$8,billing_frequency=$9,terms_summary=$10,version_hash=$11
+           where organization_id=$1 and service_catalog_id=$2 and version=1`,
+          [organizationId,catalog.rows[0]!.id,cost,government,price,targetMargin,commissionPercent,pricingMode,billing,'Synthetic editable modeling assumption only; no legal approval or contractor charge activation is represented.',sha256(versionPayload)]
+        );
+      } else {
+        await db.query(
+          `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,target_gross_margin_percent,authorized_compensation_percent,pricing_mode,billing_frequency,participation_rate_percent,terms_summary,version_hash,approved_by,approved_at)
+           values($1,$2,1,date '2026-01-01','approved_for_modeling',$3,$4,0,$5,$6,$7,$8,$9,0,$10,$11,$12,now())`,
+          [organizationId,catalog.rows[0]!.id,cost,government,price,targetMargin,commissionPercent,pricingMode,billing,'Synthetic editable modeling assumption only; no legal approval or contractor charge activation is represented.',sha256(versionPayload),ownerId]
+        );
+      }
     }
     const rentalItems = [
       ['tarps','RE-TARP-001','Steel tarp set',45000,60000],['chains_binders','RE-CHAIN-001','Chain and binder kit',30000,40000],['straps','RE-STRAP-001','Winch strap set',12000,18000],['dunnage','RE-DUNNAGE-001','Dunnage bundle',20000,25000],['edge_protectors','RE-EDGE-001','Edge protector set',8000,10000],['coil_racks','RE-COIL-001','Coil rack pair',35000,45000],['lumber_racks','RE-LUMBER-001','Lumber rack set',28000,36000],['load_securement','RE-SECURE-001','General load securement kit',50000,65000]
