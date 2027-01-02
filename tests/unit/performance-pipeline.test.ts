@@ -203,18 +203,93 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         );
         expect(batchGovernance.rows[0]).toMatchObject({ synthetic_actor_assignment: true, has_reason: true });
 
-        await client.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, target.id]);
+        // The corruption probes below are birth-arranged clones rather than status inversions:
+        // migration 0314 deliberately refuses corrected -> posted, while system birth in
+        // posted/corrected fixture texture remains shadow-registered. The assertions scan the
+        // synthetic fixture estate as a whole, so each clone is deleted before arranging the next.
+        // Posted clones use a far-future period because the active-period overlap exclusion makes
+        // a same-period posted clone impossible even before transition-guard enforcement.
+        const insertProbeStatement = async (suffix: string, status: 'posted' | 'corrected', journalEntryId: string | null, shiftPeriod: boolean) => {
+          // Statically analyzable per-variant SQL: the scan fails closed on dynamic
+          // interpolation, so the shifted/unshifted period variants are inline literals.
+          const inserted = shiftPeriod
+            ? await client.query<{ id: string }>(
+              `insert into settlement_statements(
+               organization_id,contractor_id,contract_instance_id,period_start,period_end,status,
+               gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,
+               source_type,source_reference,corrected_statement_id,approved_by,approved_at,synthetic,
+               prepared_by,posted_by,posted_at,payment_due_date,final_settlement,negative_handling,journal_entry_id,
+               delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,
+               protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof
+             )
+             select ss.organization_id,ss.contractor_id,ss.contract_instance_id,(ss.period_start + interval '200 years')::date,(ss.period_end + interval '200 years')::date,$2,
+                    ss.gross_linehaul_cents,ss.accessorial_pass_through_cents,ss.contractor_compensation_cents,ss.total_deductions_cents,ss.net_settlement_cents,
+                    ss.source_type,ss.source_reference||$3,ss.corrected_statement_id,ss.approved_by,ss.approved_at,true,
+                    ss.prepared_by,ss.posted_by,ss.posted_at,ss.payment_due_date,ss.final_settlement,ss.negative_handling,$4::uuid,
+                    ss.delivery_documents_submitted_at,ss.source_linehaul_control_cents,ss.source_accessorial_control_cents,
+                    ss.protected_floor_applied,ss.protected_floor_cents,ss.cash_before_recoupment_cents,ss.protected_floor_recoupment_cap_cents,ss.protected_floor_waterfall_proof
+               from settlement_statements ss
+              where ss.organization_id=$1 and ss.id=$5
+              returning id`,
+              [organizationId, status, suffix, journalEntryId, target.id]
+            )
+            : await client.query<{ id: string }>(
+              `insert into settlement_statements(
+               organization_id,contractor_id,contract_instance_id,period_start,period_end,status,
+               gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,
+               source_type,source_reference,corrected_statement_id,approved_by,approved_at,synthetic,
+               prepared_by,posted_by,posted_at,payment_due_date,final_settlement,negative_handling,journal_entry_id,
+               delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,
+               protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof
+             )
+             select ss.organization_id,ss.contractor_id,ss.contract_instance_id,ss.period_start,ss.period_end,$2,
+                    ss.gross_linehaul_cents,ss.accessorial_pass_through_cents,ss.contractor_compensation_cents,ss.total_deductions_cents,ss.net_settlement_cents,
+                    ss.source_type,ss.source_reference||$3,ss.corrected_statement_id,ss.approved_by,ss.approved_at,true,
+                    ss.prepared_by,ss.posted_by,ss.posted_at,ss.payment_due_date,ss.final_settlement,ss.negative_handling,$4::uuid,
+                    ss.delivery_documents_submitted_at,ss.source_linehaul_control_cents,ss.source_accessorial_control_cents,
+                    ss.protected_floor_applied,ss.protected_floor_cents,ss.cash_before_recoupment_cents,ss.protected_floor_recoupment_cap_cents,ss.protected_floor_waterfall_proof
+               from settlement_statements ss
+              where ss.organization_id=$1 and ss.id=$5
+              returning id`,
+              [organizationId, status, suffix, journalEntryId, target.id]
+            );
+          return inserted.rows[0]!.id;
+        };
+        const deleteProbeStatement = async (id: string) => {
+          await client.query(`delete from settlement_statements where organization_id=$1 and id=$2`, [organizationId, id]);
+        };
+
+        const reversedProbeId = await insertProbeStatement('-PP1', 'posted', target.journal_entry_id, true);
         await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed posted performance fixture settlement linked to reversed journal');
-        await client.query(`update settlement_statements set journal_entry_id=null where organization_id=$1 and id=$2`, [organizationId, target.id]);
+        await deleteProbeStatement(reversedProbeId);
+
+        const repostProbeId = await insertProbeStatement('-PP2', 'posted', null, true);
+        const reversalLinkedBatch = await client.query<{ id: string }>(
+          `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+           values($1,$2,'settlement',$3,'approved',$4,$5,true) returning id`,
+          [organizationId, target.legal_entity_id, `performance-settlement-${repostProbeId}`, preparerId, controllerId]
+        );
+        await client.query(
+          `insert into journal_entries(organization_id,legal_entity_id,posting_batch_id,accounting_period_id,entry_date,status,memo,posted_at,posted_by)
+           values($1,$2,$3,$4,$5::date,'reversed',$6,now(),$7)`,
+          [organizationId, target.legal_entity_id, reversalLinkedBatch.rows[0]!.id, target.accounting_period_id, target.period_end, `Probe reversal-linked journal ${repostProbeId}`, posterId]
+        );
         await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to repost or reuse reversal-linked performance settlement batch');
-        await client.query(`update settlement_statements set status='corrected' where organization_id=$1 and id=$2`, [organizationId, target.id]);
+        await deleteProbeStatement(repostProbeId);
+        await client.query(`delete from journal_entries where organization_id=$1 and posting_batch_id=$2`, [organizationId, reversalLinkedBatch.rows[0]!.id]);
+        await client.query(`delete from posting_batches where organization_id=$1 and id=$2`, [organizationId, reversalLinkedBatch.rows[0]!.id]);
+
+        const correctedProbeId = await insertProbeStatement('-PP3', 'corrected', null, false);
         await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed corrected performance fixture settlement without exact posted reversal lineage');
+        await deleteProbeStatement(correctedProbeId);
+
         const otherJournal = await client.query<{ journal_entry_id: string }>(
           `select journal_entry_id from settlement_statements where organization_id=$1 and id<>$2 and source_type='synthetic_performance_fixture' and status='posted' and journal_entry_id is not null limit 1`,
           [organizationId, target.id]
         );
-        await client.query(`update settlement_statements set status='posted',journal_entry_id=$3 where organization_id=$1 and id=$2`, [organizationId, target.id, otherJournal.rows[0]!.journal_entry_id]);
+        const inconsistentProbeId = await insertProbeStatement('-PP4', 'posted', otherJournal.rows[0]!.journal_entry_id, true);
         await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed performance fixture settlement with inconsistent journal linkage');
+        await deleteProbeStatement(inconsistentProbeId);
         const journalCountAfterRejectedReseed = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1 and memo=$2`, [organizationId, fixtureJournalMemo]);
         expect(journalCountAfterRejectedReseed.rows[0]!.count).toBe(journalCountAfterReversal.rows[0]!.count);
         try {

@@ -816,9 +816,12 @@ describe('negative-balance write-off closure — D5 terminal pathway', () => {
     await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
       `update settlement_negative_balance_write_offs set write_off_basis='rewritten post-hoc' where id=$1`, [writeOffId]
     ))).rejects.toThrow(/immutable/);
+    // 0314: the transition guard now fires before the immutability trigger on status
+    // regression — the refusal is identical in effect (no write occurs) but carries the
+    // guard's message. The guard subsumes lifecycle-regression refusal for this table.
     await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => db.query(
       `update settlement_negative_balance_write_offs set status='prepared' where id=$1`, [writeOffId]
-    ))).rejects.toThrow(/immutable/);
+    ))).rejects.toThrow(/immutable|status transition guard refusal/);
     await expect(migrationFixtureDb(async (db) => db.query(
       `delete from settlement_negative_balance_write_offs where id=$1`, [writeOffId]
     ))).rejects.toThrow(/immutable/);
