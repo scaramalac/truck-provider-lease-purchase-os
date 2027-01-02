@@ -810,6 +810,19 @@ export async function reverseSettlementAction(formData: FormData) {
     );
     const statement = statementResult.rows[0];
     if (!statement || statement.status !== 'posted' || !statement.journal_entry_id) redirect('/settlements?error=not-reversible');
+    // Negative-balance serialization (stale-draft closure doctrine): the reversal guards
+    // below read derivational consumption state — advisory-serialize per contractor with
+    // the creation/posting/write-off-completion lanes so ordering is total. The narrowed
+    // terminality guard (completed-only) is only coherent under this serialization:
+    // without it a concurrent completion could pass its outstanding derivation while this
+    // reversal passes its guard, both commit, and the species account strands negative —
+    // the exact incoherence the guard exists to prevent. Lock ordering is consistent
+    // estate-wide (statement-row lock then advisory); completion never locks statement
+    // rows, so no counter-ordering lane exists.
+    await db.query(
+      `select pg_advisory_xact_lock(hashtextextended($1, 242))`,
+      [`settlement-negative-balance-contractor:${context.organizationId}:${statement.contractor_id}`]
+    );
     // Negative-balance dependency-order guard: reversing an origin settlement whose
     // obligation has been partially or fully recovered would strand the recovery
     // arithmetic — the already-recovered application lines sit on their own posted
@@ -1822,6 +1835,17 @@ export async function completeNegativeBalanceWriteOffAction(formData: FormData) 
       if (!writeOff) redirect('/settlements?error=write-off-not-available');
       if (writeOff.origin_status !== 'posted') redirect('/settlements?error=write-off-not-available');
       if (writeOff.prepared_by === context.session.userId) throw new Error('separation of duties violation: the principal who prepared this write-off cannot complete it. A distinct authorized principal must complete the closure ceremony');
+      // Negative-balance serialization (stale-draft closure doctrine): the outstanding
+      // derivation below must be totally ordered against origin reversal. With the
+      // terminality guard narrowed to completed-only, this completion and a concurrent
+      // reversal of the origin must serialize or the closure journal could post against
+      // an origin the reversal already corrected — species-account incoherence. The
+      // lock orders the lanes: reversal-first zeroes the derivation and this ceremony
+      // refuses; completion-first makes the reversal's guard see the completed row.
+      await db.query(
+        `select pg_advisory_xact_lock(hashtextextended($1, 242))`,
+        [`settlement-negative-balance-contractor:${context.organizationId}:${writeOff.contractor_id}`]
+      );
       const outstandingResult = await db.query<{ settlement_negative_balance_outstanding: string }>(
         `select settlement_negative_balance_outstanding($1,$2)::text`,
         [context.organizationId, writeOff.negative_balance_id]
