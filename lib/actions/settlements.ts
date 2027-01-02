@@ -16,11 +16,11 @@ import { postEquipmentFinancingPaymentJournal, postEquipmentFinancingPaymentReve
 import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
 import { redirectOnEnforcementError } from '@/lib/actions/enforcement-errors';
 
-function numericField(formData: FormData, key: string) {
+function numericField(formData: FormData, key: 'loadedMiles' | 'emptyMiles') {
   const raw = String(formData.get(key) ?? '').trim();
   if (!raw) return null;
   const value = Number(raw);
-  if (!Number.isFinite(value) || value < 0) throw new Error(`${key} must be a nonnegative number`);
+  if (!Number.isFinite(value) || value < 0) redirect(`/settlements?error=${key === 'loadedMiles' ? 'invalid-loaded-miles' : 'invalid-empty-miles'}`);
   return value;
 }
 
@@ -172,7 +172,7 @@ export async function createSettlementDraftAction(formData: FormData) {
         if (Number(activeScheduleCount.rows[0]!.count) !== 1) throw new Error('ambiguous active purchase schedules for settlement pass-through deduction');
       }
       if (schedule && !Number.isInteger(settlementWeeks)) {
-        throw new Error('settlement pass-through tractor payments are authorized only for whole 7-day settlement periods; partial-week deductions are not authorized');
+        redirect('/settlements?error=partial-week-settlement-pass-through');
       }
       const tractorPaymentCents = schedule ? Number(schedule.weekly_payment_cents) * settlementWeeks : 0;
       if (schedule) await assertNoUnreconciledPurchasePaymentEvents(db, { organizationId: context.organizationId, purchaseScheduleId: schedule.id });
@@ -185,11 +185,11 @@ export async function createSettlementDraftAction(formData: FormData) {
           if (['scheduled','deferred'].includes(installment.status) && installment.netAmountCents === 0) {
             tractorInstallments.push(installment);
           } else {
-            throw new Error('purchase installment funding channel conflict: earliest unpaid installment has direct-payment activity requiring reconciliation before settlement pass-through');
+            redirect('/settlements?error=purchase-payment-reconciliation-required');
           }
         }
       }
-      if (schedule && tractorInstallments.length !== settlementWeeks) throw new Error('insufficient unconsumed purchase schedule installments for settlement pass-through deduction');
+      if (schedule && tractorInstallments.length !== settlementWeeks) redirect('/settlements?error=insufficient-purchase-installments');
       const ancillaryCharges = await db.query<{ id: string; invoice_number: string; contractor_charge_cents: string; contractual_basis: string | null; service_name: string; next_cycle_number: string }>(
         `select ce.id,ce.invoice_number,ce.contractor_charge_cents::text,ce.contractual_basis,sc.name service_name,
                 (select coalesce(max(existing.cycle_number),0)+1
@@ -288,10 +288,10 @@ export async function createSettlementDraftAction(formData: FormData) {
         priorNegativeBalances: openNegativeBalances.rows.filter((row) => Number(row.amount_outstanding_cents) > 0).map((row) => ({ balanceId: row.balance_id, amountOutstandingCents: Number(row.amount_outstanding_cents), negativeHandling: row.negative_handling }))
       }, sourceReference);
       if (tractorPaymentCents > 0 && calculated.netSettlementCents < 0) {
-        throw new Error('insufficient settlement for exact whole-week tractor payment; settlement pass-through fails closed without proration');
+        redirect('/settlements?error=insufficient-settlement-for-pass-through');
       }
       if (calculated.deferralsCreated.some((deferral) => deferral.lineType === 'ancillary_service_charge')) {
-        throw new Error('ancillary pass-through charges cannot be partially or fully deferred inside settlement waterfall accounting; resolve or explicitly defer the charge event before issuing the settlement');
+        redirect('/settlements?error=ancillary-charge-deferral-required');
       }
       const statement = await db.query<{ id: string }>(
         `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
@@ -595,8 +595,8 @@ function correctionApprovalPermission(eventType: string) {
 function validateCorrectionApprovalInputs(formData: FormData) {
   const eventType = requiredString(formData, 'correctionEventType');
   const approvalRequestKey = requiredString(formData, 'correctionApprovalRequestKey');
-  if (!correctionApprovalPermission(eventType)) throw new Error('correction event type is invalid');
-  if (!/^[A-Za-z0-9_-]{16,128}$/.test(approvalRequestKey)) throw new Error('correction approval request key is invalid');
+  if (!correctionApprovalPermission(eventType)) redirect('/settlements?error=invalid-correction-event-type');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(approvalRequestKey)) redirect('/settlements?error=invalid-correction-approval-request-key');
   return { eventType, approvalRequestKey, decisionReason: optionalString(formData, 'correctionDecisionReason') };
 }
 
@@ -614,10 +614,10 @@ async function correctionEvidenceId(db: Parameters<Parameters<typeof withDbConte
     [input.organizationId, input.externalReference]
   );
   if (existing.rows[0]) {
-    if (existing.rows[0].evidence_hash !== input.evidenceHash) throw new Error('correction evidence does not match machine-verified correction facts');
+    if (existing.rows[0].evidence_hash !== input.evidenceHash) redirect('/settlements?error=correction-evidence-facts-mismatch');
     return existing.rows[0].id;
   }
-  if (!input.createIfMissing) throw new Error('correction approval requires prepared typed correction evidence');
+  if (!input.createIfMissing) redirect('/settlements?error=correction-evidence-required');
   const evidence = await recordEvidenceReference(db, {
     organizationId: input.organizationId,
     evidenceType: 'bank_reconciliation',
@@ -648,7 +648,7 @@ async function priorCorrectionApprovalId(db: Parameters<Parameters<typeof withDb
       order by created_at desc limit 1`,
     [input.organizationId, input.subjectId, input.sourceReference, requiredPriorType]
   );
-  if (!prior.rows[0]) throw new Error('correction approval requires exact prior lifecycle lineage');
+  if (!prior.rows[0]) redirect('/settlements?error=correction-prior-approval-required');
   return prior.rows[0].id;
 }
 
@@ -685,10 +685,10 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
       [context.organizationId, chargeEventId, cycleNumber, settlementStatementId]
     );
     const row = candidate.rows[0];
-    if (!row) throw new Error('pass-through correction candidate is missing exact settlement linkage');
+    if (!row) redirect('/settlements?error=pass-through-correction-not-found');
     const commercialRevenue = Number(row.commercial_revenue_cents) + Number(row.commission_revenue_cents) + Number(row.referral_revenue_cents);
     if (!['external_pass_through','government_pass_through'].includes(row.revenue_classification) || commercialRevenue !== 0 || row.journal_links !== '0' || row.statement_status !== 'posted' || Number(row.amount_cents) !== -Number(row.contractor_charge_cents)) {
-      throw new Error('pass-through correction candidate fails machine-verified zero-recognition facts');
+      redirect('/settlements?error=pass-through-correction-not-eligible');
     }
     const sourceReference = `pass-through-correction:${chargeEventId}:${cycleNumber}:${settlementStatementId}`;
     const evidenceReference = `pass-through-correction-evidence:${chargeEventId}:${cycleNumber}:${settlementStatementId}`;
@@ -753,9 +753,9 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
       [context.organizationId, chargeEventId]
     );
     const row = candidate.rows[0];
-    if (!row) throw new Error('classification confirmation requires an inferred legacy charge');
+    if (!row) redirect('/settlements?error=classification-confirmation-not-found');
     const commercialRevenue = Number(row.commercial_revenue_cents) + Number(row.commission_revenue_cents) + Number(row.referral_revenue_cents);
-    if (!['external_pass_through','government_pass_through'].includes(row.revenue_classification) || commercialRevenue !== 0) throw new Error('classification confirmation is limited to zero-revenue pass-through charges');
+    if (!['external_pass_through','government_pass_through'].includes(row.revenue_classification) || commercialRevenue !== 0) redirect('/settlements?error=classification-confirmation-not-eligible');
     const sourceReference = `classification-confirmation:${chargeEventId}`;
     const evidenceReference = `classification-confirmation-evidence:${chargeEventId}`;
     const evidenceHash = sha256Canonical({ chargeEventId, revenueClassification: row.revenue_classification, classificationConfirmation: true });
@@ -825,7 +825,7 @@ export async function reverseSettlementAction(formData: FormData) {
         where b.organization_id=$1 and b.origin_settlement_statement_id=$2`,
       [context.organizationId, settlementId]
     );
-    if (Number(consumedOrigin.rows[0]?.consumed ?? 0) > 0) throw new Error('settlement reversal blocked: the negative-balance obligation originated by this settlement has recovery application on later posted settlements; reverse those settlements in dependency order first');
+    if (Number(consumedOrigin.rows[0]?.consumed ?? 0) > 0) redirect('/settlements?error=reversal-dependency-order-required');
     // Write-off terminality guard: a completed documented write-off credits the species
     // account as the closure journal. Reversing the origin after write-off would reverse
     // the origin species-account debit as well, stranding the account negative —
@@ -842,7 +842,7 @@ export async function reverseSettlementAction(formData: FormData) {
         where w.organization_id=$1 and b.origin_settlement_statement_id=$2 and w.status='completed'`,
       [context.organizationId, settlementId]
     );
-    if (writtenOffOrigin.rows[0]) throw new Error('settlement reversal blocked: the negative-balance obligation originated by this settlement has been closed by documented write-off; the write-off is terminal and reversal through it is not coherent');
+    if (writtenOffOrigin.rows[0]) redirect('/settlements?error=reversal-write-off-terminal');
     const original = await db.query<{ legal_entity_id: string; posting_batch_id: string; memo: string }>(`select legal_entity_id,posting_batch_id,memo from journal_entries where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
     const originalEntry = original.rows[0];
     if (!originalEntry) redirect('/settlements?error=not-reversible');
@@ -1169,7 +1169,7 @@ export async function reverseSettlementAction(formData: FormData) {
       // C-2 net-based correction guard (binding): reversal rows themselves are events, so a
       // count-based guard would make a fully unwound posted origin permanently incorrigible.
       // Only positive net recoupment blocks correction after reverse-order unwinding.
-      if (Number(deferral.net_recouped_cents) > 0) throw new Error('settlement reversal blocked: a protected-floor deferral originated by this settlement has unreversed recoupment events from later settlements; reverse or correct those settlements first');
+      if (Number(deferral.net_recouped_cents) > 0) redirect('/settlements?error=reversal-dependency-order-required');
       const outstandingCents = Number(deferral.amount_cents) - Number(deferral.net_reduction_cents);
       if (outstandingCents <= 0) continue;
       await db.query(
@@ -1256,7 +1256,7 @@ export async function voidSettlementAction(formData: FormData) {
       // voiding of later settlements carry no remaining economic effect, so only
       // UNREVERSED recoupment blocks cancellation. Cancellation retire exactly the
       // outstanding balance, which already reflects waivers and reversal restorations.
-      if (Number(deferral.net_recouped_cents) > 0) throw new Error('settlement void blocked: a protected-floor deferral originated by this draft has unreversed recoupment events from later settlements; void or correct those settlements first');
+      if (Number(deferral.net_recouped_cents) > 0) redirect('/settlements?error=void-dependency-order-required');
       const outstandingCents = Number(deferral.amount_cents) - Number(deferral.net_reduction_cents);
       if (outstandingCents <= 0) continue;
       await db.query(
@@ -1420,11 +1420,11 @@ export async function postSettlementAction(formData: FormData) {
         [context.organizationId, tractorLine.purchase_schedule_id]
       );
       const schedule = scheduleResult.rows[0];
-      if (!schedule) throw new Error('settlement pass-through requires an active purchase schedule');
+      if (!schedule) redirect('/settlements?error=pass-through-schedule-not-active');
       if (!['purchase_option_lease_approved','secured_financing_approved'].includes(schedule.legal_characterization_status)
         || !['management_counsel_approved','independent_counsel_approved'].includes(schedule.financing_disclosure_status)
         || !schedule.contractor_payment_continuation_permitted) {
-        throw new Error('settlement pass-through fails closed because purchase-schedule legal or disclosure authorization is unresolved');
+        redirect('/settlements?error=pass-through-authorization-unresolved');
       }
       await assertNoUnreconciledPurchasePaymentEvents(db, { organizationId: context.organizationId, purchaseScheduleId: tractorLine.purchase_schedule_id });
       const electionResult = await db.query<{ id: string; election_event_type: string; effective_date: string }>(
@@ -1437,7 +1437,7 @@ export async function postSettlementAction(formData: FormData) {
       );
       const election = electionResult.rows[0];
       if (!election || election.election_event_type !== 'settlement_pass_through_elected' || election.effective_date > statement.period_start) {
-        throw new Error('settlement pass-through election is not continuously effective for the settlement period');
+        redirect('/settlements?error=pass-through-election-not-continuous');
       }
       const intents = await db.query<{ purchase_schedule_installment_id: string; amount_cents: string; principal_cents: string; financing_charge_cents: string; fee_cents: string }>(
         `select intent.purchase_schedule_installment_id,intent.amount_cents::text,intent.principal_cents::text,intent.financing_charge_cents::text,intent.fee_cents::text
@@ -1631,7 +1631,7 @@ export async function postSettlementAction(formData: FormData) {
       const externalCompensation = Number(group.external);
       if (!commercial && !externalCompensation) continue;
       const entityPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, group.responsible_legal_entity_id, statement.period_end]);
-      if (!entityPeriod.rows[0]) throw new Error('missing open accounting period for ancillary responsible legal entity');
+      if (!entityPeriod.rows[0]) redirect('/settlements?error=ancillary-period-closed-or-missing');
       const recognitionBatch = await db.query<{ id: string }>(
         `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
          values($1,$2,'ancillary_revenue_recognition',$3,'approved',$4,$5,true) returning id`,
@@ -1821,7 +1821,7 @@ export async function completeNegativeBalanceWriteOffAction(formData: FormData) 
       const writeOff = row.rows[0];
       if (!writeOff) redirect('/settlements?error=write-off-not-available');
       if (writeOff.origin_status !== 'posted') redirect('/settlements?error=write-off-not-available');
-      if (writeOff.prepared_by === context.session.userId) throw new Error('separation of duties violation: the principal who prepared this write-off cannot complete it. A distinct authorized principal must complete the closure ceremony');
+      if (writeOff.prepared_by === context.session.userId) redirect('/settlements?error=write-off-separation-of-duties');
       const outstandingResult = await db.query<{ settlement_negative_balance_outstanding: string }>(
         `select settlement_negative_balance_outstanding($1,$2)::text`,
         [context.organizationId, writeOff.negative_balance_id]
@@ -1892,7 +1892,7 @@ export async function completeNegativeBalanceWriteOffAction(formData: FormData) 
           returning id`,
         [context.organizationId, writeOffId, outstandingCents, context.session.userId, journalEntryId]
       );
-      if (!transitioned.rows[0]) throw new Error('write-off completion race: the lifecycle is no longer in prepared status (concurrent completion or cancellation); no closure was recorded by this attempt');
+      if (!transitioned.rows[0]) redirect('/settlements?error=write-off-completion-conflict');
       await auditLog({ organizationId: context.organizationId, contractorId: writeOff.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement_negative_balance.written_off', entityType: 'settlement_negative_balance', entityId: writeOff.negative_balance_id, afterHash: objectHash({ writeOffId, journalEntryId, amountCents: outstandingCents }) }, db);
     });
   } catch (error) {
