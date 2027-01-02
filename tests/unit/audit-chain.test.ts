@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { auditLog } from '@/lib/audit';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstOrganization, firstUser, suffix } from './helpers';
 
 describe('tamper-evident audit chain', () => {
@@ -33,14 +34,38 @@ describe('tamper-evident audit chain', () => {
       [`Synthetic Audit Contractor Chain ${tag}`]
     ).then((result) => result.rows[0]!.id));
     const actorUserId = await firstUser();
-    const contractorId = `00000000-0000-4000-8000-${tag.padEnd(12, '0').slice(0, 12)}`;
     const managementAction = `test.audit_chain_management_before_contractor_${tag}`;
     const contractorAction = `test.audit_chain_contractor_${tag}`;
+    // Session-truth arrangement: direct contractor-lane audit writes are product-
+    // legitimate only when the server-side session binding resolves the same user,
+    // organization, and contractor identity (0307). The pre-0307 mutable-GUC-only
+    // arrangement is indistinguishable from the injection-depth forgery primitive.
+    const contractorBinding = await migrationFixtureDb(async (db) => {
+      const contractor = await db.query<{ id: string }>(
+        `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
+        [organizationId, `Synthetic Audit Chain Contractor ${tag}`]
+      );
+      const user = await db.query<{ id: string }>(
+        `insert into users(email,full_name,status) values($1,$2,'active') returning id`,
+        [`audit-chain-contractor-${tag}@example.invalid`, `Synthetic Audit Chain Contractor ${tag}`]
+      );
+      await db.query(
+        `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`,
+        [organizationId, contractor.rows[0]!.id, user.rows[0]!.id]
+      );
+      const tokenHash = `audit-chain-session-${tag}`;
+      await db.query(
+        `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id)
+         values($1,$2,true,now()+interval '1 hour',$3)`,
+        [user.rows[0]!.id, tokenHash, organizationId]
+      );
+      return { contractorId: contractor.rows[0]!.id, userId: user.rows[0]!.id, tokenHash };
+    });
     await systemDb(async (db) => {
       await auditLog({ organizationId, actorUserId, actorType: 'management', action: managementAction, entityType: 'test', requestId: `req-${tag}-management` }, db);
     });
-    await withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => {
-      await auditLog({ organizationId, contractorId, actorType: 'contractor', action: contractorAction, entityType: 'test', requestId: `req-${tag}-contractor` }, db);
+    await withDbContext({ actorType: 'contractor', organizationId, contractorId: contractorBinding.contractorId, userId: contractorBinding.userId, sessionTokenHash: contractorBinding.tokenHash }, async (db) => {
+      await auditLog({ organizationId, contractorId: contractorBinding.contractorId, actorUserId: contractorBinding.userId, actorType: 'contractor', action: contractorAction, entityType: 'test', requestId: `req-${tag}-contractor` }, db);
     });
     const rows = await systemDb(async (db) => db.query<{ action: string; previous_chain_hash: string | null; chain_hash: string }>(
       `select action,previous_chain_hash,chain_hash from audit_events where organization_id=$1 and action in ($2,$3)`,
