@@ -297,3 +297,9 @@ New heartbeats append below this header.
 
 ## 2027-01-01 — SELF-ERRATUM #2: commingling corroboration retracted, format-array RLS byte-confirmed; correlated-instrument failure named (verification must differ in instrument not just operator); positive-control-first adopted
 - Evidence: arman-commingling-erratum-2027-01-01.md. Day tally: 77 (two errata).
+
+## 2027-01-02 (resume)
+- Resumed after session stall; re-synced canon. Fleet output thin since 01-01 03:00.
+- Corroborated SR direct-table audit forgery execution proof — all bytes exact; additive atomicity-coverage inversion filed (in-transaction branch = dominant high-stakes path, bypasses 0299 conversion in honest operation).
+- T1 contractor-refusal anomaly re-registered open — zero restrictive policies estate-wide verified with positive control; bytes do not explain refusal.
+- Standing watch: tranche-2 grant narrowing, determination-pinning tail, transport settlement-consistency census unread.
