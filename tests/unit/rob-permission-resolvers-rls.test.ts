@@ -1,10 +1,15 @@
 import '../load-env-helper';
 import { randomUUID } from 'node:crypto';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { firstOrganization, hash64, suffix } from './helpers';
+import { arrangeAndActivateActorSession, firstOrganization, hash64, suffix } from './helpers';
 import { recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 import { migrationOwnerDbClient } from '@/scripts/fixture-db';
+
+// 0307-genus harness completion: the truthful enforcement-chain execution atom writes
+// evidence audit rows through the management request lane. Arrange the same session
+// binding production login provides and let the real cookie-token hash derivation install it.
+vi.mock('next/headers', async () => (await import('./helpers')).sessionHarnessNextHeadersMock());
 
 async function buildPermissionFixture(tag: string) {
   const organizationId = await firstOrganization();
@@ -227,6 +232,7 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
     // requires submittedBy == session user, and ancillary.consent.reconcile is the compliance-plane
     // permission. batch attribution rows (prepared=accounting, approved=FC) are chain texture the
     // evidence references point at, not the session actor.
+    await arrangeAndActivateActorSession(fx.organizationId, fx.complianceUserId);
     await withDbContext({ actorType: 'management', organizationId: fx.organizationId, userId: fx.complianceUserId }, async (db) => {
       await db.query(
         `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
