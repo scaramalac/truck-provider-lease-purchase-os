@@ -43,15 +43,14 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
     const complianceVerifiedRef = uuidParam('complianceVerified');
     const contractorActivatedRef = uuidParam('contractorActivated');
     const lifecycleEventRef = uuidParam('lifecycleEvent');
-    const exists = async (sql: string, values: string[]) => (await db.query(sql, values)).rows.length > 0;
-    const contractorVerified = contractorRef ? await exists(`select id from contractors where id=$1 and organization_id=$2 limit 1`, [contractorRef, context.organizationId]) : false;
-    const applicationVerified = applicationRef ? await exists(`select id from contractor_applications where id=$1 and organization_id=$2 limit 1`, [applicationRef, context.organizationId]) : false;
-    const applicationReviewedVerified = applicationReviewedRef && reviewedDecision ? await exists(`select id from contractor_applications where id=$1 and organization_id=$2 and status=$3 limit 1`, [applicationReviewedRef, context.organizationId, reviewedDecision]) : false;
-    const taskCompletedVerified = taskCompletedRef ? await exists(`select id from contractor_onboarding_tasks where id=$1 and organization_id=$2 and status='completed' limit 1`, [taskCompletedRef, context.organizationId]) : false;
-    const complianceRecordVerified = complianceRecordRef ? await exists(`select id from contractor_compliance_records where id=$1 and organization_id=$2 limit 1`, [complianceRecordRef, context.organizationId]) : false;
-    const complianceVerified = complianceVerifiedRef ? await exists(`select id from contractor_compliance_records where id=$1 and organization_id=$2 and status='verified' limit 1`, [complianceVerifiedRef, context.organizationId]) : false;
-    const contractorActivatedVerified = contractorActivatedRef ? await exists(`select id from contractors where id=$1 and organization_id=$2 and status='active' limit 1`, [contractorActivatedRef, context.organizationId]) : false;
-    const lifecycleEventVerified = lifecycleEventRef ? await exists(`select id from contractor_lifecycle_events where id=$1 and organization_id=$2 limit 1`, [lifecycleEventRef, context.organizationId]) : false;
+    const contractorVerified = contractorRef ? (await db.query(`select id from contractors where id=$1 and organization_id=$2 limit 1`, [contractorRef, context.organizationId])).rows.length > 0 : false;
+    const applicationVerified = applicationRef ? (await db.query(`select id from contractor_applications where id=$1 and organization_id=$2 limit 1`, [applicationRef, context.organizationId])).rows.length > 0 : false;
+    const applicationReviewedVerified = applicationReviewedRef && reviewedDecision ? (await db.query(`select id from contractor_applications where id=$1 and organization_id=$2 and status=$3 limit 1`, [applicationReviewedRef, context.organizationId, reviewedDecision])).rows.length > 0 : false;
+    const taskCompletedVerified = taskCompletedRef ? (await db.query(`select id from contractor_onboarding_tasks where id=$1 and organization_id=$2 and status='completed' limit 1`, [taskCompletedRef, context.organizationId])).rows.length > 0 : false;
+    const complianceRecordVerified = complianceRecordRef ? (await db.query(`select id from contractor_compliance_records where id=$1 and organization_id=$2 limit 1`, [complianceRecordRef, context.organizationId])).rows.length > 0 : false;
+    const complianceVerified = complianceVerifiedRef ? (await db.query(`select id from contractor_compliance_records where id=$1 and organization_id=$2 and status='verified' limit 1`, [complianceVerifiedRef, context.organizationId])).rows.length > 0 : false;
+    const contractorActivatedVerified = contractorActivatedRef ? (await db.query(`select id from contractors where id=$1 and organization_id=$2 and status='active' limit 1`, [contractorActivatedRef, context.organizationId])).rows.length > 0 : false;
+    const lifecycleEventVerified = lifecycleEventRef ? (await db.query(`select id from contractor_lifecycle_events where id=$1 and organization_id=$2 limit 1`, [lifecycleEventRef, context.organizationId])).rows.length > 0 : false;
     return {
       contractors: contractors.rows,
       applications: applications.rows,
