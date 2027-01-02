@@ -30,7 +30,7 @@ describe('performance pair refusal narration coverage (wave-2A)', () => {
     const emitted = emissionKeys('/performance');
     const mapped = mapKeys('app/(authenticated)/performance/page.tsx', 'performanceErrorBanners');
     expect(mapped).toEqual(emitted);
-    expect(emitted.length, 'census: exactly 11 emitted keys').toBe(11);
+    expect(emitted.length, 'census: exactly 26 emitted keys').toBe(26);
   });
 
   it('performance-analytics: keyed map exactly co-extensive, raw-key echo eliminated', () => {

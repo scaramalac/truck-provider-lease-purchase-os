@@ -22,19 +22,19 @@ function statusAfterApproval(currentStatus: string, candidateStatus: 'approved' 
 export async function submitLaunchGateApprovalAction(formData: FormData) {
   const domain = String(formData.get('domain') ?? '');
   const permission = domainPermission[domain];
-  if (!permission) throw new Error('Invalid approval domain');
+  if (!permission) redirect('/compliance?error=invalid-approval-domain');
   const context = await requirePermission(permission);
   const launchGateId = String(formData.get('launchGateId') ?? '');
   const evidenceDocumentId = String(formData.get('evidenceDocumentId') ?? '') || null;
   const artifactHash = String(formData.get('artifactHash') ?? '') || null;
   const conditions = String(formData.get('conditions') ?? '') || null;
-  if (!evidenceDocumentId) throw new Error('Evidence document is required');
+  if (!evidenceDocumentId) redirect('/compliance?error=evidence-document-required');
   if (!isUuidString(evidenceDocumentId)) redirect('/compliance?error=evidence-document-not-found');
   if (!isUuidString(launchGateId)) redirect('/compliance?error=launch-gate-not-found');
   const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const evidence = await db.query<{ sha256: string }>('select sha256 from document_objects where id=$1 and organization_id=$2', [evidenceDocumentId, context.organizationId]);
     if (!evidence.rows[0]) redirect('/compliance?error=evidence-document-not-found');
-    if (artifactHash && evidence.rows[0].sha256 !== artifactHash.toLowerCase()) throw new Error('Artifact hash does not match evidence document SHA-256');
+    if (artifactHash && evidence.rows[0].sha256 !== artifactHash.toLowerCase()) redirect('/compliance?error=artifact-hash-mismatch');
     const gate = await db.query<{ code: string; status: string }>('select code,status from launch_gates where id=$1 and organization_id=$2 for update', [launchGateId, context.organizationId]);
     if (!gate.rows[0]) redirect('/compliance?error=launch-gate-not-found');
     if (gate.rows[0].code === 'indiana_relocation_activation') redirect('/compliance?error=indiana-relocation-not-used-illinois-permanent');

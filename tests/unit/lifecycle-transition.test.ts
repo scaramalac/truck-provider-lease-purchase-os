@@ -245,11 +245,11 @@ describe('createPurchaseScheduleAction canonical program enforcement (C2-R5)', (
   }, 60_000);
 
   it.each([
-    ['purchaseOptionCents', { purchaseOptionCents: '1' }, 'purchase option'],
-    ['residualObligationCents', { residualObligationCents: '1' }, 'residual obligation'],
-    ['non-2 deferral', { deferredPaymentWeeks: '0' }, 'two-week startup deferral'],
-    ['non-canonical agreed value', { agreedEquipmentValueCents: '5304000', weeklyPaymentCents: '51000' }, 'canonical cash price'],
-    ['payment stream mismatch', { weeklyPaymentCents: '50001' }, 'inconsistent-schedule']
+    ['purchaseOptionCents', { purchaseOptionCents: '1' }, 'redirect:/ownership-progress?error=canonical-purchase-option-nonzero'],
+    ['residualObligationCents', { residualObligationCents: '1' }, 'redirect:/ownership-progress?error=canonical-residual-obligation-nonzero'],
+    ['non-2 deferral', { deferredPaymentWeeks: '0' }, 'redirect:/ownership-progress?error=canonical-startup-deferral-invalid'],
+    ['non-canonical agreed value', { agreedEquipmentValueCents: '5304000', weeklyPaymentCents: '51000' }, 'redirect:/ownership-progress?error=canonical-cash-price-mismatch'],
+    ['payment stream mismatch', { weeklyPaymentCents: '50001' }, 'redirect:/ownership-progress?error=inconsistent-schedule']
   ])('rejects %s', async (_label, overrides, message) => {
     const tag = suffix();
     const fixture = await canonicalFixture(tag);
@@ -273,7 +273,12 @@ describe('createPurchaseScheduleAction canonical program enforcement (C2-R5)', (
     ));
     const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId: fixture.organizationId, tag, roleCode: 'executive_management' }));
     sessionState.token = manager.token;
-    await expect(createPurchaseScheduleAction(canonicalForm(fixture))).rejects.toThrow('evidence');
+    await expect(createPurchaseScheduleAction(canonicalForm(fixture))).rejects.toThrow('redirect:/ownership-progress?error=vehicle-purchase-evidence-required');
+    const count = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from purchase_schedules where organization_id=$1 and equipment_unit_id=$2`,
+      [fixture.organizationId, fixture.equipmentUnitId]
+    ));
+    expect(count.rows[0]!.count).toBe('0');
     sessionState.token = null;
   }, 60_000);
 });
