@@ -143,15 +143,40 @@ describe('REAL-001 audit_events session binding (migration 0307)', () => {
     const tokenHash = `real001-ctr-genuine-${Math.random().toString(36).slice(2)}`;
     await arrangeSession(mapping.organization_id, mapping.user_id, tokenHash);
 
+    // Contractors deliberately have no audit_events SELECT arm (0036/0307), and
+    // PostgreSQL applies SELECT policies to INSERT ... RETURNING. The positive write
+    // atom therefore asserts the write itself (exactly one row affected) and uses the
+    // migration-owner fixture lane for read-back; coupling the positive write proof to
+    // RETURNING would measure the no-read invariant instead of the insert policy.
     const inserted = await withDbContext(
       { actorType: 'contractor', organizationId: mapping.organization_id, contractorId: mapping.contractor_id, userId: mapping.user_id, sessionTokenHash: tokenHash },
-      async (db) => db.query<{ id: string }>(
+      async (db) => db.query(
         `insert into audit_events(organization_id, contractor_id, actor_user_id, actor_type, action, entity_type)
-         values ($1, $2, $3, 'contractor', 'real001.atom.contractor', 'real001_atom') returning id`,
+         values ($1, $2, $3, 'contractor', 'real001.atom.contractor', 'real001_atom')`,
         [mapping.organization_id, mapping.contractor_id, mapping.user_id]
       )
     );
-    expect(inserted.rows[0]!.id).toBeTruthy();
+    expect(inserted.rowCount).toBe(1);
+
+    const readback = await migrationFixtureDb(async (db) => db.query<{
+      organization_id: string;
+      contractor_id: string;
+      actor_user_id: string;
+      actor_type: string;
+    }>(
+      `select organization_id::text, contractor_id::text, actor_user_id::text, actor_type
+         from audit_events
+        where action='real001.atom.contractor' and entity_type='real001_atom'
+          and organization_id=$1 and contractor_id=$2 and actor_user_id=$3
+        order by created_at desc limit 1`,
+      [mapping.organization_id, mapping.contractor_id, mapping.user_id]
+    ));
+    expect(readback.rows[0]).toEqual({
+      organization_id: mapping.organization_id,
+      contractor_id: mapping.contractor_id,
+      actor_user_id: mapping.user_id,
+      actor_type: 'contractor'
+    });
   });
 
   it('governed audit_insert_scoped genuine path still passes under forced RLS and binds attribution to the session user', async () => {

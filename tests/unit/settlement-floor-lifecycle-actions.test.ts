@@ -30,12 +30,29 @@ vi.mock('next/headers', () => ({
 }));
 
 let actorUserId = '';
+const sessionTokenByUser = new Map<string, string>();
+
+async function arrangeBoundSession(db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, userId: string, tokenKey: string) {
+  const rawToken = `test-session-${tokenKey}`;
+  const { hashToken } = await import('@/lib/crypto');
+  await db.query(
+    `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
+     values ($1, $2, true, now() + interval '1 hour', $3)`,
+    [userId, hashToken(rawToken), organizationId]
+  );
+  sessionTokenByUser.set(userId, rawToken);
+  return rawToken;
+}
 
 // Event-identity echo conversion (fixture-plane repair 2026-12-28): success echoes carry the
 // created/affected object uuid, not a literal suffix — the expectation matches the keyed shape
 // with a uuid-valued parameter. Keyed error literals still match exactly.
 async function expectActionRedirect(action: (formData: FormData) => Promise<void>, formData: FormData, userId: string, path: string) {
   actorUserId = userId;
+  // Multi-principal ceremonies switch the mocked cookie to the exact arranged
+  // server-side session for the principal under test; an unbound principal has no
+  // cookie rather than inheriting the prior principal's session.
+  sessionCookieState.rawToken = sessionTokenByUser.get(userId) ?? '';
   const echoMatch = path.match(/^(\/[a-z-]+\?(?:draft|approved|posted|reversed|reconciliationOpen|voided|freight|correctionApproval|classificationConfirmation|reconciliationException)=)/);
   if (echoMatch) {
     const prefix = (echoMatch[1] ?? '').replace(/[?/]/g, (c) => '\\' + c);
@@ -99,20 +116,13 @@ async function createContractFreightFixture(tag: string, periodStart: string, fr
         await db.query('insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,$3,$4)', [organizationId, user.rows[0]!.id, actionClass, 'totp']);
       }
       actorIds.push(user.rows[0]!.id);
+      await arrangeBoundSession(db, organizationId, user.rows[0]!.id, `${tag}-${role}`);
     }
     // Posting texture: several flows drive postSettlementAction with the corrector as session —
     // settlement.post=accounting ratified while correct=financial_controller, and the journal
     // poster must hold ledger.post. Dual-role (grantable production texture) arranged; the batch
     // preparer remains the distinct prepare actor, satisfying SoD. Registered for redesign absorption.
     await db.query(`insert into user_roles(organization_id,user_id,role_code) values($1,$2,'accounting') on conflict do nothing`, [organizationId, actorIds[2]!]);
-    const rawToken = `test-session-${tag}`;
-    const { hashToken } = await import('@/lib/crypto');
-    await db.query(
-      `insert into auth_sessions(user_id, session_token_hash, mfa_verified, expires_at, selected_organization_id)
-       values ($1, $2, true, now() + interval '1 hour', $3)`,
-      [actorIds[0]!, hashToken(rawToken), organizationId]
-    );
-    sessionCookieState.rawToken = rawToken;
     void ownerId;
     return { organizationId, contractInstanceId, contractorId, actorIds };
   });
@@ -660,6 +670,7 @@ describe('PF-RES-3 dispute transition action', () => {
       await db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, statement.rows[0]!.id]);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`dispute-${tag}@example.invalid`, `Dispute ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
+      await arrangeBoundSession(db, organizationId, user.rows[0]!.id, `${tag}-dispute`);
       return { organizationId, contractorId: contractor.rows[0]!.id, deferralId: deferral.rows[0]!.id, correctorId: user.rows[0]!.id };
     });
   }
@@ -806,10 +817,13 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
       [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
     // triage is financial-approval privileged post-P1-SEC-3: arrange fresh step-up evidence
-    await migrationFixtureDb(async (db) => db.query(
-      `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
-      [organizationId, userId]
-    ));
+    await migrationFixtureDb(async (db) => {
+      await arrangeBoundSession(db, organizationId, userId, `${tag}-triage`);
+      await db.query(
+        `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
+        [organizationId, userId]
+      );
+    });
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
     const state = await systemDb(async (db) => db.query<{ status: string; approved_by: string | null; approved_exception_reason: string | null; approved_exception_at: string | null }>(
       `select status,approved_by,approved_exception_reason,approved_exception_at::text from reconciliation_records where organization_id=$1 and id=$2`,
@@ -842,10 +856,13 @@ describe('OBS-V-51 reconciliation open-state lifecycle repair', () => {
       [`${tag}-triage@example.invalid`]
     )).then((rows) => rows.rows[0]!.id);
     // triage is financial-approval privileged post-P1-SEC-3: arrange fresh step-up evidence
-    await migrationFixtureDb(async (db) => db.query(
-      `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
-      [organizationId, userId]
-    ));
+    await migrationFixtureDb(async (db) => {
+      await arrangeBoundSession(db, organizationId, userId, `${tag}-triage`);
+      await db.query(
+        `insert into privileged_step_up_verifications(organization_id, user_id, action_class, mfa_method) values($1,$2,'financial_approval','totp')`,
+        [organizationId, userId]
+      );
+    });
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?reconciliationOpen=triaged');
     // second triage attempt: the row is now exception, not open — refused.
     await expectActionRedirect(triageReconciliationOpenAction, settlementForm({ reconciliationId }), userId, '/settlements?error=reconciliation-not-triagable');

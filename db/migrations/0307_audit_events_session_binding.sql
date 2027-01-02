@@ -37,6 +37,20 @@
 --   3. The mutable-GUC consistency checks inside audit_insert_scoped are retained only as
 --      application bug detectors; they are no longer the security boundary.
 --
+-- Layering adjudication byte-pin (positive-path repair review): audit_insert_scoped is
+-- not the estate's universal write path and cannot substitute for direct-plane RLS.
+-- Atomic action mutations pass their transaction client to lib/audit.ts, whose insert
+-- then executes lane-direct on the same connection; only the non-transactional fallback
+-- invokes the governed definer. The definer-internal session checks govern that definer
+-- exactly, while this insert policy is the sole injection-depth boundary for the atomic
+-- lane-direct write shape. Relaxing it to admit unbound writes would re-open REAL-001.
+--
+-- PostgreSQL SELECT policies also gate INSERT ... RETURNING read-back. Contractors have
+-- no audit SELECT arm by deliberate 0036/0307 posture, so a contractor insert using
+-- RETURNING is refused even when the insert WITH CHECK itself passes. Production audit
+-- writes do not use RETURNING; positive contractor write proof must assert rowCount or
+-- use a separate privileged fixture-lane read-back, never weaken the no-read invariant.
+--
 -- Bounded residual (registered in the triage): a caller can still append self-attested
 -- noise as itself where direct insert remains product-legitimate, but cannot cross tenant,
 -- impersonate another user, or borrow another contractor identity.
