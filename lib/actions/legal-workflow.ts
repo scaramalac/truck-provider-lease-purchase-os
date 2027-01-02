@@ -36,7 +36,7 @@ export async function recalculateLegalWorkflowAction(formData: FormData) {
       [context.organizationId, parsed.workflowInstanceId]
     );
     const row = workflow.rows[0];
-    if (!row) throw new Error('legal workflow not found');
+    if (!row) redirect('/legal-workflows?error=legal-workflow-not-found');
     const synced = await syncLegalWorkflowChecklistFromAuthoritativeFacts(db, {
       organizationId: context.organizationId,
       contractorId: row.contractor_id,
@@ -214,7 +214,7 @@ export async function prepareSyntheticSigningPackageAction(formData: FormData) {
       [context.organizationId, parsed.workflowInstanceId]
     );
     const row = workflow.rows[0];
-    if (!row) throw new Error('legal workflow not found');
+    if (!row) redirect('/legal-workflows?error=legal-workflow-not-found');
     const documents = await db.query<{ id: string; document_identifier: string; generated_document_id: string }>(
       `select rdi.id,me.document_identifier,rdi.generated_document_id
          from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
@@ -260,11 +260,12 @@ export async function prepareSyntheticSigningPackageAction(formData: FormData) {
         [context.organizationId, contractInstanceId]
       );
       if (inputRow.rows[0]) {
-        const { verifyTransactionArtifacts } = await import('@/lib/contracts/artifact-verification');
+        const { ArtifactVerificationError, verifyTransactionArtifacts } = await import('@/lib/contracts/artifact-verification');
         try {
           await verifyTransactionArtifacts(db, { organizationId: context.organizationId, contractInstanceId, payload: inputRow.rows[0].payload as never });
         } catch (error) {
-          throw new Error(`signing readiness blocked by artifact verification: ${String(error instanceof Error ? error.message : error).slice(0, 300)}`);
+          if (error instanceof ArtifactVerificationError) signingErrorRedirect(workflowPath, 'signing-readiness-blocked');
+          throw error;
         }
       }
     }
@@ -376,8 +377,8 @@ export async function beginManagementCountersignAction(formData: FormData) {
       [context.organizationId, parsed.signatureEnvelopeRecipientId, parsed.workflowInstanceId]
     );
     const row = recipient.rows[0];
-    if (!row) throw new Error('carrier countersignature recipient not found');
-    if (row.email.toLowerCase() !== context.session.email.toLowerCase()) throw new Error('countersignature session must belong to the authenticated management signatory');
+    if (!row) redirect(`${workflowPath}?error=countersignature-recipient-not-found`);
+    if (row.email.toLowerCase() !== context.session.email.toLowerCase()) redirect(`${workflowPath}?error=countersignature-signatory-mismatch`);
     const documents = await db.query<{ id: string }>(`select required_document_instance_id id from signature_envelope_documents where organization_id=$1 and signature_envelope_id=$2 order by required_document_instance_id`, [context.organizationId, row.signature_envelope_id]);
     await recordPackageIntent(db, {
       organizationId: context.organizationId,
@@ -498,7 +499,7 @@ export async function submitManualExecutionAction(formData: FormData) {
   }
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const workflow = await db.query<{ contractor_id: string }>(`select contractor_id from legal_workflow_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.workflowInstanceId]);
-    if (!workflow.rows[0]) throw new Error('legal workflow not found');
+    if (!workflow.rows[0]) redirect('/legal-workflows?error=legal-workflow-not-found');
     const contractorId = workflow.rows[0].contractor_id;
     const documentObject = await db.query<{ id: string }>(
       `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,quarantined_at,scan_evidence_reference)

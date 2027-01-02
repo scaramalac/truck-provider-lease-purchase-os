@@ -86,7 +86,7 @@ export async function reviewContractorApplicationAction(formData: FormData) {
       [context.organizationId, parsed.applicationId]
     );
     const row = current.rows[0];
-    if (!row?.contractor_id) throw new Error('application not found');
+    if (!row?.contractor_id) redirect('/contractors?error=application-not-found');
     const exactRetry = row.status === parsed.decision && row.reviewed_by === context.session.userId && row.decision_notes === (parsed.notes || null);
     if (exactRetry) return;
     const allowedTransitions: Record<string, string[]> = {
@@ -133,7 +133,7 @@ export async function completeOnboardingTaskAction(formData: FormData) {
   const parsed = z.object({ taskId: uuid, notes: z.string().max(1000).optional() }).parse(Object.fromEntries(formData));
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const result = await db.query<{ contractor_id: string }>(`update contractor_onboarding_tasks set status='completed',completed_by=$3,completed_at=now(),notes=coalesce($4,notes) where organization_id=$1 and id=$2 returning contractor_id`, [context.organizationId, parsed.taskId, context.session.userId, parsed.notes || null]);
-    if (!result.rows[0]) throw new Error('task not found');
+    if (!result.rows[0]) redirect('/contractors?error=onboarding-task-not-found');
     await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'onboarding_task_completed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ taskId: parsed.taskId })]);
   });
   redirect('/contractors');
@@ -171,7 +171,7 @@ export async function activateSyntheticContractorAction(formData: FormData) {
   const contractorId = uuid.parse(formData.get('contractorId'));
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const incomplete = await db.query<{ count: string }>(`select count(*)::text count from contractor_onboarding_tasks where organization_id=$1 and contractor_id=$2 and status not in ('completed','not_applicable')`, [context.organizationId, contractorId]);
-    if (Number(incomplete.rows[0]!.count) > 0) throw new Error('onboarding tasks remain incomplete');
+    if (Number(incomplete.rows[0]!.count) > 0) redirect('/contractors?error=onboarding-tasks-incomplete');
     await db.query(`update contractors set status='active',activated_at=now(),updated_at=now() where organization_id=$1 and id=$2 and synthetic=true`, [context.organizationId, contractorId]);
     await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'synthetic_operational_activation','{}')`, [context.organizationId, contractorId, context.session.userId]);
     await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'contractor.synthetic_activation', entityType: 'contractor', entityId: contractorId }, db);
@@ -280,7 +280,7 @@ export async function createPurchaseScheduleAction(formData: FormData) {
     redirect('/ownership-progress?error=inconsistent-schedule');
   }
   const sessionTokenHash = await getSessionTokenHash();
-  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+  if (!sessionTokenHash) redirect('/ownership-progress?error=authenticated-session-required');
   let result: string | undefined;
   try {
     result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -288,9 +288,9 @@ export async function createPurchaseScheduleAction(formData: FormData) {
     const financedPrincipal = Math.max(0, parsed.agreedEquipmentValueCents - parsed.initialPaymentCents);
     const rate = financingRateEquivalentPercent({ financedBalanceCents: financedPrincipal, weeklyPaymentCents: parsed.weeklyPaymentCents, termWeeks: parsed.termWeeks, startupDeferralWeeks: parsed.deferredPaymentWeeks });
     const equipmentGroup = parsed.inHouseFinancing ? await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [context.organizationId]) : { rows: [] as { id: string }[] };
-    if (parsed.inHouseFinancing && !equipmentGroup.rows[0]) throw new Error('Equipment Group LLC legal entity is required for in-house financing');
-    if (parsed.inHouseFinancing && !parsed.equipmentAcquisitionRecordId) throw new Error('documented equipment acquisition record is required for in-house financing');
-    if (parsed.inHouseFinancing && ![52, 78, 104, 130, 156].includes(parsed.termWeeks)) throw new Error('in-house financing term must correspond to 12, 18, 24, 30, or 36 months');
+    if (parsed.inHouseFinancing && !equipmentGroup.rows[0]) redirect('/ownership-progress?error=in-house-financing-entity-missing');
+    if (parsed.inHouseFinancing && !parsed.equipmentAcquisitionRecordId) redirect('/ownership-progress?error=equipment-acquisition-record-required');
+    if (parsed.inHouseFinancing && ![52, 78, 104, 130, 156].includes(parsed.termWeeks)) redirect('/ownership-progress?error=invalid-in-house-financing-term');
     let canonicalAcquisition: { total_landed_cost_cents: string } | undefined;
     if (parsed.inHouseFinancing) {
       // C2-R5: canonical program schedules derive exclusively from the evidence-bound
@@ -299,25 +299,25 @@ export async function createPurchaseScheduleAction(formData: FormData) {
       // the agreed value / payment stream must close exactly against the canonical cash
       // price: basis = documented vehicle purchase cost + documented reconditioning cost,
       // markup exactly 25% of basis, cash price = basis + markup, zero residual.
-      if (parsed.purchaseOptionCents !== 0) throw new Error('canonical program schedules must not carry a nonzero purchase option amount');
-      if (parsed.residualObligationCents !== 0) throw new Error('canonical program schedules must not carry a residual obligation');
-      if (parsed.deferredPaymentWeeks !== 2) throw new Error('canonical program schedules require the fixed two-week startup deferral');
+      if (parsed.purchaseOptionCents !== 0) redirect('/ownership-progress?error=canonical-purchase-option-nonzero');
+      if (parsed.residualObligationCents !== 0) redirect('/ownership-progress?error=canonical-residual-obligation-nonzero');
+      if (parsed.deferredPaymentWeeks !== 2) redirect('/ownership-progress?error=canonical-startup-deferral-invalid');
       const acquisitionRows = await db.query<{ equipment_unit_id: string | null; total_landed_cost_cents: string; auction_purchase_price_cents: string; reconditioning_repairs_cents: string; vehicle_purchase_evidence_reference: string | null; vehicle_evidence_date: string | null; reconditioning_evidence_reference: string | null; reconditioning_evidence_date: string | null }>(
         `select equipment_unit_id,total_landed_cost_cents::text,auction_purchase_price_cents::text,reconditioning_repairs_cents::text,vehicle_purchase_evidence_reference,vehicle_purchase_evidence_date::text vehicle_evidence_date,reconditioning_evidence_reference,reconditioning_evidence_date::text from equipment_acquisition_records where organization_id=$1 and id=$2`,
         [context.organizationId, parsed.equipmentAcquisitionRecordId]
       );
       const acquisition = acquisitionRows.rows[0];
-      if (!acquisition) throw new Error('equipment acquisition record not found in organization');
-      if (acquisition.equipment_unit_id !== parsed.equipmentUnitId) throw new Error('acquisition record does not evidence the same equipment unit as the schedule');
-      if (!acquisition.vehicle_purchase_evidence_reference || !acquisition.vehicle_evidence_date) throw new Error('canonical program schedules require documented vehicle purchase cost evidence retained in the transaction file');
+      if (!acquisition) redirect('/ownership-progress?error=equipment-acquisition-record-not-found');
+      if (acquisition.equipment_unit_id !== parsed.equipmentUnitId) redirect('/ownership-progress?error=acquisition-equipment-unit-mismatch');
+      if (!acquisition.vehicle_purchase_evidence_reference || !acquisition.vehicle_evidence_date) redirect('/ownership-progress?error=vehicle-purchase-evidence-required');
       const documentedPurchaseCostCents = Number(acquisition.auction_purchase_price_cents);
       const documentedReconditioningCostCents = Number(acquisition.reconditioning_repairs_cents);
-      if (documentedReconditioningCostCents > 0 && (!acquisition.reconditioning_evidence_reference || !acquisition.reconditioning_evidence_date)) throw new Error('documented reconditioning cost requires reconditioning evidence retained in the transaction file');
+      if (documentedReconditioningCostCents > 0 && (!acquisition.reconditioning_evidence_reference || !acquisition.reconditioning_evidence_date)) redirect('/ownership-progress?error=reconditioning-evidence-required');
       const acquisitionCostBasisCents = documentedPurchaseCostCents + documentedReconditioningCostCents;
-      if (acquisitionCostBasisCents % 4 !== 0) throw new Error('canonical acquisition-cost basis must be exactly divisible by four for the exact 25 percent markup');
+      if (acquisitionCostBasisCents % 4 !== 0) redirect('/ownership-progress?error=canonical-acquisition-basis-invalid');
       const canonicalCashPriceCents = acquisitionCostBasisCents + acquisitionCostBasisCents / 4;
-      if (parsed.agreedEquipmentValueCents !== canonicalCashPriceCents) throw new Error('agreed equipment value must exactly equal the canonical cash price derived from the evidence-bound acquisition-cost basis');
-      if (parsed.initialPaymentCents + parsed.weeklyPaymentCents * parsed.termWeeks !== parsed.agreedEquipmentValueCents) throw new Error('initial payment plus the full payment stream must exactly equal the canonical cash price with zero residual');
+      if (parsed.agreedEquipmentValueCents !== canonicalCashPriceCents) redirect('/ownership-progress?error=canonical-cash-price-mismatch');
+      if (parsed.initialPaymentCents + parsed.weeklyPaymentCents * parsed.termWeeks !== parsed.agreedEquipmentValueCents) redirect('/ownership-progress?error=canonical-payment-stream-mismatch');
       canonicalAcquisition = { total_landed_cost_cents: acquisition.total_landed_cost_cents };
     }
     const schedule = await db.query<{ id: string }>(
@@ -368,7 +368,7 @@ export async function recordPurchasePaymentAction(formData: FormData) {
   if (parsed.principalCents + parsed.interestCents + parsed.feeCents !== parsed.amountCents) redirect('/ownership-progress?error=payment-allocation');
   const sourceReference = parsed.sourceReference?.trim() || null;
   const sessionTokenHash = await getSessionTokenHash();
-  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+  if (!sessionTokenHash) redirect('/ownership-progress?error=authenticated-session-required');
   let outcome;
   try {
     outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => recordPurchasePayment(db, {
@@ -471,7 +471,7 @@ export async function recordTitleTransferEventAction(formData: FormData) {
       );
       if (Number(openCredit.rows[0]?.open_accrual_cents ?? 0) > 0) {
         const sessionTokenHash = await getSessionTokenHash();
-        if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+        if (!sessionTokenHash) redirect('/ownership-progress?error=authenticated-session-required');
         await postPurchaseCreditResolution(db, {
           organizationId: context.organizationId,
           actorUserId: context.session.userId,
